@@ -168,8 +168,8 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             placed_end, free_end = (a, b) if a_placed else (b, a)
             p_iid, u_iid = placed_end["instanceId"], free_end["instanceId"]
             p_part, u_part = part_of(p_iid), part_of(u_iid)
-            if mate["type"] == "fastened" and std_kind(u_part) in ("nut", "washer"):
-                continue  # placed from the paired screw below
+            if std_kind(u_part) in ("nut", "washer") and (mate["type"] == "fastened" or _paired_screw(design, parts, inst, u_iid)):
+                continue  # placed from the paired screw below; model offsets on nut/washer chains are unreliable
             if mate["type"] == "fastened" and p_part["kind"] == "standard" and u_part["kind"] == "custom":
                 continue  # a holed part is located by its own mates, not by the screw through it
             targets_local = None
@@ -242,6 +242,28 @@ def _screw_through_nut_mates(design, parts, inst) -> list[dict[str, Any]]:
     return extra
 
 
+def _partners(design, iid: str) -> set[str]:
+    out = set()
+    for m in design["assembly"]["mates"]:
+        if m["type"] in ("fastened", "coaxial"):
+            for end, other in ((m["a"], m["b"]), (m["b"], m["a"])):
+                if end["instanceId"] == iid:
+                    out.add(other["instanceId"])
+    return out
+
+
+def _paired_screw(design, parts, inst, iid: str) -> str | None:
+    """The screw a nut or washer sits on: mated directly, or through a washer or nut mated to it."""
+    def kind(x):
+        return std_kind(parts[inst[x]["partId"]]) if x in inst else None
+
+    near = _partners(design, iid)
+    direct = next((x for x in near if kind(x) == "screw"), None)
+    if direct:
+        return direct
+    return next((y for x in near if kind(x) in ("nut", "washer") for y in _partners(design, x) if kind(y) == "screw"), None)
+
+
 def _place_nuts(design, parts, inst, locs, shapes) -> bool:
     """Washers, then a nut, go on each screw's axis below the clamped stack."""
     fastened = [m for m in design["assembly"]["mates"] if m["type"] in ("fastened", "coaxial")]
@@ -264,14 +286,15 @@ def _place_nuts(design, parts, inst, locs, shapes) -> bool:
         for iid in inst:
             if kind[iid] != which or (iid, 0) in locs:
                 continue
-            screw = next((s for s in screws if s in partners(iid)), None) or next((s for s in screws if holes_of(s) & holes_of(iid)), None)
+            paired = _paired_screw(design, parts, inst, iid)
+            screw = (paired if paired in screws else None) or next((s for s in screws if holes_of(s) & holes_of(iid)), None)
             if not screw:
                 continue
             offset = float(values(parts[inst[screw]["partId"]]).get("clamp_length_mm") or 0)
             if which == "nut":
                 for w in inst:
                     # a washer counts when it is on this screw, or on the holes this nut or screw passes through
-                    if kind[w] == "washer" and (screw in partners(w) or holes_of(w) & (holes_of(iid) | holes_of(screw))):
+                    if kind[w] == "washer" and (_paired_screw(design, parts, inst, w) == screw or holes_of(w) & (holes_of(iid) | holes_of(screw))):
                         pid = inst[w]["partId"]
                         bb = shapes[pid].bounding_box() if pid in shapes else None
                         # bd_warehouse washers are max-material, thicker than the nominal param
