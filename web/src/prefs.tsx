@@ -1,0 +1,279 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+
+export type Lang = "zh" | "en";
+export type Theme = "day" | "night";
+
+const zh = {
+  appName: "ForgeSpec Studio",
+  appNameLocal: "铸规工坊",
+  tagline: "从一句需求到可追溯的参数化装配",
+  day: "日光",
+  night: "黑夜",
+  theme: "主题",
+  language: "语言",
+  online: "服务在线",
+  offline: "服务离线",
+  checking: "检查中",
+  live: "实时",
+  reconnecting: "重连中",
+  heroTitle: "描述零件，得到每个尺寸都有出处的 CAD",
+  heroSub: "智能体先把需求拆成标准件与非标件，逐项标出参数来源；缺少必填参数时先问你，补齐后才建模并自检。",
+  briefLabel: "设计需求",
+  briefPlaceholder: "例如：生成一个 100x60x20mm 安装块，四角 M6 沉孔",
+  start: "开始拆解",
+  starting: "正在创建会话…",
+  examples: "示例需求",
+  history: "历史会话",
+  historyEmpty: "还没有会话。输入需求后会出现在这里。",
+  historyError: "无法读取历史会话",
+  retry: "重试",
+  newSession: "新会话",
+  shortcut: "Ctrl + Enter 提交",
+  build: "构建",
+  rebuild: "重新构建",
+  building: "运行中",
+  buildBlocked: (n: number) => `还有 ${n} 个必填参数未补齐`,
+  buildRunning: "智能体正在运行",
+  buildNoDesign: "尚未拆解出装配",
+  buildRejected: "仍有必填缺口，后端拒绝构建",
+  phases: { decompose: "拆解", parametrize: "参数化", clarify: "补充信息", build: "构建", check: "自检" } as Record<string, string>,
+  pendingAnswers: (n: number) => `待答 ${n}`,
+  phaseError: "出错",
+  assembly: "装配树",
+  assemblyEmpty: "拆解完成后在这里显示零件",
+  standard: "标准",
+  custom: "非标",
+  asm: "装配",
+  instances: "实例",
+  mates: "配合",
+  viewer: "三维视图",
+  fit: "适应视图",
+  clearSelection: "取消选择",
+  loadingModel: "加载模型…",
+  modelError: "模型加载失败",
+  sketchPending: "孔位待定",
+  sketchWaiting: "等待拆解",
+  sketchHint: "首次构建前显示草图",
+  buildingOverlay: "正在构建与自检…",
+  params: "参数与来源",
+  paramsEmpty: "选择一个零件查看参数",
+  paramsWaiting: "参数化完成后显示",
+  source: { user: "用户", standard: "标准", derived: "推导", default: "默认", missing: "缺失" } as Record<string, string>,
+  rule: "规则",
+  noRule: "无推导规则",
+  editHint: "点击修改；回车保存，Esc 取消",
+  readOnlyStd: "标准件参数由标准表决定，不能手改",
+  saving: "保存中",
+  answerIt: "去回答",
+  partFunction: "功能",
+  material: "材料",
+  process: "工艺",
+  family: "零件族",
+  interfaces: "接口",
+  assemblySummary: "装配概览",
+  partsCount: (kinds: number, total: number) => `${kinds} 种零件，共 ${total} 件`,
+  questions: "待补充信息",
+  questionsCount: (n: number) => `${n} 个问题`,
+  questionsDone: "必填参数已补齐。构建后会自动自检：干涉、配合、螺钉与孔规格匹配。",
+  recommended: "推荐",
+  other: "其他…",
+  otherPlaceholder: "输入你的答案",
+  ok: "确定",
+  submitAnswers: (n: number) => `提交 ${n} 个回答`,
+  acceptAll: "全部采用推荐值",
+  selectToAnswer: "为每个问题选择一个选项",
+  why: "原因",
+  checks: "自检",
+  checksEmpty: "构建后显示零件与装配的自检结果",
+  checksRunning: "正在自检…",
+  pass: "通过",
+  warn: "提示",
+  fail: "未通过",
+  scopeAssembly: "装配",
+  downloads: "导出",
+  downloadsEmpty: "构建后可下载",
+  report: "报告",
+  source_: "源码",
+  activity: "智能体活动",
+  activityEmpty: "还没有活动",
+  you: "你",
+  agent: "智能体",
+  messagePlaceholder: "补充说明，发给智能体…",
+  send: "发送",
+  toolRunning: "运行中",
+  sessionMissing: "找不到这个会话",
+  sessionError: "读取会话失败",
+  backHome: "返回首页",
+  requestFailed: "请求失败",
+  bbox: "包围盒",
+  required: "必填",
+  gapsAssumption: "假设",
+  ago: (m: number) => (m < 1 ? "刚刚" : m < 60 ? `${m} 分钟前` : m < 1440 ? `${Math.floor(m / 60)} 小时前` : `${Math.floor(m / 1440)} 天前`),
+  phaseName: { decompose: "拆解中", parametrize: "参数化", clarify: "待补充", build: "构建中", check: "自检中", done: "已完成", error: "出错" } as Record<string, string>,
+  part: "零件",
+  qty: "数量",
+};
+
+type Dict = typeof zh;
+
+const en: Dict = {
+  appName: "ForgeSpec Studio",
+  appNameLocal: "Workbench",
+  tagline: "From a one-line brief to a traceable parametric assembly",
+  day: "Day",
+  night: "Night",
+  theme: "Theme",
+  language: "Language",
+  online: "Service online",
+  offline: "Service offline",
+  checking: "Checking",
+  live: "Live",
+  reconnecting: "Reconnecting",
+  heroTitle: "Describe a part, get CAD where every dimension has a source",
+  heroSub: "The agent splits your brief into standard and custom parts and tags where each parameter comes from. When a required value is missing it asks first, and only builds and self-checks once everything is filled in.",
+  briefLabel: "Design brief",
+  briefPlaceholder: "e.g. Mounting block 100x60x20 mm with four M6 counterbored corner holes",
+  start: "Decompose",
+  starting: "Creating session…",
+  examples: "Examples",
+  history: "Recent sessions",
+  historyEmpty: "No sessions yet. They show up here once you submit a brief.",
+  historyError: "Could not load sessions",
+  retry: "Retry",
+  newSession: "New session",
+  shortcut: "Ctrl + Enter to submit",
+  build: "Build",
+  rebuild: "Rebuild",
+  building: "Running",
+  buildBlocked: (n: number) => `${n} required parameter${n === 1 ? "" : "s"} still missing`,
+  buildRunning: "The agent is running",
+  buildNoDesign: "No assembly yet",
+  buildRejected: "Required gaps remain; the backend refused to build",
+  phases: { decompose: "Decompose", parametrize: "Parametrize", clarify: "Clarify", build: "Build", check: "Check" },
+  pendingAnswers: (n: number) => `${n} open`,
+  phaseError: "Error",
+  assembly: "Assembly",
+  assemblyEmpty: "Parts appear here after decomposition",
+  standard: "Std",
+  custom: "Custom",
+  asm: "Asm",
+  instances: "Instances",
+  mates: "Mates",
+  viewer: "3D view",
+  fit: "Fit to view",
+  clearSelection: "Clear selection",
+  loadingModel: "Loading model…",
+  modelError: "Could not load the model",
+  sketchPending: "holes TBD",
+  sketchWaiting: "Waiting for decomposition",
+  sketchHint: "Sketch shown until the first build",
+  buildingOverlay: "Building and self-checking…",
+  params: "Parameters & sources",
+  paramsEmpty: "Select a part to see its parameters",
+  paramsWaiting: "Shown after parametrization",
+  source: { user: "User", standard: "Standard", derived: "Derived", default: "Default", missing: "Missing" },
+  rule: "Rule",
+  noRule: "No derivation rule",
+  editHint: "Click to edit; Enter saves, Esc cancels",
+  readOnlyStd: "Standard part values come from the standard table and are read-only",
+  saving: "Saving",
+  answerIt: "Answer",
+  partFunction: "Function",
+  material: "Material",
+  process: "Process",
+  family: "Family",
+  interfaces: "Interfaces",
+  assemblySummary: "Assembly overview",
+  partsCount: (kinds: number, total: number) => `${kinds} part types, ${total} pieces`,
+  questions: "Open questions",
+  questionsCount: (n: number) => `${n} question${n === 1 ? "" : "s"}`,
+  questionsDone: "All required parameters are filled in. After building, the agent checks interference, mates, and screw-to-hole fit.",
+  recommended: "Recommended",
+  other: "Other…",
+  otherPlaceholder: "Type your answer",
+  ok: "OK",
+  submitAnswers: (n: number) => `Submit ${n} answer${n === 1 ? "" : "s"}`,
+  acceptAll: "Accept all recommended",
+  selectToAnswer: "Pick an option for each question",
+  why: "Why",
+  checks: "Checks",
+  checksEmpty: "Part and assembly checks appear after a build",
+  checksRunning: "Running checks…",
+  pass: "Pass",
+  warn: "Warn",
+  fail: "Fail",
+  scopeAssembly: "Assembly",
+  downloads: "Export",
+  downloadsEmpty: "Available after a build",
+  report: "Report",
+  source_: "Source",
+  activity: "Agent activity",
+  activityEmpty: "No activity yet",
+  you: "You",
+  agent: "Agent",
+  messagePlaceholder: "Add a note for the agent…",
+  send: "Send",
+  toolRunning: "running",
+  sessionMissing: "Session not found",
+  sessionError: "Could not load the session",
+  backHome: "Back to start",
+  requestFailed: "Request failed",
+  bbox: "Bounding box",
+  required: "required",
+  gapsAssumption: "Assumption",
+  ago: (m: number) => (m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} d ago`),
+  phaseName: { decompose: "Decomposing", parametrize: "Parametrizing", clarify: "Needs input", build: "Building", check: "Checking", done: "Done", error: "Error" },
+  part: "Part",
+  qty: "Qty",
+};
+
+const dicts = { zh, en };
+
+interface Prefs {
+  lang: Lang;
+  theme: Theme;
+  t: Dict;
+  setLang: (l: Lang) => void;
+  setTheme: (t: Theme) => void;
+}
+
+const PrefsContext = createContext<Prefs | null>(null);
+
+// Keys are shared with static/index.html so both UIs remember the same choice.
+const LANG_KEY = "gencad_lang";
+const THEME_KEY = "gencad_theme";
+
+export function PrefsProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem(LANG_KEY) === "en" ? "en" : "zh"));
+  const [theme, setThemeState] = useState<Theme>(() => {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "day" || saved === "night") return saved;
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "night" : "day";
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme === "night" ? "dark" : "light";
+  }, [theme]);
+  useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  }, [lang]);
+
+  const setLang = useCallback((l: Lang) => {
+    localStorage.setItem(LANG_KEY, l);
+    setLangState(l);
+  }, []);
+  const setTheme = useCallback((t: Theme) => {
+    localStorage.setItem(THEME_KEY, t);
+    setThemeState(t);
+  }, []);
+
+  const value = useMemo(() => ({ lang, theme, t: dicts[lang], setLang, setTheme }), [lang, theme, setLang, setTheme]);
+  return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
+}
+
+export function usePrefs() {
+  const ctx = useContext(PrefsContext);
+  if (!ctx) throw new Error("usePrefs outside PrefsProvider");
+  return ctx;
+}
