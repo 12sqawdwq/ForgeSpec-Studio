@@ -113,7 +113,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       if (errors.length) return result(errors.join("; "), undefined, { isError: true });
       const a = await s.reanalyze();
       const required = a.gaps.filter((g) => g.required).length;
-      return result(`set ${(p.changes ?? []).map((c: any) => `${c.name}=${c.value}`).join(", ")}; ${required} required gaps`, { gaps: s.gapSummary(), warnings: a.warnings });
+      const tail = a.errors.length ? `structural errors: ${a.errors.join("; ")}` : `${required} required gaps`;
+      return result(`set ${(p.changes ?? []).map((c: any) => `${c.name}=${c.value}`).join(", ")}; ${tail}`, { gaps: s.gapSummary(), warnings: a.warnings });
     },
   };
 
@@ -124,6 +125,10 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     parameters: obj({}),
     execute: async () => {
       const a = await s.reanalyze();
+      if (a.errors.length) {
+        s.setPhase("parametrize");
+        return result(`structural errors, fix them with decompose before asking anything: ${a.errors.join("; ")}`, { errors: a.errors }, { isError: true });
+      }
       s.internal.analyzedGapIds = a.gaps.map((g) => g.id);
       const required = a.gaps.filter((g) => g.required);
       s.setPhase(required.length ? "clarify" : "build");

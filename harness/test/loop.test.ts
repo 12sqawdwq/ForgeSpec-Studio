@@ -228,3 +228,67 @@ test("a free-text message during clarify can set the asked params", async () => 
   assert.ok(!s.state.transcript.some((t) => t.tool === "set_params" && /rejected/.test(t.text)));
   assert.deepEqual(s.state.questions.map((q) => q.gapIds[0]), [GAPS[1]]);
 });
+
+async function clarifySession(db: string) {
+  const ctx = setup(db);
+  ctx.faux.setResponses([
+    call("decompose", BLOCK_DECOMPOSITION),
+    call("analyze_gaps"),
+    call("ask_user", { questions: GAPS.map((id) => ({ gapIds: [id], text: id })) }),
+  ]);
+  const created = (await (await ctx.app.request("/api/sessions", json({ prompt: "安装块" }))).json()) as SessionState;
+  await ctx.idle();
+  return { ...ctx, s: ctx.sessions.get(created.id)! };
+}
+
+test("a structural analysis error replaces stale gaps and goes back to the model, not to the user", async () => {
+  const { s, faux, idle } = await clarifySession("structure.db");
+  s.state.design!.assembly.mates[0].b.interface = "no_such_face";
+  faux.setResponses([
+    call("decompose", BLOCK_DECOMPOSITION),
+    call("analyze_gaps"),
+    call("ask_user", { questions: [{ gapIds: [GAPS[1]], text: "拧进什么？" }] }),
+  ]);
+  await s.answer([{ questionId: s.state.questions.find((q) => q.gapIds[0] === GAPS[0])!.id, value: "10" }]);
+  await idle();
+  const prompt = s.state.transcript.filter((t) => t.role === "user").at(-1)!.text;
+  assert.match(prompt, /装配结构有错误/);
+  assert.match(prompt, /no_such_face/);
+  assert.equal(s.state.transcript.filter((t) => t.tool === "decompose").length, 2);
+  assert.deepEqual(s.state.questions.map((q) => q.gapIds[0]), [GAPS[1]]);
+  s.internal.askedThisRun = false;
+  s.state.phase = "clarify";
+  s.internal.analyzedGapIds.push("assembly:structure:0");
+  assert.match(s.gate("ask_user", { questions: [{ gapIds: ["assembly:structure:0"], text: "?" }] })?.reason ?? "", /not questions for the user/);
+});
+
+test("ask_user needs options, and a gap answered twice is not asked a third time", async () => {
+  const { s } = await clarifySession("stuck.db");
+  s.internal.askedThisRun = false;
+  s.internal.suggestions = [];
+  assert.match(s.gate("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔距？" }] })?.reason ?? "", /has no options/);
+  s.internal.answerCounts = { [GAPS[0]]: 2 };
+  assert.match(s.gate("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔距？", options: [{ label: "10", value: "10" }] }] })?.reason ?? "", /already answered 2 times/);
+});
+
+test("mappings are keyed by gap id when params repeat across parts, and a single-gap mapping is unwrapped", async () => {
+  const { s, faux, idle } = await clarifySession("keys.db");
+  const edge = s.state.questions.find((q) => q.gapIds[0] === GAPS[0])!;
+  s.state.questions = [{ ...edge, options: [{ label: "12", value: JSON.stringify({ edge_distance_mm: 12 }), recommended: true }] }];
+  faux.setResponses([call("ask_user", { questions: [{ gapIds: [GAPS[1]], text: "拧进什么？" }] })]);
+  await s.answer([], true);
+  await idle();
+  const block = s.state.design!.parts.find((p) => p.id === "block")!;
+  assert.equal(block.params.find((p) => p.name === "edge_distance_mm")?.value, 12);
+  // Two gaps with the same param on different parts need gap-id keys.
+  s.state.phase = "clarify";
+  s.internal.askedThisRun = false;
+  s.state.gaps.push(
+    { id: "a:diameter_mm:missing", partId: "a", param: "diameter_mm", kind: "missing", message: "", required: true },
+    { id: "b:diameter_mm:missing", partId: "b", param: "diameter_mm", kind: "missing", message: "", required: true },
+  );
+  s.internal.analyzedGapIds.push("a:diameter_mm:missing", "b:diameter_mm:missing");
+  const ask = (value: object) => ({ questions: [{ gapIds: ["a:diameter_mm:missing", "b:diameter_mm:missing"], text: "两根轴径？", options: [{ label: "x", value: JSON.stringify(value), recommended: true }] }] });
+  assert.match(s.gate("ask_user", ask({ diameter_mm: 10 }))?.reason ?? "", /keyed by gap id/);
+  assert.equal(s.gate("ask_user", ask({ "a:diameter_mm:missing": 10, "b.diameter_mm": 12 })), undefined);
+});

@@ -22,6 +22,8 @@ export interface Internal {
   analyzedGapIds: string[]; // gap ids the model has seen from analyze_gaps
   askedThisRun: boolean;
   checkRounds: number;
+  structureErrors?: string[]; // errors from the last analysis; gaps are not computed while they exist
+  answerCounts?: Record<string, number>; // gap id -> times the user answered it
 }
 
 export interface Deps {
@@ -32,6 +34,17 @@ export interface Deps {
 
 const MAX_QUESTIONS = 3;
 const now = () => new Date().toISOString();
+
+const STRUCTURE_GAP = "assembly:structure:";
+const MAX_ANSWERS_PER_GAP = 2;
+
+/** Value for one gap from an option mapping: keyed by gap id, by "partId.param", or by param when unambiguous. */
+function mappingValue(m: Record<string, string | number>, gap: Gap, gaps: Gap[]): string | number | undefined {
+  const byId = m[gap.id] ?? m[`${gap.partId}.${gap.param}`];
+  if (byId !== undefined) return byId;
+  const sameParam = gaps.filter((g) => g.param === gap.param).length;
+  return sameParam === 1 && gap.param ? m[gap.param] : undefined;
+}
 
 /** Parses an option value like {"length_mm":300,"width_mm":300}; returns undefined for plain values. */
 export function parseMapping(value: string): Record<string, string | number> | undefined {
@@ -97,19 +110,33 @@ export class DesignSession {
       const known = new Set(this.internal.analyzedGapIds);
       const bad = qs.flatMap((q) => (q.gapIds ?? []) as string[]).filter((id) => !known.has(id));
       if (bad.length) return { block: true, reason: `unknown gap ids ${bad.join(", ")}; use ids returned by analyze_gaps: ${[...known].join(", ")}` };
-      // One answer is written to every gap of a question, so a question that covers several params
-      // needs option values that say which value goes to which param.
+      const ids: string[] = qs.flatMap((q) => q.gapIds ?? []);
+      if (ids.some((id) => id.startsWith(STRUCTURE_GAP)))
+        return { block: true, reason: "structural errors are not questions for the user; fix the assembly with decompose in parametrize" };
+      const stuck = new Set(this.stuckGaps().map((g) => g.id));
+      const repeated = ids.filter((id) => stuck.has(id));
+      if (repeated.length)
+        return {
+          block: true,
+          reason: `${repeated.join(", ")} were already answered ${MAX_ANSWERS_PER_GAP} times and are still open; asking again will not resolve them. Change the related params (part size, fastener size, hole count) with set_params, or explain the conflict to the user.`,
+        };
+      const sugOptions = new Map(this.internal.suggestions.map((q) => [q.gapIds[0], q.options.length]));
       for (const q of qs) {
-        const params = this.gapParams(q.gapIds ?? []);
-        if (params.length < 2) continue;
+        const gapIds: string[] = q.gapIds ?? [];
+        if (!(q.options ?? []).length && !(gapIds.length === 1 && sugOptions.get(gapIds[0])))
+          return { block: true, reason: `question "${q.text}" has no options; give 2-4 options with exactly one marked recommended` };
+        // One answer is written to every gap of a question, so a question that covers several params
+        // needs option values that say which value goes to which param.
+        const gaps = gapIds.map((id) => this.state.gaps.find((g) => g.id === id)).filter((g): g is Gap => !!g?.param);
+        if (gaps.length < 2) continue;
         const broken = (q.options ?? []).filter((o: any) => {
           const m = parseMapping(String(o?.value ?? ""));
-          return !m || params.some((p) => m[p] === undefined);
+          return !m || gaps.some((g) => mappingValue(m, g, gaps) === undefined);
         });
         if (broken.length)
           return {
             block: true,
-            reason: `question "${q.text}" covers params ${params.join(", ")}; each option value must be a JSON object with all of them, e.g. ${JSON.stringify(Object.fromEntries(params.map((p) => [p, 0])))}. Or ask one question per gap.`,
+            reason: `question "${q.text}" covers several params; each option value must be a JSON object keyed by gap id, e.g. ${JSON.stringify(Object.fromEntries(gaps.map((g) => [g.id, 0])))}. Or ask one question per gap.`,
           };
       }
     }
@@ -167,8 +194,25 @@ export class DesignSession {
 
   async reanalyze(): Promise<Analysis> {
     const a = await this.geo.analyze(this.state.design);
-    if (!a.errors.length) this.applyAnalysis(a);
+    if (!a.errors.length) {
+      this.internal.structureErrors = [];
+      this.applyAnalysis(a);
+      return a;
+    }
+    // A structural error stops the analysis before it computes gaps; replace the old gaps instead of
+    // keeping them stale, and keep them away from the user: the model fixes them with decompose.
+    this.internal.structureErrors = a.errors;
+    this.internal.suggestions = [];
+    this.state.questions = [];
+    this.state.gaps = a.errors.map((message, i) => ({ id: `${STRUCTURE_GAP}${i}`, kind: "conflict", message, required: true }));
+    this.emitState();
     return a;
+  }
+
+  /** Gaps the user answered MAX_ANSWERS_PER_GAP times that are still open: asking again cannot fix them. */
+  stuckGaps(): Gap[] {
+    const counts = this.internal.answerCounts ?? {};
+    return this.state.gaps.filter((g) => g.required && (counts[g.id] ?? 0) >= MAX_ANSWERS_PER_GAP);
   }
 
   writeParams(changes: { partId: string; name: string; value: number | string }[]): string[] {
@@ -326,6 +370,8 @@ export class DesignSession {
         this.setPhase("done"); // the model did not fix the failing checks; report them instead of rebuilding
       } else if (phase === "parametrize" && this.state.design) {
         const a = await this.reanalyze();
+        if (a.errors.length) return void (this.state.error = `装配结构有错误，模型未能修正：${a.errors.join("；")}`);
+        if (this.stuckGaps().length) return; // the model was asked to change other params or explain; wait for the user
         this.setPhase(a.gaps.some((g) => g.required) ? "clarify" : "build");
       } else if (phase === "clarify" && !this.state.questions.length) {
         const required = new Set(this.state.gaps.filter((g) => g.required).map((g) => g.id));
@@ -360,15 +406,21 @@ export class DesignSession {
       if (value === undefined) continue;
       const label = q.options.find((o) => o.value === value)?.label ?? value;
       const gaps = q.gapIds.map((id) => this.state.gaps.find((g) => g.id === id)).filter((g) => g?.partId && g.param) as Gap[];
+      const m = parseMapping(value);
       if (gaps.length <= 1) {
-        for (const g of gaps) changes.push({ partId: g.partId!, name: g.param!, value });
+        // A model may also give a single-gap option as a mapping; write the value it holds, not the JSON.
+        const single = m && gaps[0] ? (mappingValue(m, gaps[0], gaps) ?? (Object.keys(m).length === 1 ? Object.values(m)[0] : undefined)) : value;
+        if (single === undefined) {
+          unresolved.push(`${q.text}（参数 ${gaps.map((g) => `${g.partId}.${g.param}`).join(", ")}）-> 用户回答：${label}`);
+          continue;
+        }
+        for (const g of gaps) changes.push({ partId: g.partId!, name: g.param!, value: single });
         lines.push(`${q.text} -> ${label}`);
         continue;
       }
       // Several params in one question: write a JSON mapping; free text goes to the model to split.
-      const m = parseMapping(value);
-      if (m && gaps.every((g) => m[g.param!] !== undefined)) {
-        for (const g of gaps) changes.push({ partId: g.partId!, name: g.param!, value: m[g.param!] });
+      if (m && gaps.every((g) => mappingValue(m, g, gaps) !== undefined)) {
+        for (const g of gaps) changes.push({ partId: g.partId!, name: g.param!, value: mappingValue(m, g, gaps)! });
         lines.push(`${q.text} -> ${label}`);
       } else {
         unresolved.push(`${q.text}（参数 ${gaps.map((g) => `${g.partId}.${g.param}`).join(", ")}）-> 用户回答：${label}`);
@@ -376,13 +428,23 @@ export class DesignSession {
     }
     try {
       const errors = this.writeParams(changes);
+      const counts = (this.internal.answerCounts ??= {});
+      for (const q of this.state.questions) if (chosen.has(q.id)) for (const id of q.gapIds) counts[id] = (counts[id] ?? 0) + 1;
       this.state.questions = this.state.questions.filter((q) => !chosen.has(q.id));
       await this.reanalyze();
-      if (this.state.questions.length && !unresolved.length) return this.save();
+      const stuck = this.stuckGaps();
+      const structure = this.internal.structureErrors ?? [];
+      if (this.state.questions.length && !unresolved.length && !stuck.length && !structure.length) return this.save();
       const required = this.state.gaps.filter((g) => g.required);
       this.internal.analyzedGapIds = this.state.gaps.map((g) => g.id);
       let prompt = lines.length ? `用户回答：\n${lines.join("\n")}\n已写入为 user 参数。` : "";
-      if (unresolved.length || errors.length) {
+      if (structure.length) {
+        this.setPhase("parametrize");
+        prompt += `\n装配结构有错误，缺口分析无法进行。先用 decompose 修正，不要拿这些问题问用户：\n${structure.join("\n")}`;
+      } else if (stuck.length) {
+        this.setPhase("parametrize");
+        prompt += `\n以下缺口已经回答过 ${MAX_ANSWERS_PER_GAP} 次仍未解决，说明问题不在这个参数本身：\n${stuck.map((g) => `${g.id}: ${g.message}`).join("\n")}\n请分析原因，用 set_params 调整相关参数（零件尺寸、螺钉规格、孔数），或者向用户说明冲突并建议怎样修改需求。`;
+      } else if (unresolved.length || errors.length) {
         this.setPhase("parametrize");
         prompt += `\n以下回答需要你拆分成各个参数，再用 set_params 写入（source=user）：\n${unresolved.concat(errors).join("\n")}`;
       } else {
@@ -443,12 +505,14 @@ export class DesignSession {
     if (required.length) return required;
     this.state.phase = "build";
     this.internal.checkRounds = 1;
+    this.state.running = true; // the UI shows progress and holds inputs while build and check run
     this.log({ role: "tool", tool: "build", text: `build: ${note}` });
     try {
       await this.driveInCode();
     } catch (err) {
       this.state.error = err instanceof Error ? err.message : String(err);
     }
+    this.state.running = false;
     if (this.state.error) this.state.phase = "error";
     this.save();
     this.emitState();
