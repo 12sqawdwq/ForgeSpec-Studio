@@ -243,12 +243,12 @@ def _screw_through_nut_mates(design, parts, inst) -> list[dict[str, Any]]:
 
 
 def _partners(design, iid: str) -> set[str]:
+    """Instances mated to iid by any mate type: models pair nuts and washers with coaxial and coincident mates too."""
     out = set()
     for m in design["assembly"]["mates"]:
-        if m["type"] in ("fastened", "coaxial"):
-            for end, other in ((m["a"], m["b"]), (m["b"], m["a"])):
-                if end["instanceId"] == iid:
-                    out.add(other["instanceId"])
+        for end, other in ((m["a"], m["b"]), (m["b"], m["a"])):
+            if end["instanceId"] == iid:
+                out.add(other["instanceId"])
     return out
 
 

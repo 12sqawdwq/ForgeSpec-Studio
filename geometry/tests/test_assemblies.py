@@ -215,9 +215,9 @@ def test_nut_chained_to_a_washer_ignores_model_offsets():
         [custom("flange", "flange", outer_diameter_mm=60, thickness_mm=8, bore_diameter_mm=20, hole_count=4, hole_size="M3", bolt_circle_diameter_mm=40),
          std("screw", "ISO 4762", "M3x16"), std("washer", "ISO 7089", "M3"), std("nut", "ISO 4032", "M3")],
         [("flange", "flange", 1), ("screws", "screw", 4), ("washers", "washer", 4), ("nuts", "nut", 4)],
-        # second H2 run: washer coaxial to the screw with a wrong offset, nut coaxial to the washer
+        # H2 runs: washer coaxial to the screw with a wrong offset, nut coincident to the washer
         [("screws", "thread", "flange", "holes", "fastened", {}), ("washers", "axis", "screws", "thread", "coaxial", {"offset": 30}),
-         ("nuts", "axis", "washers", "axis", "coaxial", {"offset": 2})])
+         ("nuts", "axis", "washers", "axis", "coincident", {"offset": 2})])
     out = build(d)
     assert out["ok"], out
     interference = next(c for c in check(out["jobId"]) if "interference" in c["id"])
