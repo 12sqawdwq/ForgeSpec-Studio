@@ -1,0 +1,235 @@
+{
+ "name": "直列四缸发动机",
+ "assembly": {
+  "id": "asm",
+  "name": "直列四缸发动机",
+  "instances": [
+   {
+    "id": "block",
+    "partId": "block",
+    "qty": 1
+   },
+   {
+    "id": "crank",
+    "partId": "crank",
+    "qty": 1
+   },
+   {
+    "id": "rods",
+    "partId": "rod",
+    "qty": 4
+   },
+   {
+    "id": "pistons",
+    "partId": "piston",
+    "qty": 4
+   },
+   {
+    "id": "cam",
+    "partId": "cam",
+    "qty": 1
+   }
+  ],
+  "mates": [
+   {
+    "id": "m_crank",
+    "a": {
+     "instanceId": "block",
+     "interface": "crank_axis"
+    },
+    "b": {
+     "instanceId": "crank",
+     "interface": "axis"
+    },
+    "type": "revolute",
+    "limits": [
+     0,
+     360
+    ]
+   },
+   {
+    "id": "m_rods",
+    "a": {
+     "instanceId": "crank",
+     "interface": "crank_pins"
+    },
+    "b": {
+     "instanceId": "rods",
+     "interface": "big_end"
+    },
+    "type": "revolute"
+   },
+   {
+    "id": "m_pistons",
+    "a": {
+     "instanceId": "rods",
+     "interface": "small_end"
+    },
+    "b": {
+     "instanceId": "pistons",
+     "interface": "pin"
+    },
+    "type": "revolute"
+   },
+   {
+    "id": "m_cam",
+    "a": {
+     "instanceId": "block",
+     "interface": "cam_axis"
+    },
+    "b": {
+     "instanceId": "cam",
+     "interface": "axis"
+    },
+    "type": "revolute"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "block",
+   "name": "缸体",
+   "kind": "custom",
+   "family": "engine_block",
+   "material": "cast iron",
+   "params": [
+    {
+     "name": "cylinders",
+     "value": 4,
+     "source": "user"
+    },
+    {
+     "name": "bore_diameter_mm",
+     "value": 80,
+     "source": "user"
+    },
+    {
+     "name": "bore_spacing_mm",
+     "value": 90,
+     "source": "user"
+    },
+    {
+     "name": "deck_height_mm",
+     "value": 230,
+     "source": "user"
+    },
+    {
+     "name": "width_mm",
+     "value": 180,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "crank",
+   "name": "曲轴",
+   "kind": "custom",
+   "family": "crankshaft",
+   "material": "steel",
+   "params": [
+    {
+     "name": "cylinders",
+     "value": 4,
+     "source": "user"
+    },
+    {
+     "name": "cylinder_spacing_mm",
+     "value": 90,
+     "source": "user"
+    },
+    {
+     "name": "stroke_mm",
+     "value": 80,
+     "source": "user"
+    },
+    {
+     "name": "main_diameter_mm",
+     "value": 55,
+     "source": "user"
+    },
+    {
+     "name": "pin_diameter_mm",
+     "value": 45,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "rod",
+   "name": "连杆",
+   "kind": "custom",
+   "family": "connecting_rod",
+   "material": "steel",
+   "params": [
+    {
+     "name": "center_distance_mm",
+     "value": 140,
+     "source": "user"
+    },
+    {
+     "name": "big_end_diameter_mm",
+     "value": 45.5,
+     "source": "user"
+    },
+    {
+     "name": "small_end_diameter_mm",
+     "value": 20,
+     "source": "user"
+    },
+    {
+     "name": "thickness_mm",
+     "value": 20,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "piston",
+   "name": "活塞",
+   "kind": "custom",
+   "family": "piston",
+   "material": "aluminum",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 79,
+     "source": "user"
+    },
+    {
+     "name": "height_mm",
+     "value": 60,
+     "source": "user"
+    },
+    {
+     "name": "pin_diameter_mm",
+     "value": 20,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "cam",
+   "name": "凸轮轴",
+   "kind": "custom",
+   "family": "camshaft",
+   "material": "steel",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 25,
+     "source": "user"
+    },
+    {
+     "name": "length_mm",
+     "value": 400,
+     "source": "user"
+    },
+    {
+     "name": "lobe_count",
+     "value": 8,
+     "source": "user"
+    }
+   ]
+  }
+ ]
+}

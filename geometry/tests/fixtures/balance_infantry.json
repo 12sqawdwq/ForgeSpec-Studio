@@ -1,0 +1,293 @@
+{
+ "name": "平衡步兵",
+ "assembly": {
+  "id": "asm",
+  "name": "平衡步兵",
+  "instances": [
+   {
+    "id": "chassis",
+    "partId": "chassis",
+    "qty": 1
+   },
+   {
+    "id": "motor_l",
+    "partId": "drive_motor",
+    "qty": 1
+   },
+   {
+    "id": "motor_r",
+    "partId": "drive_motor",
+    "qty": 1
+   },
+   {
+    "id": "wheel_l",
+    "partId": "wheel",
+    "qty": 1
+   },
+   {
+    "id": "wheel_r",
+    "partId": "wheel",
+    "qty": 1
+   },
+   {
+    "id": "yaw",
+    "partId": "yaw_motor",
+    "qty": 1
+   },
+   {
+    "id": "gimbal",
+    "partId": "gimbal",
+    "qty": 1
+   },
+   {
+    "id": "barrel",
+    "partId": "barrel",
+    "qty": 1
+   }
+  ],
+  "mates": [
+   {
+    "id": "m_ml",
+    "a": {
+     "instanceId": "chassis",
+     "interface": "left"
+    },
+    "b": {
+     "instanceId": "motor_l",
+     "interface": "mount"
+    },
+    "type": "coincident"
+   },
+   {
+    "id": "m_mr",
+    "a": {
+     "instanceId": "chassis",
+     "interface": "right"
+    },
+    "b": {
+     "instanceId": "motor_r",
+     "interface": "mount"
+    },
+    "type": "coincident"
+   },
+   {
+    "id": "m_wl",
+    "a": {
+     "instanceId": "motor_l",
+     "interface": "shaft_end"
+    },
+    "b": {
+     "instanceId": "wheel_l",
+     "interface": "hub_face"
+    },
+    "type": "revolute",
+    "offset": -25
+   },
+   {
+    "id": "m_wr",
+    "a": {
+     "instanceId": "motor_r",
+     "interface": "shaft_end"
+    },
+    "b": {
+     "instanceId": "wheel_r",
+     "interface": "hub_face"
+    },
+    "type": "revolute",
+    "offset": -25
+   },
+   {
+    "id": "m_yaw",
+    "a": {
+     "instanceId": "chassis",
+     "interface": "top"
+    },
+    "b": {
+     "instanceId": "yaw",
+     "interface": "mount"
+    },
+    "type": "coincident"
+   },
+   {
+    "id": "m_gimbal",
+    "a": {
+     "instanceId": "yaw",
+     "interface": "shaft_end"
+    },
+    "b": {
+     "instanceId": "gimbal",
+     "interface": "yaw_axis"
+    },
+    "type": "revolute"
+   },
+   {
+    "id": "m_barrel",
+    "a": {
+     "instanceId": "gimbal",
+     "interface": "barrel"
+    },
+    "b": {
+     "instanceId": "barrel",
+     "interface": "axis"
+    },
+    "type": "revolute",
+    "offset": -60,
+    "limits": [
+     -20,
+     40
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "chassis",
+   "name": "底盘",
+   "kind": "custom",
+   "family": "block",
+   "material": "aluminum",
+   "params": [
+    {
+     "name": "length_mm",
+     "value": 400,
+     "source": "user"
+    },
+    {
+     "name": "width_mm",
+     "value": 260,
+     "source": "user"
+    },
+    {
+     "name": "height_mm",
+     "value": 80,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "drive_motor",
+   "name": "轮毂电机",
+   "kind": "custom",
+   "family": "motor",
+   "material": "steel",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 90,
+     "source": "user"
+    },
+    {
+     "name": "length_mm",
+     "value": 50,
+     "source": "user"
+    },
+    {
+     "name": "shaft_diameter_mm",
+     "value": 17,
+     "source": "user"
+    },
+    {
+     "name": "shaft_length_mm",
+     "value": 25,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "wheel",
+   "name": "驱动轮",
+   "kind": "custom",
+   "family": "wheel",
+   "material": "rubber",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 200,
+     "source": "user"
+    },
+    {
+     "name": "width_mm",
+     "value": 50,
+     "source": "user"
+    },
+    {
+     "name": "bore_diameter_mm",
+     "value": 17,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "yaw_motor",
+   "name": "Yaw 电机",
+   "kind": "custom",
+   "family": "motor",
+   "material": "steel",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 70,
+     "source": "user"
+    },
+    {
+     "name": "length_mm",
+     "value": 40,
+     "source": "user"
+    },
+    {
+     "name": "shaft_length_mm",
+     "value": 10,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "gimbal",
+   "name": "云台",
+   "kind": "custom",
+   "family": "gimbal",
+   "material": "aluminum",
+   "params": [
+    {
+     "name": "base_diameter_mm",
+     "value": 120,
+     "source": "user"
+    },
+    {
+     "name": "width_mm",
+     "value": 100,
+     "source": "user"
+    },
+    {
+     "name": "height_mm",
+     "value": 140,
+     "source": "user"
+    },
+    {
+     "name": "thickness_mm",
+     "value": 8,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "barrel",
+   "name": "枪管",
+   "kind": "custom",
+   "family": "shaft",
+   "material": "steel",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 24,
+     "source": "user"
+    },
+    {
+     "name": "length_mm",
+     "value": 260,
+     "source": "user"
+    }
+   ]
+  }
+ ]
+}

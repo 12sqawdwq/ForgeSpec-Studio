@@ -1,0 +1,333 @@
+{
+ "name": "涡扇发动机",
+ "assembly": {
+  "id": "asm",
+  "name": "涡扇发动机",
+  "instances": [
+   {
+    "id": "casing",
+    "partId": "casing",
+    "qty": 1
+   },
+   {
+    "id": "shaft",
+    "partId": "shaft",
+    "qty": 1
+   },
+   {
+    "id": "fan",
+    "partId": "fan",
+    "qty": 1
+   },
+   {
+    "id": "hpc1",
+    "partId": "compressor",
+    "qty": 1
+   },
+   {
+    "id": "hpc2",
+    "partId": "compressor",
+    "qty": 1
+   },
+   {
+    "id": "combustor",
+    "partId": "combustor",
+    "qty": 1
+   },
+   {
+    "id": "hpt1",
+    "partId": "turbine",
+    "qty": 1
+   },
+   {
+    "id": "hpt2",
+    "partId": "turbine",
+    "qty": 1
+   }
+  ],
+  "mates": [
+   {
+    "id": "m_shaft",
+    "a": {
+     "instanceId": "casing",
+     "interface": "axis"
+    },
+    "b": {
+     "instanceId": "shaft",
+     "interface": "axis"
+    },
+    "type": "revolute",
+    "offset": 50
+   },
+   {
+    "id": "m_fan",
+    "a": {
+     "instanceId": "casing",
+     "interface": "axis"
+    },
+    "b": {
+     "instanceId": "fan",
+     "interface": "axis"
+    },
+    "type": "coaxial",
+    "offset": 150
+   },
+   {
+    "id": "m_hpc1",
+    "a": {
+     "instanceId": "casing",
+     "interface": "axis"
+    },
+    "b": {
+     "instanceId": "hpc1",
+     "interface": "axis"
+    },
+    "type": "coaxial",
+    "offset": 400
+   },
+   {
+    "id": "m_hpc2",
+    "a": {
+     "instanceId": "casing",
+     "interface": "axis"
+    },
+    "b": {
+     "instanceId": "hpc2",
+     "interface": "axis"
+    },
+    "type": "coaxial",
+    "offset": 480
+   },
+   {
+    "id": "m_comb",
+    "a": {
+     "instanceId": "casing",
+     "interface": "axis"
+    },
+    "b": {
+     "instanceId": "combustor",
+     "interface": "axis"
+    },
+    "type": "coaxial",
+    "offset": 550
+   },
+   {
+    "id": "m_hpt1",
+    "a": {
+     "instanceId": "casing",
+     "interface": "axis"
+    },
+    "b": {
+     "instanceId": "hpt1",
+     "interface": "axis"
+    },
+    "type": "coaxial",
+    "offset": 850
+   },
+   {
+    "id": "m_hpt2",
+    "a": {
+     "instanceId": "casing",
+     "interface": "axis"
+    },
+    "b": {
+     "instanceId": "hpt2",
+     "interface": "axis"
+    },
+    "type": "coaxial",
+    "offset": 930
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "casing",
+   "name": "机匣",
+   "kind": "custom",
+   "family": "casing",
+   "material": "titanium",
+   "params": [
+    {
+     "name": "length_mm",
+     "value": 1200,
+     "source": "user"
+    },
+    {
+     "name": "inlet_diameter_mm",
+     "value": 900,
+     "source": "user"
+    },
+    {
+     "name": "outlet_diameter_mm",
+     "value": 600,
+     "source": "user"
+    },
+    {
+     "name": "max_diameter_mm",
+     "value": 1000,
+     "source": "user"
+    },
+    {
+     "name": "wall_mm",
+     "value": 4,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "shaft",
+   "name": "主轴",
+   "kind": "custom",
+   "family": "shaft",
+   "material": "steel",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 80,
+     "source": "user"
+    },
+    {
+     "name": "length_mm",
+     "value": 1100,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "fan",
+   "name": "风扇",
+   "kind": "custom",
+   "family": "blade_disk",
+   "material": "titanium",
+   "params": [
+    {
+     "name": "hub_diameter_mm",
+     "value": 300,
+     "source": "user"
+    },
+    {
+     "name": "tip_diameter_mm",
+     "value": 880,
+     "source": "user"
+    },
+    {
+     "name": "blade_count",
+     "value": 22,
+     "source": "user"
+    },
+    {
+     "name": "axial_width_mm",
+     "value": 120,
+     "source": "user"
+    },
+    {
+     "name": "bore_diameter_mm",
+     "value": 82,
+     "source": "user"
+    },
+    {
+     "name": "stagger_deg",
+     "value": 40,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "compressor",
+   "name": "压气机级",
+   "kind": "custom",
+   "family": "blade_disk",
+   "material": "titanium",
+   "params": [
+    {
+     "name": "hub_diameter_mm",
+     "value": 300,
+     "source": "user"
+    },
+    {
+     "name": "tip_diameter_mm",
+     "value": 600,
+     "source": "user"
+    },
+    {
+     "name": "blade_count",
+     "value": 30,
+     "source": "user"
+    },
+    {
+     "name": "axial_width_mm",
+     "value": 60,
+     "source": "user"
+    },
+    {
+     "name": "bore_diameter_mm",
+     "value": 82,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "combustor",
+   "name": "燃烧室",
+   "kind": "custom",
+   "family": "spacer",
+   "material": "nickel alloy",
+   "params": [
+    {
+     "name": "outer_diameter_mm",
+     "value": 640,
+     "source": "user"
+    },
+    {
+     "name": "inner_diameter_mm",
+     "value": 420,
+     "source": "user"
+    },
+    {
+     "name": "length_mm",
+     "value": 200,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "turbine",
+   "name": "涡轮级",
+   "kind": "custom",
+   "family": "blade_disk",
+   "material": "nickel alloy",
+   "params": [
+    {
+     "name": "hub_diameter_mm",
+     "value": 300,
+     "source": "user"
+    },
+    {
+     "name": "tip_diameter_mm",
+     "value": 560,
+     "source": "user"
+    },
+    {
+     "name": "blade_count",
+     "value": 40,
+     "source": "user"
+    },
+    {
+     "name": "axial_width_mm",
+     "value": 60,
+     "source": "user"
+    },
+    {
+     "name": "bore_diameter_mm",
+     "value": 82,
+     "source": "user"
+    },
+    {
+     "name": "stagger_deg",
+     "value": 50,
+     "source": "user"
+    }
+   ]
+  }
+ ]
+}

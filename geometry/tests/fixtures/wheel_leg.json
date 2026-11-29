@@ -1,0 +1,163 @@
+{
+ "name": "轮腿机器人",
+ "assembly": {
+  "id": "asm",
+  "name": "轮腿机器人",
+  "instances": [
+   {
+    "id": "body",
+    "partId": "body",
+    "qty": 1
+   },
+   {
+    "id": "leg_l",
+    "partId": "leg",
+    "qty": 1
+   },
+   {
+    "id": "leg_r",
+    "partId": "leg",
+    "qty": 1
+   },
+   {
+    "id": "wheel_l",
+    "partId": "wheel",
+    "qty": 1
+   },
+   {
+    "id": "wheel_r",
+    "partId": "wheel",
+    "qty": 1
+   }
+  ],
+  "mates": [
+   {
+    "id": "m_ll",
+    "a": {
+     "instanceId": "body",
+     "interface": "left"
+    },
+    "b": {
+     "instanceId": "leg_l",
+     "interface": "mount"
+    },
+    "type": "coincident"
+   },
+   {
+    "id": "m_lr",
+    "a": {
+     "instanceId": "body",
+     "interface": "right"
+    },
+    "b": {
+     "instanceId": "leg_r",
+     "interface": "mount"
+    },
+    "type": "coincident"
+   },
+   {
+    "id": "m_wl",
+    "a": {
+     "instanceId": "leg_l",
+     "interface": "foot"
+    },
+    "b": {
+     "instanceId": "wheel_l",
+     "interface": "hub_face"
+    },
+    "type": "revolute"
+   },
+   {
+    "id": "m_wr",
+    "a": {
+     "instanceId": "leg_r",
+     "interface": "foot"
+    },
+    "b": {
+     "instanceId": "wheel_r",
+     "interface": "hub_face"
+    },
+    "type": "revolute"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "body",
+   "name": "机身",
+   "kind": "custom",
+   "family": "block",
+   "material": "aluminum",
+   "params": [
+    {
+     "name": "length_mm",
+     "value": 300,
+     "source": "user"
+    },
+    {
+     "name": "width_mm",
+     "value": 200,
+     "source": "user"
+    },
+    {
+     "name": "height_mm",
+     "value": 120,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "leg",
+   "name": "五连杆腿",
+   "kind": "custom",
+   "family": "five_bar_leg",
+   "material": "aluminum",
+   "params": [
+    {
+     "name": "hip_spacing_mm",
+     "value": 80,
+     "source": "user"
+    },
+    {
+     "name": "thigh_length_mm",
+     "value": 150,
+     "source": "user"
+    },
+    {
+     "name": "shin_length_mm",
+     "value": 250,
+     "source": "user"
+    },
+    {
+     "name": "link_width_mm",
+     "value": 25,
+     "source": "user"
+    },
+    {
+     "name": "link_thickness_mm",
+     "value": 8,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "wheel",
+   "name": "驱动轮",
+   "kind": "custom",
+   "family": "wheel",
+   "material": "rubber",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 160,
+     "source": "user"
+    },
+    {
+     "name": "width_mm",
+     "value": 40,
+     "source": "user"
+    }
+   ]
+  }
+ ]
+}

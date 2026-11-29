@@ -11,6 +11,8 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
+from . import mechanisms as M
+
 Values = dict[str, Any]
 
 
@@ -46,6 +48,7 @@ class Family:
     thickness_param: str | None = None  # material thickness along the hole axis (clamp length)
     hole_interfaces: tuple[str, ...] = ()
     planes: dict[str, tuple[str, float]] = field(default_factory=dict)  # name -> (axis sign, param or 0)
+    mechanism: Any = None  # mechanisms.Mechanism for the larger-assembly families
 
 
 HOLE_PATTERNS = ("none", "corners", "bolt_circle", "match")  # match: holes follow the fasteners of a mated part
@@ -152,9 +155,11 @@ FAMILIES: dict[str, Family] = {
     "plate": Family("plate", "Rectangular plate", PLATE_PARAMS, "thickness_mm", ("holes",)),
     "flange": Family("flange", "Round flange", FLANGE_PARAMS, "thickness_mm", ("holes",)),
     "shaft": Family("shaft", "Plain cylindrical shaft", SHAFT_PARAMS),
-    "spacer": Family("spacer", "Tubular spacer", SPACER_PARAMS),
+    "spacer": Family("spacer", "Tubular spacer", SPACER_PARAMS, "length_mm", ("bore",)),
     "bracket": Family("bracket", "L bracket", BRACKET_PARAMS, "thickness_mm", ("base_holes", "upright_holes")),
 }
+for _name, _m in M.specs(ParamSpec).items():
+    FAMILIES[_name] = Family(_name, _m.title, _m.params, mechanism=_m)
 
 FAMILY_ALIASES = {
     "mounting_block": "block",
@@ -168,6 +173,22 @@ FAMILY_ALIASES = {
     "pin": "shaft",
     "rod": "shaft",
     "disc": "flange",
+    "nacelle": "casing",
+    "engine_casing": "casing",
+    "fan": "blade_disk",
+    "rotor": "blade_disk",
+    "compressor_stage": "blade_disk",
+    "turbine_stage": "blade_disk",
+    "cylinder_block": "engine_block",
+    "crank": "crankshaft",
+    "conrod": "connecting_rod",
+    "con_rod": "connecting_rod",
+    "cam": "camshaft",
+    "tire": "wheel",
+    "hub_motor": "motor",
+    "gimbal_yoke": "gimbal",
+    "leg": "five_bar_leg",
+    "five_bar": "five_bar_leg",
 }
 
 
@@ -189,6 +210,9 @@ def part_height(family: str, v: Values) -> float:
 def hole_frames(family: str, v: Values) -> dict[str, list[HoleFrame]]:
     """Hole entry frames per hole interface, in part-local coordinates."""
     frames: dict[str, list[HoleFrame]] = {}
+    if family == "spacer":
+        length = float(v["length_mm"])
+        return {"bore": [HoleFrame((0, 0, length), (0, 0, -1), length)]}
     pattern = v.get("hole_pattern")
     if pattern in (None, "none", "match"):
         return frames
@@ -224,43 +248,59 @@ def hole_count(family: str, v: Values) -> int:
         return 0
 
 
+def part_frames(family: str, v: Values) -> dict[str, tuple[str, list[M.Frame]]]:
+    """Interface frames (type, frames) in part-local coordinates; mates align these."""
+    fam = FAMILIES[family]
+    if fam.mechanism:
+        return fam.mechanism.frames(v)
+    out: dict[str, tuple[str, list[M.Frame]]] = {}
+    if family in ("block", "plate"):
+        h = part_height(family, v)
+        out.update(M.box_faces(float(v["length_mm"]), float(v["width_mm"]), 0, h))
+        out["axis"] = ("axis", [M.Frame((0, 0, 0), M.UP, M.PX)])
+        if v.get("center_bore_diameter_mm"):
+            out["bore"] = ("hole", [M.Frame((0, 0, h), M.UP, M.PX)])
+    elif family == "flange":
+        top = part_height(family, v) + float(v.get("hub_height_mm") or 0)
+        out["top"] = ("plane", [M.Frame((0, 0, top), M.UP, M.PX)])
+        out["bottom"] = ("plane", [M.Frame((0, 0, 0), M.DOWN, M.PX)])
+        out["axis"] = ("axis", [M.Frame((0, 0, 0), M.UP, M.PX)])
+        out["bore"] = ("hole", [M.Frame((0, 0, top), M.UP, M.PX)])
+    elif family in ("shaft", "spacer"):
+        length = float(v["length_mm"])
+        out["axis"] = ("axis", [M.Frame((0, 0, 0), M.UP, M.PX)])  # starts at the bottom face: offset = distance along the part
+        out["top"] = ("plane", [M.Frame((0, 0, length), M.UP, M.PX)])
+        out["bottom"] = ("plane", [M.Frame((0, 0, 0), M.DOWN, M.PX)])
+    elif family == "bracket":
+        out["bottom"] = ("plane", [M.Frame((float(v["base_length_mm"]) / 2, 0, 0), M.DOWN, M.PX)])
+        out["upright_face"] = ("face", [M.Frame((0, 0, float(v["height_mm"]) / 2), (-1, 0, 0), M.UP)])
+    for name, holes in hole_frames(family, v).items():
+        out[name] = ("hole", [M.Frame(h.pos, tuple(-c for c in h.dir), M.PX if abs(h.dir[2]) > 0.5 else M.UP) for h in holes])
+    return out
+
+
 def interfaces(family: str, v: Values) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
-    if family in ("block", "plate", "flange"):
-        top = part_height(family, v)
-        total = top + float(v.get("hub_height_mm") or 0)
-        out += [
-            {"name": "bottom", "type": "plane", "value": 0.0, "rule": "z = 0, normal -Z"},
-            {"name": "top", "type": "plane", "value": total, "rule": "normal +Z"},
-        ]
-        bore = v.get("bore_diameter_mm") or v.get("center_bore_diameter_mm")
-        if bore:
-            out.append({"name": "bore", "type": "hole", "value": float(bore), "rule": "center bore along Z"})
-    elif family in ("shaft", "spacer"):
-        out += [
-            {"name": "axis", "type": "axis", "value": [0, 0, 1], "rule": "along +Z from z = 0"},
-            {"name": "bottom", "type": "plane", "value": 0.0},
-            {"name": "top", "type": "plane", "value": float(v.get("length_mm") or 0)},
-        ]
-        if family == "spacer":
-            out.append({"name": "bore", "type": "hole", "value": float(v.get("inner_diameter_mm") or 0)})
-    elif family == "bracket":
-        out += [
-            {"name": "bottom", "type": "plane", "value": 0.0},
-            {"name": "upright_face", "type": "face", "rule": "outer face of the upright, x = 0"},
-        ]
     for name in FAMILIES[family].hole_interfaces:
         frames = hole_frames(family, v).get(name) if all(v.get(p.name) is not None for p in FAMILIES[family].params if p.is_required(v)) else None
         if v.get("hole_pattern") == "match":
             out.append({"name": name, "type": "hole", "value": v.get("clearance_diameter_mm"), "rule": f"{v.get('hole_size')} holes located by the fasteners of the mated part"})
         elif frames:
-            size = v.get("clearance_diameter_mm") or v.get("tap_drill_diameter_mm")
-            rule = f"{len(frames)} x {v.get('hole_type')} for {v.get('hole_size')}"
+            size = v.get("clearance_diameter_mm") or v.get("tap_drill_diameter_mm") or v.get("inner_diameter_mm")
+            rule = f"{len(frames)} x {v.get('hole_type') or 'bore'}" + (f" for {v.get('hole_size')}" if v.get("hole_size") else "")
             out.append({"name": name, "type": "thread" if v.get("hole_type") == "tapped" else "hole", "value": float(size) if size else None, "rule": rule})
+    listed = {i["name"] for i in out}
+    for name, (typ, frames) in part_frames(family, v).items():
+        if name not in listed:
+            rule = f"{len(frames)} frames" if len(frames) > 1 else None
+            out.append({"name": name, "type": typ, **({"rule": rule} if rule else {})})
     return out
 
 
-def expected_bbox(family: str, v: Values) -> tuple[float, float, float]:
+def expected_bbox(family: str, v: Values) -> tuple[float | None, float | None, float | None]:
+    """Expected size along local X, Y, Z; None means the axis is not checked."""
+    if FAMILIES[family].mechanism:
+        return FAMILIES[family].mechanism.bbox(v)
     if family == "block":
         return float(v["length_mm"]), float(v["width_mm"]), float(v["height_mm"])
     if family == "plate":
@@ -281,6 +321,8 @@ def expected_bbox(family: str, v: Values) -> tuple[float, float, float]:
 
 def generate(family: str, v: Values):
     """Build the part solid in local coordinates with build123d."""
+    if FAMILIES[family].mechanism:
+        return FAMILIES[family].mechanism.gen(v)
     from build123d import Align, Box, Cylinder, Location, Rot, chamfer
 
     def through_holes(body, frames: list[HoleFrame]):
@@ -338,6 +380,16 @@ def generate(family: str, v: Values):
     raise KeyError(family)
 
 
+BASE_INTERFACES = {
+    "block": "top, bottom, front/back (+-X), left/right (+-Y) faces with outward normals; axis (bottom centre, +Z); holes",
+    "plate": "top, bottom, front/back (+-X), left/right (+-Y) faces with outward normals; axis (bottom centre, +Z); holes",
+    "flange": "top, bottom, axis (bottom centre, +Z), bore, holes",
+    "shaft": "axis (starts at the bottom end, +Z along the shaft; offset = distance along it), top, bottom",
+    "spacer": "axis (starts at the bottom end), bore (screws seat on the top), top, bottom",
+    "bracket": "bottom (base underside), upright_face, base_holes, upright_holes",
+}
+
+
 def catalog() -> list[dict[str, Any]]:
     """Family schemas for the lookup tool."""
     return [
@@ -345,6 +397,7 @@ def catalog() -> list[dict[str, Any]]:
             "family": f.name,
             "title": f.title,
             "hole_interfaces": list(f.hole_interfaces),
+            "interfaces": f.mechanism.describe if f.mechanism else BASE_INTERFACES.get(f.name, ""),
             "params": [
                 {
                     "name": p.name,

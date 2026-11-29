@@ -16,7 +16,6 @@ from build123d import (
     Compound,
     Cylinder,
     Location,
-    Plane,
     Vector,
     export_gltf,
     export_step,
@@ -25,21 +24,11 @@ from build123d import (
 
 from . import standards as S
 from .analysis import analyze
-from .families import FAMILIES, expected_bbox, generate, hole_frames, part_height
+from .families import FAMILIES, expected_bbox, generate, part_height
+from .placement import Placed, place
 
 DATA_DIR = Path(os.environ.get("FORGESPEC_GEOMETRY_DATA", Path(__file__).resolve().parent.parent / ".data"))
 INTERFERENCE_TOL_MM3 = 0.01
-LAYOUT_GAP_MM = 20.0
-
-
-@dataclass
-class Placed:
-    node: str  # GLB node name: "<instanceId>" or "<instanceId>#<n>"
-    instance_id: str
-    part_id: str
-    copy: int
-    loc: Location
-    shape: Any = None
 
 
 @dataclass
@@ -142,148 +131,6 @@ def step_name(part: dict[str, Any]) -> str:
         return part_label(part)
     name = part["name"] if part["name"].isascii() else part["id"]
     return f"{name} ({part['family']})"
-
-
-def _vec(t) -> Vector:
-    return Vector(*t)
-
-
-def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed], list[str]]:
-    """Locate every instance copy from the mates; unconnected copies are laid out along +X."""
-    parts = {p["id"]: p for p in design["parts"]}
-    instances = design["assembly"]["instances"]
-    inst = {i["id"]: i for i in instances}
-    locs: dict[tuple[str, int], Location] = {}
-    notes: list[str] = []
-
-    def node(iid: str, k: int) -> str:
-        return iid if inst[iid]["qty"] == 1 else f"{iid}#{k + 1}"
-
-    root = next((i for i in instances if parts[i["partId"]]["kind"] == "custom"), instances[0])
-    locs[(root["id"], 0)] = Location()
-
-    def kind_of(iid: str) -> str | None:
-        p = parts[inst[iid]["partId"]]
-        if p["kind"] != "standard":
-            return None
-        return S.table()["standards"][p["standard"]["standard"]]["kind"]
-
-    def z_extent(pid: str) -> tuple[float, float]:
-        bb = shapes[pid].bounding_box()
-        return bb.min.Z, bb.max.Z
-
-    progress = True
-    while progress:
-        progress = False
-        for mate in design["assembly"]["mates"]:
-            a, b = mate["a"], mate["b"]
-            if mate["type"] == "fastened":
-                fast, hole = (a, b) if kind_of(a["instanceId"]) else (b, a)
-                f_iid, h_iid = fast["instanceId"], hole["instanceId"]
-                hp = parts[inst[h_iid]["partId"]]
-                if hp["kind"] != "custom" or (f_iid, 0) in locs:
-                    continue
-                if not any((h_iid, k) in locs for k in range(inst[h_iid]["qty"])):
-                    continue
-                hv = _values(hp)
-                frames = hole_frames(hp["family"], hv).get(hole["interface"], [])
-                if not frames:
-                    continue
-                fkind = kind_of(f_iid)
-                if fkind in ("nut", "washer"):
-                    continue  # placed on the axis of the screw that shares the hole, below
-                for k in range(inst[f_iid]["qty"]):
-                    hk = min(k // len(frames), inst[h_iid]["qty"] - 1)
-                    base = locs.get((h_iid, hk))
-                    if base is None:
-                        continue
-                    fr = frames[k % len(frames)]
-                    entry, d = _vec(fr.pos), _vec(fr.dir)
-                    drop = float(hv.get("counterbore_depth_mm") or 0) if hv.get("hole_type") == "counterbore" and fr.dir == (0, 0, -1) else 0.0
-                    locs[(f_iid, k)] = base * Location(Plane(origin=entry + d * drop, z_dir=-d))
-                progress = True
-            else:
-                ends = [(a, (a["instanceId"], 0) in locs), (b, (b["instanceId"], 0) in locs)]
-                if ends[0][1] == ends[1][1]:
-                    continue
-                placed_end = ends[0][0] if ends[0][1] else ends[1][0]
-                free_end = ends[1][0] if ends[0][1] else ends[0][0]
-                p_pid = inst[placed_end["instanceId"]]["partId"]
-                u_pid = inst[free_end["instanceId"]]["partId"]
-                base = locs[(placed_end["instanceId"], 0)]
-                pz0, pz1 = z_extent(p_pid)
-                uz0, uz1 = z_extent(u_pid)
-                if mate["type"] == "coaxial":
-                    offset = Vector(0, 0, (pz0 + pz1) / 2 - (uz0 + uz1) / 2)
-                    pp = parts[p_pid]
-                    if pp["kind"] == "custom" and placed_end["interface"].endswith("holes"):
-                        frames = hole_frames(pp["family"], _values(pp)).get(placed_end["interface"], [])
-                        if frames:
-                            offset += Vector(frames[0].pos[0], frames[0].pos[1], 0)
-                    locs[(free_end["instanceId"], 0)] = base * Location(offset)
-                else:
-                    p_plane = pz1 if placed_end["interface"] != "bottom" else pz0
-                    u_plane = uz0 if p_plane == pz1 else uz1
-                    locs[(free_end["instanceId"], 0)] = base * Location((0, 0, p_plane - u_plane))
-                progress = True
-
-    _place_nuts(design, parts, inst, locs, kind_of)
-
-    placed: list[Placed] = []
-    cursor = None
-    for i in instances:
-        for k in range(i["qty"]):
-            if (i["id"], k) not in locs:
-                continue
-            placed.append(Placed(node(i["id"], k), i["id"], i["partId"], k, locs[(i["id"], k)]))
-    if placed:
-        cursor = max(shapes[p.part_id].moved(p.loc).bounding_box().max.X for p in placed)
-    for i in instances:
-        for k in range(i["qty"]):
-            if (i["id"], k) in locs:
-                continue
-            bb = shapes[i["partId"]].bounding_box()
-            x = (cursor if cursor is not None else bb.min.X) + LAYOUT_GAP_MM - bb.min.X
-            loc = Location((x, 0, 0))
-            cursor = x + bb.max.X
-            placed.append(Placed(node(i["id"], k), i["id"], i["partId"], k, loc))
-            notes.append(f"{node(i['id'], k)} has no locating mate; laid out along +X")
-    for p in placed:
-        p.shape = shapes[p.part_id].moved(p.loc)
-    placed.sort(key=lambda p: [x["id"] for x in instances].index(p.instance_id) * 1000 + p.copy)
-    return placed, notes
-
-
-def _place_nuts(design, parts, inst, locs, kind_of) -> None:
-    """Washers then a nut go on each screw's axis, below the clamped stack (through-bolt joints)."""
-    mates = [m for m in design["assembly"]["mates"] if m["type"] == "fastened"]
-
-    def holes_of(iid: str) -> set[str]:
-        out = set()
-        for m in mates:
-            for end, other in ((m["a"], m["b"]), (m["b"], m["a"])):
-                if end["instanceId"] == iid and parts[inst[other["instanceId"]]["partId"]]["kind"] == "custom":
-                    out.add(other["instanceId"])
-        return out
-
-    screws = [iid for iid in inst if kind_of(iid) == "screw" and (iid, 0) in locs]
-    for kind in ("washer", "nut"):
-        for iid in inst:
-            if kind_of(iid) != kind or (iid, 0) in locs:
-                continue
-            screw = next((s for s in screws if holes_of(s) & holes_of(iid)), None)
-            if not screw:
-                continue
-            sv = _values(parts[inst[screw]["partId"]])
-            offset = float(sv.get("clamp_length_mm") or 0)
-            for w in inst:
-                if kind == "nut" and kind_of(w) == "washer" and holes_of(w) & holes_of(iid):
-                    offset += float(_values(parts[inst[w]["partId"]]).get("thickness_mm") or 0)
-            for k in range(inst[iid]["qty"]):
-                base = locs.get((screw, k))
-                if base is not None:
-                    # screw local -Z runs down the shank; flip so the nut/washer stacks along it
-                    locs[(iid, k)] = base * Location((0, 0, -offset)) * Location((0, 0, 0), (1, 0, 0), 180)
 
 
 def _cut_match_holes(design, shapes, placed) -> None:
