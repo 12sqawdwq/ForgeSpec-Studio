@@ -170,7 +170,11 @@ def build(design_in: dict[str, Any], job_id: str | None = None) -> dict[str, Any
     result = analyze(design_in)
     if not result["ready"]:
         return {"ok": False, "gaps": [g for g in result["gaps"] if g["required"]], "errors": result["errors"]}
-    design = result["design"]
+    design = result.get("flat") or result["design"]
+    groups = result.get("groups") or {}
+    for i in design["assembly"]["instances"]:
+        if groups.get(i["id"]):
+            i["group"] = groups[i["id"]]
     job_id = job_id or uuid.uuid4().hex[:12]
     shapes: dict[str, Any] = {}
     for part in design["parts"]:
@@ -205,7 +209,7 @@ def build(design_in: dict[str, Any], job_id: str | None = None) -> dict[str, Any
     (job.dir / "design.json").write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
     JOBS[job_id] = job
     report = _report(job, checks=None)
-    return {"ok": True, "jobId": job_id, "bboxMm": job.bbox, "files": _files(), "bom": report["bom"], "notes": notes, "design": design}
+    return {"ok": True, "jobId": job_id, "bboxMm": job.bbox, "files": _files(), "bom": report["bom"], "notes": notes, "design": result["design"]}
 
 
 def _files() -> dict[str, str]:
@@ -221,6 +225,10 @@ def bom(design: dict[str, Any]) -> list[dict[str, Any]]:
                                         "designation": part_label(p), "material": p.get("material"), "qty": 0, "instances": []})
         row["qty"] += i["qty"]
         row["instances"].append(i["id"])
+        if i.get("group"):
+            row.setdefault("groups", [])
+            if i["group"] not in row["groups"]:
+                row["groups"].append(i["group"])
     return list(rows.values())
 
 

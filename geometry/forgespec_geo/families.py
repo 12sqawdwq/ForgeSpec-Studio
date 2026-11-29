@@ -38,6 +38,7 @@ class HoleFrame:
     pos: tuple[float, float, float]
     dir: tuple[float, float, float]
     depth: float
+    seat: float = 0.0  # where a screw head seats, measured from the entry along dir (mechanism counterbores)
 
 
 @dataclass
@@ -159,7 +160,7 @@ FAMILIES: dict[str, Family] = {
     "bracket": Family("bracket", "L bracket", BRACKET_PARAMS, "thickness_mm", ("base_holes", "upright_holes")),
 }
 for _name, _m in M.specs(ParamSpec).items():
-    FAMILIES[_name] = Family(_name, _m.title, _m.params, mechanism=_m)
+    FAMILIES[_name] = Family(_name, _m.title, _m.params, hole_interfaces=_m.hole_names, mechanism=_m)
 
 FAMILY_ALIASES = {
     "mounting_block": "block",
@@ -210,6 +211,9 @@ def part_height(family: str, v: Values) -> float:
 def hole_frames(family: str, v: Values) -> dict[str, list[HoleFrame]]:
     """Hole entry frames per hole interface, in part-local coordinates."""
     frames: dict[str, list[HoleFrame]] = {}
+    sets = hole_sets(family, v)
+    if sets:
+        return {n: [HoleFrame(p, d, h.depth, h.seat) for p, d in h.pts] for n, h in sets.items()}
     if family == "spacer":
         length = float(v["length_mm"])
         return {"bore": [HoleFrame((0, 0, length), (0, 0, -1), length)]}
@@ -239,6 +243,17 @@ def hole_frames(family: str, v: Values) -> dict[str, list[HoleFrame]]:
         frames["base_holes"] = [HoleFrame((bx, y, t), (0, 0, -1), t) for y in ys]
         frames["upright_holes"] = [HoleFrame((t, y, uz), (-1, 0, 0), t) for y in ys]
     return frames
+
+
+def hole_sets(family: str | None, v: Values) -> dict[str, Any]:
+    """Typed bolt holes of a mechanism family (engine.HoleSet: size, clearance/counterbore/tapped, depth)."""
+    fam = FAMILIES.get(family or "")
+    if not fam or not fam.mechanism or not fam.mechanism.holes:
+        return {}
+    try:
+        return fam.mechanism.holes(v)
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return {}
 
 
 def hole_count(family: str, v: Values) -> int:
@@ -281,7 +296,12 @@ def part_frames(family: str, v: Values) -> dict[str, tuple[str, list[M.Frame]]]:
 
 def interfaces(family: str, v: Values) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
-    for name in FAMILIES[family].hole_interfaces:
+    for name, h in hole_sets(family, v).items():
+        from . import standards as S
+
+        out.append({"name": name, "type": "thread" if h.type == "tapped" else "hole", "value": S.clearance_hole(h.size) if h.type != "tapped" else None,
+                    "rule": f"{len(h.pts)} x {h.type} {h.size}"})
+    for name in () if hole_sets(family, v) else FAMILIES[family].hole_interfaces:
         frames = hole_frames(family, v).get(name) if all(v.get(p.name) is not None for p in FAMILIES[family].params if p.is_required(v)) else None
         if v.get("hole_pattern") == "match":
             out.append({"name": name, "type": "hole", "value": v.get("clearance_diameter_mm"), "rule": f"{v.get('hole_size')} holes located by the fasteners of the mated part"})

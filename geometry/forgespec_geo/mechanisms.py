@@ -125,116 +125,6 @@ def _cyl_positions(n: int, spacing: float) -> list[float]:
     return [(i - (n - 1) / 2) * spacing for i in range(n)]
 
 
-def _block_dims(v: Values) -> tuple[int, float, float, float, float]:
-    n = int(v["cylinders"])
-    bore = float(v["bore_diameter_mm"])
-    spacing = float(v["bore_spacing_mm"])
-    end = val(v, "end_wall_mm", 0.4 * bore)
-    return n, bore, spacing, n * spacing + 2 * end - (spacing - bore), end
-
-
-def engine_block_frames(v: Values):
-    n, bore, spacing, length, _ = _block_dims(v)
-    deck = float(v["deck_height_mm"])
-    width = float(v["width_mm"])
-    out = box_faces(length, width, 0, deck)
-    out["bores"] = ("hole", [Frame((x, 0, deck), UP, PX) for x in _cyl_positions(n, spacing)])
-    out["crank_axis"] = ("axis", [Frame((0, 0, 0), (1, 0, 0), UP)])
-    out["cam_axis"] = ("axis", [Frame((0, 0, deck + val(v, "cam_height_mm", 0.5 * bore)), (1, 0, 0), UP)])
-    return out
-
-
-def engine_block_gen(v: Values):
-    from build123d import Align, Box, Cylinder, Location
-
-    n, bore, spacing, length, _ = _block_dims(v)
-    deck = float(v["deck_height_mm"])
-    width = float(v["width_mm"])
-    body = Box(length, width, deck, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    for x in _cyl_positions(n, spacing):
-        body -= Location((x, 0, 0)) * Cylinder(bore / 2, deck, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    trench = val(v, "crankcase_radius_mm", 0.95 * bore)
-    body -= Location((0, 0, 0), (0, 90, 0)) * Cylinder(trench, length + 2)
-    xs = _cyl_positions(n, spacing)
-    # Recessed side panels leave a rib at every main bulkhead.
-    depth = min(4.0, 0.04 * width)
-    for x in xs:
-        for side in (-1, 1):
-            body -= Location((x, side * width / 2, 0.6 * deck)) * Box(0.72 * spacing, 2 * depth, 0.5 * deck)
-    # Head bolt holes: four per cylinder, shared between neighbours.
-    hy = bore / 2 + 0.12 * bore
-    for x in sorted({round(x0 + d, 6) for x0 in xs for d in (-spacing / 2, spacing / 2)}):
-        for y in (-hy, hy):
-            body -= Location((x, y, deck)) * Cylinder(0.07 * bore, 0.5 * deck)
-    # Cam bearing towers between cylinders, with a saddle for the camshaft.
-    cam_z = deck + val(v, "cam_height_mm", 0.5 * bore)
-    for i in range(n + 1):
-        x = (i - n / 2) * spacing
-        body += Location((x, 0, deck)) * Box(0.2 * bore, bore, cam_z - deck, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    body -= Location((0, 0, cam_z), (0, 90, 0)) * Cylinder(0.35 * bore, length + 2)
-    return body
-
-
-def engine_block_bbox(v: Values):
-    _, bore, _, length, _ = _block_dims(v)
-    return length, float(v["width_mm"]), float(v["deck_height_mm"]) + val(v, "cam_height_mm", 0.5 * bore)
-
-
-def _crank(v: Values):
-    n = int(v["cylinders"])
-    spacing = float(v["cylinder_spacing_mm"])
-    throw = float(v["stroke_mm"]) / 2
-    phases = CRANK_PHASES.get(n, [360 * i / n for i in range(n)])
-    return n, spacing, throw, phases
-
-
-def crankshaft_frames(v: Values):
-    n, spacing, throw, phases = _crank(v)
-    pins = []
-    for z, phi in zip(_cyl_positions(n, spacing), phases):
-        a = math.radians(phi)
-        # Pin frames keep x = crank +X (radial "up" at phase 0) so mated rods all point the same way.
-        pins.append(Frame((throw * math.cos(a), throw * math.sin(a), z), UP, PX))
-    return {"axis": ("axis", [Frame((0, 0, 0), UP, PX)]), "crank_pins": ("axis", pins)}
-
-
-def crankshaft_gen(v: Values):
-    from build123d import Box, Cylinder, Location
-
-    n, spacing, throw, phases = _crank(v)
-    main_r = float(v["main_diameter_mm"]) / 2
-    pin_r = float(v["pin_diameter_mm"]) / 2
-    t = val(v, "web_thickness_mm", 0.15 * spacing)
-    pin_len = 0.4 * spacing
-    zs = _cyl_positions(n, spacing)
-    half = pin_len / 2 + t  # each throw (webs + pin) occupies z_i +- half; main journals fill the rest
-    cuts = [-n * spacing / 2] + [c for z in zs for c in (z - half, z + half)] + [n * spacing / 2]
-    body = None
-    for z0, z1 in zip(cuts[::2], cuts[1::2]):
-        if z1 - z0 > 1e-6:
-            seg = Location((0, 0, (z0 + z1) / 2)) * Cylinder(main_r, z1 - z0)
-            body = seg if body is None else body + seg
-    web_w = 2.6 * max(main_r, pin_r)
-    web_len = throw + pin_r + main_r
-    for z, phi in zip(_cyl_positions(n, spacing), phases):
-        a = math.radians(phi)
-        body += Location((throw * math.cos(a), throw * math.sin(a), z)) * Cylinder(pin_r, pin_len + 2 * t)
-        for side in (-1, 1):
-            zc = z + side * (pin_len / 2 + t / 2)
-            web = Location(((throw + pin_r - main_r) / 2, 0, 0)) * Box(web_len, web_w, t)
-            web = Location((0, 0, zc), (0, 0, phi)) * (web & Cylinder(throw + pin_r, t))  # arc rim: corners stay inside the swept circle
-            body += web
-            # Counterweight: a half disc on the side opposite the pin.
-            cw_r = throw + 0.5 * main_r
-            half = Cylinder(cw_r, t) & (Location((-cw_r / 2, 0, 0)) * Box(cw_r, 2 * cw_r, t))
-            body += Location((0, 0, zc), (0, 0, phi)) * half
-    return body
-
-
-def crankshaft_bbox(v: Values):
-    return None, None, int(v["cylinders"]) * float(v["cylinder_spacing_mm"])
-
-
 def piston_frames(v: Values):
     h = float(v["height_mm"])
     pin_z = val(v, "pin_height_mm", 0.4 * h)
@@ -509,11 +399,15 @@ class Mechanism:
     gen: Callable[[Values], Any]
     bbox: Callable[[Values], tuple]
     describe: str
+    holes: Callable[[Values], dict] | None = None  # name -> engine.HoleSet: bolt holes with thread size and type
+    hole_names: tuple[str, ...] = ()
 
 
 def specs(ParamSpec) -> dict[str, Mechanism]:
+    from . import engine
+
     P = ParamSpec
-    return {
+    return {**engine.specs(P, Mechanism), **{
         "casing": Mechanism("Revolved casing / nacelle", [
             P("length_mm", "长度", required=True), P("inlet_diameter_mm", "进口直径", required=True),
             P("outlet_diameter_mm", "出口直径", required=True), P("max_diameter_mm", "最大直径"), P("wall_mm", "壁厚", default=3)],
@@ -523,16 +417,6 @@ def specs(ParamSpec) -> dict[str, Mechanism]:
             P("blade_count", "叶片数", None, "int", required=True), P("axial_width_mm", "轴向宽度", required=True),
             P("blade_thickness_mm", "叶片厚度"), P("stagger_deg", "安装角", "deg", default=35), P("bore_diameter_mm", "中心孔直径")],
             blade_disk_frames, blade_disk_gen, blade_disk_bbox, "axis at mid-width; bore for the shaft"),
-        "engine_block": Mechanism("Inline engine block", [
-            P("cylinders", "缸数", None, "int", required=True), P("bore_diameter_mm", "缸径", required=True),
-            P("bore_spacing_mm", "缸心距", required=True), P("deck_height_mm", "缸体高度", required=True), P("width_mm", "宽度", required=True),
-            P("crankcase_radius_mm", "曲轴箱半径"), P("cam_height_mm", "凸轮轴高于缸顶")],
-            engine_block_frames, engine_block_gen, engine_block_bbox, "crank_axis (along +X at z=0), cam_axis, bores (one frame per cylinder), faces"),
-        "crankshaft": Mechanism("Crankshaft", [
-            P("cylinders", "缸数", None, "int", required=True), P("cylinder_spacing_mm", "缸心距", required=True),
-            P("stroke_mm", "行程", required=True), P("main_diameter_mm", "主轴颈直径", required=True),
-            P("pin_diameter_mm", "连杆轴颈直径", required=True), P("web_thickness_mm", "曲柄臂厚")],
-            crankshaft_frames, crankshaft_gen, crankshaft_bbox, "axis (centre), crank_pins (one frame per cylinder, x = crank up)"),
         "piston": Mechanism("Piston", [
             P("diameter_mm", "直径", required=True), P("height_mm", "高度", required=True), P("pin_diameter_mm", "活塞销直径", required=True),
             P("pin_height_mm", "销孔高度")],
@@ -562,4 +446,4 @@ def specs(ParamSpec) -> dict[str, Mechanism]:
             P("shin_length_mm", "小腿长", required=True), P("link_width_mm", "连杆宽", required=True),
             P("link_thickness_mm", "连杆厚", required=True), P("stance_height_mm", "站立高度")],
             five_bar_leg_frames, five_bar_leg_gen, five_bar_leg_bbox, "hip / mount (inner face at the hips: mate to a body left/right face), foot (outer face: mate a wheel hub_face or a motor mount)"),
-    }
+    }}

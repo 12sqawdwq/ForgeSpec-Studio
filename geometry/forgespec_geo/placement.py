@@ -15,7 +15,7 @@ from typing import Any
 from build123d import Location, Plane, Vector
 
 from . import standards as S
-from .families import hole_frames, part_frames
+from .families import hole_frames, hole_sets, part_frames
 from .mechanisms import DOWN, PX, UP, Frame
 
 HOLE_ALIASES = {"hole", "holes", "hole_pattern", "counterbore", "counterbores", "clearance_holes", "mounting_holes", "bolt_holes", "tapped_holes"}
@@ -132,7 +132,7 @@ def _screw_targets(part: dict[str, Any], iface: str) -> list[Frame] | None:
         return None
     out = []
     for h in holes:
-        drop = float(v.get("counterbore_depth_mm") or 0) if v.get("hole_type") == "counterbore" and h.dir == (0, 0, -1) else 0.0
+        drop = h.seat or (float(v.get("counterbore_depth_mm") or 0) if v.get("hole_type") == "counterbore" and h.dir == (0, 0, -1) else 0.0)
         origin = tuple(p + d * drop for p, d in zip(h.pos, h.dir))
         out.append(Frame(origin, tuple(-d for d in h.dir), PX if abs(h.dir[2]) > 0.5 else UP))
     return out
@@ -176,6 +176,8 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             if std_kind(u_part) in ("screw", "pin") and p_part["kind"] == "custom":
                 if values(p_part).get("hole_pattern") == "match":
                     continue  # match holes follow the screws; locate the screws from the other part
+                if _tapped(p_part, placed_end["interface"]) and _has_clearance_link(design, parts, inst, u_iid, p_iid):
+                    continue  # the head seats on the clearance part; the tapped part only receives the thread
                 targets_local = _screw_targets(p_part, placed_end["interface"])
             if targets_local is None:
                 targets_local = resolve_interface(p_part, placed_end["interface"])
@@ -215,6 +217,23 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
     order = [x["id"] for x in instances]
     placed.sort(key=lambda p: (order.index(p.instance_id), p.copy))
     return placed, notes
+
+
+def _tapped(part: dict[str, Any], iface: str) -> bool:
+    if part["kind"] != "custom":
+        return False
+    h = hole_sets(part["family"], values(part)).get(iface)
+    return h.type == "tapped" if h else values(part).get("hole_type") == "tapped"
+
+
+def _has_clearance_link(design, parts, inst, screw: str, other: str) -> bool:
+    for m in design["assembly"]["mates"]:
+        for end, far in ((m["a"], m["b"]), (m["b"], m["a"])):
+            if end["instanceId"] == screw and far["instanceId"] not in (other, screw) and far["instanceId"] in inst:
+                p = parts[inst[far["instanceId"]]["partId"]]
+                if p["kind"] == "custom" and not _tapped(p, far["interface"]):
+                    return True
+    return False
 
 
 def _screw_through_nut_mates(design, parts, inst) -> list[dict[str, Any]]:

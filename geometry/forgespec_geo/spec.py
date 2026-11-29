@@ -66,8 +66,26 @@ class Mate(_Model):
 
 class PartInstance(_Model):
     id: str
-    partId: str
+    partId: str = ""
+    assemblyId: str | None = None  # places a copy of a subassembly instead of a part
+    group: str | None = None  # subassembly path of a flattened instance (set by the service)
     qty: int = 1
+
+
+class Port(_Model):
+    """A subassembly interface: mates on the subassembly instance use the inner instance interface."""
+    name: str
+    instanceId: str
+    interface: str
+
+
+class Stack(_Model):
+    """Instances in order along a base axis; code places each on the previous one's top face."""
+    id: str
+    base: MateEnd
+    items: list[str] = Field(default_factory=list)
+    offset: float | None = None  # mm along the base axis to the first item's bottom face
+    gap: float | None = None  # mm between neighbours
 
 
 class Assembly(_Model):
@@ -75,11 +93,14 @@ class Assembly(_Model):
     name: str = "assembly"
     instances: list[PartInstance] = Field(default_factory=list)
     mates: list[Mate] = Field(default_factory=list)
+    stacks: list[Stack] = Field(default_factory=list)
+    ports: list[Port] = Field(default_factory=list)
 
 
 class DesignSpec(_Model):
     name: str = "design"
     assembly: Assembly = Field(default_factory=Assembly)
+    assemblies: list[Assembly] = Field(default_factory=list)  # subassembly definitions
     parts: list[PartDef] = Field(default_factory=list)
 
 

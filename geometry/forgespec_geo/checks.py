@@ -6,7 +6,7 @@ from itertools import combinations
 from typing import Any
 
 from . import standards as S
-from .families import FAMILIES, expected_bbox, hole_frames
+from .families import FAMILIES, expected_bbox, hole_frames, hole_sets
 
 INTERFERENCE_TOL_MM3 = 0.01
 
@@ -69,7 +69,8 @@ def run_checks(job) -> list[dict[str, Any]]:
             continue
         if hole[1]["kind"] == "custom":
             links.append((mate, fast, hole))
-            if _values(hole[1]).get("hole_type") == "tapped":
+            hs = hole_sets(hole[1]["family"], _values(hole[1])).get(hole[0]["interface"])
+            if (hs.type if hs else _values(hole[1]).get("hole_type")) == "tapped":
                 tapped_pairs.add(frozenset((fast[0]["instanceId"], hole[0]["instanceId"])))
     clashes = []
     for p, q in combinations(job.placed, 2):
@@ -100,6 +101,12 @@ def run_checks(job) -> list[dict[str, Any]]:
         d = fv.get("thread_d_mm")
         mid = mate["id"]
         problems = []
+        hs = hole_sets(hpart["family"], hv).get(hend["interface"])
+        if hs:
+            # typed mechanism holes: the drilled size and type come from the hole set
+            hv = {"hole_size": hs.size, "hole_type": hs.type, "clearance_diameter_mm": S.clearance_hole(hs.size) if hs.type != "tapped" else None}
+            if hs.type == "counterbore":
+                hv["counterbore_diameter_mm"], hv["counterbore_depth_mm"] = S.counterbore(hs.size) or (None, None)
         if hv.get("hole_size") and hv.get("hole_size") != size:
             problems.append(f"hole size {hv.get('hole_size')} != screw {size}")
         if hpart["family"] == "spacer" and float(hv.get("inner_diameter_mm") or 0) <= float(d or 0):
@@ -193,6 +200,10 @@ def _through_bolt_checks(design: dict[str, Any], parts: dict[str, Any], inst: di
             if iface not in FAMILIES[hp["family"]].hole_interfaces:
                 continue
             hv = _values(hp)
+            hs = hole_sets(hp["family"], hv).get(iface)
+            if hs:
+                clamp += 0.0 if hs.type == "tapped" else hs.depth - hs.seat
+                continue
             tp = FAMILIES[hp["family"]].thickness_param
             clamp += float(hv.get(tp) or 0) if tp else 0.0
             if hv.get("hole_type") == "counterbore":

@@ -16,7 +16,9 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
-from .families import FAMILIES, hole_frames, interfaces, resolve_family
+from .engine import INHERIT
+from .families import FAMILIES, hole_frames, hole_sets, interfaces, resolve_family
+from .flatten import flatten, is_hierarchical
 from .spec import DesignSpec, Gap, Param, PartDef, Question, QuestionOption, dump
 
 FASTENER_FAMILIES = {"socket_head_cap_screw", "hex_head_bolt"}
@@ -26,12 +28,12 @@ HOLE_ALIASES = {
 }
 STANDARD_INTERFACES = {
     "screw": [("axis", "axis"), ("head_seat", "plane"), ("thread", "thread")],
-    "nut": [("axis", "axis"), ("seat", "plane"), ("thread", "thread")],
+    "nut": [("axis", "axis"), ("seat", "plane"), ("thread", "thread"), ("top", "plane"), ("bottom", "plane")],
     "washer": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
     "pin": [("axis", "axis")],
-    "bearing": [("axis", "axis"), ("bore", "hole"), ("outer", "face")],
+    "bearing": [("axis", "axis"), ("bore", "hole"), ("outer", "face"), ("top", "plane"), ("bottom", "plane")],
     "key": [("top", "plane"), ("bottom", "plane")],
-    "retaining_ring": [("axis", "axis"), ("bore", "hole")],
+    "retaining_ring": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
 }
 FASTENER_IFACE_ALIASES = {"shank", "head", "seat", "head_seat", "thread", "axis", "bore", "body", "screw", "bolt"}
 MATERIAL_KEYWORDS = {
@@ -101,7 +103,8 @@ class Params:
     """Collects the normalized param list of one part."""
 
     def __init__(self, part: PartDef):
-        self.user = {p.name: p for p in part.params if p.source in ("user", "default") and p.value not in (None, "")}
+        self.user = {p.name: p for p in part.params if p.value not in (None, "")
+                     and (p.source in ("user", "default") or (p.source == "derived" and (p.rule or "").startswith(INHERITED)))}
         self.out: list[Param] = []
         self.values: dict[str, Any] = {}
 
@@ -131,22 +134,28 @@ def _material_class(material: str | None) -> str | None:
 
 
 def analyze(raw: dict[str, Any]) -> dict[str, Any]:
+    """Analyze a design; subassemblies are flattened first. The result's design keeps the
+    hierarchy; `flat` (only for hierarchical designs) is what build places and checks."""
     try:
         design = DesignSpec.model_validate(raw)
     except ValidationError as exc:
         return {"design": raw, "gaps": [], "questions": [], "errors": [_fmt_validation(exc)], "warnings": [], "ready": False}
 
-    ctx = Ctx(design=design, parts={}, inst_part={}, inst_qty={})
+    flat = flatten(design) if is_hierarchical(design) else None
+    ctx = Ctx(design=flat.design if flat else design, parts={}, inst_part={}, inst_qty={})
+    if flat:
+        ctx.errors.extend(flat.errors)
     _validate_structure(ctx)
     if not ctx.errors:
         _collect_links(ctx)
+        _inherit_params(ctx)
     if not ctx.errors:
-        for part in design.parts:
+        for part in ctx.design.parts:
             if part.kind == "custom":
                 _custom_part(ctx, part)
                 _limit_rules(ctx, part)
                 _default_param_assumptions(ctx, part)
-        for part in design.parts:
+        for part in ctx.design.parts:
             if part.kind == "standard":
                 _standard_part(ctx, part)
         _derive_companion_qty(ctx)
@@ -155,7 +164,12 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         _check_mates(ctx)
         _check_locating(ctx)
     ready = not ctx.errors and not any(g.required for g in ctx.gaps)
+    extra: dict[str, Any] = {}
+    if flat:
+        flat.write_back()
+        extra = {"flat": dump(flat.design), "groups": flat.group}
     return {
+        **extra,
         "design": dump(design),
         "gaps": [dump(g) for g in ctx.gaps],
         "questions": [dump(q) for q in ctx.questions],
@@ -244,6 +258,51 @@ def _collect_links(ctx: Ctx) -> None:
             iface = FAMILIES[fam].hole_interfaces[0] if FAMILIES[fam].hole_interfaces else iface
             h.interface = iface
         ctx.links.append(Link(mate.id, f.instanceId, ctx.inst_part[f.instanceId], h.instanceId, hole_part.id, iface))
+
+
+INHERITED = "inherited from"
+
+
+def _inherit_params(ctx: Ctx) -> None:
+    """Parts that bolt onto another part take its layout params (engine.INHERIT), so their holes
+    line up by construction. User values win; inherited values are re-derived on every analysis."""
+    partners: dict[str, set[str]] = {}
+    for m in ctx.design.assembly.mates:
+        pa, pb = ctx.inst_part[m.a.instanceId], ctx.inst_part[m.b.instanceId]
+        partners.setdefault(pa, set()).add(pb)
+        partners.setdefault(pb, set()).add(pa)
+    for _ in range(3):  # chains: block -> head -> camshaft / valve cover
+        for part in ctx.design.parts:
+            for src_fam, rules in INHERIT.get(ctx.families.get(part.id, ""), []):
+                src = next((ctx.parts[q] for q in sorted(partners.get(part.id, ())) if ctx.families.get(q) == src_fam), None)
+                if src is None:
+                    continue
+                sv = {p.name: p.value for p in src.params if p.value not in (None, "") and p.source != "missing"}
+                own = {p.name: p for p in part.params}
+                for name, rule in rules.items():
+                    given = own.get(name)
+                    if given is not None and given.value not in (None, "") and not (given.source == "derived" and (given.rule or "").startswith(INHERITED)):
+                        continue
+                    try:
+                        value = rule(sv)
+                    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+                        value = None
+                    if value is None:
+                        continue
+                    part.params = [p for p in part.params if p.name != name] + [
+                        Param(name=name, label=name, value=value, source="derived", rule=f"{INHERITED} {src.name} ({src.id})")]
+
+
+def _hole_info(ctx: Ctx, link: Link) -> dict[str, Any]:
+    """Hole size, type and clamp thickness of a link: typed mechanism holes, else the part's hole params."""
+    hv = ctx.values.get(link.hole_part, {})
+    hs = hole_sets(ctx.families.get(link.hole_part), hv).get(link.hole_iface)
+    if not hs:
+        fam = ctx.families.get(link.hole_part)
+        tp = FAMILIES[fam].thickness_param if fam else None
+        return {"hole_size": hv.get("hole_size"), "hole_type": hv.get("hole_type"), "hole_pattern": hv.get("hole_pattern"),
+                "thick": hv.get(tp) if tp else None, "cb_depth": hv.get("counterbore_depth_mm")}
+    return {"hole_size": hs.size, "hole_type": hs.type, "hole_pattern": "typed", "thick": hs.depth, "cb_depth": hs.seat}
 
 
 def _head_standard_for(ctx: Ctx, part_id: str) -> str | None:
@@ -642,7 +701,7 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
     tapped_material = None
     stack: list[Link] = []
     for link in links:
-        hv = ctx.values.get(link.hole_part, {})
+        hv = _hole_info(ctx, link)
         hole_size = hv.get("hole_size")
         if hole_size and hole_size != size:
             ctx.gap(link.hole_part, "hole_size", "conflict", f"螺钉 {size} 与 {ctx.parts[link.hole_part].name} 的孔规格 {hole_size} 不一致", True,
@@ -652,20 +711,18 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
         else:
             stack.append(link)
     # Head-side part: the first clamped part with its own hole pattern; "match" parts follow it.
-    own = [l for l in stack if ctx.values.get(l.hole_part, {}).get("hole_pattern") != "match"]
+    own = [l for l in stack if _hole_info(ctx, l).get("hole_pattern") != "match"]
     clamp_link = (own or stack or [None])[0]
     if clamp_link is not None:
         clamp = 0.0
         for link in stack:
-            hv = ctx.values.get(link.hole_part, {})
-            fam = ctx.families.get(link.hole_part)
-            thick = hv.get(FAMILIES[fam].thickness_param) if fam and FAMILIES[fam].thickness_param else None
-            if thick is None:
+            hi = _hole_info(ctx, link)
+            if hi["thick"] is None:
                 clamp = None
                 break
-            clamp += float(thick)
-            if link is clamp_link and hv.get("hole_type") == "counterbore":
-                clamp -= float(hv.get("counterbore_depth_mm") or 0)
+            clamp += float(hi["thick"])
+            if link is clamp_link and hi.get("hole_type") == "counterbore":
+                clamp -= float(hi.get("cb_depth") or 0)
         hv = ctx.values.get(clamp_link.hole_part, {})
         fam = ctx.families.get(clamp_link.hole_part)
         expected = len(hole_frames_safe(fam, hv).get(clamp_link.hole_iface, [])) * _inst_qty_of_part(ctx, clamp_link.hole_part) if fam else 0

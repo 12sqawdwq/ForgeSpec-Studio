@@ -228,9 +228,74 @@ def test_nut_chained_to_a_washer_ignores_model_offsets():
 
 
 def test_crankshaft_stays_inside_the_circle_swept_by_its_pins():
-    from forgespec_geo.mechanisms import crankshaft_gen
+    from forgespec_geo.engine import crankshaft_gen
 
     # S11 run: web corners reached r = 70.4 and hit a crankcase of radius 70
     crank = crankshaft_gen({"cylinders": 4, "cylinder_spacing_mm": 92, "stroke_mm": 80, "main_diameter_mm": 50,
                             "pin_diameter_mm": 45, "web_thickness_mm": 20})
     assert max((v.X ** 2 + v.Y ** 2) ** 0.5 for v in crank.vertices()) <= 40 + 22.5 + 1e-6
+
+
+def _node_positions(out):
+    report = json.loads((DATA_DIR / "jobs" / out["jobId"] / "report.json").read_text(encoding="utf-8"))
+    return {n["node"]: n["positionMm"] for n in report["nodes"]}
+
+
+def test_subassemblies_flatten_to_the_same_placement_as_the_flat_design():
+    flat = load("inline4")
+    flat_pos = _node_positions(build(flat))
+    d = copy.deepcopy(flat)
+    top = d["assembly"]
+    # crank train as a subassembly, its rod + piston pair as a nested qty-4 subassembly
+    d["assemblies"] = [
+        {"id": "piston_set", "name": "活塞连杆组", "instances": [{"id": "rod", "partId": "rod"}, {"id": "piston", "partId": "piston"}],
+         "mates": [{"id": "m", "a": {"instanceId": "rod", "interface": "small_end"}, "b": {"instanceId": "piston", "interface": "pin"}, "type": "revolute"}],
+         "ports": [{"name": "big_end", "instanceId": "rod", "interface": "big_end"}]},
+        {"id": "crank_train", "name": "曲柄连杆机构", "instances": [{"id": "crank", "partId": "crank"}, {"id": "sets", "assemblyId": "piston_set", "qty": 4}],
+         "mates": [{"id": "m", "a": {"instanceId": "crank", "interface": "crank_pins"}, "b": {"instanceId": "sets", "interface": "big_end"}, "type": "revolute"}],
+         "ports": [{"name": "main_axis", "instanceId": "crank", "interface": "axis"}]},
+    ]
+    top["instances"] = [{"id": "block", "partId": "block"}, {"id": "ct", "assemblyId": "crank_train"}, {"id": "cam", "partId": "cam"}]
+    top["mates"] = [
+        {"id": "m_crank", "a": {"instanceId": "block", "interface": "crank_axis"}, "b": {"instanceId": "ct", "interface": "main_axis"}, "type": "revolute"},
+        next(m for m in flat["assembly"]["mates"] if m["id"] == "m_cam"),
+    ]
+    r = analyze(d)
+    assert r["errors"] == [] and gaps(r) == []
+    assert r["design"]["assemblies"][1]["instances"][1]["qty"] == 4  # the hierarchy comes back, not the flat design
+    out = build(d)
+    assert out["ok"] and out["notes"] == []
+    pos = _node_positions(out)
+    renamed = {"block": "block", "crank": "ct/crank", "cam": "cam",
+               **{f"rods#{k}": f"ct/sets/rod#{k}" for k in range(1, 5)}, **{f"pistons#{k}": f"ct/sets/piston#{k}" for k in range(1, 5)}}
+    assert {renamed[k] for k in flat_pos} == set(pos)
+    for k, v in flat_pos.items():
+        assert pos[renamed[k]] == pytest.approx(v)
+    assert [c for c in check(out["jobId"]) if c["status"] != "pass"] == []
+    rods = next(row for row in json.loads((DATA_DIR / "jobs" / out["jobId"] / "report.json").read_text())["bom"] if row["partId"] == "rod")
+    assert rods["qty"] == 4 and rods["groups"] == ["ct/sets"]
+
+
+def test_subassembly_errors_name_the_missing_port_and_definition():
+    d = load("inline4")
+    d["assemblies"] = [{"id": "ct", "instances": [{"id": "crank", "partId": "crank"}], "ports": [{"name": "axis", "instanceId": "crank", "interface": "axis"}]}]
+    d["assembly"]["instances"] = [{"id": "block", "partId": "block"}, {"id": "ct", "assemblyId": "ct"}, {"id": "x", "assemblyId": "nope"}]
+    d["assembly"]["mates"] = [{"id": "m", "a": {"instanceId": "block", "interface": "crank_axis"}, "b": {"instanceId": "ct", "interface": "main"}, "type": "revolute"}]
+    errors = " | ".join(analyze(d)["errors"])
+    assert "no port 'main' (ports: axis)" in errors
+    assert "unknown subassembly 'nope'" in errors
+
+
+def test_stack_places_bearings_and_spacer_face_to_face_on_the_shaft():
+    parts = [custom("shaft", "shaft", diameter_mm=15, length_mm=120), std("brg", "ISO 15", "6002"),
+             custom("sp", "spacer", outer_diameter_mm=22, inner_diameter_mm=15.5, length_mm=15)]
+    d = design(parts, [("shaft", "shaft", 1), ("b1", "brg", 1), ("sp", "sp", 1), ("b2", "brg", 1)], [])
+    d["assembly"]["stacks"] = [{"id": "s", "base": {"instanceId": "shaft", "interface": "axis"}, "items": ["b1", "sp", "b2"], "offset": 30}]
+    r = analyze(d)
+    assert r["errors"] == [], r["errors"]
+    out = build(d)
+    assert out["ok"] and out["notes"] == [], out
+    z = {k: v[2] for k, v in _node_positions(out).items()}
+    assert z["sp"] - z["b1"] == pytest.approx(9)  # 6002 width
+    assert z["b2"] - z["sp"] == pytest.approx(15)
+    assert [c for c in check(out["jobId"]) if c["status"] == "fail"] == []
