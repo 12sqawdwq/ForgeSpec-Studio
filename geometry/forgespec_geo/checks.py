@@ -157,6 +157,10 @@ def run_checks(job) -> list[dict[str, Any]]:
                       + ", ".join(f"{r['designation']} x{r['qty']}" for r in rows)))
     for note in job.notes:
         out.append(_check(f"assembly:layout:{len(out)}", "assembly", "warn", note))
+    if not clashes:
+        from .kinematics import sweep
+
+        out += sweep(job)  # functional check: rotors turn a full revolution without collisions
     return out
 
 

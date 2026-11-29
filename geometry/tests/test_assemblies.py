@@ -4,6 +4,7 @@ import struct
 from pathlib import Path
 
 import pytest
+from build123d import Location
 
 from forgespec_geo.analysis import analyze
 from forgespec_geo.build import DATA_DIR, JOBS, build, check
@@ -302,3 +303,31 @@ def test_stack_places_bearings_and_spacer_face_to_face_on_the_shaft():
     assert z["sp"] - z["b1"] == pytest.approx(9)  # 6002 width
     assert z["b2"] - z["sp"] == pytest.approx(15)
     assert [c for c in check(out["jobId"]) if c["status"] == "fail"] == []
+
+
+def test_sweep_moves_pistons_by_slider_crank_and_catches_a_small_crankcase():
+    from forgespec_geo.build import load_job
+    from forgespec_geo.kinematics import _slider_crank, place
+
+    d = load("inline4")
+    job = load_job(build(d)["jobId"])
+    base = {(p.instance_id, p.copy): p.loc for p in job.placed}
+    # piston 1 starts at TDC (pin at r + l = 40 + 140 above the crank axis)
+    for angle, pin_z in ((90, (140 ** 2 - 40 ** 2) ** 0.5), (180, 140 - 40)):
+        turned = copy.deepcopy(job.design)
+        next(m for m in turned["assembly"]["mates"] if m["id"] == "m_crank")["angle"] = angle
+        moved = {(p.instance_id, p.copy): p.loc for p in place(turned, job.shapes)[0]}
+        _slider_crank(turned, base, moved)
+        p0, p1 = base[("pistons", 0)].position, moved[("pistons", 0)].position
+        assert p1.Z - p0.Z == pytest.approx(pin_z - 180, abs=1e-6)
+        assert (p1.X, p1.Y) == pytest.approx((p0.X, p0.Y), abs=1e-6)  # still on the bore axis
+        # the rod's small end stays on the piston pin (at 180° the rigid rod points the wrong way)
+        small = lambda loc: (loc * Location((140, 0, 0))).position  # noqa: E731
+        assert tuple(small(moved[("rods", 0)]) - small(base[("rods", 0)])) == pytest.approx(tuple(p1 - p0), abs=1e-6)
+
+    # a crankcase smaller than the rod big-end swing (40 + 0.85 x 46 + 5 = 84.1) passes the static check only
+    block = next(p for p in d["parts"] if p["id"] == "block")
+    block["params"].append({"name": "crankcase_radius_mm", "value": 76, "source": "user"})
+    checks = {c["id"]: c for c in check(build(d)["jobId"])}
+    assert checks["assembly:interference"]["status"] == "pass"
+    assert checks["kinematics:m_crank"]["status"] == "fail" and "rods" in checks["kinematics:m_crank"]["message"]

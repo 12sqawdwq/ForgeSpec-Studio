@@ -17,6 +17,7 @@ from pydantic import ValidationError
 
 from . import standards as S
 from .engine import INHERIT
+from .engine import layout as engine_layout
 from .families import FAMILIES, hole_frames, hole_sets, interfaces, resolve_family
 from .flatten import flatten, is_hierarchical
 from .spec import DesignSpec, Gap, Param, PartDef, Question, QuestionOption, dump
@@ -608,6 +609,14 @@ def _shape_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
         hub = float(v.get("hub_diameter_mm") or 0)
         if hub and not (float(v["bore_diameter_mm"]) < hub <= float(v["outer_diameter_mm"])):
             ctx.gap(part.id, "hub_diameter_mm", "conflict", "凸台直径需大于中心孔、不大于外径", True)
+    if fam == "engine_block" and v.get("main_caps", "yes") != "no" and all(v.get(k) for k in ("cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm")):
+        L = engine_layout(v)
+        need = max(abs(y) for _, y in L.pan_bolt_xy) + 0.85 * S.thread(L.pan_bolt)["d"] + 3
+        if float(v["width_mm"]) < 2 * need - 1e-6:
+            rec = S.fmt(S.round_up(2 * need, 10))
+            ctx.gap(part.id, "width_mm", "conflict",
+                    f"缸体宽 {S.fmt(float(v['width_mm']))} mm 放不下曲轴箱（半径 {S.fmt(L.trench_r)} mm，由行程和连杆大头决定）外侧的油底壳螺栓，至少需要 {S.fmt(round(2 * need, 1))} mm", True,
+                    ("缸体宽度改为多少？", "连杆大头回转半径决定曲轴箱大小，油底壳螺栓要落在它外侧", [(f"{rec} mm", rec, True)]))
     if fam == "shaft" and v.get("chamfer_mm") and v.get("diameter_mm"):
         if float(v["chamfer_mm"]) >= float(v["diameter_mm"]) / 4:
             ctx.gap(part.id, "chamfer_mm", "conflict", "倒角不能超过直径的 1/4", True)

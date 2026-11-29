@@ -110,7 +110,7 @@ def layout(v: Values) -> Layout:
     cd = _d(cap_bolt)
     cap_bolt_y = main_r + 0.9 * cd + 3
     pan_bolt = v.get("pan_bolt_size") or "M6"
-    rail_y = (trench_r + width / 2) / 2
+    rail_y = max((trench_r + width / 2) / 2, trench_r + 6 + 0.85 * _d(pan_bolt))  # the pan tub stays outside the crankcase swing
     pan_x = xs + [-(length / 2 - 12), length / 2 - 12]
     return Layout(
         n, bore, spacing, length, width, xs, bulkheads, val(v, "bulkhead_width_mm", 0.25 * spacing), main_r, trench_r,
@@ -422,7 +422,7 @@ def _pan(v: Values):
     flange_t = val(v, "flange_thickness_mm", 8)
     wall = val(v, "wall_mm", 4)
     head_r = 0.85 * _d(L.pan_bolt) + 1  # bolt head radius + 1 mm: the tub stays inside the bolt line
-    tub_half_y = min(abs(y) for _, y in L.pan_bolt_xy) - head_r
+    tub_half_y = max(min(abs(y) for _, y in L.pan_bolt_xy) - head_r, L.trench_r + wall)
     tub_half_x = L.length / 2 - 2  # bolts run along the side rails only, so the tub covers the end bulkheads
     return L, depth, flange_t, wall, tub_half_x, tub_half_y
 
@@ -553,7 +553,12 @@ INHERIT: dict[str, list[tuple[str, dict[str, Any]]]] = {
         "length_mm": lambda s: 2 * (layout(s).length / 2 - 16) if all(s.get(k) for k in ("cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm")) else None,
     })],
     "crankshaft": [("engine_block", {"cylinders": _copy("cylinders"), "cylinder_spacing_mm": _copy("bore_spacing_mm")})],
-    "engine_block": [("crankshaft", {"main_bearing_diameter_mm": lambda s: round(float(s["main_diameter_mm"]) + 0.5, 2) if s.get("main_diameter_mm") else None})],
+    "engine_block": [("crankshaft", {
+        "main_bearing_diameter_mm": lambda s: round(float(s["main_diameter_mm"]) + 0.5, 2) if s.get("main_diameter_mm") else None,
+        # the rod big end (about 1.7 x pin diameter across) swings at the crank throw: keep 5 mm clear
+        "crankcase_radius_mm": lambda s: round(float(s["stroke_mm"]) / 2 + 0.85 * (float(s["pin_diameter_mm"]) + 0.5) + 5, 1)
+        if s.get("stroke_mm") and s.get("pin_diameter_mm") else None,
+    })],
     "flywheel": [("crankshaft", {
         "bolt_size": lambda s: crank_flange_bolts(s)[0] if _crank_ready(s) else None,
         "bolt_count": lambda s: crank_flange_bolts(s)[1] if _crank_ready(s) else None,
