@@ -1099,6 +1099,8 @@ a {
   padding: 0 18px;
   height: 46px;
   border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--canvas) 82%, transparent);
+  backdrop-filter: blur(10px);
 }
 .stepper ol {
   list-style: none;
