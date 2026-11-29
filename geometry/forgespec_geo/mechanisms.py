@@ -221,7 +221,8 @@ def crankshaft_gen(v: Values):
         body += Location((throw * math.cos(a), throw * math.sin(a), z)) * Cylinder(pin_r, pin_len + 2 * t)
         for side in (-1, 1):
             zc = z + side * (pin_len / 2 + t / 2)
-            web = Location((0, 0, zc), (0, 0, phi)) * Location(((throw + pin_r - main_r) / 2, 0, 0)) * Box(web_len, web_w, t)
+            web = Location(((throw + pin_r - main_r) / 2, 0, 0)) * Box(web_len, web_w, t)
+            web = Location((0, 0, zc), (0, 0, phi)) * (web & Cylinder(throw + pin_r, t))  # arc rim: corners stay inside the swept circle
             body += web
             # Counterweight: a half disc on the side opposite the pin.
             cw_r = throw + 0.5 * main_r

@@ -225,3 +225,12 @@ def test_nut_chained_to_a_washer_ignores_model_offsets():
     assert out["ok"], out
     interference = next(c for c in check(out["jobId"]) if "interference" in c["id"])
     assert interference["status"] == "pass", interference["message"]
+
+
+def test_crankshaft_stays_inside_the_circle_swept_by_its_pins():
+    from forgespec_geo.mechanisms import crankshaft_gen
+
+    # S11 run: web corners reached r = 70.4 and hit a crankcase of radius 70
+    crank = crankshaft_gen({"cylinders": 4, "cylinder_spacing_mm": 92, "stroke_mm": 80, "main_diameter_mm": 50,
+                            "pin_diameter_mm": 45, "web_thickness_mm": 20})
+    assert max((v.X ** 2 + v.Y ** 2) ** 0.5 for v in crank.vertices()) <= 40 + 22.5 + 1e-6
