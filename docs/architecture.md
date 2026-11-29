@@ -2,9 +2,9 @@
 
 ForgeSpec Studio turns a CAD brief into a parametric assembly whose every dimension has a recorded source. A language model decomposes the brief and asks about missing information; deterministic Python code decides what is missing, builds the geometry and checks it.
 
-![Workbench after building the mounting-block case](images/forgespec-workbench.png)
+![Workbench after building a hub bearing unit](images/hub-bearing-unit-3d.png)
 
-A 38-second recording of the full loop is in [`media/forgespec-demo.mp4`](media/forgespec-demo.mp4).
+A 3-minute recording of the loop, two assemblies and their 2D drawings is in [`media/forgespec-showcase.mp4`](media/forgespec-showcase.mp4).
 
 ## Services
 
