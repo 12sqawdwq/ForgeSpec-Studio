@@ -43,7 +43,10 @@ export interface Mate {
   id: string;
   a: { instanceId: string; interface: string };
   b: { instanceId: string; interface: string };
-  type: "coaxial" | "coincident" | "fastened";
+  type: "coaxial" | "coincident" | "fastened" | "revolute" | "prismatic";
+  offset?: number; // mm along the shared axis (coaxial, revolute, prismatic, fastened) or along a's face normal (coincident); default 0
+  angle?: number; // deg, rotation of b about the shared axis / face normal; for revolute it is the joint's current position; default 0
+  limits?: [number, number]; // joint range: deg for revolute, mm for prismatic
 }
 
 export interface PartInstance {
@@ -140,3 +143,6 @@ export type SessionEvent =
 
 // GLB convention: each mesh node is named "<instanceId>" or "<instanceId>#<n>" for qty > 1,
 // so the viewer can map clicks to the assembly tree.
+// For qty > 1, n counts from 1, and "<instanceId>#<n>" is placed on the n-th frame of the target
+// interface of its locating mate (e.g. the n-th cylinder bore, the n-th wheel axle), wrapping
+// around when the interface has fewer frames than the instance has copies.
