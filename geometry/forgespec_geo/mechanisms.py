@@ -155,12 +155,29 @@ def engine_block_gen(v: Values):
         body -= Location((x, 0, 0)) * Cylinder(bore / 2, deck, align=(Align.CENTER, Align.CENTER, Align.MIN))
     trench = val(v, "crankcase_radius_mm", 0.95 * bore)
     body -= Location((0, 0, 0), (0, 90, 0)) * Cylinder(trench, length + 2)
+    xs = _cyl_positions(n, spacing)
+    # Recessed side panels leave a rib at every main bulkhead.
+    depth = min(4.0, 0.04 * width)
+    for x in xs:
+        for side in (-1, 1):
+            body -= Location((x, side * width / 2, 0.6 * deck)) * Box(0.72 * spacing, 2 * depth, 0.5 * deck)
+    # Head bolt holes: four per cylinder, shared between neighbours.
+    hy = bore / 2 + 0.12 * bore
+    for x in sorted({round(x0 + d, 6) for x0 in xs for d in (-spacing / 2, spacing / 2)}):
+        for y in (-hy, hy):
+            body -= Location((x, y, deck)) * Cylinder(0.07 * bore, 0.5 * deck)
+    # Cam bearing towers between cylinders, with a saddle for the camshaft.
+    cam_z = deck + val(v, "cam_height_mm", 0.5 * bore)
+    for i in range(n + 1):
+        x = (i - n / 2) * spacing
+        body += Location((x, 0, deck)) * Box(0.2 * bore, bore, cam_z - deck, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    body -= Location((0, 0, cam_z), (0, 90, 0)) * Cylinder(0.35 * bore, length + 2)
     return body
 
 
 def engine_block_bbox(v: Values):
-    _, _, _, length, _ = _block_dims(v)
-    return length, float(v["width_mm"]), float(v["deck_height_mm"])
+    _, bore, _, length, _ = _block_dims(v)
+    return length, float(v["width_mm"]), float(v["deck_height_mm"]) + val(v, "cam_height_mm", 0.5 * bore)
 
 
 def _crank(v: Values):
@@ -203,8 +220,13 @@ def crankshaft_gen(v: Values):
         a = math.radians(phi)
         body += Location((throw * math.cos(a), throw * math.sin(a), z)) * Cylinder(pin_r, pin_len + 2 * t)
         for side in (-1, 1):
-            web = Location((0, 0, z + side * (pin_len / 2 + t / 2)), (0, 0, phi)) * Location(((throw + pin_r - main_r) / 2, 0, 0)) * Box(web_len, web_w, t)
+            zc = z + side * (pin_len / 2 + t / 2)
+            web = Location((0, 0, zc), (0, 0, phi)) * Location(((throw + pin_r - main_r) / 2, 0, 0)) * Box(web_len, web_w, t)
             body += web
+            # Counterweight: a half disc on the side opposite the pin.
+            cw_r = throw + 0.5 * main_r
+            half = Cylinder(cw_r, t) & (Location((-cw_r / 2, 0, 0)) * Box(cw_r, 2 * cw_r, t))
+            body += Location((0, 0, zc), (0, 0, phi)) * half
     return body
 
 
@@ -235,6 +257,12 @@ def piston_gen(v: Values):
     crown = val(v, "crown_thickness_mm", 0.15 * h)
     body -= Cylinder(0.4 * d, h - crown, align=mn)
     body -= Location((0, 0, pin_z), (90, 0, 0)) * Cylinder(pin_d / 2, d + 2)
+    gw, gd = max(0.6, 0.025 * h), 0.03 * d
+    for k in range(3):
+        z = h - 0.1 * h - k * 0.07 * h
+        body -= Location((0, 0, z)) * (Cylinder(d / 2 + 1, gw) - Cylinder(d / 2 - gd, gw))
+    dish = min(0.4 * crown, 2.0)
+    body -= Location((0, 0, h - dish)) * Cylinder(0.32 * d, dish, align=mn)
     return body
 
 
@@ -263,6 +291,12 @@ def connecting_rod_gen(v: Values):
     body = Cylinder(bo / 2, t) + Location((c, 0, 0)) * Cylinder(so / 2, t)
     body += Location((c / 2, 0, 0)) * Box(c - bo / 2, 0.45 * so + 0.2 * bo, t)
     body -= Cylinder(big / 2, t) + Location((c, 0, 0)) * Cylinder(small / 2, t)
+    shank = c - bo / 2 - so / 2
+    if shank > 4:
+        pw, pd = 0.55 * (0.45 * so + 0.2 * bo), 0.3 * t
+        x0 = bo / 2 + 0.1 * shank
+        for side in (-1, 1):
+            body -= Location((x0 + 0.4 * shank, 0, side * (t / 2 - pd / 2))) * Box(0.8 * shank, pw, pd)
     return body
 
 
@@ -286,11 +320,19 @@ def camshaft_gen(v: Values):
     spacing = val(v, "lobe_spacing_mm", length / (n + 1))
     if n > 1:
         spacing = min(spacing, (length - width) / (n - 1))  # keep every lobe on the shaft
+    from build123d import Circle, extrude, make_hull
+
     body = Cylinder(d / 2, length)
-    for i, z in enumerate(_cyl_positions(n, spacing)):
-        a = 2 * math.pi * i * 0.381966  # spread lobe phases
-        body += Location((0, 0, z)) * Cylinder(0.6 * d, width)
-        body += Location((lift / 2 * math.cos(a), lift / 2 * math.sin(a), z)) * Cylinder(0.6 * d, width)
+    base = 0.6 * d
+    nose = max(0.35 * d, base - lift / 2)
+    lobe_face = make_hull(Circle(base).edges() + (Location((base + lift - nose, 0)) * Circle(nose)).edges())
+    lobe = Location((0, 0, -width / 2)) * extrude(lobe_face, width)
+    zs = _cyl_positions(n, spacing)
+    for i, z in enumerate(zs):
+        body += Location((0, 0, z), (0, 0, 360 * i * 0.381966)) * lobe  # spread lobe phases
+    # Journals between lobe pairs.
+    for a, b in zip(zs[1::2], zs[2::2]):
+        body += Location((0, 0, (a + b) / 2)) * Cylinder(0.55 * d, min(0.5 * d, b - a - width - 1))
     return body
 
 
