@@ -571,6 +571,18 @@ INHERIT: dict[str, list[tuple[str, dict[str, Any]]]] = {
 }
 
 
+# Typed hole interface -> the param that sets its thread size; a screw fastened to the interface sets it.
+BOLT_SIZE_PARAMS: dict[str, dict[str, str]] = {
+    "engine_block": {"head_bolt_holes": "head_bolt_size", "main_cap_holes": "main_cap_bolt_size", "pan_holes": "pan_bolt_size"},
+    "crankshaft": {"flywheel_holes": "flywheel_bolt_size"},
+    "cylinder_head": {"head_bolt_holes": "head_bolt_size", "cover_holes": "cover_bolt_size"},
+    "valve_cover": {"bolt_holes": "cover_bolt_size"},
+    "main_bearing_cap": {"bolt_holes": "main_cap_bolt_size"},
+    "oil_pan": {"bolt_holes": "pan_bolt_size"},
+    "flywheel": {"bolt_holes": "bolt_size"},
+}
+
+
 def _crank_ready(s: Values) -> bool:
     return all(s.get(k) for k in ("cylinders", "cylinder_spacing_mm", "stroke_mm", "main_diameter_mm"))
 
@@ -640,4 +652,4 @@ def specs(P, Mechanism) -> dict[str, Any]:
     }
 
 
-__all__ = ["HoleSet", "INHERIT", "layout", "specs"]
+__all__ = ["BOLT_SIZE_PARAMS", "HoleSet", "INHERIT", "layout", "specs"]

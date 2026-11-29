@@ -10,6 +10,7 @@ import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@ear
 import type { SessionState } from "../../contract/api.ts";
 import { parseStandardBrief } from "../src/fastpath.ts";
 import { GeometryClient } from "../src/geometry.ts";
+import { MAX_TOOL_CALLS } from "../src/loop.ts";
 import { createApp } from "../src/server.ts";
 import { Store } from "../src/store.ts";
 
@@ -293,4 +294,17 @@ test("mappings are keyed by gap id when params repeat across parts, and a single
   const ask = (value: object) => ({ questions: [{ gapIds: ["a:diameter_mm:missing", "b:diameter_mm:missing"], text: "两根轴径？", options: [{ label: "x", value: JSON.stringify(value), recommended: true }] }] });
   assert.match(s.gate("ask_user", ask({ diameter_mm: 10 }))?.reason ?? "", /keyed by gap id/);
   assert.equal(s.gate("ask_user", ask({ "a:diameter_mm:missing": 10, "b.diameter_mm": 12 })), undefined);
+});
+
+test("a model that loops on set_params runs out of tool budget and code asks the suggested questions", async () => {
+  const { app, idle, faux } = setup("budget.db");
+  const spin = call("set_params", { changes: [{ partId: "block", name: "height_mm", value: 20 }] });
+  faux.setResponses([call("decompose", BLOCK_DECOMPOSITION), ...Array.from({ length: MAX_TOOL_CALLS + 5 }, () => spin)]);
+  const created = (await (await app.request("/api/sessions", json({ prompt: "安装块" }))).json()) as SessionState;
+  await idle();
+  const s = (await (await app.request(`/api/sessions/${created.id}`)).json()) as SessionState;
+  assert.ok(faux.state.callCount <= MAX_TOOL_CALLS + 1, `model called ${faux.state.callCount} times`);
+  assert.ok(s.transcript.some((t) => /tool budget of \d+ calls used up/.test(t.text)));
+  assert.equal(s.phase, "clarify");
+  assert.deepEqual(s.questions.map((q) => q.gapIds[0]).sort(), GAPS);
 });

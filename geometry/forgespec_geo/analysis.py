@@ -16,9 +16,9 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
-from .engine import INHERIT
+from .engine import BOLT_SIZE_PARAMS, INHERIT
 from .engine import layout as engine_layout
-from .families import FAMILIES, hole_frames, hole_sets, interfaces, resolve_family
+from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
 from .flatten import flatten, is_hierarchical
 from .spec import DesignSpec, Gap, Param, PartDef, Question, QuestionOption, dump
 
@@ -156,6 +156,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
                 _custom_part(ctx, part)
                 _limit_rules(ctx, part)
                 _default_param_assumptions(ctx, part)
+        _fill_positions(ctx)
         for part in ctx.design.parts:
             if part.kind == "standard":
                 _standard_part(ctx, part)
@@ -267,6 +268,20 @@ INHERITED = "inherited from"
 def _inherit_params(ctx: Ctx) -> None:
     """Parts that bolt onto another part take its layout params (engine.INHERIT), so their holes
     line up by construction. User values win; inherited values are re-derived on every analysis."""
+    def overridable(part: PartDef, name: str) -> bool:
+        given = next((p for p in part.params if p.name == name), None)
+        return given is None or given.value in (None, "") or (given.source == "derived" and (given.rule or "").startswith(INHERITED))
+
+    # Bolt holes take the thread size of the screws the model fastened to them, so the size lives in one place.
+    for link in ctx.links:
+        screw = ctx.parts[link.fastener_part]
+        name = BOLT_SIZE_PARAMS.get(ctx.families.get(link.hole_part, ""), {}).get(link.hole_iface)
+        if name and _std_kind(screw) == "screw" and overridable(ctx.parts[link.hole_part], name):
+            size = _answered_size(screw) or S.parse_designation(screw.standard.designation)[0]
+            if S.thread(size):
+                hole = ctx.parts[link.hole_part]
+                hole.params = [p for p in hole.params if p.name != name] + [
+                    Param(name=name, label=name, value=size, source="derived", rule=f"{INHERITED} {screw.name} ({screw.id})")]
     partners: dict[str, set[str]] = {}
     for m in ctx.design.assembly.mates:
         pa, pb = ctx.inst_part[m.a.instanceId], ctx.inst_part[m.b.instanceId]
@@ -279,10 +294,8 @@ def _inherit_params(ctx: Ctx) -> None:
                 if src is None:
                     continue
                 sv = {p.name: p.value for p in src.params if p.value not in (None, "") and p.source != "missing"}
-                own = {p.name: p for p in part.params}
                 for name, rule in rules.items():
-                    given = own.get(name)
-                    if given is not None and given.value not in (None, "") and not (given.source == "derived" and (given.rule or "").startswith(INHERITED)):
+                    if not overridable(part, name):
                         continue
                     try:
                         value = rule(sv)
@@ -292,6 +305,31 @@ def _inherit_params(ctx: Ctx) -> None:
                         continue
                     part.params = [p for p in part.params if p.name != name] + [
                         Param(name=name, label=name, value=value, source="derived", rule=f"{INHERITED} {src.name} ({src.id})")]
+
+
+def _fill_positions(ctx: Ctx) -> None:
+    """A custom part mated to an interface with several positions (main bearing saddles, crank
+    pins, cam axes) gets one copy per position, so fastener counts derived from it come out right."""
+    def frames(iid: str, iface: str) -> int:
+        part = ctx.parts[ctx.inst_part[iid]]
+        if part.kind != "custom" or part.id not in ctx.families:
+            return 0
+        try:
+            return len(part_frames(ctx.families[part.id], ctx.values.get(part.id, {})).get(iface, ("", []))[1])
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            return 0
+
+    for m in ctx.design.assembly.mates:
+        if m.type == "fastened":
+            continue
+        na, nb = frames(m.a.instanceId, m.a.interface), frames(m.b.instanceId, m.b.interface)
+        for target, free, n in ((m.a, m.b, na), (m.b, m.a, nb)):
+            other = nb if target is m.a else na
+            if n > 1 and other == 1:
+                need = n * ctx.inst_qty[target.instanceId]
+                if ctx.inst_qty[free.instanceId] < need:
+                    ctx.warnings.append(f"instance '{free.instanceId}': qty {ctx.inst_qty[free.instanceId]} raised to {need}, one per position of {target.instanceId}.{target.interface}")
+                    _set_qty(ctx, free.instanceId, need)
 
 
 def _hole_info(ctx: Ctx, link: Link) -> dict[str, Any]:
@@ -638,6 +676,13 @@ def _std_param_name(key: str) -> str:
     return "thread_d_mm" if key == "d" else f"{key}_mm"
 
 
+def _answered_size(part: PartDef) -> str | None:
+    """A size set as a param by the user or model (e.g. answering "use a bigger screw"); it replaces
+    the designation's size. Sizes the analysis wrote back carry a rule and do not count."""
+    p = next((p for p in part.params if p.name == "size" and p.source == "user" and not p.rule and p.value not in (None, "")), None)
+    return S.parse_designation(str(p.value))[0] if p else None
+
+
 def _standard_part(ctx: Ctx, part: PartDef) -> None:
     ref = part.standard
     std = ref.standard
@@ -645,6 +690,9 @@ def _standard_part(ctx: Ctx, part: PartDef) -> None:
     kind = entry["kind"]
     pb = Params(part)
     size, des_len = S.parse_designation(ref.designation)
+    if _answered_size(part) not in (None, size):
+        size, des_len = _answered_size(part), None
+        ref.designation = size
     if any(p.name == "length_mm" and p.source in ("derived", "missing") for p in part.params):
         des_len = None  # the length in the designation was written by an earlier analysis, not the user
     row = S.size_entry(std, size)
@@ -828,8 +876,8 @@ def _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clam
     length = S.pick_length(std, size, need)
     if length is None:
         pb.put("length_mm", "公称长度", None, "missing", required=True)
-        ctx.gap(part.id, "length_mm", "conflict", f"{std} {size} 没有不小于 {S.fmt(need)} mm 的标准长度", True,
-                (f"{part.name} 怎么处理？", "需要更大规格或更薄的夹紧件", []))
+        ctx.gap(part.id, "size", "conflict", f"{std} {size} 的标准长度最长 {S.fmt(max(lengths))} mm，不够所需 {S.fmt(need)} mm", True,
+                (f"{part.name} 改用哪个规格？", f"{rule}；更大规格的标准长度更长（拧入深度随直径增加）", _bigger_size_options(std, size, need)))
         designation(None)
         return
     pb.put("length_mm", "公称长度", length, "derived", rule=f"{rule} -> {std} preferred length {S.fmt(length)}", required=True)
@@ -841,6 +889,18 @@ def _put_user_length(ctx, part, std, size, user_len, lengths, pb, source):
     if user_len not in lengths:
         ctx.gap(part.id, "length_mm", "conflict", f"{std} {size} 没有 {S.fmt(user_len)} mm 这个标准长度", True,
                 (f"{part.name} 用哪个标准长度？", f"可选：{', '.join(S.fmt(x) for x in lengths)}", _length_options(std, size, user_len)))
+
+
+def _bigger_size_options(std: str, size: str, need: float) -> list[tuple[str, str, bool]]:
+    """Larger sizes whose longest standard length covers the need, which grows with the engagement (about 2d)."""
+    d0 = (S.thread(size) or {"d": 0})["d"]
+    out = []
+    for other in S.available_sizes(std):
+        t = S.thread(other)
+        lengths = (S.size_entry(std, other) or {}).get("lengths", [])
+        if t and t["d"] > d0 and lengths and max(lengths) >= need + 2 * (t["d"] - d0):
+            out.append((other, other, not out))
+    return out[:3]
 
 
 def _length_options(std: str, size: str, need: float) -> list[tuple[str, str, bool]]:

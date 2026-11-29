@@ -310,6 +310,10 @@ def test_sweep_moves_pistons_by_slider_crank_and_catches_a_small_crankcase():
     from forgespec_geo.kinematics import _slider_crank, place
 
     d = load("inline4")
+    # a piston pin mated to the rod's small end (DeepSeek run E2) must follow the piston, not the crank
+    d["parts"].append(custom("pin", "piston_pin", diameter_mm=19.95, length_mm=64))
+    d["assembly"]["instances"].append({"id": "pins", "partId": "pin", "qty": 4})
+    d["assembly"]["mates"].append({"id": "m_pins", "a": {"instanceId": "rods", "interface": "small_end"}, "b": {"instanceId": "pins", "interface": "axis"}, "type": "coaxial"})
     job = load_job(build(d)["jobId"])
     base = {(p.instance_id, p.copy): p.loc for p in job.placed}
     # piston 1 starts at TDC (pin at r + l = 40 + 140 above the crank axis)
@@ -324,6 +328,7 @@ def test_sweep_moves_pistons_by_slider_crank_and_catches_a_small_crankcase():
         # the rod's small end stays on the piston pin (at 180° the rigid rod points the wrong way)
         small = lambda loc: (loc * Location((140, 0, 0))).position  # noqa: E731
         assert tuple(small(moved[("rods", 0)]) - small(base[("rods", 0)])) == pytest.approx(tuple(p1 - p0), abs=1e-6)
+        assert tuple(moved[("pins", 0)].position - base[("pins", 0)].position) == pytest.approx(tuple(p1 - p0), abs=1e-6)
 
     # a crankcase smaller than the rod big-end swing (40 + 0.85 x 46 + 5 = 84.1) passes the static check only
     block = next(p for p in d["parts"] if p["id"] == "block")
@@ -331,3 +336,35 @@ def test_sweep_moves_pistons_by_slider_crank_and_catches_a_small_crankcase():
     checks = {c["id"]: c for c in check(build(d)["jobId"])}
     assert checks["assembly:interference"]["status"] == "pass"
     assert checks["kinematics:m_crank"]["status"] == "fail" and "rods" in checks["kinematics:m_crank"]["message"]
+
+
+def test_engine_caps_fill_every_saddle_and_holes_take_the_screw_size():
+    # DeepSeek run E2: one bearing cap with 2 bolts, and M10 cap bolts against the block's default M8 holes
+    d = load("inline4_full")
+    bottom = next(a for a in d["assemblies"] if a["id"] == "bottom_end")
+    for i in bottom["instances"]:
+        i["qty"] = {"caps": 1, "cap_bolts": 2}.get(i["id"], i["qty"])
+    next(p for p in d["parts"] if p["id"] == "cap_bolt")["standard"]["designation"] = "M10"
+    r = analyze(d)
+    assert r["errors"] == [] and gaps(r) == []
+    qty = {i["id"]: i["qty"] for i in next(a for a in r["design"]["assemblies"] if a["id"] == "bottom_end")["instances"]}
+    assert qty["caps"] == 5 and qty["cap_bolts"] == 10
+    assert param(r, "block", "main_cap_bolt_size")["value"] == "M10"
+    assert param(r, "cap", "main_cap_bolt_size")["value"] == "M10"
+
+
+def test_screw_longer_than_its_standard_range_asks_for_a_bigger_size():
+    # DeepSeek run: aluminium block -> 2d engagement, M10 head bolts would need > 100 mm, the ISO 4762 M10 maximum
+    d = load("inline4_full")
+    next(p for p in d["parts"] if p["id"] == "block")["material"] = "A356 铝合金"
+    next(p for p in d["parts"] if p["id"] == "head")["params"].append({"name": "height_mm", "value": 100, "source": "user"})
+    bolt = next(p for p in d["parts"] if p["id"] == "head_bolt")
+    bolt["standard"]["designation"] = "M10"
+    r = analyze(d)
+    q = next(q for q in r["questions"] if q["gapIds"] == ["head_bolt:size:conflict"])
+    assert [o["value"] for o in q["options"] if o.get("recommended")] == ["M12"]
+    bolt["params"] = [{"name": "size", "value": "M12", "source": "user"}]  # the answer, as the harness writes it
+    r = analyze(d)
+    assert r["errors"] == [] and gaps(r) == []
+    assert next(p for p in r["design"]["parts"] if p["id"] == "head_bolt")["standard"]["designation"].startswith("M12x")
+    assert param(r, "block", "head_bolt_size")["value"] == "M12" and param(r, "head", "head_bolt_size")["value"] == "M12"

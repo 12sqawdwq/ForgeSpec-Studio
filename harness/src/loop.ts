@@ -26,6 +26,7 @@ export interface Internal {
   structureErrors?: string[]; // errors from the last analysis; gaps are not computed while they exist
   answerCounts?: Record<string, number>; // gap id -> times the user answered it
   repairRounds?: number; // failed checks sent back to the model in the current run
+  toolCalls?: number; // tool calls in the current run, capped by MAX_TOOL_CALLS
 }
 
 export interface Deps {
@@ -37,6 +38,8 @@ export interface Deps {
 
 const MAX_QUESTIONS = 3;
 const MAX_REPAIR_ROUNDS = 2;
+// A full engine takes about 30 calls; past this the model is going in circles, so code takes over.
+export const MAX_TOOL_CALLS = 48;
 const now = () => new Date().toISOString();
 
 const STRUCTURE_GAP = "assembly:structure:";
@@ -59,6 +62,20 @@ export function parseMapping(value: string): Record<string, string | number> | u
   } catch {
     return undefined;
   }
+}
+
+/** Total copies of each part, through nested subassemblies. */
+export function partQty(d: DesignSpec): Map<string, number> {
+  const qty = new Map<string, number>();
+  const defs = new Map((d.assemblies ?? []).map((a) => [a.id, a]));
+  const walk = (instances: DesignSpec["assembly"]["instances"], mult: number, depth: number) => {
+    for (const i of instances) {
+      if (i.partId) qty.set(i.partId, (qty.get(i.partId) ?? 0) + i.qty * mult);
+      else if (i.assemblyId && depth < 3) walk(defs.get(i.assemblyId)?.instances ?? [], i.qty * mult, depth + 1);
+    }
+  };
+  walk(d.assembly.instances, 1, 0);
+  return qty;
 }
 
 export class DesignSession {
@@ -102,6 +119,11 @@ export class DesignSession {
   // ---- gate ------------------------------------------------------------------------------
   gate(name: string, args: any): { block: true; reason: string; terminate?: boolean } | undefined {
     if (this.internal.askedThisRun) return { block: true, reason: "questions are pending; stop and wait for the user", terminate: true };
+    this.internal.toolCalls = (this.internal.toolCalls ?? 0) + 1;
+    if (this.internal.toolCalls > MAX_TOOL_CALLS) {
+      if (this.internal.toolCalls === MAX_TOOL_CALLS + 1) this.log({ role: "tool", tool: name, text: `${name}: tool budget of ${MAX_TOOL_CALLS} calls used up; the harness continues in code` });
+      return { block: true, reason: `tool budget of ${MAX_TOOL_CALLS} calls for this run is used up; stop`, terminate: true };
+    }
     if (!PHASE_TOOLS[this.state.phase].includes(name)) return { block: true, reason: `${name} is not available in phase ${this.state.phase}` };
     const required = this.state.gaps.filter((g) => g.required);
     if (name === "build" && required.length) {
@@ -171,14 +193,17 @@ export class DesignSession {
   designSummary(): string {
     const d = this.state.design;
     if (!d) return "none";
-    const qty = (pid: string) => d.assembly.instances.filter((i) => i.partId === pid).reduce((n, i) => n + i.qty, 0);
+    const qty = partQty(d);
+    const mates = (ms: DesignSpec["assembly"]["mates"]) => ms.map((m) => `${m.a.instanceId}.${m.a.interface}-${m.type}-${m.b.instanceId}.${m.b.interface}`).join(", ") || "none";
+    const subs = (d.assemblies ?? []).map((a) =>
+      ` | subassembly ${a.id}: ${a.instances.map((i) => `${i.id}=${i.partId ?? `@${i.assemblyId}`}x${i.qty}`).join(" ")}; ports ${(a.ports ?? []).map((p) => `${p.name}->${p.instanceId}.${p.interface}`).join(", ") || "none"}; mates ${mates(a.mates)}`).join("");
     return d.parts
       .map((p) => {
         const head = p.kind === "standard" ? `${p.standard?.standard} ${p.standard?.designation}` : `${p.family}`;
         const params = p.params.map((x) => `${x.name}=${x.value ?? "?"}(${x.source})`).join(" ");
-        return `[${p.id}] ${p.name} ${head} x${qty(p.id)}: ${params}`;
+        return `[${p.id}] ${p.name} ${head} x${qty.get(p.id) ?? 0}: ${params}`;
       })
-      .join(" | ") + ` | mates: ${d.assembly.mates.map((m) => `${m.a.instanceId}.${m.a.interface}-${m.type}-${m.b.instanceId}.${m.b.interface}`).join(", ") || "none"}`;
+      .join(" | ") + ` | top: ${d.assembly.instances.map((i) => `${i.id}=${i.partId ?? `@${i.assemblyId}`}x${i.qty}`).join(" ")}; mates ${mates(d.assembly.mates)}` + subs;
   }
 
   gapSummary(): string {
@@ -225,7 +250,7 @@ export class DesignSession {
     const errors: string[] = [];
     for (const c of changes) {
       if (c.name === "qty") {
-        const insts = d.assembly.instances.filter((i) => i.partId === c.partId);
+        const insts = [d.assembly, ...(d.assemblies ?? [])].flatMap((a) => a.instances).filter((i) => i.partId === c.partId);
         const qty = Math.round(Number(c.value));
         if (!insts.length) errors.push(`unknown part ${c.partId}`);
         else if (!Number.isFinite(qty) || qty < 1) errors.push(`qty must be a positive integer, got '${c.value}'`);
@@ -368,19 +393,21 @@ export class DesignSession {
     this.state.error = undefined;
     this.internal.askedThisRun = false;
     this.internal.repairRounds = 0;
+    this.internal.toolCalls = 0;
     this.inAgentRun = true;
     this.emitState();
     try {
       await this.prompt(text);
       // Workaround: models sometimes stop with prose instead of calling the phase's tool.
       // Nudge once, then drive deterministic phases in code.
-      if (["decompose", "parametrize", "build", "check"].includes(this.state.phase) && !this.state.error) {
+      const budget = () => (this.internal.toolCalls ?? 0) <= MAX_TOOL_CALLS;
+      if (["decompose", "parametrize", "build", "check"].includes(this.state.phase) && !this.state.error && budget()) {
         const tool = PHASE_TOOLS[this.state.phase].at(-1);
         await this.prompt(`[harness] Phase ${this.state.phase} is not finished. Call ${tool} now.`);
       }
       // Failed checks put the phase back to parametrize; give the model the failures, at most
       // MAX_REPAIR_ROUNDS times, and let code rebuild and re-check after each repair.
-      for (let prompts = 0; (await this.driveInCode()) === "repair" && !this.state.error && prompts < MAX_REPAIR_ROUNDS; prompts++) {
+      for (let prompts = 0; (await this.driveInCode()) === "repair" && !this.state.error && budget() && prompts < MAX_REPAIR_ROUNDS; prompts++) {
         await this.prompt(this.repairPrompt());
       }
       const failing = this.state.build?.checks.filter((c) => c.status === "fail").length ?? 0;

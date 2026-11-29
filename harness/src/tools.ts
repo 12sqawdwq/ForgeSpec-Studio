@@ -2,7 +2,7 @@
 // bookkeeping in the session; phase transitions live in loop.ts.
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { DesignSpec, Phase, Question } from "../../contract/api.ts";
-import type { DesignSession } from "./loop.ts";
+import { partQty, type DesignSession } from "./loop.ts";
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
   type: "object",
@@ -28,6 +28,37 @@ const paramSchema = obj(
   ["name", "value"],
 );
 
+const MATES_SCHEMA = {
+  type: "array",
+  items: obj(
+    {
+      id: str(),
+      a: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
+      b: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
+      type: { type: "string", enum: ["coaxial", "coincident", "fastened", "revolute", "prismatic"] },
+      offset: { type: "number", description: "mm along a's axis or face normal" },
+      angle: { type: "number", description: "deg about the shared axis; a revolute joint's position" },
+      limits: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "joint range: deg (revolute) or mm (prismatic)" },
+    },
+    ["id", "a", "b", "type"],
+  ),
+};
+const INSTANCES_SCHEMA = {
+  type: "array",
+  items: obj(
+    { id: str(), partId: str("a part id, or"), assemblyId: str("a subassembly id (then mates use its port names as interfaces)"), qty: { type: "integer", minimum: 1 } },
+    ["id", "qty"],
+  ),
+};
+const STACKS_SCHEMA = {
+  type: "array",
+  description: "parts in order along an axis (bearings, spacers, gears on a shaft): code puts each on the previous one's top face",
+  items: obj(
+    { id: str(), base: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]), items: { type: "array", items: str() }, offset: { type: "number", description: "mm along the base axis to the first item" } },
+    ["id", "base", "items"],
+  ),
+};
+
 const DECOMPOSE_SCHEMA = obj(
   {
     out_of_scope: str("only when the brief is not a mechanical part or assembly (a character, a story, software...): say why, and send nothing else"),
@@ -40,7 +71,7 @@ const DECOMPOSE_SCHEMA = obj(
           name: str("display name in the user's language"),
           kind: { type: "string", enum: ["standard", "custom"] },
           family: str(
-            "custom: block|plate|flange|shaft|spacer|bracket|casing|blade_disk|engine_block|crankshaft|piston|connecting_rod|camshaft|wheel|motor|gimbal|five_bar_leg; standard: leave empty",
+            "custom: block|plate|flange|shaft|spacer|bracket|casing|blade_disk|engine_block|crankshaft|cylinder_head|valve_cover|main_bearing_cap|oil_pan|flywheel|piston|piston_pin|connecting_rod|camshaft|wheel|motor|gimbal|five_bar_leg; standard: leave empty",
           ),
           standard: obj(
             {
@@ -59,25 +90,33 @@ const DECOMPOSE_SCHEMA = obj(
         ["id", "name", "kind"],
       ),
     },
-    instances: { type: "array", items: obj({ id: str(), partId: str(), qty: { type: "integer", minimum: 1 } }, ["id", "partId", "qty"]) },
-    mates: {
+    instances: INSTANCES_SCHEMA,
+    mates: MATES_SCHEMA,
+    stacks: STACKS_SCHEMA,
+    assemblies: {
       type: "array",
+      description: "subassembly definitions; place one with an instance that has assemblyId instead of partId",
       items: obj(
         {
           id: str(),
-          a: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
-          b: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
-          type: { type: "string", enum: ["coaxial", "coincident", "fastened", "revolute", "prismatic"] },
-          offset: { type: "number", description: "mm along a's axis or face normal" },
-          angle: { type: "number", description: "deg about the shared axis; a revolute joint's position" },
-          limits: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "joint range: deg (revolute) or mm (prismatic)" },
+          name: str("display name in the user's language"),
+          instances: INSTANCES_SCHEMA,
+          mates: MATES_SCHEMA,
+          stacks: STACKS_SCHEMA,
+          ports: {
+            type: "array",
+            description: "interfaces other instances mate to: a mate on the subassembly instance with interface = port name uses the inner instance's interface",
+            items: obj({ name: str(), instanceId: str(), interface: str() }, ["name", "instanceId", "interface"]),
+          },
         },
-        ["id", "a", "b", "type"],
+        ["id", "name", "instances", "mates", "ports"],
       ),
     },
   },
   [],
 );
+
+
 
 export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
   const decompose: AgentTool<any> = {
@@ -96,7 +135,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       }
       const design: DesignSpec = {
         name: p.name,
-        assembly: { id: "asm", name: p.name, instances: p.instances, mates: p.mates },
+        assembly: { id: "asm", name: p.name, instances: p.instances, mates: p.mates, ...(p.stacks?.length ? { stacks: p.stacks } : {}) },
+        ...(p.assemblies?.length ? { assemblies: p.assemblies } : {}),
         parts: p.parts.map((part: any) => {
           const { chosen_by_model, ...standard } = part.standard ?? {};
           const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.source === "default" ? "default" : "user", required: false }));
@@ -110,9 +150,10 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       s.applyAnalysis(a);
       s.setPhase("parametrize");
       const d = a.design;
-      const qty = (pid: string) => d.assembly.instances.filter((i) => i.partId === pid).reduce((n, i) => n + i.qty, 0);
-      const parts = d.parts.map((x) => `${x.kind === "standard" ? `${x.standard?.standard} ${x.standard?.designation}` : x.name} x${qty(x.id)}`).join(", ");
-      return result(`${d.parts.length} parts: ${parts}`, { design: s.designSummary(), warnings: a.warnings, next: "set_params for stated values that are missing, then analyze_gaps" });
+      const qty = partQty(d);
+      const parts = d.parts.map((x) => `${x.kind === "standard" ? `${x.standard?.standard} ${x.standard?.designation}` : x.name} x${qty.get(x.id) ?? 0}`).join(", ");
+      const subs = d.assemblies?.length ? ` in ${d.assemblies.length} subassemblies` : "";
+      return result(`${d.parts.length} parts${subs}, ${[...qty.values()].reduce((n, q) => n + q, 0)} pcs: ${parts}`, { design: s.designSummary(), warnings: a.warnings, next: "set_params for stated values that are missing, then analyze_gaps" });
     },
   };
 

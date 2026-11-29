@@ -66,8 +66,10 @@ def _slider_crank(design, base: dict, moved: dict) -> None:
         if not rod or not piston:
             continue
         c = float(values(parts[inst[rod]["partId"]])["center_distance_mm"])
-        followers = [o for mm in design["assembly"]["mates"] for e, o in ((mm["a"], mm["b"]["instanceId"]), (mm["b"], mm["a"]["instanceId"]))
-                     if e["instanceId"] == piston and o != rod and fam[o] not in ("connecting_rod",) and (o, 0) in moved]
+        # bodies on the piston, or on the rod's small end (a piston pin mated to either), follow the piston
+        followers = {o["instanceId"] for mm in design["assembly"]["mates"] for e, o in ((mm["a"], mm["b"]), (mm["b"], mm["a"]))
+                     if (e["instanceId"] == piston or (e["instanceId"] == rod and e["interface"] == "small_end"))
+                     and o["instanceId"] not in (rod, piston) and fam[o["instanceId"]] != "connecting_rod" and (o["instanceId"], 0) in moved}
         for k in range(inst[piston]["qty"]):
             rk = (rod, k % inst[rod]["qty"])
             if rk not in moved or _same(base[rk], moved[rk]):
