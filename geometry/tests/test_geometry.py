@@ -86,6 +86,46 @@ def test_non_numeric_dimension_is_a_conflict_not_a_crash():
     assert any(g["param"] == "edge_distance_mm" and g["kind"] == "missing" for g in result["gaps"])
 
 
+def test_corner_holes_that_cannot_fit_ask_for_a_bigger_part_not_an_edge_distance():
+    # 20 x 20 with four M6 counterbores (Ø11) has no feasible edge distance; asking for one looped forever.
+    def sized(side):
+        d = block(thread_into="steel")
+        part = next(p for p in d["parts"] if p["id"] == "block_part")
+        for p in part["params"]:
+            if p["name"] in ("length_mm", "width_mm"):
+                p["value"] = side
+        return analyze(d)
+
+    r = sized(20)
+    gaps = {g["id"] for g in r["gaps"] if g["required"]}
+    assert {"block_part:length_mm:conflict", "block_part:width_mm:conflict"} <= gaps
+    assert not any(g.startswith("block_part:edge_distance_mm") for g in gaps)
+    q = next(q for q in r["questions"] if q["gapIds"] == ["block_part:length_mm:conflict"])
+    rec = float(next(o["value"] for o in q["options"] if o.get("recommended")))
+    again = sized(rec)
+    assert not any(g["param"] in ("length_mm", "width_mm") for g in again["gaps"] if g["required"])
+    assert any(g["param"] == "edge_distance_mm" for g in again["gaps"] if g["required"])
+
+
+def test_edge_distance_options_stay_inside_the_feasible_range():
+    r = analyze(block(length_mm=36, width_mm=30))  # M6 counterbore Ø11, wall 1.5
+    q = next(q for q in r["questions"] if q["gapIds"] == ["block_part:edge_distance_mm:missing"])
+    values = [float(o["value"]) for o in q["options"]]
+    assert values and all(7 <= v <= (30 - 11 - 1.5) / 2 for v in values)
+    assert sum(1 for o in q["options"] if o.get("recommended")) == 1
+
+
+def test_every_required_dimension_question_offers_a_recommended_option():
+    d = copy.deepcopy(FIXTURE)
+    part = next(p for p in d["parts"] if p["id"] == "block_part")
+    part["params"] = [p for p in part["params"] if p["name"] not in ("length_mm", "width_mm", "height_mm")]
+    r = analyze(d)
+    asked = [q for q in r["questions"] if any(g.split(":")[0] == "block_part" and g.split(":")[1] in ("length_mm", "width_mm", "height_mm") for g in q["gapIds"])]
+    assert len(asked) == 3
+    for q in asked:
+        assert len(q["options"]) >= 2 and sum(1 for o in q["options"] if o.get("recommended")) == 1
+
+
 def test_edge_distance_too_small_for_counterbore_is_a_conflict():
     r = analyze(block(edge_distance_mm=6, thread_into="steel"))
     assert required_gaps(r) == ["block_part:edge_distance_mm:conflict"]

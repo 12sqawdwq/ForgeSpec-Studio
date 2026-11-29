@@ -8,6 +8,8 @@ dimensions always come from the standards table.
 
 from __future__ import annotations
 
+import math
+
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -66,6 +68,11 @@ class Ctx:
     questions: list[Question] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+
+    def drop_gap(self, part_id: str, param: str) -> None:
+        ids = {g.id for g in self.gaps if g.partId == part_id and g.param == param}
+        self.gaps = [g for g in self.gaps if g.id not in ids]
+        self.questions = [q for q in self.questions if not ids.intersection(q.gapIds)]
 
     def gap(self, part_id: str | None, param: str | None, kind: str, message: str, required: bool,
             question: tuple[str, str, list[tuple[str, str, bool]]] | None = None) -> Gap:
@@ -307,19 +314,83 @@ def _feature_diameter(values: dict[str, Any]) -> float | None:
     return None
 
 
+def _max_edge(values: dict[str, Any], feature: float, wall: float) -> float:
+    """Largest corner edge distance that still leaves `wall` between adjacent holes."""
+    sides = [float(values[k]) for k in ("length_mm", "width_mm") if values.get(k)]
+    return (min(sides) - feature - wall) / 2 if sides else 1e9
+
+
 def _edge_options(values: dict[str, Any], min_edge: float, d: float, feature: float) -> list[tuple[str, str, bool]]:
-    rec = S.round_up(feature / 2 + 0.75 * d, 1)
-    rec = max(rec, S.round_up(min_edge, 1))
-    candidates = sorted({max(S.round_up(min_edge, 1), rec - 2), rec, rec + 2})
-    limit = min(float(values.get("length_mm") or 1e9), float(values.get("width_mm") or 1e9)) / 2 - feature / 2
-    opts = [(f"{c:g} mm" + ("（推荐：留 {:g} mm 壁厚）".format(c - feature / 2) if c == rec else ""), f"{c:g}", c == rec) for c in candidates if c < limit]
-    return opts or [(f"{S.round_up(min_edge, 1):g} mm", f"{S.round_up(min_edge, 1):g}", True)]
+    """Edge distances inside the feasible range; empty when no edge distance can work."""
+    wall = min_edge - feature / 2
+    lo = S.round_up(min_edge, 1)
+    hi = math.floor(_max_edge(values, feature, wall))
+    if lo > hi:
+        return []
+    rec = min(max(S.round_up(feature / 2 + 0.75 * d, 1), lo), hi)
+    candidates = sorted({c for c in (rec - 2, rec, rec + 2) if lo <= c <= hi})
+    return [(f"{c:g} mm" + ("（推荐：留 {:g} mm 壁厚）".format(c - feature / 2) if c == rec else ""), f"{c:g}", c == rec) for c in candidates]
+
+
+def _corner_holes_need_bigger_part(ctx: Ctx, part: PartDef, values: dict[str, Any], min_edge: float, feature: float, wall: float) -> bool:
+    """When no edge distance fits, report the too-small sides instead of asking for an edge distance."""
+    if min_edge <= math.floor(_max_edge(values, feature, wall)) or not values.get("length_mm") or not values.get("width_mm"):
+        return False
+    need = S.round_up(2 * min_edge + feature + wall, 5)
+    for name, label in (("length_mm", "长度"), ("width_mm", "宽度")):
+        side = float(values[name])
+        if side < need:
+            ctx.gap(part.id, name, "conflict",
+                    f"{part.name} {label} {S.fmt(side)} mm 放不下四角 {_feature_text(values, feature)}：至少需要 {S.fmt(need)} mm", True,
+                    (f"{part.name} 的{label}改为多少？", f"孔径加两侧壁厚和孔间距，{label}至少 {S.fmt(need)} mm；也可以改用更小的螺钉或减少孔数",
+                     [(f"{S.fmt(need)} mm（推荐）", S.fmt(need), True), (f"{S.fmt(need + 10)} mm", S.fmt(need + 10), False)]))
+    return True
+
+
+def _nice(value: float) -> float:
+    """Rounds to a preferred engineering number (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8 x 10^n)."""
+    if value <= 0:
+        return 1.0
+    exp = 10 ** math.floor(math.log10(value))
+    return min((m * exp for m in (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10)), key=lambda c: abs(c - value))
+
+
+def _design_scale(ctx: Ctx) -> float:
+    """Median of the dimensions the user or the standards already fixed; 100 mm when none."""
+    known = sorted(
+        float(p.value)
+        for part in ctx.design.parts
+        for p in part.params
+        if p.source in ("user", "standard") and (p.name.endswith("_mm")) and isinstance(p.value, (int, float)) and p.value >= 5
+    )
+    return known[len(known) // 2] if known else 100.0
+
+
+def _generic_options(ctx: Ctx, spec, values: dict[str, Any]) -> list[tuple[str, str, bool]]:
+    """Three candidate values with a recommendation for a required param that has no rule of its own.
+
+    Workaround: the values are a scale heuristic from the dimensions already known, labelled as an
+    estimate, so that every required question offers a choice and "accept recommended" makes progress.
+    """
+    if spec.kind == "int":
+        return [(f"{n}", f"{n}", n == 4) for n in (2, 4, 6)]
+    if spec.kind != "num":
+        return []
+    scale = _design_scale(ctx)
+    name = spec.name
+    ratio = 0.06 if "thickness" in name else 0.3 if "diameter" in name else 0.5 if "height" in name else 1.0
+    rec = _nice(min(max(scale * ratio, 2.0), 2000.0))
+    picks = sorted({_nice(rec * 0.67), rec, _nice(rec * 1.5)})
+    return [(f"{c:g} mm" + ("（推荐，按已知尺寸估算）" if c == rec else ""), f"{c:g}", c == rec) for c in picks]
 
 
 def _missing_question(ctx: Ctx, part: PartDef, spec, values: dict[str, Any]):
     text = f"{part.name} 的{spec.label}是多少？"
     why = f"{spec.label} 是建模必需的尺寸，原始需求里没有给出。"
     options = spec.options(values) if spec.options else []
+    if not options and spec.name != "edge_distance_mm":
+        options = _generic_options(ctx, spec, values)
+        why += " 选项是按装配中已知尺寸估算的常用值，请按实际需要确认。"
     if spec.name == "edge_distance_mm":
         size = values.get("hole_size")
         t = S.thread(size) if size else None
@@ -329,6 +400,8 @@ def _missing_question(ctx: Ctx, part: PartDef, spec, values: dict[str, Any]):
             text = f"{part.name} 四角 {size} 孔的孔心距边多少？"
             why = f"决定孔位。{_feature_text(values, feat)}，孔心距边至少 {min_edge:g} mm 才能保留 {max(WALL_MIN_MM, 0.25 * t['d']):g} mm 壁厚。"
             options = _edge_options(values, min_edge, t["d"], feat)
+    if not options:
+        options = _generic_options(ctx, spec, values)
     return text, why, options
 
 
@@ -412,18 +485,20 @@ def _hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
                     ("零件厚度要加到多少？", "沉孔下方需保留至少 0.5d 的材料承受螺钉预紧力",
                      [(f"{S.fmt(S.round_up(float(v['counterbore_depth_mm']) + d, 5))} mm", S.fmt(S.round_up(float(v["counterbore_depth_mm"]) + d, 5)), True)]))
 
-    if v.get("hole_pattern") == "corners" and v.get("edge_distance_mm") is not None:
-        e = float(v["edge_distance_mm"])
+    if v.get("hole_pattern") == "corners" and fam in ("block", "plate"):
         min_edge = feat / 2 + wall
-        length, width = float(v.get("length_mm") or 0), float(v.get("width_mm") or 0)
-        if e < min_edge - 1e-9:
-            ctx.gap(part.id, "edge_distance_mm", "conflict",
-                    f"孔心距边 {S.fmt(e)} mm 太小：{_feature_text(v, feat)}，至少需要 {S.fmt(min_edge)} mm（壁厚 {S.fmt(wall)} mm）", True,
-                    (f"{part.name} 孔心距边改为多少？", f"{_feature_text(v, feat)}，孔边到外缘需保留 {S.fmt(wall)} mm 壁厚", _edge_options(v, min_edge, d, feat)))
-        elif length and width and (min(length, width) - 2 * e) < feat + wall:
-            ctx.gap(part.id, "edge_distance_mm", "conflict",
-                    f"孔心距边 {S.fmt(e)} mm 太大：相邻孔之间不足 {S.fmt(feat + wall)} mm", True,
-                    (f"{part.name} 孔心距边改为多少？", "孔距过近会让相邻孔连通", _edge_options(v, min_edge, d, feat)))
+        if _corner_holes_need_bigger_part(ctx, part, v, min_edge, feat, wall):
+            ctx.drop_gap(part.id, "edge_distance_mm")
+        elif v.get("edge_distance_mm") is not None:
+            e = float(v["edge_distance_mm"])
+            if e < min_edge - 1e-9:
+                ctx.gap(part.id, "edge_distance_mm", "conflict",
+                        f"孔心距边 {S.fmt(e)} mm 太小：{_feature_text(v, feat)}，至少需要 {S.fmt(min_edge)} mm（壁厚 {S.fmt(wall)} mm）", True,
+                        (f"{part.name} 孔心距边改为多少？", f"{_feature_text(v, feat)}，孔边到外缘需保留 {S.fmt(wall)} mm 壁厚", _edge_options(v, min_edge, d, feat)))
+            elif e > _max_edge(v, feat, wall) + 1e-9:
+                ctx.gap(part.id, "edge_distance_mm", "conflict",
+                        f"孔心距边 {S.fmt(e)} mm 太大：相邻孔之间不足 {S.fmt(feat + wall)} mm", True,
+                        (f"{part.name} 孔心距边改为多少？", "孔距过近会让相邻孔连通", _edge_options(v, min_edge, d, feat)))
 
     if v.get("hole_pattern") == "bolt_circle" and v.get("bolt_circle_diameter_mm") and v.get("hole_count"):
         import math
