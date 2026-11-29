@@ -144,10 +144,16 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         for part in design.parts:
             if part.kind == "custom":
                 _custom_part(ctx, part)
+                _limit_rules(ctx, part)
+                _default_param_assumptions(ctx, part)
         for part in design.parts:
             if part.kind == "standard":
                 _standard_part(ctx, part)
+        _derive_companion_qty(ctx)
+        _derive_bores(ctx)
+        _bore_fit_rules(ctx)
         _check_mates(ctx)
+        _check_locating(ctx)
     ready = not ctx.errors and not any(g.required for g in ctx.gaps)
     return {
         "design": dump(design),
@@ -217,11 +223,13 @@ def _std_kind(part: PartDef) -> str | None:
 
 def _collect_links(ctx: Ctx) -> None:
     for mate in ctx.design.assembly.mates:
-        if mate.type != "fastened":
+        if mate.type not in ("fastened", "coaxial"):
             continue
         ends = [mate.a, mate.b]
         kinds = [_std_kind(ctx.parts[ctx.inst_part[e.instanceId]]) for e in ends]
         fast = [i for i, k in enumerate(kinds) if k in ("screw", "nut", "washer", "pin")]
+        if mate.type == "coaxial" and not _is_hole_link(ctx, mate, fast):
+            continue
         if len(fast) != 1:
             if len(fast) == 0:
                 ctx.errors.append(f"fastened mate '{mate.id}' needs exactly one standard fastener end")
@@ -588,7 +596,8 @@ def _standard_part(ctx: Ctx, part: PartDef) -> None:
                  [(s, s, i == 0) for i, s in enumerate(S.nearest_sizes(std, size))]))
         part.params = pb.out
         return
-    pb.put("size", "规格", size, "user", None, rule=f"{std} designation", required=True)
+    pb.size_default = _model_chosen_size(ctx, part, pb, std)
+    pb.put("size", "规格", size, "default" if pb.size_default else "user", None, rule=f"{std} designation", required=True)
     for key, value in row.items():
         if key == "lengths" or (kind == "pin" and key == "length"):
             continue
@@ -618,7 +627,7 @@ def _standard_part(ctx: Ctx, part: PartDef) -> None:
 
 def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, Any], des_len: float | None, pb: Params) -> None:
     user_len = None
-    len_source = "user"
+    len_source = "default" if getattr(pb, "size_default", False) else "user"
     if "length_mm" in pb.user:
         try:
             user_len = float(pb.user["length_mm"].value)
@@ -627,7 +636,7 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
     elif des_len is not None:
         user_len = des_len
     lengths = row["lengths"]
-    links = [l for l in ctx.links if l.fastener_part == part.id]
+    links = [l for l in ctx.links if l.fastener_part == part.id] + _partner_links(ctx, part)
     clamp_link = None
     clamp = None
     tapped_material = None
@@ -660,10 +669,8 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
         hv = ctx.values.get(clamp_link.hole_part, {})
         fam = ctx.families.get(clamp_link.hole_part)
         expected = len(hole_frames_safe(fam, hv).get(clamp_link.hole_iface, [])) * _inst_qty_of_part(ctx, clamp_link.hole_part) if fam else 0
-        qty = ctx.inst_qty.get(clamp_link.fastener_inst, 1)
-        if expected and qty != expected:
-            ctx.gap(part.id, "qty", "conflict", f"{part.name} 数量 {qty} 与 {ctx.parts[clamp_link.hole_part].name} 的孔数 {expected} 不一致", True,
-                    (f"{part.name} 用几个？", "每个孔配一个螺钉", [(str(expected), str(expected), True)]))
+        if expected:
+            _derive_fastener_qty(ctx, part, pb, clamp_link, expected)
         for link in own[1:]:
             ov = ctx.values.get(link.hole_part, {})
             ofam = ctx.families.get(link.hole_part)
@@ -675,14 +682,7 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
                         f"{other} 有 {n_other} 个孔，{ctx.parts[clamp_link.hole_part].name} 有 {n_head} 个孔，同一组螺钉穿过两者，孔位无法对齐", True,
                         (f"{other} 的孔位怎么定？", "同一组螺钉穿过的零件孔位必须重合",
                          [(f"跟随 {ctx.parts[clamp_link.hole_part].name} 的孔位开孔", "match", True), ("保持现有孔布局", str(ov.get("hole_pattern")), False)]))
-    clamped_parts = {l.hole_part for l in stack}
-    nuts, washers = [], []
-    for other in ctx.links:
-        if other.fastener_part == part.id or other.hole_part not in clamped_parts:
-            continue
-        kind = _std_kind(ctx.parts[other.fastener_part])
-        if kind in ("nut", "washer"):
-            (nuts if kind == "nut" else washers).append(ctx.parts[other.fastener_part])
+    nuts, washers = _paired_nuts(ctx, part, {l.hole_part for l in stack})
 
     def designation(length: float | None) -> None:
         part.standard.designation = f"{size}x{S.fmt(length)}" if length else size
@@ -815,7 +815,7 @@ def _check_mates(ctx: Ctx) -> None:
                 continue
             if end.interface in names[pid]:
                 continue
-            if part.kind == "standard" and end.interface.lower() in FASTENER_IFACE_ALIASES:
+            if part.kind == "standard" and (end.interface.lower() in FASTENER_IFACE_ALIASES or _std_kind(part) in ("screw", "nut", "washer", "pin")):
                 canonical = {"screw": "thread", "nut": "thread", "washer": "bore"}.get(_std_kind(part) or "", "axis")
                 end.interface = canonical if canonical in names[pid] else next(iter(names[pid]), end.interface)
                 continue
@@ -829,3 +829,240 @@ def _check_mates(ctx: Ctx) -> None:
             ctx.errors.append(
                 f"mate '{mate.id}': instance '{end.instanceId}' has no interface '{end.interface}' (available: {', '.join(sorted(names[pid])) or 'none'})"
             )
+
+
+# ---- assembly rules: locating, fastener quantities, through bolts, limits ------------------
+
+COUNT_LIMITS = {"blade_count": (2, 120), "cylinders": (1, 16), "hole_count": (1, 200), "lobe_count": (1, 32), "holes_per_leg": (1, 20)}
+MAX_SIZE_MM = 5000.0
+MAX_THICKNESS_MM = 500.0
+LOCATING_HINT = (
+    "Add a locating mate for each: fastened into a part's holes, coincident to a face (top/bottom/left/right/front/back), "
+    "coaxial or revolute to an axis or bore (with offset/angle), prismatic for slides."
+)
+
+
+def _is_hole_link(ctx: Ctx, mate, fast: list[int]) -> bool:
+    """A coaxial mate between a fastener and a custom part's hole interface behaves like fastened."""
+    if len(fast) != 1:
+        return False
+    end = [mate.a, mate.b][1 - fast[0]]
+    part = ctx.parts[ctx.inst_part[end.instanceId]]
+    fam = ctx.families.get(part.id)
+    if part.kind != "custom" or not fam or not FAMILIES[fam].hole_interfaces:
+        return False
+    return end.interface in FAMILIES[fam].hole_interfaces or end.interface.lower() in HOLE_ALIASES
+
+
+def _instances_of(ctx: Ctx, part_id: str) -> list[str]:
+    return [iid for iid, pid in ctx.inst_part.items() if pid == part_id]
+
+
+def _direct_partners(ctx: Ctx, iids: list[str], kinds: tuple[str, ...]) -> list[str]:
+    """Instances of the given standard kinds joined to any of iids by a fastened or coaxial mate."""
+    out: list[str] = []
+    for m in ctx.design.assembly.mates:
+        if m.type not in ("fastened", "coaxial"):
+            continue
+        for end, other in ((m.a, m.b), (m.b, m.a)):
+            if end.instanceId in iids and other.instanceId in ctx.inst_part:
+                if _std_kind(ctx.parts[ctx.inst_part[other.instanceId]]) in kinds and other.instanceId not in out:
+                    out.append(other.instanceId)
+    return out
+
+
+def _partner_links(ctx: Ctx, part: PartDef) -> list[Link]:
+    """Holes clamped through a nut or washer that is mated directly to this screw."""
+    iids = _instances_of(ctx, part.id)
+    own = {l.hole_part for l in ctx.links if l.fastener_part == part.id}
+    out: list[Link] = []
+    for partner in _direct_partners(ctx, iids, ("nut", "washer")):
+        for l in ctx.links:
+            if l.fastener_inst == partner and l.hole_part not in own:
+                own.add(l.hole_part)
+                out.append(Link(l.mate_id, iids[0], part.id, l.hole_inst, l.hole_part, l.hole_iface))
+    return out
+
+
+def _paired_nuts(ctx: Ctx, part: PartDef, clamped: set[str]) -> tuple[list[PartDef], list[PartDef]]:
+    """Nuts and washers on this screw: mated to it directly or fastened to the same clamped part."""
+    iids = set(_direct_partners(ctx, _instances_of(ctx, part.id), ("nut", "washer")))
+    for l in ctx.links:
+        if l.fastener_part != part.id and l.hole_part in clamped and _std_kind(ctx.parts[l.fastener_part]) in ("nut", "washer"):
+            iids.add(l.fastener_inst)
+    nuts: list[PartDef] = []
+    washers: list[PartDef] = []
+    for iid in sorted(iids):
+        p = ctx.parts[ctx.inst_part[iid]]
+        bucket = nuts if _std_kind(p) == "nut" else washers
+        if p not in bucket:
+            bucket.append(p)
+    return nuts, washers
+
+
+def _set_qty(ctx: Ctx, iid: str, qty: int) -> None:
+    ctx.inst_qty[iid] = qty
+    for inst in ctx.design.assembly.instances:
+        if inst.id == iid:
+            inst.qty = qty
+
+
+def _derive_fastener_qty(ctx: Ctx, part: PartDef, pb: Params, link: Link, expected: int) -> None:
+    """One screw per hole of the head-side part; the model's count is replaced, not trusted."""
+    qty = ctx.inst_qty.get(link.fastener_inst, 1)
+    hole_part = ctx.parts[link.hole_part]
+    if qty != expected:
+        ctx.warnings.append(f"part '{part.id}': qty {qty} replaced by {expected}, one per hole of {hole_part.id}.{link.hole_iface}")
+        _set_qty(ctx, link.fastener_inst, expected)
+    pb.put("qty", "数量", expected, "derived", None, rule=f"one per hole: {hole_part.name}.{link.hole_iface} has {expected}")
+
+
+def _derive_companion_qty(ctx: Ctx) -> None:
+    """Nuts and washers take the quantity of the screws they pair with."""
+    for iid, pid in list(ctx.inst_part.items()):
+        part = ctx.parts[pid]
+        if _std_kind(part) not in ("nut", "washer"):
+            continue
+        screws = _direct_partners(ctx, [iid], ("screw",))
+        if not screws:
+            holes = {l.hole_part for l in ctx.links if l.fastener_inst == iid}
+            screws = [l.fastener_inst for l in ctx.links if l.hole_part in holes and _std_kind(ctx.parts[l.fastener_part]) == "screw"]
+        if not screws:
+            continue
+        qty = ctx.inst_qty[screws[0]]
+        if ctx.inst_qty[iid] != qty:
+            ctx.warnings.append(f"instance '{iid}': qty {ctx.inst_qty[iid]} replaced by {qty} to match screws '{screws[0]}'")
+            _set_qty(ctx, iid, qty)
+        part.params = [p for p in part.params if p.name != "qty"] + [
+            Param(name="qty", label="数量", value=qty, source="derived", rule=f"one per screw of {screws[0]}", required=False)
+        ]
+
+
+def _bore_fit_rules(ctx: Ctx) -> None:
+    """A screw through a spacer needs a bore larger than its thread."""
+    for link in ctx.links:
+        if ctx.families.get(link.hole_part) != "spacer" or _std_kind(ctx.parts[link.fastener_part]) != "screw":
+            continue
+        sv, hv = ctx.values.get(link.fastener_part, {}), ctx.values.get(link.hole_part, {})
+        d, inner, size = sv.get("thread_d_mm"), hv.get("inner_diameter_mm"), sv.get("size")
+        if d is None or inner is None:
+            continue
+        clr = S.clearance_hole(size) or round(float(d) * 1.1, 1)
+        if float(inner) < float(d) + 0.1:
+            name = ctx.parts[link.hole_part].name
+            ctx.gap(link.hole_part, "inner_diameter_mm", "conflict",
+                    f"{name} 内径 Ø{S.fmt(float(inner))} 穿不过 {size} 螺钉（Ø{S.fmt(float(d))}），需要通孔间隙", True,
+                    (f"{name} 的内径改为多少？", f"{size} 通孔按 ISO 273 中等系列为 Ø{S.fmt(clr)}",
+                     [(f"Ø{S.fmt(clr)}（ISO 273 medium）", S.fmt(clr), True), (f"Ø{S.fmt(S.clearance_hole(size, 'coarse') or clr + 0.5)}（coarse）", S.fmt(S.clearance_hole(size, "coarse") or clr + 0.5), False)]))
+
+
+def _limit_rules(ctx: Ctx, part: PartDef) -> None:
+    """Per-family range limits: ForgeSpec builds machine parts, not kilometre plates."""
+    fam = ctx.families.get(part.id, part.family)
+    for p in part.params:
+        if p.source not in ("user", "default") or isinstance(p.value, bool) or not isinstance(p.value, (int, float)):
+            continue
+        value = float(p.value)
+        if p.name in COUNT_LIMITS:
+            lo, hi = COUNT_LIMITS[p.name]
+            unit = ""
+        elif p.unit == "mm":
+            if value == 0 and not p.required:
+                continue  # 0 means "none" for optional features such as a center bore
+            lo, hi = 0.1, MAX_THICKNESS_MM if ("thickness" in p.name or p.name.startswith("wall")) else MAX_SIZE_MM
+            unit = " mm"
+        else:
+            continue
+        if lo <= value <= hi:
+            continue
+        fixed = hi if value > hi else lo
+        ctx.gap(part.id, p.name, "conflict",
+                f"{part.name} 的{p.label or p.name} {S.fmt(value)}{unit} 超出 {fam} 支持的范围 {S.fmt(lo)}–{S.fmt(hi)}{unit}", True,
+                (f"{part.name} 的{p.label or p.name}改为多少？", f"{fam} 支持 {S.fmt(lo)}–{S.fmt(hi)}{unit}",
+                 [(f"{S.fmt(fixed)}{unit}（上限）" if value > hi else f"{S.fmt(fixed)}{unit}（下限）", S.fmt(fixed), True)]))
+
+
+def _model_chosen_size(ctx: Ctx, part: PartDef, pb: Params, std: str) -> bool:
+    """A size the model picked (size param with source default) stays a default and is flagged."""
+    given = pb.user.get("size")
+    if given is None or given.source != "default":
+        return False
+    ctx.gap(part.id, "size", "assumption",
+            f"{part.name} 的规格 {std} {part.standard.designation} 是模型选定的，需求里没有给出，请确认", False)
+    return True
+
+
+def _check_locating(ctx: Ctx) -> None:
+    """Every instance must reach the root instance through mates, so placement never guesses."""
+    if ctx.errors:
+        return
+    instances = ctx.design.assembly.instances
+    if len(instances) < 2:
+        return
+    root = next((i.id for i in instances if ctx.parts[i.partId].kind == "custom"), instances[0].id)
+    adj: dict[str, set[str]] = {i.id: set() for i in instances}
+    for m in ctx.design.assembly.mates:
+        if m.a.instanceId in adj and m.b.instanceId in adj:
+            adj[m.a.instanceId].add(m.b.instanceId)
+            adj[m.b.instanceId].add(m.a.instanceId)
+    seen, todo = {root}, [root]
+    while todo:
+        for nxt in adj[todo.pop()] - seen:
+            seen.add(nxt)
+            todo.append(nxt)
+    missing = [i.id for i in instances if i.id not in seen]
+    if missing:
+        ctx.errors.append(f"instances {', '.join(missing)} are not located: no mate chain connects them to the root instance '{root}'. {LOCATING_HINT}")
+
+
+def _default_param_assumptions(ctx: Ctx, part: PartDef) -> None:
+    """Sizes the model proposed for a concept brief (source default, not a family default) are
+    listed in one assumption gap per part so the user sees what to confirm."""
+    fam = FAMILIES[ctx.families[part.id]]
+    family_defaults = {p.name: p.default for p in fam.params}
+    proposed = [p for p in part.params if p.source == "default" and p.value is not None and family_defaults.get(p.name) != p.value]
+    if proposed:
+        listed = ", ".join(f"{p.label or p.name} {S.fmt(float(p.value)) if isinstance(p.value, (int, float)) else p.value}" for p in proposed)
+        ctx.gap(part.id, "dimensions", "assumption", f"{part.name} 的 {len(proposed)} 个尺寸是模型按常见比例假设的：{listed}；可在参数面板修改", False)
+
+
+BORE_PARAMS = {"blade_disk": "bore_diameter_mm", "wheel": "bore_diameter_mm"}
+BORE_CLEARANCE_MM = 0.5
+
+
+def _shaft_diameter(ctx: Ctx, part: PartDef) -> float | None:
+    v = ctx.values.get(part.id, {})
+    fam = ctx.families.get(part.id)
+    if fam == "shaft":
+        return v.get("diameter_mm")
+    if fam == "motor" and v.get("diameter_mm"):
+        return v.get("shaft_diameter_mm") or 0.2 * float(v["diameter_mm"])
+    return None
+
+
+def _derive_bores(ctx: Ctx) -> None:
+    """A rotor or wheel mated onto a shaft gets a bore of shaft diameter + running clearance,
+    unless the user gave one."""
+    for m in ctx.design.assembly.mates:
+        if m.type not in ("coaxial", "revolute"):
+            continue
+        for end, other in ((m.a, m.b), (m.b, m.a)):
+            part = ctx.parts.get(ctx.inst_part.get(end.instanceId, ""))
+            shaft = ctx.parts.get(ctx.inst_part.get(other.instanceId, ""))
+            if not part or not shaft or part.kind != "custom":
+                continue
+            name = BORE_PARAMS.get(ctx.families.get(part.id, ""))
+            d = _shaft_diameter(ctx, shaft)
+            if not name or d is None:
+                continue
+            given = next((p for p in part.params if p.name == name), None)
+            if given is not None and given.source == "user" and given.value:
+                if float(given.value) < float(d):
+                    ctx.gap(part.id, name, "conflict", f"{part.name} 的轴孔 Ø{S.fmt(float(given.value))} 小于 {shaft.name} 的轴径 Ø{S.fmt(float(d))}", True,
+                            (f"{part.name} 的轴孔改为多少？", "轴孔需大于轴径", [(f"Ø{S.fmt(float(d) + BORE_CLEARANCE_MM)}", S.fmt(float(d) + BORE_CLEARANCE_MM), True)]))
+                continue
+            bore = round(float(d) + BORE_CLEARANCE_MM, 2)
+            part.params = [p for p in part.params if p.name != name] + [
+                Param(name=name, label="轴孔直径", value=bore, unit="mm", source="derived", rule=f"{shaft.name} Ø{S.fmt(float(d))} + {S.fmt(BORE_CLEARANCE_MM)} running clearance")
+            ]
+            ctx.values.setdefault(part.id, {})[name] = bore

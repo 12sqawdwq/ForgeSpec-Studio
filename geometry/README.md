@@ -32,9 +32,17 @@ uv run pytest -q             # rule and build tests
 ## Rules
 
 - Standards: ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, ISO 15 (6001/6002), DIN 6885, DIN 471, migrated from `standards/*.json`. Clearance holes follow ISO 273 (medium series); counterbores for ISO 4762 follow DIN 974-1 with depth = head height + 0.5 mm.
-- Custom families: `block`, `plate`, `flange`, `shaft`, `spacer`, `bracket`. Hole patterns: `corners`, `bolt_circle`, `per_leg` (bracket), and `match`, which cuts clearance holes along the screws that pass through the part.
-- Screw length: clamp length (all clamped parts, minus the counterbore) plus thread engagement (1.0d steel, 1.25d cast iron, 2.0d aluminium), or plus washers + nut + 2P for through bolts, rounded up to the next preferred length.
-- Checks: valid BRep, bbox vs params, interference between placed bodies, screw/hole/counterbore fit, screw length, screw count vs holes, BOM vs placed bodies.
+- Custom families: `block`, `plate`, `flange`, `shaft`, `spacer`, `bracket`. Hole patterns: `corners`, `bolt_circle`, `per_leg` (bracket), and `match`, which cuts clearance holes along the screws that pass through the part. A spacer's `bore` takes screws like a hole.
+- Mechanism families (`forgespec_geo/mechanisms.py`): `casing` (revolved shell), `blade_disk` (fan, compressor or turbine stage), `engine_block`, `crankshaft`, `piston`, `connecting_rod`, `camshaft`, `wheel`, `motor`, `gimbal`, `five_bar_leg`. `/families` lists their params and interfaces.
+- Limits: lengths 0.1–5000 mm, thicknesses and walls up to 500 mm, counts per family (for example 2–120 blades, 1–16 cylinders); values outside raise a required conflict.
+- Screw length: clamp length (all clamped parts, minus the counterbore) plus thread engagement (1.0d steel, 1.25d cast iron, 2.0d aluminium), or plus washers + nut + 2P for through bolts (nut fastened to the same part or mated to the screw), rounded up to the next preferred length.
+- Quantities: screws get one per hole of the head-side part; nuts and washers follow their screws. The model's count is replaced and reported in `warnings`.
+- Sources: a model-picked standard size (size param with source `default`) and model-proposed dimensions (source `default`) stay defaults and raise one assumption gap per part.
+- Checks: valid BRep, bbox vs params, interference between placed bodies, screw/hole/counterbore fit, screw length, through-bolt length recomputed from the design, screw count vs holes, BOM vs placed bodies.
+
+## Placement
+
+Every interface is a list of frames (origin, z axis, x axis) in part-local coordinates. A mate puts the free instance's first frame of its interface onto the placed instance's frames: copy n goes to the n-th target frame, then `angle` rotates it about the shared z axis and `offset` moves it along z. `coincident` flips the free frame so the face normals oppose; `coaxial`, `revolute`, `prismatic` and `fastened` keep the directions. Screws seat on the counterbore floor or hole entry; nuts and washers stack on their screw below the clamped parts. The first custom instance is the root, and the analysis rejects any instance with no mate chain to it. Side faces (`left`, `right`, `front`, `back`) use x = up, so motors, legs and wheels mounted on either side stay upright.
 
 ## Exports
 

@@ -1,0 +1,184 @@
+import copy
+import json
+import struct
+from pathlib import Path
+
+import pytest
+
+from forgespec_geo.analysis import analyze
+from forgespec_geo.build import DATA_DIR, JOBS, build, check
+from forgespec_geo.checks import run_checks
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def load(name):
+    return json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def gaps(result, required=True):
+    return sorted(g["id"] for g in result["gaps"] if g["required"] == required)
+
+
+def param(result, part_id, name):
+    part = next(p for p in result["design"]["parts"] if p["id"] == part_id)
+    return next((p for p in part["params"] if p["name"] == name), None)
+
+
+def custom(pid, family, **params):
+    return {"id": pid, "name": pid, "kind": "custom", "family": family, "material": "steel",
+            "params": [{"name": k, "value": v, "source": "user"} for k, v in params.items()]}
+
+
+def std(pid, standard, designation, size_source=None):
+    part = {"id": pid, "name": pid, "kind": "standard", "standard": {"standard": standard, "designation": designation}, "params": []}
+    if size_source:
+        part["params"].append({"name": "size", "value": designation, "source": size_source})
+    return part
+
+
+def design(parts, instances, mates):
+    return {"name": "t", "assembly": {"id": "asm", "name": "t", "instances": [{"id": i, "partId": p, "qty": q} for i, p, q in instances],
+                                      "mates": [{"id": f"m{n}", "a": {"instanceId": a, "interface": ai}, "b": {"instanceId": b, "interface": bi}, "type": t, **kw}
+                                                for n, (a, ai, b, bi, t, kw) in enumerate(mates)]},
+            "parts": parts}
+
+
+def glb_nodes(job_id):
+    data = (DATA_DIR / "jobs" / job_id / "model.glb").read_bytes()
+    length = struct.unpack("<I", data[12:16])[0]
+    return [n.get("name") for n in json.loads(data[20 : 20 + length])["nodes"]]
+
+
+@pytest.mark.parametrize("name,nodes", [
+    ("turbofan", {"casing", "shaft", "fan", "hpc1", "hpc2", "combustor", "hpt1", "hpt2"}),
+    ("inline4", {"block", "crank", "rods#1", "rods#4", "pistons#1", "pistons#4", "cam"}),
+    ("balance_infantry", {"chassis", "motor_l", "motor_r", "wheel_l", "wheel_r", "yaw", "gimbal", "barrel"}),
+    ("wheel_leg", {"body", "leg_l", "leg_r", "wheel_l", "wheel_r"}),
+])
+def test_complex_assemblies_build_located_and_interference_free(name, nodes):
+    d = load(name)
+    r = analyze(d)
+    assert r["errors"] == [] and gaps(r) == []
+    out = build(d)
+    assert out["ok"], out
+    assert out["notes"] == []  # every instance located by a mate, nothing laid out along +X
+    not_passing = [c for c in check(out["jobId"]) if c["status"] != "pass"]
+    assert not_passing == []
+    assert nodes <= set(glb_nodes(out["jobId"]))
+
+
+def test_inline4_pistons_follow_crank_phases():
+    out = build(load("inline4"))
+    report = json.loads((DATA_DIR / "jobs" / out["jobId"] / "report.json").read_text(encoding="utf-8"))
+    z = {n["node"]: n["positionMm"][2] for n in report["nodes"] if n["instanceId"] == "pistons"}
+    # crank phases 0/180/180/0 with a 40 mm throw: outer pistons sit one stroke (80 mm) above the inner ones
+    assert z["pistons#1"] == pytest.approx(z["pistons#4"])
+    assert z["pistons#2"] == pytest.approx(z["pistons#3"])
+    assert z["pistons#1"] - z["pistons#2"] == pytest.approx(80)
+
+
+def test_mate_offset_and_direction():
+    d = load("turbofan")
+    out = build(d)
+    report = json.loads((DATA_DIR / "jobs" / out["jobId"] / "report.json").read_text(encoding="utf-8"))
+    pos = {n["node"]: n["positionMm"] for n in report["nodes"]}
+    assert pos["fan"][2] == pytest.approx(150 - 60)  # offset 150 along the casing axis, minus half the disk width
+    # the same mate written the other way round (a = free part) places the part identically
+    m = next(x for x in d["assembly"]["mates"] if x["id"] == "m_fan")
+    m["a"], m["b"], m["offset"] = m["b"], m["a"], -150
+    out2 = build(d)
+    report2 = json.loads((DATA_DIR / "jobs" / out2["jobId"] / "report.json").read_text(encoding="utf-8"))
+    assert {n["node"]: n["positionMm"] for n in report2["nodes"]}["fan"] == pytest.approx(pos["fan"])
+
+
+def test_unlocated_instance_is_a_structural_error():
+    d = load("balance_infantry")
+    d["assembly"]["mates"] = [m for m in d["assembly"]["mates"] if m["id"] != "m_wl"]
+    r = analyze(d)
+    assert any("wheel_l" in e and "not located" in e for e in r["errors"])
+
+
+def test_fastener_qty_is_derived_from_hole_count():
+    d = json.loads((FIXTURES / "mounting_block.json").read_text(encoding="utf-8"))
+    d["assembly"]["instances"][1]["qty"] = 2
+    d["parts"][0]["params"].append({"name": "edge_distance_mm", "value": 10, "source": "user"})
+    r = analyze(d)
+    assert "screw_m6:qty:conflict" not in gaps(r)
+    assert next(i for i in r["design"]["assembly"]["instances"] if i["id"] == "screws")["qty"] == 4
+    assert param(r, "screw_m6", "qty")["source"] == "derived"
+    assert any("qty 2 replaced by 4" in w for w in r["warnings"])
+
+
+def flange_with_nut(designation):
+    return design(
+        [custom("flange", "flange", outer_diameter_mm=60, thickness_mm=8, bore_diameter_mm=20, hole_count=4, hole_size="M3", bolt_circle_diameter_mm=40),
+         std("screw", "ISO 4762", designation), std("nut", "ISO 4032", "M3")],
+        [("flange", "flange", 1), ("screws", "screw", 4), ("nuts", "nut", 2)],
+        # S12 shape: the screw is joined only to its nut, and the nut to the flange holes
+        [("nuts", "thread", "flange", "holes", "fastened", {}), ("screws", "thread", "nuts", "thread", "fastened", {})])
+
+
+def test_through_bolt_with_nut_mated_to_screw_needs_clamp_nut_and_two_pitches():
+    r = analyze(flange_with_nut("M3x6"))
+    gap = next(g for g in r["gaps"] if g["id"] == "screw:length_mm:conflict")
+    assert gap["required"]
+    assert param(r, "screw", "min_length_mm")["value"] == pytest.approx(8 + 2.4 + 1.0)  # clamp + nut m + 2P
+    ok = analyze(flange_with_nut("M3"))
+    assert gaps(ok) == []
+    assert param(ok, "screw", "length_mm")["value"] == 12
+    assert next(i for i in ok["design"]["assembly"]["instances"] if i["id"] == "nuts")["qty"] == 4  # follows the screws
+
+
+def test_through_bolt_check_fails_a_short_screw_independently_of_the_analysis():
+    out = build(flange_with_nut("M3"))
+    assert out["ok"], out
+    checks = {c["id"]: c for c in check(out["jobId"])}
+    assert checks["screws:through_bolt"]["status"] == "pass"
+    job = JOBS[out["jobId"]]
+    screw = next(p for p in job.design["parts"] if p["id"] == "screw")
+    for p in screw["params"]:
+        if p["name"] == "length_mm":
+            p["value"] = 6
+        if p["name"] == "min_length_mm":
+            p["value"] = 0  # a stale analysis value must not hide the problem
+    checks = {c["id"]: c for c in run_checks(job)}
+    assert checks["screws:through_bolt"]["status"] == "fail"
+    assert "too short" in checks["screws:through_bolt"]["message"]
+
+
+def test_dimension_limits_raise_conflicts():
+    d = design([custom("plate", "plate", length_mm=1_000_000, width_mm=1_000_000, thickness_mm=1)], [("plate", "plate", 1)], [])
+    r = analyze(d)
+    assert {"plate:length_mm:conflict", "plate:width_mm:conflict"} <= set(gaps(r))
+    q = next(q for q in r["questions"] if q["gapIds"] == ["plate:length_mm:conflict"])
+    assert next(o for o in q["options"] if o.get("recommended"))["value"] == "5000"
+    ok = analyze(design([custom("plate", "plate", length_mm=300, width_mm=300, thickness_mm=1)], [("plate", "plate", 1)], []))
+    assert gaps(ok) == []
+
+
+def test_model_chosen_standard_size_is_a_default_with_an_assumption():
+    r = analyze(design([std("screw", "ISO 4762", "M6x10", size_source="default")], [("screw", "screw", 1)], []))
+    assert param(r, "screw", "size")["source"] == "default"
+    assert param(r, "screw", "length_mm")["source"] == "default"
+    assert "screw:size:assumption" in gaps(r, required=False)
+    stated = analyze(design([std("screw", "ISO 4762", "M6x10")], [("screw", "screw", 1)], []))
+    assert param(stated, "screw", "size")["source"] == "user" and gaps(stated, required=False) == []
+
+
+def spacer_with_screw(inner):
+    return design([custom("spacer", "spacer", outer_diameter_mm=12, inner_diameter_mm=inner, length_mm=15), std("screw", "ISO 4762", "M5")],
+                  [("spacer", "spacer", 1), ("screw", "screw", 1)],
+                  [("spacer", "bore", "screw", "head_seat", "coaxial", {})])
+
+
+def test_spacer_bore_must_clear_the_screw_and_the_screw_sits_on_the_spacer():
+    r = analyze(spacer_with_screw(5))
+    assert "spacer:inner_diameter_mm:conflict" in gaps(r)
+    d = spacer_with_screw(5.5)
+    d["parts"][1]["params"].append({"name": "thread_into", "value": "steel", "source": "user"})
+    out = build(d)
+    assert out["ok"], out
+    checks = {c["id"]: c for c in check(out["jobId"])}
+    assert checks["assembly:interference"]["status"] == "pass", checks["assembly:interference"]
+    assert checks["m0:length"]["status"] == "pass"  # clamp 15 + 1d engagement -> M5x20

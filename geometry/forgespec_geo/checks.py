@@ -6,7 +6,7 @@ from itertools import combinations
 from typing import Any
 
 from . import standards as S
-from .families import expected_bbox, hole_frames
+from .families import FAMILIES, expected_bbox, hole_frames
 
 INTERFERENCE_TOL_MM3 = 0.01
 
@@ -40,6 +40,12 @@ def run_checks(job) -> list[dict[str, Any]]:
         if part["kind"] == "standard":
             expected = sorted(float(x) for x in standard_expected_bbox(part))
             tol = [max(0.6, 0.03 * e) for e in expected]  # bd_warehouse models max-material heads
+        elif FAMILIES[part["family"]].mechanism:
+            # mechanism families state their envelope per local axis; None axes are not checked
+            per_axis = expected_bbox(part["family"], _values(part))
+            pairs = [(a, float(e)) for a, e in zip([bb.X, bb.Y, bb.Z], per_axis) if e is not None]
+            actual, expected = [a for a, _ in pairs], [e for _, e in pairs]
+            tol = [max(0.1, 0.002 * e) for e in expected]
         else:
             expected = sorted(float(x) for x in expected_bbox(part["family"], _values(part)))
             tol = [0.01] * 3
@@ -53,11 +59,14 @@ def run_checks(job) -> list[dict[str, Any]]:
     tapped_pairs = set()
     links = []
     for mate in design["assembly"]["mates"]:
-        if mate["type"] != "fastened":
+        if mate["type"] not in ("fastened", "coaxial"):
             continue
         a, b = mate["a"], mate["b"]
         pa, pb = parts[inst[a["instanceId"]]["partId"]], parts[inst[b["instanceId"]]["partId"]]
         fast, hole = ((a, pa), (b, pb)) if pa["kind"] == "standard" else ((b, pb), (a, pa))
+        if mate["type"] == "coaxial" and (fast[1]["kind"] != "standard" or hole[1]["kind"] != "custom"
+                                          or hole[0]["interface"] not in FAMILIES[hole[1]["family"]].hole_interfaces):
+            continue
         if hole[1]["kind"] == "custom":
             links.append((mate, fast, hole))
             if _values(hole[1]).get("hole_type") == "tapped":
@@ -91,8 +100,10 @@ def run_checks(job) -> list[dict[str, Any]]:
         d = fv.get("thread_d_mm")
         mid = mate["id"]
         problems = []
-        if hv.get("hole_size") != size:
+        if hv.get("hole_size") and hv.get("hole_size") != size:
             problems.append(f"hole size {hv.get('hole_size')} != screw {size}")
+        if hpart["family"] == "spacer" and float(hv.get("inner_diameter_mm") or 0) <= float(d or 0):
+            problems.append(f"spacer bore Ø{hv.get('inner_diameter_mm')} does not clear d={d}")
         if hv.get("hole_type") in ("clearance", "counterbore"):
             clr = hv.get("clearance_diameter_mm")
             iso = S.clearance_hole(size)
@@ -121,12 +132,14 @@ def run_checks(job) -> list[dict[str, Any]]:
             out.append(_check(f"{mid}:length", "assembly", "pass" if length >= need - 1e-6 else "fail",
                               f"{fpart['standard']['designation']}: length {S.fmt(length)} mm >= required {S.fmt(need)} mm ({rule})"
                               if length >= need - 1e-6 else f"{fpart['standard']['designation']} too short: {S.fmt(length)} < {S.fmt(need)} mm ({rule})", fpart["id"]))
-        if hv.get("hole_pattern") != "match":
-            frames = hole_frames(hpart["family"], hv).get(hend["interface"], [])
+        frames = hole_frames(hpart["family"], hv).get(hend["interface"], [])
+        if hv.get("hole_pattern") != "match" and frames:
             expected = len(frames) * sum(i["qty"] for i in inst.values() if i["partId"] == hpart["id"])
             qty = inst[fend["instanceId"]]["qty"]
             out.append(_check(f"{mid}:count", "assembly", "pass" if qty == expected else "fail",
                               f"{qty} screws for {expected} holes in {hpart['name']}.{hend['interface']}", fpart["id"]))
+
+    out += _through_bolt_checks(design, parts, inst)
 
     rows = bom(design)
     nodes = len(job.placed)
@@ -137,4 +150,61 @@ def run_checks(job) -> list[dict[str, Any]]:
                       + ", ".join(f"{r['designation']} x{r['qty']}" for r in rows)))
     for note in job.notes:
         out.append(_check(f"assembly:layout:{len(out)}", "assembly", "warn", note))
+    return out
+
+
+def _through_bolt_checks(design: dict[str, Any], parts: dict[str, Any], inst: dict[str, Any]) -> list[dict[str, Any]]:
+    """Recompute through-bolt length from the design: clamp + washers + nut + 2P, independent of
+    the analysis' derived min_length_mm."""
+    mates = [m for m in design["assembly"]["mates"] if m["type"] in ("fastened", "coaxial")]
+
+    def kind(iid: str) -> str | None:
+        p = parts[inst[iid]["partId"]]
+        return S.table()["standards"][p["standard"]["standard"]]["kind"] if p["kind"] == "standard" else None
+
+    def partners(iid: str) -> list[tuple[str, str]]:
+        out = []
+        for m in mates:
+            for end, other in ((m["a"], m["b"]), (m["b"], m["a"])):
+                if end["instanceId"] == iid:
+                    out.append((other["instanceId"], other["interface"]))
+        return out
+
+    out = []
+    for sid in inst:
+        if kind(sid) != "screw":
+            continue
+        direct = [o for o, _ in partners(sid)]
+        holes = {(o, i) for o, i in partners(sid) if parts[inst[o]["partId"]]["kind"] == "custom"}
+        nuts = [o for o in direct if kind(o) == "nut"]
+        washers = [o for o in direct if kind(o) == "washer"]
+        for o in [x for x in inst if kind(x) in ("nut", "washer")]:
+            theirs = {(h, i) for h, i in partners(o) if parts[inst[h]["partId"]]["kind"] == "custom"}
+            if o in direct:
+                holes |= theirs
+            elif theirs & holes:
+                (nuts if kind(o) == "nut" else washers).append(o)
+        if not nuts:
+            continue
+        sv = _values(parts[inst[sid]["partId"]])
+        clamp = 0.0
+        for h, iface in holes:
+            hp = parts[inst[h]["partId"]]
+            if iface not in FAMILIES[hp["family"]].hole_interfaces:
+                continue
+            hv = _values(hp)
+            tp = FAMILIES[hp["family"]].thickness_param
+            clamp += float(hv.get(tp) or 0) if tp else 0.0
+            if hv.get("hole_type") == "counterbore":
+                clamp -= float(hv.get("counterbore_depth_mm") or 0)
+        washer_h = sum(float(_values(parts[inst[w]["partId"]]).get("thickness_mm") or 0) for w in set(washers))
+        nut_m = float(_values(parts[inst[nuts[0]]["partId"]]).get("thickness_mm") or 0)
+        pitch = float(sv.get("pitch_mm") or 0)
+        need = clamp + washer_h + nut_m + 2 * pitch
+        length = float(sv.get("length_mm") or 0)
+        des = parts[inst[sid]["partId"]]["standard"]["designation"]
+        rule = f"clamp {S.fmt(clamp)} + washers {S.fmt(washer_h)} + nut {S.fmt(nut_m)} + 2P {S.fmt(2 * pitch)} = {S.fmt(need)} mm"
+        ok = length >= need - 1e-6
+        out.append(_check(f"{sid}:through_bolt", "assembly", "pass" if ok else "fail",
+                          f"{des} through bolt {'fits' if ok else 'too short'}: {S.fmt(length)} mm vs {rule}", inst[sid]["partId"]))
     return out
