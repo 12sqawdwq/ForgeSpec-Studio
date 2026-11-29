@@ -23,12 +23,14 @@ const paramSchema = obj(
     name: str("e.g. length_mm, width_mm, height_mm, thickness_mm, hole_pattern (corners|bolt_circle|none), hole_size (M6), hole_type (clearance|counterbore|tapped), hole_count, bolt_circle_diameter_mm, edge_distance_mm"),
     value: scalar,
     unit: str(),
+    source: { type: "string", enum: ["user", "default"], description: "user = stated in the brief; default = a typical value you propose for an unstated size" },
   },
   ["name", "value"],
 );
 
 const DECOMPOSE_SCHEMA = obj(
   {
+    out_of_scope: str("only when the brief is not a mechanical part or assembly (a character, a story, software...): say why, and send nothing else"),
     name: str("design name"),
     parts: {
       type: "array",
@@ -37,8 +39,18 @@ const DECOMPOSE_SCHEMA = obj(
           id: str(),
           name: str("display name in the user's language"),
           kind: { type: "string", enum: ["standard", "custom"] },
-          family: str("custom: block|plate|flange|shaft|spacer|bracket; standard: leave empty"),
-          standard: obj({ standard: str("e.g. ISO 4762"), designation: str("e.g. M6 or M6x20"), attributes: { type: "object", additionalProperties: { type: "string" } } }, ["standard", "designation"]),
+          family: str(
+            "custom: block|plate|flange|shaft|spacer|bracket|casing|blade_disk|engine_block|crankshaft|piston|connecting_rod|camshaft|wheel|motor|gimbal|five_bar_leg; standard: leave empty",
+          ),
+          standard: obj(
+            {
+              standard: str("e.g. ISO 4762"),
+              designation: str("e.g. M6 or M6x20"),
+              attributes: { type: "object", additionalProperties: { type: "string" } },
+              chosen_by_model: { type: "boolean", description: "true when the user did not state this size and you picked it" },
+            },
+            ["standard", "designation"],
+          ),
           function: str(),
           process: str(),
           material: str("only if the user stated it"),
@@ -55,13 +67,16 @@ const DECOMPOSE_SCHEMA = obj(
           id: str(),
           a: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
           b: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
-          type: { type: "string", enum: ["coaxial", "coincident", "fastened"] },
+          type: { type: "string", enum: ["coaxial", "coincident", "fastened", "revolute", "prismatic"] },
+          offset: { type: "number", description: "mm along a's axis or face normal" },
+          angle: { type: "number", description: "deg about the shared axis; a revolute joint's position" },
+          limits: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "joint range: deg (revolute) or mm (prismatic)" },
         },
         ["id", "a", "b", "type"],
       ),
     },
   },
-  ["name", "parts", "instances", "mates"],
+  [],
 );
 
 export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
@@ -71,15 +86,24 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     description: "Submit the assembly decomposition (parts, instances, mates). The geometry service fills standard and derived params and returns errors to fix or the analysis.",
     parameters: DECOMPOSE_SCHEMA,
     execute: async (_id, p: any) => {
+      if (p.out_of_scope) {
+        // Not a mechanical design: end the session with the reason instead of inventing parts.
+        s.state.error = `不在设计范围内：${p.out_of_scope}`;
+        return result(s.state.error, undefined, { isError: true, terminate: true });
+      }
+      if (!p.name || !Array.isArray(p.parts) || !Array.isArray(p.instances) || !Array.isArray(p.mates)) {
+        return result("decompose needs name, parts, instances and mates (or out_of_scope)", undefined, { isError: true });
+      }
       const design: DesignSpec = {
         name: p.name,
-        assembly: { id: "asm", name: p.name, instances: p.instances ?? [], mates: p.mates ?? [] },
-        parts: (p.parts ?? []).map((part: any) => ({
-          ...part,
-          family: part.family ?? "",
-          interfaces: [],
-          params: (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: "user", required: false })),
-        })),
+        assembly: { id: "asm", name: p.name, instances: p.instances, mates: p.mates },
+        parts: p.parts.map((part: any) => {
+          const { chosen_by_model, ...standard } = part.standard ?? {};
+          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.source === "default" ? "default" : "user", required: false }));
+          // A size the model picked stays a default: the analysis flags it as an assumption to confirm.
+          if (chosen_by_model) params.push({ name: "size", label: "size", value: standard.designation, source: "default", required: false });
+          return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
+        }),
       };
       const a = await s.geo.analyze(design);
       if (a.errors.length) return result(`decomposition rejected: ${a.errors.join("; ")}`, undefined, { isError: true });

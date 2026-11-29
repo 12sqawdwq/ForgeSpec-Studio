@@ -24,6 +24,7 @@ export interface Internal {
   checkRounds: number;
   structureErrors?: string[]; // errors from the last analysis; gaps are not computed while they exist
   answerCounts?: Record<string, number>; // gap id -> times the user answered it
+  repairRounds?: number; // failed checks sent back to the model in the current run
 }
 
 export interface Deps {
@@ -33,6 +34,7 @@ export interface Deps {
 }
 
 const MAX_QUESTIONS = 3;
+const MAX_REPAIR_ROUNDS = 2;
 const now = () => new Date().toISOString();
 
 const STRUCTURE_GAP = "assembly:structure:";
@@ -282,9 +284,17 @@ export class DesignSession {
     const b = this.state.build as BuildResult;
     const { checks } = await this.geo.check(b.jobId);
     b.checks = checks;
-    const failed = checks.some((c) => c.status === "fail");
+    const failed = checks.filter((c) => c.status === "fail");
     this.internal.checkRounds += 1;
-    this.setPhase(failed && this.internal.checkRounds < 2 ? "parametrize" : "done");
+    const rounds = this.internal.repairRounds ?? 0;
+    if (failed.length && this.inAgentRun && rounds < MAX_REPAIR_ROUNDS) {
+      // Back to parametrize with the failures; the model repairs, then code rebuilds and re-checks.
+      this.internal.repairRounds = rounds + 1;
+      this.setPhase("parametrize");
+    } else {
+      if (failed.length) this.log({ role: "tool", tool: "check", text: `check: finished with ${failed.length} failing check(s) after ${rounds} repair round(s)` });
+      this.setPhase("done");
+    }
     return checks;
   }
 
@@ -336,6 +346,8 @@ export class DesignSession {
     this.state.running = true;
     this.state.error = undefined;
     this.internal.askedThisRun = false;
+    this.internal.repairRounds = 0;
+    this.inAgentRun = true;
     this.emitState();
     try {
       await this.prompt(text);
@@ -345,10 +357,20 @@ export class DesignSession {
         const tool = PHASE_TOOLS[this.state.phase].at(-1);
         await this.prompt(`[harness] Phase ${this.state.phase} is not finished. Call ${tool} now.`);
       }
-      await this.driveInCode();
+      // Failed checks put the phase back to parametrize; give the model the failures, at most
+      // MAX_REPAIR_ROUNDS times, and let code rebuild and re-check after each repair.
+      for (let prompts = 0; (await this.driveInCode()) === "repair" && !this.state.error && prompts < MAX_REPAIR_ROUNDS; prompts++) {
+        await this.prompt(this.repairPrompt());
+      }
+      const failing = this.state.build?.checks.filter((c) => c.status === "fail").length ?? 0;
+      if (this.state.phase === "parametrize" && failing && !this.state.error) {
+        this.log({ role: "tool", tool: "check", text: `check: finished with ${failing} failing check(s) after ${this.internal.repairRounds ?? 0} repair round(s)` });
+        this.setPhase("done");
+      }
     } catch (err) {
       this.state.error = err instanceof Error ? err.message : String(err);
     } finally {
+      this.inAgentRun = false;
       if (this.state.error) this.state.phase = "error";
       this.state.running = false;
       this.save();
@@ -363,11 +385,12 @@ export class DesignSession {
   }
 
   /** Fallback: finish the phases that need no model judgment. */
-  async driveInCode() {
-    for (let i = 0; i < 6; i++) {
+  async driveInCode(): Promise<"repair" | void> {
+    for (let i = 0; i < 8; i++) {
       const phase = this.state.phase;
-      if (phase === "parametrize" && this.state.build?.checks.some((c) => c.status === "fail")) {
-        this.setPhase("done"); // the model did not fix the failing checks; report them instead of rebuilding
+      if (phase === "parametrize" && this.state.build?.checks.some((c) => c.status === "fail") && this.awaitingRepair()) {
+        if (this.inAgentRun) return "repair"; // the model has not acted on the failures yet
+        this.setPhase("done");
       } else if (phase === "parametrize" && this.state.design) {
         const a = await this.reanalyze();
         if (a.errors.length) return void (this.state.error = `装配结构有错误，模型未能修正：${a.errors.join("；")}`);
@@ -496,6 +519,23 @@ export class DesignSession {
     this.save();
     this.emitState();
     return [];
+  }
+
+  private inAgentRun = false;
+  private repairedJob?: string;
+
+  /** True while the failing build has not been sent to the model for repair. */
+  private awaitingRepair(): boolean {
+    const job = this.state.build?.jobId;
+    if (job === this.repairedJob) return false;
+    this.repairedJob = job;
+    return true;
+  }
+
+  private repairPrompt(): string {
+    const fails = (this.state.build?.checks ?? []).filter((c) => c.status === "fail").map((c) => `- ${c.id}: ${c.message}`);
+    return `[harness] 检查未通过（修复第 ${this.internal.repairRounds ?? 1}/${MAX_REPAIR_ROUNDS} 轮）：\n${fails.join("\n")}\n` +
+      "请用 set_params 修改相关参数，或用 decompose 重新提交装配（配合关系、offset、angle），然后调用 analyze_gaps；之后会自动重建并检查。";
   }
 
   /** User-triggered build: deterministic build + check without the model. */
