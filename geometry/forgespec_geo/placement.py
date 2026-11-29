@@ -192,7 +192,7 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             if qty > len(targets):
                 notes.append(f"{u_iid}: {qty} copies but {p_iid}.{placed_end['interface']} has {len(targets)} frames; copies share frames")
             progress = True
-        progress = _place_nuts(design, parts, inst, locs) or progress
+        progress = _place_nuts(design, parts, inst, locs, shapes) or progress
 
     placed: list[Placed] = []
     for i in instances:
@@ -242,7 +242,7 @@ def _screw_through_nut_mates(design, parts, inst) -> list[dict[str, Any]]:
     return extra
 
 
-def _place_nuts(design, parts, inst, locs) -> bool:
+def _place_nuts(design, parts, inst, locs, shapes) -> bool:
     """Washers, then a nut, go on each screw's axis below the clamped stack."""
     fastened = [m for m in design["assembly"]["mates"] if m["type"] in ("fastened", "coaxial")]
     kind = {iid: std_kind(parts[i["partId"]]) for iid, i in inst.items()}
@@ -270,8 +270,12 @@ def _place_nuts(design, parts, inst, locs) -> bool:
             offset = float(values(parts[inst[screw]["partId"]]).get("clamp_length_mm") or 0)
             if which == "nut":
                 for w in inst:
-                    if kind[w] == "washer" and (screw in partners(w) or holes_of(w) & holes_of(iid)):
-                        offset += float(values(parts[inst[w]["partId"]]).get("thickness_mm") or 0)
+                    # a washer counts when it is on this screw, or on the holes this nut or screw passes through
+                    if kind[w] == "washer" and (screw in partners(w) or holes_of(w) & (holes_of(iid) | holes_of(screw))):
+                        pid = inst[w]["partId"]
+                        bb = shapes[pid].bounding_box() if pid in shapes else None
+                        # bd_warehouse washers are max-material, thicker than the nominal param
+                        offset += max(float(values(parts[pid]).get("thickness_mm") or 0), bb.max.Z - bb.min.Z if bb else 0)
             for k in range(inst[iid]["qty"]):
                 base = locs.get((screw, k % inst[screw]["qty"]))
                 if base is not None:

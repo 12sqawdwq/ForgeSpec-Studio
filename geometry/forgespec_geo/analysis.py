@@ -1013,6 +1013,34 @@ def _check_locating(ctx: Ctx) -> None:
     missing = [i.id for i in instances if i.id not in seen]
     if missing:
         ctx.errors.append(f"instances {', '.join(missing)} are not located: no mate chain connects them to the root instance '{root}'. {LOCATING_HINT}")
+    _check_shared_positions(ctx)
+
+
+def _check_shared_positions(ctx: Ctx) -> None:
+    """Copies of an instance go to the frames of the interface they mate to; with fewer frames than
+    copies, several copies land in one place (two bearings on one shaft axis)."""
+    from .placement import resolve_interface  # placement imports this package's families; import late
+
+    qty = {i.id: i.qty for i in ctx.design.assembly.instances}
+    for i in ctx.design.assembly.instances:
+        part = ctx.parts[i.partId]
+        if i.qty < 2 or _std_kind(part) in ("screw", "nut", "washer", "retaining_ring", "pin"):
+            continue
+        mates = [m for m in ctx.design.assembly.mates if i.id in (m.a.instanceId, m.b.instanceId)]
+        if any(m.type == "fastened" for m in mates):
+            continue
+        frames = []
+        for m in mates:
+            other = m.b if m.a.instanceId == i.id else m.a
+            if other.instanceId not in qty:
+                continue
+            target = ctx.parts[ctx.inst_part[other.instanceId]]
+            frames.append(len(resolve_interface(dump(target), other.interface)) * qty[other.instanceId])
+        if frames and max(frames) < i.qty:
+            ctx.errors.append(
+                f"instance '{i.id}' has qty {i.qty} but its mates give only {max(frames)} position(s), so the copies overlap. "
+                f"Use one instance per position (e.g. '{i.id}_1', '{i.id}_2') with its own mate and offset along the axis."
+            )
 
 
 def _default_param_assumptions(ctx: Ctx, part: PartDef) -> None:

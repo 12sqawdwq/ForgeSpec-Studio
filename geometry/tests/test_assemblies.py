@@ -182,3 +182,29 @@ def test_spacer_bore_must_clear_the_screw_and_the_screw_sits_on_the_spacer():
     checks = {c["id"]: c for c in check(out["jobId"])}
     assert checks["assembly:interference"]["status"] == "pass", checks["assembly:interference"]
     assert checks["m0:length"]["status"] == "pass"  # clamp 15 + 1d engagement -> M5x20
+
+
+def test_copies_with_one_mate_position_are_a_structural_error():
+    d = design([custom("shaft", "shaft", diameter_mm=15, length_mm=90), std("brg", "ISO 15", "6002")],
+               [("shaft", "shaft", 1), ("brgs", "brg", 2)],
+               [("brgs", "bore", "shaft", "axis", "coaxial", {})])
+    r = analyze(d)
+    assert any("'brgs' has qty 2" in e for e in r["errors"])
+    d["assembly"]["instances"] = [{"id": "b1", "partId": "brg", "qty": 1}, {"id": "b2", "partId": "brg", "qty": 1}, d["assembly"]["instances"][0]]
+    d["assembly"]["mates"] = [{"id": f"m{k}", "a": {"instanceId": b, "interface": "bore"}, "b": {"instanceId": "shaft", "interface": "axis"},
+                               "type": "coaxial", "offset": off} for k, (b, off) in enumerate((("b1", -20), ("b2", 20)))]
+    assert not analyze(d)["errors"]
+
+
+def test_nut_stacks_below_a_washer_fastened_to_the_same_holes():
+    d = design(
+        [custom("flange", "flange", outer_diameter_mm=60, thickness_mm=8, bore_diameter_mm=20, hole_count=4, hole_size="M3", bolt_circle_diameter_mm=40),
+         std("screw", "ISO 4762", "M3x16"), std("washer", "ISO 7089", "M3"), std("nut", "ISO 4032", "M3")],
+        [("flange", "flange", 1), ("screws", "screw", 4), ("washers", "washer", 4), ("nuts", "nut", 4)],
+        # H2 shape: the washer is fastened to the holes, the nut only to the screw
+        [("screws", "thread", "flange", "holes", "fastened", {}), ("flange", "holes", "washers", "bore", "fastened", {}),
+         ("screws", "thread", "nuts", "thread", "fastened", {})])
+    out = build(d)
+    assert out["ok"], out
+    interference = next(c for c in check(out["jobId"]) if "interference" in c["id"])
+    assert interference["status"] == "pass", interference["message"]
