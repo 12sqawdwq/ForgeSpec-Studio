@@ -55,6 +55,9 @@ def glb_nodes(job_id):
     ("inline4", {"block", "crank", "rods#1", "rods#4", "pistons#1", "pistons#4", "cam"}),
     ("balance_infantry", {"chassis", "motor_l", "motor_r", "wheel_l", "wheel_r", "yaw", "gimbal", "barrel"}),
     ("wheel_leg", {"body", "leg_l", "leg_r", "wheel_l", "wheel_r"}),
+    # 71 parts in four subassemblies: every bolt goes through holes that line up by construction
+    ("inline4_full", {"bottom/block", "bottom/caps#5", "bottom/pan_bolts#12", "top/head", "top/cams#2", "top/cover_bolts#8",
+                      "train/crank", "train/flywheel", "train/sets/pin#4", "head_bolts#10"}),
 ])
 def test_complex_assemblies_build_located_and_interference_free(name, nodes):
     d = load(name)

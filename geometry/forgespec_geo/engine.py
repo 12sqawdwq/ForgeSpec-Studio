@@ -423,7 +423,7 @@ def _pan(v: Values):
     wall = val(v, "wall_mm", 4)
     head_r = 0.85 * _d(L.pan_bolt) + 1  # bolt head radius + 1 mm: the tub stays inside the bolt line
     tub_half_y = min(abs(y) for _, y in L.pan_bolt_xy) - head_r
-    tub_half_x = L.length / 2 - 12 - head_r
+    tub_half_x = L.length / 2 - 2  # bolts run along the side rails only, so the tub covers the end bulkheads
     return L, depth, flange_t, wall, tub_half_x, tub_half_y
 
 
@@ -448,6 +448,7 @@ def oil_pan_gen(v: Values):
     flange = Box(L.length, L.width, flange_t, align=mx) - Box(2 * (tub_x - wall), 2 * (tub_y - wall), flange_t, align=mx)
     tub = Box(2 * tub_x, 2 * tub_y, depth, align=mx) - Location((0, 0, 0)) * Box(2 * (tub_x - wall), 2 * (tub_y - wall), depth - wall, align=mx)
     body = flange + tub
+    body -= Location((0, 0, 0), (0, 90, 0)) * Cylinder(L.main_r + 2, L.length + 2)  # crank seal notches in the end walls
     body += Location((0.3 * L.length, 0, -depth)) * Cylinder(0.12 * L.bore, 6, align=mx)  # drain boss
     for k in range(1, 4):  # cooling fins on the sump floor
         body += Location((0, (k - 2) * 0.5 * tub_y, -depth)) * Box(1.6 * tub_x, 3, 6, align=mx)

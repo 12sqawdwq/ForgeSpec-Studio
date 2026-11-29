@@ -1,0 +1,682 @@
+{
+ "name": "直列四缸发动机（完整）",
+ "assembly": {
+  "id": "asm",
+  "name": "直列四缸发动机",
+  "instances": [
+   {
+    "id": "bottom",
+    "assemblyId": "bottom_end",
+    "qty": 1
+   },
+   {
+    "id": "top",
+    "assemblyId": "top_end",
+    "qty": 1
+   },
+   {
+    "id": "train",
+    "assemblyId": "crank_train",
+    "qty": 1
+   },
+   {
+    "id": "head_bolts",
+    "partId": "head_bolt",
+    "qty": 10
+   }
+  ],
+  "mates": [
+   {
+    "id": "m_head",
+    "a": {
+     "instanceId": "bottom",
+     "interface": "deck"
+    },
+    "b": {
+     "instanceId": "top",
+     "interface": "bottom"
+    },
+    "type": "coincident"
+   },
+   {
+    "id": "m_train",
+    "a": {
+     "instanceId": "bottom",
+     "interface": "crank_axis"
+    },
+    "b": {
+     "instanceId": "train",
+     "interface": "main_axis"
+    },
+    "type": "revolute",
+    "limits": [
+     0,
+     360
+    ]
+   },
+   {
+    "id": "m_hb1",
+    "a": {
+     "instanceId": "head_bolts",
+     "interface": "head_seat"
+    },
+    "b": {
+     "instanceId": "top",
+     "interface": "head_bolt_holes"
+    },
+    "type": "fastened"
+   },
+   {
+    "id": "m_hb2",
+    "a": {
+     "instanceId": "head_bolts",
+     "interface": "thread"
+    },
+    "b": {
+     "instanceId": "bottom",
+     "interface": "head_bolt_holes"
+    },
+    "type": "fastened"
+   }
+  ]
+ },
+ "assemblies": [
+  {
+   "id": "piston_set",
+   "name": "活塞连杆组",
+   "instances": [
+    {
+     "id": "rod",
+     "partId": "rod",
+     "qty": 1
+    },
+    {
+     "id": "piston",
+     "partId": "piston",
+     "qty": 1
+    },
+    {
+     "id": "pin",
+     "partId": "pin",
+     "qty": 1
+    }
+   ],
+   "mates": [
+    {
+     "id": "m_pin",
+     "a": {
+      "instanceId": "rod",
+      "interface": "small_end"
+     },
+     "b": {
+      "instanceId": "piston",
+      "interface": "pin"
+     },
+     "type": "revolute"
+    },
+    {
+     "id": "m_ppin",
+     "a": {
+      "instanceId": "piston",
+      "interface": "pin"
+     },
+     "b": {
+      "instanceId": "pin",
+      "interface": "axis"
+     },
+     "type": "coaxial"
+    }
+   ],
+   "ports": [
+    {
+     "name": "big_end",
+     "instanceId": "rod",
+     "interface": "big_end"
+    }
+   ]
+  },
+  {
+   "id": "crank_train",
+   "name": "曲柄连杆机构",
+   "instances": [
+    {
+     "id": "crank",
+     "partId": "crank",
+     "qty": 1
+    },
+    {
+     "id": "sets",
+     "assemblyId": "piston_set",
+     "qty": 4
+    },
+    {
+     "id": "flywheel",
+     "partId": "flywheel",
+     "qty": 1
+    },
+    {
+     "id": "fw_bolts",
+     "partId": "fw_bolt",
+     "qty": 6
+    }
+   ],
+   "mates": [
+    {
+     "id": "m_rods",
+     "a": {
+      "instanceId": "crank",
+      "interface": "crank_pins"
+     },
+     "b": {
+      "instanceId": "sets",
+      "interface": "big_end"
+     },
+     "type": "revolute"
+    },
+    {
+     "id": "m_fw",
+     "a": {
+      "instanceId": "crank",
+      "interface": "flange"
+     },
+     "b": {
+      "instanceId": "flywheel",
+      "interface": "mount"
+     },
+     "type": "coincident"
+    },
+    {
+     "id": "m_fwb1",
+     "a": {
+      "instanceId": "fw_bolts",
+      "interface": "head_seat"
+     },
+     "b": {
+      "instanceId": "flywheel",
+      "interface": "bolt_holes"
+     },
+     "type": "fastened"
+    },
+    {
+     "id": "m_fwb2",
+     "a": {
+      "instanceId": "fw_bolts",
+      "interface": "thread"
+     },
+     "b": {
+      "instanceId": "crank",
+      "interface": "flywheel_holes"
+     },
+     "type": "fastened"
+    }
+   ],
+   "ports": [
+    {
+     "name": "main_axis",
+     "instanceId": "crank",
+     "interface": "axis"
+    }
+   ]
+  },
+  {
+   "id": "bottom_end",
+   "name": "下缸体组",
+   "instances": [
+    {
+     "id": "block",
+     "partId": "block",
+     "qty": 1
+    },
+    {
+     "id": "caps",
+     "partId": "cap",
+     "qty": 5
+    },
+    {
+     "id": "cap_bolts",
+     "partId": "cap_bolt",
+     "qty": 10
+    },
+    {
+     "id": "pan",
+     "partId": "pan",
+     "qty": 1
+    },
+    {
+     "id": "pan_bolts",
+     "partId": "pan_bolt",
+     "qty": 12
+    }
+   ],
+   "mates": [
+    {
+     "id": "m_caps",
+     "a": {
+      "instanceId": "block",
+      "interface": "main_caps"
+     },
+     "b": {
+      "instanceId": "caps",
+      "interface": "top"
+     },
+     "type": "coincident"
+    },
+    {
+     "id": "m_cb1",
+     "a": {
+      "instanceId": "cap_bolts",
+      "interface": "head_seat"
+     },
+     "b": {
+      "instanceId": "caps",
+      "interface": "bolt_holes"
+     },
+     "type": "fastened"
+    },
+    {
+     "id": "m_cb2",
+     "a": {
+      "instanceId": "cap_bolts",
+      "interface": "thread"
+     },
+     "b": {
+      "instanceId": "block",
+      "interface": "main_cap_holes"
+     },
+     "type": "fastened"
+    },
+    {
+     "id": "m_pan",
+     "a": {
+      "instanceId": "block",
+      "interface": "bottom"
+     },
+     "b": {
+      "instanceId": "pan",
+      "interface": "top"
+     },
+     "type": "coincident"
+    },
+    {
+     "id": "m_pb1",
+     "a": {
+      "instanceId": "pan_bolts",
+      "interface": "head_seat"
+     },
+     "b": {
+      "instanceId": "pan",
+      "interface": "bolt_holes"
+     },
+     "type": "fastened"
+    },
+    {
+     "id": "m_pb2",
+     "a": {
+      "instanceId": "pan_bolts",
+      "interface": "thread"
+     },
+     "b": {
+      "instanceId": "block",
+      "interface": "pan_holes"
+     },
+     "type": "fastened"
+    }
+   ],
+   "ports": [
+    {
+     "name": "deck",
+     "instanceId": "block",
+     "interface": "top"
+    },
+    {
+     "name": "head_bolt_holes",
+     "instanceId": "block",
+     "interface": "head_bolt_holes"
+    },
+    {
+     "name": "crank_axis",
+     "instanceId": "block",
+     "interface": "crank_axis"
+    }
+   ]
+  },
+  {
+   "id": "top_end",
+   "name": "缸盖总成",
+   "instances": [
+    {
+     "id": "head",
+     "partId": "head",
+     "qty": 1
+    },
+    {
+     "id": "cams",
+     "partId": "cam",
+     "qty": 2
+    },
+    {
+     "id": "cover",
+     "partId": "cover",
+     "qty": 1
+    },
+    {
+     "id": "cover_bolts",
+     "partId": "cover_bolt",
+     "qty": 8
+    }
+   ],
+   "mates": [
+    {
+     "id": "m_cams",
+     "a": {
+      "instanceId": "head",
+      "interface": "cam_axes"
+     },
+     "b": {
+      "instanceId": "cams",
+      "interface": "axis"
+     },
+     "type": "revolute"
+    },
+    {
+     "id": "m_cover",
+     "a": {
+      "instanceId": "head",
+      "interface": "top"
+     },
+     "b": {
+      "instanceId": "cover",
+      "interface": "bottom"
+     },
+     "type": "coincident"
+    },
+    {
+     "id": "m_cv1",
+     "a": {
+      "instanceId": "cover_bolts",
+      "interface": "head_seat"
+     },
+     "b": {
+      "instanceId": "cover",
+      "interface": "bolt_holes"
+     },
+     "type": "fastened"
+    },
+    {
+     "id": "m_cv2",
+     "a": {
+      "instanceId": "cover_bolts",
+      "interface": "thread"
+     },
+     "b": {
+      "instanceId": "head",
+      "interface": "cover_holes"
+     },
+     "type": "fastened"
+    }
+   ],
+   "ports": [
+    {
+     "name": "bottom",
+     "instanceId": "head",
+     "interface": "bottom"
+    },
+    {
+     "name": "head_bolt_holes",
+     "instanceId": "head",
+     "interface": "head_bolt_holes"
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "block",
+   "name": "缸体",
+   "kind": "custom",
+   "family": "engine_block",
+   "material": "HT250 灰铸铁",
+   "params": [
+    {
+     "name": "cylinders",
+     "value": 4,
+     "source": "user"
+    },
+    {
+     "name": "bore_diameter_mm",
+     "value": 80,
+     "source": "user"
+    },
+    {
+     "name": "bore_spacing_mm",
+     "value": 90,
+     "source": "user"
+    },
+    {
+     "name": "deck_height_mm",
+     "value": 230,
+     "source": "user"
+    },
+    {
+     "name": "width_mm",
+     "value": 180,
+     "source": "user"
+    },
+    {
+     "name": "cam_towers",
+     "value": "no",
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "cap",
+   "name": "主轴承盖",
+   "kind": "custom",
+   "family": "main_bearing_cap",
+   "material": "球墨铸铁 QT600",
+   "params": []
+  },
+  {
+   "id": "pan",
+   "name": "油底壳",
+   "kind": "custom",
+   "family": "oil_pan",
+   "material": "ADC12 铝合金",
+   "params": []
+  },
+  {
+   "id": "head",
+   "name": "缸盖",
+   "kind": "custom",
+   "family": "cylinder_head",
+   "material": "A356 铝合金",
+   "params": []
+  },
+  {
+   "id": "cover",
+   "name": "气门室盖",
+   "kind": "custom",
+   "family": "valve_cover",
+   "material": "ADC12 铝合金",
+   "params": []
+  },
+  {
+   "id": "cam",
+   "name": "凸轮轴",
+   "kind": "custom",
+   "family": "camshaft",
+   "material": "42CrMo 钢",
+   "params": []
+  },
+  {
+   "id": "crank",
+   "name": "曲轴",
+   "kind": "custom",
+   "family": "crankshaft",
+   "material": "42CrMo 钢",
+   "params": [
+    {
+     "name": "stroke_mm",
+     "value": 80,
+     "source": "user"
+    },
+    {
+     "name": "main_diameter_mm",
+     "value": 55,
+     "source": "user"
+    },
+    {
+     "name": "pin_diameter_mm",
+     "value": 45,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "rod",
+   "name": "连杆",
+   "kind": "custom",
+   "family": "connecting_rod",
+   "material": "40Cr 钢",
+   "params": [
+    {
+     "name": "center_distance_mm",
+     "value": 140,
+     "source": "user"
+    },
+    {
+     "name": "big_end_diameter_mm",
+     "value": 45.5,
+     "source": "user"
+    },
+    {
+     "name": "small_end_diameter_mm",
+     "value": 20,
+     "source": "user"
+    },
+    {
+     "name": "thickness_mm",
+     "value": 20,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "piston",
+   "name": "活塞",
+   "kind": "custom",
+   "family": "piston",
+   "material": "4032 铝合金",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 79,
+     "source": "user"
+    },
+    {
+     "name": "height_mm",
+     "value": 60,
+     "source": "user"
+    },
+    {
+     "name": "pin_diameter_mm",
+     "value": 20,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "pin",
+   "name": "活塞销",
+   "kind": "custom",
+   "family": "piston_pin",
+   "material": "20CrMnTi 钢",
+   "params": []
+  },
+  {
+   "id": "flywheel",
+   "name": "飞轮",
+   "kind": "custom",
+   "family": "flywheel",
+   "material": "HT250 灰铸铁",
+   "params": [
+    {
+     "name": "diameter_mm",
+     "value": 280,
+     "source": "user"
+    },
+    {
+     "name": "thickness_mm",
+     "value": 30,
+     "source": "user"
+    }
+   ]
+  },
+  {
+   "id": "head_bolt",
+   "name": "缸盖螺栓",
+   "kind": "standard",
+   "standard": {
+    "standard": "ISO 4762",
+    "designation": "M10",
+    "attributes": {
+     "grade": "10.9"
+    }
+   },
+   "params": []
+  },
+  {
+   "id": "cap_bolt",
+   "name": "主轴承盖螺栓",
+   "kind": "standard",
+   "standard": {
+    "standard": "ISO 4017",
+    "designation": "M8",
+    "attributes": {
+     "grade": "10.9"
+    }
+   },
+   "params": []
+  },
+  {
+   "id": "pan_bolt",
+   "name": "油底壳螺栓",
+   "kind": "standard",
+   "standard": {
+    "standard": "ISO 4017",
+    "designation": "M6",
+    "attributes": {
+     "grade": "8.8"
+    }
+   },
+   "params": []
+  },
+  {
+   "id": "cover_bolt",
+   "name": "气门室盖螺栓",
+   "kind": "standard",
+   "standard": {
+    "standard": "ISO 4762",
+    "designation": "M6",
+    "attributes": {
+     "grade": "8.8"
+    }
+   },
+   "params": []
+  },
+  {
+   "id": "fw_bolt",
+   "name": "飞轮螺栓",
+   "kind": "standard",
+   "standard": {
+    "standard": "ISO 4762",
+    "designation": "M8",
+    "attributes": {
+     "grade": "10.9"
+    }
+   },
+   "params": []
+  }
+ ]
+}
