@@ -21,3 +21,5 @@ env/
 _refs/
 
 .amp/portals/*
+
+.amp/in/

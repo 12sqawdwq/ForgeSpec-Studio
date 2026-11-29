@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Prepares an Amp orb: Python virtualenv with CadQuery and the app dependencies.
-# Dependencies come from environment.yml so the conda environment stays the single list.
+# Prepares an Amp orb: the legacy CadQuery venv (from environment.yml), plus the geometry
+# service (uv), the harness (npm) and the workbench (pnpm) from their lockfiles.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -23,6 +23,10 @@ if [ ! -x .venv/bin/python ]; then
 fi
 step "Install dependencies" uv pip install --quiet --python .venv/bin/python "${packages[@]}"
 step "Check CadQuery import" .venv/bin/python -c "import cadquery"
+
+step "Geometry service venv (geometry/uv.lock)" bash -c 'cd geometry && uv sync --frozen --quiet'
+step "Harness dependencies (harness/package-lock.json)" bash -c 'cd harness && npm ci --silent --no-audit --no-fund'
+step "Workbench dependencies (web/pnpm-lock.yaml)" bash -c 'cd web && pnpm install --frozen-lockfile --silent'
 
 mkdir -p outputs
 [ -f .env ] || cp -- .env.example .env
