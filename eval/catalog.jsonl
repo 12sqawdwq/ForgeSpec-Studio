@@ -1,0 +1,69 @@
+{"id":"std-iso4762-m6x20","group":"standard","family":"socket head cap screw","brief":"ISO 4762 内六角圆柱头螺钉 M6x20","expect":{"standard":"ISO 4762","bbox":[10,10,26],"solids":1}}
+{"id":"std-iso4762-m3x10","group":"standard","family":"socket head cap screw","brief":"M3x10 内六角圆柱头螺钉","expect":{"standard":"ISO 4762","bbox":[5.5,5.5,13],"solids":1}}
+{"id":"std-iso4017-m10x50","group":"standard","family":"hex head bolt","brief":"生成一个 M10x50 六角头螺栓 8.8 级","expect":{"standard":"ISO 4017","length":56.4,"solids":1}}
+{"id":"std-iso10642-m5x16","group":"standard","family":"countersunk screw","brief":"ISO 10642 内六角沉头螺钉 M5x16","expect":{"standard":"ISO 10642","length":16,"solids":1}}
+{"id":"std-iso7380-m4x10","group":"standard","family":"button head screw","brief":"ISO 7380 内六角半圆头螺钉 M4x10","expect":{"standard":"ISO 7380","length":12.2,"solids":1}}
+{"id":"std-iso4026-m5x8","group":"standard","family":"set screw","brief":"ISO 4026 平端紧定螺钉 M5x8","expect":{"standard":"ISO 4026","bbox":[5,5,8],"solids":1}}
+{"id":"std-iso4032-m8","group":"standard","family":"hex nut","brief":"ISO 4032 六角螺母 M8","expect":{"standard":"ISO 4032","height":6.8,"holes":1,"solids":1}}
+{"id":"std-iso4035-m8","group":"standard","family":"thin hex nut","brief":"ISO 4035 六角薄螺母 M8","expect":{"standard":"ISO 4035","height":4,"holes":1}}
+{"id":"std-iso7040-m6","group":"standard","family":"nylon lock nut","brief":"ISO 7040 尼龙锁紧螺母 M6","expect":{"standard":"ISO 7040","height":8,"holes":1}}
+{"id":"std-iso7089-m8","group":"standard","family":"plain washer","brief":"ISO 7089 平垫圈 M8","expect":{"standard":"ISO 7089","bbox":[16,16,1.6],"holes":1}}
+{"id":"std-din127-m6","group":"standard","family":"spring washer","brief":"DIN 127 弹簧垫圈 M6","expect":{"standard":"DIN 127","holes":1}}
+{"id":"std-iso8734-6x30","group":"standard","family":"dowel pin","brief":"ISO 8734 圆柱销 6x30","expect":{"standard":"ISO 8734","bbox":[6,6,30],"solids":1}}
+{"id":"std-iso8752-5x20","group":"standard","family":"spring pin","brief":"ISO 8752 弹性圆柱销 5x20","expect":{"standard":"ISO 8752","length":20}}
+{"id":"std-iso1234-2x20","group":"standard","family":"cotter pin","brief":"ISO 1234 开口销 2x20","expect":{"standard":"ISO 1234"}}
+{"id":"std-din6885-8x7x40","group":"standard","family":"parallel key","brief":"DIN 6885 A 型平键 8x7x40","expect":{"standard":"DIN 6885","bbox":[8,7,40]}}
+{"id":"std-din471-20","group":"standard","family":"shaft circlip","brief":"DIN 471 轴用弹性挡圈，轴径 20","expect":{"standard":"DIN 471"}}
+{"id":"std-din472-40","group":"standard","family":"bore circlip","brief":"DIN 472 孔用弹性挡圈，孔径 40","expect":{"standard":"DIN 472"}}
+{"id":"std-bearing-6205","group":"standard","family":"deep groove ball bearing","brief":"6205 深沟球轴承","expect":{"standard":"ISO 15","bbox":[52,52,15],"holes":1}}
+{"id":"std-bearing-608","group":"standard","family":"deep groove ball bearing","brief":"608 轴承","expect":{"standard":"ISO 15","bbox":[22,22,7],"holes":1}}
+{"id":"std-bearing-7205","group":"standard","family":"angular contact ball bearing","brief":"7205 角接触球轴承","expect":{"bbox":[52,52,15],"holes":1}}
+{"id":"std-bearing-51105","group":"standard","family":"thrust ball bearing","brief":"51105 推力球轴承","expect":{"bbox":[42,42,11]}}
+{"id":"std-bearing-30205","group":"standard","family":"tapered roller bearing","brief":"30205 圆锥滚子轴承","expect":{"bbox":[52,52,16.25]}}
+{"id":"std-lm8uu","group":"standard","family":"linear bearing","brief":"LM8UU 直线轴承","expect":{"bbox":[15,15,24],"holes":1}}
+{"id":"std-gear-spur-m2z20","group":"standard","family":"spur gear","brief":"直齿圆柱齿轮，模数 2，20 齿，齿宽 10，内孔 8","expect":{"bbox":[44,44,10],"teeth":20}}
+{"id":"std-gear-helical-m2z30","group":"standard","family":"helical gear","brief":"斜齿轮，模数 2，30 齿，螺旋角 15 度，齿宽 12","expect":{"diameter":66.1,"height":12,"teeth":30}}
+{"id":"std-gear-bevel-pair","group":"standard","family":"bevel gear","brief":"一对直齿锥齿轮，模数 2，20 齿和 40 齿，轴交角 90 度","expect":{"parts":2}}
+{"id":"std-gear-rack-m2","group":"standard","family":"gear rack","brief":"直齿条，模数 2，长 100，齿宽 10","expect":{"length":100}}
+{"id":"std-gear-worm","group":"standard","family":"worm gear","brief":"蜗轮蜗杆，模数 2，单头蜗杆，蜗轮 30 齿","expect":{"parts":2}}
+{"id":"std-gt2-20t","group":"standard","family":"timing pulley","brief":"GT2 同步带轮 20 齿，带宽 6mm，内孔 5mm，带挡边","expect":{"teeth":20,"holes":1}}
+{"id":"std-sprocket-08b-15","group":"standard","family":"sprocket","brief":"08B 链轮 15 齿，内孔 12","expect":{"teeth":15,"holes":1}}
+{"id":"std-coupling-rigid","group":"standard","family":"rigid coupling","brief":"刚性联轴器，外径 20，长 25，两端内孔 5 和 8","expect":{"bbox":[20,20,25]}}
+{"id":"std-extrusion-2020-300","group":"standard","family":"aluminum extrusion","brief":"2020 欧标铝型材，长 300mm","expect":{"bbox":[20,20,300]}}
+{"id":"std-extrusion-4040-500","group":"standard","family":"aluminum extrusion","brief":"4040 铝型材，长 500mm","expect":{"bbox":[40,40,500]}}
+{"id":"std-tnut-2020-m5","group":"standard","family":"t-slot nut","brief":"2020 型材用 M5 T 型螺母","expect":{"holes":1}}
+{"id":"std-mgn12-rail","group":"standard","family":"linear rail","brief":"MGN12 直线导轨 300mm，配一个 MGN12H 滑块","expect":{"parts":2}}
+{"id":"std-spring-compression","group":"standard","family":"compression spring","brief":"压缩弹簧，线径 1mm，外径 10mm，自由长度 30mm，8 圈","expect":{"bbox":[10,10,30]}}
+{"id":"std-oring-20x2","group":"standard","family":"o-ring","brief":"O 形圈，内径 20，线径 2","expect":{"bbox":[24,24,2]}}
+{"id":"std-insert-m3","group":"standard","family":"heat-set insert","brief":"M3 热熔螺母嵌件","expect":{"holes":1}}
+{"id":"std-standoff-m3x10","group":"standard","family":"hex standoff","brief":"M3x10 六角铜柱，双通内螺纹","expect":{"height":10,"holes":1}}
+{"id":"cus-stepped-shaft","group":"custom","family":"stepped shaft","brief":"阶梯轴：Ø20 长 40、Ø15 长 30、Ø12 长 20，Ø20 段开 6 宽 3.5 深 25 长的键槽，两端倒角 1","expect":{"bbox":[20,20,90]}}
+{"id":"cus-flange-6xm8","group":"custom","family":"flange","brief":"法兰，外径 120，厚 15，中心孔 40，6 个 M8 通孔均布在 PCD 90 上","expect":{"bbox":[120,120,15],"holes":7}}
+{"id":"cus-pillow-block-6205","group":"custom","family":"bearing housing","brief":"立式轴承座，配 6205 轴承，中心高 40，底座两个 M10 安装孔","expect":{"holes":3}}
+{"id":"cus-nema17-plate","group":"custom","family":"motor mount","brief":"NEMA 17 电机安装板，42x42，厚 5，4 个 M3 孔间距 31，中心让位孔 Ø22","expect":{"bbox":[42,42,5],"holes":5}}
+{"id":"cus-enclosure","group":"custom","family":"enclosure","brief":"电子外壳，外形 120x80x40，壁厚 2，顶部开口，四角 M3 螺柱","expect":{"bbox":[120,80,40]}}
+{"id":"cus-sheet-l-bracket","group":"custom","family":"sheet metal bracket","brief":"钣金 L 形支架，2mm 厚，两边各 40mm，宽 30mm，折弯半径 2，每边两个 M4 通孔","expect":{"holes":4}}
+{"id":"cus-sheet-u-channel","group":"custom","family":"sheet metal channel","brief":"钣金 U 形槽，板厚 1.5，底宽 50，两侧高 30，长 200","expect":{"length":200}}
+{"id":"cus-plate-pocket-slots","group":"custom","family":"plate","brief":"200x120x10 铝板，中间 60x40 深 5 的矩形凹槽，两端各一个 20x6 的腰形槽，四角 R5 圆角","expect":{"bbox":[200,120,10]}}
+{"id":"cus-block-tapped","group":"custom","family":"block","brief":"60x40x30 钢块，顶面 4 个 M5 螺纹孔深 10，间距 40x24","expect":{"bbox":[60,40,30],"holes":4}}
+{"id":"cus-cam-eccentric","group":"custom","family":"cam","brief":"偏心凸轮，外径 60，偏心 5，厚 10，内孔 10 带 3mm 键槽","expect":{"height":10,"holes":1}}
+{"id":"cus-u-handle","group":"custom","family":"handle","brief":"U 形拉手，圆杆 Ø10，孔距 96，高 35，两端 M4 螺纹孔","expect":{}}
+{"id":"cus-gusset-bracket","group":"custom","family":"bracket","brief":"带加强筋的直角支架，板厚 6，两边 80x60，中间一块三角筋","expect":{}}
+{"id":"cus-v-pulley","group":"custom","family":"pulley","brief":"单槽 V 带轮，外径 80，A 型带，内孔 16 带键槽","expect":{"diameter":80,"holes":1}}
+{"id":"cus-split-collar","group":"custom","family":"shaft collar","brief":"开口夹紧轴环，内孔 20，外径 40，宽 15，一颗 M4 夹紧螺钉","expect":{"holes":2}}
+{"id":"cus-heatsink","group":"custom","family":"heat sink","brief":"散热片，底板 60x60x5，10 片翅片，厚 1.5，高 25","expect":{"bbox":[60,60,30]}}
+{"id":"cus-cup-revolve","group":"custom","family":"revolved part","brief":"圆杯，外径 70，高 90，壁厚 3，底厚 5，杯口外圆角 1","expect":{"bbox":[70,70,90]}}
+{"id":"cus-knob-hex","group":"custom","family":"knob","brief":"六角旋钮，对边 30，厚 12，中心 M6 螺纹孔，顶面倒角","expect":{"holes":1}}
+{"id":"cus-hinge-leaf","group":"custom","family":"hinge","brief":"合页单页，60x40x2，一侧卷成 Ø6 的销管，三个沉头孔","expect":{"holes":3}}
+{"id":"cus-gearbox-housing","group":"custom","family":"housing","brief":"齿轮箱下箱体，外形 200x120x80，壁厚 8，两组 6205 轴承孔中心距 80","expect":{}}
+{"id":"asm-mounting-block","group":"assembly","family":"fastened block","brief":"生成一个 100x60x20mm 安装块，四角 M6 沉孔","expect":{"parts":2,"bbox":[100,60,26.5]}}
+{"id":"asm-shaft-bearings","group":"assembly","family":"shaft support","brief":"一根 Ø25 轴，两端各装一个 6205 轴承，装在两个立式轴承座上，轴承座间距 150","expect":{"parts":3}}
+{"id":"asm-gear-reducer","group":"assembly","family":"gear reducer","brief":"单级直齿减速器：箱体、输入轴和输出轴、一对模数 2 的齿轮 20 齿和 40 齿、4 个轴承、端盖和螺栓","expect":{"parts":6}}
+{"id":"asm-linear-module","group":"assembly","family":"linear module","brief":"直线模组：2020 型材底座 400mm，MGN12 导轨和滑块，NEMA 17 电机座，T8 丝杆","expect":{"parts":4}}
+{"id":"asm-flange-coupling","group":"assembly","family":"flange coupling","brief":"凸缘联轴器：两个半联轴器，外径 100，用 4 套 M8 螺栓螺母连接，轴孔 25","expect":{"parts":3}}
+{"id":"asm-hinge","group":"assembly","family":"hinge","brief":"合页装配：两片合页和一根销轴，可转动 0 到 180 度","expect":{"parts":2}}
+{"id":"asm-caster","group":"assembly","family":"caster","brief":"万向脚轮：顶板、转向架、Ø50 轮子和轮轴","expect":{"parts":3}}
+{"id":"asm-turbofan","group":"assembly","family":"turbofan engine","brief":"生成一个涡轮风扇发动机装配体，包括风扇、压气机、燃烧室、涡轮和机匣","expect":{"parts":5}}
+{"id":"asm-inline4","group":"assembly","family":"inline-4 engine","brief":"生成一个直列四缸发动机，包含缸体、曲轴、4 个活塞和连杆、凸轮轴","expect":{"parts":5}}
+{"id":"asm-balance-infantry","group":"assembly","family":"balance robot","brief":"生成一个机甲大师平衡步兵，双轮自平衡底盘加云台","expect":{"parts":5}}
+{"id":"asm-wheel-leg","group":"assembly","family":"wheel-legged robot","brief":"生成一个轮腿机器人，两条五连杆腿，末端驱动轮","expect":{"parts":5}}
