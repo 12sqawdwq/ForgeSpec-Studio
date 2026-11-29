@@ -43,6 +43,14 @@
   --keycap-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.08);
   --ambient-a: rgba(124, 92, 255, 0.12);
   --ambient-b: rgba(66, 133, 244, 0.1);
+  --bd-top: #34108a;
+  --bd-mid: #6a36cc;
+  --bd-horizon: #d8c3f3;
+  --bd-glow: #fff2e8;
+  --bd-ground: #2a0b6c;
+  --bd-dot: rgba(72, 22, 168, 0.5);
+  --bd-far: rgba(74, 34, 170, 0.72);
+  --bd-near: #2b0c72;
   --grid-a: rgba(15, 23, 42, 0.05);
   --grid-b: rgba(15, 23, 42, 0.03);
   --viewer-bg: radial-gradient(110% 85% at 50% 10%, #ffffff 0%, #eef2f7 75%);
@@ -103,6 +111,14 @@
   --keycap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
   --ambient-a: rgba(139, 108, 255, 0.10);
   --ambient-b: rgba(66, 133, 244, 0.13);
+  --bd-top: #07040f;
+  --bd-mid: #170a37;
+  --bd-horizon: #3f2378;
+  --bd-glow: rgba(255, 214, 200, 0.28);
+  --bd-ground: #06030d;
+  --bd-dot: rgba(150, 112, 255, 0.2);
+  --bd-far: rgba(34, 14, 78, 0.85);
+  --bd-near: #0a0517;
   --grid-a: rgba(148, 163, 184, 0.06);
   --grid-b: rgba(148, 163, 184, 0.035);
   --viewer-bg: radial-gradient(110% 85% at 50% 8%, #171c27 0%, #0a0c11 72%);
@@ -244,10 +260,35 @@ a {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(48% 38% at 58% -6%, var(--ambient-b), transparent 70%),
-    radial-gradient(34% 30% at 92% 12%, var(--ambient-a), transparent 70%);
   z-index: 0;
+  overflow: hidden;
+  background: var(--bd-ground);
+}
+.bd-sky,
+.bd-dots,
+.bd-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bd-sky {
+  background:
+    radial-gradient(70% 26% at 30% 70%, var(--bd-glow) 0%, color-mix(in srgb, var(--bd-glow) 55%, transparent) 38%, transparent 74%),
+    linear-gradient(180deg, var(--bd-top) 0%, var(--bd-mid) 46%, var(--bd-horizon) 73%, var(--bd-ground) 92%);
+}
+.bd-scene .bd-far {
+  fill: var(--bd-far);
+}
+.bd-scene .bd-near {
+  fill: var(--bd-near);
+}
+/* Halftone: a fine dot screen over sky and scene, densest at the top and the ground. */
+.bd-dots {
+  background-image: radial-gradient(circle, var(--bd-dot) 0 1.15px, transparent 1.7px);
+  background-size: 5px 5px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.9) 40%, rgba(0, 0, 0, 0.55) 66%, #000 86%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.9) 40%, rgba(0, 0, 0, 0.55) 66%, #000 86%);
 }
 .stage {
   position: relative;
@@ -268,7 +309,8 @@ a {
   min-width: 0;
   height: 100%;
   padding: 10px 10px 12px;
-  background: color-mix(in srgb, var(--rail) 92%, transparent);
+  background: color-mix(in srgb, var(--rail) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
   border-right: 1px solid var(--line);
   overflow: hidden;
 }
@@ -2371,4 +2413,18 @@ a.dl {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Start screen text sits directly on the violet backdrop. */
+.hero .eyebrow,
+.hero h1,
+.hero-sub {
+  color: #fbf7ff;
+  text-shadow: 0 1px 18px rgba(30, 6, 80, 0.45);
+}
+.hero-sub {
+  color: rgba(246, 238, 255, 0.82);
+}
+.start::before {
+  display: none;
 }

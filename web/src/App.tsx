@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Backdrop } from "./components/Backdrop";
 import { Sidebar } from "./components/Sidebar";
 import { StartScreen } from "./components/StartScreen";
 import { Toasts } from "./components/ui";
@@ -42,7 +43,7 @@ export function App() {
     });
   return (
     <div className={`shell ${collapsed ? "sb-collapsed" : ""}`}>
-      <div className="ambient" aria-hidden />
+      <Backdrop />
       <Sidebar current={sessionId} collapsed={collapsed} onToggle={toggle} />
       <main className="stage">{sessionId ? <Workbench key={sessionId} sessionId={sessionId} /> : <StartScreen />}</main>
       <Toasts />
