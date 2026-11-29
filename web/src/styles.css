@@ -1194,6 +1194,14 @@ a {
 .step-error {
   color: var(--danger);
 }
+.step-failing .step-mark {
+  background: var(--warn);
+  border-color: var(--warn);
+  color: #fff;
+}
+.step-failing {
+  color: var(--warn);
+}
 .step-badge {
   height: 18px;
   padding: 0 7px;
