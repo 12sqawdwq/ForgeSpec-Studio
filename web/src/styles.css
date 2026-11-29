@@ -1302,6 +1302,11 @@ a {
 .node-root {
   font-weight: 650;
 }
+.node-sub-asm {
+  font-weight: 600;
+  color: var(--muted);
+  cursor: default;
+}
 .node-name {
   display: flex;
   flex-direction: column;

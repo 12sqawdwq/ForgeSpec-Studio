@@ -51,13 +51,41 @@ export interface Mate {
 
 export interface PartInstance {
   id: string;
-  partId: string;
+  partId?: string; // a part, or
+  assemblyId?: string; // a copy of a subassembly from DesignSpec.assemblies
   qty: number;
+  group?: string; // subassembly path of a flattened instance (set by the geometry service)
+}
+
+/** A subassembly interface: mates on a subassembly instance use the inner instance's interface. */
+export interface Port {
+  name: string;
+  instanceId: string;
+  interface: string;
+}
+
+/** Instances in order along a base axis; code places each on the previous one's top face. */
+export interface Stack {
+  id: string;
+  base: { instanceId: string; interface: string };
+  items: string[];
+  offset?: number;
+  gap?: number;
+}
+
+export interface Assembly {
+  id: string;
+  name: string;
+  instances: PartInstance[];
+  mates: Mate[];
+  stacks?: Stack[];
+  ports?: Port[];
 }
 
 export interface DesignSpec {
   name: string;
-  assembly: { id: string; name: string; instances: PartInstance[]; mates: Mate[] };
+  assembly: Assembly;
+  assemblies?: Assembly[]; // subassembly definitions, at most 3 levels deep
   parts: PartDef[];
 }
 

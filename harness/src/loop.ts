@@ -14,6 +14,7 @@ import type {
 import type { Analysis, BuildOut, GeometryClient } from "./geometry.ts";
 import type { ModelConfig } from "./model.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
+import { reviewDrawing, type VisionConfig } from "./vision.ts";
 import type { Store } from "./store.ts";
 import { createTools, PHASE_TOOLS } from "./tools.ts";
 
@@ -31,6 +32,7 @@ export interface Deps {
   geo: GeometryClient;
   model: ModelConfig;
   store: Store;
+  vision?: VisionConfig; // drawing review after the numeric checks pass; off without a key
 }
 
 const MAX_QUESTIONS = 3;
@@ -283,10 +285,13 @@ export class DesignSession {
   async runCheck(): Promise<Check[]> {
     const b = this.state.build as BuildResult;
     const { checks } = await this.geo.check(b.jobId);
-    b.checks = checks;
-    const failed = checks.filter((c) => c.status === "fail");
     this.internal.checkRounds += 1;
     const rounds = this.internal.repairRounds ?? 0;
+    if (!checks.some((c) => c.status === "fail") && this.deps.vision && this.state.design) {
+      checks.push(await this.visionCheck(b.jobId, this.inAgentRun && rounds < MAX_REPAIR_ROUNDS));
+    }
+    b.checks = checks;
+    const failed = checks.filter((c) => c.status === "fail");
     if (failed.length && this.inAgentRun && rounds < MAX_REPAIR_ROUNDS) {
       // Back to parametrize with the failures; the model repairs, then code rebuilds and re-checks.
       this.internal.repairRounds = rounds + 1;
@@ -296,6 +301,22 @@ export class DesignSession {
       this.setPhase("done");
     }
     return checks;
+  }
+
+  /** Secondary gate: a vision model reviews the drawing. A rejection fails only while repair
+   * rounds remain; after that, or when the review itself fails, it is a warning. */
+  private async visionCheck(jobId: string, canRepair: boolean): Promise<Check> {
+    const id = "vision:review";
+    try {
+      const res = await this.geo.file(jobId, "drawing.png");
+      if (!res.ok) throw new Error(`drawing.png -> ${res.status}`);
+      const r = await reviewDrawing(this.deps.vision!, new Uint8Array(await res.arrayBuffer()), this.state.design!);
+      if (r.verdict === "pass") return { id, scope: "assembly", status: "pass", message: `视觉评审（${this.deps.vision!.model}）通过：${r.summary}` };
+      return { id, scope: "assembly", status: canRepair ? "fail" : "warn", message: `视觉评审（${this.deps.vision!.model}）发现问题：${r.issues.join("；")}` };
+    } catch (err) {
+      // Fallback: an unavailable or unparsable review never blocks a design the numeric checks passed.
+      return { id, scope: "assembly", status: "warn", message: `视觉评审未完成：${err instanceof Error ? err.message : String(err)}` };
+    }
   }
 
   // ---- event bridge ----------------------------------------------------------------------

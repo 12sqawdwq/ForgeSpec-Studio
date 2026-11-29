@@ -4,6 +4,7 @@ import { ApiError, buildRejectedGaps, useSession, useSessionActions } from "../a
 import { navigate } from "../App";
 import { usePrefs } from "../prefs";
 import { Activity } from "./Activity";
+import { flatInstances } from "../tree";
 import { ASSEMBLY, AssemblyTree } from "./AssemblyTree";
 import { ChecksPanel, Downloads } from "./Checks";
 import { ModelBadge, TopBar } from "./Header";
@@ -26,16 +27,17 @@ export function Workbench({ sessionId }: { sessionId: string }) {
   const [savingKey, setSavingKey] = useState<string | null>(null);
 
   const design = state?.design ?? null;
-  const instanceIds = useMemo(() => design?.assembly.instances.map((i) => i.id) ?? [], [design]);
+  const flat = useMemo(() => (design ? flatInstances(design) : []), [design]);
+  const instanceIds = useMemo(() => flat.map((i) => i.id), [flat]);
 
   // Default to the first custom part once the design appears; drop selections that vanished.
   useEffect(() => {
     if (!design) return;
     if (selected === null || (selected !== ASSEMBLY && !instanceIds.includes(selected))) {
-      const custom = design.assembly.instances.find((i) => design.parts.find((p) => p.id === i.partId)?.kind === "custom");
+      const custom = flat.find((i) => design.parts.find((p) => p.id === i.partId)?.kind === "custom");
       setSelected(custom?.id ?? ASSEMBLY);
     }
-  }, [design, instanceIds, selected]);
+  }, [design, flat, instanceIds, selected]);
 
   useEffect(() => {
     if (state && !state.running) setSavingKey(null);
@@ -44,10 +46,10 @@ export function Workbench({ sessionId }: { sessionId: string }) {
   const select = useCallback((id: string) => setSelected(id), []);
   const selectPart = useCallback(
     (partId: string) => {
-      const inst = design?.assembly.instances.find((i) => i.partId === partId);
+      const inst = flat.find((i) => i.partId === partId);
       if (inst) setSelected(inst.id);
     },
-    [design],
+    [flat],
   );
 
   if (session.isPending) {

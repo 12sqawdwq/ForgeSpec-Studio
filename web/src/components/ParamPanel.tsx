@@ -2,6 +2,7 @@ import { Lock, Pencil, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { DesignSpec, Gap, Param, PartDef, Question } from "@contract/api";
 import { usePrefs } from "../prefs";
+import { flatInstances } from "../tree";
 import { ASSEMBLY } from "./AssemblyTree";
 import { Empty, KindBadge, PanelHeader, SourceTag, Spinner, Tip } from "./ui";
 
@@ -194,7 +195,8 @@ export function ParamPanel({
   onGoToQuestion: (qid: string) => void;
 }) {
   const { t } = usePrefs();
-  const inst = design?.assembly.instances.find((i) => i.id === selected);
+  const flat = design ? flatInstances(design) : [];
+  const inst = flat.find((i) => i.id === selected);
   const part = inst && design?.parts.find((p) => p.id === inst.partId);
 
   return (
@@ -218,11 +220,11 @@ export function ParamPanel({
               <h3>{design.assembly.name}</h3>
               <KindBadge kind="assembly" />
             </div>
-            <p className="muted">{t.partsCount(design.parts.length, design.assembly.instances.reduce((n, i) => n + i.qty, 0))}</p>
+            <p className="muted">{t.partsCount(design.parts.length, flat.reduce((n, i) => n + i.qty, 0))}</p>
           </div>
           <table className="ptable">
             <tbody>
-              {design.assembly.instances.map((i) => {
+              {flat.map((i) => {
                 const p = design.parts.find((x) => x.id === i.partId);
                 return (
                   <tr key={i.id} className="prow prow-link" onClick={() => onSelect(i.id)}>

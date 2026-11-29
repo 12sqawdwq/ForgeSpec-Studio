@@ -203,7 +203,12 @@ def build(design_in: dict[str, Any], job_id: str | None = None) -> dict[str, Any
     export_step(Compound(children=step_nodes, label=asm_id), str(job.dir / "model.step"))
     export_stl(asm, str(job.dir / "model.stl"), tolerance=0.01, angular_tolerance=0.2)
     try:
-        (job.dir / "drawing.svg").write_text(drawing_svg(job), encoding="utf-8")
+        svg = drawing_svg(job)
+        (job.dir / "drawing.svg").write_text(svg, encoding="utf-8")
+        import resvg_py
+
+        # raster copy for the vision review
+        (job.dir / "drawing.png").write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=svg, width=1800, dpi=96.0, background="#ffffff")))
     except Exception as err:  # noqa: BLE001 - fallback: a failed drawing must not fail the build; reported in notes
         notes.append(f"2D drawing not generated: {err}")
     (job.dir / "design.json").write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -213,7 +218,7 @@ def build(design_in: dict[str, Any], job_id: str | None = None) -> dict[str, Any
 
 
 def _files() -> dict[str, str]:
-    return {"glb": "model.glb", "step": "model.step", "stl": "model.stl", "report": "report.json", "drawing": "drawing.svg"}
+    return {"glb": "model.glb", "step": "model.step", "stl": "model.stl", "report": "report.json", "drawing": "drawing.svg", "drawing_png": "drawing.png"}
 
 
 def bom(design: dict[str, Any]) -> list[dict[str, Any]]:
