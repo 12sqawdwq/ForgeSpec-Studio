@@ -1,0 +1,26 @@
+[project]
+name = "forgespec-geometry"
+version = "0.1.0"
+description = "ForgeSpec Studio geometry service: DesignSpec validation, standards, gap analysis, build123d generators, checks, exports"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "bd-warehouse>=0.4.0",
+    "build123d>=0.13.0",
+    "fastapi>=0.165.0",
+    "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]

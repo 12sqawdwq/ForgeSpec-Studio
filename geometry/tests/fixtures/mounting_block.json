@@ -1,0 +1,8 @@
+{"name": "安装块", "assembly": {"id": "asm", "name": "安装块装配", "instances": [{"id": "block", "partId": "block_part", "qty": 1}, {"id": "screws", "partId": "screw_m6", "qty": 4}],
+ "mates": [{"id": "m1", "a": {"instanceId": "screws", "interface": "head_seat"}, "b": {"instanceId": "block", "interface": "holes"}, "type": "fastened"}]},
+ "parts": [
+  {"id": "block_part", "name": "安装块", "kind": "custom", "family": "block", "function": "mounting block", "interfaces": [],
+   "params": [{"name": "length_mm", "value": 100, "source": "user"}, {"name": "width_mm", "value": 60, "source": "user"}, {"name": "height_mm", "value": 20, "source": "user"},
+              {"name": "hole_pattern", "value": "corners", "source": "user"}, {"name": "hole_size", "value": "M6", "source": "user"}, {"name": "hole_type", "value": "counterbore", "source": "user"}]},
+  {"id": "screw_m6", "name": "内六角螺钉", "kind": "standard", "family": "socket_head_cap_screw", "standard": {"standard": "ISO 4762", "designation": "M6"}, "interfaces": [], "params": []}
+ ]}

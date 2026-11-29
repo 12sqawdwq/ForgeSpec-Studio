@@ -1,0 +1,64 @@
+"""Internal HTTP API for the harness. Bind to 127.0.0.1; it has no auth."""
+
+from __future__ import annotations
+
+import asyncio
+from typing import Any
+
+from fastapi import Body, FastAPI, HTTPException
+from fastapi.responses import FileResponse, JSONResponse
+
+from . import standards as S
+from .analysis import analyze
+from .build import build, check, job_file
+from .families import catalog
+
+app = FastAPI(title="ForgeSpec geometry", version="0.1.0")
+_lock = asyncio.Lock()  # OCCT is not thread-safe; serialize geometry work
+
+
+@app.get("/health")
+def health() -> dict[str, Any]:
+    return {"ok": True, "standards": list(S.table()["standards"]), "families": [f["family"] for f in catalog()]}
+
+
+@app.get("/standards")
+def standards(query: str = "", standard: str | None = None, limit: int = 10) -> dict[str, Any]:
+    return {"results": S.search(query, standard, limit), "rules": {k: v.get("standard", k) for k, v in S.table()["rules"].items()}}
+
+
+@app.get("/families")
+def families() -> dict[str, Any]:
+    return {"families": catalog()}
+
+
+@app.post("/analyze")
+def analyze_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    return analyze(body.get("design") or {})
+
+
+@app.post("/build")
+async def build_endpoint(body: dict[str, Any] = Body(...)):
+    async with _lock:
+        out = await asyncio.to_thread(build, body.get("design") or {}, body.get("jobId"))
+    if not out["ok"]:
+        return JSONResponse(out, status_code=409)
+    return out
+
+
+@app.post("/check")
+async def check_endpoint(body: dict[str, Any] = Body(...)):
+    async with _lock:
+        checks = await asyncio.to_thread(check, str(body.get("jobId")))
+    if checks is None:
+        raise HTTPException(404, "unknown job")
+    return {"jobId": body.get("jobId"), "checks": checks}
+
+
+@app.get("/jobs/{job_id}/files/{name}")
+def job_file_endpoint(job_id: str, name: str):
+    path = job_file(job_id, name)
+    if path is None:
+        raise HTTPException(404, "not found")
+    media = {"glb": "model/gltf-binary", "step": "model/step", "stl": "model/stl", "json": "application/json"}[name.rsplit(".", 1)[1]]
+    return FileResponse(path, media_type=media, filename=name)

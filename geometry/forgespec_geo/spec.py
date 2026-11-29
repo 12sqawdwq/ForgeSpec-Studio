@@ -1,0 +1,117 @@
+"""Pydantic models that mirror contract/api.ts field for field."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+ParamSource = Literal["user", "standard", "derived", "default", "missing"]
+
+
+class _Model(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+
+class Param(_Model):
+    name: str
+    label: str = ""
+    value: float | int | str | None = None
+    unit: str | None = None
+    source: ParamSource = "user"
+    rule: str | None = None
+    required: bool = False
+
+
+class StandardRef(_Model):
+    standard: str
+    designation: str
+    attributes: dict[str, str] | None = None
+
+
+class PartInterface(_Model):
+    name: str
+    type: Literal["axis", "plane", "hole", "thread", "face"]
+    value: float | list[float] | None = None
+    rule: str | None = None
+
+
+class PartDef(_Model):
+    id: str
+    name: str
+    kind: Literal["standard", "custom"]
+    family: str = ""
+    standard: StandardRef | None = None
+    function: str | None = None
+    process: str | None = None
+    material: str | None = None
+    interfaces: list[PartInterface] = Field(default_factory=list)
+    params: list[Param] = Field(default_factory=list)
+
+
+class MateEnd(_Model):
+    instanceId: str
+    interface: str
+
+
+class Mate(_Model):
+    id: str
+    a: MateEnd
+    b: MateEnd
+    type: Literal["coaxial", "coincident", "fastened"]
+
+
+class PartInstance(_Model):
+    id: str
+    partId: str
+    qty: int = 1
+
+
+class Assembly(_Model):
+    id: str = "asm"
+    name: str = "assembly"
+    instances: list[PartInstance] = Field(default_factory=list)
+    mates: list[Mate] = Field(default_factory=list)
+
+
+class DesignSpec(_Model):
+    name: str = "design"
+    assembly: Assembly = Field(default_factory=Assembly)
+    parts: list[PartDef] = Field(default_factory=list)
+
+
+class Gap(_Model):
+    id: str
+    partId: str | None = None
+    param: str | None = None
+    kind: Literal["missing", "conflict", "assumption"]
+    message: str
+    required: bool
+
+
+class QuestionOption(_Model):
+    label: str
+    value: str
+    recommended: bool | None = None
+
+
+class Question(_Model):
+    id: str
+    gapIds: list[str]
+    partId: str | None = None
+    text: str
+    why: str
+    options: list[QuestionOption] = Field(default_factory=list)
+    allowOther: bool = True
+
+
+class Check(_Model):
+    id: str
+    scope: Literal["part", "assembly"]
+    partId: str | None = None
+    status: Literal["pass", "warn", "fail"]
+    message: str
+
+
+def dump(model: BaseModel) -> dict:
+    return model.model_dump(exclude_none=True)

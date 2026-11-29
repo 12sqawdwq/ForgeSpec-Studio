@@ -1,0 +1,756 @@
+"""DesignSpec normalization and deterministic gap analysis.
+
+analyze() takes a DesignSpec as sent by the harness, recomputes every non-user param
+(standard, derived, default, missing), and returns the normalized design with gaps and the
+suggested questions for required gaps. User params are never overwritten; standard-part
+dimensions always come from the standards table.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from pydantic import ValidationError
+
+from . import standards as S
+from .families import FAMILIES, hole_frames, interfaces, resolve_family
+from .spec import DesignSpec, Gap, Param, PartDef, Question, QuestionOption, dump
+
+FASTENER_FAMILIES = {"socket_head_cap_screw", "hex_head_bolt"}
+HOLE_ALIASES = {
+    "hole", "holes", "hole_pattern", "counterbore", "counterbores", "counterbored_holes", "clearance_hole",
+    "clearance_holes", "mounting_holes", "bolt_holes", "tapped_holes", "threaded_holes", "corner_holes",
+}
+STANDARD_INTERFACES = {
+    "screw": [("axis", "axis"), ("head_seat", "plane"), ("thread", "thread")],
+    "nut": [("axis", "axis"), ("seat", "plane"), ("thread", "thread")],
+    "washer": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
+    "pin": [("axis", "axis")],
+    "bearing": [("axis", "axis"), ("bore", "hole"), ("outer", "face")],
+    "key": [("top", "plane"), ("bottom", "plane")],
+    "retaining_ring": [("axis", "axis"), ("bore", "hole")],
+}
+FASTENER_IFACE_ALIASES = {"shank", "head", "seat", "head_seat", "thread", "axis", "bore", "body", "screw", "bolt"}
+MATERIAL_KEYWORDS = {
+    "aluminum": ("al", "铝", "6061", "7075", "5052", "alumin"),
+    "cast_iron": ("铸铁", "cast iron", "ht", "qt"),
+    "steel": ("钢", "steel", "45", "q235", "s45c", "sus", "stainless", "40cr"),
+}
+DEFAULT_MATERIAL = "6061-T6 铝合金"
+WALL_MIN_MM = 1.5
+
+
+@dataclass
+class Link:
+    """A fastened mate between a standard fastener instance and a holed custom part."""
+
+    mate_id: str
+    fastener_inst: str
+    fastener_part: str
+    hole_inst: str
+    hole_part: str
+    hole_iface: str
+
+
+@dataclass
+class Ctx:
+    design: DesignSpec
+    parts: dict[str, PartDef]
+    inst_part: dict[str, str]
+    inst_qty: dict[str, int]
+    links: list[Link] = field(default_factory=list)
+    values: dict[str, dict[str, Any]] = field(default_factory=dict)
+    families: dict[str, str] = field(default_factory=dict)  # custom part id -> canonical family
+    gaps: list[Gap] = field(default_factory=list)
+    questions: list[Question] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    def gap(self, part_id: str | None, param: str | None, kind: str, message: str, required: bool,
+            question: tuple[str, str, list[tuple[str, str, bool]]] | None = None) -> Gap:
+        gid = f"{part_id or 'assembly'}:{param or 'general'}:{kind}"
+        if any(g.id == gid for g in self.gaps):
+            return next(g for g in self.gaps if g.id == gid)
+        gap = Gap(id=gid, partId=part_id, param=param, kind=kind, message=message, required=required)
+        self.gaps.append(gap)
+        if required:
+            text, why, options = question or (message, message, [])
+            self.questions.append(
+                Question(
+                    id=f"q:{gid}",
+                    gapIds=[gid],
+                    partId=part_id,
+                    text=text,
+                    why=why,
+                    options=[QuestionOption(label=l, value=v, recommended=True if r else None) for l, v, r in options],
+                    allowOther=True,
+                )
+            )
+        return gap
+
+
+class Params:
+    """Collects the normalized param list of one part."""
+
+    def __init__(self, part: PartDef):
+        self.user = {p.name: p for p in part.params if p.source in ("user", "default") and p.value not in (None, "")}
+        self.out: list[Param] = []
+        self.values: dict[str, Any] = {}
+
+    def put(self, name: str, label: str, value: Any, source: str, unit: str | None = "mm", rule: str | None = None,
+            required: bool = False) -> None:
+        self.out = [p for p in self.out if p.name != name]
+        self.out.append(Param(name=name, label=label, value=value, unit=unit, source=source, rule=rule, required=required))
+        if value is not None:
+            self.values[name] = value
+
+
+def _coerce(kind: str, value: Any) -> Any:
+    if kind == "num":
+        return float(value)
+    if kind == "int":
+        return int(float(value))
+    text = str(value).strip()
+    return text.upper() if len(text) <= 4 and text.lower().startswith("m") and text[1:].replace(".", "").isdigit() else text
+
+
+def _material_class(material: str | None) -> str | None:
+    text = (material or "").lower()
+    for cls, words in MATERIAL_KEYWORDS.items():
+        if any(w in text for w in words):
+            return cls
+    return None
+
+
+def analyze(raw: dict[str, Any]) -> dict[str, Any]:
+    try:
+        design = DesignSpec.model_validate(raw)
+    except ValidationError as exc:
+        return {"design": raw, "gaps": [], "questions": [], "errors": [_fmt_validation(exc)], "warnings": [], "ready": False}
+
+    ctx = Ctx(design=design, parts={}, inst_part={}, inst_qty={})
+    _validate_structure(ctx)
+    if not ctx.errors:
+        _collect_links(ctx)
+    if not ctx.errors:
+        for part in design.parts:
+            if part.kind == "custom":
+                _custom_part(ctx, part)
+        for part in design.parts:
+            if part.kind == "standard":
+                _standard_part(ctx, part)
+        _check_mates(ctx)
+    ready = not ctx.errors and not any(g.required for g in ctx.gaps)
+    return {
+        "design": dump(design),
+        "gaps": [dump(g) for g in ctx.gaps],
+        "questions": [dump(q) for q in ctx.questions],
+        "errors": ctx.errors,
+        "warnings": ctx.warnings,
+        "ready": ready,
+    }
+
+
+def _fmt_validation(exc: ValidationError) -> str:
+    return "; ".join(f"{'.'.join(str(x) for x in e['loc'])}: {e['msg']}" for e in exc.errors()[:8])
+
+
+def _validate_structure(ctx: Ctx) -> None:
+    d = ctx.design
+    for part in d.parts:
+        if part.id in ctx.parts:
+            ctx.errors.append(f"duplicate part id '{part.id}'")
+        ctx.parts[part.id] = part
+        if part.kind == "standard":
+            if not part.standard:
+                ctx.errors.append(f"part '{part.id}' is kind=standard but has no standard ref")
+                continue
+            std = S.resolve_standard(part.standard.standard)
+            if not std:
+                known = ", ".join(S.table()["standards"])
+                ctx.errors.append(f"part '{part.id}': standard '{part.standard.standard}' is not in the table (known: {known})")
+                continue
+            part.standard.standard = std
+            part.family = S.table()["standards"][std]["family"]
+        else:
+            fam = resolve_family(part.family)
+            if not fam:
+                ctx.errors.append(f"part '{part.id}': custom family '{part.family}' is not supported (use one of: {', '.join(FAMILIES)})")
+                continue
+            part.family = fam
+            ctx.families[part.id] = fam
+    if not d.assembly.instances:
+        ctx.errors.append("assembly.instances is empty: add one instance per part")
+    for inst in d.assembly.instances:
+        if inst.id in ctx.inst_part:
+            ctx.errors.append(f"duplicate instance id '{inst.id}'")
+        if inst.partId not in ctx.parts:
+            ctx.errors.append(f"instance '{inst.id}' references unknown part '{inst.partId}'")
+        if inst.qty < 1:
+            ctx.errors.append(f"instance '{inst.id}' has qty {inst.qty}")
+        ctx.inst_part[inst.id] = inst.partId
+        ctx.inst_qty[inst.id] = inst.qty
+    used = set(ctx.inst_part.values())
+    for pid in ctx.parts:
+        if pid not in used:
+            ctx.errors.append(f"part '{pid}' has no instance in assembly.instances")
+    for mate in d.assembly.mates:
+        for end in (mate.a, mate.b):
+            if end.instanceId not in ctx.inst_part:
+                ctx.errors.append(f"mate '{mate.id}' references unknown instance '{end.instanceId}'")
+
+
+def _std_kind(part: PartDef) -> str | None:
+    if part.kind != "standard" or not part.standard:
+        return None
+    entry = S.table()["standards"].get(part.standard.standard)
+    return entry["kind"] if entry else None
+
+
+def _collect_links(ctx: Ctx) -> None:
+    for mate in ctx.design.assembly.mates:
+        if mate.type != "fastened":
+            continue
+        ends = [mate.a, mate.b]
+        kinds = [_std_kind(ctx.parts[ctx.inst_part[e.instanceId]]) for e in ends]
+        fast = [i for i, k in enumerate(kinds) if k in ("screw", "nut", "washer", "pin")]
+        if len(fast) != 1:
+            if len(fast) == 0:
+                ctx.errors.append(f"fastened mate '{mate.id}' needs exactly one standard fastener end")
+            continue
+        f, h = ends[fast[0]], ends[1 - fast[0]]
+        hole_part = ctx.parts[ctx.inst_part[h.instanceId]]
+        if hole_part.kind != "custom":
+            continue
+        fam = ctx.families.get(hole_part.id)
+        iface = h.interface
+        if fam and iface.lower() in HOLE_ALIASES:
+            iface = FAMILIES[fam].hole_interfaces[0] if FAMILIES[fam].hole_interfaces else iface
+            h.interface = iface
+        ctx.links.append(Link(mate.id, f.instanceId, ctx.inst_part[f.instanceId], h.instanceId, hole_part.id, iface))
+
+
+def _head_standard_for(ctx: Ctx, part_id: str) -> str | None:
+    for link in ctx.links:
+        if link.hole_part == part_id:
+            fp = ctx.parts[link.fastener_part]
+            if _std_kind(fp) == "screw":
+                return fp.standard.standard
+    return None
+
+
+def _custom_part(ctx: Ctx, part: PartDef) -> None:
+    fam_name = ctx.families[part.id]
+    fam = FAMILIES[fam_name]
+    pb = Params(part)
+    known = {p.name for p in fam.params}
+    for name in pb.user:
+        if name not in known and name not in ("clearance_diameter_mm", "counterbore_diameter_mm", "counterbore_depth_mm"):
+            ctx.warnings.append(f"part '{part.id}': param '{name}' is not used by family '{fam_name}' and was dropped")
+
+    for spec in fam.params:
+        given = pb.user.get(spec.name)
+        if given is not None:
+            try:
+                value = _coerce(spec.kind, given.value)
+            except (TypeError, ValueError):
+                pb.put(spec.name, spec.label, given.value, "user", spec.unit, required=spec.is_required(pb.values))
+                # Keep the raw text visible in the param list, but out of the values later rules compute with.
+                pb.values.pop(spec.name, None)
+                ctx.gap(part.id, spec.name, "conflict", f"{spec.label} 的值 '{given.value}' 不是有效的数值", True,
+                        (f"{part.name} 的{spec.label}是多少？", "当前值无法解析为数值", spec.options(pb.values) if spec.options else []))
+                continue
+            if spec.choices and value not in spec.choices:
+                ctx.gap(part.id, spec.name, "conflict", f"{spec.label} '{value}' 不在可选范围 {spec.choices}", True,
+                        (f"{part.name} 的{spec.label}选哪种？", "取值不在支持范围内", [(c, c, i == 0) for i, c in enumerate(spec.choices)]))
+            pb.put(spec.name, spec.label, value, given.source, spec.unit, given.rule, spec.is_required(pb.values))
+            continue
+        required = spec.is_required(pb.values)
+        if spec.default is not None and not required:
+            pb.put(spec.name, spec.label, spec.default, "default", spec.unit, "family default", False)
+            if spec.name == "hole_type" and pb.values.get("hole_pattern") not in (None, "none"):
+                ctx.gap(part.id, spec.name, "assumption", f"{part.name} 孔类型未指定，按通孔（{spec.default}）处理", False)
+            continue
+        if required:
+            pb.put(spec.name, spec.label, None, "missing", spec.unit, required=True)
+            question = _missing_question(ctx, part, spec, pb.values)
+            ctx.gap(part.id, spec.name, "missing", f"{part.name} 缺少必填参数：{spec.label}", True, question)
+
+    if fam.hole_interfaces:
+        _hole_rules(ctx, part, fam_name, pb)
+    _shape_rules(ctx, part, fam_name, pb)
+
+    if not part.material:
+        part.material = DEFAULT_MATERIAL
+        ctx.gap(part.id, "material", "assumption", f"{part.name} 材料未指定，按 {DEFAULT_MATERIAL} 假设", False)
+    if not part.process:
+        part.process = "machined"
+    part.params = pb.out
+    ctx.values[part.id] = pb.values
+    part.interfaces = [i for i in _interfaces_safe(fam_name, pb.values)]
+
+
+def _interfaces_safe(fam: str, values: dict[str, Any]):
+    from .spec import PartInterface
+
+    try:
+        return [PartInterface(**i) for i in interfaces(fam, values)]
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return []
+
+
+def _feature_diameter(values: dict[str, Any]) -> float | None:
+    for key in ("counterbore_diameter_mm", "clearance_diameter_mm", "tap_drill_diameter_mm"):
+        if values.get(key):
+            return float(values[key])
+    return None
+
+
+def _edge_options(values: dict[str, Any], min_edge: float, d: float, feature: float) -> list[tuple[str, str, bool]]:
+    rec = S.round_up(feature / 2 + 0.75 * d, 1)
+    rec = max(rec, S.round_up(min_edge, 1))
+    candidates = sorted({max(S.round_up(min_edge, 1), rec - 2), rec, rec + 2})
+    limit = min(float(values.get("length_mm") or 1e9), float(values.get("width_mm") or 1e9)) / 2 - feature / 2
+    opts = [(f"{c:g} mm" + ("（推荐：留 {:g} mm 壁厚）".format(c - feature / 2) if c == rec else ""), f"{c:g}", c == rec) for c in candidates if c < limit]
+    return opts or [(f"{S.round_up(min_edge, 1):g} mm", f"{S.round_up(min_edge, 1):g}", True)]
+
+
+def _missing_question(ctx: Ctx, part: PartDef, spec, values: dict[str, Any]):
+    text = f"{part.name} 的{spec.label}是多少？"
+    why = f"{spec.label} 是建模必需的尺寸，原始需求里没有给出。"
+    options = spec.options(values) if spec.options else []
+    if spec.name == "edge_distance_mm":
+        size = values.get("hole_size")
+        t = S.thread(size) if size else None
+        if t:
+            feat = _derived_feature(ctx, part.id, values)
+            min_edge = feat / 2 + max(WALL_MIN_MM, 0.25 * t["d"])
+            text = f"{part.name} 四角 {size} 孔的孔心距边多少？"
+            why = f"决定孔位。{_feature_text(values, feat)}，孔心距边至少 {min_edge:g} mm 才能保留 {max(WALL_MIN_MM, 0.25 * t['d']):g} mm 壁厚。"
+            options = _edge_options(values, min_edge, t["d"], feat)
+    return text, why, options
+
+
+def _derived_feature(ctx: Ctx, part_id: str, values: dict[str, Any]) -> float:
+    size = values.get("hole_size")
+    hole_type = values.get("hole_type")
+    if hole_type == "counterbore":
+        cb = S.counterbore(size)
+        if cb:
+            return cb[0]
+    if hole_type == "tapped":
+        t = S.thread(size)
+        return t["d"] if t else 0
+    return S.clearance_hole(size) or 0
+
+
+def _feature_text(values: dict[str, Any], feat: float) -> str:
+    kind = {"counterbore": "沉孔", "tapped": "螺纹孔", "clearance": "通孔"}.get(values.get("hole_type"), "孔")
+    return f"{values.get('hole_size')} {kind}直径 Ø{feat:g}"
+
+
+def _hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
+    v = pb.values
+    if v.get("hole_pattern") in (None, "none"):
+        return
+    size = v.get("hole_size")
+    if not size:
+        return
+    t = S.thread(size)
+    if not t:
+        ctx.gap(part.id, "hole_size", "conflict", f"孔规格 {size} 不在螺纹表中", True,
+                (f"{part.name} 的孔对应哪种螺纹规格？", "螺纹规格决定通孔和沉孔尺寸", [(s, s, s == "M6") for s in S.nearest_sizes("ISO 4762", size)]))
+        return
+    d = t["d"]
+    hole_type = v.get("hole_type", "clearance")
+    if hole_type in ("clearance", "counterbore"):
+        clr = S.clearance_hole(size)
+        if "clearance_diameter_mm" not in pb.user:
+            pb.put("clearance_diameter_mm", "通孔直径", clr, "derived", rule=f"ISO 273 medium: {size} -> {S.fmt(clr)}")
+        else:
+            pb.put("clearance_diameter_mm", "通孔直径", float(pb.user["clearance_diameter_mm"].value), "user")
+            if v["clearance_diameter_mm"] < d:
+                ctx.gap(part.id, "clearance_diameter_mm", "conflict", f"通孔 Ø{S.fmt(v['clearance_diameter_mm'])} 小于螺纹公称直径 {S.fmt(d)}", True,
+                        ("通孔直径用多少？", "通孔必须大于螺钉直径", [(f"Ø{S.fmt(clr)}（ISO 273 medium）", S.fmt(clr), True)]))
+    if hole_type == "counterbore":
+        head_std = _head_standard_for(ctx, part.id) or "ISO 4762"
+        if head_std != "ISO 4762":
+            ctx.gap(part.id, "hole_type", "conflict", f"{head_std} 六角头螺栓没有沉孔规则（DIN 974-1 仅覆盖 ISO 4762 内六角螺钉）", True,
+                    (f"{part.name} 的孔改成哪种？", "沉孔尺寸表只覆盖内六角圆柱头螺钉", [("通孔", "clearance", True), ("沉孔（改用 ISO 4762 螺钉）", "counterbore", False)]))
+        else:
+            cb_d, cb_h = S.counterbore(size)
+            head = S.size_entry("ISO 4762", size)
+            for name, label, value, rule in (
+                ("counterbore_diameter_mm", "沉孔直径", cb_d, f"DIN 974-1 for ISO 4762 {size}: Ø{S.fmt(cb_d)}"),
+                ("counterbore_depth_mm", "沉孔深度", cb_h, f"ISO 4762 {size} head height k={S.fmt(head['head_height'])} + 0.5 = {S.fmt(cb_h)}"),
+            ):
+                if name in pb.user:
+                    pb.put(name, label, float(pb.user[name].value), "user")
+                else:
+                    pb.put(name, label, value, "derived", rule=rule)
+            if v["counterbore_diameter_mm"] < head["head_diameter"] + 0.5:
+                ctx.gap(part.id, "counterbore_diameter_mm", "conflict", f"沉孔 Ø{S.fmt(v['counterbore_diameter_mm'])} 放不下 {size} 螺钉头 Ø{S.fmt(head['head_diameter'])}", True,
+                        ("沉孔直径用多少？", "沉孔需比螺钉头大至少 0.5 mm", [(f"Ø{S.fmt(cb_d)}（DIN 974-1）", S.fmt(cb_d), True)]))
+            if v["counterbore_depth_mm"] < head["head_height"]:
+                ctx.gap(part.id, "counterbore_depth_mm", "conflict", f"沉孔深 {S.fmt(v['counterbore_depth_mm'])} 小于螺钉头高 {S.fmt(head['head_height'])}，螺钉头会露出", True,
+                        ("沉孔深度用多少？", "沉孔深度需不小于螺钉头高度", [(f"{S.fmt(cb_h)} mm", S.fmt(cb_h), True)]))
+    if hole_type == "tapped":
+        tap = round(d - t["pitch"], 2)
+        pb.put("tap_drill_diameter_mm", "螺纹底孔直径", tap, "derived", rule=f"{size}: d - P = {S.fmt(d)} - {S.fmt(t['pitch'])} = {S.fmt(tap)}")
+    if v.get("hole_pattern") == "corners" and fam in ("block", "plate"):
+        pb.put("hole_count", "孔数", 4, "derived", None, "corners pattern -> 4 holes")
+
+    feat = _feature_diameter(v) or d
+    wall = max(WALL_MIN_MM, 0.25 * d)
+    thick = v.get(FAMILIES[fam].thickness_param) if FAMILIES[fam].thickness_param else None
+    if hole_type == "counterbore" and thick and v.get("counterbore_depth_mm"):
+        remaining = float(thick) - float(v["counterbore_depth_mm"])
+        if remaining < max(2.0, 0.5 * d):
+            ctx.gap(part.id, FAMILIES[fam].thickness_param, "conflict",
+                    f"{part.name} 厚 {S.fmt(thick)} mm，沉孔深 {S.fmt(v['counterbore_depth_mm'])} mm 后只剩 {S.fmt(remaining)} mm 夹紧厚度", True,
+                    ("零件厚度要加到多少？", "沉孔下方需保留至少 0.5d 的材料承受螺钉预紧力",
+                     [(f"{S.fmt(S.round_up(float(v['counterbore_depth_mm']) + d, 5))} mm", S.fmt(S.round_up(float(v["counterbore_depth_mm"]) + d, 5)), True)]))
+
+    if v.get("hole_pattern") == "corners" and v.get("edge_distance_mm") is not None:
+        e = float(v["edge_distance_mm"])
+        min_edge = feat / 2 + wall
+        length, width = float(v.get("length_mm") or 0), float(v.get("width_mm") or 0)
+        if e < min_edge - 1e-9:
+            ctx.gap(part.id, "edge_distance_mm", "conflict",
+                    f"孔心距边 {S.fmt(e)} mm 太小：{_feature_text(v, feat)}，至少需要 {S.fmt(min_edge)} mm（壁厚 {S.fmt(wall)} mm）", True,
+                    (f"{part.name} 孔心距边改为多少？", f"{_feature_text(v, feat)}，孔边到外缘需保留 {S.fmt(wall)} mm 壁厚", _edge_options(v, min_edge, d, feat)))
+        elif length and width and (min(length, width) - 2 * e) < feat + wall:
+            ctx.gap(part.id, "edge_distance_mm", "conflict",
+                    f"孔心距边 {S.fmt(e)} mm 太大：相邻孔之间不足 {S.fmt(feat + wall)} mm", True,
+                    (f"{part.name} 孔心距边改为多少？", "孔距过近会让相邻孔连通", _edge_options(v, min_edge, d, feat)))
+
+    if v.get("hole_pattern") == "bolt_circle" and v.get("bolt_circle_diameter_mm") and v.get("hole_count"):
+        import math
+
+        pcd = float(v["bolt_circle_diameter_mm"])
+        n = int(v["hole_count"])
+        outer = float(v.get("outer_diameter_mm") or min(float(v.get("length_mm") or 0), float(v.get("width_mm") or 0)))
+        bore = float(v.get("bore_diameter_mm") or v.get("center_bore_diameter_mm") or 0)
+        chord = pcd * math.sin(math.pi / n) if n > 1 else 1e9
+        problems = []
+        if chord < feat + wall:
+            problems.append(f"{n} 个孔在 Ø{S.fmt(pcd)} 圆上间距 {chord:.1f} mm，小于 {S.fmt(feat + wall)} mm")
+        if outer and (outer - pcd) / 2 < feat / 2 + wall:
+            problems.append(f"孔到外缘距离 {(outer - pcd) / 2:.1f} mm 不足 {S.fmt(feat / 2 + wall)} mm")
+        if bore and (pcd - bore) / 2 < feat / 2 + wall:
+            problems.append(f"孔到中心孔距离 {(pcd - bore) / 2:.1f} mm 不足 {S.fmt(feat / 2 + wall)} mm")
+        if problems:
+            lo = bore + feat + 2 * wall
+            hi = outer - feat - 2 * wall if outer else pcd * 2
+            rec = S.round_up((lo + hi) / 2, 1)
+            ctx.gap(part.id, "bolt_circle_diameter_mm", "conflict", "；".join(problems), True,
+                    ("孔分布圆直径改为多少？", f"可行范围约 Ø{lo:.1f} - Ø{hi:.1f} mm", [(f"Ø{S.fmt(rec)} mm", S.fmt(rec), True)]))
+
+
+def _shape_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
+    v = pb.values
+    for p in pb.out:
+        if p.unit == "mm" and isinstance(p.value, (int, float)) and p.value < 0:
+            ctx.gap(part.id, p.name, "conflict", f"{p.label} 不能为负数", True)
+    positive = [s.name for s in FAMILIES[fam].params if s.is_required(v) and s.unit == "mm"]
+    for name in positive:
+        if v.get(name) is not None and float(v[name]) <= 0:
+            ctx.gap(part.id, name, "conflict", f"{name} 必须大于 0", True)
+    if fam == "spacer" and v.get("inner_diameter_mm") and v.get("outer_diameter_mm"):
+        if float(v["inner_diameter_mm"]) >= float(v["outer_diameter_mm"]) - 1:
+            ctx.gap(part.id, "inner_diameter_mm", "conflict", "内径必须比外径至少小 1 mm", True)
+    if fam == "flange" and v.get("bore_diameter_mm") and v.get("outer_diameter_mm"):
+        if float(v["bore_diameter_mm"]) >= float(v["outer_diameter_mm"]):
+            ctx.gap(part.id, "bore_diameter_mm", "conflict", "中心孔直径必须小于外径", True)
+        hub = float(v.get("hub_diameter_mm") or 0)
+        if hub and not (float(v["bore_diameter_mm"]) < hub <= float(v["outer_diameter_mm"])):
+            ctx.gap(part.id, "hub_diameter_mm", "conflict", "凸台直径需大于中心孔、不大于外径", True)
+    if fam == "shaft" and v.get("chamfer_mm") and v.get("diameter_mm"):
+        if float(v["chamfer_mm"]) >= float(v["diameter_mm"]) / 4:
+            ctx.gap(part.id, "chamfer_mm", "conflict", "倒角不能超过直径的 1/4", True)
+    if fam == "bracket" and v.get("thickness_mm"):
+        t = float(v["thickness_mm"])
+        for name in ("height_mm", "base_length_mm"):
+            if v.get(name) and float(v[name]) <= t:
+                ctx.gap(part.id, name, "conflict", f"{name} 必须大于板厚 {S.fmt(t)} mm", True)
+        if v.get("hole_pattern") == "per_leg" and v.get("edge_distance_mm") and v.get("width_mm") and v.get("hole_size"):
+            feat = _feature_diameter(v) or 0
+            d = (S.thread(v["hole_size"]) or {"d": 0})["d"]
+            min_edge = feat / 2 + max(WALL_MIN_MM, 0.25 * d)
+            if float(v["edge_distance_mm"]) < min_edge:
+                ctx.gap(part.id, "edge_distance_mm", "conflict", f"孔心距侧边至少 {S.fmt(min_edge)} mm", True,
+                        ("孔心距侧边改为多少？", "保留壁厚", _edge_options(v, min_edge, d, feat)))
+
+
+def _std_param_name(key: str) -> str:
+    return "thread_d_mm" if key == "d" else f"{key}_mm"
+
+
+def _standard_part(ctx: Ctx, part: PartDef) -> None:
+    ref = part.standard
+    std = ref.standard
+    entry = S.table()["standards"][std]
+    kind = entry["kind"]
+    pb = Params(part)
+    size, des_len = S.parse_designation(ref.designation)
+    if any(p.name == "length_mm" and p.source in ("derived", "missing") for p in part.params):
+        des_len = None  # the length in the designation was written by an earlier analysis, not the user
+    row = S.size_entry(std, size)
+    dropped = [n for n in pb.user if n not in ("length_mm", "thread_into", "size")]
+    if dropped:
+        ctx.warnings.append(f"part '{part.id}': standard dimensions come from the {std} table; ignored {', '.join(dropped)}")
+    attrs = dict(entry.get("default_attributes", {}))
+    attrs.update(ref.attributes or {})
+    ref.attributes = attrs
+    grade = attrs.get("grade")
+    if grade and entry.get("grades") and grade not in entry["grades"]:
+        ctx.gap(part.id, "grade", "assumption", f"{std} 性能等级 {grade} 不在常用等级 {entry['grades']} 中", False)
+    if row is None:
+        pb.put("size", "规格", size, "user", None, required=True)
+        ctx.gap(part.id, "size", "conflict", f"{std} 表中没有规格 {size}", True,
+                (f"{part.name} 用哪个规格？", f"{std} 表中可用规格：{', '.join(S.available_sizes(std))}",
+                 [(s, s, i == 0) for i, s in enumerate(S.nearest_sizes(std, size))]))
+        part.params = pb.out
+        return
+    pb.put("size", "规格", size, "user", None, rule=f"{std} designation", required=True)
+    for key, value in row.items():
+        if key == "lengths" or (kind == "pin" and key == "length"):
+            continue
+        name = _std_param_name(key)
+        pb.put(name, S.PARAM_LABELS.get(key, key), value, "standard", "mm" if key != "pitch" else "mm", rule=f"{std} {size}")
+    if kind == "pin":
+        pb.put("length_mm", "长度", row["length"], "standard", rule=f"{std} {size}")
+    if kind == "screw":
+        _screw_length(ctx, part, std, size, row, des_len, pb)
+    elif kind in ("nut", "washer"):
+        for link in ctx.links:
+            if link.fastener_part == part.id:
+                hole_size = ctx.values.get(link.hole_part, {}).get("hole_size")
+                if hole_size and hole_size != size:
+                    ctx.gap(link.hole_part, "hole_size", "conflict", f"{part.name} 规格 {size} 与孔规格 {hole_size} 不一致", True,
+                            ("孔规格用哪个？", "螺母/垫圈必须与孔和螺钉同规格", [(size, size, True), (hole_size, hole_size, False)]))
+    part.params = pb.out
+    part.interfaces = []
+    from .spec import PartInterface
+
+    for name, typ in STANDARD_INTERFACES.get(kind, []):
+        part.interfaces.append(PartInterface(name=name, type=typ, value=row.get("d") or row.get("inner_diameter") or row.get("diameter"), rule=f"{std} {size}"))
+    if not part.material:
+        part.material = attrs.get("material") or f"steel, grade {grade}" if grade else attrs.get("material")
+    ctx.values[part.id] = pb.values
+
+
+def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, Any], des_len: float | None, pb: Params) -> None:
+    user_len = None
+    len_source = "user"
+    if "length_mm" in pb.user:
+        try:
+            user_len = float(pb.user["length_mm"].value)
+        except (TypeError, ValueError):
+            user_len = None
+    elif des_len is not None:
+        user_len = des_len
+    lengths = row["lengths"]
+    links = [l for l in ctx.links if l.fastener_part == part.id]
+    clamp_link = None
+    clamp = None
+    tapped_material = None
+    stack: list[Link] = []
+    for link in links:
+        hv = ctx.values.get(link.hole_part, {})
+        hole_size = hv.get("hole_size")
+        if hole_size and hole_size != size:
+            ctx.gap(link.hole_part, "hole_size", "conflict", f"螺钉 {size} 与 {ctx.parts[link.hole_part].name} 的孔规格 {hole_size} 不一致", True,
+                    ("孔和螺钉统一用哪个规格？", "螺钉必须与通孔/沉孔规格一致", [(size, size, True), (hole_size, hole_size, False)]))
+        if hv.get("hole_type") == "tapped":
+            tapped_material = _material_class(ctx.parts[link.hole_part].material) or "steel"
+        else:
+            stack.append(link)
+    # Head-side part: the first clamped part with its own hole pattern; "match" parts follow it.
+    own = [l for l in stack if ctx.values.get(l.hole_part, {}).get("hole_pattern") != "match"]
+    clamp_link = (own or stack or [None])[0]
+    if clamp_link is not None:
+        clamp = 0.0
+        for link in stack:
+            hv = ctx.values.get(link.hole_part, {})
+            fam = ctx.families.get(link.hole_part)
+            thick = hv.get(FAMILIES[fam].thickness_param) if fam and FAMILIES[fam].thickness_param else None
+            if thick is None:
+                clamp = None
+                break
+            clamp += float(thick)
+            if link is clamp_link and hv.get("hole_type") == "counterbore":
+                clamp -= float(hv.get("counterbore_depth_mm") or 0)
+        hv = ctx.values.get(clamp_link.hole_part, {})
+        fam = ctx.families.get(clamp_link.hole_part)
+        expected = len(hole_frames_safe(fam, hv).get(clamp_link.hole_iface, [])) * _inst_qty_of_part(ctx, clamp_link.hole_part) if fam else 0
+        qty = ctx.inst_qty.get(clamp_link.fastener_inst, 1)
+        if expected and qty != expected:
+            ctx.gap(part.id, "qty", "conflict", f"{part.name} 数量 {qty} 与 {ctx.parts[clamp_link.hole_part].name} 的孔数 {expected} 不一致", True,
+                    (f"{part.name} 用几个？", "每个孔配一个螺钉", [(str(expected), str(expected), True)]))
+        for link in own[1:]:
+            ov = ctx.values.get(link.hole_part, {})
+            ofam = ctx.families.get(link.hole_part)
+            n_other = len(hole_frames_safe(ofam, ov).get(link.hole_iface, []))
+            n_head = len(hole_frames_safe(fam, hv).get(clamp_link.hole_iface, []))
+            if n_other != n_head:
+                other = ctx.parts[link.hole_part].name
+                ctx.gap(link.hole_part, "hole_pattern", "conflict",
+                        f"{other} 有 {n_other} 个孔，{ctx.parts[clamp_link.hole_part].name} 有 {n_head} 个孔，同一组螺钉穿过两者，孔位无法对齐", True,
+                        (f"{other} 的孔位怎么定？", "同一组螺钉穿过的零件孔位必须重合",
+                         [(f"跟随 {ctx.parts[clamp_link.hole_part].name} 的孔位开孔", "match", True), ("保持现有孔布局", str(ov.get("hole_pattern")), False)]))
+    clamped_parts = {l.hole_part for l in stack}
+    nuts, washers = [], []
+    for other in ctx.links:
+        if other.fastener_part == part.id or other.hole_part not in clamped_parts:
+            continue
+        kind = _std_kind(ctx.parts[other.fastener_part])
+        if kind in ("nut", "washer"):
+            (nuts if kind == "nut" else washers).append(ctx.parts[other.fastener_part])
+
+    def designation(length: float | None) -> None:
+        part.standard.designation = f"{size}x{S.fmt(length)}" if length else size
+
+    if clamp is None:
+        if user_len is None:
+            pb.put("length_mm", "公称长度", None, "missing", required=True)
+            ctx.gap(part.id, "length_mm", "missing", f"{part.name} 缺少公称长度", True,
+                    (f"{part.name} 用多长？", f"{std} {size} 可选长度：{', '.join(S.fmt(x) for x in lengths)}", [(f"{size}x{S.fmt(x)}", S.fmt(x), False) for x in lengths[:5]]))
+        else:
+            _put_user_length(ctx, part, std, size, user_len, lengths, pb, len_source)
+        designation(user_len)
+        return
+
+    materials = S.engagement_materials()
+    if nuts and not tapped_material:
+        t = S.thread(size)
+        nut_m = float(S.size_entry(nuts[0].standard.standard, size)["thickness"]) if S.size_entry(nuts[0].standard.standard, size) else 0.8 * t["d"]
+        washer_h = sum(float((S.size_entry(w.standard.standard, size) or {}).get("thickness", 0)) for w in washers)
+        need = clamp + washer_h + nut_m + 2 * t["pitch"]
+        rule = f"through bolt: clamp {S.fmt(clamp)} + washers {S.fmt(washer_h)} + nut m {S.fmt(nut_m)} + 2P {S.fmt(2 * t['pitch'])} = {S.fmt(need)}"
+        _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clamp, need, rule, clamp_link, designation)
+        return
+    if tapped_material:
+        mat = tapped_material
+        mat_rule = f"拧入同装配中的螺纹孔件（{materials[mat]['label']}）"
+    else:
+        raw = pb.user.get("thread_into")
+        mat = _match_material(raw.value) if raw else None
+        mat_rule = None
+        if raw and mat:
+            pb.put("thread_into", "螺钉拧入件材料", mat, "user", None, required=True)
+        elif user_len is None:
+            pb.put("thread_into", "螺钉拧入件材料", None, "missing", None, required=True)
+            options = []
+            for key, m in materials.items():
+                need = clamp + S.min_engagement(size, key)
+                length = S.pick_length(std, size, need)
+                label = f"{m['label']}制螺纹件 → {size}x{S.fmt(length)}" if length else f"{m['label']}制螺纹件（无足够长的标准长度）"
+                options.append((label, key, key == "steel"))
+            ctx.gap(part.id, "thread_into", "missing",
+                    f"{part.name} 拧入什么零件未知，决定螺钉长度（夹紧长度 {S.fmt(clamp)} mm + 旋合长度）", True,
+                    (f"{part.name} 拧进什么材料的螺纹件？",
+                     f"螺钉穿过 {ctx.parts[clamp_link.hole_part].name} 的夹紧长度 {S.fmt(clamp)} mm，旋合长度按拧入件材料取 1.0d（钢）到 2.0d（铝），决定螺钉长度。",
+                     options))
+        else:
+            mat = "steel"
+            pb.put("thread_into", "螺钉拧入件材料", mat, "default", None, "assumed steel (1.0d engagement)")
+            ctx.gap(part.id, "thread_into", "assumption", f"{part.name} 拧入件材料未指定，按钢件（旋合 1.0d）校核长度", False)
+    if mat is None:
+        pb.put("length_mm", "公称长度", None, "missing", rule="depends on thread_into", required=True)
+        designation(None)
+        return
+    engagement = S.min_engagement(size, mat)
+    need = clamp + engagement
+    rule = f"clamp {S.fmt(clamp)} + engagement {S.fmt(materials[mat]['factor'])}d={S.fmt(engagement)} ({materials[mat]['label']}) = {S.fmt(need)}"
+    if mat_rule:
+        rule = f"{mat_rule}; {rule}"
+    _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clamp, need, rule, clamp_link, designation)
+
+
+def _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clamp, need, rule, clamp_link, designation) -> None:
+    """Validate a stated length or pick the preferred length >= need; record clamp and minimum length."""
+    pb.put("clamp_length_mm", "夹紧长度", clamp, "derived", rule=f"clamped parts from {ctx.parts[clamp_link.hole_part].name} down, minus counterbore depth")
+    pb.put("min_length_mm", "最小螺钉长度", round(need, 3), "derived", rule=rule)
+    if user_len is not None:
+        _put_user_length(ctx, part, std, size, user_len, lengths, pb, len_source)
+        if user_len < clamp:
+            ctx.gap(part.id, "length_mm", "conflict", f"螺钉长 {S.fmt(user_len)} mm 小于夹紧长度 {S.fmt(clamp)} mm", True,
+                    (f"{part.name} 改用多长？", rule, _length_options(std, size, need)))
+        elif user_len < need - 1e-6:
+            ctx.gap(part.id, "length_mm", "conflict",
+                    f"螺钉长 {S.fmt(user_len)} mm 短于所需 {S.fmt(need)} mm（夹紧 {S.fmt(clamp)} mm，{rule}）", True,
+                    (f"{part.name} 改用多长？", rule, _length_options(std, size, need)))
+        designation(user_len)
+        return
+    length = S.pick_length(std, size, need)
+    if length is None:
+        pb.put("length_mm", "公称长度", None, "missing", required=True)
+        ctx.gap(part.id, "length_mm", "conflict", f"{std} {size} 没有不小于 {S.fmt(need)} mm 的标准长度", True,
+                (f"{part.name} 怎么处理？", "需要更大规格或更薄的夹紧件", []))
+        designation(None)
+        return
+    pb.put("length_mm", "公称长度", length, "derived", rule=f"{rule} -> {std} preferred length {S.fmt(length)}", required=True)
+    designation(length)
+
+
+def _put_user_length(ctx, part, std, size, user_len, lengths, pb, source):
+    pb.put("length_mm", "公称长度", user_len, source, required=True, rule=f"{std} {size} preferred lengths")
+    if user_len not in lengths:
+        ctx.gap(part.id, "length_mm", "conflict", f"{std} {size} 没有 {S.fmt(user_len)} mm 这个标准长度", True,
+                (f"{part.name} 用哪个标准长度？", f"可选：{', '.join(S.fmt(x) for x in lengths)}", _length_options(std, size, user_len)))
+
+
+def _length_options(std: str, size: str, need: float) -> list[tuple[str, str, bool]]:
+    entry = S.size_entry(std, size) or {}
+    ok = [x for x in entry.get("lengths", []) if x >= need - 1e-6][:3]
+    return [(f"{size}x{S.fmt(x)}", S.fmt(x), i == 0) for i, x in enumerate(ok)]
+
+
+def _match_material(value: Any) -> str | None:
+    text = str(value).strip().lower()
+    mats = S.engagement_materials()
+    if text in mats:
+        return text
+    for key, m in mats.items():
+        if m["label"] in text:
+            return key
+    return _material_class(text)
+
+
+def hole_frames_safe(fam: str | None, values: dict[str, Any]) -> dict[str, list]:
+    try:
+        return hole_frames(fam, values) if fam else {}
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return {}
+
+
+def _inst_qty_of_part(ctx: Ctx, part_id: str) -> int:
+    return sum(q for iid, q in ctx.inst_qty.items() if ctx.inst_part[iid] == part_id) or 1
+
+
+def _check_mates(ctx: Ctx) -> None:
+    names = {pid: {i.name for i in p.interfaces} for pid, p in ctx.parts.items()}
+    for mate in ctx.design.assembly.mates:
+        for end in (mate.a, mate.b):
+            pid = ctx.inst_part.get(end.instanceId)
+            part = ctx.parts.get(pid)
+            if not part:
+                continue
+            if end.interface in names[pid]:
+                continue
+            if part.kind == "standard" and end.interface.lower() in FASTENER_IFACE_ALIASES:
+                canonical = {"screw": "thread", "nut": "thread", "washer": "bore"}.get(_std_kind(part) or "", "axis")
+                end.interface = canonical if canonical in names[pid] else next(iter(names[pid]), end.interface)
+                continue
+            if part.kind == "custom" and end.interface.lower() in HOLE_ALIASES:
+                holes = [n for n in names[pid] if n.endswith("holes")]
+                if holes:
+                    end.interface = holes[0]
+                    continue
+            if any(g.required and g.partId == pid for g in ctx.gaps):
+                continue  # interfaces appear once the part's required params are known
+            ctx.errors.append(
+                f"mate '{mate.id}': instance '{end.instanceId}' has no interface '{end.interface}' (available: {', '.join(sorted(names[pid])) or 'none'})"
+            )

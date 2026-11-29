@@ -1,0 +1,770 @@
+{
+ "version": "1.0.0",
+ "note": "Dimension tables for ForgeSpec. Migrated from standards/fasteners.json and standards/catalog.json; head sizes follow the ISO editions (ISO 4017 M10 s=16, M12 s=18).",
+ "metric_threads": {
+  "M3": {
+   "d": 3.0,
+   "pitch": 0.5
+  },
+  "M4": {
+   "d": 4.0,
+   "pitch": 0.7
+  },
+  "M5": {
+   "d": 5.0,
+   "pitch": 0.8
+  },
+  "M6": {
+   "d": 6.0,
+   "pitch": 1.0
+  },
+  "M8": {
+   "d": 8.0,
+   "pitch": 1.25
+  },
+  "M10": {
+   "d": 10.0,
+   "pitch": 1.5
+  },
+  "M12": {
+   "d": 12.0,
+   "pitch": 1.75
+  },
+  "M16": {
+   "d": 16.0,
+   "pitch": 2.0
+  }
+ },
+ "rules": {
+  "iso273_clearance": {
+   "standard": "ISO 273",
+   "series": [
+    "fine",
+    "medium",
+    "coarse"
+   ],
+   "default_series": "medium",
+   "table": {
+    "M3": {
+     "fine": 3.2,
+     "medium": 3.4,
+     "coarse": 3.6
+    },
+    "M4": {
+     "fine": 4.3,
+     "medium": 4.5,
+     "coarse": 4.8
+    },
+    "M5": {
+     "fine": 5.3,
+     "medium": 5.5,
+     "coarse": 5.8
+    },
+    "M6": {
+     "fine": 6.4,
+     "medium": 6.6,
+     "coarse": 7.0
+    },
+    "M8": {
+     "fine": 8.4,
+     "medium": 9.0,
+     "coarse": 10.0
+    },
+    "M10": {
+     "fine": 10.5,
+     "medium": 11.0,
+     "coarse": 12.0
+    },
+    "M12": {
+     "fine": 13.0,
+     "medium": 13.5,
+     "coarse": 14.5
+    },
+    "M16": {
+     "fine": 17.0,
+     "medium": 17.5,
+     "coarse": 18.5
+    }
+   }
+  },
+  "counterbore_socket_head": {
+   "standard": "DIN 974-1",
+   "applies_to": [
+    "ISO 4762"
+   ],
+   "depth_rule": "head height k + 0.5 mm",
+   "depth_clearance_mm": 0.5,
+   "table": {
+    "M3": 6.5,
+    "M4": 8,
+    "M5": 10,
+    "M6": 11,
+    "M8": 15,
+    "M10": 18,
+    "M12": 20,
+    "M16": 26
+   }
+  },
+  "thread_engagement": {
+   "note": "Minimum engagement length as multiple of d for 8.8/12.9 screws in tapped holes",
+   "materials": {
+    "steel": {
+     "label": "钢",
+     "factor": 1.0
+    },
+    "cast_iron": {
+     "label": "铸铁",
+     "factor": 1.25
+    },
+    "aluminum": {
+     "label": "铝合金",
+     "factor": 2.0
+    }
+   }
+  }
+ },
+ "standards": {
+  "ISO 4762": {
+   "title": "Hexagon socket head cap screw",
+   "family": "socket_head_cap_screw",
+   "kind": "screw",
+   "aliases": [
+    "GB/T 70.1",
+    "DIN 912"
+   ],
+   "keywords": [
+    "socket head",
+    "cap screw",
+    "内六角",
+    "圆柱头",
+    "沉孔螺钉",
+    "螺钉"
+   ],
+   "default_attributes": {
+    "grade": "12.9",
+    "finish": "black oxide"
+   },
+   "grades": [
+    "8.8",
+    "10.9",
+    "12.9",
+    "A2-70"
+   ],
+   "sizes": {
+    "M3": {
+     "d": 3.0,
+     "pitch": 0.5,
+     "head_diameter": 5.5,
+     "head_height": 3,
+     "socket_size": 2.5,
+     "lengths": [
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      25,
+      30
+     ]
+    },
+    "M4": {
+     "d": 4.0,
+     "pitch": 0.7,
+     "head_diameter": 7,
+     "head_height": 4,
+     "socket_size": 3,
+     "lengths": [
+      8,
+      10,
+      12,
+      16,
+      20,
+      25,
+      30,
+      35,
+      40
+     ]
+    },
+    "M5": {
+     "d": 5.0,
+     "pitch": 0.8,
+     "head_diameter": 8.5,
+     "head_height": 5,
+     "socket_size": 4,
+     "lengths": [
+      8,
+      10,
+      12,
+      16,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+     ]
+    },
+    "M6": {
+     "d": 6.0,
+     "pitch": 1.0,
+     "head_diameter": 10,
+     "head_height": 6,
+     "socket_size": 5,
+     "lengths": [
+      10,
+      12,
+      16,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80
+     ]
+    },
+    "M8": {
+     "d": 8.0,
+     "pitch": 1.25,
+     "head_diameter": 13,
+     "head_height": 8,
+     "socket_size": 6,
+     "lengths": [
+      12,
+      16,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80,
+      90,
+      100
+     ]
+    },
+    "M10": {
+     "d": 10.0,
+     "pitch": 1.5,
+     "head_diameter": 16,
+     "head_height": 10,
+     "socket_size": 8,
+     "lengths": [
+      16,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80,
+      90,
+      100
+     ]
+    },
+    "M12": {
+     "d": 12.0,
+     "pitch": 1.75,
+     "head_diameter": 18,
+     "head_height": 12,
+     "socket_size": 10,
+     "lengths": [
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+     ]
+    },
+    "M16": {
+     "d": 16.0,
+     "pitch": 2.0,
+     "head_diameter": 24,
+     "head_height": 16,
+     "socket_size": 14,
+     "lengths": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+     ]
+    }
+   }
+  },
+  "ISO 4017": {
+   "title": "Hexagon head screw, fully threaded",
+   "family": "hex_head_bolt",
+   "kind": "screw",
+   "aliases": [
+    "GB/T 5783",
+    "DIN 933"
+   ],
+   "keywords": [
+    "hex head",
+    "bolt",
+    "六角头",
+    "螺栓",
+    "外六角"
+   ],
+   "default_attributes": {
+    "grade": "8.8",
+    "finish": "zinc plated"
+   },
+   "grades": [
+    "4.8",
+    "8.8",
+    "10.9",
+    "12.9",
+    "A2-70"
+   ],
+   "sizes": {
+    "M3": {
+     "d": 3.0,
+     "pitch": 0.5,
+     "width_across_flats": 5.5,
+     "head_height": 2,
+     "lengths": [
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      25,
+      30
+     ]
+    },
+    "M4": {
+     "d": 4.0,
+     "pitch": 0.7,
+     "width_across_flats": 7,
+     "head_height": 2.8,
+     "lengths": [
+      8,
+      10,
+      12,
+      16,
+      20,
+      25,
+      30,
+      35,
+      40
+     ]
+    },
+    "M5": {
+     "d": 5.0,
+     "pitch": 0.8,
+     "width_across_flats": 8,
+     "head_height": 3.5,
+     "lengths": [
+      10,
+      12,
+      16,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+     ]
+    },
+    "M6": {
+     "d": 6.0,
+     "pitch": 1.0,
+     "width_across_flats": 10,
+     "head_height": 4,
+     "lengths": [
+      12,
+      16,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+     ]
+    },
+    "M8": {
+     "d": 8.0,
+     "pitch": 1.25,
+     "width_across_flats": 13,
+     "head_height": 5.3,
+     "lengths": [
+      16,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80
+     ]
+    },
+    "M10": {
+     "d": 10.0,
+     "pitch": 1.5,
+     "width_across_flats": 16,
+     "head_height": 6.4,
+     "lengths": [
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80,
+      90,
+      100
+     ]
+    },
+    "M12": {
+     "d": 12.0,
+     "pitch": 1.75,
+     "width_across_flats": 18,
+     "head_height": 7.5,
+     "lengths": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80,
+      90,
+      100
+     ]
+    },
+    "M16": {
+     "d": 16.0,
+     "pitch": 2.0,
+     "width_across_flats": 24,
+     "head_height": 10,
+     "lengths": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      80,
+      90,
+      100
+     ]
+    }
+   }
+  },
+  "ISO 4032": {
+   "title": "Hexagon regular nut, style 1",
+   "family": "hex_nut",
+   "kind": "nut",
+   "aliases": [
+    "GB/T 6170",
+    "DIN 934"
+   ],
+   "keywords": [
+    "nut",
+    "hex nut",
+    "螺母",
+    "六角螺母"
+   ],
+   "default_attributes": {
+    "grade": "8"
+   },
+   "grades": [
+    "6",
+    "8",
+    "10",
+    "A2-70"
+   ],
+   "sizes": {
+    "M3": {
+     "d": 3.0,
+     "pitch": 0.5,
+     "width_across_flats": 5.5,
+     "thickness": 2.4
+    },
+    "M4": {
+     "d": 4.0,
+     "pitch": 0.7,
+     "width_across_flats": 7,
+     "thickness": 3.2
+    },
+    "M5": {
+     "d": 5.0,
+     "pitch": 0.8,
+     "width_across_flats": 8,
+     "thickness": 4.7
+    },
+    "M6": {
+     "d": 6.0,
+     "pitch": 1.0,
+     "width_across_flats": 10,
+     "thickness": 5.2
+    },
+    "M8": {
+     "d": 8.0,
+     "pitch": 1.25,
+     "width_across_flats": 13,
+     "thickness": 6.8
+    },
+    "M10": {
+     "d": 10.0,
+     "pitch": 1.5,
+     "width_across_flats": 16,
+     "thickness": 8.4
+    },
+    "M12": {
+     "d": 12.0,
+     "pitch": 1.75,
+     "width_across_flats": 18,
+     "thickness": 10.8
+    },
+    "M16": {
+     "d": 16.0,
+     "pitch": 2.0,
+     "width_across_flats": 24,
+     "thickness": 14.8
+    }
+   }
+  },
+  "ISO 7089": {
+   "title": "Plain washer, normal series",
+   "family": "plain_washer",
+   "kind": "washer",
+   "aliases": [
+    "GB/T 97.1",
+    "DIN 125"
+   ],
+   "keywords": [
+    "washer",
+    "plain washer",
+    "垫圈",
+    "平垫",
+    "垫片"
+   ],
+   "default_attributes": {
+    "hardness": "200 HV"
+   },
+   "grades": [
+    "200 HV",
+    "300 HV",
+    "A2"
+   ],
+   "sizes": {
+    "M3": {
+     "d": 3.0,
+     "inner_diameter": 3.2,
+     "outer_diameter": 7,
+     "thickness": 0.5
+    },
+    "M4": {
+     "d": 4.0,
+     "inner_diameter": 4.3,
+     "outer_diameter": 9,
+     "thickness": 0.8
+    },
+    "M5": {
+     "d": 5.0,
+     "inner_diameter": 5.3,
+     "outer_diameter": 10,
+     "thickness": 1.0
+    },
+    "M6": {
+     "d": 6.0,
+     "inner_diameter": 6.4,
+     "outer_diameter": 12,
+     "thickness": 1.6
+    },
+    "M8": {
+     "d": 8.0,
+     "inner_diameter": 8.4,
+     "outer_diameter": 16,
+     "thickness": 1.6
+    },
+    "M10": {
+     "d": 10.0,
+     "inner_diameter": 10.5,
+     "outer_diameter": 20,
+     "thickness": 2.0
+    },
+    "M12": {
+     "d": 12.0,
+     "inner_diameter": 13,
+     "outer_diameter": 24,
+     "thickness": 2.5
+    },
+    "M16": {
+     "d": 16.0,
+     "inner_diameter": 17,
+     "outer_diameter": 30,
+     "thickness": 3.0
+    }
+   }
+  },
+  "ISO 8734": {
+   "title": "Parallel dowel pin, hardened",
+   "family": "dowel_pin",
+   "kind": "pin",
+   "aliases": [
+    "GB/T 119.2"
+   ],
+   "keywords": [
+    "dowel",
+    "pin",
+    "locating pin",
+    "定位销",
+    "圆柱销"
+   ],
+   "default_attributes": {
+    "material": "hardened steel"
+   },
+   "sizes": {
+    "6x24": {
+     "diameter": 6,
+     "length": 24
+    },
+    "8x32": {
+     "diameter": 8,
+     "length": 32
+    }
+   }
+  },
+  "ISO 15": {
+   "title": "Deep groove ball bearing",
+   "family": "ball_bearing",
+   "kind": "bearing",
+   "aliases": [
+    "GB/T 276"
+   ],
+   "keywords": [
+    "bearing",
+    "deep groove",
+    "轴承",
+    "深沟球轴承"
+   ],
+   "default_attributes": {
+    "seal": "open"
+   },
+   "sizes": {
+    "6001": {
+     "inner_diameter": 12,
+     "outer_diameter": 28,
+     "width": 8
+    },
+    "6002": {
+     "inner_diameter": 15,
+     "outer_diameter": 32,
+     "width": 9
+    }
+   }
+  },
+  "DIN 6885": {
+   "title": "Parallel key, form A",
+   "family": "parallel_key",
+   "kind": "key",
+   "aliases": [
+    "GB/T 1096"
+   ],
+   "keywords": [
+    "key",
+    "parallel key",
+    "键",
+    "平键"
+   ],
+   "default_attributes": {
+    "material": "C45"
+   },
+   "sizes": {
+    "6x6x28": {
+     "width": 6,
+     "height": 6,
+     "length": 28
+    }
+   }
+  },
+  "DIN 471": {
+   "title": "External retaining ring for shafts",
+   "family": "circlip",
+   "kind": "retaining_ring",
+   "aliases": [
+    "GB/T 894.1"
+   ],
+   "keywords": [
+    "circlip",
+    "retaining ring",
+    "挡圈",
+    "卡簧"
+   ],
+   "default_attributes": {
+    "material": "spring steel"
+   },
+   "sizes": {
+    "12": {
+     "inner_diameter": 11,
+     "outer_diameter": 18,
+     "thickness": 1
+    }
+   }
+  }
+ }
+}

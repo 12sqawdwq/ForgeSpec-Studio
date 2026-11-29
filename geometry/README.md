@@ -1,0 +1,42 @@
+# ForgeSpec geometry service
+
+Internal FastAPI service called by the harness. It owns the DesignSpec validation, the standards table, custom part generators (build123d + bd_warehouse), gap analysis, placement from mates, self-checks and exports. It has no auth: bind it to `127.0.0.1`.
+
+## Run
+
+```sh
+cd geometry
+uv sync                      # Python 3.11 venv in geometry/.venv from uv.lock
+uv run uvicorn forgespec_geo.server:app --host 127.0.0.1 --port 8788
+uv run pytest -q             # rule and build tests
+```
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `FORGESPEC_GEOMETRY_DATA` | `geometry/.data` | Job directory root (`jobs/<jobId>/model.glb`, `model.step`, `model.stl`, `report.json`, `design.json`) |
+
+## API
+
+| Method | Path | Body / query | Returns |
+|---|---|---|---|
+| GET | `/health` | | standards and families |
+| GET | `/standards` | `query`, `standard`, `limit` | matching standards with size tables |
+| GET | `/families` | | custom family param schemas |
+| POST | `/analyze` | `{ design }` | `{ design, gaps, questions, errors, warnings, ready }` |
+| POST | `/build` | `{ design, jobId? }` | `{ ok, jobId, bboxMm, files, bom, notes, design }`, or 409 `{ gaps, errors }` while required gaps remain |
+| POST | `/check` | `{ jobId }` | `{ checks }` (also written into `report.json`) |
+| GET | `/jobs/{jobId}/files/{name}` | | `model.glb`, `model.step`, `model.stl`, `report.json` |
+
+`design` is the `DesignSpec` from `contract/api.ts`. `/analyze` recomputes every param that is not `user`: standard dimensions come from `forgespec_geo/data/standards.json`, derived params carry their rule (for example `ISO 273 medium: M6 -> 6.6`), and missing required params become gaps with suggested questions.
+
+## Rules
+
+- Standards: ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, ISO 15 (6001/6002), DIN 6885, DIN 471, migrated from `standards/*.json`. Clearance holes follow ISO 273 (medium series); counterbores for ISO 4762 follow DIN 974-1 with depth = head height + 0.5 mm.
+- Custom families: `block`, `plate`, `flange`, `shaft`, `spacer`, `bracket`. Hole patterns: `corners`, `bolt_circle`, `per_leg` (bracket), and `match`, which cuts clearance holes along the screws that pass through the part.
+- Screw length: clamp length (all clamped parts, minus the counterbore) plus thread engagement (1.0d steel, 1.25d cast iron, 2.0d aluminium), or plus washers + nut + 2P for through bolts, rounded up to the next preferred length.
+- Checks: valid BRep, bbox vs params, interference between placed bodies, screw/hole/counterbore fit, screw length, screw count vs holes, BOM vs placed bodies.
+
+## Exports
+
+- GLB: metres, Y-up (glTF). Mesh nodes are named `<instanceId>`, or `<instanceId>#<n>` with n = 1..qty.
+- STEP and STL: millimetres, Z-up. STEP product names are ASCII: the designation for standard parts (`ISO 4762 M6x20`) and `<name or id> (<family>)` for custom parts.
