@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb: Python virtualenv with CadQuery and the app dependencies.
+# Dependencies come from environment.yml so the conda environment stays the single list.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+step() {
+  local label="$1"
+  shift
+  local start=$SECONDS
+  echo "==> $label"
+  "$@"
+  echo "    $label took $((SECONDS - start))s"
+}
+
+python_version="$(sed -n 's/^[[:space:]]*-[[:space:]]*python=\([0-9.]*\).*/\1/p' environment.yml | head -n1)"
+mapfile -t packages < <(sed -n '/^dependencies:/,$ s/^[[:space:]]*-[[:space:]]*\([A-Za-z0-9_.-]*\).*/\1/p' environment.yml | grep -vx python)
+
+if [ ! -x .venv/bin/python ]; then
+  step "Create .venv (Python ${python_version})" uv venv --quiet --python "$python_version" .venv
+fi
+step "Install dependencies" uv pip install --quiet --python .venv/bin/python "${packages[@]}"
+step "Check CadQuery import" .venv/bin/python -c "import cadquery"
+
+mkdir -p outputs
+[ -f .env ] || cp -- .env.example .env
+
+profile_marker="# forgespec-studio virtualenv"
+if ! grep -Fqx "$profile_marker" "$HOME/.bash_profile" 2>/dev/null; then
+  cat >> "$HOME/.bash_profile" <<EOF
+
+$profile_marker
+case "\$PWD/" in
+  "$repo_root"/*) case ":\$PATH:" in *":$repo_root/.venv/bin:"*) ;; *) export VIRTUAL_ENV="$repo_root/.venv"; PATH="$repo_root/.venv/bin:\$PATH" ;; esac ;;
+esac
+EOF
+fi
