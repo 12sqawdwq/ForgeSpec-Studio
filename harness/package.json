@@ -1,0 +1,26 @@
+{
+  "name": "forgespec-harness",
+  "version": "1.0.0",
+  "description": "ForgeSpec Studio design-loop harness (pi-agent-core + DeepSeek)",
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc -p .",
+    "test": "node --test test/*.test.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.7.0",
+    "@earendil-works/pi-ai": "1.7.0",
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.23"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
+}

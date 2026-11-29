@@ -1,0 +1,160 @@
+// REST + SSE routes from contract/api.ts.
+import { randomUUID } from "node:crypto";
+import { Hono } from "hono";
+import { streamSSE } from "hono/streaming";
+import type { SessionEvent } from "../../contract/api.ts";
+import { parseStandardBrief } from "./fastpath.ts";
+import { type Deps, DesignSession, newInternal, newState } from "./loop.ts";
+
+const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json)$/;
+const GEOMETRY_FILE: Record<string, string> = { glb: "model.glb", step: "model.step", stl: "model.stl", "report.json": "report.json" };
+
+export function createApp(deps: Deps) {
+  const sessions = new Map<string, DesignSession>();
+  const background = new Set<Promise<unknown>>();
+  const track = (p: Promise<unknown>) => {
+    const t = p.catch((err) => console.error("session run failed:", err)).finally(() => background.delete(t));
+    background.add(t);
+  };
+
+  const get = (id: string): DesignSession | undefined => {
+    let s = sessions.get(id);
+    if (!s) {
+      const row = deps.store.load(id);
+      if (!row) return undefined;
+      s = new DesignSession(deps, row.state, row.internal, row.messages);
+      sessions.set(id, s);
+    }
+    return s;
+  };
+
+  async function start(s: DesignSession) {
+    const spec = parseStandardBrief(s.state.prompt);
+    if (spec) {
+      const a = await deps.geo.analyze(spec);
+      if (a.ready) {
+        s.state.transcript.push({ role: "user", text: s.state.prompt, at: new Date().toISOString() });
+        s.state.transcript.push({ role: "tool", tool: "lookup_standard", text: `lookup_standard: ${a.design.parts[0].standard?.standard} ${a.design.parts[0].standard?.designation} from the standards table (no agent run)`, at: new Date().toISOString() });
+        s.applyAnalysis(a);
+        await s.buildNow("standard-part brief: built in code without the agent");
+        const failed = s.state.build?.checks.filter((c) => c.status === "fail").length ?? 0;
+        const p = a.design.parts[0];
+        s.state.running = false;
+        s.state.transcript.push({ role: "assistant", text: `已按 ${p.standard?.standard} 生成 ${p.standard?.designation}（${Object.entries(p.standard?.attributes ?? {}).map(([k, v]) => `${k} ${v}`).join("，")}），尺寸全部取自标准表；${failed ? `${failed} 项检查未通过` : "检查全部通过"}。`, at: new Date().toISOString() });
+        s.save();
+        s.emitState();
+        return;
+      }
+    }
+    await s.run(s.state.prompt);
+  }
+
+  const app = new Hono();
+
+  app.get("/api/health", (c) => c.json({ ok: true, model: deps.model.name }));
+
+  app.post("/api/sessions", async (c) => {
+    const body = await c.req.json().catch(() => ({}));
+    const prompt = String(body?.prompt ?? "").trim();
+    if (!prompt) return c.json({ error: "prompt is required" }, 400);
+    const s = new DesignSession(deps, newState(randomUUID(), prompt, deps.model.name), newInternal());
+    sessions.set(s.state.id, s);
+    s.state.running = true;
+    s.save();
+    track(
+      start(s).catch((err) => {
+        Object.assign(s.state, { phase: "error", running: false, error: err instanceof Error ? err.message : String(err) });
+        s.save();
+        s.emitState();
+      }),
+    );
+    return c.json(s.state);
+  });
+
+  app.get("/api/sessions", (c) => c.json({ sessions: deps.store.list() }));
+
+  app.get("/api/sessions/:id", (c) => {
+    const s = get(c.req.param("id"));
+    return s ? c.json(s.state) : c.json({ error: "not found" }, 404);
+  });
+
+  app.post("/api/sessions/:id/answers", async (c) => {
+    const s = get(c.req.param("id"));
+    if (!s) return c.json({ error: "not found" }, 404);
+    const body = await c.req.json().catch(() => ({}));
+    track(s.answer(Array.isArray(body?.answers) ? body.answers : [], Boolean(body?.acceptRecommended)));
+    return c.body(null, 202);
+  });
+
+  app.post("/api/sessions/:id/messages", async (c) => {
+    const s = get(c.req.param("id"));
+    if (!s) return c.json({ error: "not found" }, 404);
+    const text = String((await c.req.json().catch(() => ({})))?.text ?? "").trim();
+    if (!text) return c.json({ error: "text is required" }, 400);
+    track(s.message(text));
+    return c.body(null, 202);
+  });
+
+  app.post("/api/sessions/:id/params", async (c) => {
+    const s = get(c.req.param("id"));
+    if (!s) return c.json({ error: "not found" }, 404);
+    const body = await c.req.json().catch(() => ({}));
+    if (!body?.partId || !body?.name || body?.value === undefined) return c.json({ error: "partId, name and value are required" }, 400);
+    const errors = await s.setParam(String(body.partId), String(body.name), body.value);
+    return errors.length ? c.json({ error: errors.join("; ") }, 400) : c.body(null, 202);
+  });
+
+  app.post("/api/sessions/:id/build", async (c) => {
+    const s = get(c.req.param("id"));
+    if (!s) return c.json({ error: "not found" }, 404);
+    if (!s.state.design) return c.json({ gaps: [], error: "no design yet" }, 409);
+    await s.reanalyze();
+    const gaps = s.state.gaps.filter((g) => g.required);
+    if (gaps.length) return c.json({ gaps }, 409);
+    track(s.buildNow());
+    return c.body(null, 202);
+  });
+
+  app.get("/api/sessions/:id/artifacts/:file", async (c) => {
+    const id = c.req.param("id");
+    const m = c.req.param("file").match(ARTIFACT);
+    if (!m || deps.store.buildSession(m[1]) !== id) return c.json({ error: "not found" }, 404);
+    const res = await deps.geo.file(m[1], GEOMETRY_FILE[m[2]]);
+    if (!res.ok) return c.json({ error: "not found" }, 404);
+    return new Response(res.body, {
+      headers: {
+        "content-type": res.headers.get("content-type") ?? "application/octet-stream",
+        "content-disposition": `inline; filename="${c.req.param("file")}"`,
+        "cache-control": "private, max-age=31536000, immutable",
+      },
+    });
+  });
+
+  app.get("/api/sessions/:id/events", (c) => {
+    const s = get(c.req.param("id"));
+    if (!s) return c.json({ error: "not found" }, 404);
+    return streamSSE(c, async (stream) => {
+      const queue: SessionEvent[] = [{ type: "state", state: s.state }];
+      let wake: (() => void) | undefined;
+      const off = s.subscribe((e) => {
+        queue.push(e.type === "state" ? { type: "state", state: structuredClone(e.state) } : e);
+        wake?.();
+      });
+      stream.onAbort(() => {
+        off();
+        wake?.();
+      });
+      while (!stream.aborted) {
+        while (queue.length) await stream.writeSSE({ data: JSON.stringify(queue.shift()) });
+        await new Promise<void>((r) => {
+          wake = r;
+          setTimeout(r, 15000);
+        });
+        if (!queue.length && !stream.aborted) await stream.writeSSE({ event: "ping", data: "{}" });
+      }
+      off();
+    });
+  });
+
+  return { app, sessions, idle: () => Promise.all([...background]) };
+}

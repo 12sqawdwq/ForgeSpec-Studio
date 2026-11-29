@@ -1,0 +1,34 @@
+# ForgeSpec harness
+
+Node + TypeScript service that runs the design loop for the web workbench. It implements the REST + SSE contract in `contract/api.ts` with one `pi-agent-core` `Agent` per design session (DeepSeek through `@earendil-works/pi-ai/providers/deepseek`) and calls the geometry service for everything deterministic.
+
+## Run
+
+Start the geometry service first (see `geometry/README.md`), then:
+
+```sh
+cd harness
+npm install
+npm start            # node src/main.ts (Node >= 24 runs the TypeScript directly)
+npm run typecheck
+npm test             # faux-provider loop tests; starts geometry/.venv's uvicorn itself
+```
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `PORT` | `8787` | HTTP port |
+| `HOST` | `0.0.0.0` | Bind address |
+| `FORGESPEC_GEOMETRY_URL` | `http://127.0.0.1:8788` | Geometry service |
+| `FORGESPEC_MODEL` | `deepseek/deepseek-flash` | Model, for example `deepseek/deepseek-v4-pro` |
+| `FORGESPEC_THINKING` | `off` | pi thinking level |
+| `DEEPSEEK_API_KEY` | (required) | Read by the DeepSeek provider |
+| `FORGESPEC_DATA_DIR` | `harness/data` | SQLite database (`sessions.db`) |
+
+## How the loop works
+
+- `src/loop.ts`: the phase machine (decompose → parametrize → clarify → build → check → done). Code moves the phase after each tool result and gives the model only that phase's tools. `beforeToolCall` refuses `build` while required gaps remain and lets `ask_user` reference only gap IDs returned by `analyze_gaps` (at most 3 per round); `ask_user` ends the run. `transformContext` collapses old tool results to one line and appends the current design and gap list. If the model stops early, the harness nudges once and then finishes the deterministic phases in code.
+- `src/tools.ts`: `decompose`, `lookup_standard`, `set_params`, `analyze_gaps`, `ask_user`, `build`, `check`; each calls the geometry service.
+- Answers (`POST /answers`) are written back as `user` params on the gap's part, the analysis runs again, and the agent continues.
+- Standard-part-only briefs (for example `M10x50 六角头螺栓 8.8 级`) are parsed in `src/fastpath.ts` and built without calling the model.
+- `src/store.ts`: sessions (state, harness bookkeeping, agent messages) in SQLite via `node:sqlite`; a session is restored by assigning the stored messages to `agent.state.messages`.
+- Artifact URLs are `/api/sessions/:id/artifacts/<jobId>.glb|.step|.stl|.report.json`, proxied from the geometry service.

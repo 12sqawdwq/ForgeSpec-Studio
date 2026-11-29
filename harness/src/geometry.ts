@@ -1,0 +1,62 @@
+// HTTP client for the internal geometry service (geometry/forgespec_geo/server.py).
+import type { Check, DesignSpec, Gap, Question } from "../../contract/api.ts";
+
+export interface Analysis {
+  design: DesignSpec;
+  gaps: Gap[];
+  questions: Question[]; // suggested questions for required gaps, with recommended options
+  errors: string[];
+  warnings: string[];
+  ready: boolean;
+}
+
+export interface BuildOut {
+  ok: boolean;
+  jobId?: string;
+  bboxMm?: [number, number, number];
+  gaps?: Gap[];
+  errors?: string[];
+  notes?: string[];
+  design?: DesignSpec;
+}
+
+export class GeometryClient {
+  readonly baseUrl: string;
+  constructor(baseUrl: string) {
+    this.baseUrl = baseUrl.replace(/\/$/, "");
+  }
+
+  private async call<T>(path: string, init?: RequestInit, allow: number[] = []): Promise<T> {
+    const res = await fetch(this.baseUrl + path, {
+      ...init,
+      headers: { "content-type": "application/json", ...(init?.headers ?? {}) },
+    });
+    if (!res.ok && !allow.includes(res.status)) {
+      throw new Error(`geometry ${path} -> ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    }
+    return (await res.json()) as T;
+  }
+
+  health() {
+    return this.call<{ ok: boolean }>("/health");
+  }
+  standards(query: string, standard?: string) {
+    const q = new URLSearchParams({ query, limit: "5", ...(standard ? { standard } : {}) });
+    return this.call<{ results: unknown[] }>(`/standards?${q}`);
+  }
+  families() {
+    return this.call<{ families: unknown[] }>("/families");
+  }
+  analyze(design: unknown) {
+    return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design }) });
+  }
+  build(design: DesignSpec) {
+    return this.call<BuildOut>("/build", { method: "POST", body: JSON.stringify({ design }) }, [409]);
+  }
+  check(jobId: string) {
+    return this.call<{ checks: Check[] }>("/check", { method: "POST", body: JSON.stringify({ jobId }) });
+  }
+  file(jobId: string, name: string) {
+    return fetch(`${this.baseUrl}/jobs/${encodeURIComponent(jobId)}/files/${encodeURIComponent(name)}`);
+  }
+}
