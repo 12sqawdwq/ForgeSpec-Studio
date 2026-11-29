@@ -438,6 +438,13 @@ export class DesignSession {
           continue;
         }
         for (const g of gaps) changes.push({ partId: g.partId!, name: g.param!, value: single });
+        // The option may resolve the conflict by changing sibling params too (e.g. {"size":"M6","length_mm":60});
+        // write every key that names an existing param, so the gap does not come back unchanged.
+        if (m && gaps[0]) for (const [k, v] of Object.entries(m)) {
+          const [partId, name] = k.includes(".") ? k.split(".", 2) : [gaps[0].partId!, k];
+          if (name === gaps[0].param && partId === gaps[0].partId) continue;
+          if (this.state.design?.parts.find((p) => p.id === partId)?.params.some((p) => p.name === name)) changes.push({ partId, name, value: v });
+        }
         lines.push(`${q.text} -> ${label}`);
         continue;
       }

@@ -271,15 +271,17 @@ test("ask_user needs options, and a gap answered twice is not asked a third time
   assert.match(s.gate("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔距？", options: [{ label: "10", value: "10" }] }] })?.reason ?? "", /already answered 2 times/);
 });
 
-test("mappings are keyed by gap id when params repeat across parts, and a single-gap mapping is unwrapped", async () => {
+test("mappings are keyed by gap id when params repeat across parts, and a single-gap mapping also writes sibling params", async () => {
   const { s, faux, idle } = await clarifySession("keys.db");
   const edge = s.state.questions.find((q) => q.gapIds[0] === GAPS[0])!;
-  s.state.questions = [{ ...edge, options: [{ label: "12", value: JSON.stringify({ edge_distance_mm: 12 }), recommended: true }] }];
+  s.state.questions = [{ ...edge, options: [{ label: "12", value: JSON.stringify({ edge_distance_mm: 12, hole_size: "M8", not_a_param: 1 }), recommended: true }] }];
   faux.setResponses([call("ask_user", { questions: [{ gapIds: [GAPS[1]], text: "拧进什么？" }] })]);
   await s.answer([], true);
   await idle();
   const block = s.state.design!.parts.find((p) => p.id === "block")!;
   assert.equal(block.params.find((p) => p.name === "edge_distance_mm")?.value, 12);
+  assert.equal(block.params.find((p) => p.name === "hole_size")?.value, "M8");
+  assert.ok(!block.params.some((p) => p.name === "not_a_param"));
   // Two gaps with the same param on different parts need gap-id keys.
   s.state.phase = "clarify";
   s.internal.askedThisRun = false;
