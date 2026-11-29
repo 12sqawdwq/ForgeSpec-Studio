@@ -1,6 +1,6 @@
 import { Bounds, Grid, OrbitControls, useBounds, useGLTF } from "@react-three/drei";
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Crosshair, Maximize, RotateCcw, XCircle } from "lucide-react";
+import { Box, Crosshair, ExternalLink, Maximize, PencilRuler, RotateCcw, XCircle } from "lucide-react";
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { usePrefs } from "../prefs";
@@ -162,6 +162,7 @@ export function Viewer({
   onHover,
   sketch,
   bboxMm,
+  drawingUrl,
 }: {
   glbUrl: string | null;
   busy: boolean;
@@ -172,6 +173,7 @@ export function Viewer({
   onHover: (id: string | null) => void;
   sketch: ReactNode;
   bboxMm?: [number, number, number];
+  drawingUrl?: string | null;
 }) {
   const { t, theme } = usePrefs();
   const boundsRef = useRef<BoundsApi | null>(null);
@@ -180,6 +182,8 @@ export function Viewer({
   const [attempt, setAttempt] = useState(0);
   const [floorY, setFloorY] = useState(0);
   const [gridScale, setGridScale] = useState(0.01);
+  const [mode, setMode] = useState<"3d" | "2d">("3d");
+  const drawing = mode === "2d" && drawingUrl ? drawingUrl : null;
 
   const state = !glbUrl ? "sketch" : failedUrl === glbUrl ? "error" : loadedUrl === glbUrl ? "ready" : "loading";
   const night = theme === "night";
@@ -279,7 +283,26 @@ export function Viewer({
         </div>
       )}
 
-      <div className="viewer-tools">
+      {drawingUrl && (
+        <div className="viewer-mode" role="tablist" aria-label={t.viewMode}>
+          <button type="button" role="tab" aria-selected={!drawing} className={!drawing ? "on" : ""} onClick={() => setMode("3d")}>
+            <Box size={13} aria-hidden /> {t.model3d}
+          </button>
+          <button type="button" role="tab" aria-selected={!!drawing} className={drawing ? "on" : ""} onClick={() => setMode("2d")}>
+            <PencilRuler size={13} aria-hidden /> {t.drawing2d}
+          </button>
+        </div>
+      )}
+      {drawing && (
+        <div className="viewer-drawing">
+          <img src={drawing} alt={t.drawing2d} />
+          <a className="btn btn-sm viewer-drawing-open" href={drawing} target="_blank" rel="noreferrer">
+            <ExternalLink size={13} aria-hidden /> {t.openFull}
+          </a>
+        </div>
+      )}
+
+      <div className="viewer-tools" hidden={!!drawing}>
         <button type="button" className="icon-btn" onClick={fit} disabled={state !== "ready"} title={t.fit} aria-label={t.fit}>
           <Maximize size={15} />
         </button>

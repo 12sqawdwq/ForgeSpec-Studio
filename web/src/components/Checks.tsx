@@ -1,4 +1,4 @@
-import { Download, FileBox, FileCode2, FileJson2, ShieldCheck, Shapes } from "lucide-react";
+import { Download, FileBox, FileCode2, FileJson2, PencilRuler, Shapes, ShieldCheck } from "lucide-react";
 import type { BuildResult, Check, DesignSpec } from "@contract/api";
 import { usePrefs } from "../prefs";
 import { CheckIcon, Empty, PanelHeader, Spinner } from "./ui";
@@ -93,6 +93,7 @@ export function Downloads({ build }: { build: BuildResult | null }) {
     { key: "glb", label: "GLB", url: build?.artifacts.glb, icon: Shapes },
     { key: "stl", label: "STL", url: build?.artifacts.stl, icon: Shapes },
     { key: "report", label: t.report, url: build?.artifacts.report, icon: FileJson2 },
+    { key: "drawing", label: t.drawingFile, url: build?.artifacts.drawing, icon: PencilRuler },
   ];
   if (build?.artifacts.source) files.push({ key: "source", label: t.source_, url: build.artifacts.source, icon: FileCode2 });
   return (

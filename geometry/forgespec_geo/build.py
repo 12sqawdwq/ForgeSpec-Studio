@@ -25,6 +25,7 @@ from build123d import (
 from . import standards as S
 from .analysis import analyze
 from .families import FAMILIES, expected_bbox, generate, part_height
+from .drawing import drawing_svg
 from .placement import Placed, place
 
 DATA_DIR = Path(os.environ.get("FORGESPEC_GEOMETRY_DATA", Path(__file__).resolve().parent.parent / ".data"))
@@ -197,6 +198,10 @@ def build(design_in: dict[str, Any], job_id: str | None = None) -> dict[str, Any
     export_gltf(Compound(children=nodes, label=asm_id), str(job.dir / "model.glb"), binary=True, linear_deflection=0.01, angular_deflection=0.2)
     export_step(Compound(children=step_nodes, label=asm_id), str(job.dir / "model.step"))
     export_stl(asm, str(job.dir / "model.stl"), tolerance=0.01, angular_tolerance=0.2)
+    try:
+        (job.dir / "drawing.svg").write_text(drawing_svg(job), encoding="utf-8")
+    except Exception as err:  # noqa: BLE001 - fallback: a failed drawing must not fail the build; reported in notes
+        notes.append(f"2D drawing not generated: {err}")
     (job.dir / "design.json").write_text(json.dumps(design, ensure_ascii=False, indent=1), encoding="utf-8")
     JOBS[job_id] = job
     report = _report(job, checks=None)
@@ -204,7 +209,7 @@ def build(design_in: dict[str, Any], job_id: str | None = None) -> dict[str, Any
 
 
 def _files() -> dict[str, str]:
-    return {"glb": "model.glb", "step": "model.step", "stl": "model.stl", "report": "report.json"}
+    return {"glb": "model.glb", "step": "model.step", "stl": "model.stl", "report": "report.json", "drawing": "drawing.svg"}
 
 
 def bom(design: dict[str, Any]) -> list[dict[str, Any]]:

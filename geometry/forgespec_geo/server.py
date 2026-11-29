@@ -60,5 +60,5 @@ def job_file_endpoint(job_id: str, name: str):
     path = job_file(job_id, name)
     if path is None:
         raise HTTPException(404, "not found")
-    media = {"glb": "model/gltf-binary", "step": "model/step", "stl": "model/stl", "json": "application/json"}[name.rsplit(".", 1)[1]]
+    media = {"glb": "model/gltf-binary", "step": "model/step", "stl": "model/stl", "json": "application/json", "svg": "image/svg+xml"}[name.rsplit(".", 1)[1]]
     return FileResponse(path, media_type=media, filename=name)

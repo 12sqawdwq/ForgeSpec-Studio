@@ -6,8 +6,8 @@ import type { SessionEvent } from "../../contract/api.ts";
 import { parseStandardBrief } from "./fastpath.ts";
 import { type Deps, DesignSession, newInternal, newState } from "./loop.ts";
 
-const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json)$/;
-const GEOMETRY_FILE: Record<string, string> = { glb: "model.glb", step: "model.step", stl: "model.stl", "report.json": "report.json" };
+const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json|drawing\.svg)$/;
+const GEOMETRY_FILE: Record<string, string> = { glb: "model.glb", step: "model.step", stl: "model.stl", "report.json": "report.json", "drawing.svg": "drawing.svg" };
 
 export function createApp(deps: Deps) {
   const sessions = new Map<string, DesignSession>();

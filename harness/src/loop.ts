@@ -271,7 +271,7 @@ export class DesignSession {
     const base = `/api/sessions/${this.state.id}/artifacts/${out.jobId}`;
     this.state.build = {
       jobId: out.jobId!,
-      artifacts: { glb: `${base}.glb`, step: `${base}.step`, stl: `${base}.stl`, report: `${base}.report.json` },
+      artifacts: { glb: `${base}.glb`, step: `${base}.step`, stl: `${base}.stl`, report: `${base}.report.json`, drawing: `${base}.drawing.svg` },
       checks: [],
       bboxMm: out.bboxMm,
     };

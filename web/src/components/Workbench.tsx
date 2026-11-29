@@ -163,6 +163,7 @@ export function Workbench({ sessionId }: { sessionId: string }) {
                 onHover={setHovered}
                 sketch={<Sketch design={design} />}
                 bboxMm={state.build?.bboxMm}
+                drawingUrl={state.build?.artifacts.drawing ?? null}
               />
             </Suspense>
           </div>

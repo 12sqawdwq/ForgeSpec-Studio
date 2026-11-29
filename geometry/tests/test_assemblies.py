@@ -66,6 +66,9 @@ def test_complex_assemblies_build_located_and_interference_free(name, nodes):
     not_passing = [c for c in check(out["jobId"]) if c["status"] != "pass"]
     assert not_passing == []
     assert nodes <= set(glb_nodes(out["jobId"]))
+    svg = (DATA_DIR / "jobs" / out["jobId"] / "drawing.svg").read_text(encoding="utf-8")
+    assert all(v in svg for v in ("主视图", "俯视图", "左视图", "等轴测图"))
+    assert svg.count(" L") > 200  # hidden-line projections produced real geometry, not empty views
 
 
 def test_inline4_pistons_follow_crank_phases():

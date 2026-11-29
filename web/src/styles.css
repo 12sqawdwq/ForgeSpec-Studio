@@ -2438,3 +2438,57 @@ a.dl {
 .start::before {
   display: none;
 }
+
+.viewer-mode {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.viewer-mode button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.viewer-mode button:hover { color: var(--ink); }
+.viewer-mode button.on {
+  background: var(--accent-soft, color-mix(in srgb, var(--accent) 16%, transparent));
+  color: var(--ink);
+}
+.viewer-drawing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 52px 16px 16px;
+  background: var(--surface);
+}
+.viewer-drawing img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgb(0 0 0 / 0.18);
+  background: #fbfaff;
+}
+.viewer-drawing-open {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}

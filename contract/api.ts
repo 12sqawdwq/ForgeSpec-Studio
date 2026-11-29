@@ -96,7 +96,7 @@ export interface Check {
 
 export interface BuildResult {
   jobId: string;
-  artifacts: { glb: string; step: string; stl?: string; report: string; source?: string }; // URLs under /api/sessions/:id/artifacts/
+  artifacts: { glb: string; step: string; stl?: string; report: string; drawing?: string; source?: string }; // URLs under /api/sessions/:id/artifacts/
   checks: Check[];
   bboxMm?: [number, number, number];
 }
