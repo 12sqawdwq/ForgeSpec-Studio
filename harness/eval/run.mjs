@@ -57,7 +57,7 @@ async function runSession(sc, run) {
   const failing = checks.filter((c) => c.status === "fail");
   let outcome;
   if (s._timeout) outcome = "timeout";
-  else if (s.phase === "error") outcome = "error";
+  else if (s.phase === "error") outcome = /Insufficient Balance|^4\d\d: |rate limit/i.test(s.error ?? "") ? "infra_error" : "error";
   else if (s.phase === "clarify") outcome = rounds >= MAX_ROUNDS ? "clarify_loop" : "stuck_clarify";
   else if (s.phase !== "done") outcome = `stuck_${s.phase}`;
   else if (!s.build) outcome = "no_build";

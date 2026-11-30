@@ -4,7 +4,10 @@ import { readFileSync } from "node:fs";
 
 const files = process.argv.slice(2);
 if (!files.length) throw new Error("usage: node eval/summarize.mjs <results.json>...");
-const rows = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")));
+const all = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")));
+// Sessions the model provider failed (no balance, rate limits) say nothing about the harness.
+const infra = all.filter((r) => r.outcome === "infra_error" || /Insufficient Balance/.test(r.error ?? ""));
+const rows = all.filter((r) => !infra.includes(r));
 
 /** Failure modes of one session: its outcome plus one tag per kind of failing check or rejection. */
 export function modes(r) {
@@ -33,6 +36,11 @@ function errorMode(e) {
 }
 
 function rejectMode(t) {
+  if (/Validation failed for tool/.test(t)) return "schema_violation";
+  if (/covers several params/.test(t)) return "ask_multi_param_options";
+  if (/has qty \d+ but its mates give only/.test(t)) return "copies_without_positions";
+  if (/not found/.test(t)) return "tool_not_in_phase";
+  if (/不在设计范围/.test(t)) return "out_of_scope_misuse";
   if (/custom family .* is not supported/.test(t)) return "unsupported_family";
   if (/standard .* is not in the table/.test(t)) return "unsupported_standard";
   if (/not located|no mate chain/.test(t)) return "unlocated_instances";
@@ -81,4 +89,5 @@ for (const r of rows.filter((x) => !x.pass)) {
   ].filter(Boolean);
   lines.push(`- ${r.id}#${r.run} (${r.outcome}, ${r.toolCalls} tool calls): ${detail.join(" | ") || "-"}`);
 }
+if (infra.length) lines.push("", `Excluded ${infra.length} session(s) the model provider failed: ${infra.map((r) => `${r.id}#${r.run}`).join(" ")}`);
 console.log(lines.join("\n"));
