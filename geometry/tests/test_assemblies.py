@@ -403,6 +403,18 @@ def test_a_screw_length_the_model_guessed_is_derived_from_the_joint():
     assert "cap_bolt:length_mm:conflict" in gaps(analyze(d))
 
 
+def test_an_oil_pan_mated_to_the_main_caps_mounts_on_the_block():
+    # DeepSeek run: pan.top coincident to cap.top put the pan inside the block
+    d = load("inline4_full")
+    m = next(m for a in d["assemblies"] for m in a["mates"] if m["id"] == "m_pan")
+    m["a"] = {"instanceId": "caps", "interface": "top"}
+    r = analyze(d)
+    assert r["errors"] == [] and gaps(r) == []
+    pan = next(m for m in r["flat"]["assembly"]["mates"] if m["id"] == "bottom/m_pan")
+    assert {(pan["a"]["instanceId"], pan["a"]["interface"]), (pan["b"]["instanceId"], pan["b"]["interface"])} == {
+        ("bottom/block", "bottom"), ("bottom/pan", "top")}
+
+
 def test_camshafts_ignore_a_model_offset_along_the_cam_axes():
     # DeepSeek run: offset 45 on the exhaust camshaft's mate pushed it through the valve cover end wall
     d = load("inline4_full")

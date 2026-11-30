@@ -16,7 +16,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
-from .engine import BOLT_SIZE_PARAMS, INHERIT, LAYOUT_AXES, LAYOUT_CLONES, TAPPED_DEPTH_PARAMS, THREAD_PARTNERS
+from .engine import BOLT_SIZE_PARAMS, INHERIT, LAYOUT_AXES, LAYOUT_CLONES, MOUNT_FACES, TAPPED_DEPTH_PARAMS, THREAD_PARTNERS
 from .engine import crank_flange_inner_face
 from .engine import layout as engine_layout
 from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
@@ -153,6 +153,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
     if not ctx.errors:
         _check_stack_bases(ctx)
     if not ctx.errors:
+        _retarget_mounts(ctx)
         _complete_bolted_joints(ctx)
         _collect_links(ctx)
         _inherit_params(ctx)
@@ -252,6 +253,33 @@ def _validate_structure(ctx: Ctx) -> None:
         for end in (mate.a, mate.b):
             if end.instanceId not in ctx.inst_part:
                 ctx.errors.append(f"mate '{mate.id}' references unknown instance '{end.instanceId}'")
+
+
+def _retarget_mounts(ctx: Ctx) -> None:
+    """A mounting face (engine.MOUNT_FACES) mated to the wrong part, such as an oil pan's top to a
+    main bearing cap, is moved onto the one part it belongs on, when the design has exactly one."""
+    fam = lambda iid: ctx.families.get(ctx.inst_part.get(iid, ""))  # noqa: E731 - local lookup
+    single = {}
+    for i in ctx.design.assembly.instances:
+        f = fam(i.id)
+        single[f] = None if f in single or ctx.inst_qty.get(i.id, 1) != 1 else i.id
+    mates = ctx.design.assembly.mates
+    for m in list(mates):
+        for end, other in ((m.a, m.b), (m.b, m.a)):
+            target = MOUNT_FACES.get((fam(end.instanceId), end.interface))
+            if target is None or m.type == "fastened" or (fam(other.instanceId), other.interface) == target:
+                continue
+            host = single.get(target[0])
+            if host is None or host == end.instanceId:
+                continue
+            if any(x is not m and {(x.a.instanceId, x.a.interface), (x.b.instanceId, x.b.interface)} == {(end.instanceId, end.interface), (host, target[1])} for x in mates):
+                continue  # this face is already mounted correctly; the mate's other end may be the misplaced one
+            others = any(x is not m and other.instanceId in (x.a.instanceId, x.b.instanceId) for x in mates)
+            if not others:
+                continue  # the wrong partner is located only through this mate; leave it to the checks
+            other.instanceId, other.interface = host, target[1]
+            ctx.warnings.append(f"mate '{m.id}': {end.instanceId}.{end.interface} mounts on {host}.{target[1]}, not on the part the model chose")
+            break
 
 
 def _std_kind(part: PartDef) -> str | None:
@@ -1053,7 +1081,7 @@ def _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clam
     """Validate a stated length or pick the preferred length >= need; record clamp and minimum length."""
     pb.put("clamp_length_mm", "夹紧长度", clamp, "derived", rule=f"clamped parts from {ctx.parts[clamp_link.hole_part].name} down, minus counterbore depth")
     pb.put("min_length_mm", "最小螺钉长度", round(need, 3), "derived", rule=rule)
-    if user_len is not None and len_source == "default" and "length_mm" not in pb.user:
+    if user_len is not None and len_source == "default" and ("length_mm" not in pb.user or pb.user["length_mm"].source == "default"):
         user_len = None  # the length in a designation the model picked is a guess: derive it from the joint
     if user_len is not None:
         _put_user_length(ctx, part, std, size, user_len, lengths, pb, len_source)

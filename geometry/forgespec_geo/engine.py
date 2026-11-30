@@ -601,6 +601,14 @@ TAPPED_DEPTH_PARAMS: dict[tuple[str, str], str] = {("crankshaft", "flywheel_hole
 # the layout puts it, so a model offset along the axis would only push it through an end wall.
 LAYOUT_AXES = {("cylinder_head", "cam_axes"), ("engine_block", "crank_axis")}
 
+# Mounting faces with one correct partner: a mate the model put on another part is moved onto it.
+MOUNT_FACES: dict[tuple[str, str], tuple[str, str]] = {
+    ("oil_pan", "top"): ("engine_block", "bottom"),
+    ("cylinder_head", "bottom"): ("engine_block", "top"),
+    ("valve_cover", "bottom"): ("cylinder_head", "top"),
+    ("main_bearing_cap", "top"): ("engine_block", "main_caps"),
+}
+
 # Families that copy the layout of the part they bolt onto: a stated value that differs is a conflict.
 LAYOUT_CLONES = {"cylinder_head", "valve_cover", "main_bearing_cap", "oil_pan"}
 
