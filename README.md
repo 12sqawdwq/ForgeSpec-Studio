@@ -17,7 +17,7 @@
 
 ## Screenshots
 
-These and the gallery below use the workbench's Night theme. The sidebar also switches between five type-led looks: Paper (Instrument Serif), Greige (Instrument Sans), Graphite (Geist), Cobalt (Plus Jakarta Sans) and Coral (Cal Sans).
+These and the gallery below use the workbench's Night theme. The Appearance menu in the top bar also switches between five type-led looks, each with its own animated ASCII backdrop: Paper (Instrument Serif), Greige (Instrument Sans), Graphite (Geist), Cobalt (Plus Jakarta Sans) and Coral (Cal Sans).
 
 | | |
 | --- | --- |

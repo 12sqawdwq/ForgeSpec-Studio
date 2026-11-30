@@ -7,7 +7,7 @@ import { Activity } from "./Activity";
 import { flatInstances } from "../tree";
 import { ASSEMBLY, AssemblyTree } from "./AssemblyTree";
 import { ChecksPanel, Downloads } from "./Checks";
-import { ModelBadge, TopBar } from "./Header";
+import { AppearanceMenu, HistoryButton, ModelBadge, TopBar } from "./Header";
 import { ParamPanel } from "./ParamPanel";
 import { Questions } from "./Questions";
 import { Sketch } from "./Sketch";
@@ -17,7 +17,7 @@ import { Spinner, Tip, toast } from "./ui";
 // three.js is large; load it only when a workbench opens.
 const Viewer = lazy(() => import("./Viewer").then((m) => ({ default: m.Viewer })));
 
-export function Workbench({ sessionId }: { sessionId: string }) {
+export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onOpenHistory: () => void }) {
   const { t } = usePrefs();
   const session = useSession(sessionId);
   const actions = useSessionActions(sessionId);
@@ -55,7 +55,10 @@ export function Workbench({ sessionId }: { sessionId: string }) {
   if (session.isPending) {
     return (
       <div className="wb">
-        <TopBar />
+        <TopBar>
+          <AppearanceMenu />
+          <HistoryButton onClick={onOpenHistory} />
+        </TopBar>
         <div className="wb-loading">
           <Spinner size={18} />
         </div>
@@ -66,7 +69,10 @@ export function Workbench({ sessionId }: { sessionId: string }) {
     const missing = session.error instanceof ApiError && session.error.status === 404;
     return (
       <div className="wb">
-        <TopBar />
+        <TopBar>
+          <AppearanceMenu />
+          <HistoryButton onClick={onOpenHistory} />
+        </TopBar>
         <div className="wb-fatal" role="alert">
           <TriangleAlert size={22} aria-hidden />
           <h2>{missing ? t.sessionMissing : t.sessionError}</h2>
@@ -92,13 +98,7 @@ export function Workbench({ sessionId }: { sessionId: string }) {
   const sel = selected ?? ASSEMBLY;
   const activeTool = [...session.liveTools].reverse().find((x) => x.status === "start")?.name;
   const busy = state.running && (state.phase === "build" || state.phase === "check");
-  const buildReason = state.running
-    ? t.buildRunning
-    : !design
-      ? t.buildNoDesign
-      : requiredGaps.length
-        ? t.buildBlocked(requiredGaps.length)
-        : null;
+  const buildReason = state.running ? t.buildRunning : !design ? t.buildNoDesign : requiredGaps.length ? t.buildBlocked(requiredGaps.length) : null;
 
   const goToQuestion = (qid: string) => {
     const el = document.getElementById(`q-${qid}`);
@@ -109,80 +109,68 @@ export function Workbench({ sessionId }: { sessionId: string }) {
     el?.querySelector<HTMLButtonElement>(".opt")?.focus({ preventScroll: true });
   };
 
+  const actionsBar = (
+    <>
+      <ModelBadge model={state.model} />
+      <span className={`chip conn conn-${session.connection}`} title="SSE">
+        <span className={`dot dot-${session.connection === "open" ? "ok" : session.connection === "error" ? "err" : "pending"}`} aria-hidden />
+        <span className="conn-label">{session.connection === "open" ? t.live : t.reconnecting}</span>
+      </span>
+      <AppearanceMenu />
+      <HistoryButton onClick={onOpenHistory} />
+      <Tip tip={buildReason}>
+        <button
+          type="button"
+          className={`pill pill-solid btn-build ${state.running ? "prism-rim" : ""}`}
+          disabled={Boolean(buildReason) || actions.build.isPending}
+          onClick={() =>
+            actions.build.mutate(undefined, {
+              onError: (err) => toast(buildRejectedGaps(err) ? t.buildRejected : `${t.requestFailed}: ${err.message}`),
+            })
+          }
+        >
+          {state.running ? <Spinner size={14} /> : <Hammer size={14} aria-hidden />}
+          {state.running ? t.building : state.build ? t.rebuild : t.build}
+        </button>
+      </Tip>
+    </>
+  );
+
   return (
     <div className="wb" data-phase={state.phase} data-running={state.running}>
-      <TopBar>
-        <div className="brief" title={state.prompt}>
-          <span className="brief-label">{t.briefLabel}</span>
-          <span className="brief-text">{state.prompt}</span>
+      <TopBar center={<Stepper state={state} activeTool={activeTool} />}>{actionsBar}</TopBar>
+
+      <div className="wb-stage">
+        <div className="wb-viewer">
+          <Suspense fallback={<div className="viewer viewer-loading" />}>
+            <Viewer
+              glbUrl={state.build?.artifacts.glb ?? null}
+              busy={busy}
+              instanceIds={instanceIds}
+              selected={sel}
+              hovered={hovered}
+              onSelect={select}
+              onHover={setHovered}
+              sketch={<Sketch design={design} />}
+              bboxMm={state.build?.bboxMm}
+              drawingUrl={state.build?.artifacts.drawing ?? null}
+            />
+          </Suspense>
         </div>
-        <ModelBadge model={state.model} />
-        <span className={`chip conn conn-${session.connection}`} title="SSE">
-          <span className={`dot dot-${session.connection === "open" ? "ok" : session.connection === "error" ? "err" : "pending"}`} aria-hidden />
-          {session.connection === "open" ? t.live : t.reconnecting}
-        </span>
-        <Tip tip={buildReason}>
-          <button
-            type="button"
-            className={`btn btn-primary btn-build ${state.running ? "prism-rim" : ""}`}
-            disabled={Boolean(buildReason) || actions.build.isPending}
-            onClick={() =>
-              actions.build.mutate(undefined, {
-                onError: (err) => toast(buildRejectedGaps(err) ? t.buildRejected : `${t.requestFailed}: ${err.message}`),
-              })
-            }
-          >
-            {state.running ? <Spinner size={14} /> : <Hammer size={14} aria-hidden />}
-            {state.running ? t.building : state.build ? t.rebuild : t.build}
-          </button>
-        </Tip>
-      </TopBar>
 
-      <Stepper state={state} activeTool={activeTool} />
-
-      {state.phase === "error" && (
-        <div className="error-banner" role="alert">
-          <TriangleAlert size={16} aria-hidden />
-          <span>{state.error ?? t.sessionError}</span>
-        </div>
-      )}
-
-      <div className="wb-grid">
-        <aside className="area-tree">
+        <aside className="dock dock-left">
+          <section className="wb-heading" aria-label={t.briefLabel}>
+            <p className="section-eyebrow">
+              {t.briefLabel} · {t.phaseName[state.phase] ?? state.phase}
+            </p>
+            <h1 className="wb-brief" title={state.prompt}>
+              {state.prompt}
+            </h1>
+          </section>
           <AssemblyTree design={design} selected={sel} hovered={hovered} onSelect={select} onHover={setHovered} missingByPart={missingByPart} />
         </aside>
 
-        <section className="area-center">
-          <div className="panel viewer-panel">
-            <Suspense fallback={<div className="viewer viewer-loading" />}>
-              <Viewer
-                glbUrl={state.build?.artifacts.glb ?? null}
-                busy={busy}
-                instanceIds={instanceIds}
-                selected={sel}
-                hovered={hovered}
-                onSelect={select}
-                onHover={setHovered}
-                sketch={<Sketch design={design} />}
-                bboxMm={state.build?.bboxMm}
-                drawingUrl={state.build?.artifacts.drawing ?? null}
-              />
-            </Suspense>
-          </div>
-          <Questions
-            key={state.questions.map((q) => q.id).join()}
-            questions={state.questions}
-            design={design}
-            running={state.running}
-            submitting={actions.answers.isPending}
-            hasRequiredGaps={requiredGaps.length > 0}
-            built={state.build !== null}
-            onFocusPart={selectPart}
-            onSubmit={(body) => actions.answers.mutate(body, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
-          />
-        </section>
-
-        <aside className="area-side">
+        <aside className="dock dock-right sheet">
           <ParamPanel
             design={design}
             selected={sel}
@@ -208,16 +196,35 @@ export function Workbench({ sessionId }: { sessionId: string }) {
           <ChecksPanel build={state.build} design={design} checking={busy} onSelectPart={selectPart} />
           <Downloads build={state.build} />
         </aside>
-      </div>
 
-      <Activity
-        transcript={state.transcript}
-        liveText={session.liveText}
-        liveTools={session.liveTools}
-        running={state.running}
-        sending={actions.message.isPending}
-        onSend={(text) => actions.message.mutate(text, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
-      />
+        <div className="dock dock-bottom">
+          {state.phase === "error" && (
+            <div className="error-banner" role="alert">
+              <TriangleAlert size={16} aria-hidden />
+              <span>{state.error ?? t.sessionError}</span>
+            </div>
+          )}
+          <Questions
+            key={state.questions.map((q) => q.id).join()}
+            questions={state.questions}
+            design={design}
+            running={state.running}
+            submitting={actions.answers.isPending}
+            hasRequiredGaps={requiredGaps.length > 0}
+            built={state.build !== null}
+            onFocusPart={selectPart}
+            onSubmit={(body) => actions.answers.mutate(body, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
+          />
+          <Activity
+            transcript={state.transcript}
+            liveText={session.liveText}
+            liveTools={session.liveTools}
+            running={state.running}
+            sending={actions.message.isPending}
+            onSend={(text) => actions.message.mutate(text, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
+          />
+        </div>
+      </div>
     </div>
   );
 }

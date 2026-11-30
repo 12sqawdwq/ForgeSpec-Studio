@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Backdrop } from "./components/Backdrop";
-import { Sidebar } from "./components/Sidebar";
+import { HistoryDrawer } from "./components/HistoryDrawer";
 import { StartScreen } from "./components/StartScreen";
 import { Toasts } from "./components/ui";
 import { Workbench } from "./components/Workbench";
@@ -15,37 +15,28 @@ export function navigate(sessionId: string | null) {
   location.hash = sessionId ? `#/s/${encodeURIComponent(sessionId)}` : "#/";
 }
 
-const SIDEBAR_KEY = "forgespec_sidebar";
-
 export function App() {
   const [sessionId, setSessionId] = useState(parseRoute);
-  const [collapsed, setCollapsed] = useState(() => {
-    const saved = localStorage.getItem(SIDEBAR_KEY);
-    return saved ? saved === "collapsed" : window.innerWidth < 1280;
-  });
-  // Below tablet-landscape width the sidebar folds to a rail so the workbench keeps its columns.
+  const [historyOpen, setHistoryOpen] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1100px)");
-    const onChange = () => mq.matches && setCollapsed(true);
-    onChange();
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  useEffect(() => {
-    const onHash = () => setSessionId(parseRoute());
+    const onHash = () => {
+      setSessionId(parseRoute());
+      setHistoryOpen(false);
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
-  const toggle = () =>
-    setCollapsed((c) => {
-      localStorage.setItem(SIDEBAR_KEY, c ? "open" : "collapsed");
-      return !c;
-    });
   return (
-    <div className={`shell ${collapsed ? "sb-collapsed" : ""}`}>
+    <div className={`shell ${sessionId ? "is-session" : "is-start"}`}>
       <Backdrop />
-      <Sidebar current={sessionId} collapsed={collapsed} onToggle={toggle} />
-      <main className="stage">{sessionId ? <Workbench key={sessionId} sessionId={sessionId} /> : <StartScreen />}</main>
+      <HistoryDrawer open={historyOpen} current={sessionId} onClose={() => setHistoryOpen(false)} />
+      <main className="stage">
+        {sessionId ? (
+          <Workbench key={sessionId} sessionId={sessionId} onOpenHistory={() => setHistoryOpen(true)} />
+        ) : (
+          <StartScreen onOpenHistory={() => setHistoryOpen(true)} />
+        )}
+      </main>
       <Toasts />
     </div>
   );

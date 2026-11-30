@@ -1,13 +1,55 @@
 import { Bounds, Grid, OrbitControls, useBounds, useGLTF } from "@react-three/drei";
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Box, Crosshair, ExternalLink, Maximize, PencilRuler, RotateCcw, XCircle } from "lucide-react";
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { usePrefs } from "../prefs";
 import { ASSEMBLY } from "./AssemblyTree";
 import { Spinner } from "./ui";
 
 type BoundsApi = ReturnType<typeof useBounds>;
+
+// Cards docked over the viewer cover its left and right edges (--inset-l / --inset-r on .viewer).
+// Shifting the camera's view window centres the model in the visible gap, and the gap's aspect
+// makes <Bounds> fit the model to the gap instead of the whole canvas.
+function ViewInset({ left, right }: { left: number; right: number }) {
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  const invalidate = useThree((s) => s.invalidate);
+  useLayoutEffect(() => {
+    if (!(camera instanceof THREE.PerspectiveCamera)) return;
+    const gap = size.width - left - right;
+    if (left + right > 0 && gap > 160) {
+      camera.aspect = gap / size.height;
+      camera.setViewOffset(gap, size.height, -left, 0, size.width, size.height);
+    } else {
+      camera.aspect = size.width / size.height;
+      camera.clearViewOffset();
+    }
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [camera, size, left, right, invalidate]);
+  return null;
+}
+
+function useInsets(ref: React.RefObject<HTMLDivElement | null>) {
+  const [insets, setInsets] = useState({ left: 0, right: 0 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => {
+      const cs = getComputedStyle(el);
+      const left = parseFloat(cs.getPropertyValue("--inset-l")) || 0;
+      const right = parseFloat(cs.getPropertyValue("--inset-r")) || 0;
+      setInsets((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return insets;
+}
 
 interface PickableMesh {
   mesh: THREE.Mesh;
@@ -179,6 +221,8 @@ export function Viewer({
   const { t, themeDef } = usePrefs();
   const palette = themeDef.viewer;
   const boundsRef = useRef<BoundsApi | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const insets = useInsets(rootRef);
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -200,7 +244,7 @@ export function Viewer({
   }, [onSelect]);
 
   return (
-    <div className={`viewer viewer-${state}`} data-model-state={state} data-selected={selected}>
+    <div ref={rootRef} className={`viewer viewer-${state}`} data-model-state={state} data-selected={selected}>
       {glbUrl && (
         <Canvas
           className="viewer-canvas"
@@ -214,6 +258,7 @@ export function Viewer({
           }}
         >
           <hemisphereLight args={[palette.sky, palette.ground, palette.light]} />
+          <ViewInset left={insets.left} right={insets.right} />
           <directionalLight position={[3, 5, 2]} intensity={2.2} />
           <directionalLight position={[-4, 2, -3]} intensity={0.8} />
           <Suspense fallback={null}>

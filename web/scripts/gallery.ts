@@ -27,7 +27,7 @@ for (const it of items.filter((i) => i.ok)) {
   await viewer.and(page.locator('[data-model-state="ready"]')).waitFor({ timeout: 60_000 });
   // Presentation only: only the viewer shows, filling the page without the 3D/2D tabs, so tiles share one aspect.
   await page.addStyleTag({ content: "body *{visibility:hidden!important}.viewer,.viewer *{visibility:visible!important}" +
-    ".viewer{position:fixed!important;inset:0!important;z-index:999}.viewer-mode{display:none!important}" });
+    ".viewer{position:fixed!important;inset:0!important;z-index:999;--inset-l:0px!important;--inset-r:0px!important;--inset-b:0px!important;--viewer-fill:var(--viewer-bg)!important}.viewer-mode{display:none!important}" });
   await page.keyboard.press("Escape"); // whole assembly selected: no part dimmed
   await page.waitForTimeout(2000); // <Bounds observe> refits after the resize
   await viewer.screenshot({ path: join(tiles, `${it.category}--${it.slug}.png`) });

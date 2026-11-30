@@ -73,10 +73,30 @@ test("manual build is rejected while required gaps remain", async ({ page, reque
 test("theme switcher persists the look and mirrors day/night for the legacy UI", async ({ page }) => {
   await page.goto("/");
   const themes = page.getByRole("radiogroup", { name: "Theme" });
+  await page.getByRole("button", { name: /^Appearance/ }).click();
   await expect(themes.getByRole("radio", { checked: true })).toHaveAccessibleName(/^Night/);
   await themes.getByRole("radio", { name: /^Cobalt/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "cobalt");
   expect(await page.evaluate(() => localStorage.getItem("gencad_theme"))).toBe("day");
   await page.reload();
+  await page.getByRole("button", { name: /^Appearance/ }).click();
   await expect(themes.getByRole("radio", { checked: true })).toHaveAccessibleName(/^Cobalt/);
+});
+
+test("example library filters by category and fills the brief; history opens in a drawer", async ({ page, request }) => {
+  await request.post("/api/sessions", { data: { prompt: "Mounting plate for the history drawer" } });
+  await page.goto("/");
+  const cards = page.locator(".lib-card");
+  const all = await cards.count();
+  await page.getByRole("button", { name: "Bearings", exact: true }).click();
+  await expect(cards).toHaveCount(3);
+  expect(all).toBeGreaterThan(3);
+  await page.getByRole("button", { name: /Thrust ball bearing/ }).click();
+  await expect(page.locator("#brief")).toHaveValue("GB/T 301 51208 thrust ball bearing");
+
+  await page.getByRole("button", { name: /^Recent sessions/ }).first().click();
+  const drawer = page.getByRole("complementary", { name: "Recent sessions" });
+  await expect(drawer.getByRole("link", { name: /Mounting plate for the history drawer/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(drawer).not.toHaveClass(/is-open/);
 });
