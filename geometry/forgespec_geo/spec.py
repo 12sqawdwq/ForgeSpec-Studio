@@ -111,6 +111,7 @@ class Gap(_Model):
     kind: Literal["missing", "conflict", "assumption"]
     message: str
     required: bool
+    ruleId: str | None = None  # the rule (data/rules/*.json) that raised the gap
 
 
 class QuestionOption(_Model):

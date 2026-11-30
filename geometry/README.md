@@ -22,6 +22,7 @@ uv run pytest -q             # rule and build tests
 | GET | `/health` | | standards and families |
 | GET | `/standards` | `query`, `standard`, `limit` | matching standards with size tables |
 | GET | `/families` | | custom family param schemas |
+| GET | `/rules` | | rule catalogue from `forgespec_geo/data/rules/*.json`: id, layer, kind, basis |
 | POST | `/analyze` | `{ design }` | `{ design, gaps, questions, errors, warnings, ready }` |
 | POST | `/build` | `{ design, jobId? }` | `{ ok, jobId, bboxMm, files, bom, notes, design }`, or 409 `{ gaps, errors }` while required gaps remain |
 | POST | `/check` | `{ jobId }` | `{ checks }` (also written into `report.json`) |
@@ -34,6 +35,7 @@ uv run pytest -q             # rule and build tests
 - Standards: ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, ISO 15 (6001/6002), DIN 6885, DIN 471, migrated from `standards/*.json`. Clearance holes follow ISO 273 (medium series); counterbores for ISO 4762 follow DIN 974-1 with depth = head height + 0.5 mm.
 - Custom families: `block`, `plate`, `flange`, `shaft`, `spacer`, `bracket`. Hole patterns: `corners`, `bolt_circle`, `per_leg` (bracket), and `match`, which cuts clearance holes along the screws that pass through the part. A spacer's `bore` takes screws like a hole.
 - Mechanism families (`forgespec_geo/mechanisms.py`): `casing` (revolved shell), `blade_disk` (fan, compressor or turbine stage), `engine_block`, `crankshaft`, `piston`, `connecting_rod`, `camshaft`, `wheel`, `motor`, `gimbal`, `five_bar_leg`. `/families` lists their params and interfaces.
+- Rule library (`forgespec_geo/data/rules/*.json`, loaded by `forgespec_geo/rules/`): declarative rules with a layer, a basis (GB/T first, ISO next to it, or handbook practice) and examples that run as tests. Derived params name their rule as `[rule id]`, and gaps they raise carry `ruleId`. Today it holds the engine layout inheritance, bolted joints, mounting faces and layout axes; see `docs/rules-library-plan.md`.
 - Limits: lengths 0.1–5000 mm, thicknesses and walls up to 500 mm, counts per family (for example 2–120 blades, 1–16 cylinders); values outside raise a required conflict.
 - Screw length: clamp length (all clamped parts, minus the counterbore) plus thread engagement (1.0d steel, 1.25d cast iron, 2.0d aluminium), or plus washers + nut + 2P for through bolts (nut fastened to the same part or mated to the screw), rounded up to the next preferred length.
 - Quantities: screws get one per hole of the head-side part; nuts and washers follow their screws. The model's count is replaced and reported in `warnings`.

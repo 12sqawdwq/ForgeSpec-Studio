@@ -16,6 +16,7 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
+from . import rules
 from .mechanisms import CRANK_PHASES, DOWN, PX, UP, Frame, Values, Vec, _cyl_positions, box_faces, val
 
 
@@ -126,8 +127,7 @@ def _d(size: str) -> float:
     return float((S.thread(size) or {"d": 8.0})["d"])
 
 
-BLOCK_SHARED = ("cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm", "end_wall_mm", "main_bearing_diameter_mm",
-                "crankcase_radius_mm", "bulkhead_width_mm", "head_bolt_size", "main_cap_bolt_size", "pan_bolt_size", "cap_height_mm")
+BLOCK_SHARED = rules.group("engine_block_layout")  # the layout params parts bolted to the block copy
 
 
 # ---- engine block -----------------------------------------------------------------------------
@@ -542,100 +542,37 @@ def piston_pin_bbox(v: Values):
     return d, d, float(v["length_mm"])
 
 
-# ---- what each part takes from the part it mates with ---------------------------------------
+# ---- functions the rule data calls (data/rules/engine.json) --------------------------------
 
-def _copy(name):
-    return lambda s: s.get(name)
-
-
-INHERIT: dict[str, list[tuple[str, dict[str, Any]]]] = {
-    "cylinder_head": [("engine_block", {k: _copy(k) for k in ("cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm", "end_wall_mm", "head_bolt_size")})],
-    "main_bearing_cap": [("engine_block", {k: _copy(k) for k in BLOCK_SHARED})],
-    "oil_pan": [("engine_block", {k: _copy(k) for k in BLOCK_SHARED})],
-    "valve_cover": [("cylinder_head", {k: _copy(k) for k in ("cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm", "end_wall_mm",
-                                                               "height_mm", "cam_diameter_mm", "cover_bolt_size")})],
-    "camshaft": [("cylinder_head", {
-        "diameter_mm": lambda s: s.get("cam_diameter_mm") or (0.3 * float(s["bore_diameter_mm"]) if s.get("bore_diameter_mm") else None),
-        "lobe_count": lambda s: 2 * int(s["cylinders"]) if s.get("cylinders") else None,
-        "lobe_spacing_mm": lambda s: float(s["bore_spacing_mm"]) / 2 if s.get("bore_spacing_mm") else None,
-        "length_mm": lambda s: 2 * (layout(s).length / 2 - 16) if all(s.get(k) for k in ("cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm")) else None,
-    })],
-    "crankshaft": [("engine_block", {"cylinders": _copy("cylinders"), "cylinder_spacing_mm": _copy("bore_spacing_mm")})],
-    "engine_block": [("cylinder_head", {"cam_towers": lambda s: "no"}), ("crankshaft", {
-        "main_bearing_diameter_mm": lambda s: round(float(s["main_diameter_mm"]) + 0.5, 2) if s.get("main_diameter_mm") else None,
-        # the rod big end (about 1.7 x pin diameter across) swings at the crank throw: keep 5 mm clear
-        "crankcase_radius_mm": lambda s: round(float(s["stroke_mm"]) / 2 + 0.85 * (float(s["pin_diameter_mm"]) + 0.5) + 5, 1)
-        if s.get("stroke_mm") and s.get("pin_diameter_mm") else None,
-        # bulkheads sit between the throws (rod journal plus two webs), with 2 mm each side
-        "bulkhead_width_mm": lambda s: _bulkhead_width(s) if s.get("cylinder_spacing_mm") else None,
-    })],
-    "flywheel": [("crankshaft", {
-        "bolt_size": lambda s: crank_flange_bolts(s)[0] if _crank_ready(s) else None,
-        "bolt_count": lambda s: crank_flange_bolts(s)[1] if _crank_ready(s) else None,
-        "bolt_circle_diameter_mm": lambda s: round(crank_flange_bolts(s)[2], 2) if _crank_ready(s) else None,
-    })],
-    "connecting_rod": [("crankshaft", {
-        "big_end_diameter_mm": lambda s: round(float(s["pin_diameter_mm"]) + 0.5, 2) if s.get("pin_diameter_mm") else None,
-        "center_distance_mm": lambda s: round(1.7 * float(s["stroke_mm"])) if s.get("stroke_mm") else None,  # rod/stroke ratio 1.7
-    }), ("piston", {
-        "small_end_diameter_mm": lambda s: s.get("pin_diameter_mm"),
-        "thickness_mm": lambda s: s.get("pin_diameter_mm"),
-    })],
-    "piston_pin": [("piston", {
-        "diameter_mm": lambda s: round(float(s["pin_diameter_mm"]) - 0.05, 2) if s.get("pin_diameter_mm") else None,
-        "length_mm": lambda s: round(0.82 * float(s["diameter_mm"]), 1) if s.get("diameter_mm") else None,
-    })],
-}
+def _need(s: Values, *names: str) -> None:
+    for n in names:
+        if not s.get(n):
+            raise rules.expr.Missing(n)
 
 
+@rules.expr.register("engine_length")
+def _engine_length(s: Values) -> float:
+    _need(s, "cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm")
+    return layout(s).length
+
+
+@rules.expr.register("bulkhead_width")
 def _bulkhead_width(s: Values) -> float:
+    """Bulkheads sit between the throws (rod journal plus two webs), with 2 mm each side."""
+    _need(s, "cylinder_spacing_mm")
     spacing = float(s["cylinder_spacing_mm"])
     throw = 0.4 * spacing + 2 * val(s, "web_thickness_mm", 0.15 * spacing)
     return round(max(4.0, min(0.25 * spacing, spacing - throw - 4)), 1)
 
 
-# Tapped holes whose depth is a free param (the crank flange); other tapped holes are sized from d.
-TAPPED_DEPTH_PARAMS: dict[tuple[str, str], str] = {("crankshaft", "flywheel_holes"): "flange_thickness_mm"}
-
-# Axes whose positions the engine layout fixes (cam and crank axes): a part mated onto one sits where
-# the layout puts it, so a model offset along the axis would only push it through an end wall.
-LAYOUT_AXES = {("cylinder_head", "cam_axes"), ("engine_block", "crank_axis")}
-
-# Mounting faces with one correct partner: a mate the model put on another part is moved onto it.
-MOUNT_FACES: dict[tuple[str, str], tuple[str, str]] = {
-    ("oil_pan", "top"): ("engine_block", "bottom"),
-    ("cylinder_head", "bottom"): ("engine_block", "top"),
-    ("valve_cover", "bottom"): ("cylinder_head", "top"),
-    ("main_bearing_cap", "top"): ("engine_block", "main_caps"),
-}
-
-# Families that copy the layout of the part they bolt onto: a stated value that differs is a conflict.
-LAYOUT_CLONES = {"cylinder_head", "valve_cover", "main_bearing_cap", "oil_pan"}
-
-# Bolted joints: the clearance holes of one family and the tapped holes they line up with in the
-# family it bolts onto. A bolt the model mated to only one side is completed to the other.
-THREAD_PARTNERS: dict[tuple[str, str], tuple[str, str]] = {
-    ("main_bearing_cap", "bolt_holes"): ("engine_block", "main_cap_holes"),
-    ("oil_pan", "bolt_holes"): ("engine_block", "pan_holes"),
-    ("cylinder_head", "head_bolt_holes"): ("engine_block", "head_bolt_holes"),
-    ("valve_cover", "bolt_holes"): ("cylinder_head", "cover_holes"),
-    ("flywheel", "bolt_holes"): ("crankshaft", "flywheel_holes"),
-}
-
-# Typed hole interface -> the param that sets its thread size; a screw fastened to the interface sets it.
-BOLT_SIZE_PARAMS: dict[str, dict[str, str]] = {
-    "engine_block": {"head_bolt_holes": "head_bolt_size", "main_cap_holes": "main_cap_bolt_size", "pan_holes": "pan_bolt_size"},
-    "crankshaft": {"flywheel_holes": "flywheel_bolt_size"},
-    "cylinder_head": {"head_bolt_holes": "head_bolt_size", "cover_holes": "cover_bolt_size"},
-    "valve_cover": {"bolt_holes": "cover_bolt_size"},
-    "main_bearing_cap": {"bolt_holes": "main_cap_bolt_size"},
-    "oil_pan": {"bolt_holes": "pan_bolt_size"},
-    "flywheel": {"bolt_holes": "bolt_size"},
-}
+def _crank_bolts(s: Values) -> tuple[str, int, float]:
+    _need(s, "cylinders", "cylinder_spacing_mm", "stroke_mm", "main_diameter_mm")
+    return crank_flange_bolts(s)
 
 
-def _crank_ready(s: Values) -> bool:
-    return all(s.get(k) for k in ("cylinders", "cylinder_spacing_mm", "stroke_mm", "main_diameter_mm"))
+rules.expr.register("crank_flange_bolt_size")(lambda s: _crank_bolts(s)[0])
+rules.expr.register("crank_flange_bolt_count")(lambda s: _crank_bolts(s)[1])
+rules.expr.register("crank_flange_bolt_circle")(lambda s: _crank_bolts(s)[2])
 
 
 def specs(P, Mechanism) -> dict[str, Any]:
@@ -643,7 +580,7 @@ def specs(P, Mechanism) -> dict[str, Any]:
         P("cylinders", "缸数", None, "int", required=True), P("bore_diameter_mm", "缸径", required=True),
         P("bore_spacing_mm", "缸心距", required=True), P("deck_height_mm", "缸体高度", required=True), P("width_mm", "宽度", required=True),
         P("crankcase_radius_mm", "曲轴箱半径"), P("cam_height_mm", "凸轮轴高于缸顶"), P("main_bearing_diameter_mm", "主轴承座孔径"),
-        P("bulkhead_width_mm", "主轴承隔板宽"), P("end_wall_mm", "端壁厚"),
+        P("bulkhead_width_mm", "主轴承隔板宽"), P("end_wall_mm", "端壁厚"), P("cap_height_mm", "主轴承盖高度"),
         P("head_bolt_size", "缸盖螺栓规格", None, "str"), P("main_cap_bolt_size", "主轴承盖螺栓规格", None, "str"),
         P("pan_bolt_size", "油底壳螺栓规格", None, "str"),
         P("cam_towers", "缸体凸轮轴座", None, "str", default="yes", choices=("yes", "no")),
@@ -703,4 +640,4 @@ def specs(P, Mechanism) -> dict[str, Any]:
     }
 
 
-__all__ = ["BOLT_SIZE_PARAMS", "HoleSet", "INHERIT", "LAYOUT_CLONES", "TAPPED_DEPTH_PARAMS", "THREAD_PARTNERS", "layout", "specs"]
+__all__ = ["BLOCK_SHARED", "HoleSet", "layout", "specs"]

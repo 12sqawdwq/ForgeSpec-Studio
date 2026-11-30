@@ -1,0 +1,209 @@
+{
+  "title": "Inline piston engine: shared layout, bolted joints and mounting faces",
+  "param_groups": {
+    "engine_block_layout": ["cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm", "end_wall_mm", "main_bearing_diameter_mm",
+                            "crankcase_radius_mm", "bulkhead_width_mm", "head_bolt_size", "main_cap_bolt_size", "pan_bolt_size", "cap_height_mm"]
+  },
+  "rules": [
+    {
+      "id": "scheme.engine.head_follows_block",
+      "kind": "inherit", "layer": "scheme", "family": "cylinder_head", "from_family": "engine_block", "strict": true,
+      "summary_zh": "缸盖的缸数、缸径、缸心距、宽度、端壁和缸盖螺栓规格跟随缸体，两者螺栓孔位才能对上",
+      "basis": {"source": "design_practice", "confidence": 4, "note": "bolted parts share one hole layout"},
+      "copy_params": ["cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm", "end_wall_mm", "head_bolt_size"],
+      "examples": [{"source": {"cylinders": 4, "bore_diameter_mm": 80, "bore_spacing_mm": 90, "width_mm": 210, "end_wall_mm": 20, "head_bolt_size": "M10"},
+                    "expect": {"cylinders": 4, "bore_diameter_mm": 80, "bore_spacing_mm": 90, "width_mm": 210, "end_wall_mm": 20, "head_bolt_size": "M10"}}]
+    },
+    {
+      "id": "scheme.engine.main_cap_follows_block",
+      "kind": "inherit", "layer": "scheme", "family": "main_bearing_cap", "from_family": "engine_block", "strict": true,
+      "summary_zh": "主轴承盖的布局参数跟随缸体",
+      "basis": {"source": "design_practice", "confidence": 4, "note": "bolted parts share one hole layout"},
+      "copy_group": "engine_block_layout",
+      "examples": [{"source": {"cylinders": 4, "bore_diameter_mm": 80, "main_bearing_diameter_mm": 55.5, "main_cap_bolt_size": "M10"},
+                    "expect": {"cylinders": 4, "bore_diameter_mm": 80, "main_bearing_diameter_mm": 55.5, "main_cap_bolt_size": "M10", "width_mm": null}}]
+    },
+    {
+      "id": "scheme.engine.oil_pan_follows_block",
+      "kind": "inherit", "layer": "scheme", "family": "oil_pan", "from_family": "engine_block", "strict": true,
+      "summary_zh": "油底壳的布局参数跟随缸体",
+      "basis": {"source": "design_practice", "confidence": 4, "note": "bolted parts share one hole layout"},
+      "copy_group": "engine_block_layout",
+      "examples": [{"source": {"cylinders": 4, "width_mm": 210, "crankcase_radius_mm": 83.7, "pan_bolt_size": "M6"},
+                    "expect": {"cylinders": 4, "width_mm": 210, "crankcase_radius_mm": 83.7, "pan_bolt_size": "M6"}}]
+    },
+    {
+      "id": "scheme.engine.valve_cover_follows_head",
+      "kind": "inherit", "layer": "scheme", "family": "valve_cover", "from_family": "cylinder_head", "strict": true,
+      "summary_zh": "气门室盖的布局参数跟随缸盖",
+      "basis": {"source": "design_practice", "confidence": 4, "note": "bolted parts share one hole layout"},
+      "copy_params": ["cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm", "end_wall_mm", "height_mm", "cam_diameter_mm", "cover_bolt_size"],
+      "examples": [{"source": {"cylinders": 4, "height_mm": 100, "cover_bolt_size": "M6"}, "expect": {"cylinders": 4, "height_mm": 100, "cover_bolt_size": "M6"}}]
+    },
+    {
+      "id": "scheme.engine.camshaft_from_head",
+      "kind": "inherit", "layer": "scheme", "family": "camshaft", "from_family": "cylinder_head",
+      "summary_zh": "凸轮轴轴径、凸轮数、凸轮间距和长度由缸盖推出：每缸 2 个凸轮，长度为缸盖长度两端各留 16 mm",
+      "basis": {"source": "design_practice", "confidence": 2, "note": "cam diameter about 0.3 x bore; two lobes per cylinder"},
+      "derive": {
+        "diameter_mm": "cam_diameter_mm or 0.3 * bore_diameter_mm",
+        "lobe_count": "2 * int(cylinders)",
+        "lobe_spacing_mm": "bore_spacing_mm / 2",
+        "length_mm": "2 * (engine_length() / 2 - 16)"
+      },
+      "examples": [{"source": {"cylinders": 4, "bore_diameter_mm": 80, "bore_spacing_mm": 90, "width_mm": 210},
+                    "expect": {"diameter_mm": 24, "lobe_count": 8, "lobe_spacing_mm": 45, "length_mm": 382}},
+                   {"source": {"cylinders": 4, "bore_diameter_mm": 80, "cam_diameter_mm": 28},
+                    "expect": {"diameter_mm": 28, "length_mm": null}}]
+    },
+    {
+      "id": "scheme.engine.crankshaft_from_block",
+      "kind": "inherit", "layer": "scheme", "family": "crankshaft", "from_family": "engine_block",
+      "summary_zh": "曲轴的缸数和缸心距跟随缸体",
+      "basis": {"source": "design_practice", "confidence": 5, "note": "one crank throw per cylinder bore"},
+      "derive": {"cylinders": "cylinders", "cylinder_spacing_mm": "bore_spacing_mm"},
+      "examples": [{"source": {"cylinders": 4, "bore_spacing_mm": 90}, "expect": {"cylinders": 4, "cylinder_spacing_mm": 90}}]
+    },
+    {
+      "id": "scheme.engine.block_without_cam_towers",
+      "kind": "inherit", "layer": "scheme", "family": "engine_block", "from_family": "cylinder_head",
+      "summary_zh": "有缸盖时凸轮轴装在缸盖上，缸体不再做凸轮轴座",
+      "basis": {"source": "design_practice", "confidence": 5, "note": "DOHC: the cams sit in the head"},
+      "derive": {"cam_towers": "'no'"},
+      "examples": [{"source": {"cylinders": 4}, "expect": {"cam_towers": "no"}}]
+    },
+    {
+      "id": "scheme.engine.block_from_crankshaft",
+      "kind": "inherit", "layer": "scheme", "family": "engine_block", "from_family": "crankshaft",
+      "summary_zh": "缸体主轴承座孔 = 主轴颈 + 0.5 mm；曲轴箱半径让连杆大头回转时留 5 mm；主轴承隔板放在两个曲拐之间、两侧各留 2 mm",
+      "basis": {"source": "design_practice", "confidence": 2, "note": "rod big end about 1.7 x pin diameter across"},
+      "derive": {
+        "main_bearing_diameter_mm": "round(main_diameter_mm + 0.5, 2)",
+        "crankcase_radius_mm": "round(stroke_mm / 2 + 0.85 * (pin_diameter_mm + 0.5) + 5, 1)",
+        "bulkhead_width_mm": "bulkhead_width()"
+      },
+      "examples": [{"source": {"cylinders": 4, "cylinder_spacing_mm": 90, "stroke_mm": 80, "main_diameter_mm": 55, "pin_diameter_mm": 45},
+                    "expect": {"main_bearing_diameter_mm": 55.5, "crankcase_radius_mm": 83.7, "bulkhead_width_mm": 22.5}}]
+    },
+    {
+      "id": "scheme.engine.flywheel_from_crank_flange",
+      "kind": "inherit", "layer": "scheme", "family": "flywheel", "from_family": "crankshaft",
+      "summary_zh": "飞轮螺栓规格、数量和分布圆跟随曲轴法兰（分布圆 = 0.62 × 法兰直径）",
+      "basis": {"source": "design_practice", "confidence": 2},
+      "derive": {
+        "bolt_size": "crank_flange_bolt_size()",
+        "bolt_count": "crank_flange_bolt_count()",
+        "bolt_circle_diameter_mm": "round(crank_flange_bolt_circle(), 2)"
+      },
+      "examples": [{"source": {"cylinders": 4, "cylinder_spacing_mm": 90, "stroke_mm": 80, "main_diameter_mm": 55, "flywheel_bolt_size": "M10"},
+                    "expect": {"bolt_size": "M10", "bolt_count": 6, "bolt_circle_diameter_mm": 61.38}},
+                   {"source": {"cylinders": 4, "stroke_mm": 80, "main_diameter_mm": 55}, "expect": {"bolt_size": null, "bolt_circle_diameter_mm": null}}]
+    },
+    {
+      "id": "scheme.engine.rod_from_crankshaft",
+      "kind": "inherit", "layer": "scheme", "family": "connecting_rod", "from_family": "crankshaft",
+      "summary_zh": "连杆大头孔 = 连杆轴颈 + 0.5 mm 运转间隙；中心距按连杆比 1.7 × 行程",
+      "basis": {"source": "handbook", "confidence": 2, "note": "rod length / stroke about 1.5-2.0 for car engines"},
+      "derive": {"big_end_diameter_mm": "round(pin_diameter_mm + 0.5, 2)", "center_distance_mm": "round(1.7 * stroke_mm)"},
+      "examples": [{"source": {"pin_diameter_mm": 45, "stroke_mm": 80}, "expect": {"big_end_diameter_mm": 45.5, "center_distance_mm": 136}}]
+    },
+    {
+      "id": "scheme.engine.rod_from_piston",
+      "kind": "inherit", "layer": "scheme", "family": "connecting_rod", "from_family": "piston",
+      "summary_zh": "连杆小头孔和厚度取活塞销直径",
+      "basis": {"source": "design_practice", "confidence": 2},
+      "derive": {"small_end_diameter_mm": "pin_diameter_mm", "thickness_mm": "pin_diameter_mm"},
+      "examples": [{"source": {"pin_diameter_mm": 20}, "expect": {"small_end_diameter_mm": 20, "thickness_mm": 20}}]
+    },
+    {
+      "id": "scheme.engine.pin_from_piston",
+      "kind": "inherit", "layer": "scheme", "family": "piston_pin", "from_family": "piston",
+      "summary_zh": "活塞销直径比销孔小 0.05 mm，长度取 0.82 × 活塞直径",
+      "basis": {"source": "design_practice", "confidence": 2},
+      "derive": {"diameter_mm": "round(pin_diameter_mm - 0.05, 2)", "length_mm": "round(0.82 * diameter_mm, 1)"},
+      "examples": [{"source": {"pin_diameter_mm": 20, "diameter_mm": 79}, "expect": {"diameter_mm": 19.95, "length_mm": 64.8}}]
+    },
+    {
+      "id": "joint.engine.main_cap_to_block",
+      "kind": "bolted_joint", "layer": "joint",
+      "summary_zh": "主轴承盖螺栓穿过轴承盖，拧进缸体",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "clearance": {"family": "main_bearing_cap", "interface": "bolt_holes", "size_param": "main_cap_bolt_size"},
+      "tapped": {"family": "engine_block", "interface": "main_cap_holes", "size_param": "main_cap_bolt_size"}
+    },
+    {
+      "id": "joint.engine.oil_pan_to_block",
+      "kind": "bolted_joint", "layer": "joint",
+      "summary_zh": "油底壳螺栓穿过油底壳法兰，拧进缸体底面",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "clearance": {"family": "oil_pan", "interface": "bolt_holes", "size_param": "pan_bolt_size"},
+      "tapped": {"family": "engine_block", "interface": "pan_holes", "size_param": "pan_bolt_size"}
+    },
+    {
+      "id": "joint.engine.head_to_block",
+      "kind": "bolted_joint", "layer": "joint",
+      "summary_zh": "缸盖螺栓穿过缸盖沉孔，拧进缸体",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "clearance": {"family": "cylinder_head", "interface": "head_bolt_holes", "size_param": "head_bolt_size"},
+      "tapped": {"family": "engine_block", "interface": "head_bolt_holes", "size_param": "head_bolt_size"}
+    },
+    {
+      "id": "joint.engine.valve_cover_to_head",
+      "kind": "bolted_joint", "layer": "joint",
+      "summary_zh": "气门室盖螺栓穿过盖子法兰，拧进缸盖",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "clearance": {"family": "valve_cover", "interface": "bolt_holes", "size_param": "cover_bolt_size"},
+      "tapped": {"family": "cylinder_head", "interface": "cover_holes", "size_param": "cover_bolt_size"}
+    },
+    {
+      "id": "joint.engine.flywheel_to_crank",
+      "kind": "bolted_joint", "layer": "joint",
+      "summary_zh": "飞轮螺栓穿过飞轮，拧进曲轴法兰；法兰厚度即螺纹孔深度",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "clearance": {"family": "flywheel", "interface": "bolt_holes", "size_param": "bolt_size"},
+      "tapped": {"family": "crankshaft", "interface": "flywheel_holes", "size_param": "flywheel_bolt_size", "depth_param": "flange_thickness_mm"}
+    },
+    {
+      "id": "scheme.engine.mount.oil_pan",
+      "kind": "mount_face", "layer": "scheme",
+      "summary_zh": "油底壳顶面只能装在缸体底面",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "face": {"family": "oil_pan", "interface": "top"}, "onto": {"family": "engine_block", "interface": "bottom"}
+    },
+    {
+      "id": "scheme.engine.mount.head",
+      "kind": "mount_face", "layer": "scheme",
+      "summary_zh": "缸盖底面只能装在缸体顶面",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "face": {"family": "cylinder_head", "interface": "bottom"}, "onto": {"family": "engine_block", "interface": "top"}
+    },
+    {
+      "id": "scheme.engine.mount.valve_cover",
+      "kind": "mount_face", "layer": "scheme",
+      "summary_zh": "气门室盖底面只能装在缸盖顶面",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "face": {"family": "valve_cover", "interface": "bottom"}, "onto": {"family": "cylinder_head", "interface": "top"}
+    },
+    {
+      "id": "scheme.engine.mount.main_cap",
+      "kind": "mount_face", "layer": "scheme",
+      "summary_zh": "主轴承盖顶面只能装在缸体的主轴承座上",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "face": {"family": "main_bearing_cap", "interface": "top"}, "onto": {"family": "engine_block", "interface": "main_caps"}
+    },
+    {
+      "id": "scheme.engine.axis.cams",
+      "kind": "layout_axis", "layer": "scheme",
+      "summary_zh": "凸轮轴的轴向位置由缸盖布局决定，模型给的偏移量不采用",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "axis": {"family": "cylinder_head", "interface": "cam_axes"}
+    },
+    {
+      "id": "scheme.engine.axis.crank",
+      "kind": "layout_axis", "layer": "scheme",
+      "summary_zh": "曲轴的轴向位置由缸体布局决定，模型给的偏移量不采用",
+      "basis": {"source": "design_practice", "confidence": 5},
+      "axis": {"family": "engine_block", "interface": "crank_axis"}
+    }
+  ]
+}

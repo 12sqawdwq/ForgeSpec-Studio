@@ -16,7 +16,8 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
-from .engine import BOLT_SIZE_PARAMS, INHERIT, LAYOUT_AXES, LAYOUT_CLONES, MOUNT_FACES, TAPPED_DEPTH_PARAMS, THREAD_PARTNERS
+from . import rules as RL
+from .rules import expr as rule_expr
 from .engine import crank_flange_inner_face
 from .engine import layout as engine_layout
 from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
@@ -80,11 +81,11 @@ class Ctx:
         self.questions = [q for q in self.questions if not ids.intersection(q.gapIds)]
 
     def gap(self, part_id: str | None, param: str | None, kind: str, message: str, required: bool,
-            question: tuple[str, str, list[tuple[str, str, bool]]] | None = None) -> Gap:
+            question: tuple[str, str, list[tuple[str, str, bool]]] | None = None, rule_id: str | None = None) -> Gap:
         gid = f"{part_id or 'assembly'}:{param or 'general'}:{kind}"
         if any(g.id == gid for g in self.gaps):
             return next(g for g in self.gaps if g.id == gid)
-        gap = Gap(id=gid, partId=part_id, param=param, kind=kind, message=message, required=required)
+        gap = Gap(id=gid, partId=part_id, param=param, kind=kind, message=message, required=required, ruleId=rule_id)
         self.gaps.append(gap)
         if required:
             text, why, options = question or (message, message, [])
@@ -256,7 +257,7 @@ def _validate_structure(ctx: Ctx) -> None:
 
 
 def _retarget_mounts(ctx: Ctx) -> None:
-    """A mounting face (engine.MOUNT_FACES) mated to the wrong part, such as an oil pan's top to a
+    """A mounting face (rules: mount_face) mated to the wrong part, such as an oil pan's top to a
     main bearing cap, is moved onto the one part it belongs on, when the design has exactly one."""
     fam = lambda iid: ctx.families.get(ctx.inst_part.get(iid, ""))  # noqa: E731 - local lookup
     single = {}
@@ -266,7 +267,7 @@ def _retarget_mounts(ctx: Ctx) -> None:
     mates = ctx.design.assembly.mates
     for m in list(mates):
         for end, other in ((m.a, m.b), (m.b, m.a)):
-            target = MOUNT_FACES.get((fam(end.instanceId), end.interface))
+            target = RL.mount_faces().get((fam(end.instanceId), end.interface))
             if target is None or m.type == "fastened" or (fam(other.instanceId), other.interface) == target:
                 continue
             host = single.get(target[0])
@@ -325,7 +326,8 @@ def _complete_bolted_joints(ctx: Ctx) -> None:
     for m in mates:
         partners.setdefault(m.a.instanceId, set()).add(m.b.instanceId)
         partners.setdefault(m.b.instanceId, set()).add(m.a.instanceId)
-    sides = {**THREAD_PARTNERS, **{v: k for k, v in THREAD_PARTNERS.items()}}
+    partners_of = RL.thread_partners()
+    sides = {**partners_of, **{v: k for k, v in partners_of.items()}}
     fam_of = lambda iid: ctx.families.get(ctx.inst_part.get(iid, ""), "")  # noqa: E731 - local lookup
     for m in list(mates):
         if m.type != "fastened":
@@ -346,7 +348,7 @@ def _complete_bolted_joints(ctx: Ctx) -> None:
 
 
 def _inherit_params(ctx: Ctx) -> None:
-    """Parts that bolt onto another part take its layout params (engine.INHERIT), so their holes
+    """Parts that bolt onto another part take its layout params (rules: inherit), so their holes
     line up by construction. User values win; inherited values are re-derived on every analysis."""
     def overridable(part: PartDef, name: str) -> bool:
         given = next((p for p in part.params if p.name == name), None)
@@ -356,7 +358,7 @@ def _inherit_params(ctx: Ctx) -> None:
     # Bolt holes take the thread size of the screws the model fastened to them, so the size lives in one place.
     for link in ctx.links:
         screw = ctx.parts[link.fastener_part]
-        name = BOLT_SIZE_PARAMS.get(ctx.families.get(link.hole_part, ""), {}).get(link.hole_iface)
+        name = RL.bolt_size_params().get(ctx.families.get(link.hole_part, ""), {}).get(link.hole_iface)
         if name and _std_kind(screw) == "screw" and overridable(ctx.parts[link.hole_part], name):
             size = _answered_size(screw) or S.parse_designation(screw.standard.designation)[0]
             if S.thread(size):
@@ -370,26 +372,26 @@ def _inherit_params(ctx: Ctx) -> None:
         partners.setdefault(pb, set()).add(pa)
     for _ in range(3):  # chains: block -> head -> camshaft / valve cover
         for part in ctx.design.parts:
-            for src_fam, rules in INHERIT.get(ctx.families.get(part.id, ""), []):
-                src = next((ctx.parts[q] for q in sorted(partners.get(part.id, ())) if ctx.families.get(q) == src_fam), None)
+            for rule in RL.inherit_rules(ctx.families.get(part.id, "")):
+                src = next((ctx.parts[q] for q in sorted(partners.get(part.id, ())) if ctx.families.get(q) == rule.from_family), None)
                 if src is None:
                     continue
                 sv = {p.name: p.value for p in src.params if p.value not in (None, "") and p.source != "missing"}
-                for name, rule in rules.items():
+                for name, text in rule.expressions().items():
                     try:
-                        value = rule(sv)
+                        value = rule_expr.evaluate(text, sv)
                     except (KeyError, TypeError, ValueError, ZeroDivisionError):
                         value = None
                     if value is None:
                         continue
                     if not overridable(part, name):
                         given = next(p.value for p in part.params if p.name == name)
-                        if ctx.families.get(part.id) in LAYOUT_CLONES and not _same_value(given, value):
+                        if rule.strict and not _same_value(given, value):
                             ctx.gap(part.id, name, "conflict", f"{part.name} 的 {name} = {given} 与 {src.name} 的 {value} 不一致，两件用螺栓连接，布局必须一致", True,
-                                    (f"{part.name} 的 {name} 用哪个值？", f"{part.name} 的孔位和外形跟随 {src.name}", [(f"{value}（跟随 {src.name}）", str(value), True), (str(given), str(given), False)]))
+                                    (f"{part.name} 的 {name} 用哪个值？", f"{part.name} 的孔位和外形跟随 {src.name}", [(f"{value}（跟随 {src.name}）", str(value), True), (str(given), str(given), False)]), rule.id)
                         continue
                     part.params = [p for p in part.params if p.name != name] + [
-                        Param(name=name, label=name, value=value, source="derived", rule=f"{INHERITED} {src.name} ({src.id})")]
+                        Param(name=name, label=name, value=value, source="derived", rule=f"{INHERITED} {src.name} ({src.id}) [{rule.id}]")]
 
 
 def _piston_height_rule(ctx: Ctx, part: PartDef) -> None:
@@ -1059,8 +1061,8 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
 
 def _tapped_depth_rule(ctx: Ctx, screw: PartDef, link: Link, into: float) -> None:
     """The threaded-in length must fit the tapped hole; a screw that would run out of the back of a
-    flange hits whatever is behind it. Only holes whose depth is a free param (TAPPED_DEPTH_PARAMS)."""
-    name = TAPPED_DEPTH_PARAMS.get((ctx.families.get(link.hole_part, ""), link.hole_iface))
+    flange hits whatever is behind it. Only holes whose depth is a free param (rules: bolted_joint depth_param)."""
+    name = RL.tapped_depth_params().get((ctx.families.get(link.hole_part, ""), link.hole_iface))
     depth = _hole_info(ctx, link)["thick"]
     if name is None or depth is None or float(depth) >= into - 1e-6:
         return
@@ -1153,13 +1155,13 @@ def _inst_qty_of_part(ctx: Ctx, part_id: str) -> int:
 
 
 def _layout_axis_offsets(ctx: Ctx) -> None:
-    """Parts on an axis the engine layout places (engine.LAYOUT_AXES) take no offset along it."""
+    """Parts on an axis the engine layout places (rules: layout_axis) take no offset along it."""
     for m in ctx.design.assembly.mates:
         if not m.offset:
             continue
         for end in (m.a, m.b):
             pid = ctx.inst_part.get(end.instanceId, "")
-            if (ctx.families.get(pid), end.interface) in LAYOUT_AXES:
+            if (ctx.families.get(pid), end.interface) in RL.layout_axes():
                 ctx.warnings.append(f"mate '{m.id}': offset {S.fmt(float(m.offset))} dropped, {pid}.{end.interface} positions come from the engine layout")
                 m.offset = 0
                 break

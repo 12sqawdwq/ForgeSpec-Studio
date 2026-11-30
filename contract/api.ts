@@ -96,6 +96,7 @@ export interface Gap {
   kind: "missing" | "conflict" | "assumption";
   message: string;
   required: boolean; // a required gap blocks build
+  ruleId?: string; // the rule (geometry/forgespec_geo/data/rules/*.json) that raised the gap
 }
 
 export interface QuestionOption {

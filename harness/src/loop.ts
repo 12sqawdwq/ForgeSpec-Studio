@@ -208,7 +208,7 @@ export class DesignSession {
 
   gapSummary(): string {
     if (!this.state.gaps.length) return "none";
-    return this.state.gaps.map((g) => `${g.id}${g.required ? " [REQUIRED]" : ""}: ${g.message}`).join("; ");
+    return this.state.gaps.map((g) => `${g.id}${g.required ? " [REQUIRED]" : ""}${g.ruleId ? ` (rule ${g.ruleId})` : ""}: ${g.message}`).join("; ");
   }
 
   // ---- design state helpers used by tools -----------------------------------------------
