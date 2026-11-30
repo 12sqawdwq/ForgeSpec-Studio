@@ -13,7 +13,7 @@ Done (branch `rules-engine`):
 
 Next, in order:
 1. Measure against the phase 1 baselines (held-out, tuned, dev) from the eval thread.
-2. Layer 1 data from GB/T for the first batch the baseline needs. Started: `forgespec_geo/data/library/` holds one JSON file per standard with its handbook source and a checked/unverified status, compiled into SQLite; GB/T 276, 196, 1095, 1800.1, 894.1 and 1357 are in. Next: fasteners (GB/T 5782/5783, 70.1, 6170, 97.1, 93, 119), fundamental deviations (GB/T 1800.2), roller chains (GB/T 1243), tapered roller bearings (GB/T 297), keys (GB/T 1096).
+2. Layer 1 data. Scope (2026-11-30): every standard-based table in the handbook; a layer is done only when its coverage in `docs/handbook-coverage.md` is complete, and L2 starts after L1. The inventory of all 6046 handbook tables with a proposed layer is `geometry/tools/handbook/inventory.csv` (2093 proposed L1). Started: `forgespec_geo/data/library/` holds one JSON file per standard with its handbook source and a checked/unverified status, compiled into SQLite; GB/T 276, 196, 1095, 1800.1, 894.1 and 1357 are in. Next: fasteners (GB/T 5782/5783, 70.1, 6170, 97.1, 93, 119), fundamental deviations (GB/T 1800.2), roller chains (GB/T 1243), tapered roller bearings (GB/T 297), keys (GB/T 1096).
 3. Move the remaining hard-coded rules in `analysis.py` into rule kinds (check and repair steps, not only derivations).
 4. Gear and housing families, then the first layer 5 schemes and the scheme catalogue tool for the model.
 5. Recommended answers validated by the rules before the user sees them.
