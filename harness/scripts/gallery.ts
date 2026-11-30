@@ -1,0 +1,139 @@
+// Seeds one built session per gallery item into its own store and serves them, so the workbench
+// (FORGESPEC_MOCK=0, proxied here) renders each with the real geometry service. No model calls:
+// every item is a fixed DesignSpec that goes through analyze -> build -> check like a user build.
+// Writes <out>/manifest.json: [{ category, slug, label, sessionId, ok, failed }].
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { serve } from "@hono/node-server";
+import type { DesignSpec } from "../../contract/api.ts";
+import { GeometryClient } from "../src/geometry.ts";
+import { DesignSession, newInternal, newState } from "../src/loop.ts";
+import { modelFromEnv } from "../src/model.ts";
+import { createApp } from "../src/server.ts";
+import { Store } from "../src/store.ts";
+
+type Part = DesignSpec["parts"][number];
+type Mate = [a: string, b: string, type: string, extra?: Record<string, unknown>];
+
+const custom = (id: string, family: string, params: Record<string, number | string>): Part =>
+  ({ id, name: id, kind: "custom", family, material: "steel", interfaces: [],
+     params: Object.entries(params).map(([name, value]) => ({ name, value, source: "user" })) }) as Part;
+const std = (id: string, standard: string, designation: string, attributes?: Record<string, string>): Part =>
+  ({ id, name: `${standard} ${designation}`, kind: "standard", family: "", interfaces: [], params: [],
+     standard: { standard, designation, attributes } }) as Part;
+
+function spec(name: string, parts: Part[], instances: [id: string, partId: string][] = parts.map((p) => [p.id, p.id]), mates: Mate[] = []): DesignSpec {
+  return {
+    name,
+    assembly: {
+      id: "asm", name,
+      instances: instances.map(([id, partId]) => ({ id, partId, qty: 1 })),
+      mates: mates.map(([a, b, type, extra], n) => ({ id: `m${n}`, a: { instanceId: a, interface: "pitch" }, b: { instanceId: b, interface: "pitch" }, type, ...extra })),
+    },
+    parts,
+  } as DesignSpec;
+}
+
+const one = (p: Part) => spec(p.name, [p]);
+
+export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec }[] }[] = [
+  {
+    category: "fasteners", title: "Standard fasteners and connectors",
+    items: [
+      { slug: "socket-head", label: "ISO 4762 M8x30", spec: one(std("p", "ISO 4762", "M8x30")) },
+      { slug: "hex-bolt", label: "ISO 4017 M10x40", spec: one(std("p", "ISO 4017", "M10x40")) },
+      { slug: "hex-nut", label: "ISO 4032 M10", spec: one(std("p", "ISO 4032", "M10")) },
+      { slug: "washer", label: "ISO 7089 M10", spec: one(std("p", "ISO 7089", "M10")) },
+      { slug: "dowel", label: "ISO 8734 8x32", spec: one(std("p", "ISO 8734", "8x32")) },
+      { slug: "key", label: "DIN 6885 6x6x28", spec: one(std("p", "DIN 6885", "6x6x28")) },
+      { slug: "circlip", label: "DIN 471 12", spec: one(std("p", "DIN 471", "12")) },
+    ],
+  },
+  {
+    category: "bearings", title: "Rolling bearings",
+    items: [
+      { slug: "deep-groove", label: "ISO 15 / GB/T 276 6205", spec: one(std("p", "ISO 15", "6205")) },
+      { slug: "angular-contact", label: "GB/T 292 7206C", spec: one(std("p", "GB/T 292", "7206C")) },
+      { slug: "thrust", label: "GB/T 301 51208", spec: one(std("p", "GB/T 301", "51208")) },
+    ],
+  },
+  {
+    category: "gears", title: "Involute gears (GB/T 1356 rack, GB/T 1357 modules)",
+    items: [
+      { slug: "spur-pair", label: "Spur pair m2 z20/z50",
+        spec: spec("spur pair", [custom("g20", "spur_gear", { module_mm: 2, teeth: 20, face_width_mm: 20 }), custom("g50", "spur_gear", { module_mm: 2, teeth: 50, face_width_mm: 20 })],
+          [["pinion", "g20"], ["wheel", "g50"]], [["pinion", "wheel", "mesh", { angle: 30 }]]) },
+      { slug: "helical-pair", label: "Helical pair m2 15° z24/z48",
+        spec: spec("helical pair", [custom("h24", "spur_gear", { module_mm: 2, teeth: 24, face_width_mm: 24, helix_angle_deg: 15, hand: "right" }),
+          custom("h48", "spur_gear", { module_mm: 2, teeth: 48, face_width_mm: 24, helix_angle_deg: 15, hand: "left" })],
+          [["pinion", "h24"], ["wheel", "h48"]], [["pinion", "wheel", "mesh", { angle: 30 }]]) },
+      { slug: "planetary", label: "NGW planetary z18/z27/z72",
+        spec: spec("planetary", [custom("sun", "spur_gear", { module_mm: 1.5, teeth: 18, face_width_mm: 15 }),
+          custom("planet", "spur_gear", { module_mm: 1.5, teeth: 27, face_width_mm: 15 }), custom("ring", "internal_gear", { module_mm: 1.5, teeth: 72, face_width_mm: 15 })],
+          [["sun", "sun"], ["p0", "planet"], ["p1", "planet"], ["p2", "planet"], ["ring", "ring"]],
+          [["sun", "p0", "mesh", { angle: 0 }], ["sun", "p1", "mesh", { angle: 120 }], ["sun", "p2", "mesh", { angle: 240 }],
+           ["sun", "ring", "coaxial"], ["p0", "ring", "mesh"], ["p1", "ring", "mesh"], ["p2", "ring", "mesh"]]) },
+      { slug: "rack-pinion", label: "Rack and pinion m2 z25",
+        spec: spec("rack and pinion", [custom("rack", "rack", { module_mm: 2, teeth: 40, face_width_mm: 20 }), custom("pinion", "spur_gear", { module_mm: 2, teeth: 25, face_width_mm: 20 })],
+          undefined, [["rack", "pinion", "mesh"]]) },
+      { slug: "worm-pair", label: "Worm pair m4 z1/z40",
+        spec: spec("worm pair", [custom("wheel", "worm_wheel", { module_mm: 4, teeth: 40, face_width_mm: 30 }), custom("worm", "worm", { module_mm: 4, length_mm: 60 })],
+          undefined, [["wheel", "worm", "mesh", { angle: 270 }]]) },
+      { slug: "bevel-pair", label: "Bevel pair m3 z20/z40",
+        spec: spec("bevel pair", [custom("b20", "bevel_gear", { module_mm: 3, teeth: 20, face_width_mm: 15, mate_teeth: 40 }),
+          custom("b40", "bevel_gear", { module_mm: 3, teeth: 40, face_width_mm: 15, mate_teeth: 20 })],
+          [["pinion", "b20"], ["gear", "b40"]], [["pinion", "gear", "mesh"]]) },
+    ],
+  },
+  {
+    category: "structural", title: "Custom structural parts",
+    items: [
+      { slug: "block", label: "Block, 4x M6 counterbore", spec: one(custom("p", "block", { length_mm: 100, width_mm: 60, height_mm: 20, hole_pattern: "corners", hole_size: "M6", hole_type: "counterbore", edge_distance_mm: 10 })) },
+      { slug: "plate", label: "Plate, 4x M5", spec: one(custom("p", "plate", { length_mm: 160, width_mm: 90, thickness_mm: 8, hole_pattern: "corners", hole_size: "M5", edge_distance_mm: 12 })) },
+      { slug: "flange", label: "Round flange, 6x M8 on PCD", spec: one(custom("p", "flange", { outer_diameter_mm: 120, thickness_mm: 14, bore_diameter_mm: 40, hole_pattern: "bolt_circle", hole_size: "M8", hole_count: 6, bolt_circle_diameter_mm: 95, hub_diameter_mm: 60, hub_height_mm: 16 })) },
+      { slug: "shaft", label: "Shaft Ø30x160", spec: one(custom("p", "shaft", { diameter_mm: 30, length_mm: 160, chamfer_mm: 1 })) },
+      { slug: "spacer", label: "Spacer Ø40/Ø30x20", spec: one(custom("p", "spacer", { outer_diameter_mm: 40, inner_diameter_mm: 30, length_mm: 20 })) },
+      { slug: "bracket", label: "L bracket, M6 holes", spec: one(custom("p", "bracket", { width_mm: 60, base_length_mm: 80, height_mm: 70, thickness_mm: 8, hole_size: "M6", holes_per_leg: 2, edge_distance_mm: 14 })) },
+    ],
+  },
+  {
+    category: "engine-parts", title: "Engine and turbomachinery parts",
+    items: [
+      { slug: "engine-block", label: "Inline-4 block", spec: one(custom("p", "engine_block", { cylinders: 4, bore_diameter_mm: 86, bore_spacing_mm: 96, deck_height_mm: 220, width_mm: 210 })) },
+      { slug: "crankshaft", label: "Inline-4 crankshaft", spec: one(custom("p", "crankshaft", { cylinders: 4, cylinder_spacing_mm: 96, stroke_mm: 86, main_diameter_mm: 55, pin_diameter_mm: 48 })) },
+      { slug: "cylinder-head", label: "DOHC cylinder head", spec: one(custom("p", "cylinder_head", { cylinders: 4, bore_diameter_mm: 86, bore_spacing_mm: 96, width_mm: 180 })) },
+      { slug: "piston", label: "Piston Ø86", spec: one(custom("p", "piston", { diameter_mm: 86, height_mm: 70, pin_diameter_mm: 22 })) },
+      { slug: "connecting-rod", label: "Connecting rod 145", spec: one(custom("p", "connecting_rod", { center_distance_mm: 145, big_end_diameter_mm: 52, small_end_diameter_mm: 24, thickness_mm: 22 })) },
+      { slug: "camshaft", label: "Camshaft, 8 lobes", spec: one(custom("p", "camshaft", { diameter_mm: 26, length_mm: 420, lobe_count: 8 })) },
+      { slug: "flywheel", label: "Flywheel with ring gear", spec: one(custom("p", "flywheel", { diameter_mm: 300 })) },
+      { slug: "blade-disk", label: "Compressor blisk, 24 blades", spec: one(custom("p", "blade_disk", { hub_diameter_mm: 120, tip_diameter_mm: 300, blade_count: 24, axial_width_mm: 40 })) },
+      { slug: "casing", label: "Revolved casing", spec: one(custom("p", "casing", { length_mm: 600, inlet_diameter_mm: 320, outlet_diameter_mm: 240 })) },
+    ],
+  },
+];
+
+const out = resolve(process.argv[2] || "/tmp/forgespec-gallery");
+const port = Number(process.env.PORT || 8797);
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+const store = new Store(join(out, "sessions.db"));
+const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), model: modelFromEnv(), vision: null, store } as any;
+const manifest = [];
+for (const cat of GALLERY) {
+  for (const item of cat.items) {
+    const s = new DesignSession(deps, newState(`${cat.category}--${item.slug}`, item.label, "gallery"), newInternal());
+    const a = await deps.geo.analyze(item.spec);
+    s.applyAnalysis(a);
+    const gaps = await s.buildNow("gallery seed");
+    const failed = (s.state.build?.checks ?? []).filter((c) => c.status === "fail").map((c) => `${c.id}: ${c.message}`);
+    const ok = !gaps.length && !s.state.error && !!s.state.build?.artifacts.glb;
+    manifest.push({ category: cat.category, title: cat.title, slug: item.slug, label: item.label, sessionId: s.state.id, ok, failed,
+      problems: [...gaps.map((g) => `gap ${g.partId}.${g.param}`), ...(s.state.error ? [s.state.error] : [])] });
+    console.log(`${ok ? (failed.length ? "WARN" : "ok  ") : "FAIL"} ${cat.category}/${item.slug}${failed.length ? ` ${failed.join("; ")}` : ""}${ok ? "" : ` ${JSON.stringify(manifest.at(-1)!.problems)}`}`);
+  }
+}
+writeFileSync(join(out, "manifest.json"), JSON.stringify(manifest, null, 2));
+
+const { app } = createApp(deps);
+serve({ fetch: app.fetch, port, hostname: "127.0.0.1" }, () => console.log(`gallery harness on :${port}, manifest ${join(out, "manifest.json")}`));

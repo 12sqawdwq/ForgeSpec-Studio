@@ -342,7 +342,13 @@ def expected_bbox(family: str, v: Values) -> tuple[float | None, float | None, f
 def generate(family: str, v: Values):
     """Build the part solid in local coordinates with build123d."""
     if FAMILIES[family].mechanism:
-        return FAMILIES[family].mechanism.gen(v)
+        shape = FAMILIES[family].mechanism.gen(v)
+        # bd_warehouse attaches a PBR material and colour (alloy steel: near-black, metallic 1) that
+        # export_gltf writes into the GLB, so gears rendered black in the viewer. Custom parts use the
+        # viewer's default shading.
+        shape.material = None
+        shape.color = None
+        return shape
     from build123d import Align, Box, Cylinder, Location, Rot, chamfer
 
     def through_holes(body, frames: list[HoleFrame]):

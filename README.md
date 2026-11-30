@@ -24,6 +24,38 @@
 | ![Inline-4 engine: block, crankshaft, 4 rods, 4 pistons, camshaft](docs/images/inline4-3d.png) | ![Generated 2D drawing sheet of the inline-4 engine](docs/images/inline4-drawing.png) |
 | Inline-4 engine | Its generated 2D drawing |
 
+## Modelling support gallery
+
+Each sheet below is rendered by the workbench viewer from models that the real geometry service built and checked, one session per tile, with no model calls (`harness/scripts/gallery.ts` seeds the sessions, `web/scripts/gallery.ts` captures and composes them). A sheet is added when a part category is finished; assemblies and transmissions will follow the same way.
+
+**Standard fasteners and connectors**: dimensions come only from the standard tables.
+
+![Standard fasteners: ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, DIN 6885, DIN 471](docs/images/gallery/fasteners.png)
+
+**Rolling bearings**: sizes from GB/T 276, GB/T 292 and GB/T 301 tables taken from the handbook. Modelled as the envelope ring (d, D, B or T); rolling elements and cages are not modelled yet.
+
+![Rolling bearings: deep groove 6205, angular contact 7206C, thrust 51208](docs/images/gallery/bearings.png)
+
+**Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
+
+![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
+
+**Custom structural parts**: parametric families with hole patterns that follow the screws mated to them.
+
+![Custom structural parts: block, plate, flange, shaft, spacer, L bracket](docs/images/gallery/structural.png)
+
+**Engine and turbomachinery parts**
+
+![Engine and turbomachinery parts: block, crankshaft, cylinder head, piston, connecting rod, camshaft, flywheel, blisk, casing](docs/images/gallery/engine-parts.png)
+
+Regenerate with the geometry service on port 8788:
+
+```sh
+cd harness && PORT=8797 node scripts/gallery.ts /tmp/forgespec-gallery          # seeds and serves the sessions
+cd web && FORGESPEC_MOCK=0 FORGESPEC_HARNESS_URL=http://127.0.0.1:8797 pnpm exec vite --port 5199
+cd web && node scripts/gallery.ts /tmp/forgespec-gallery/manifest.json ../docs/images/gallery
+```
+
 ## How it works
 
 ```text
