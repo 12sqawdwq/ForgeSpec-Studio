@@ -14,8 +14,9 @@ from typing import Any
 
 from build123d import Location, Plane, Vector
 
+from . import gears
 from . import standards as S
-from .families import hole_frames, hole_sets, part_frames
+from .families import hole_frames, hole_sets, part_frames, resolve_family
 from .mechanisms import DOWN, PX, UP, Frame
 
 HOLE_ALIASES = {"hole", "holes", "hole_pattern", "counterbore", "counterbores", "clearance_holes", "mounting_holes", "bolt_holes", "tapped_holes"}
@@ -194,7 +195,10 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             targets = [locs[(p_iid, pc)] * frame_loc(f) for pc in range(inst[p_iid]["qty"]) if (p_iid, pc) in locs for f in targets_local]
             if not targets:
                 continue
-            j = joint_loc(mate, placed_end is a, src_type)
+            if mate["type"] == "mesh":
+                j = gears.mesh_joint(resolve_family(p_part.get("family") or ""), values(p_part), resolve_family(u_part.get("family") or ""), values(u_part), float(mate.get("angle") or 0))
+            else:
+                j = joint_loc(mate, placed_end is a, src_type)
             inv = frame_loc(src).inverse()
             qty = inst[u_iid]["qty"]
             # a second instance on the same interface (exhaust after intake camshaft) takes the next frames

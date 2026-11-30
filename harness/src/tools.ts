@@ -35,9 +35,9 @@ const MATES_SCHEMA = {
       id: str(),
       a: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
       b: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
-      type: { type: "string", enum: ["coaxial", "coincident", "fastened", "revolute", "prismatic"] },
+      type: { type: "string", enum: ["coaxial", "coincident", "fastened", "revolute", "prismatic", "mesh"] },
       offset: { type: "number", description: "mm along a's axis or face normal" },
-      angle: { type: "number", description: "deg about the shared axis; a revolute joint's position" },
+      angle: { type: "number", description: "deg about the shared axis; a revolute joint's position; for mesh, where b sits around a's axis" },
       limits: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2, description: "joint range: deg (revolute) or mm (prismatic)" },
     },
     ["id", "a", "b", "type"],
@@ -160,7 +160,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
   const lookupStandard: AgentTool<any> = {
     name: "lookup_standard",
     label: "Lookup standard",
-    description: "Search the standards table (ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, ISO 15, DIN 6885, DIN 471) and custom part families.",
+    description: "Search the standards table (ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, ISO 15, GB/T 292 angular contact and GB/T 301 thrust ball bearings, DIN 6885, DIN 471) and custom part families.",
     parameters: obj({ query: str("keywords or size, e.g. '内六角 M6'"), standard: str("optional exact standard") }, ["query"]),
     execute: async (_id, p: any) => {
       const [std, fam] = await Promise.all([s.geo.standards(p.query, p.standard), s.geo.families()]);

@@ -9,6 +9,11 @@ from . import standards as S
 from .families import FAMILIES, expected_bbox, hole_frames, hole_sets
 
 INTERFERENCE_TOL_MM3 = 0.01
+# Meshing gears sit at the nominal centre distance with nominal teeth (backlash is a tooth thickness
+# allowance), so they touch: up to 0.1 % of the smaller gear's volume is flank contact (measured at
+# most 0.02 % for racks and worms). Bevel teeth are an approximate form: up to 0.5 % is a warning.
+MESH_CONTACT_SHARE = 0.001
+BEVEL_CONTACT_SHARE = 0.005
 
 
 def _check(cid: str, scope: str, status: str, message: str, part_id: str | None = None) -> dict[str, Any]:
@@ -73,6 +78,9 @@ def run_checks(job) -> list[dict[str, Any]]:
             if (hs.type if hs else _values(hole[1]).get("hole_type")) == "tapped":
                 tapped_pairs.add(frozenset((fast[0]["instanceId"], hole[0]["instanceId"])))
     clashes = []
+    meshes, mesh_checks = _mesh_checks(design, parts, inst)
+    out += mesh_checks
+    mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
         if frozenset((p.instance_id, q.instance_id)) in tapped_pairs:
             continue
@@ -86,10 +94,19 @@ def run_checks(job) -> list[dict[str, Any]]:
             vol = sum(getattr(c, "volume", 0.0) for c in common)
         else:
             vol = common.volume
-        if vol > INTERFERENCE_TOL_MM3:
+        pair = frozenset((p.instance_id, q.instance_id))
+        if pair in meshes:
+            small = min(p.shape.volume, q.shape.volume)
+            if vol > (BEVEL_CONTACT_SHARE if meshes[pair] else MESH_CONTACT_SHARE) * small:
+                clashes.append(f"{p.node} ∩ {q.node} = {vol:.2f} mm³ (meshing gears: more than tooth contact)")
+            elif vol > MESH_CONTACT_SHARE * small:
+                mesh_notes.append(f"{p.node} ↔ {q.node}: {vol:.1f} mm³ overlap from the approximate bevel tooth form")
+        elif vol > INTERFERENCE_TOL_MM3:
             clashes.append(f"{p.node} ∩ {q.node} = {vol:.2f} mm³")
     out.append(_check("assembly:interference", "assembly", "fail" if clashes else "pass",
                       "; ".join(clashes) if clashes else f"no interference between {len(job.placed)} placed bodies"))
+    for note in mesh_notes:
+        out.append(_check(f"assembly:mesh_contact:{len(out)}", "assembly", "warn", note))
 
     seen_length: set[str] = set()
     for mate, (fend, fpart), (hend, hpart) in links:
@@ -162,6 +179,35 @@ def run_checks(job) -> list[dict[str, Any]]:
 
         out += sweep(job)  # functional check: rotors turn a full revolution without collisions
     return out
+
+
+def _mesh_checks(design, parts, inst) -> tuple[dict[frozenset, bool], list[dict[str, Any]]]:
+    """One check per mesh mate (module, hand, ring size, pairing; centre distance and backlash) and the
+    instance pairs that mesh, with True for bevel pairs."""
+    from . import gears as G
+    from .families import resolve_family
+
+    pairs: dict[frozenset, bool] = {}
+    out = []
+    for m in design["assembly"]["mates"]:
+        if m["type"] != "mesh" or m["a"]["instanceId"] not in inst or m["b"]["instanceId"] not in inst:
+            continue
+        pa, pb = (parts[inst[m[e]["instanceId"]]["partId"]] for e in ("a", "b"))
+        fa, fb = (resolve_family(p.get("family") or "") or "" for p in (pa, pb))
+        va, vb = _values(pa), _values(pb)
+        pairs[frozenset((m["a"]["instanceId"], m["b"]["instanceId"]))] = fa == fb == "bevel_gear"
+        problems = G.mesh_problems(fa, va, fb, vb)
+        if problems:
+            out.append(_check(f"{m['id']}:mesh", "assembly", "fail", f"{pa['name']} ↔ {pb['name']}: " + "; ".join(problems)))
+            continue
+        ra, rb = G.pitch_diameter(fa, va) / 2, G.pitch_diameter(fb, vb) / 2
+        a = abs(ra - rb) if "internal_gear" in (fa, fb) else ra + rb
+        msg = f"{pa['name']} ↔ {pb['name']}: m{S.fmt(float(va['module_mm']))}"
+        if fa != "rack" and fb != "rack" and "bevel_gear" not in (fa, fb):
+            msg += (f", centre distance {S.fmt(round(a, 3))} mm; tooth thickness allowance for backlash"
+                    f" j_bn ≥ {G.min_backlash(float(va['module_mm']), a):.3f} mm (ISO/TR 10064-2)")
+        out.append(_check(f"{m['id']}:mesh", "assembly", "pass", msg))
+    return pairs, out
 
 
 def _through_bolt_checks(design: dict[str, Any], parts: dict[str, Any], inst: dict[str, Any]) -> list[dict[str, Any]]:

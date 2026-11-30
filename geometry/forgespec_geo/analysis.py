@@ -1416,7 +1416,8 @@ def _default_param_assumptions(ctx: Ctx, part: PartDef) -> None:
         ctx.gap(part.id, "dimensions", "assumption", f"{part.name} 的 {len(proposed)} 个尺寸是模型按常见比例假设的：{listed}；可在参数面板修改", False)
 
 
-BORE_PARAMS = {"blade_disk": "bore_diameter_mm", "wheel": "bore_diameter_mm"}
+BORE_PARAMS = {"blade_disk": "bore_diameter_mm", "wheel": "bore_diameter_mm", "spur_gear": "bore_diameter_mm",
+               "worm_wheel": "bore_diameter_mm", "bevel_gear": "bore_diameter_mm"}
 BORE_CLEARANCE_MM = 0.5
 
 
