@@ -835,6 +835,15 @@ def _shape_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
     for name in positive:
         if v.get(name) is not None and float(v[name]) <= 0:
             ctx.gap(part.id, name, "conflict", f"{name} 必须大于 0", True)
+    mech = FAMILIES[fam].mechanism
+    if mech and mech.conflicts:
+        for name, message, options in mech.conflicts(v):
+            label = next((s.label for s in mech.params if s.name == name), name)
+            ctx.gap(part.id, name, "conflict", message, True, (f"{label}改为多少？", "按标准表取值", options) if options else None)
+    if mech and mech.looked_up and not any(g.partId == part.id and g.required for g in ctx.gaps):
+        for name, label, value, unit, rule in mech.looked_up(v):
+            if name not in pb.user:
+                pb.put(name, label, value, "standard", unit, rule, False)
     if fam == "spacer" and v.get("inner_diameter_mm") and v.get("outer_diameter_mm"):
         if float(v["inner_diameter_mm"]) >= float(v["outer_diameter_mm"]) - 1:
             ctx.gap(part.id, "inner_diameter_mm", "conflict", "内径必须比外径至少小 1 mm", True)

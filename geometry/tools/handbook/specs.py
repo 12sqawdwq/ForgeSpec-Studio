@@ -332,3 +332,119 @@ SPECS += [
                                   "d1_min", "D1_max", "r_min", "da_min", "Da_max", "ra_max"], width="T"),
     },
 ]
+
+
+def flange_couplings(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 5843 rigid flange couplings: each size prints its torque, speed and flange dimensions
+    once, then one line per shaft bore; the bore lengths L (Y, J1) print on the first bore of each
+    length group (GB/T 3852) and hold for the bores below it within the same size."""
+    rows: list[dict] = []
+    issues: list[str] = []
+    raw: list[list] = []
+    for page, table in ((453, 1), (454, 0)):
+        for r in grid(pdf_dir, spec["vol"], page, table):
+            if len(r) != 13 or not r[3] or num(r[3][0]) is None:
+                continue
+            raw.append([c[0] if c else None for c in r])
+    size = None
+    for x in raw:
+        if x[0]:
+            size = x[0]
+            head = x
+        else:
+            for j in (1, 2, 6, 7, 8, 9, 10, 11, 12):
+                x[j] = head[j]
+            if x[4] is None:
+                x[4], x[5] = prev[4], prev[5]
+        prev = x
+        d = num(x[3])
+        row = {"designation": f"{size}-{d:g}", "size": size, "d": d, "T_Nm": num(x[1]), "n_max_rpm": num(x[2]),
+               "L_Y": num(x[4] or ""), "L_J1": num(x[5] or ""), "D": num(x[6]), "D1": num(x[7]), "b": num(x[8]),
+               "b1": num(x[9]), "S": num(x[10]), "inertia_kgm2": num(x[11]), "mass_kg": num(x[12])}
+        problems = []
+        if not (d and row["D1"] and row["D"] and d < row["D1"] < row["D"]):
+            problems.append("d < D1 < D does not hold")
+        if not (row["L_Y"] and row["L_J1"] and row["L_J1"] < row["L_Y"]):
+            problems.append("J1 length must be shorter than Y length")
+        if rows and rows[-1]["size"] == size and d <= rows[-1]["d"]:
+            problems.append("bores not increasing within the size")
+        if problems:
+            row["status"] = "unverified"
+            issues.append(f"{row['designation']}: " + "; ".join(problems))
+        rows.append(row)
+    sizes = [r["size"] for r in rows]
+    for a, b in zip(dict.fromkeys(sizes), list(dict.fromkeys(sizes))[1:]):
+        ta = next(r["T_Nm"] for r in rows if r["size"] == a)
+        tb = next(r["T_Nm"] for r in rows if r["size"] == b)
+        if tb <= ta:
+            issues.append(f"torque does not grow from {a} to {b}")
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 5843",
+        "description_zh": "凸缘联轴器（GY 凸肩对中、GYS 对中榫、GYH 对中环三型共用尺寸）：按型号和轴孔直径给出公称转矩、许用转速、Y 型和 J1 型轴孔长度、凸缘外径 D、轮毂外径 D1、凸缘厚 b 与 b1、间隙 S、转动惯量和质量。用于两轴刚性连接的选型和建模。",
+        "description_en": "Rigid flange couplings (types GY, GYS and GYH share these sizes): nominal torque, allowed speed, Y and J1 shaft hole lengths, flange diameter D, hub diameter D1, flange widths b and b1, gap S, inertia and mass, by size and shaft bore. Used to select and model rigid shaft-to-shaft joints.",
+        "year": 2003, "iso": None,
+        "title": "Flange couplings", "title_zh": "凸缘联轴器",
+        "family": "flange_coupling", "key": "designation", "vol": 2, "pages": [453, 454],
+        "table": "凸缘联轴器（摘自 GB/T 5843—2003）",
+        "columns": {"designation": "<size>-<bore>, e.g. GY4-30", "size": "coupling size GY1..GY13 (GYS, GYH alike)", "d": "shaft bore d1 = d2, mm",
+                    "T_Nm": "nominal torque, N·m", "n_max_rpm": "allowed speed, r/min", "L_Y": "Y type (long cylindrical) hole length, mm",
+                    "L_J1": "J1 type (short) hole length, mm", "D": "flange outside diameter, mm", "D1": "hub diameter, mm",
+                    "b": "flange width, mm", "b1": "flange width at the spigot, mm", "S": "gap, mm", "inertia_kgm2": "moment of inertia, kg·m²", "mass_kg": "mass, kg"},
+        "extract": flange_couplings,
+    },
+]
+
+
+def pin_bush_couplings(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 4323 LT couplings: one line per group of bores (listed as '10、11'); merged cells (hole
+    lengths, b, s, A) can span the boundary between two sizes, so blanks take the line above."""
+    raw: list[list] = []
+    for r in grid(pdf_dir, spec["vol"], spec["pages"][0]):
+        if len(r) != 14 or not r[3] or not re.match(r"\d", r[3][0]):
+            continue
+        raw.append([c[0] if c else None for c in r])
+    fill_down(raw, {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13})
+    rows: list[dict] = []
+    issues: list[str] = []
+    for x in raw:
+        for d in (num(t) for t in x[3].split("、")):
+            row = {"designation": f"{x[0]}-{d:g}", "size": x[0], "d": d, "T_Nm": num(x[1]), "n_max_rpm": num(x[2]),
+                   "L_Y": num(x[4]), "L_J": num(x[5]), "L_rec": num(x[7]), "D": num(x[8]), "b": num(x[9]), "s": num(x[10]),
+                   "A": num(x[11]), "mass_kg": num(x[12]), "inertia_kgm2": num(x[13])}
+            problems = []
+            if not (d and row["D"] and d < row["D"] / 2):
+                problems.append("bore must be under half the flange diameter")
+            if not (row["L_Y"] and row["L_J"] and row["L_J"] < row["L_Y"]):
+                problems.append("J length must be shorter than Y length")
+            if problems:
+                row["status"] = "unverified"
+                issues.append(f"{row['designation']}: " + "; ".join(problems))
+            rows.append(row)
+    seen = set()
+    for r in rows:
+        if r["designation"] in seen:
+            issues.append(f"duplicate {r['designation']}")
+        seen.add(r["designation"])
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 4323",
+        "description_zh": "弹性套柱销联轴器（LT 基本型）：按型号和轴孔直径给出公称转矩、许用转速、Y 型和 J/J1/Z 型轴孔长度、推荐轴孔长度、外径 D、凸缘宽 b、两半间隙 s、柱销拆装空间 A、质量和转动惯量。常用于电动机与泵、减速器之间的连接。",
+        "description_en": "Pin and bush couplings, type LT: nominal torque, allowed speed, Y and J/J1/Z hole lengths, recommended hole length, outside diameter D, flange width b, gap s, pin removal space A, mass and inertia, by size and shaft bore. Common between motors and pumps or gearboxes.",
+        "year": 2002, "iso": None,
+        "title": "Pin and bush couplings", "title_zh": "弹性套柱销联轴器",
+        "family": "pin_bush_coupling", "key": "designation", "vol": 2, "pages": [534],
+        "table": "LT 型—基本型联轴器（摘自 GB/T 4323—2002）",
+        "columns": {"designation": "<size>-<bore>, e.g. LT5-30", "size": "LT1..LT13", "d": "shaft bore, mm", "T_Nm": "nominal torque, N·m",
+                    "n_max_rpm": "allowed speed, r/min", "L_Y": "Y type hole length, mm", "L_J": "J, J1, Z type hole length, mm",
+                    "L_rec": "recommended hole length, mm", "D": "outside diameter, mm", "b": "flange width, mm", "s": "gap between halves, mm",
+                    "A": "space to withdraw the pins, mm", "mass_kg": "mass, kg", "inertia_kgm2": "moment of inertia, kg·m²"},
+        "extract": pin_bush_couplings,
+    },
+]

@@ -35,6 +35,10 @@ function spec(name: string, parts: Part[], instances: [id: string, partId: strin
 }
 
 const one = (p: Part) => spec(p.name, [p]);
+// Two shafts seated in a coupling: each shaft end sits on the coupling's shaft_a / shaft_b seat.
+const seat = (iface: string, shaft: string, end: string) =>
+  ({ a: { instanceId: "c", interface: iface }, b: { instanceId: shaft, interface: end } });
+const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")], ["c", "s2", "coincident", seat("shaft_b", "s2", "bottom")]];
 
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec }[] }[] = [
   {
@@ -83,6 +87,19 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
         spec: spec("bevel pair", [custom("b20", "bevel_gear", { module_mm: 3, teeth: 20, face_width_mm: 15, mate_teeth: 40 }),
           custom("b40", "bevel_gear", { module_mm: 3, teeth: 40, face_width_mm: 15, mate_teeth: 20 })],
           [["pinion", "b20"], ["gear", "b40"]], [["pinion", "gear", "mesh"]]) },
+    ],
+  },
+  {
+    category: "couplings", title: "Shaft couplings (GB/T 5843, GB/T 4323)",
+    items: [
+      { slug: "flange-gy4", label: "Flange coupling GY4, bore 30", spec: one(custom("p", "flange_coupling", { bore_diameter_mm: 30 })) },
+      { slug: "pin-bush-lt5", label: "Pin and bush coupling LT5, bore 30", spec: one(custom("p", "pin_bush_coupling", { bore_diameter_mm: 30 })) },
+      { slug: "flange-on-shafts", label: "GY6 joining two Ø40 shafts, 900 N·m",
+        spec: spec("flange coupling on shafts", [custom("c", "flange_coupling", { bore_diameter_mm: 40, torque_Nm: 800 }), custom("s", "shaft", { diameter_mm: 40, length_mm: 220, chamfer_mm: 1 })],
+          [["c", "c"], ["s1", "s"], ["s2", "s"]], shafts) },
+      { slug: "pin-bush-on-shafts", label: "LT7 joining two Ø45 shafts, J hole",
+        spec: spec("pin and bush coupling on shafts", [custom("c", "pin_bush_coupling", { bore_diameter_mm: 45, hole_type: "J" }), custom("s", "shaft", { diameter_mm: 45, length_mm: 220, chamfer_mm: 1 })],
+          [["c", "c"], ["s1", "s"], ["s2", "s"]], shafts) },
     ],
   },
   {

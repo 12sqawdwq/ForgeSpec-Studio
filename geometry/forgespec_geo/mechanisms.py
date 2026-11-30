@@ -419,13 +419,17 @@ class Mechanism:
     describe: str
     holes: Callable[[Values], dict] | None = None  # name -> engine.HoleSet: bolt holes with thread size and type
     hole_names: tuple[str, ...] = ()
+    # values -> [(param, message, options)]: conflicts with the standard tables, raised as required gaps
+    conflicts: Callable[[Values], list] | None = None
+    # values -> [(name, label, value, unit, rule)]: dimensions looked up from a standard table, reported with source "standard"
+    looked_up: Callable[[Values], list] | None = None
 
 
 def specs(ParamSpec) -> dict[str, Mechanism]:
-    from . import engine, gears
+    from . import couplings, engine, gears
 
     P = ParamSpec
-    return {**engine.specs(P, Mechanism), **gears.specs(P, Mechanism), **{
+    return {**engine.specs(P, Mechanism), **gears.specs(P, Mechanism), **couplings.specs(P, Mechanism), **{
         "casing": Mechanism("Revolved casing / nacelle", [
             P("length_mm", "长度", required=True), P("inlet_diameter_mm", "进口直径", required=True),
             P("outlet_diameter_mm", "出口直径", required=True), P("max_diameter_mm", "最大直径"), P("wall_mm", "壁厚", default=3)],

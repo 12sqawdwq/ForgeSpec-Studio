@@ -8,7 +8,7 @@
 
 ## What it does
 
-- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, bearings) take their dimensions from standard tables only. Custom parts come from parametric families: plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
+- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, bearings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
 - **Asks before it guesses.** When a required dimension is missing or two dimensions conflict, it asks up to 3 questions with a recommended answer each. It does not build until every required parameter is known.
 - **Checks its own work.** Valid solids, size against parameters, interference between parts, screw against hole and counterbore, screw length against clamp thickness, fastener counts, BOM.
 - **Exports** STEP, GLB, STL, a 2D drawing sheet (SVG: three views, isometric view, overall dimensions, parts list, title block) and a JSON report with the source of every value: user, standard, derived, default or missing.
@@ -41,6 +41,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 **Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
 
 ![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
+
+**Shaft couplings**: rigid flange (GB/T 5843, GY1–GY13) and pin and bush (GB/T 4323, LT1–LT13). Size, hole length, diameters and gap come from the tables by shaft bore and torque; a bore the standard does not list is a conflict with standard options. Bolt and pin layouts are illustrative, because the tables do not give them.
+
+![Shaft couplings: GY4 and LT5 alone, GY6 and LT7 joining two shafts](docs/images/gallery/couplings.png)
 
 **Custom structural parts**: parametric families with hole patterns that follow the screws mated to them.
 

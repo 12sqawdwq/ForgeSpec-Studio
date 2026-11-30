@@ -10,7 +10,9 @@ import { chromium } from "@playwright/test";
 interface Item { category: string; title: string; slug: string; label: string; sessionId: string; ok: boolean }
 
 const [manifestPath, outArg, base = "http://127.0.0.1:5199"] = process.argv.slice(2);
-const items: Item[] = JSON.parse(readFileSync(manifestPath, "utf8"));
+// GALLERY_ONLY=couplings,gears re-renders just those sheets.
+const only = process.env.GALLERY_ONLY?.split(",");
+const items: Item[] = JSON.parse(readFileSync(manifestPath, "utf8")).filter((i: Item) => !only || only.includes(i.category));
 const out = resolve(outArg);
 const tiles = mkdtempSync(join(tmpdir(), "gallery-tiles-"));
 mkdirSync(out, { recursive: true });
