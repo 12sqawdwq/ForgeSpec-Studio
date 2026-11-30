@@ -781,6 +781,59 @@
      "thickness": 1
     }
    }
+  },
+  "GB/T 292": {
+   "title": "Single-row angular contact ball bearing",
+   "family": "angular_contact_bearing",
+   "kind": "bearing",
+   "aliases": [
+    "ISO 15 angular contact"
+   ],
+   "keywords": [
+    "bearing",
+    "angular contact",
+    "轴承",
+    "角接触球轴承",
+    "70000C",
+    "70000AC"
+   ],
+   "default_attributes": {
+    "seal": "open"
+   },
+   "library": {
+    "standard": "GB/T 292",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "B"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 301": {
+   "title": "Single-direction thrust ball bearing",
+   "family": "thrust_ball_bearing",
+   "kind": "bearing",
+   "aliases": [
+    "ISO 104"
+   ],
+   "keywords": [
+    "bearing",
+    "thrust",
+    "轴承",
+    "推力球轴承",
+    "51000"
+   ],
+   "default_attributes": {},
+   "library": {
+    "standard": "GB/T 301",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "T"
+    }
+   },
+   "sizes": {}
   }
  }
 }

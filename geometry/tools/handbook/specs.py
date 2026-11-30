@@ -23,39 +23,54 @@ def bearing_bore(designation: str) -> float | None:
     return float(designation[-1])
 
 
-def deep_groove_ball(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
-    rows: list[dict] = []
-    issues: list[str] = []
-    names = ["d", "D", "B", "Cr_kN", "C0r_kN", "n_grease_rpm", "n_oil_rpm", "mass_kg", "designation", "d2", "D2", "r_min", "da_min", "Da_max", "ra_max", "Dw", "Z"]
-    for page in spec["pages"]:
-        cols = columns(pdf_dir, spec["vol"], page)
-        n = len(cols[8])
-        page_bores = {num(v) for v in cols[0]}
-        for i in range(n):
-            r: dict = {}
-            for j, name in enumerate(names):
-                if j == 0:
-                    continue
-                v = cols[j][i] if len(cols[j]) == n else None
-                r[name] = v if name == "designation" else (num(v) if v is not None else None)
-            r["d"] = bearing_bore(r["designation"])
-            problems = []
-            if r["d"] is None or r["d"] not in page_bores:
-                problems.append(f"bore {r['d']} not in the page's d column")
-            if not (r["d"] and r["D"] and r["B"] and r["d"] < r["D"] and r["B"] < r["D"]):
-                problems.append("d < D and B < D do not hold")
-            if r["da_min"] and r["Da_max"] and not (r["d"] <= r["da_min"] < r["Da_max"] <= r["D"]):
-                problems.append("mounting diameters outside d..D")
-            if problems:
-                r["status"] = "unverified"
-                issues.append(f"p{page} {r['designation']}: " + "; ".join(problems))
-            rows.append({k: r[k] for k in ["designation", *[x for x in names if x != "designation"]]} | ({"status": r["status"]} if "status" in r else {}))
-    seen: set[str] = set()
-    for r in rows:
-        if r["designation"] in seen:
-            issues.append(f"duplicate designation {r['designation']}")
-        seen.add(r["designation"])
-    return rows, issues
+def bearing_table(names: list[str], width: str = "B"):
+    """Extractor for a rolling bearing table printed like GB/T 276: per page, each data row stacks
+    one value per bearing in every column except d, which lists each bore once. The bore comes from
+    the designation (suffixes such as C, AC, B dropped) and must be one of the page's d values."""
+    code_at = names.index("designation")
+
+    def extract(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+        rows: list[dict] = []
+        issues: list[str] = []
+        for page in spec["pages"]:
+            for cols in grid(pdf_dir, spec["vol"], page):
+                if len(cols) != len(names) or not cols[0] or num(cols[0][0]) is None or not cols[code_at]:
+                    continue  # header row (its d cell reads "d") or a row of another table
+                n = len(cols[code_at])
+                page_bores = {num(v) for v in cols[0]}
+                for i in range(n):
+                    r: dict = {}
+                    for j, name in enumerate(names):
+                        if j == 0:
+                            continue
+                        v = cols[j][i] if len(cols[j]) == n else None
+                        r[name] = v if name == "designation" else (num(v) if v is not None else None)
+                    r["d"] = bearing_bore(re.sub(r"[A-Z]+$", "", r["designation"]))
+                    problems = []
+                    if r["d"] is None or r["d"] not in page_bores:
+                        problems.append(f"bore {r['d']} not in the page's d column")
+                    if not (r["d"] and r["D"] and r[width] and r["d"] < r["D"] and r[width] < r["D"]):
+                        problems.append(f"d < D and {width} < D do not hold")
+                    # radial bearings only: a thrust bearing's shaft washer sits outside its housing washer
+                    if width == "B" and r.get("da_min") and r.get("Da_max") and not (r["d"] <= r["da_min"] < r["Da_max"] <= r["D"]):
+                        problems.append("mounting diameters outside d..D")
+                    if problems:
+                        r["status"] = "unverified"
+                        issues.append(f"p{page} {r['designation']}: " + "; ".join(problems))
+                    rows.append({k: r[k] for k in ["designation", *[x for x in names if x != "designation"]]}
+                                | ({"status": r["status"]} if "status" in r else {}))
+        seen: set[str] = set()
+        for r in rows:
+            if r["designation"] in seen:
+                issues.append(f"duplicate designation {r['designation']}")
+            seen.add(r["designation"])
+        return rows, issues
+
+    return extract
+
+
+deep_groove_ball = bearing_table(["d", "D", "B", "Cr_kN", "C0r_kN", "n_grease_rpm", "n_oil_rpm", "mass_kg", "designation",
+                                  "d2", "D2", "r_min", "da_min", "Da_max", "ra_max", "Dw", "Z"])
 
 
 def _range(text: str) -> tuple[float | None, float | None]:
@@ -277,5 +292,43 @@ SPECS += [
         "family": "gear", "key": "designation", "vol": 3, "pages": [960], "table": "模数（摘自 GB/T 1357—2008）",
         "columns": {"module": "normal module m, mm", "series": "I preferred, II second choice", "avoid": "bracketed in the standard: avoid"},
         "extract": gear_modules,
+    },
+]
+
+_BEARING_COLUMNS = {
+    "designation": "bearing code", "d": "bore, mm", "D": "outside diameter, mm",
+    "n_grease_rpm": "limiting speed with grease, r/min", "n_oil_rpm": "limiting speed with oil, r/min", "mass_kg": "mass, kg",
+    "r_min": "chamfer, mm", "da_min": "shaft shoulder diameter min, mm", "Da_max": "housing shoulder diameter max, mm",
+    "ra_max": "fillet radius max, mm",
+}
+
+SPECS += [
+    {
+        "id": "GB/T 292",
+        "description_zh": "单列角接触球轴承（70000C/AC/B 型，接触角 15°/25°/40°）的外形尺寸 d/D/B、基本额定载荷、极限转速、载荷中心距 a、安装尺寸，按轴承代号查。用于主轴、轮毂单元等成对配置的轴承选型和建模。",
+        "description_en": "Single-row angular contact ball bearings (types 70000C/AC/B, contact angles 15/25/40 deg): boundary dimensions d/D/B, load ratings, limiting speeds, load centre distance a and mounting diameters, keyed by bearing code. Used for paired bearing arrangements such as spindles and hub units.",
+        "year": None, "iso": "ISO 15",
+        "title": "Rolling bearings - Angular contact ball bearings - Boundary dimensions", "title_zh": "滚动轴承 角接触球轴承 外形尺寸",
+        "family": "angular_contact_bearing", "key": "designation", "vol": 2, "pages": [1153, 1154, 1155, 1156, 1157],
+        "table": "单列角接触球轴承（摘自 GB/T 292）",
+        "columns": {**_BEARING_COLUMNS, "B": "width, mm", "Cr_kN": "basic dynamic radial load rating, kN",
+                    "C0r_kN": "basic static radial load rating, kN", "d2": "inner ring shoulder diameter, mm",
+                    "D2": "outer ring shoulder diameter, mm", "a": "load centre distance from the face, mm", "r1_min": "front chamfer, mm"},
+        "extract": bearing_table(["d", "D", "B", "Cr_kN", "C0r_kN", "n_grease_rpm", "n_oil_rpm", "mass_kg", "designation",
+                                  "d2", "D2", "a", "r_min", "r1_min", "da_min", "Da_max", "ra_max"]),
+    },
+    {
+        "id": "GB/T 301",
+        "description_zh": "单向推力球轴承（51000 型）的外形尺寸 d/D/T、基本额定轴向载荷、最小载荷常数、极限转速、座圈尺寸和安装尺寸，按轴承代号查。用于承受单向轴向载荷的支承建模。",
+        "description_en": "Single-direction thrust ball bearings (type 51000): boundary dimensions d/D/T, axial load ratings, minimum load constant, limiting speeds, washer dimensions and mounting diameters, keyed by bearing code. Used for supports that take a one-way axial load.",
+        "year": 1995, "iso": "ISO 104",
+        "title": "Rolling bearings - Thrust ball bearings - Boundary dimensions", "title_zh": "滚动轴承 推力球轴承 外形尺寸",
+        "family": "thrust_ball_bearing", "key": "designation", "vol": 2, "pages": [1247, 1248, 1249, 1250],
+        "table": "单向推力球轴承（摘自 GB/T 301—1995）",
+        "columns": {**_BEARING_COLUMNS, "T": "height, mm", "Ca_kN": "basic dynamic axial load rating, kN",
+                    "C0a_kN": "basic static axial load rating, kN", "A": "minimum load constant",
+                    "d1_min": "housing washer bore min, mm", "D1_max": "shaft washer outside diameter max, mm"},
+        "extract": bearing_table(["d", "D", "T", "Ca_kN", "C0a_kN", "A", "n_grease_rpm", "n_oil_rpm", "mass_kg", "designation",
+                                  "d1_min", "D1_max", "r_min", "da_min", "Da_max", "ra_max"], width="T"),
     },
 ]

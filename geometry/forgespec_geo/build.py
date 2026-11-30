@@ -82,7 +82,7 @@ def standard_shape(part: dict[str, Any]):
     mn = (Align.CENTER, Align.CENTER, Align.MIN)
     if std == "ISO 8734":
         return Cylinder(float(v["diameter_mm"]) / 2, float(v["length_mm"]), align=mn)
-    if std in ("ISO 15", "DIN 471"):
+    if std in ("ISO 15", "GB/T 292", "GB/T 301", "DIN 471"):
         h = float(v.get("width_mm") or v.get("thickness_mm"))
         return Cylinder(float(v["outer_diameter_mm"]) / 2, h, align=mn) - Cylinder(float(v["inner_diameter_mm"]) / 2, h, align=mn)
     if std == "DIN 6885":
@@ -105,7 +105,7 @@ def standard_expected_bbox(part: dict[str, Any]) -> tuple[float, float, float]:
         return v["outer_diameter_mm"], v["outer_diameter_mm"], v["thickness_mm"]
     if std == "ISO 8734":
         return v["diameter_mm"], v["diameter_mm"], v["length_mm"]
-    if std == "ISO 15":
+    if std in ("ISO 15", "GB/T 292", "GB/T 301"):
         return v["outer_diameter_mm"], v["outer_diameter_mm"], v["width_mm"]
     if std == "DIN 6885":
         return v["length_mm"], v["width_mm"], v["height_mm"]

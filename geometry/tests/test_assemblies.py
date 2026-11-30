@@ -305,6 +305,21 @@ def test_stack_places_bearings_and_spacer_face_to_face_on_the_shaft():
     assert [c for c in check(out["jobId"]) if c["status"] == "fail"] == []
 
 
+def test_spindle_stack_with_angular_contact_pair_and_thrust_bearing():
+    parts = [custom("shaft", "shaft", diameter_mm=40, length_mm=160), std("ac", "GB/T 292", "7008C"),
+             std("thrust", "GB/T 301", "51208"), custom("sp", "spacer", outer_diameter_mm=50, inner_diameter_mm=40.5, length_mm=20)]
+    d = design(parts, [("shaft", "shaft", 1), ("b1", "ac", 1), ("sp", "sp", 1), ("b2", "ac", 1), ("t", "thrust", 1)], [])
+    d["assembly"]["stacks"] = [{"id": "s", "base": {"instanceId": "shaft", "interface": "axis"}, "items": ["b1", "sp", "b2", "t"], "offset": 20}]
+    r = analyze(d)
+    assert r["errors"] == [], r["errors"]
+    assert param(r, "ac", "outer_diameter_mm")["value"] == 68 and param(r, "thrust", "width_mm")["value"] == 19
+    out = build(d)
+    assert out["ok"] and out["notes"] == [], out
+    z = {k: v[2] for k, v in _node_positions(out).items()}
+    assert z["sp"] - z["b1"] == pytest.approx(15) and z["t"] - z["b2"] == pytest.approx(15)  # 7008C width
+    assert [c for c in check(out["jobId"]) if c["status"] == "fail"] == []
+
+
 def test_sweep_moves_pistons_by_slider_crank_and_catches_a_small_crankcase():
     from forgespec_geo.build import load_job
     from forgespec_geo.kinematics import _slider_crank, place
