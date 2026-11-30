@@ -357,13 +357,18 @@ def _fill_positions(ctx: Ctx) -> None:
         except (KeyError, TypeError, ValueError, ZeroDivisionError):
             return 0
 
+    sharing: dict[tuple[str, str], set[str]] = {}  # target interface -> instances mated to it
+    for m in ctx.design.assembly.mates:
+        for target, free in ((m.a, m.b), (m.b, m.a)):
+            sharing.setdefault((target.instanceId, target.interface), set()).add(free.instanceId)
     for m in ctx.design.assembly.mates:
         if m.type == "fastened":
             continue
         na, nb = frames(m.a.instanceId, m.a.interface), frames(m.b.instanceId, m.b.interface)
         for target, free, n in ((m.a, m.b, na), (m.b, m.a, nb)):
             other = nb if target is m.a else na
-            if n > 1 and other == 1:
+            # several instances on one interface (intake and exhaust camshafts) share its positions
+            if n > 1 and other == 1 and len(sharing[(target.instanceId, target.interface)]) == 1:
                 need = n * ctx.inst_qty[target.instanceId]
                 if ctx.inst_qty[free.instanceId] < need:
                     ctx.warnings.append(f"instance '{free.instanceId}': qty {ctx.inst_qty[free.instanceId]} raised to {need}, one per position of {target.instanceId}.{target.interface}")

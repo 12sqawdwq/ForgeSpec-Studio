@@ -155,10 +155,18 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
     root = next((i for i in instances if parts[i["partId"]]["kind"] == "custom"), instances[0])
     locs[(root["id"], 0)] = Location()
 
+    # A prismatic mate is a sliding joint: its position comes from the rest of the mechanism (a piston
+    # from its rod), so it only locates an instance that no other mate reaches.
+    sliders = [m for m in mates if m["type"] == "prismatic"]
+    locators = [m for m in mates if m["type"] != "prismatic"]
+    used: dict[tuple[str, str], int] = {}  # target interface -> frames taken by instances placed on it
+    active = locators
     progress = True
-    while progress:
+    while progress or active is locators:
+        if not progress:
+            active = locators + sliders  # locators are exhausted: let sliding joints place what is left
         progress = False
-        for mate in mates:
+        for mate in active:
             a, b = mate["a"], mate["b"]
             if a["instanceId"] not in inst or b["instanceId"] not in inst:
                 continue
@@ -189,9 +197,12 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             j = joint_loc(mate, placed_end is a, src_type)
             inv = frame_loc(src).inverse()
             qty = inst[u_iid]["qty"]
+            # a second instance on the same interface (exhaust after intake camshaft) takes the next frames
+            start = used.get((p_iid, placed_end["interface"]), 0)
+            used[(p_iid, placed_end["interface"])] = start + qty
             for k in range(qty):
-                locs[(u_iid, k)] = targets[k % len(targets)] * j * inv
-            if qty > len(targets):
+                locs[(u_iid, k)] = targets[(start + k) % len(targets)] * j * inv
+            if start + qty > len(targets):
                 notes.append(f"{u_iid}: {qty} copies but {p_iid}.{placed_end['interface']} has {len(targets)} frames; copies share frames")
             progress = True
         progress = _place_nuts(design, parts, inst, locs, shapes) or progress

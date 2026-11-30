@@ -405,3 +405,37 @@ def test_deck_height_clears_the_piston_at_top_dead_centre():
     deck["source"] = "default"  # a model guess is derived instead of asked
     r = analyze(d)
     assert gaps(r) == [] and param(r, "block", "deck_height_mm")["value"] == 230
+
+
+def test_a_prismatic_piston_to_bore_mate_does_not_relocate_the_piston():
+    # DeepSeek run: piston.axis prismatic to block.bores put every piston at the deck, inside the head
+    d = load("inline4")
+    flat_z = {k: v[2] for k, v in _node_positions(build(d)).items()}
+    d["assembly"]["mates"].append({"id": "m_slide", "a": {"instanceId": "pistons", "interface": "axis"},
+                                   "b": {"instanceId": "block", "interface": "bores"}, "type": "prismatic"})
+    z = {k: v[2] for k, v in _node_positions(build(d)).items()}
+    assert z == pytest.approx(flat_z)
+    # a slider that nothing else locates still uses its prismatic mate
+    d["assembly"]["mates"] = [m for m in d["assembly"]["mates"] if m["id"] != "m_pistons"]
+    out = build(d)
+    assert out["ok"] and out["notes"] == []
+    assert _node_positions(out)["pistons#1"][2] == pytest.approx(230)  # piston base on the bore frame at the deck
+
+
+def test_intake_and_exhaust_camshafts_take_one_cam_axis_each():
+    # DeepSeek run: two camshaft instances on the head's two cam axes were each raised to qty 2 and stacked
+    d = load("inline4_full")
+    top = next(a for a in d["assemblies"] if a["id"] == "top_end")
+    top["instances"] = [i for i in top["instances"] if i["id"] != "cams"] + [{"id": "cam_in", "partId": "cam", "qty": 1}, {"id": "cam_ex", "partId": "cam", "qty": 1}]
+    top["mates"] = [m for m in top["mates"] if m["id"] != "m_cams"] + [
+        {"id": f"m_{c}", "a": {"instanceId": "head", "interface": "cam_axes"}, "b": {"instanceId": c, "interface": "axis"}, "type": "revolute"} for c in ("cam_in", "cam_ex")]
+    r = analyze(d)
+    assert r["errors"] == [] and gaps(r) == []
+    qty = {i["id"]: i["qty"] for i in next(a for a in r["design"]["assemblies"] if a["id"] == "top_end")["instances"]}
+    assert qty["cam_in"] == 1 and qty["cam_ex"] == 1
+    from forgespec_geo.build import load_job
+
+    job = load_job(build(d)["jobId"])
+    y = {p.node: round(p.loc.position.Y, 3) for p in job.placed if p.node.startswith("top/cam_")}
+    assert y["top/cam_in"] == -y["top/cam_ex"] != 0  # one on each cam axis
+    assert job.notes == []
