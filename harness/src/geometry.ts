@@ -50,11 +50,19 @@ export class GeometryClient {
   analyze(design: unknown) {
     return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design }) });
   }
+  // The service runs one build or check at a time. Queue them here, so a request is only sent when the
+  // service is free and never waits in its queue past fetch's 5-minute response timeout.
+  private heavy: Promise<unknown> = Promise.resolve();
+  private serial<T>(run: () => Promise<T>): Promise<T> {
+    const next = this.heavy.then(run, run);
+    this.heavy = next.catch(() => undefined);
+    return next;
+  }
   build(design: DesignSpec) {
-    return this.call<BuildOut>("/build", { method: "POST", body: JSON.stringify({ design }) }, [409]);
+    return this.serial(() => this.call<BuildOut>("/build", { method: "POST", body: JSON.stringify({ design }) }, [409]));
   }
   check(jobId: string) {
-    return this.call<{ checks: Check[] }>("/check", { method: "POST", body: JSON.stringify({ jobId }) });
+    return this.serial(() => this.call<{ checks: Check[] }>("/check", { method: "POST", body: JSON.stringify({ jobId }) }));
   }
   file(jobId: string, name: string) {
     return fetch(`${this.baseUrl}/jobs/${encodeURIComponent(jobId)}/files/${encodeURIComponent(name)}`);

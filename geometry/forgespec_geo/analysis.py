@@ -163,6 +163,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
                 _standard_part(ctx, part)
         _derive_companion_qty(ctx)
         _derive_bores(ctx)
+        _rod_big_end_fit(ctx)
         _bore_fit_rules(ctx)
         _check_mates(ctx)
         _check_locating(ctx)
@@ -1229,6 +1230,28 @@ def _shaft_diameter(ctx: Ctx, part: PartDef) -> float | None:
     if fam == "motor" and v.get("diameter_mm"):
         return v.get("shaft_diameter_mm") or 0.2 * float(v["diameter_mm"])
     return None
+
+
+def _rod_big_end_fit(ctx: Ctx) -> None:
+    """A rod big end bore at the crank pin's nominal size gets a running clearance; a smaller one is a conflict."""
+    for m in ctx.design.assembly.mates:
+        for end, other in ((m.a, m.b), (m.b, m.a)):
+            rod = ctx.parts.get(ctx.inst_part.get(end.instanceId, ""))
+            crank = ctx.parts.get(ctx.inst_part.get(other.instanceId, ""))
+            if not rod or not crank or ctx.families.get(rod.id) != "connecting_rod" or ctx.families.get(crank.id) != "crankshaft" or end.interface != "big_end":
+                continue
+            pin, bore = ctx.values.get(crank.id, {}).get("pin_diameter_mm"), ctx.values.get(rod.id, {}).get("big_end_diameter_mm")
+            if pin is None or bore is None or float(bore) > float(pin) + 1e-6:
+                continue
+            fit = round(float(pin) + BORE_CLEARANCE_MM, 2)
+            if float(bore) < float(pin) - 1e-6:
+                ctx.gap(rod.id, "big_end_diameter_mm", "conflict", f"{rod.name} 大头孔 Ø{S.fmt(float(bore))} 小于曲轴连杆轴颈 Ø{S.fmt(float(pin))}", True,
+                        (f"{rod.name} 大头孔改为多少？", "大头孔需大于连杆轴颈", [(f"Ø{S.fmt(fit)}", S.fmt(fit), True)]))
+                continue
+            for p in rod.params:
+                if p.name == "big_end_diameter_mm":
+                    p.value, p.source, p.rule = fit, "derived", f"crank pin Ø{S.fmt(float(pin))} (nominal) + {S.fmt(BORE_CLEARANCE_MM)} running clearance"
+            ctx.values[rod.id]["big_end_diameter_mm"] = fit
 
 
 def _derive_bores(ctx: Ctx) -> None:

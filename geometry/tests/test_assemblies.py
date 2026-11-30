@@ -355,6 +355,14 @@ def test_engine_caps_fill_every_saddle_and_holes_take_the_screw_size():
     assert param(r, "cap", "main_cap_bolt_size")["value"] == "M10"
     assert param(r, "pan", "width_mm")["value"] == 210
 
+    # a rod big end stated at the crank pin's nominal size gets a running clearance; a smaller one is asked about
+    rod = next(p for p in d["parts"] if p["id"] == "rod")
+    big = next(p for p in rod["params"] if p["name"] == "big_end_diameter_mm")
+    big["value"] = 45
+    assert param(analyze(d), "rod", "big_end_diameter_mm")["value"] == 45.5
+    big["value"] = 44
+    assert "rod:big_end_diameter_mm:conflict" in gaps(analyze(d))
+
 
 def test_screw_longer_than_its_standard_range_asks_for_a_bigger_size():
     # DeepSeek run: aluminium block -> 2d engagement, M10 head bolts would need > 100 mm, the ISO 4762 M10 maximum
