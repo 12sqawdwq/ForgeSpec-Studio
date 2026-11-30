@@ -45,6 +45,10 @@ jobs:
         working-directory: harness
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # The harness tests start the geometry service from geometry/.venv.
+      - run: uv sync --frozen
+        working-directory: geometry
       - uses: actions/setup-node@v4
         with:
           node-version: 24
