@@ -69,7 +69,7 @@ Open the URL Vite prints and try:
 
 Plain `pnpm dev` runs the workbench against a built-in mock, without the backend.
 
-Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm test:e2e`.
+Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm test:e2e`. GitHub Actions runs them on every push (`.github/workflows/ci.yml`); the handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
 
 ## Status
 
