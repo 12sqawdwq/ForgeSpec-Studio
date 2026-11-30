@@ -73,7 +73,7 @@ Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm
 
 ## Status
 
-This is a prototype. Results from real model runs vary: complex assemblies sometimes finish with a failing interference check, which the workbench reports instead of hiding. Gears, seals, timing pulleys, linear rails and most bearing series are not covered yet.
+This is a prototype. Results from real model runs vary: complex assemblies sometimes finish with a failing interference check, which the workbench reports instead of hiding. Involute gears (spur, helical, internal, rack, worm, bevel) mesh by construction; seals, timing pulleys, linear rails and most bearing series are not covered yet.
 
 ## Legacy prototype
 
