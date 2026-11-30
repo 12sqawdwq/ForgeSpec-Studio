@@ -16,7 +16,8 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
-from .engine import BOLT_SIZE_PARAMS, INHERIT, LAYOUT_CLONES, TAPPED_DEPTH_PARAMS, THREAD_PARTNERS
+from .engine import BOLT_SIZE_PARAMS, INHERIT, LAYOUT_AXES, LAYOUT_CLONES, TAPPED_DEPTH_PARAMS, THREAD_PARTNERS
+from .engine import crank_flange_inner_face
 from .engine import layout as engine_layout
 from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
 from .flatten import flatten, is_hierarchical
@@ -150,6 +151,8 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         ctx.on_axis = flat.on_axis
     _validate_structure(ctx)
     if not ctx.errors:
+        _check_stack_bases(ctx)
+    if not ctx.errors:
         _complete_bolted_joints(ctx)
         _collect_links(ctx)
         _inherit_params(ctx)
@@ -165,11 +168,13 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         for part in ctx.design.parts:
             if part.kind == "standard":
                 _standard_part(ctx, part)
+        _crank_tail_rule(ctx)
         _derive_companion_qty(ctx)
         _derive_bores(ctx)
         _rod_big_end_fit(ctx)
         _bore_fit_rules(ctx)
         _check_mates(ctx)
+        _layout_axis_offsets(ctx)
         _check_locating(ctx)
     ready = not ctx.errors and not any(g.required for g in ctx.gaps)
     extra: dict[str, Any] = {}
@@ -185,6 +190,19 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         "warnings": ctx.warnings,
         "ready": ready,
     }
+
+
+# parts whose axis carries a stack: shafts (spacer = hollow spool shaft) and casings for casing segments
+STACK_BASE_FAMILIES = {"shaft", "spacer", "motor", "casing"}
+
+
+def _check_stack_bases(ctx: Ctx) -> None:
+    """A stack runs along a shaft: its items get bores from it and sit in axial order along it."""
+    for base in sorted(set(ctx.on_axis.values())):
+        fam = ctx.families.get(ctx.inst_part.get(base, ""))
+        if fam not in STACK_BASE_FAMILIES:
+            ctx.errors.append(f"a stack runs along '{base}' ({fam or 'unknown family'}), which is not a shaft or casing: make the shaft the stack base "
+                              "(a hollow spool shaft for an outer spool), in the same assembly as the stack, and list every rotor on it as items in axial order")
 
 
 def _fmt_validation(exc: ValidationError) -> str:
@@ -406,6 +424,42 @@ def _deck_rule(ctx: Ctx) -> None:
     ctx.gap(block.id, "deck_height_mm", "conflict",
             f"活塞在上止点时顶面高 {S.fmt(round(top, 1))} mm，超出缸体高度 {S.fmt(deck)} mm，会顶到缸盖", True,
             ("缸体高度改为多少？", rule, [(f"{S.fmt(rec)} mm", S.fmt(rec), True)]))
+
+
+FLANGE_CLEARANCE_MM = 2.0
+
+
+def _crank_tail_rule(ctx: Ctx) -> None:
+    """The crank's rear flange must sit outside the block and pan end walls. A tail length the model
+    guessed is derived; a stated one is a conflict. Runs after the flange thickness is final."""
+    blocks = [p for p in ctx.design.parts if ctx.families.get(p.id) == "engine_block"]
+    cranks = [p for p in ctx.design.parts if ctx.families.get(p.id) == "crankshaft"]
+    if len(blocks) != 1 or len(cranks) != 1:
+        return
+    crank = cranks[0]
+    v = ctx.values.get(crank.id, {})
+    try:
+        end = engine_layout(ctx.values.get(blocks[0].id, {})).length / 2
+        face = crank_flange_inner_face(v)
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return
+    short = end + FLANGE_CLEARANCE_MM - face
+    if short <= 1e-6:
+        return
+    spacing = float(v["cylinder_spacing_mm"])
+    tail = face - float(v["cylinders"]) * spacing / 2 + float(v.get("flange_thickness_mm") or 0.12 * spacing)
+    rec = S.round_up(tail + short, 1)
+    param = next((p for p in crank.params if p.name == "tail_length_mm"), None)
+    rule = f"rear flange inner face {S.fmt(FLANGE_CLEARANCE_MM)} mm outside the block end wall at {S.fmt(round(end, 2))}"
+    if param is None or param.source in ("default", "derived", "missing"):
+        crank.params = [p for p in crank.params if p.name != "tail_length_mm"] + [
+            Param(name="tail_length_mm", label="tail_length_mm", value=rec, source="derived", rule=rule)]
+        ctx.values[crank.id]["tail_length_mm"] = rec
+        ctx.warnings.append(f"part '{crank.id}': tail_length_mm set to {S.fmt(rec)} so the rear flange clears the block and pan end walls")
+        return
+    ctx.gap(crank.id, "tail_length_mm", "conflict",
+            f"{crank.name} 后端轴伸 {S.fmt(float(param.value))} mm 太短，飞轮法兰会伸进缸体/油底壳端墙", True,
+            (f"{crank.name} 后端轴伸改为多少？", rule, [(f"{S.fmt(rec)} mm", S.fmt(rec), True)]))
 
 
 def _fill_positions(ctx: Ctx) -> None:
@@ -999,6 +1053,8 @@ def _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clam
     """Validate a stated length or pick the preferred length >= need; record clamp and minimum length."""
     pb.put("clamp_length_mm", "夹紧长度", clamp, "derived", rule=f"clamped parts from {ctx.parts[clamp_link.hole_part].name} down, minus counterbore depth")
     pb.put("min_length_mm", "最小螺钉长度", round(need, 3), "derived", rule=rule)
+    if user_len is not None and len_source == "default" and "length_mm" not in pb.user:
+        user_len = None  # the length in a designation the model picked is a guess: derive it from the joint
     if user_len is not None:
         _put_user_length(ctx, part, std, size, user_len, lengths, pb, len_source)
         if user_len < clamp:
@@ -1066,6 +1122,19 @@ def hole_frames_safe(fam: str | None, values: dict[str, Any]) -> dict[str, list]
 
 def _inst_qty_of_part(ctx: Ctx, part_id: str) -> int:
     return sum(q for iid, q in ctx.inst_qty.items() if ctx.inst_part[iid] == part_id) or 1
+
+
+def _layout_axis_offsets(ctx: Ctx) -> None:
+    """Parts on an axis the engine layout places (engine.LAYOUT_AXES) take no offset along it."""
+    for m in ctx.design.assembly.mates:
+        if not m.offset:
+            continue
+        for end in (m.a, m.b):
+            pid = ctx.inst_part.get(end.instanceId, "")
+            if (ctx.families.get(pid), end.interface) in LAYOUT_AXES:
+                ctx.warnings.append(f"mate '{m.id}': offset {S.fmt(float(m.offset))} dropped, {pid}.{end.interface} positions come from the engine layout")
+                m.offset = 0
+                break
 
 
 def _check_mates(ctx: Ctx) -> None:

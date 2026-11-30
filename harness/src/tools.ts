@@ -171,9 +171,20 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
   const setParams: AgentTool<any> = {
     name: "set_params",
     label: "Set params",
-    description: "Set user-stated params on parts (source becomes user). Standard-part dimensions cannot be set; use the designation or length_mm.",
+    description: "Set user-stated params on parts (source becomes user). Standard-part dimensions cannot be set; screw and bolt lengths are derived from the joint, change the size instead.",
     parameters: obj({ changes: { type: "array", items: obj({ partId: str(), name: str(), value: scalar }, ["partId", "name", "value"]) } }, ["changes"]),
     execute: async (_id, p: any) => {
+      const parts = new Map((s.state.design?.parts ?? []).map((x) => [x.id, x]));
+      const derived = (p.changes ?? []).filter((c: any) => {
+        const part = parts.get(c.partId);
+        return c.name === "length_mm" && part?.kind === "standard" && /screw|bolt/.test(part.family ?? "");
+      });
+      if (derived.length)
+        return result(
+          `length_mm of ${derived.map((c: any) => c.partId).join(", ")} is derived from the clamped parts and thread engagement (see min_length_mm); do not set it. When no standard length fits, analyze_gaps raises a size question: answer it with a bigger size.`,
+          undefined,
+          { isError: true },
+        );
       const errors = s.writeParams(p.changes ?? []);
       if (errors.length) return result(errors.join("; "), undefined, { isError: true });
       const a = await s.reanalyze();

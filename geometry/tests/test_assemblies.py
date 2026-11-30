@@ -390,11 +390,40 @@ def test_oil_pan_clears_end_caps_with_a_thin_end_wall():
     assert [c["message"] for c in check(out["jobId"]) if c["status"] == "fail"] == []
 
 
+def test_a_screw_length_the_model_guessed_is_derived_from_the_joint():
+    # DeepSeek run: a model-picked "M8x20" kept raising length conflicts while the model tried lengths
+    d = load("inline4_full")
+    derived = next(p for p in analyze(d)["design"]["parts"] if p["id"] == "cap_bolt")["standard"]["designation"]
+    bolt = next(p for p in d["parts"] if p["id"] == "cap_bolt")
+    bolt["standard"]["designation"] = "M8x20"
+    bolt["params"] = [{"name": "size", "value": "M8x20", "source": "default"}]
+    r = analyze(d)
+    assert gaps(r) == [] and next(p for p in r["design"]["parts"] if p["id"] == "cap_bolt")["standard"]["designation"] == derived != "M8x20"
+    bolt["params"] = []  # a length the user stated is still checked
+    assert "cap_bolt:length_mm:conflict" in gaps(analyze(d))
+
+
+def test_camshafts_ignore_a_model_offset_along_the_cam_axes():
+    # DeepSeek run: offset 45 on the exhaust camshaft's mate pushed it through the valve cover end wall
+    d = load("inline4_full")
+    next(m for a in d["assemblies"] for m in a["mates"] if m["id"] == "m_cams")["offset"] = 45
+    r = analyze(d)
+    assert any("m_cams" in w and "offset 45 dropped" in w for w in r["warnings"])
+    out = build(r["design"])
+    assert out["ok"], out
+    assert [c["message"] for c in check(out["jobId"]) if c["status"] == "fail"] == []
+
+
 def test_a_thick_crank_flange_grows_away_from_the_pan_end_wall():
     # DeepSeek run: a 29 mm flange (raised for M10 flywheel bolts) reached into the pan's rear end wall
     d = load("inline4_full")
-    next(p for p in d["parts"] if p["id"] == "crank")["params"].append({"name": "flange_thickness_mm", "value": 29, "source": "user"})
-    out = build(analyze(d)["design"])
+    # DeepSeek run: a guessed 40 mm tail did the same with a 27 mm flange
+    next(p for p in d["parts"] if p["id"] == "crank")["params"] += [{"name": "flange_thickness_mm", "value": 29, "source": "user"},
+                                                                   {"name": "tail_length_mm", "value": 40, "source": "default"}]
+    r = analyze(d)
+    # the flange's inner face (180 + tail - 29) must clear the block end wall at 207 by 2 mm
+    assert gaps(r) == [] and param(r, "crank", "tail_length_mm")["value"] == 58
+    out = build(r["design"])
     assert out["ok"], out
     assert [c["message"] for c in check(out["jobId"]) if c["status"] == "fail"] == []
 
@@ -535,6 +564,17 @@ def test_engine_rules_from_round_six_runs():
     flange = param(r, "crank", "flange_thickness_mm")
     bolt = param(r, "fw_bolt", "length_mm")["value"] - param(r, "fw_bolt", "clamp_length_mm")["value"]
     assert flange["source"] == "derived" and flange["value"] >= bolt
+
+
+def test_a_stack_along_a_rotor_instead_of_a_shaft_is_a_structural_error():
+    # DeepSeek run: the LP stack ran along the fan's axis, so the stages overlapped the fan and the shaft
+    parts = [custom("shaft", "shaft", diameter_mm=20, length_mm=200),
+             custom("fan", "blade_disk", hub_diameter_mm=40, tip_diameter_mm=120, blade_count=12, axial_width_mm=30),
+             custom("a", "spacer", outer_diameter_mm=30, inner_diameter_mm=21, length_mm=10)]
+    d = design(parts, [("shaft", "shaft", 1), ("fan", "fan", 1), ("a", "a", 1)], [])
+    d["assembly"]["mates"] = [{"id": "m", "a": {"instanceId": "shaft", "interface": "axis"}, "b": {"instanceId": "fan", "interface": "axis"}, "type": "coaxial"}]
+    d["assembly"]["stacks"] = [{"id": "s", "base": {"instanceId": "fan", "interface": "axis"}, "items": ["a"]}]
+    assert any("'fan' (blade_disk), which is not a shaft or casing" in e for e in analyze(d)["errors"])
 
 
 def test_two_stacks_on_one_axis_are_a_structural_error():

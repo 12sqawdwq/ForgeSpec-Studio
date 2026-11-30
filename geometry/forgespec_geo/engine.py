@@ -206,6 +206,12 @@ def _crank(v: Values):
     return n, spacing, throw, phases, main_r, nose, tail, flange_d, flange_t
 
 
+def crank_flange_inner_face(v: Values) -> float:
+    """Axial position of the rear flange's inner face, from the crank centre."""
+    n, spacing, *_, tail, _, flange_t = _crank(v)
+    return n * spacing / 2 + tail - flange_t
+
+
 def crank_flange_bolts(v: Values) -> tuple[str, int, float]:
     *_, main_r, _, _, flange_d, _ = _crank(v)
     return v.get("flywheel_bolt_size") or bolt_for(0.3 * main_r), int(v.get("flywheel_bolt_count") or 6), 0.62 * flange_d
@@ -590,6 +596,10 @@ def _bulkhead_width(s: Values) -> float:
 
 # Tapped holes whose depth is a free param (the crank flange); other tapped holes are sized from d.
 TAPPED_DEPTH_PARAMS: dict[tuple[str, str], str] = {("crankshaft", "flywheel_holes"): "flange_thickness_mm"}
+
+# Axes whose positions the engine layout fixes (cam and crank axes): a part mated onto one sits where
+# the layout puts it, so a model offset along the axis would only push it through an end wall.
+LAYOUT_AXES = {("cylinder_head", "cam_axes"), ("engine_block", "crank_axis")}
 
 # Families that copy the layout of the part they bolt onto: a stated value that differs is a conflict.
 LAYOUT_CLONES = {"cylinder_head", "valve_cover", "main_bearing_cap", "oil_pan"}
