@@ -1,0 +1,84 @@
+// Summarizes eval/run.mjs output: per-scenario pass rate, tool calls, and failure modes.
+// Usage: node eval/summarize.mjs eval/results/a.json [eval/results/b.json ...]   (Markdown to stdout)
+import { readFileSync } from "node:fs";
+
+const files = process.argv.slice(2);
+if (!files.length) throw new Error("usage: node eval/summarize.mjs <results.json>...");
+const rows = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")));
+
+/** Failure modes of one session: its outcome plus one tag per kind of failing check or rejection. */
+export function modes(r) {
+  const out = new Set();
+  if (r.outcome !== "pass") out.add(`outcome:${r.outcome}`);
+  if (r.outcome === "error") out.add(errorMode(r.error ?? ""));
+  for (const c of r.failing ?? []) out.add(`check:${checkKind(c.id)}`);
+  for (const t of r.rejected ?? []) out.add(`rejected:${rejectMode(t)}`);
+  if (r.budgetExhausted) out.add("tool_budget_exhausted");
+  return [...out];
+}
+
+function checkKind(id) {
+  if (id.startsWith("kinematics:")) return "kinematics";
+  if (id.startsWith("vision:")) return "vision";
+  const tail = id.split(":").at(-1);
+  return ["interference", "bom", "brep", "bbox", "fit", "length", "count", "through_bolt"].includes(tail) ? tail : "other";
+}
+
+function errorMode(e) {
+  if (/不在设计范围/.test(e)) return "error:out_of_scope";
+  if (/装配结构有错误/.test(e)) return "error:unfixed_structure";
+  if (/geometry service error/.test(e)) return "error:geometry_service";
+  if (/build refused|refused/.test(e)) return "error:build_refused";
+  return "error:other";
+}
+
+function rejectMode(t) {
+  if (/custom family .* is not supported/.test(t)) return "unsupported_family";
+  if (/standard .* is not in the table/.test(t)) return "unsupported_standard";
+  if (/not located|no mate chain/.test(t)) return "unlocated_instances";
+  if (/has no instance|unknown instance|unknown part|references unknown/.test(t)) return "dangling_reference";
+  if (/no port|port '/.test(t)) return "subassembly_port";
+  if (/stack/.test(t)) return "stack";
+  if (/interface/.test(t)) return "unknown_interface";
+  if (/fastened mate .* needs exactly one standard fastener/.test(t)) return "fastened_without_fastener";
+  if (/length_mm .* is derived/.test(t)) return "set_derived_length";
+  if (/gap ids|unknown gap/.test(t)) return "ask_unknown_gap";
+  if (/questions|options/.test(t)) return "ask_malformed";
+  if (/needs name, parts/.test(t)) return "decompose_malformed";
+  if (/structural errors/.test(t)) return "structure_after_edit";
+  if (/budget/.test(t)) return "tool_budget";
+  return "other";
+}
+
+const byScenario = new Map();
+for (const r of rows) byScenario.set(r.id, [...(byScenario.get(r.id) ?? []), r]);
+const median = (xs) => {
+  const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+  return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN;
+};
+
+const lines = ["| scenario | style | pass | outcomes | tool calls (median, max) | clarify rounds | minutes (median) |", "|---|---|---|---|---|---|---|"];
+for (const [id, rs] of [...byScenario].sort()) {
+  const pass = rs.filter((r) => r.pass).length;
+  const outcomes = Object.entries(rs.reduce((m, r) => ({ ...m, [r.outcome]: (m[r.outcome] ?? 0) + 1 }), {})).map(([k, v]) => `${k}×${v}`).join(", ");
+  const tc = rs.map((r) => r.toolCalls ?? NaN);
+  lines.push(`| ${id} | ${rs[0].style ?? ""} | ${pass}/${rs.length} | ${outcomes} | ${median(tc)}, ${Math.max(...tc.filter(Number.isFinite))} | ${median(rs.map((r) => r.clarifyRounds))} | ${(median(rs.map((r) => r.ms)) / 60000).toFixed(1)} |`);
+}
+const total = rows.filter((r) => r.pass).length;
+lines.push("", `**Total: ${total}/${rows.length} sessions pass (${((100 * total) / rows.length).toFixed(0)}%); scenarios with at least one pass: ${[...byScenario.values()].filter((rs) => rs.some((r) => r.pass)).length}/${byScenario.size}.**`);
+
+const modeCount = new Map();
+for (const r of rows) for (const m of modes(r)) modeCount.set(m, [...(modeCount.get(m) ?? []), `${r.id}#${r.run}`]);
+lines.push("", "| failure mode | sessions | where |", "|---|---|---|");
+for (const [m, where] of [...modeCount].sort((a, b) => b[1].length - a[1].length)) lines.push(`| ${m} | ${where.length} | ${where.join(" ")} |`);
+
+lines.push("", "Failing checks and errors per session:", "");
+for (const r of rows.filter((x) => !x.pass)) {
+  const detail = [
+    r.error ? `error: ${r.error.slice(0, 300)}` : "",
+    ...(r.failing ?? []).map((c) => `${c.id}: ${c.message.slice(0, 220)}`),
+    ...(r.openRequired ?? []).map((g) => `open gap ${g.slice(0, 200)}`),
+  ].filter(Boolean);
+  lines.push(`- ${r.id}#${r.run} (${r.outcome}, ${r.toolCalls} tool calls): ${detail.join(" | ") || "-"}`);
+}
+console.log(lines.join("\n"));
