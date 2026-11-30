@@ -1,0 +1,52 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-1-25「弯管局部阻力系数」的原样数据（第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-1-25 \"弯管局部阻力系数\" as printed (第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 46 页表 21-1-25，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 46, table 21-1-25, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-1-25",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "弯管局部阻力系数",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   46
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第1章  基础标准及液压流体力学常用公式",
+  "section": "3.4 雷诺数、流态、压力损失公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 46, "tables": [
+   {"header_rows": 0, "rows": [
+     [["25"], [], ["弯管的局部阻力系数"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["弯 管 型 式"], [], [], [], [], ["局 部 阻 力 系 数 ζ"], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["α"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["/(°)"], ["10"], ["20"], ["30"], [], ["40"], [], ["50"], ["60"], [], ["70"], ["80"], [], ["90"]],
+     [[], ["折管"], ["ζ"], ["0.04"], ["0.1"], ["0.17"], [], ["0.27"], [], ["0.4"], ["0.55"], [], ["0.7"], ["0.9"], [], ["1.12"]],
+     [[], [], [], [], [], [], [], ["α", "ζ =ζ′", "90°"], [], [], [], [], [], [], [], []],
+     [[], [], ["d /(2R)", "0"], [], ["0.1"], [], [], ["0.2"], [], ["0.3"], [], [], ["0.4"], [], [], ["0.5"]],
+     [[], [], ["ζ′"], [], ["0.13"], [], [], ["0.14"], [], ["0.16"], [], [], ["0.21"], [], [], ["0.29"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["25", null, "弯管的局部阻力系数", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["弯 管 型 式", null, null, null, null, "局 部 阻 力 系 数 ζ", null, null, null, null, null, null, null, null, null, null],
+      [null, null, "α", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "/(°)", "10", "20", "30", null, "40", null, "50", "60", null, "70", "80", null, "90"],
+      [null, "折管", "ζ", "0.04", "0.1", "0.17", null, "0.27", null, "0.4", "0.55", null, "0.7", "0.9", null, "1.12"],
+      [null, null, null, null, null, null, null, "α", null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, "ζ =ζ′", null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, "90°", null, null, null, null, null, null, null, null],
+      [null, null, "d /(2R)", null, "0.1", null, null, "0.2", null, "0.3", null, null, "0.4", null, null, "0.5"],
+      [null, null, "0", null, "0.1", null, null, "0.2", null, "0.3", null, null, "0.4", null, null, "0.5"],
+      [null, null, "ζ′", null, "0.13", null, null, "0.14", null, "0.16", null, null, "0.21", null, null, "0.29"]],
+     "unaligned": [
+      ]}}]}]
+}

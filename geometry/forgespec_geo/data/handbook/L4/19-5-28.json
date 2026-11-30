@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-28「6.1.1 冲击现象及冲击传递系数」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-28 \"6.1.1 冲击现象及冲击传递系数\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1003 页表 19-5-28，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1003, table 19-5-28, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-28",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.1.1 冲击现象及冲击传递系数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1003
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": "6.1 设计思想"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1003, "text": ["起吊重物", "汽车制动", "锤头下落", "包装物下落碰撞地面", "2)缓冲问题也就是冲击隔离问题。因此,像隔振问题一样,可将缓冲问题分为主动(积极)缓冲和被动", "(消极)缓冲两类。缓冲系统的力学模型见图19-5-56,在忽略阻尼和非线性影响以及冲击作用时间的条件下,", "可以得到两个数学意义相同的运动方程:", "主动缓冲时", "··+Kx=F(t)", "mx", "Fm  0≤t≤τ", "{", "F(t)=", "{", "0", "t>τ", "Fm∫", "1", "t1", "F(t)dt", "τ =", "0", "式中 Fm———冲击力最大值。", "被动缓冲时", "··+Kδ=-mu  ̈ (t)", "mδ", "ì", "ïï", "u  ̈ m  0≤t≤τ", "u  ̈ (t)=", "í", "{", "ï", "0", "t>τ", "î", "u  ̈ m∫", "1", "t1", "u  ̈ (t)dt,δ =x-u", "τ =", "0", "u  ̈ m———基础加速度脉冲最大值。", "式中", "图19-5-56 缓冲系统力学模型", "评价缓冲器品质的重要指标是冲击传递系数。被缓冲器保护的基础或机械设备所受的最大冲击力为Nm,无", "缓冲器时基础或机械设备所受的最大冲击力为Nm∞,则冲击传递系数:"]}]
+}

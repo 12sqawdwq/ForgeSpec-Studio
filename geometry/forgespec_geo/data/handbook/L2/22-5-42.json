@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-5-42「) =」的原样数据（第22篇  液压控制 / 第5章  电液比例系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-5-42 \") =\" as printed (第22篇  液压控制 / 第5章  电液比例系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1082 页表 22-5-42，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1082, table 22-5-42, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-5-42",
+ "layer": "L2",
+ "tier": "raw",
+ "title": ") =",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1082
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第5章  电液比例系统的设计计算",
+  "section": ") am"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1082, "tables": [
+   {"header_rows": 1, "rows": [
+     [["p /MPa", "p", "油源压力"], ["p", "v", "(恒速)/MPa"], ["p", "v", "(减速)/MPa"], ["Q /L·min-1", "N", "额定流量"], ["变化范围"], ["变化量/%"]],
+     [["5.5"], ["5"], ["9"], ["150"], ["83%~72%"], ["11,阀转换时间长"]],
+     [["10"], ["11"], ["15"], ["150"], ["72%~68%分辨率差"], ["4,时间短"]],
+     [["10"], ["11"], ["15"], ["100"], ["87%~83%分辨率好"], ["4,时间短"]]],
+    "normalized": {"columns": ["p /MPa p 油源压力", "p v (恒速)/MPa", "p v (减速)/MPa", "Q /L·min-1 N 额定流量", "变化范围", "变化量/%"],
+     "rows": [
+      ["5.5", "5", "9", "150", "83%~72%", "11,阀转换时间长"],
+      ["10", "11", "15", "150", "72%~68%分辨率差", "4,时间短"],
+      ["10", "11", "15", "100", "87%~83%分辨率好", "4,时间短"]],
+     "unaligned": [
+      ]}}]}]
+}

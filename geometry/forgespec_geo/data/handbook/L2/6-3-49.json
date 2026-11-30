@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-49「渐开线花键压力角应用」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-49 \"渐开线花键压力角应用\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 285 页表 6-3-49，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 285, table 6-3-49, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-49",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "渐开线花键压力角应用",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   285
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.4 圆柱直齿渐开线花键"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 285, "tables": [
+   {"header_rows": 4, "rows": [
+     [["压 力 角"], ["适 用 范 围"]],
+     [["30°"], ["应用广泛,适用于传递运动、动力,常用于滑动、浮动和固定连接"]],
+     [["37.5°"], ["传递运动、动力,常用于滑动及过渡配合,适用于冷成型工艺"]],
+     [["45°"], ["适用于壁较厚足以防止破裂的零件,常用于过渡和较小间隙配合,适用于冷成型工艺"]]],
+    "normalized": {"columns": ["压 力 角 / 30° / 37.5° / 45°", "适 用 范 围 / 应用广泛,适用于传递运动、动力,常用于滑动、浮动和固定连接 / 传递运动、动力,常用于滑动及过渡配合,适用于冷成型工艺 / 适用于壁较厚足以防止破裂的零件,常用于过渡和较小间隙配合,适用于冷成型工艺"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

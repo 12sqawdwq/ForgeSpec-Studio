@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-45「分度凸轮运动参数符号」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-45 \"分度凸轮运动参数符号\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1774 页表 4-2-45，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1774, table 4-2-45, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-45",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "分度凸轮运动参数符号",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1774
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "4.1 分度凸轮机构的性能及其运动参数"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1774, "tables": [
+   {"header_rows": 6, "rows": [
+     [["名 称"], ["符号"], ["公 式"]],
+     [["无量纲时间"], ["T"], ["t θ t 转盘转动时间,s; t 转盘分度期时间,s;", "T= = f", "t θ θ 凸轮角位移,rad或(°); θ 凸轮分度期转角,rad或(°)", "f f f"]],
+     [["无量纲位移"], ["S"], ["S=φ i 分度凸轮中S恒为正; φ i 转盘角位移,rad或(°);", "φ φ 转盘分度期转位角,rad或(°)", "f f"]],
+     [["无量纲速度"], ["V"], ["V=dS =t fω 2=θ fω 2 分度凸轮中V恒为正; ω 1 凸轮角速度,s-1;", "dT φ φω ω 转盘角速度,s-1", "f f 1 2"]],
+     [["无量纲加速度"], ["A"], ["A=dV =t2 fε 2=θ2 fε 2 A和V同向为正,异向为负; ε 转盘角加速度,s-2", "dT φ φω2 2", "f f 1"]],
+     [["无量纲跃度"], ["J"], ["J=dA =t3 fj 2=θ3 fj 2 J和V同向为正,异向为负; j 转盘角跃度,s-3", "dT φ φω3 2", "f f 1"]]],
+    "normalized": {"columns": ["名 称 / 无量纲时间 / 无量纲位移 / 无量纲速度 / 无量纲加速度 / 无量纲跃度", "符号 / T / S / V / A / J", "公 式 / t θ t 转盘转动时间,s; t 转盘分度期时间,s; T= = f t θ θ 凸轮角位移,rad或(°); θ 凸轮分度期转角,rad或(°) f f f / S=φ i 分度凸轮中S恒为正; φ i 转盘角位移,rad或(°); φ φ 转盘分度期转位角,rad或(°) f f / V=dS =t fω 2=θ fω 2 分度凸轮中V恒为正; ω 1 凸轮角速度,s-1; dT φ φω ω 转盘角速度,s-1 f f 1 2 / A=dV =t2 fε 2=θ2 fε 2 A和V同向为正,异向为负; ε 转盘角加速度,s-2 dT φ φω2 2 f f 1 / J=dA =t3 fj 2=θ3 fj 2 J和V同向为正,异向为负; j 转盘角跃度,s-3 dT φ φω3 2 f f 1"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

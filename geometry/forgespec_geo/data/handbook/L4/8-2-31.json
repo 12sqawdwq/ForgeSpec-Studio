@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-31「旋转轴承安全因数」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-31 \"旋转轴承安全因数\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1069 页表 8-2-31，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1069, table 8-2-31, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-31",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "旋转轴承安全因数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1069
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "3.4 额定静载荷的计算(摘自GB/T4662—2012)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1069, "text": ["旋转轴承安全因数", "S0", "使用要求和载荷性质", "球轴承", "滚子轴承", "对旋转精度及平稳性要求较高,或承", "1.5~2", "2.5~4", "受冲击载荷", "正常使用", "0.5~2", "1~3.5", "对旋转精度及平稳性要求较低,没有", "0.5~2", "1~3", "冲击和振动"]}]
+}

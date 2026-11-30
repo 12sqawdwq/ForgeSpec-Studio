@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-28「使用系数KA」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-28 \"使用系数KA\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1343 页表 15-4-28，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1343, table 15-4-28, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-28",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "使用系数KA",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1343
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "3.5 环面蜗杆传动承载能力计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1343, "tables": [
+   {"header_rows": 2, "rows": [
+     [["每天工作小时数", "/h"], ["载荷性质"], [], [], []],
+     [[], ["均匀"], ["中等冲击"], ["较大冲击"], ["剧烈冲击"]],
+     [["0.5", "1.0", "2.0", "10.0", "24.0"], ["0.6", "0.7", "0.9", "1.0", "1.2"], ["0.8", "0.9", "1.0", "1.2", "1.3"], ["0.9", "1.0", "1.2", "1.3", "1.5"], ["1.1", "1.2", "1.3", "1.5", "1.75"]]],
+    "normalized": {"columns": ["每天工作小时数 /h", "载荷性质 / 均匀", "载荷性质 / 中等冲击", "载荷性质 / 较大冲击", "载荷性质 / 剧烈冲击"],
+     "rows": [
+      ["0.5", "0.6", "0.8", "0.9", "1.1"],
+      ["1.0", "0.7", "0.9", "1.0", "1.2"],
+      ["2.0", "0.9", "1.0", "1.2", "1.3"],
+      ["10.0", "1.0", "1.2", "1.3", "1.5"],
+      ["24.0", "1.2", "1.3", "1.5", "1.75"]],
+     "unaligned": [
+      ]}}]}]
+}

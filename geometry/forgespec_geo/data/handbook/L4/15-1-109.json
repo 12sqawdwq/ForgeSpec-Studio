@@ -1,0 +1,60 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-109「齿间载荷分配系数」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-109 \"齿间载荷分配系数\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1097 页表 15-1-109，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1097, table 15-1-109, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-109",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "齿间载荷分配系数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1097
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "] +"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1097, "tables": [
+   {"header_rows": 1, "rows": [
+     [["K F /b", "A t"], [], ["≥100N/mm"], [], [], [], [], [], [], ["<100N/mm"]],
+     [["精度等级"], [], ["5"], ["6"], ["7"], ["8"], ["9"], ["10"], ["11~12"], ["5级及更低"]],
+     [["硬齿面", "直齿轮"], ["K", "Hα"], ["1.0"], [], ["1.1"], ["1.2"], ["1/Z2≥1.2", "ε"], [], [], []],
+     [[], ["K", "Fα"], [], [], [], [], ["1/Y ≥1.2", "ε"], [], [], []],
+     [["硬齿面", "斜齿轮"], ["K", "Hα"], ["1.0"], ["1.1"], ["1.2"], ["1.4"], ["ε /cos2β b≥1.4", "α"], [], [], []],
+     [[], ["K", "Fα"], [], [], [], [], [], [], [], []],
+     [["非硬齿面", "直齿轮"], ["K", "Hα"], ["1.0"], [], [], ["1.1"], ["1.2"], ["1/Z2≥1.2", "ε"], [], []],
+     [[], ["K", "Fα"], [], [], [], [], [], ["1/Y ≥1.2", "ε"], [], []],
+     [["非硬齿面", "斜齿轮"], ["K", "Hα"], ["1.0"], [], ["1.1"], ["1.2"], ["1.4"], ["ε /cos2β b≥1.4", "α"], [], []],
+     [[], ["K", "Fα"], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["K F /b A t", "", "≥100N/mm", "", "", "", "", "", "", "<100N/mm"],
+     "rows": [
+      ["精度等级", null, "5", "6", "7", "8", "9", "10", "11~12", "5级及更低"],
+      ["硬齿面", "K", "1.0", null, "1.1", "1.2", "1/Z2≥1.2", null, null, null],
+      ["直齿轮", "Hα", "1.0", null, "1.1", "1.2", "ε", null, null, null],
+      [null, "K", null, null, null, null, "1/Y ≥1.2", null, null, null],
+      [null, "Fα", null, null, null, null, "ε", null, null, null],
+      ["硬齿面", "K", "1.0", "1.1", "1.2", "1.4", "ε /cos2β b≥1.4", null, null, null],
+      ["斜齿轮", "Hα", "1.0", "1.1", "1.2", "1.4", "α", null, null, null],
+      [null, "K", null, null, null, null, null, null, null, null],
+      [null, "Fα", null, null, null, null, null, null, null, null],
+      ["非硬齿面", "K", "1.0", null, null, "1.1", "1.2", "1/Z2≥1.2", null, null],
+      ["直齿轮", "Hα", "1.0", null, null, "1.1", "1.2", "ε", null, null],
+      [null, "K", null, null, null, null, null, "1/Y ≥1.2", null, null],
+      [null, "Fα", null, null, null, null, null, "ε", null, null],
+      ["非硬齿面", "K", "1.0", null, "1.1", "1.2", "1.4", "ε /cos2β b≥1.4", null, null],
+      ["斜齿轮", "Hα", "1.0", null, "1.1", "1.2", "1.4", "α", null, null],
+      [null, "K", null, null, null, null, null, null, null, null],
+      [null, "Fα", null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

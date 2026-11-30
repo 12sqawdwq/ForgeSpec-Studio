@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-12-5「地脚螺栓的外露长度」的原样数据（第1篇   一般设计资料 / 第12章  装运要求及设备基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-12-5 \"地脚螺栓的外露长度\" as printed (第1篇   一般设计资料 / 第12章  装运要求及设备基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 779 页表 1-12-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 779, table 1-12-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-12-5",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "地脚螺栓的外露长度",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   779
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第12章  装运要求及设备基础",
+  "section": "2.2 地脚螺栓"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 779, "tables": [
+   {"header_rows": 3, "rows": [
+     [["安装型式"], ["简 图"], ["外露长度"], ["说 明"]],
+     [["一个螺母,一个垫圈"], [], ["L ≈2d,L ≈3d", "3 0"], ["L 及 L 太大或太", "0", "小都会影响设备安装"]],
+     [["两个螺母(一个标准型,一个", "扁螺母),一个垫圈"], [], ["L ≈(1.5~5)P", "2", "式中 L 螺纹长度", "0", "P 螺距", "L 螺栓端部外露长度", "2"], []]],
+    "normalized": {"columns": ["安装型式 / 一个螺母,一个垫圈 / 两个螺母(一个标准型,一个 扁螺母),一个垫圈", "简 图 / 一个螺母,一个垫圈", "外露长度 / L ≈2d,L ≈3d 3 0 / L ≈(1.5~5)P 2 式中 L 螺纹长度 0 P 螺距 L 螺栓端部外露长度 2", "说 明 / L 及 L 太大或太 0 小都会影响设备安装"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

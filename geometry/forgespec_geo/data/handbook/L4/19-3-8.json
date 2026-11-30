@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-3-8「二自由度受迫振动振幅相位」的原样数据（第19篇  机械振动的控制及利用 / 第3章  线性振动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-3-8 \"二自由度受迫振动振幅相位\" as printed (第19篇  机械振动的控制及利用 / 第3章  线性振动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 919 页表 19-3-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 919, table 19-3-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-3-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "二自由度受迫振动振幅相位",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   919
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第3章  线性振动",
+  "section": "6.2 二自由度系统受迫振动的振幅和相位差角计算公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 919, "text": ["模 型 及 简 图", "振   幅", "相 位 差 角", "序号", "a2+b2", "主", "ψ1=arctanbg-ah", "B1=F", "动", "ag+bh", "g2+h2", "二", "ψ2=arctanfg-ef", "1", "e2+f2", "B2=F", "级", "eg+fh", "g2+h2", "隔", "F———激振力幅", "振", "弹", "性", "(a+e)2+(b+f)2", "ψ1=arctan(b+f)g-(a+e)h", "B1=F", "连", "(a+e)g+(b+f)h", "g2+h2", "2", "杆", "c+e", "ψ2=arctanh", "B2=F", "振", "g", "g2+h2", "动", "机", "被", "c2+d2", "ψ1=arctandg-ch", "B1=λU", "cg+dh-θ", "动", "g2+h2", "二", "ψ2=arctanfg-eh", "3", "e2+f2", "eg+fh-θ", "B2=λU", "级", "g2+h2", "隔", "U———振幅", "振", "e2+f2", "ψ1=arctanfg-eh", "动", "B1=F", "g2+h2", "eg+fh", "力", "4", "ψ2=arctandg-ch", "c2+d2", "减", "B2=F", "cg+dh", "g2+h2", "振", "注:a=K1+K2-m2ω2;b=(C1+C2)ω;c=K1-m1ω2;d=C1ω;e=-K1;f=-C1ω;g=(K1-m1ω2)(K2-m2ω2)-(K1m1+C1C2)", "K2", "2+C2", "ω2;h=[(K1-m1ω2)C2-(K2-m2ω2-m1ω2)C1]ω;λ =", "2ω2;θ=arctan(C2ω/K2)。", "7", "机械系统的力学模型", "研究振动问题时,机械总体或机械零部件以及它们的安装基础构成了振动系统。实际振动系统是很复杂的。", "影响振动的因素很多,在处理工程振动问题的过程中,根据研究问题的需要,抓住影响振动的主要因素,忽略影", "响振动的次要因素,使复杂的振动系统得以简化。称简化后的振动系统为实际振动系统的力学模型。本节首先以", "汽车为例来说明力学模型的定性简化原则。通过系统的振动分析,阐明怎样根据研究问题的需要,定量地确定被", "忽略的次要因素对振动的影响。最终提出设计的计算模型。"]}]
+}

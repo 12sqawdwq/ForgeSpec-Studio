@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-30「二级缓冲器设计」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-30 \"二级缓冲器设计\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1009 页表 19-5-30，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1009, table 19-5-30, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-30",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "二级缓冲器设计",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1009
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": "6.3 二级缓冲器的设计"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1009, "text": ["项  目", "基础运动冲击", "外力冲击", "δ1=x1-x2", "δ1=x1-x2", "δ2=x2-μ", "δ2=x2", "μ=m2/m1", "μ=m2/m1", "力学模型及运动方", "S=ω2/ω1", "S=ω2/ω1", "程(暂忽略阻尼)", "ω1=", "ω1=", "K1/m1", "K1/m1", "ω2=", "ω2=", "K2/m2", "K2/m2", "δ  ̈", "1δ1=-δ  ̈", "1+ω2", "m2δ  ̈", "2", "2+K2δ2=K1δ1-m1 ̈u", "δ  ̈", "2+ω2", "2δ2=μω2", "1δ1", "m1δ  ̈", "1+K1δ1=-m1δ  ̈", "2-m1 ̈u", "δ1(0)=δ2(0)=δ2(0)=0", "·", "δ1(0)=δ2(0)=δ", "1(0)=0", "·", "1(0)=u", "m=I/m1", "·", "δ", "·", "I=∫", "2(0)=u", "·", "δ", "τ", "m", "0F(t)dt", "·", "u", "mω1", "I", "x ̈ 1m=", "δ1m=", "m1ω11+μ/(1+S)2", "(S-1)2+μS2", "防冲效应", "m[1+S(1+μ)]", "·", "Iω1", "u", "Nm=", "δ2m=", "(1-S)2+μS2", "ω2(1+S)2+μS2", "(1)给定m1、K1(一级缓冲器设计确定),减小K2时,能使 ̈x1m和Nm下降,提高缓冲能力", "(2)给定m1、K1、K2,增加m2(μ 随着增加)时,使X", "1m和Nm下降。由于μ 增加,则S下降,所以X", "参数设计", "m", "和Nm又上升。其综合效果X", "1m和Nm是下降的,提高了缓冲能力,但第二级弹簧变形量增加", "ζ1=ζ2=0.05", "阻尼比"]}]
+}

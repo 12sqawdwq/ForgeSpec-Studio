@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-78「偶合器调速范围」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-78 \"偶合器调速范围\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 562 页表 7-2-78，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 562, table 7-2-78, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-78",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "偶合器调速范围",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   562
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "4.4 设计原始参数及其分析"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 562, "tables": [
+   {"header_rows": 4, "rows": [
+     [["工作机转矩特性"], ["调 速 范 围"], ["应 用 实 例"]],
+     [["恒转矩"], ["i=0.40~0.97"], ["起重机,运输机,往复泵"]],
+     [["二次抛物线转矩(M ∝n2)", "2 2"], ["i=0.20~0.97"], ["离心风机,压气机,无背压水泵"]],
+     [["减转矩"], ["i=0.6~0.97", "(视管道静压头而异)"], ["定背压锅炉给水泵,输油泵,离心水泵等"]]],
+    "normalized": {"columns": ["工作机转矩特性 / 恒转矩 / 二次抛物线转矩(M ∝n2) 2 2 / 减转矩", "调 速 范 围 / i=0.40~0.97 / i=0.20~0.97 / i=0.6~0.97 (视管道静压头而异)", "应 用 实 例 / 起重机,运输机,往复泵 / 离心风机,压气机,无背压水泵 / 定背压锅炉给水泵,输油泵,离心水泵等"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

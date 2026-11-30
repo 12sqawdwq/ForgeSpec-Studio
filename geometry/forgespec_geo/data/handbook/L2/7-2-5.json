@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-5「圆柱形轴孔配合」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-5 \"圆柱形轴孔配合\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 450 页表 7-2-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 450, table 7-2-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-5",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "圆柱形轴孔配合",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   450
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "3.1 联轴器轴孔和连接型式与尺寸(摘自GB/T3852—2008)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 450, "tables": [
+   {"header_rows": 3, "rows": [
+     [["表7-2-5"], [], ["圆柱形轴孔与轴的配合"], [], []],
+     [["直径d/mm"], [">6~30"], [], [">30~50"], [">50"]],
+     [["配合代号"], ["H7/j6"], [], ["H7/k6"], ["H7/m6"]]],
+    "normalized": {"columns": ["表7-2-5 / 直径d/mm / 配合代号", "表7-2-5 / >6~30 / H7/j6", "圆柱形轴孔与轴的配合 / >6~30", "圆柱形轴孔与轴的配合 / >30~50 / H7/k6", "圆柱形轴孔与轴的配合 / >50 / H7/m6"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

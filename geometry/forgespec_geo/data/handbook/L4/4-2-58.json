@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-58「4.3.5 圆柱分度凸轮轮廓曲面展开为平面矩形时的设计计算」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-58 \"4.3.5 圆柱分度凸轮轮廓曲面展开为平面矩形时的设计计算\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1791–1792 页表 4-2-58，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1791–1792, table 4-2-58, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-58",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "4.3.5 圆柱分度凸轮轮廓曲面展开为平面矩形时的设计计算",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1791,
+   1792
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": ") -tanφ"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1791, "text": ["圆柱分度凸轮轮廓曲面展开为平面矩形时的设计计算", "项  目", "计 算 公 式 与 说 明", "长度=Rp1θf,宽度=l", "凸轮分度期的矩形", "式中 Rp1", "凸轮节圆半径;θf", "凸轮分度期转角;l", "凸轮宽度", "φ=φ0-pφi", "旋向系数,右旋p=-1;φi", "式中 p", "转盘分度期角位移;φ0", "滚子起", "转盘角位置φ", "始位置角", "No.1", "No.2", "No.3", "滚子代号", "-pφz/2", "pφz/2", "pφz/2", "φ0", "由矢量多边形OO2M′M得极坐标方程式", "msinη", "R20=(m2+Rp1", "2θ2+2mRp1θ cosη)1/2,Φ20=arctan", "(", ")", "mcosη+Rp1θ", "直角坐标方程式", "与No.2滚子啮合的凸轮理论廓线方程式", "x20=R20cosΦ20,y20=R20sinΦ20", "sinφ+sin(φf/2)", "m=", "p2[1-cos(φ+φf/2)] η=arctan", "2R2", "[", "]", "cosφ-cos(φf/2)", "式中 θ", "凸轮角位移;φf", "转盘分度期转位角;Rp2", "转盘节圆半径", "ω2cosφ/ω1", "γ=arctan", "凸轮理论廓线的切线倾角γ", "[", "]", "(Rp1/Rp2)-(ω2sinφ/ω1)", "α=γ-φ", "压力角α", "αmax=arctan[(Rp2/Rp1)(ω2/ω1)max]", "转盘分度期中点的最大压力角αmax"]},
+  {"page": 1792, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["计 算 公 式 与 说 明"]],
+     [["凸轮工作廓线2L、2R 的方程", "式(图4-2-68)"], ["R =[R2 +R2+2R R sin(γ-Φ )]1/2 R =[R2 +R2-2R R sin(γ-Φ )]1/2", "2L 20 r 20 r 20 2R 20 r 20 r 20", "R sinΦ -R cosγ R sinΦ +R cosγ", "Φ =arctan( 20 20 r ) Φ =arctan( 20 20 r )", "2L R cosΦ +R sinγ 2R R cosΦ -R sinγ", "20 20 r 20 20 r", "x =R cosΦ y =R sinΦ x =R cosΦ y =R sinΦ", "2L 2L 2L 2L 2L 2L 2R 2R 2R 2R 2R 2R", "式中 R 滚子半径", "r"]],
+     [["与No.1和No.3滚子啮合的凸", "轮理论廓线和工作廓线1L和3R", "的方程式"], ["将上述公式中No.2滚子的起始位置角φ 分别用No.1和No.3的相应值代入即可求得。", "0", "受凸轮宽度l的限制,只需计算在l范围内的y值"]],
+     [["凸轮按外圆直径D 展开时的", "o", "各值"], ["将上述公式中的R 均以D /2代替即可求得", "p1 o"]]],
+    "normalized": {"columns": ["项 目 / 凸轮工作廓线2L、2R 的方程 式(图4-2-68) / 与No.1和No.3滚子啮合的凸 轮理论廓线和工作廓线1L和3R 的方程式 / 凸轮按外圆直径D 展开时的 o 各值", "计 算 公 式 与 说 明 / R =[R2 +R2+2R R sin(γ-Φ )]1/2 R =[R2 +R2-2R R sin(γ-Φ )]1/2 2L 20 r 20 r 20 2R 20 r 20 r 20 R sinΦ -R cosγ R sinΦ +R cosγ Φ =arctan( 20 20 r ) Φ =arctan( 20 20 r ) 2L R cosΦ +R sinγ 2R R cosΦ -R sinγ 20 20 r 20 20 r x =R cosΦ y =R sinΦ x =R cosΦ y =R sinΦ 2L 2L 2L 2L 2L 2L 2R 2R 2R 2R 2R 2R 式中 R 滚子半径 r / 将上述公式中No.2滚子的起始位置角φ 分别用No.1和No.3的相应值代入即可求得。 0 受凸轮宽度l的限制,只需计算在l范围内的y值 / 将上述公式中的R 均以D /2代替即可求得 p1 o"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

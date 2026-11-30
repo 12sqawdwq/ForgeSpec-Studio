@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-6-21「硬化层深度与硬度」的原样数据（第1篇   一般设计资料 / 第6章  热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-6-21 \"硬化层深度与硬度\" as printed (第1篇   一般设计资料 / 第6章  热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 531 页表 1-6-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 531, table 1-6-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-6-21",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "硬化层深度与硬度",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   531
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第6章  热处理",
+  "section": "1.4 如何正确地提出零件的热处理要求"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 531, "tables": [
+   {"header_rows": 4, "rows": [
+     [["失效原因"], ["工作条件"], ["硬化层深度及硬度值要求"]],
+     [["磨损"], ["滑动磨损且负荷较小"], ["以尺寸公差为限,一般1~2mm,硬度55~63HRC,可取上限"]],
+     [[], ["载荷较大或承受冲击载荷"], ["一般在2.0~6.5mm之间,硬度55~63HRC,可取下限"]],
+     [["疲劳"], ["周期性弯曲或扭转载荷"], ["一般为2.0~12mm,中小型轴类可取半径的10%~20%,直径小于40mm取下限;过", "渡层为硬化层的25%~30%"]]],
+    "normalized": {"columns": ["失效原因 / 磨损 / 疲劳", "工作条件 / 滑动磨损且负荷较小 / 载荷较大或承受冲击载荷 / 周期性弯曲或扭转载荷", "硬化层深度及硬度值要求 / 以尺寸公差为限,一般1~2mm,硬度55~63HRC,可取上限 / 一般在2.0~6.5mm之间,硬度55~63HRC,可取下限 / 一般为2.0~12mm,中小型轴类可取半径的10%~20%,直径小于40mm取下限;过 渡层为硬化层的25%~30%"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

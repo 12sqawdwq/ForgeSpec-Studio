@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-108「) +a′sinα′t」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-108 \") +a′sinα′t\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1097 页表 15-1-108，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1097, table 15-1-108, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-108",
+ "layer": "L4",
+ "tier": "raw",
+ "title": ") +a′sinα′t",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1097
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "] +"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1097, "text": ["齿廓跑合量yα /μm", "限 制 条 件", "齿轮材料", "v>10m/s时,yα≤6400", "μm,fpb≤40μm;", "σHlim", "yα =160", "结构钢、调质钢、珠光体和贝氏体球", "fpb", "5<v≤10m/s时,yα≤12800", "μm,fpb≤80μm;", "σHlim", "墨铸铁", "σHlim", "v≤5m/s时,yα 无限制", "v>10m/s时,yα≤11μm,fpb≤40μm;", "yα =0.275fpb", "5<v≤10m/s时,yα≤22μm,fpb≤80μm;", "铸铁、素体球墨铸铁", "v≤5m/s时,yα 无限制", "yα =0.075fpb", "yα≤3μm", "渗碳淬火钢或氮化钢、氮碳共渗钢", "注:1.fpb—齿轮基节极限偏差,μm;σHlim—齿轮接触疲劳极限,N/mm2,见本节(13)。", "2.当大、小齿轮的材料和热处理不同时,其齿廓跑合量可取为相应两种材料齿轮副跑合量的算术平均值。"]}]
+}

@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-3-9「牙嵌离合器许用应力」的原样数据（第7篇  轴及其连接 / 第3章  离合器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-3-9 \"牙嵌离合器许用应力\" as printed (第7篇  轴及其连接 / 第3章  离合器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 622 页表 7-3-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 622, table 7-3-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-3-9",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "牙嵌离合器许用应力",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   622
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第3章  离合器",
+  "section": "3.1 牙嵌离合器"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 622, "tables": [
+   {"header_rows": 4, "rows": [
+     [["接 合 情 况"], ["静止时接合"], ["运 转 中 接 合"], []],
+     [[], [], ["低 速"], ["高 速"]],
+     [["许用挤压应力σ", "pp"], ["88~117"], ["49~68"], ["34~44"]],
+     [["许用弯曲应力σ", "bp"], ["σ /1.5", "s"], ["σ /5.9~4.5", "s"], []]],
+    "normalized": {"columns": ["接 合 情 况 / 许用挤压应力σ pp / 许用弯曲应力σ bp", "静止时接合 / 88~117 / σ /1.5 s", "运 转 中 接 合 / 低 速 / 49~68 / σ /5.9~4.5 s", "运 转 中 接 合 / 高 速 / 34~44"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-115「ZL、Zv、ZR计算」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-115 \"ZL、Zv、ZR计算\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1105 页表 15-1-115，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1105, table 15-1-115, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-115",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "ZL、Zv、ZR计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1105
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "] +"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1105, "tables": [
+   {"header_rows": 4, "rows": [
+     [["有限寿命设计(N <N 时)", "L c"], ["持久强度设计(N ≥N 时)", "L c"], ["静强度(N ≤N 时)", "L 0"]],
+     [["N lgZ", "Z =( 0)( LC)", "L N K", "L n", "N lgZ", "Z =( 0)( vC)", "v N K", "L n", "N lgZ", "Z =( 0)( RC)", "R N K", "L n", "K =lg(N /N )", "n 0 c", "对结构钢,调质钢,球墨铸铁(珠光体、贝氏", "体),珠光体可锻铸铁,渗碳淬火钢,感应淬火或", "火焰淬火的钢、球墨铸铁", "K =-3.222(允许一定点蚀)", "n", "K =-2.699(不允许点蚀)", "n", "对可锻铸铁,球墨铸铁(铁素体),渗氮处理的", "渗氮钢、调质钢、渗碳钢,氮碳共渗的调质钢、渗", "碳钢", "K =-1.301", "n", "式中:", "Z ,Z ,Z 为N =N 时得到的持久强度的", "LC vC RC L c", "值(即表中按N =N 算得的Z 、Z 、Z )", "L c L v R", "N 、N 值见表15-1-114", "0 c"], ["4(1.0-C ) 4(1.0-C )", "Z =C + ZL =C + ZL", "L ZL (1.2+80)2 ZL (1.2+134)2", "ν ν", "50 40", "当850N/mm2≤σ ≤1200N/mm2时", "Hlim", "σ", "C = Hlim+0.6357", "ZL 4375", "当σ <850N/mm2时取C =0.83", "Hlim ZL", "当σ >1200N/mm2时取C =0.91", "Hlim ZL"], ["Z =Z =Z =1", "L v R"]],
+     [[], ["2(1.0-C )", "Z =C + Zv", "v Zv", "32", "0.8+", "v", "当850N/mm2≤σ ≤1200N/mm2时", "Hlim", "σ -850", "C =0.85+ Hlim ×0.08", "Zv 350", "当σ <850N/mm2时以850N/mm2代入计算", "Hlim", "当σ >1200N/mm2时以1200N/mm2代入计算", "Hlim", "v———节点线速度,m/s"], []],
+     [[], ["Z =( 3 )CzR (极限条件为:Z ≤1.15)", "R Rz R", "10", "当850N/mm2≤σ ≤1200N/mm2时", "Hlim", "C =0.32-0.0002σ", "zR Hlim", "当σ <850N/mm2时,C =0.15", "Hlim zR", "当σ >1200N/mm2时,C =0.08", "Hlim zR", "Z 、Z 、Z 也可由图15-1-86~图15-1-88查取", "L v R"], []]],
+    "normalized": {"columns": ["有限寿命设计(N <N 时) L c / N lgZ Z =( 0)( LC) L N K L n N lgZ Z =( 0)( vC) v N K L n N lgZ Z =( 0)( RC) R N K L n K =lg(N /N ) n 0 c 对结构钢,调质钢,球墨铸铁(珠光体、贝氏 体),珠光体可锻铸铁,渗碳淬火钢,感应淬火或 火焰淬火的钢、球墨铸铁 K =-3.222(允许一定点蚀) n K =-2.699(不允许点蚀) n 对可锻铸铁,球墨铸铁(铁素体),渗氮处理的 渗氮钢、调质钢、渗碳钢,氮碳共渗的调质钢、渗 碳钢 K =-1.301 n 式中: Z ,Z ,Z 为N =N 时得到的持久强度的 LC vC RC L c 值(即表中按N =N 算得的Z 、Z 、Z ) L c L v R N 、N 值见表15-1-114 0 c", "持久强度设计(N ≥N 时) L c / 4(1.0-C ) 4(1.0-C ) Z =C + ZL =C + ZL L ZL (1.2+80)2 ZL (1.2+134)2 ν ν 50 40 当850N/mm2≤σ ≤1200N/mm2时 Hlim σ C = Hlim+0.6357 ZL 4375 当σ <850N/mm2时取C =0.83 Hlim ZL 当σ >1200N/mm2时取C =0.91 Hlim ZL / 2(1.0-C ) Z =C + Zv v Zv 32 0.8+ v 当850N/mm2≤σ ≤1200N/mm2时 Hlim σ -850 C =0.85+ Hlim ×0.08 Zv 350 当σ <850N/mm2时以850N/mm2代入计算 Hlim 当σ >1200N/mm2时以1200N/mm2代入计算 Hlim v———节点线速度,m/s / Z =( 3 )CzR (极限条件为:Z ≤1.15) R Rz R 10 当850N/mm2≤σ ≤1200N/mm2时 Hlim C =0.32-0.0002σ zR Hlim 当σ <850N/mm2时,C =0.15 Hlim zR 当σ >1200N/mm2时,C =0.08 Hlim zR Z 、Z 、Z 也可由图15-1-86~图15-1-88查取 L v R", "静强度(N ≤N 时) L 0 / Z =Z =Z =1 L v R / 2(1.0-C ) Z =C + Zv v Zv 32 0.8+ v 当850N/mm2≤σ ≤1200N/mm2时 Hlim σ -850 C =0.85+ Hlim ×0.08 Zv 350 当σ <850N/mm2时以850N/mm2代入计算 Hlim 当σ >1200N/mm2时以1200N/mm2代入计算 Hlim v———节点线速度,m/s"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

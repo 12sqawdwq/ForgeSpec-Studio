@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-15-2「1.2.3 弹丸种类及喷丸强度」的原样数据（第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-15-2 \"1.2.3 弹丸种类及喷丸强度\" as printed (第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 660 页表 12-15-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 660, table 12-15-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-15-2",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "1.2.3 弹丸种类及喷丸强度",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   660
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第15章  弹簧的特殊处理及热处理",
+  "section": "1.2 弹簧的喷丸处理"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 660, "tables": [
+   {"header_rows": 2, "rows": [
+     [["钢丝直径", "/mm"], ["弹丸种类"], ["弹丸直径", "/mm"], ["喷丸强度", "f", "1"], ["说 明"]],
+     [["<2", "2~4", "4~8", ">8"], ["玻璃丸", "铸钢丸或钢丝丸", "铸钢丸或钢丝丸", "铸钢丸"], ["0.1~0.35", "0.4~0.8", "0.8~1.2", "1.0~1.5"], ["0.1~0.35", "0.3~0.45", "0.4~0.6", "0.4~0.6"], ["(1)弹簧间隙应大于3倍的弹丸直径", "(2)弹簧钢丝直径小于1.2mm及弹簧间隙", "比较小时,可以用湿吹砂代替喷丸"]]],
+    "normalized": {"columns": ["钢丝直径 /mm / <2 2~4 4~8 >8", "弹丸种类 / 玻璃丸 铸钢丸或钢丝丸 铸钢丸或钢丝丸 铸钢丸", "弹丸直径 /mm / 0.1~0.35 0.4~0.8 0.8~1.2 1.0~1.5", "喷丸强度 f 1 / 0.1~0.35 0.3~0.45 0.4~0.6 0.4~0.6", "说 明 / (1)弹簧间隙应大于3倍的弹丸直径 (2)弹簧钢丝直径小于1.2mm及弹簧间隙 比较小时,可以用湿吹砂代替喷丸"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

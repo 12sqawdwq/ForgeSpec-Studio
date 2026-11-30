@@ -1,0 +1,92 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-80「气爪夹紧力计算」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-80 \"气爪夹紧力计算\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1465–1466 页表 23-4-80，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1465–1466, table 23-4-80, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-80",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "气爪夹紧力计算",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1465,
+   1466
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "4.3 气爪夹紧力计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1465, "tables": [
+   {"header_rows": 4, "rows": [
+     [["气爪类别"], ["受力分析"], ["计算公式"], ["说 明"]],
+     [["平行、旋", "转、摆角气", "爪(二爪)"], ["机械锁紧"], [], ["这里指的夹紧力F 是每个夹", "G", "头的夹紧力,并且需考虑到在一", "定加速度的情况下夹紧工件运", "动时所需的夹紧力", "对于摆角和旋转气爪来说,夹", "紧力 F 必须换算成夹紧转", "G", "矩M", "G", "M =F ×r(N·m)", "G G", "式中 r—力臂,m", "m—工件质量,kg", "g—重力加速度, g ≈", "0", "10m/s2", "a—动态运动时产生的加", "速度,m/s2", "S—安全系数", "α—V形气爪夹头的摆角,(°)", "μ—气爪夹头与工件的摩", "擦因数"]],
+     [[], [], ["F =m×(g+a)×S(N)", "G"], []],
+     [[], ["机械锁紧带V形气爪夹具"], [], []],
+     [[], [], ["1", "m×(g+a)", "F = ×tanα×S(N)", "G 2", "2", "F =m×(g+a)×tanα×S(N)", "G"], []],
+     [[], ["摩擦锁紧"], [], []],
+     [[], [], ["m×(g+a)", "F = ×S(N)", "G 2×μ"], []],
+     [[], ["摩擦锁紧"], [], []],
+     [[], [], ["m×(g+a)", "F = ×sinα×S(N)", "G 2×μ"], []],
+     [["三爪"], ["机械锁紧"], [], []],
+     [[], [], ["F =m×(g+a)×S(N)", "G"], []],
+     [[], ["机械锁紧带V形气爪夹具"], [], []],
+     [[], [], ["m×(g+a)", "F = ×tanα×S(N)", "G 3"], []],
+     [[], ["摩擦锁紧"], [], []],
+     [[], [], ["m×(g+a)", "F = ×S(N)", "G 3×μ"], []]],
+    "normalized": {"columns": ["气爪类别 / 平行、旋 转、摆角气 爪(二爪)", "受力分析 / 机械锁紧 / 机械锁紧带V形气爪夹具", "计算公式 / 机械锁紧 / F =m×(g+a)×S(N) G", "说 明 / 这里指的夹紧力F 是每个夹 G 头的夹紧力,并且需考虑到在一 定加速度的情况下夹紧工件运 动时所需的夹紧力 对于摆角和旋转气爪来说,夹 紧力 F 必须换算成夹紧转 G 矩M G M =F ×r(N·m) G G 式中 r—力臂,m m—工件质量,kg g—重力加速度, g ≈ 0 10m/s2 a—动态运动时产生的加 速度,m/s2 S—安全系数 α—V形气爪夹头的摆角,(°) μ—气爪夹头与工件的摩 擦因数 / F =m×(g+a)×S(N) G"],
+     "rows": [
+      [null, null, "1", null],
+      [null, null, "m×(g+a)", null],
+      [null, null, "F = ×tanα×S(N)", null],
+      [null, null, "G 2", null],
+      [null, null, "2", null],
+      [null, null, "F =m×(g+a)×tanα×S(N)", null],
+      [null, null, "G", null],
+      [null, "摩擦锁紧", null, null],
+      [null, null, "m×(g+a)", null],
+      [null, null, "F = ×S(N)", null],
+      [null, null, "G 2×μ", null],
+      [null, "摩擦锁紧", null, null],
+      [null, null, "m×(g+a)", null],
+      [null, null, "F = ×sinα×S(N)", null],
+      [null, null, "G 2×μ", null],
+      ["三爪", "机械锁紧", null, null],
+      [null, null, "F =m×(g+a)×S(N)", null],
+      [null, null, "G", null],
+      [null, "机械锁紧带V形气爪夹具", null, null],
+      [null, null, "m×(g+a)", null],
+      [null, null, "F = ×tanα×S(N)", null],
+      [null, null, "G 3", null],
+      [null, "摩擦锁紧", null, null],
+      [null, null, "m×(g+a)", null],
+      [null, null, "F = ×S(N)", null],
+      [null, null, "G 3×μ", null]],
+     "unaligned": [
+      ]}}]},
+  {"page": 1466, "tables": [
+   {"header_rows": 1, "rows": [
+     [[], ["摩擦因数μ"], [], ["ST"], ["工 件 材 质", "STI AL ALI"], [], [], ["R"]],
+     [[], [], ["ST"], ["0.25"], ["0.15"], ["0.35"], ["0.20"], ["0.50"]],
+     [["工件与气"], [], ["STI"], ["0.15"], ["0.09"], ["0.21"], ["0.12"], ["0.30"]],
+     [["爪夹头的摩"], ["气爪夹头材质"], ["AL"], ["0.35"], ["0.21"], ["0.49"], ["0.28"], ["0.70"]],
+     [["擦因数μ"], [], ["ALI"], ["0.20"], ["0.12"], ["0.28"], ["0.16"], ["0.40"]],
+     [[], [], ["R"], ["0.50"], ["0.30"], ["0.70"], ["0.40"], ["1.00"]]],
+    "normalized": {"columns": ["", "摩擦因数μ", "", "ST", "工 件 材 质 STI AL ALI", "", "", "R"],
+     "rows": [
+      [null, null, "ST", "0.25", "0.15", "0.35", "0.20", "0.50"],
+      ["工件与气", null, "STI", "0.15", "0.09", "0.21", "0.12", "0.30"],
+      ["爪夹头的摩", "气爪夹头材质", "AL", "0.35", "0.21", "0.49", "0.28", "0.70"],
+      ["擦因数μ", null, "ALI", "0.20", "0.12", "0.28", "0.16", "0.40"],
+      [null, null, "R", "0.50", "0.30", "0.70", "0.40", "1.00"]],
+     "unaligned": [
+      ]}}]}]
+}

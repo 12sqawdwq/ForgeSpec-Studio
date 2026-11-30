@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-105「6.1.3 应力计算」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-105 \"6.1.3 应力计算\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1485 页表 9-1-105，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1485, table 9-1-105, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-105",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.1.3 应力计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1485
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "6.1 起重吊钩(摘自GB/T10051.1—2010)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1485, "text": ["截面位置及应力种类", "计算公式", "符号意义", "σC———C点拉应力,MPa", "e1", "σC≡Q", "·", "σD———D点压应力,MPa", "Ro—e1", "FKB", "单钩", "Q———按表9-1-104的起重量换算出的起升", "主弯曲截面A—A的边界应力", "e2", "-Q", "σD≡", "·", "力,N", "(假定:单钩载荷作用于一根铅", "Ro+e2", "FKB", "F———截面面积,mm2", "垂的钢丝绳上,作用线通过吊钩", "e1———截面重心至内缘距离,mm", "截面形心连线的曲率中心;双钩", "e1", "Q", "载荷作用于两根成90°角的钢丝", "e2———截面重心至外缘距离,mm", "σC≡", "·", "Ro-e1", "2FKB", "绳上)", "1", "KB———依截面形状定的曲梁系数KB=-", "双钩", "e2", "Q", "F", "σD≡", "-", "·", "∫", "Ro+e2", "2FKB", "x", "e1", "Ro+xdF", "-e2", "x———计算KB值的自变量", "σE≡4Q", "钩柄部最小截面B—B的拉应", "dF———微分面积", "力(忽略各种缺口的应力集中)", "πd2", "Ro———截面重心轴线至钩腔中心线距离,mm", "4", "σE———拉应力,MPa", "单、双钩", "τ———切应力,MPa", "钩柄部螺纹的切应力(假定第", "d4———颈部直径,mm", "Q", "τ≡", "一圈螺纹承受有效载荷的一半,", "d5———外螺纹小径,mm", "πd5P", "剪切面的高度为螺距的一半)", "P———螺距,mm"]}]
+}

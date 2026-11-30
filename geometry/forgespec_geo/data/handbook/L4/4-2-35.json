@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-35「平底从动件凸轮轮廓计算」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-35 \"平底从动件凸轮轮廓计算\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1765 页表 4-2-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1765, table 4-2-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-35",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "平底从动件凸轮轮廓计算",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1765
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "3.7 平底从动件盘形凸轮工作轮廓的设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1765, "tables": [
+   {"header_rows": 8, "rows": [
+     [["已知参数"], [], [], ["e,h,β ,β′,β ,R ,从动件运动规律,", "1 2 b", "平底与移动导轨夹角γ,R", "t"], ["φ,β ,β′,β ,R ,L,e从动件运动规律及凸轮转向(上图所示为", "1 2 b", "异向型),刀具半径R", "t"]],
+     [["常量计算"], [], [], [], ["=arcsinR b-e π", "Ψ φ = -Ψ", "0 L 0 2 0"]],
+     [["从动件运动参数"], [], [], ["从表4-2-23~表4-2-25中选出计算"], ["S′(θ)、S′′(θ)(对摆动从动件为Ψ′(θ),Ψ′′(θ))的公式"]],
+     [["计", "算", "项", "目"], ["凸", "轮", "工", "作", "轮", "廓"], ["廓线", "方程"], ["直角坐标:", "x=[(R +S)cos(γ-θ)+S′sin(γ-θ)]", "b", "sinγ", "y=[(R +S)sin(γ-θ)-S′cos(γ-θ)]", "b", "sinγ", "极坐标:", "r=sinγ (R +S)2+(S′(θ))2", "b", "φ=θ+arctan( S′(θ) )", "R +S(θ)", "b"], ["直角坐标:", "x=Asinθ-Bcos(θ+Ψ+Ψ )", "0", "y=Acosθ+Bsin(θ+Ψ+Ψ )", "0", "式中 A=LΨ′(θ)/(1+Ψ(θ))", "B=e+[Lsin(Ψ+Ψ )/(1+Ψ(θ))] 意义下同", "0", "极坐标:", "r=[A2+B2+2ABsin(Ψ+Ψ 0)] 1/2", "Acos(Ψ+Ψ )", "φ=θ+Ψ+arcsin 0", "r"]],
+     [[], [], ["曲率", "半径"], ["ρ=[R +S(θ)+S′′(θ)]sinγ", "b"], ["L", "ρ= [1+Ψ′(θ)(1+2Ψ′(θ))sin(Ψ+Ψ )+Ψ′′(θ)cos(Ψ", "(1+Ψ′(θ))3 0", "+Ψ )]+e", "0"]],
+     [[], [], ["压力角"], ["α=90°-γ"], ["tanα=-e[1+Ψ′(θ)]/Lcos(Ψ+Ψ )", "0"]],
+     [[], ["刀", "具", "中", "心", "轨", "迹"], ["直角", "坐标"], ["x =x+Rcos(γ-θ)", "D t", "y =y+Rsin(γ-θ)", "D t"], ["x =x-Rcos(θ+Ψ+Ψ )", "D t 0", "y =y+Rsin(θ+Ψ+Ψ )", "D t 0"]],
+     [[], [], ["极坐标"], ["r ={[R+(R +S)sinγ]2+", "t t b", "(S′sinγ)2} 1/2=O 1D", "φ =θ+arctan[ S′sinγ ]", "t R+(R +S)sinγ", "t b"], ["r =[A2+B2+R2-2A(B+R)sin(Ψ+Ψ )-2BR]1/2=O D", "t t t 0 t 1", "r2+r2-R2", "φ =φ-arccos t t", "t 2rr", "t"]]],
+    "normalized": {"columns": ["已知参数 / 常量计算 / 从动件运动参数 / 计 算 项 目", "已知参数 / 常量计算 / 从动件运动参数 / 凸 轮 工 作 轮 廓 / 刀 具 中 心 轨 迹", "已知参数 / 常量计算 / 从动件运动参数 / 廓线 方程 / 曲率 半径 / 压力角 / 直角 坐标 / 极坐标", "e,h,β ,β′,β ,R ,从动件运动规律, 1 2 b 平底与移动导轨夹角γ,R t / 常量计算 / 从表4-2-23~表4-2-25中选出计算 / 直角坐标: x=[(R +S)cos(γ-θ)+S′sin(γ-θ)] b sinγ y=[(R +S)sin(γ-θ)-S′cos(γ-θ)] b sinγ 极坐标: r=sinγ (R +S)2+(S′(θ))2 b φ=θ+arctan( S′(θ) ) R +S(θ) b / ρ=[R +S(θ)+S′′(θ)]sinγ b / α=90°-γ / x =x+Rcos(γ-θ) D t y =y+Rsin(γ-θ) D t / r ={[R+(R +S)sinγ]2+ t t b (S′sinγ)2} 1/2=O 1D φ =θ+arctan[ S′sinγ ] t R+(R +S)sinγ t b", "φ,β ,β′,β ,R ,L,e从动件运动规律及凸轮转向(上图所示为 1 2 b 异向型),刀具半径R t / =arcsinR b-e π Ψ φ = -Ψ 0 L 0 2 0 / S′(θ)、S′′(θ)(对摆动从动件为Ψ′(θ),Ψ′′(θ))的公式 / 直角坐标: x=Asinθ-Bcos(θ+Ψ+Ψ ) 0 y=Acosθ+Bsin(θ+Ψ+Ψ ) 0 式中 A=LΨ′(θ)/(1+Ψ(θ)) B=e+[Lsin(Ψ+Ψ )/(1+Ψ(θ))] 意义下同 0 极坐标: r=[A2+B2+2ABsin(Ψ+Ψ 0)] 1/2 Acos(Ψ+Ψ ) φ=θ+Ψ+arcsin 0 r / L ρ= [1+Ψ′(θ)(1+2Ψ′(θ))sin(Ψ+Ψ )+Ψ′′(θ)cos(Ψ (1+Ψ′(θ))3 0 +Ψ )]+e 0 / tanα=-e[1+Ψ′(θ)]/Lcos(Ψ+Ψ ) 0 / x =x-Rcos(θ+Ψ+Ψ ) D t 0 y =y+Rsin(θ+Ψ+Ψ ) D t 0 / r =[A2+B2+R2-2A(B+R)sin(Ψ+Ψ )-2BR]1/2=O D t t t 0 t 1 r2+r2-R2 φ =φ-arccos t t t 2rr t"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

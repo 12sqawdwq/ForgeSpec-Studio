@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-14-3「常用截面扭杆计算」的原样数据（第12篇  弹簧 / 第14章  扭杆弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-14-3 \"常用截面扭杆计算\" as printed (第12篇  弹簧 / 第14章  扭杆弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 652 页表 12-14-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 652, table 12-14-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-14-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "常用截面扭杆计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   652
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第14章  扭杆弹簧",
+  "section": "扭杆弹簧的计算公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 652, "text": ["常用截面扭杆弹簧的有关计算公式", "扭角刚度", "载荷作用点", "变形能", "变形角φ", "扭转切应力", "刚度P′=dP", "T′=T", "U=Tφ", "极惯性矩", "抗扭断面系", "φ=TL", "τ =T", "截面形状", "df", "/rad", "/MPa", "2", "Ip/mm4", "数Zt/mm3", "φ", "GIp", "Zt", "/N·mm", "/N·mm·rad-1", "/N·mm-1", "φ =32TL", "τ =16T", "πd4G", "πd3", "P′=πd4G", "Ip=πd4", "Zt=πd3", "T′=πd4G", "U=τ2V", "32", "16", "32L", "4G", "32LR2", "=2τL", "=φdG", "2L", "dG", "32TL", "16Td", "Ip=", "Zt=", "P′=", "U=", "φ =", "τ =", "T′=", "π(d4-d4", "π(d4-d4", "1)G", "1)", "π(d4-d4", "τ2(d2+d2", "π(d4-d4", "1)G", "1)V", "1)G", "π(d4-d4", "π(d4-d4", "1)", "1)", "=2τL", "=φdG", "32L", "32LR2", "4d2G", "32", "16d", "2L", "dG", "16TL(d2+d2", "1)", "τ =16T", "Ip=", "φ =", "T′=", "P′=", "U=", "πdd2", "πd3d3", "1G", "πdd2", "1", "πd3d3", "πd3d3", "πd3d3", "1G", "1G", "τ2(d2+d2", "1)V", "1", "Zt=", "1", "φd2d1G", "τL(d2+d2", "1)", "16", "=", "16L(d2+d2", "16LR2(d2+d2", "1)", "1)", "16(d2+d2", "1)", "8d2G", "=", "L(d2+d2", "1)", "d2d2", "1G", "TL", "T", "φ =", "τ =", "k2", "k1a3bG", "k2a2b", "k1a3bG", "k1a3bG", "×τ2V", "2", "Zt=k2a2b", "Ip=k1a3b", "U=", "P′=", "T′=", "2G", "k2", "k2τL", "k1", "LR2", "L", "×φaG", "=", "=", "1", "k1aG", "k2", "L", "TL", "T", "φ =", "τ =", "Zt", "0.141a4G", "P′=0.141a4G", "0.208a3", "T′=0.141a4G", "U=τ2V", "Ip=0.141a4", "6.48G", "=1.482τL", "=0.675φaG", "=0.208a3", "LR2", "L", "aG", "L", "τ =20T", "TL", "φ =", "0.0216a4G", "a3", "a4G", "T′=a4G", "U=τ2V", "Zt=0.05a3", "Ip=0.0216a4", "P′=", "46.2L", "7.5G", "=2.31τL", "=0.43φaG", "46.2LR2", "aG", "L"]}]
+}

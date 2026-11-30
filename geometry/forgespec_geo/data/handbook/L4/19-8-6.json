@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-8-6「轴系刚性质量圆盘模型」的原样数据（第19篇  机械振动的控制及利用 / 第8章  轴和轴系的临界转速）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-8-6 \"轴系刚性质量圆盘模型\" as printed (第19篇  机械振动的控制及利用 / 第8章  轴和轴系的临界转速). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1094 页表 19-8-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1094, table 19-8-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-8-6",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轴系刚性质量圆盘模型",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1094
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第8章  轴和轴系的临界转速",
+  "section": "4.1 力学模型"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1094, "tables": [
+   {"header_rows": 4, "rows": [
+     [["轴系", "组成"], ["简 化 模 型"], ["说 明"]],
+     [["圆盘"], ["刚性质量圆盘模型m 和I(I )", "ci i pf"], ["将转子按轴径变化和装在轴上零件不同分为若干段。 每段", "的质量以集中质量代替,并按质心不变原则分配到该段轴的", "两端。 两质量间以弹性无质量等截面梁连接,弯曲刚度EJ", "i", "和实际轴段相等。 对轴段划分越细,计算精度越高,但计算工", "作量也越大。 有时为简化计算,还可略去轴的质量,仅计轴上", "件质量"]],
+     [["转轴"], ["离散质量模型m′=m′ +m′ (I′=I′ +I′ )", "i i,i i,i+1 i i,i i,i+1"], []],
+     [[], ["无质量弹性梁模型EJ、l、a、GA", "i i i i"], []]],
+    "normalized": {"columns": ["轴系 组成 / 圆盘 / 转轴", "简 化 模 型 / 刚性质量圆盘模型m 和I(I ) ci i pf / 离散质量模型m′=m′ +m′ (I′=I′ +I′ ) i i,i i,i+1 i i,i i,i+1 / 无质量弹性梁模型EJ、l、a、GA i i i i", "说 明 / 将转子按轴径变化和装在轴上零件不同分为若干段。 每段 的质量以集中质量代替,并按质心不变原则分配到该段轴的 两端。 两质量间以弹性无质量等截面梁连接,弯曲刚度EJ i 和实际轴段相等。 对轴段划分越细,计算精度越高,但计算工 作量也越大。 有时为简化计算,还可略去轴的质量,仅计轴上 件质量 / 离散质量模型m′=m′ +m′ (I′=I′ +I′ ) i i,i i,i+1 i i,i i,i+1"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

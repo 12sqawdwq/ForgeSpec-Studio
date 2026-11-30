@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-92「临界转速比N计算公式」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-92 \"临界转速比N计算公式\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1089 页表 15-1-92，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1089, table 15-1-92, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-92",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "临界转速比N计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1089
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "8.4 疲劳强度校核计算(摘自GB/T3480—1997)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1089, "text": ["项 目", "计 算 公 式", "项 目", "计 算 公 式", "单位", "单位", "Θ1", "小、大轮转", "m1=", "br2", "n1", "临界转", "化到啮合线上", "b1", "N=", "kg/mm", "nE1", "Θ2", "速比", "的单位齿宽当", "m2=", "br2", "量质量", "b2", "Θ1=π", "32ρ1b1(1-q4", "1)d4", "m1", "nE1=30×103", "cγ", "转动惯量", "kg·mm2", "Θ2=π", "πz1", "mred", "32ρ2b2(1-q4", "2)d4", "临界转速", "r/min", "m2", "cγ———齿轮啮合刚度,N/(mm·", "μm),见本节(7)", "dm=1", "2(da+df)", "m1m2", "mred=", "m1+m2", "对一般外啮合传动", "平均直径", "mm", "2", "mred=π", "dm1", "×", "(", ")", "8", "db1", "d2", "诱导质量", "kg/mm", "m1", "1", "1", "+", "(1-q4", "(1-q4", "2)ρ2u2", "1)ρ1", "ρ1、ρ2———齿轮材料密度,kg/mm3", "轮缘内腔直", "Di", "对行星传动和其他较特殊的齿轮,", "q=", "(对整体结构的齿轮,q=0)", "径与平均直", "dm", "其mred见表15-1-93和表15-1-94", "径比"]}]
+}

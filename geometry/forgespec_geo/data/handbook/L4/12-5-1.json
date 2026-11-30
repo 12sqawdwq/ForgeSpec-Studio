@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-5-1「多股螺旋弹簧许用应力」的原样数据（第12篇  弹簧 / 第5章  多股螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-5-1 \"多股螺旋弹簧许用应力\" as printed (第12篇  弹簧 / 第5章  多股螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 576 页表 12-5-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 576, table 12-5-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-5-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "多股螺旋弹簧许用应力",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   576
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第5章  多股螺旋弹簧",
+  "section": "多股螺旋弹簧的材料及许用应力"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 576, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["压缩弹簧τ", "p"], ["拉伸弹簧σ", "p"]],
+     [["受变载荷,作用次数在104~105之间,或受静载荷而重要的弹簧", "受静载荷,或作用次数<104的变载荷"], ["τ =0.3σ", "p b"], ["σ =0.5σ", "p b"]],
+     [[], ["τ =0.5σ", "p b"], []]],
+    "normalized": {"columns": ["项 目 / 受变载荷,作用次数在104~105之间,或受静载荷而重要的弹簧 受静载荷,或作用次数<104的变载荷", "压缩弹簧τ p / τ =0.3σ p b / τ =0.5σ p b", "拉伸弹簧σ p / σ =0.5σ p b"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

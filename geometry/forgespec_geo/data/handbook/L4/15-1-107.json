@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-107「KHα、KFα计算公式」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-107 \"KHα、KFα计算公式\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1097 页表 15-1-107，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1097, table 15-1-107, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-107",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "KHα、KFα计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1097
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "] +"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1097, "text": ["项 目", "项 目", "公式或说明", "公式或说明", "当总重合度εγ≤2", "计算KHα 时", "FtH=FtKAKVKHβ,各符号见本节(2)~(5)", "cγ(fpb-yα)", "εγ", "的切向力FtH", "KHα =KFα =", "0.9+0.4", "[", "]", "2", "FtH/b", "εγ =εα+εβ", "总重合度εγ", "当总重合度εγ>2", ") +a′sinα′t", "0.5", "d2", "a2-d2", "d2", "a1-d2", "b1±", "(", "端面重合", "cγ(fpb-yα)", "2(εγ-1)", "b2", "εα =", "度εα", "×", "KHα =KFα =0.9+0.4", "πmtcosαt", "FtH/b", "齿间载荷分", "εγ", "εβ =bsinβ", "配系数KHα", "εγ", "εγ", "纵向重合", ",则取KHα =", "若KHα>", "πmn", "度εβ", "εαZ2", "εαZ2", "ε", "ε", "εγ", "εγ", "齿廓跑合", "见表15-1-108", ",则取KFα =", "若KFα>", "量yα", "εαYε", "εαYε", "若KHα<1.0,则取KHα =1.0", "重合度系", "见本节(11)", "数Zε", "若KFα<1.0,则取KFα =1.0", "啮合刚度cγ  见8.4.1(7)", "弯曲强度计", "见8.4.2(6)", "基节极限偏", "通常以大轮的基节极限偏差计算;当有适宜的", "算的重合度系", "数Yε", "修缘时,按此值的一半计算", "差fpb", "对于斜齿轮,如计算得到的KHα值过大,则应调整设计参数,使得KHα及KFα不大于εα。同时,公式KHα、KFα仅适用于", "齿轮基节偏差在圆周方向呈正常分布的情况。"]}]
+}

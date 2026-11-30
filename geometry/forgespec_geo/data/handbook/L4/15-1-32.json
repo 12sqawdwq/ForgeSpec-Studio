@@ -1,0 +1,52 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-32「公法线长度计算」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-32 \"公法线长度计算\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1008–1009 页表 15-1-32，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1008–1009, table 15-1-32, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-32",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "公法线长度计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1008,
+   1009
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "5.2 公法线长度(跨距)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1008, "tables": [
+   {"header_rows": 7, "rows": [
+     [["项 目"], [], ["代号"], ["直齿轮(外啮合、内啮合)"], ["斜齿轮(外啮合、内啮合)"]],
+     [["标", "准", "齿", "轮"], ["跨测齿数(对内齿", "轮为跨测齿槽数)"], ["k"], ["αz", "k= +0.5", "180°", "4舍5入成整数"], ["α z′", "k= n +0.5", "180°", "invα", "式中 z′=z t", "invα", "n", "k值应4舍5入成整数"]],
+     [[], [], [], ["α(或α )=20°时的k可由表15-1-34中的黑体字查出", "n"], []],
+     [[], ["公法线长度"], ["W"], ["W=W∗m", "W∗=cosα[π(k-0.5)+zinvα]"], ["W =W∗m", "n n", "W∗=cosα [π(k-0.5)+z′invα ]", "n n", "invα", "式中 z′=z t", "invα", "n"]],
+     [[], [], [], ["α(或α )=20°时的W(或W )可按表15-1-33的方法求出", "n n"], []],
+     [["变", "位", "齿", "轮"], ["跨测齿数(对内齿", "轮为跨测齿槽数)"], ["k"], ["k= z [ 1 (1+2x)2 -cos2α -", "π cosα z", "2x tanα-invα ] +0.5", "z", "4舍5入成整数"], ["k= z′ [ 1 × ( 1+2x n)2 -cos2α -", "π cosα z′ n", "n", "2x", "z′n tanα n-invα ] +0.5", "n", "invα", "式中 z′=z t", "invα", "n", "k值应4舍5入成整数"]],
+     [[], [], [], ["α(或α )=20°时的k可由图15-1-31查出", "n"], []]],
+    "normalized": {"columns": ["项 目 / 标 准 齿 轮 / 变 位 齿 轮", "项 目 / 跨测齿数(对内齿 轮为跨测齿槽数) / 公法线长度", "代号 / k / W", "直齿轮(外啮合、内啮合) / αz k= +0.5 180° 4舍5入成整数 / α(或α )=20°时的k可由表15-1-34中的黑体字查出 n / W=W∗m W∗=cosα[π(k-0.5)+zinvα] / α(或α )=20°时的W(或W )可按表15-1-33的方法求出 n n / k= z [ 1 (1+2x)2 -cos2α - π cosα z 2x tanα-invα ] +0.5 z 4舍5入成整数 / α(或α )=20°时的k可由图15-1-31查出 n", "斜齿轮(外啮合、内啮合) / α z′ k= n +0.5 180° invα 式中 z′=z t invα n k值应4舍5入成整数 / α(或α )=20°时的k可由表15-1-34中的黑体字查出 n / W =W∗m n n W∗=cosα [π(k-0.5)+z′invα ] n n invα 式中 z′=z t invα n / α(或α )=20°时的W(或W )可按表15-1-33的方法求出 n n / k= z′ [ 1 × ( 1+2x n)2 -cos2α - π cosα z′ n n 2x z′n tanα n-invα ] +0.5 n invα 式中 z′=z t invα n k值应4舍5入成整数"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 1009, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], [], ["代号"], ["直齿轮(外啮合、内啮合)"], ["斜齿轮(外啮合、内啮合)"]],
+     [["变", "位", "齿", "轮"], ["公法线长度"], ["W"], ["W=(W∗+ΔW∗)m", "W∗=cosα[π(k-0.5)+zinvα]", "ΔW∗=2xsinα"], ["W =(W∗+ΔW∗)m", "n n", "W∗=cosα [π(k-0.5)+z′invα ]", "n n", "invα", "z′=z t", "invα", "n", "ΔW∗=2x sinα", "n n"]],
+     [[], [], [], ["α(或α )=20°时的W(或W )可按表15-1-33的方法求出", "n n"], []]],
+    "normalized": {"columns": ["项 目 / 变 位 齿 轮", "项 目 / 公法线长度", "代号 / W", "直齿轮(外啮合、内啮合) / W=(W∗+ΔW∗)m W∗=cosα[π(k-0.5)+zinvα] ΔW∗=2xsinα / α(或α )=20°时的W(或W )可按表15-1-33的方法求出 n n", "斜齿轮(外啮合、内啮合) / W =(W∗+ΔW∗)m n n W∗=cosα [π(k-0.5)+z′invα ] n n invα z′=z t invα n ΔW∗=2x sinα n n"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

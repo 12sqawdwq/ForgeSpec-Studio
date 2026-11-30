@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-3-35「3.1.3 驱动功率的计算」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第3章  电动、液压推杆与升降机）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-3-35 \"3.1.3 驱动功率的计算\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第3章  电动、液压推杆与升降机). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 871 页表 18-3-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 871, table 18-3-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-3-35",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "3.1.3 驱动功率的计算",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   871
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第3章  电动、液压推杆与升降机",
+  "section": "3.1 SWL蜗轮螺杆升降机(摘自JB/T8809—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 871, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型 号"], ["SWL"], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["2.5"], ["2.5M"], ["5"], ["5M"], ["10/15"], ["10M/15M"], ["20"], ["20M"], ["25"], ["25M"], ["35"], ["35M"]],
+     [["η"], ["0.23"], ["0.14"], ["0.21"], ["0.12"], ["0.23"], ["0.15"], ["0.21"], ["0.13"], ["0.19"], ["0.11"], ["0.18"], ["0.11"]]],
+    "normalized": {"columns": ["型 号", "SWL / 2.5", "SWL / 2.5M", "SWL / 5", "SWL / 5M", "SWL / 10/15", "SWL / 10M/15M", "SWL / 20", "SWL / 20M", "SWL / 25", "SWL / 25M", "SWL / 35", "SWL / 35M"],
+     "rows": [
+      ["η", "0.23", "0.14", "0.21", "0.12", "0.23", "0.15", "0.21", "0.13", "0.19", "0.11", "0.18", "0.11"]],
+     "unaligned": [
+      ]}}]}]
+}

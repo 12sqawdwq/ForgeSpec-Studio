@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-6-20「中隔圈结构与长度」的原样数据（第21篇  液压传动 / 第6章  液压缸）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-6-20 \"中隔圈结构与长度\" as printed (第21篇  液压传动 / 第6章  液压缸). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 327 页表 21-6-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 327, table 21-6-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-6-20",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "中隔圈结构与长度",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   327
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第6章  液压缸",
+  "section": "5.5 中隔圈"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 327, "tables": [
+   {"header_rows": 4, "rows": [
+     [["结 构 图"], ["应 用 场 合"]],
+     [[], ["用于无缓冲液压缸"]],
+     [[], ["用于有缓冲液压缸"]],
+     [[], ["用于特长行程液压缸,增加一个活塞,把中隔圈放在两活塞之", "间,因此中隔圈的当量长度为中隔圈实际长度加第二活塞的", "长度"]]],
+    "normalized": {"columns": ["结 构 图", "应 用 场 合 / 用于无缓冲液压缸 / 用于有缓冲液压缸 / 用于特长行程液压缸,增加一个活塞,把中隔圈放在两活塞之 间,因此中隔圈的当量长度为中隔圈实际长度加第二活塞的 长度"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

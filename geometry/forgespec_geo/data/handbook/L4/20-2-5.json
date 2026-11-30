@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-2-5「结构充实率φ」的原样数据（第20篇  机架设计 / 第2章  机架设计的一般规定）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-2-5 \"结构充实率φ\" as printed (第20篇  机架设计 / 第2章  机架设计的一般规定). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1152 页表 20-2-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1152, table 20-2-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-2-5",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "结构充实率φ",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1152
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第2章  机架设计的一般规定",
+  "section": "1.4 风载荷"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1152, "tables": [
+   {"header_rows": 0, "rows": [
+     [["实体结构和物品"], ["1.0"]],
+     [["机构", "型钢制成的桁架"], ["0.8~1.0", "0.3~0.6"]],
+     [["钢管桁架结构"], ["0.2~0.4"]]],
+    "normalized": {"columns": ["", ""],
+     "rows": [
+      ["实体结构和物品", "1.0"],
+      ["机构", "0.8~1.0"],
+      ["型钢制成的桁架", "0.3~0.6"],
+      ["钢管桁架结构", "0.2~0.4"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-8-11「均匀接触限定值」的原样数据（第1篇   一般设计资料 / 第8章  装配工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-8-11 \"均匀接触限定值\" as printed (第1篇   一般设计资料 / 第8章  装配工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 711 页表 1-8-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 711, table 1-8-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-8-11",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "均匀接触限定值",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   711
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第8章  装配工艺性",
+  "section": "4.3 典型部件的装配"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 711, "tables": [
+   {"header_rows": 4, "rows": [
+     [["长度参数范围"], ["限定方块值"], ["长度参数范围"], ["限定方块值"]],
+     [["≤200"], ["25×25"], [">800~1600"], ["80×80"]],
+     [[">200~400"], ["40×40"], [">160"], ["100×100"]],
+     [[">400~800"], ["60×60"], [], []]],
+    "normalized": {"columns": ["长度参数范围 / ≤200 / >200~400 / >400~800", "限定方块值 / 25×25 / 40×40 / 60×60", "长度参数范围 / >800~1600 / >160", "限定方块值 / 80×80 / 100×100"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

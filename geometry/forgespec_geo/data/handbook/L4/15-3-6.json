@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-6「锥齿轮最少齿数」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-6 \"锥齿轮最少齿数\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1217 页表 15-3-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1217, table 15-3-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-6",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "锥齿轮最少齿数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1217
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": ") m"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1217, "text": ["直齿及小螺旋角锥齿轮", "大螺旋角曲线齿锥齿轮", "非零变位大螺旋角锥齿轮", "用 途", "zmin", "zΣmin", "zmin", "zΣmin", "zmin", "zΣmin", "工业用", "13", "44", "12", "45", "10", "30", "α=20°", "≥14", "34", "13~14", "40", "11", "27", "a=cosβm", "h∗", "≥15", "34", "≥12", "24", "汽车,高减", "6~8", "35~40", "6~9", "40", "3~5", "35", "9~12", "24~38", "10~11", "38", "6~9", "25", "速比", "采用大齿形角、短齿高,大螺旋角,大正值变位(x1>0.5)以消除根切。", "直齿及零度弧齿锥齿轮高变位系数(格里森齿制,Σ=90°)"]}]
+}

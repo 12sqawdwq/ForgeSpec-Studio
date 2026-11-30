@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-82「6.2.2 多楔带的初张紧力(摘自JB/T5983—1992)」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-82 \"6.2.2 多楔带的初张紧力(摘自JB/T5983—1992)\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 896 页表 14-1-82，手册注明依据 JB/T 5983—1992。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 896, table 14-1-82, citing JB/T 5983—1992. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-82",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "6.2.2 多楔带的初张紧力(摘自JB/T5983—1992)",
+ "standards": [
+  "JB/T 5983—1992"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   896
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "6.2 初张紧力的检测"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 896, "tables": [
+   {"header_rows": 2, "rows": [
+     [["带型"], ["PJ"], [], [], ["PL"], [], [], ["PM"], [], []],
+     [["小带轮有效直径d /mm", "e1"], ["20~42.5"], ["45~56"], ["60~75"], ["76~95"], ["100~125"], ["132~170"], ["180~236"], ["250~300"], ["315~400"]],
+     [["每楔带施加的力W /N·楔-1", "d"], ["1.78"], ["2.22"], ["2.67"], ["7.56"], ["9.34"], ["11.11"], ["28.45"], ["34.23"], ["39.12"]]],
+    "normalized": {"columns": ["带型 / 小带轮有效直径d /mm e1", "PJ / 20~42.5", "PJ / 45~56", "PJ / 60~75", "PL / 76~95", "PL / 100~125", "PL / 132~170", "PM / 180~236", "PM / 250~300", "PM / 315~400"],
+     "rows": [
+      ["每楔带施加的力W /N·楔-1", "1.78", "2.22", "2.67", "7.56", "9.34", "11.11", "28.45", "34.23", "39.12"],
+      ["d", "1.78", "2.22", "2.67", "7.56", "9.34", "11.11", "28.45", "34.23", "39.12"]],
+     "unaligned": [
+      ]}}]}]
+}

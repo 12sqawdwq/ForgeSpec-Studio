@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-12「伸缩臂几何特性」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-12 \"伸缩臂几何特性\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1219 页表 20-4-12，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1219, table 20-4-12, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-12",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "伸缩臂几何特性",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1219
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": "3.4 结构件的计算长度"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1219, "text": ["伸", "缩", "臂", "几", "何", "特", "性", "1.3", "1.6", "1.9", "2.2", "2.5", "1.3", "1.6", "1.9", "2.2", "2.5", "β2", "—", "—", "—", "—", "—", "1.3", "2.5", "1.3", "2.5", "1.3", "2.5", "1.3", "2.5", "1.3", "2.5", "β3", "1.015", "1.030", "1.046", "1.062", "1.078", "1.0521.0901.1001.1451.1451.1951.1901.2441.2301.290", "μ2", "注:1.Ii为第i节臂的截面平均惯性矩。", "2.若β 值处在1.3和2.5之间,可用线性插值法查得μ2值。", "3.如还要详细计算多节伸缩臂,请参见《起重机设计规范》。", "3.4.3 桁架构件的计算长度", "1)确定桁架交叉腹杆的长细比时,在桁架平面内的计算长度应取节点中心到交叉点间的距离,在桁架平面", "外的计算长度应按表20-4-13的规定采用。"]}]
+}

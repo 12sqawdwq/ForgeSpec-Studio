@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-134「静压轴承基本公式」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-134 \"静压轴承基本公式\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 982 页表 8-1-134，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 982, table 8-1-134, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-134",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "静压轴承基本公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   982
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "5.5 液体静压轴承计算的基本公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 982, "text": ["项 目", "公    式", "说  明", "当油垫的油膜厚度", "ps", "供油压力,N/cm2", "等于设计间隙h0时", "径向轴承半径间隙,cm", "h0", "称为设计状态,如左", "润滑油的动力黏度,N·s/cm2", "η", "图实线所示。径向轴", "油垫流量系数,见表8-1-135", "Cd", "承在设计状态下轴径", "节流比,在毛细管β =0.5,小孔", "β", "与油垫同心。在设计", "β =0.6,薄膜β =0.6时,可获得", "状态下通油垫的油", "油", "轴承最大的静刚度", "量为:", "psh3", "垫", "0", "Q0=Q0", "η (cm3/s)", "流", "式中 Q0=Cdβ", "量", "(a)平面油垫", "(b)径向油垫单向油垫", "平", "面", "油膜刚度为载荷相对于位移的变化率。在设计状态下的油膜刚度", "及", "psAe", "G0=G0", "(N/cm)", "G0———在设计状态下的刚度系数,见", "油", "h0"]}]
+}

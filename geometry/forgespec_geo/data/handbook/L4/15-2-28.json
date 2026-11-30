@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-2-28「4.2.2 单圆弧齿轮的强度计算公式」的原样数据（第15篇  齿轮传动 / 第2章  圆弧圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-2-28 \"4.2.2 单圆弧齿轮的强度计算公式\" as printed (第15篇  齿轮传动 / 第2章  圆弧圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1194–1195 页表 15-2-28，手册注明依据 JB 929—1967。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1194–1195, table 15-2-28, citing JB 929—1967. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-2-28",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "4.2.2 单圆弧齿轮的强度计算公式",
+ "standards": [
+  "JB 929—1967"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1194,
+   1195
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第2章  圆弧圆柱齿轮传动",
+  "section": "4.2 圆弧齿轮的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1194, "text": ["项 目", "单位", "齿根弯曲强度", "齿面接触强度", "0.79", "T1KAKVK1KF2", "σF1=", "×", "凸齿", "(", ")", "με+KΔε", "YE1Yu1Yβ1YF1YEnd1", "z1m2.37", "0.7", "ZFZuZβZa", "T1KAKVK1KH2", "n", "σH=", "×", "MPa", "(", ")", "计算应力", "με+KΔε", "z1m2.1", "0.73", "T1KAKVK1KF2", "n", "σF2=", "×", "凹齿", "(", ")", "με+KΔε", "YE2Yu2Yβ2YF2YEnd2", "z1m2.19", "n", "1/3", "mn≥T1KAKVK1KF2", "×", "凸齿", "(", ")", "με+KΔε", "1/2.37", "YE1Yu1Yβ1YF1YEnd1", "(", ")", "z1σFP1", "1/3", "1/2.1", "T1KAKVK1KH2", "× ZEZuZβZa", "mn≥", "mm", "(", ")", "(", ")", "法向模数", "με+KΔε", "1/3", "mn≥T1KAKVK1KF2", "z1σHP", "×", "凹齿", "(", ")", "με+KΔε", "1/2.19", "YE2Yu2Yβ2YF2YEnd2", "(", ")", "z1σFP2"]},
+  {"page": 1195, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["单位"], ["齿根弯曲强度"], ["齿面接触强度"]],
+     [["小轮(凸齿)", "名义转矩"], ["N·mm"], ["μ +K", "凸齿 T = ε Δε m 3×", "1 K K K K n", "A V 1 F2", "z σ 1/0.79", "( 1 FP1 )", "Y Y Y Y Y", "E1 u1 β1 F1 End1", "μ +K", "凹齿 T = ε Δε m 3×", "1 K K K K n", "A V 1 F2", "z σ 1/0.73", "( 1 FP2 )", "Y Y Y Y Y", "E2 u2 β2 F2 End2"], ["μ +K", "T = ε Δε m 3×", "1 K K K K n", "A V 1 H2", "z σ 1/0.7", "( 1 HP )", "Z Z Z Z", "E u β a"]],
+     [["许用应力"], ["MPa"], ["σ =σ Y Y /S ≥σ", "FP Flim N x Fmin F"], ["σ =σ Z Z Z /S ≥σ", "HP Hlim N L v Hmin H"]],
+     [["安全系数"], [], ["S =σ Y Y /σ ≥S", "F Flim N x F Fmin"], ["S =σ Z Z Z /σ ≥S", "H Hlim N L v H Hmin"]]],
+    "normalized": {"columns": ["项 目 / 小轮(凸齿) 名义转矩 / 许用应力 / 安全系数", "单位 / N·mm / MPa", "齿根弯曲强度 / μ +K 凸齿 T = ε Δε m 3× 1 K K K K n A V 1 F2 z σ 1/0.79 ( 1 FP1 ) Y Y Y Y Y E1 u1 β1 F1 End1 μ +K 凹齿 T = ε Δε m 3× 1 K K K K n A V 1 F2 z σ 1/0.73 ( 1 FP2 ) Y Y Y Y Y E2 u2 β2 F2 End2 / σ =σ Y Y /S ≥σ FP Flim N x Fmin F / S =σ Y Y /σ ≥S F Flim N x F Fmin", "齿面接触强度 / μ +K T = ε Δε m 3× 1 K K K K n A V 1 H2 z σ 1/0.7 ( 1 HP ) Z Z Z Z E u β a / σ =σ Z Z Z /S ≥σ HP Hlim N L v Hmin H / S =σ Z Z Z /σ ≥S H Hlim N L v H Hmin"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

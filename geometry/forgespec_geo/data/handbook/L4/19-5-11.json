@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-11「3.3.2 最佳参数选择」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-11 \"3.3.2 最佳参数选择\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 971 页表 19-5-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 971, table 19-5-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-11",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "3.3.2 最佳参数选择",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   971
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": "3.3 线性阻尼隔振器"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 971, "tables": [
+   {"header_rows": 2, "rows": [
+     [["最佳参数"], ["对应绝对传递系数T", "A"], ["对应相对传递系数T", "R"], ["说 明"]],
+     [["最佳频率比"], ["2(S+1)", "Z =", "OPA S+2"], ["S+2", "Z =", "OPR 2"], ["S—刚度比", "也可查阅图19-5-16", "也可查阅图19-5-17", "也可查阅图19-5-18"]],
+     [["最佳传递系数"], ["2", "T =T =1+ ≈T", "OP OPA S OPR"], [], []],
+     [["最佳阻尼比"], ["S", "ζ = 2(S+2)", "OPA 4(S+1)"], ["S", "ζ =", "OPR 2(S+1)(S+2)"], []]],
+    "normalized": {"columns": ["最佳参数 / 最佳频率比", "对应绝对传递系数T A / 2(S+1) Z = OPA S+2", "对应相对传递系数T R / S+2 Z = OPR 2", "说 明 / S—刚度比 也可查阅图19-5-16 也可查阅图19-5-17 也可查阅图19-5-18"],
+     "rows": [
+      ["最佳传递系数", "2", null, null],
+      ["最佳传递系数", "T =T =1+ ≈T", null, null],
+      ["最佳传递系数", "OP OPA S OPR", null, null],
+      ["最佳阻尼比", "S", "S", null],
+      ["最佳阻尼比", "ζ = 2(S+2)", "ζ =", null],
+      ["最佳阻尼比", "OPA 4(S+1)", "OPR 2(S+1)(S+2)", null]],
+     "unaligned": [
+      ]}}]}]
+}

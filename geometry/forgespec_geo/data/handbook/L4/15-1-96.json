@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-96「单对齿轮刚度与Bp」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-96 \"单对齿轮刚度与Bp\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1091 页表 15-1-96，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1091, table 15-1-96, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-96",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "单对齿轮刚度与Bp",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1091
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "8.4 疲劳强度校核计算(摘自GB/T3480—1997)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1091, "text": ["当大、小轮材料相同时", "c′fpbeff", "c′———单对齿轮刚度,见8.4.1", "Bp=", "2", "Cay=1", "σHlim", "Bp", "FtKA", "+1.5", "(7)", "97-18.45", "(", ")", "18", "Cay", "Ca———沿齿廓法线方向计量的修", "b", "当大、小轮材料不同时", "Cay1、Cay2分别按上", "缘量,μm,无修缘时,用由", "Cay=0.5(Cay1+Cay2)", "跑合产生的齿顶磨合量Cay", "c′ffeff", "式计算", "Bf=", "(μm)值代替", "Bf", "FtKA", "如无yp,yf的可靠", "fpbeff,ffeff———分别为有效基节偏差和有", "b", "fpbeff=fpb-yp", "数据,可近似取yp=", "fpbeff", "效齿廓公差,μm,与相应", "yf=yα", "的跑合量yp,yf有关。齿", "c′Ca", "yα 见表15-1-108", "1-", "Bk=", "轮精度低于5级者,", "Bk", "FtKA", "ffeff=ff-yf", "fpb,ff通常按大齿", "ffeff", "取Bk=1", "b", "轮查取", "简化方法 KV的简化法基于经验数,主要考虑齿轮制造精度和节线速度的影响。KV值可由图15-1-73选", "取。该法适用于缺乏详细资料的初步设计阶段时KV的取值。", "图15-1-73 动载系数KV", "注:6~12为齿轮传动精度系数。", "对传动精度系数C≤5的高精度齿轮,在良好的安装和对中精度以及合适的润滑条件下,KV为1.0~1.1。C", "值可按表15-1-97中的公式计算。", "对其他齿轮,KV值可按图15-1-73选取,也可由表15-1-97的公式计算。"]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-7-20「刷镀层厚度控制」的原样数据（第1篇   一般设计资料 / 第7章  表面技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-7-20 \"刷镀层厚度控制\" as printed (第1篇   一般设计资料 / 第7章  表面技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 588 页表 1-7-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 588, table 1-7-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-7-20",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "刷镀层厚度控制",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   588
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第7章  表面技术",
+  "section": "(电)刷镀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 588, "tables": [
+   {"header_rows": 3, "rows": [
+     [["厚", "度", "计", "算"], ["根据工件的被镀面积和镀层的厚度值,采", "用以下公式计算耗电量:", "Q=CδS", "式中 C———耗电系数,Ah/(dm2·μm);", "δ———要求的镀层厚度,μm;", "S———被镀面积,dm2", "按计算所需耗电量由安时计来控制镀层", "厚度", "每种刷镀液都具有各自标定的耗电系数。", "见刷镀溶液生产厂家说明书"], ["组", "合", "镀", "层", "厚", "度"], ["(1)底层厚度通常在1~3μm范围内"]],
+     [[], [], [], ["(2)夹心镀层。 根据待镀层使用要求,应选用碱铜镀液,低应力", "镍镀液、碱镍镀液、快速镍镀液等刷镀夹心镀层,厚度一般不超", "过50μm"]],
+     [[], [], [], ["(3)工作镀层。 应根据工件要求,选择相应镀层,并保证厚度满", "足使用要求"]]],
+    "normalized": {"columns": ["厚 度 计 算", "根据工件的被镀面积和镀层的厚度值,采 用以下公式计算耗电量: Q=CδS 式中 C———耗电系数,Ah/(dm2·μm); δ———要求的镀层厚度,μm; S———被镀面积,dm2 按计算所需耗电量由安时计来控制镀层 厚度 每种刷镀液都具有各自标定的耗电系数。 见刷镀溶液生产厂家说明书", "组 合 镀 层 厚 度", "(1)底层厚度通常在1~3μm范围内 / (2)夹心镀层。 根据待镀层使用要求,应选用碱铜镀液,低应力 镍镀液、碱镍镀液、快速镍镀液等刷镀夹心镀层,厚度一般不超 过50μm / (3)工作镀层。 应根据工件要求,选择相应镀层,并保证厚度满 足使用要求"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-2-16「液压系统油温允许值」的原样数据（第21篇  液压传动 / 第2章  液压系统设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-2-16 \"液压系统油温允许值\" as printed (第21篇  液压传动 / 第2章  液压系统设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 63 页表 21-2-16，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 63, table 21-2-16, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-2-16",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "液压系统油温允许值",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   63
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第2章  液压系统设计",
+  "section": "2.12 验算液压系统性能"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 63, "tables": [
+   {"header_rows": 2, "rows": [
+     [["机械类型"], ["正常工作温度"], ["允许最高温度"], ["机械类型"], ["正常工作温度"], ["允许最高温度"]],
+     [["机床", "数控机床", "粗加工机械、液压机", "工程机械、矿山机械"], ["30~55", "30~50", "40~70", "50~80"], ["55~65", "55~65", "60~90", "70~90"], ["机车车辆", "船舶", "冶金机械"], ["40~60", "30~60", "50~80"], ["70~80", "80~90", "70~90"]]],
+    "normalized": {"columns": ["机械类型 / 机床 数控机床 粗加工机械、液压机 工程机械、矿山机械", "正常工作温度 / 30~55 30~50 40~70 50~80", "允许最高温度 / 55~65 55~65 60~90 70~90", "机械类型 / 机车车辆 船舶 冶金机械", "正常工作温度 / 40~60 30~60 50~80", "允许最高温度 / 70~80 80~90 70~90"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

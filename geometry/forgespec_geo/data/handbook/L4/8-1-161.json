@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-161「8.1.4 静电轴承的设计与计算」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-161 \"8.1.4 静电轴承的设计与计算\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1026 页表 8-1-161，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1026, table 8-1-161, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-161",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "8.1.4 静电轴承的设计与计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1026
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "8.1 静电轴承"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1026, "text": ["回 路", "示 意 图", "计 算 公 式", "3.67εrAU2(Q2-Q0Q+1)ε", "F=", "×10-12", "0{[Q+(Q0-Q)ε2]2+(1-ε2)2}", "h2", "承载", "(Q2-Q0Q+1)ε×10-12", "14.68εrAI2", "×", "F=", "能力", "{[Q0-(Q0-Q)(1-ε)]2+(1-ε)2}", "h2", "0G2", "/N", "e", "1", "×", "{[Q0-(Q0-Q)(1-ε)]2+(1+ε)2}", "并联", "谐振", "3.67εrAU2(Q2-Q0Q+1)", "K=", "×10-12", "0(Q2+1)2", "h3", "刚度", "/N·m-1", "14.68εrAI2(Q2-Q0Q+1)", "K=", "×10-12", "e(Q2+1)2", "h3", "0G2", "14.68εrAU2[(Qe-Q)2+1]ε", "F=", "0{[Q0-(Q0-Q)(1-ε)]2+(1-ε2)2}", "h2", "承载", "(Q2-Q0Q+1)ε×10-12", "×", "能力", "{[Q0-(Q0-Q)(1-ε)]2+(1-ε)2}", "/N", "3.67εrAI2(Q2-Q0Q+1)ε×10-12", "F=", "e{[QcQ+(Qc-Q0)(Q0-Q)ε2]2+[Qc-(Qc-Q0)ε2]2}", "h2", "0G2", "串联", "谐振", "14.68εrAU2[(Qc-Q)2+1][Q2-Q0Q+1]", "K=", "×10-12", "0(Q2+1)2", "h3", "刚度", "/N·m-1", "3.67εrAI2(Q2-Q0Q+1)", "K=", "×10-12", "c(Q2+1)", "h3", "0G2", "eQ2", "ω(C0+Ce)", "ωC0", "1", "Qc=", "QL=", "Q=Qc-QL  Q0=", "2Ge", "2ωLeGe", "2Ge", "εrA", "C0=8.85", "×10-12  ω=2πf", "h0", "备 注", "C0———一个电极在无偏心时的电容,F;ω———角频率,rad/s;f———电源频率,Hz;Le———等效并联电感,H;Ge———等", "效并联电导,S;ε———偏心率;h0———转子无偏心时的间隙,m;εr———相对介电常数,对真空εr=1;A———电极面积,", "m2;I———电流,A;U———电压,V"]}]
+}

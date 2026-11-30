@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-3-42「拉深件形状误差与壁厚变化」的原样数据（第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-3-42 \"拉深件形状误差与壁厚变化\" as printed (第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 283 页表 1-3-42，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 283, table 1-3-42, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-3-42",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "拉深件形状误差与壁厚变化",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   283
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第3章  锻造、冲压和拉深设计的工艺性及结构要素",
+  "section": "3.1 拉深件的设计及注意事项"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 283, "text": ["拉深件的形状误差", "d", "\u0014", "t", "拉深件的壁厚在变形过程中只能得到近似的形状。图示为圆筒形件拉深成形后的壁厚变", "\u0016", "化说明", "\u0014", "t", "拉深件的凸缘及底部平面存在一定的形状误差,如果对工件凸缘及底面有严格的平面度", "t", "t", "t", "̆", "\u0014", "\u0014", "要求,应增加整形工序", "t", "̆", "t", "\u0015", "t", "t", "̆", "t", "\u0016", "(a)", "无凸缘件拉深时,工件端部形", "ᅁ", "多次拉深时,内外侧壁及凸缘表面会残留", "成凸耳是不可避免的,凸耳的大", "d\u0014", "工步弯痕,产生较大的尺寸偏差。如果工件", "小与工件形状、毛坯尺寸及板料", "h\u0014", "壁厚尺寸及表面质量要求较高,应增加整形", "的各向异性等因素有关。如果对", "工件高度尺寸有要求,应增加修", "工序", "(b)", "边工序", "(c)"]}]
+}

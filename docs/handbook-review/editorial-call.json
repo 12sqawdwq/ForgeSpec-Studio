@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 750,
+    "completion_tokens": 2036,
+    "total_tokens": 2786,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 750
+  },
+  "scope": "summary editing only; source data unchanged"
+}

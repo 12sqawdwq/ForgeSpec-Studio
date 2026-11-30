@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-1-23「3.3.3 机构动态静力分析的解析法」的原样数据（第4篇  机构 / 第1章  机构分析的常用方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-1-23 \"3.3.3 机构动态静力分析的解析法\" as printed (第4篇  机构 / 第1章  机构分析的常用方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1688 页表 4-1-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1688, table 4-1-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-1-23",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "3.3.3 机构动态静力分析的解析法",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1688
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第1章  机构分析的常用方法",
+  "section": "3.3 机构的受力分析"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1688, "text": ["为了便于列矩阵方程:规定以A、B、...、D表示运动副;i、j表示构件号;以Rij表示构件i对构件j的运动副反", "力,且下标i的值必小于j的值,且以-Rij表示Rji,再以下标x,y表示其x、y方向的分量,如R12x、R12y;以Si", "表示构件i的质心位置。构件上两点间的距离以分量形式表达,如C点到B点的距离表示为xCB=xC-xB、yCB=", "yC-yB,lCB=(x2", "CB+y2", "CB)1/2;以mi、JSi表示构件i的质量和对质心的转动惯量;以aSi及εi表示构件i的质心加速", "度和角加速度。将所有作用在构件上的已知外力(矩)向质心S简化得到一个主矢Fi和主矩Mi(不含惯性力及", "矩)。力矩规定以逆时针方向为正。对每个构件分别列出∑Fxi=0、∑Fyi=0及∑MSi=0方程,略去中间过程,便", "得到表4-1-23的各方程。", "利用表4-1-23中的公式可以对多杆II级平面机构进行力分析。只需将受有未知外力(矩)的机构看成平衡", "构件,由远离平衡构件处依次将机构拆成若干个II级杆组,仿照表4-1-23写出各杆组及平衡构件的平衡方程,", "编成子程序,便可进行力分析计算。程序可自编或采用有关软件中的程序,但必须注意符号的对应关系。"]}]
+}

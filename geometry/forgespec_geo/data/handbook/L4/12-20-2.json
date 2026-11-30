@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-20-2「波纹管应力符号」的原样数据（第12篇  弹簧 / 第20章  波纹管）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-20-2 \"波纹管应力符号\" as printed (第12篇  弹簧 / 第20章  波纹管). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 714 页表 12-20-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 714, table 12-20-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-20-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "波纹管应力符号",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   714
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第20章  波纹管",
+  "section": "无缝波纹管计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 714, "tables": [
+   {"header_rows": 8, "rows": [
+     [["波纹管的危险点"], ["应 力"], ["应 力 符 号"], [], [], [], ["载 荷"], []],
+     [[], [], ["A"], ["B"], ["C"], ["D"], ["压力"], ["位移"]],
+     [[], ["σ 、 σ", "1w 2w"], ["-"], ["+"], ["-"], ["+"], ["P>0", "(内压力)"], ["W=0"]],
+     [[], ["σ", "10"], ["-"], ["-"], ["+"], ["+"], [], []],
+     [[], ["σ", "20"], ["-"], ["-"], ["-"], ["-"], [], []],
+     [[], ["σ 、 σ", "1w 2w"], ["+"], ["-"], ["-"], ["+"], ["P=0"], ["W>0", "(拉力)"]],
+     [[], ["σ", "10"], ["+"], ["+"], ["+"], ["+"], [], []],
+     [[], ["σ", "20"], ["+"], ["+"], ["-"], ["-"], [], []]],
+    "normalized": {"columns": ["波纹管的危险点", "应 力 / σ 、 σ 1w 2w / σ 10 / σ 20", "应 力 符 号 / A / - / +", "应 力 符 号 / B / + / -", "应 力 符 号 / C / - / +", "应 力 符 号 / D / + / -", "载 荷 / 压力 / P>0 (内压力) / + / - / P=0", "载 荷 / 位移 / W=0 / + / - / W>0 (拉力)"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

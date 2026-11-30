@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-7「齿轮b/d1最大值」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-7 \"齿轮b/d1最大值\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 964 页表 15-1-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 964, table 15-1-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-7",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "齿轮b/d1最大值",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   964
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "渐开线圆柱齿轮传动的参数选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 964, "tables": [
+   {"header_rows": 8, "rows": [
+     [["两侧", "对称支承"], ["正火(HB≤180)"], ["b/d ≤1.6", "1"]],
+     [[], ["调质(HB≥200)"], ["b/d ≤1.4", "1"]],
+     [[], ["渗碳或表面淬火"], ["b/d ≤1.1", "1"]],
+     [[], ["氮化"], ["b/d ≤0.8", "1"]],
+     [[], ["双斜齿啮合"], ["B/d ≤上述b/d 值的1.8倍", "1 1"]],
+     [["两侧", "非对称支承"], ["龆轮与大齿轮尺寸相差较大"], ["对称支承的80%"]],
+     [[], ["龆轮与大齿轮尺寸相同"], ["对称支承的120%"]],
+     [["自由支承,悬臂支承"], [], ["对称支承的50%"]]],
+    "normalized": {"columns": ["两侧 对称支承 / 两侧 非对称支承 / 自由支承,悬臂支承", "正火(HB≤180) / 调质(HB≥200) / 渗碳或表面淬火 / 氮化 / 双斜齿啮合 / 龆轮与大齿轮尺寸相差较大 / 龆轮与大齿轮尺寸相同", "b/d ≤1.6 1 / b/d ≤1.4 1 / b/d ≤1.1 1 / b/d ≤0.8 1 / B/d ≤上述b/d 值的1.8倍 1 1 / 对称支承的80% / 对称支承的120% / 对称支承的50%"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

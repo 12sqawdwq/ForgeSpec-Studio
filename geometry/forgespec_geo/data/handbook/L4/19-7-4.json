@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-7-4「固有频率与共振频率关系」的原样数据（第19篇  机械振动的控制及利用 / 第7章  机械振动测量技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-7-4 \"固有频率与共振频率关系\" as printed (第19篇  机械振动的控制及利用 / 第7章  机械振动测量技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1085 页表 19-7-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1085, table 19-7-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-7-4",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "固有频率与共振频率关系",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1085
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第7章  机械振动测量技术",
+  "section": "5.2 共振法"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1085, "tables": [
+   {"header_rows": 3, "rows": [
+     [["阻 尼"], ["固有频率"], ["位移共振频率"], ["速度共振频率"], ["加速度共振频率"]],
+     [["无阻尼"], ["ω", "n"], ["ω", "n"], ["ω", "n"], ["ω", "n"]],
+     [["有阻尼"], ["ω 1-ζ2", "n"], ["ω 1-2ζ2", "n"], ["ω", "n"], ["ω 1+2ζ2", "n"]]],
+    "normalized": {"columns": ["阻 尼 / 无阻尼 / 有阻尼", "固有频率 / ω n / ω 1-ζ2 n", "位移共振频率 / ω n / ω 1-2ζ2 n", "速度共振频率 / ω n", "加速度共振频率 / ω n / ω 1+2ζ2 n"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

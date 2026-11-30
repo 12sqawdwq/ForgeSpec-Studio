@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-6「系数α1、α2、α3」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-6 \"系数α1、α2、α3\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1216 页表 20-4-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1216, table 20-4-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-6",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "系数α1、α2、α3",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1216
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": "3.2 轴心受压稳定性计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1216, "tables": [
+   {"header_rows": 1, "rows": [
+     [["截面类别"], [], ["α", "1"], ["α", "2"], ["α", "3"]],
+     [["a类"], [], ["0.41"], ["0.986"], ["0.152"]],
+     [["b类"], [], ["0.65"], ["0.965"], ["0.300"]],
+     [["c类"], ["λ ≤1.05", "n"], ["0.73"], ["0.906"], ["0.595"]],
+     [[], ["λ >1.05", "n"], [], ["1.216"], ["0.302"]],
+     [["d类"], ["λ ≤1.05", "n"], ["1.35"], ["0.868"], ["0.915"]],
+     [[], ["λ >1.05", "n"], [], ["1.375"], ["0.432"]]],
+    "normalized": {"columns": ["截面类别", "", "α 1", "α 2", "α 3"],
+     "rows": [
+      ["a类", null, "0.41", "0.986", "0.152"],
+      ["b类", null, "0.65", "0.965", "0.300"],
+      ["c类", "λ ≤1.05", "0.73", "0.906", "0.595"],
+      ["c类", "n", "0.73", "0.906", "0.595"],
+      [null, "λ >1.05", null, "1.216", "0.302"],
+      [null, "n", null, "1.216", "0.302"],
+      ["d类", "λ ≤1.05", "1.35", "0.868", "0.915"],
+      ["d类", "n", "1.35", "0.868", "0.915"],
+      [null, "λ >1.05", null, "1.375", "0.432"],
+      [null, "n", null, "1.375", "0.432"]],
+     "unaligned": [
+      ]}}]}]
+}

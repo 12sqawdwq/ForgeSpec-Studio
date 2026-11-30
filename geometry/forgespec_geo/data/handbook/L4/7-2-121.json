@@ -1,0 +1,56 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-121「泵系统偶合器节能计算」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-121 \"泵系统偶合器节能计算\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 609–610 页表 7-2-121，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 609–610, table 7-2-121, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-121",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "泵系统偶合器节能计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   609,
+   610
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "] Pe≈0.148Pe。"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 609, "tables": [
+   {"header_rows": 12, "rows": [
+     [["序 列"], ["名 称"], ["计算公式或来源"], ["说 明"]],
+     [["1"], ["n 为定值时泵的压头(扬程)流量", "1", "特性"], ["由所选泵的制造厂提供H=f(Q)曲", "线图"], ["两者交点流量Q 一般大于额定", "max", "流量Q ,以备长期运行后管路阻力增", "e", "加时,也能保证系统流量不低于Q ,", "e", "不影响系统正常使用。 过A点作通", "过原点O的相似工况抛物线,与n =", "1", "const的H-Q曲线交于点B,得对应于", "B点的Q 和η", "B B"]],
+     [["2"], ["供水管路的阻力特性"], ["由供水管路静压头,管路沿程和局", "部阻力计算求得,R=H +KQ2", "0"], []],
+     [["3"], ["任意流量 Q 时的水泵转速 n /", "A 2A", "r/min"], ["Q", "n = An", "2A Q 1", "B"], []],
+     [["4"], ["偶合器在A点的转速比i", "A"], ["n", "i = 2A", "A n", "1"], []],
+     [["5"], ["偶合器在A点的液力效率η", "yA"], ["η =i", "yA A"], []],
+     [["6"], ["偶合器在A点的滑差S", "A"], ["S =1-i", "A A"], []],
+     [["7"], ["在A点运转的水泵轴功率P /kW", "2A"], ["ρH Q", "P = A A", "2A 1000η", "B", "ρ 水的密度,kg/m3;", "H A点压头,kPa;", "A", "Q A点流量,m3/s;", "A", "η 对应B点水泵效率", "B"], []],
+     [["8"], ["偶合器输入功率或电动机轴功率", "P /kW", "1A"], ["P P", "P = 2A= 2A", "1A η i", "yA yA"], []],
+     [["9"], ["偶合器的功率损失P /kW", "SA"], ["P =P -P", "SA 1A 2A"], []],
+     [["10"], ["水泵由电动机直接带动,并以n 恒", "1", "速运转,用节流阀调节得到流量 Q", "A", "时泵(或电动机)的轴功率P /kW", "A"], ["ρH′Q", "P = A A", "A 1000η", "A", "H′ 对应A点的在n =const的", "A 1", "H-Q曲线上的压头,kPa;", "η 对应A点的水泵效率", "A"], []],
+     [["11"], ["与节流调节相比,水泵用偶合器调", "速后所节约功率ΔP/kW"], ["ΔP=P -P", "A 1A"], []]],
+    "normalized": {"columns": ["序 列 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11", "名 称 / n 为定值时泵的压头(扬程)流量 1 特性 / 供水管路的阻力特性 / 任意流量 Q 时的水泵转速 n / A 2A r/min / 偶合器在A点的转速比i A / 偶合器在A点的液力效率η yA / 偶合器在A点的滑差S A / 在A点运转的水泵轴功率P /kW 2A / 偶合器输入功率或电动机轴功率 P /kW 1A / 偶合器的功率损失P /kW SA / 水泵由电动机直接带动,并以n 恒 1 速运转,用节流阀调节得到流量 Q A 时泵(或电动机)的轴功率P /kW A / 与节流调节相比,水泵用偶合器调 速后所节约功率ΔP/kW", "计算公式或来源 / 由所选泵的制造厂提供H=f(Q)曲 线图 / 由供水管路静压头,管路沿程和局 部阻力计算求得,R=H +KQ2 0 / Q n = An 2A Q 1 B / n i = 2A A n 1 / η =i yA A / S =1-i A A / ρH Q P = A A 2A 1000η B ρ 水的密度,kg/m3; H A点压头,kPa; A Q A点流量,m3/s; A η 对应B点水泵效率 B / P P P = 2A= 2A 1A η i yA yA / P =P -P SA 1A 2A / ρH′Q P = A A A 1000η A H′ 对应A点的在n =const的 A 1 H-Q曲线上的压头,kPa; η 对应A点的水泵效率 A / ΔP=P -P A 1A", "说 明 / 两者交点流量Q 一般大于额定 max 流量Q ,以备长期运行后管路阻力增 e 加时,也能保证系统流量不低于Q , e 不影响系统正常使用。 过A点作通 过原点O的相似工况抛物线,与n = 1 const的H-Q曲线交于点B,得对应于 B点的Q 和η B B / 由供水管路静压头,管路沿程和局 部阻力计算求得,R=H +KQ2 0 / Q n = An 2A Q 1 B / n i = 2A A n 1 / η =i yA A / S =1-i A A / ρH Q P = A A 2A 1000η B ρ 水的密度,kg/m3; H A点压头,kPa; A Q A点流量,m3/s; A η 对应B点水泵效率 B / P P P = 2A= 2A 1A η i yA yA / P =P -P SA 1A 2A / ρH′Q P = A A A 1000η A H′ 对应A点的在n =const的 A 1 H-Q曲线上的压头,kPa; η 对应A点的水泵效率 A"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 610, "tables": [
+   {"header_rows": 2, "rows": [
+     [["序 列"], ["名 称"], ["计算公式或来源"], ["说 明"]],
+     [["12"], ["在Q 工况运转h小时后所节约的", "A", "电能A/kW·h"], ["A=ΔPh"], []]],
+    "normalized": {"columns": ["序 列 / 12", "名 称 / 在Q 工况运转h小时后所节约的 A 电能A/kW·h", "计算公式或来源 / A=ΔPh", "说 明"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

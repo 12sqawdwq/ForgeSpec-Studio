@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-10「气缸最大耗气量计算」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-10 \"气缸最大耗气量计算\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1368 页表 23-4-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1368, table 23-4-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-10",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "气缸最大耗气量计算",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1368
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "1.2 普通气缸"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1368, "text": ["指气缸活塞完成一次行程所需的耗气量", "定义", "Qmax=0.047D2Sp+0.1", "0.1× 1", "t", "最大耗气量", "式中 Qmax———最大耗气量,L/min(ANR)", "Qmax", "计算", "D———缸径,cm", "公式", "S———气缸行程,cm", "t———气缸一次往复行程所需的时间,s", "p———工作压力,MPa", "是由气缸内部容积和气缸每分钟的往复次数算出的耗气量平均值", "定义", "Q=0.00157ND2Sp+0.1", "平均耗气量", "0.1(L/min)(ANR)", "计算", "公式", "式中 N———气缸每分钟的往复次数", "耗气量计算", "曲线图", "上图表示了耗气量与工作压力和缸径之间的关系。耗气量用单位行程的当量耗气量表示", "例 有一缸径为50mm的普通型双作用气缸,缸径20mm,行程500mm,工作压力0.45MPa,求耗气量", "解:根据上图所示,确定选定缸径处的横线与工作压力处直线之间的交点,然后确定耗气量,但所得的值必须乘", "以气缸行程(cm)。这里,对于无杆腔的耗气量近似为0.09L/cm×50cm=4.5L。对于有杆腔,计算耗气量时,还应", "用行程体积减去活塞杆的体积,若活塞杆直径为20mm,其对应的耗气量应近似为0.014L/cm×50cm=0.7L。因", "例题", "此,有杆腔实际的耗气量为3.8L,则对于一次往复行程气缸的总耗气量为4.5L+3.8L=8.3L", "利用上述公式计算的耗气量仅为近似值,因为有时气缸内的空气并没有完全排放掉(特别是高速状况下),实际", "所需耗气量可能低于图上所读的数据", "1.2.3.5 连接与密封"]}]
+}

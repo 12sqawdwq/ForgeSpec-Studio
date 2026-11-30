@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-36「圆柱滚子轴承f2值」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-36 \"圆柱滚子轴承f2值\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1072 页表 8-2-36，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1072, table 8-2-36, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-36",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "圆柱滚子轴承f2值",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1072
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "3.6 滚动轴承的摩擦计算与温升"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1072, "tables": [
+   {"header_rows": 2, "rows": [
+     [["轴承类型"], ["润滑方式"], []],
+     [[], ["脂润滑"], ["油润滑"]],
+     [["带保持架优化设计"], ["0.0003"], ["0.0002"]],
+     [["带保持架其他设计"], ["0.009"], ["0.006"]],
+     [["单列端装滚子"], ["0.006"], ["0.003"]],
+     [["双列满装滚子"], ["0.015"], ["0.009"]]],
+    "normalized": {"columns": ["轴承类型", "润滑方式 / 脂润滑", "润滑方式 / 油润滑"],
+     "rows": [
+      ["带保持架优化设计", "0.0003", "0.0002"],
+      ["带保持架其他设计", "0.009", "0.006"],
+      ["单列端装滚子", "0.006", "0.003"],
+      ["双列满装滚子", "0.015", "0.009"]],
+     "unaligned": [
+      ]}}]}]
+}

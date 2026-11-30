@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-3-96「滚柱数及尺寸参考值」的原样数据（第7篇  轴及其连接 / 第3章  离合器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-3-96 \"滚柱数及尺寸参考值\" as printed (第7篇  轴及其连接 / 第3章  离合器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 713 页表 7-3-96，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 713, table 7-3-96, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-3-96",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "滚柱数及尺寸参考值",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   713
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第3章  离合器",
+  "section": "10.4 超越离合器的计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 713, "tables": [
+   {"header_rows": 1, "rows": [
+     [["使用离合器的设备"], ["滚柱数目z"], ["D (R z )", "d r"], ["b/d"]],
+     [["起升机构", "汽车传动系", "汽车启动器", "自行车"], ["4", "8~20", "4~5", "5"], ["8", "9~15", "4.5~6.0", "4.5~6.0"], ["1.25~1.50", "1.5~3.0", "1.25~1.50", "2"]]],
+    "normalized": {"columns": ["使用离合器的设备", "滚柱数目z", "D (R z ) d r", "b/d"],
+     "rows": [
+      ["起升机构", "4", "8", "1.25~1.50"],
+      ["汽车传动系", "8~20", "9~15", "1.5~3.0"],
+      ["汽车启动器", "4~5", "4.5~6.0", "1.25~1.50"],
+      ["自行车", "5", "4.5~6.0", "2"]],
+     "unaligned": [
+      ]}}]}]
+}

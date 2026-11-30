@@ -44,6 +44,8 @@ A language model (DeepSeek by default) only decomposes the brief and talks to th
 
 [`docs/architecture.md`](docs/architecture.md) describes the design model, the loop and its limits.
 
+The [five-layer handbook review inventory](docs/handbook-review/README.md) tracks extracted candidate tables, source references and unresolved quality flags. These materials are awaiting source review; they are not approved runtime rules.
+
 ## Quick start
 
 Requirements: Python 3.11 with [uv](https://docs.astral.sh/uv/), Node.js 24 or newer, pnpm, and a DeepSeek API key.

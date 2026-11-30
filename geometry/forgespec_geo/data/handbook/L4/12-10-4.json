@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-10-4「片弹簧计算示例」的原样数据（第12篇  弹簧 / 第10章  片弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-10-4 \"片弹簧计算示例\" as printed (第12篇  弹簧 / 第10章  片弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 613–614 页表 12-10-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 613–614, table 12-10-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-10-4",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "片弹簧计算示例",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   613,
+   614
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第10章  片弹簧",
+  "section": "片弹簧计算示例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 613, "text": ["试计算触点的压力并验算片弹簧应力", "项  目", "公 式 及 数 据", "单位", "a=26", "C0=L", "13×1.5=3", "mm", "触头自由位移C0", "L2", "fA=C0-c=3-2.5=0.5", "mm", "片簧A点的挠度fA", "计", "查表12-10-3得P及F", "算", "2L2", "1σp", "bh2σp", "3Eh×fA=Ebh3", "T=P", "项", "F×fA=", "fA", "6L1", "N", "4L3", "触头压力T", "1", "目", "=119952×5×0.33", "×0.5=0.22", "4×213"]},
+  {"page": 614, "tables": [
+   {"header_rows": 2, "rows": [
+     [["项 目"], [], ["单位"], ["公 式 及 数 据"]],
+     [["计", "算", "项", "目"], ["最大应力σ", "max"], ["MPa"], ["M 67L", "σ = max= 1", "max W bh2", "6×0.22×21", "= =61.6<250,符合要求", "5×0.32"]]],
+    "normalized": {"columns": ["项 目 / 计 算 项 目", "项 目 / 最大应力σ max", "单位 / MPa", "公 式 及 数 据 / M 67L σ = max= 1 max W bh2 6×0.22×21 = =61.6<250,符合要求 5×0.32"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

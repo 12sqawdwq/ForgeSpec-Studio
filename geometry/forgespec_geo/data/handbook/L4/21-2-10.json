@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-2-10「液压系统工况图」的原样数据（第21篇  液压传动 / 第2章  液压系统设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-2-10 \"液压系统工况图\" as printed (第21篇  液压传动 / 第2章  液压系统设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 56 页表 21-2-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 56, table 21-2-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-2-10",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "液压系统工况图",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   56
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第2章  液压系统设计",
+  "section": "2.3 绘制液压系统工况图"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 56, "tables": [
+   {"header_rows": 6, "rows": [
+     [["内 容"], ["工况图名称"], [], []],
+     [[], ["动作线图(位移、转角图)"], ["速 度 图"], ["载 荷 图"]],
+     [["函数式"], ["S,φ=f(t)"], ["v,n=f(t)"], ["F,τ =f(t)"]],
+     [["式中参数的意义"], ["S:液压缸行程", "φ:摆动缸或液压马达转角"], ["v:液压缸行程速度", "n:液压马达转速"], ["F:液压缸的载荷(力)", "τ:液压马达的工作扭矩"]],
+     [[], ["t:时间;t=0~T,T为工作循环周期时间"], [], []],
+     [["工况图示例"], ["图21-2-1a"], ["图21-2-1b"], ["图21-2-1c"]]],
+    "normalized": {"columns": ["内 容 / 函数式 / 式中参数的意义 / 工况图示例", "工况图名称 / 动作线图(位移、转角图) / S,φ=f(t) / S:液压缸行程 φ:摆动缸或液压马达转角 / t:时间;t=0~T,T为工作循环周期时间 / 图21-2-1a", "工况图名称 / 速 度 图 / v,n=f(t) / v:液压缸行程速度 n:液压马达转速 / t:时间;t=0~T,T为工作循环周期时间 / 图21-2-1b", "工况图名称 / 载 荷 图 / F,τ =f(t) / F:液压缸的载荷(力) τ:液压马达的工作扭矩 / t:时间;t=0~T,T为工作循环周期时间 / 图21-2-1c"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

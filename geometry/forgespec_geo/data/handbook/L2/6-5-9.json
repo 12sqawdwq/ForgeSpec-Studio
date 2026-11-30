@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-5-9「胀套连接轮毂外径」的原样数据（第6篇  连接与紧固 / 第5章  胀紧连接和型面连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-5-9 \"胀套连接轮毂外径\" as printed (第6篇  连接与紧固 / 第5章  胀紧连接和型面连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 333 页表 6-5-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 333, table 6-5-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-5-9",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "胀套连接轮毂外径",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   333
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第5章  胀紧连接和型面连接",
+  "section": "1.4 胀紧连接套的选用(摘自GB/T28701—2012)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 333, "text": ["轮毂外径", "毂孔与胀套连接型式", "毂孔与胀套连接有A、B、C三种型式,如图a~图h所示。最好采用毂型A、C,因其用料少,省工时。毂型B用后会产生锈", "蚀,拆卸困难", "毂型A:C1=1", "毂型B:C1=0.8", "毂型C:C1=0.6", "与胀套连接的轮毂外径Da", "ReH+p′fC1", "Da≥D", "ReH-p′fC1", "式中 D———胀套外径,mm;", "ReH———轮毂材料的屈服极限,MPa;", "p′f———胀套与轮毂结合面上的压强,MPa;", "C1———系数,轮毂与装在毂孔中的胀套宽度相同时C1=1"]}]
+}

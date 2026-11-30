@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-3-38「3.1.7 工作持续率与环境温度的关系」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第3章  电动、液压推杆与升降机）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-3-38 \"3.1.7 工作持续率与环境温度的关系\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第3章  电动、液压推杆与升降机). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 874 页表 18-3-38，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 874, table 18-3-38, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-3-38",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "3.1.7 工作持续率与环境温度的关系",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   874
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第3章  电动、液压推杆与升降机",
+  "section": "3.1 SWL蜗轮螺杆升降机(摘自JB/T8809—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 874, "tables": [
+   {"header_rows": 0, "rows": [
+     [["环境温度/°C"], ["50"], ["60"], ["70"], ["80"]],
+     [["许用最大工作持续率/%·h-1"], ["18"], ["15"], ["10"], ["5"]],
+     [["许用最大工作持续率/%·(10min)-1"], ["36"], ["30"], ["20"], ["10"]]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ["环境温度/°C", "50", "60", "70", "80"],
+      ["许用最大工作持续率/%·h-1", "18", "15", "10", "5"],
+      ["许用最大工作持续率/%·(10min)-1", "36", "30", "20", "10"]],
+     "unaligned": [
+      ]}}]}]
+}

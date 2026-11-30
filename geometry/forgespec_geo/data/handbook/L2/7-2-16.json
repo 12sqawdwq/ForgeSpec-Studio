@@ -1,0 +1,48 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-16「鼓形齿联轴器径向补偿量」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-16 \"鼓形齿联轴器径向补偿量\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 473 页表 7-2-16，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 473, table 7-2-16, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-16",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "鼓形齿联轴器径向补偿量",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   473
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "公称转矩"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 473, "tables": [
+   {"header_rows": 1, "rows": [
+     [[], ["型号"], ["GIICL1"], ["GIICL2"], ["GIICL3", "GCLD1"], ["GIICL4", "GCLD2"], ["GIICL5", "GCLD3"], ["GIICL6", "GCLD4"], ["GIICL7", "GCLD5"], ["GIICL8", "GCLD6"], ["GIICL9", "GCLD7"]],
+     [[], ["许用径向", "补偿量ΔY"], ["0.63"], ["0.72"], ["0.76"], ["0.86"], ["0.96"], ["0.98"], ["1.05"], ["1.16"], ["1.20"]],
+     [[], ["型号"], ["GIICL10", "GCLD8"], ["GIICL11", "GCLD9"], ["GIICL12", "GCLD10"], ["GIICL13"], ["GIICL14"], ["GIICL15"], ["GIICL16"], ["GIICL17"], ["GIICL18"]],
+     [[], ["许用径向", "补偿量ΔY"], ["1.30"], ["1.40"], ["1.60"], ["1.70"], ["3.00"], ["3.20"], ["3.60"], ["3.70"], ["3.90"]],
+     [[], ["型号"], ["GIICL19"], ["GIICL20"], ["GIICL21"], ["GIICL22"], ["GIICL23"], ["GIICL24"], ["GIICL25"], ["—"], ["—"]],
+     [[], ["许用径向", "补偿量ΔY"], ["4.00"], ["4.30"], ["4.50"], ["4.70"], ["5.20"], ["5.50"], ["5.70"], ["—"], ["—"]]],
+    "normalized": {"columns": ["", "型号", "GIICL1", "GIICL2", "GIICL3 GCLD1", "GIICL4 GCLD2", "GIICL5 GCLD3", "GIICL6 GCLD4", "GIICL7 GCLD5", "GIICL8 GCLD6", "GIICL9 GCLD7"],
+     "rows": [
+      [null, "许用径向", "0.63", "0.72", "0.76", "0.86", "0.96", "0.98", "1.05", "1.16", "1.20"],
+      [null, "补偿量ΔY", "0.63", "0.72", "0.76", "0.86", "0.96", "0.98", "1.05", "1.16", "1.20"],
+      [null, "型号", "GIICL10", "GIICL11", "GIICL12", "GIICL13", "GIICL14", "GIICL15", "GIICL16", "GIICL17", "GIICL18"],
+      [null, "型号", "GCLD8", "GCLD9", "GCLD10", "GIICL13", "GIICL14", "GIICL15", "GIICL16", "GIICL17", "GIICL18"],
+      [null, "许用径向", "1.30", "1.40", "1.60", "1.70", "3.00", "3.20", "3.60", "3.70", "3.90"],
+      [null, "补偿量ΔY", "1.30", "1.40", "1.60", "1.70", "3.00", "3.20", "3.60", "3.70", "3.90"],
+      [null, "型号", "GIICL19", "GIICL20", "GIICL21", "GIICL22", "GIICL23", "GIICL24", "GIICL25", "—", "—"],
+      [null, "许用径向", "4.00", "4.30", "4.50", "4.70", "5.20", "5.50", "5.70", "—", "—"],
+      [null, "补偿量ΔY", "4.00", "4.30", "4.50", "4.70", "5.20", "5.50", "5.70", "—", "—"]],
+     "unaligned": [
+      ]}}]}]
+}

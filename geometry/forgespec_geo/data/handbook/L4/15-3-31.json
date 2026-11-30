@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-31「当量齿轮重合度公式」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-31 \"当量齿轮重合度公式\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1248 页表 15-3-31，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1248, table 15-3-31, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-31",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "当量齿轮重合度公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1248
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "6.2 接触强度校核计算(摘自GB/T10062.2—2003)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1248, "tables": [
+   {"header_rows": 10, "rows": [
+     [["项 目"], ["代号"], ["计 算 公 式"], []],
+     [[], [], ["小 齿 轮"], ["大 齿 轮"]],
+     [["分度圆直径"], ["d", "v"], ["R-0.5b", "d = d", "v1 Rcosδ 1", "1"], ["R-0.5b", "d = d", "v2 Rcosδ 2", "2"]],
+     [["中心距"], ["a", "v"], ["1", "a = (d +d )", "v 2 v1 v2"], []],
+     [["齿顶圆直径"], ["d", "va"], ["d =d +2(h -0.5btanθ )", "va1 v1 a1 a1"], ["d =d +2(h -0.5btanθ )", "va2 v2 a2 a2"]],
+     [["端面齿形角"], ["α", "vt"], ["α =arctan(tanα/cosβ )", "vt m"], []],
+     [["基圆直径"], ["d", "vb"], ["d =d cosα", "vb1 v1 vt"], ["d =d cosα", "vb2 v2 vt"]],
+     [["啮合线长度"], ["g", "vα"], ["g =0.5( d2 va1-d2 vb1+ d2 va2-d2 vb2)-a vsinα", "vα vt"], []],
+     [["端面重合度"], ["ε", "vα"], ["g R", "ε = πm(R-0v .α", "vα 5b)cosα", "vt"], []],
+     [["纵向重合度"], ["ε", "vβ"], ["0.85bRtanβ", "ε = πm(R-0.5bm", "vβ )"], []]],
+    "normalized": {"columns": ["项 目 / 分度圆直径 / 中心距 / 齿顶圆直径 / 端面齿形角 / 基圆直径 / 啮合线长度 / 端面重合度 / 纵向重合度", "代号 / d v / a v / d va / α vt / d vb / g vα / ε vα / ε vβ", "计 算 公 式 / 小 齿 轮 / R-0.5b d = d v1 Rcosδ 1 1 / 1 a = (d +d ) v 2 v1 v2 / d =d +2(h -0.5btanθ ) va1 v1 a1 a1 / α =arctan(tanα/cosβ ) vt m / d =d cosα vb1 v1 vt / g =0.5( d2 va1-d2 vb1+ d2 va2-d2 vb2)-a vsinα vα vt / g R ε = πm(R-0v .α vα 5b)cosα vt / 0.85bRtanβ ε = πm(R-0.5bm vβ )", "计 算 公 式 / 大 齿 轮 / R-0.5b d = d v2 Rcosδ 2 2 / 1 a = (d +d ) v 2 v1 v2 / d =d +2(h -0.5btanθ ) va2 v2 a2 a2 / α =arctan(tanα/cosβ ) vt m / d =d cosα vb2 v2 vt / g =0.5( d2 va1-d2 vb1+ d2 va2-d2 vb2)-a vsinα vα vt / g R ε = πm(R-0v .α vα 5b)cosα vt"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

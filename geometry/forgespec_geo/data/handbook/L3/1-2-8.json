@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-2-8「壁厚的过渡」的原样数据（第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-2-8 \"壁厚的过渡\" as printed (第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 244 页表 1-2-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 244, table 1-2-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-2-8",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "壁厚的过渡",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   244
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第2章  铸件设计的工艺性和铸件",
+  "section": ") a"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 244, "text": ["a+b", "1", "6~1", "R≥", "(", ")", "(", ")", "铸铁", "3", "2", "12~", "16~", "20~", "27~", "35~", "45~", "60~", "80~", "110~", "a+b", "b≤2a", "钢、可", "<12", "2", "16", "20", "27", "35", "45", "60", "80", "110", "150", "锻铸铁、", "6", "8", "10", "12", "15", "20", "25", "30", "35", "40", "R", "有色金属", "L≥4(b-a)", "铸 铁", "b>2a", "L≥5(b-a)", "钢", "R=2a+b", "b<1.5a", "2", "R=4a,L=4(a+b)", "b>1.5a", "最 小 铸 孔", "mm"]}]
+}

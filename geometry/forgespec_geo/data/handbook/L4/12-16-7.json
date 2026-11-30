@@ -1,0 +1,47 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-16-7「橡胶弯曲弹簧计算公式」的原样数据（第12篇  弹簧 / 第16章  橡胶弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-16-7 \"橡胶弯曲弹簧计算公式\" as printed (第12篇  弹簧 / 第16章  橡胶弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 674–675 页表 12-16-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 674–675, table 12-16-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-16-7",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "橡胶弯曲弹簧计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   674,
+   675
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第16章  橡胶弹簧",
+  "section": "4.5 橡胶弯曲弹簧计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 674, "text": ["扭转角α/rad", "备  注", "刚度T′/N·mm·rad-1", "形式及简图", "Ea=iG", "圆", "α=64Th", "πd4", "i=3.6(1+1.65S2)", "T′=Ea", "柱", "Eaπd4", "64h", "S=d", "4h", "形"]},
+  {"page": 675, "tables": [
+   {"header_rows": 11, "rows": [
+     [[], [], ["形式及简图"], [], [], ["扭转角α/rad"], ["刚度T′/N·mm·rad-1"], [], [], ["备 注"]],
+     [["圆"], [], [], [], [], [], [], [], [], ["E =iG", "a"]],
+     [["环", "形"], [], [], [], ["64Th", "α=", "E π(d4-d4)", "a 2 1"], [], ["T′=E", "a"], ["π(d4-d4)", "2 1", "64h"], [], ["i=3.6(1+1.65S2)", "d -d", "S= 2 1", "4h"]],
+     [["矩", "形"], [], [], [], ["12Th", "α=", "E a3b", "a"], [], ["T′=E", "a"], ["a3b", "12h"], [], ["E =iG", "a", "i=3.6(1+2.22S2)", "ab", "S=", "2(a+b)h"]],
+     [[". 6"], [], ["橡胶组合弹簧"], ["计算"], [], ["公式"], [], [], [], []],
+     [[], [], ["表12-16-8"], [], [], [], [], [], [], []],
+     [[], [], ["类别及简图"], [], [], ["变形f,f /mm", "r"], ["刚度P′,P′/N·mm-1", "r"], [], [], ["备 注"]],
+     [[], [], [], [], [], [], [], [], [], ["E =iG", "a"]],
+     [["压", "缩"], [], [], ["Ph 1", "f= ×", "2ab E sin2α+Gcos2α", "a"], [], [], ["2ab", "P′= ×(E sin2α+Gcos2α)", "h a"], [], [], ["i=3.6(1+1.65S2)", "ab", "S=", "2(a+b)h"]],
+     [[], [], [], [], [], [], [], [], [], ["a、b———宽度和长度,mm"]],
+     [["剪", "切"], [], [], ["=P rh 1", "f ×", "r 2ab E sin2α+Gcos2α", "a"], [], [], ["2ab", "P′ = ×(E sin2α+Gcos2α)", "r h a"], [], [], ["E =iG", "a"]]],
+    "normalized": {"columns": ["圆 / 环 形 / 矩 形 / . 6 / 压 缩 / 剪 切", "圆 / 环 形 / 矩 形 / . 6 / 压 缩", "形式及简图 / 圆 / 环 形 / 矩 形 / 橡胶组合弹簧 / 表12-16-8 / 类别及简图 / 压 缩", "形式及简图 / 圆 / 环 形 / 矩 形 / 计算 / 表12-16-8 / 类别及简图 / Ph 1 f= × 2ab E sin2α+Gcos2α a / =P rh 1 f × r 2ab E sin2α+Gcos2α a", "形式及简图 / 圆 / 64Th α= E π(d4-d4) a 2 1 / 12Th α= E a3b a / 计算 / 表12-16-8 / 类别及简图 / Ph 1 f= × 2ab E sin2α+Gcos2α a", "扭转角α/rad / 圆 / 64Th α= E π(d4-d4) a 2 1 / 12Th α= E a3b a / 公式 / 表12-16-8 / 变形f,f /mm r / Ph 1 f= × 2ab E sin2α+Gcos2α a", "刚度T′/N·mm·rad-1 / 圆 / T′=E a / 公式 / 表12-16-8 / 刚度P′,P′/N·mm-1 r / 2ab P′= ×(E sin2α+Gcos2α) h a / 2ab P′ = ×(E sin2α+Gcos2α) r h a", "刚度T′/N·mm·rad-1 / 圆 / π(d4-d4) 2 1 64h / a3b 12h / 公式 / 表12-16-8 / 刚度P′,P′/N·mm-1 r / 2ab P′= ×(E sin2α+Gcos2α) h a", "刚度T′/N·mm·rad-1 / 圆 / π(d4-d4) 2 1 64h / a3b 12h / 公式 / 表12-16-8 / 刚度P′,P′/N·mm-1 r / 2ab P′= ×(E sin2α+Gcos2α) h a", "备 注 / E =iG a / i=3.6(1+1.65S2) d -d S= 2 1 4h / E =iG a i=3.6(1+2.22S2) ab S= 2(a+b)h / 公式 / 表12-16-8 / i=3.6(1+1.65S2) ab S= 2(a+b)h / a、b———宽度和长度,mm"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

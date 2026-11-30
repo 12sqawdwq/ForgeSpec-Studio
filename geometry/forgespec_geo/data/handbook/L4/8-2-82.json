@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-82「角接触轴承轴向力计算」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-82 \"角接触轴承轴向力计算\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1152–1153 页表 8-2-82，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1152–1153, table 8-2-82, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-82",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "角接触轴承轴向力计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1152,
+   1153
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "11.3 角接触球轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1152, "tables": [
+   {"header_rows": 5, "rows": [
+     [["F 与S 方向一致", "a II"], ["成", "对", "安", "装", "轴", "承", "轴", "向", "力"], ["F 的方向", "a"], ["条 件"], ["轴承I轴向力"], ["轴承II轴向力"]],
+     [[], [], ["F 与S", "a II", "方向一致"], ["S ≤S F ≥0", "I II a", "S >S F ≥S -S", "I II a I II"], ["F =S +F", "aI II a"], ["F =S", "aII II"]],
+     [[], [], [], ["S >S F <S -S", "I II a I II"], ["F =S", "aI I"], ["F =S -F", "aII I a"]],
+     [[], [], ["F 与S", "a I", "方向一致"], ["S ≥S F ≥0", "I II a", "S <S F ≥S -S", "I II a II I"], ["F =S", "aI I"], ["F =S +F", "aII I a"]],
+     [[], [], [], ["S <S F <S -S", "I II a II I"], ["F =S -F", "aI II a"], ["F =S", "aII II"]]],
+    "normalized": {"columns": ["F 与S 方向一致 a II", "成 对 安 装 轴 承 轴 向 力", "F 的方向 a / F 与S a II 方向一致 / F 与S a I 方向一致", "条 件 / S ≤S F ≥0 I II a S >S F ≥S -S I II a I II / S >S F <S -S I II a I II / S ≥S F ≥0 I II a S <S F ≥S -S I II a II I / S <S F <S -S I II a II I", "轴承I轴向力 / F =S +F aI II a / F =S aI I / F =S -F aI II a", "轴承II轴向力 / F =S aII II / F =S -F aII I a / F =S +F aII I a"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 1153, "text": ["附加轴向力S为由轴承径向力引起的轴向力,在计算成对使用的单列角接触", "Fa与SI方向一致", "球轴承的当量动载荷时,应考虑进去", "附", "接触角α=15°  S=eFr,e为判断系数(见表8-2-81)", "加", "轴", "接触角α=25°  S=0.68Fr", "向", "力", "接触角α=40°  S=1.14Fr", "单列角接触球轴承(摘自GB/T292)", "符号含义与应用", "C—接触角α=15°的轴承", "AC—接触角α=25°的轴承", "B—接触角α=40°的轴承", "单列角接触球轴承是不可分离型,内", "圈和外圈不能分开安装。可同时承受径", "向、单向轴向载荷,承受纯径向载荷时,", "必须成对安装。"]}]
+}

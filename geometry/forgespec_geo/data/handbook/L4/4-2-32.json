@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-32「共轭凸轮理论轮廓方程」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-32 \"共轭凸轮理论轮廓方程\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1758–1759 页表 4-2-32，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1758–1759, table 4-2-32, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-32",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "共轭凸轮理论轮廓方程",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1758,
+   1759
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "3.6 滚子从动件凸轮工作轮廓的设计"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1758, "text": ["共轭凸轮理论轮廓方程式", "简  图", "方 程 式 及 说 明", "主凸轮:xC1=(s+s01)sinθ+e1cosθ", "yC1=(s+s01)cosθ-e1sinθ", "回凸轮:xC2=(s+s02)sinθ+e2cosθ", "yC2=(s+s02)cosθ-e2sinθ", "ds", "压力角:tanαi=", "dφ -ei", ") (s0i+si)", "(", "s0i=", "bi-e2", "i,i=1,2", "R2", "tanζi=ei", "bi-ei", "R2", "凸轮相位角:δ1=π+ζ2-ζ1", "滚子中心距:L=", "b1-e2", "1+", "b2-e2", "R2", "R2", "2", "滚子偏心距:E=e1+e2", "2+e2", "Rb2=", "b1-e2", "1+h", "R2", "(", ")", "1"]},
+  {"page": 1759, "text": ["简  图", "方 程 式 及 说 明", "主凸轮:", "xC1=[(Rb1+s)cos(γ1-θ)+s′(θ)sin(γ1-θ)]sinγ1", "yC1=[(Rb1+s)sin(γ1-θ)-s′(θ)cos(γ1-θ)]sinγ1", "回凸轮:", "xC2=[(Rb2+s)cos(γ2-θ)+s′(θ)sin(γ2-θ)]sinγ2", "yC2=[(Rb2+s)sin(γ2-θ)-s′(θ)cos(γ2-θ)]sinγ1", "压力角:αi=90°-γi Rb2=Rb1+hsinγ1", "凸轮相位角:", "δ1=π+(γ1-γ2)", "平底间距:", "Rb1", "Rb2", "L=", "+", "sinγ1", "sinγ2", "平底夹角:", "Ω=γ2-γ1", "主凸轮:", "xC1=Lsinθ-l1sin(Ψ+Ψ01+θ)  L=OA", "yC1=Lcosθ-l1cos(Ψ+Ψ0+θ)  li=ABi", "回凸轮:", "xC2=Lsinθ-l2(Ψ+Ψ02+θ)", "yC2=Lcosθ-l2(Ψ+Ψ02+θ)", "压力角:", "Lcos(Ψ+Ψ0i)-li(1+Ψ′)", "tanαi=", "Lsin(Ψ+Ψ0i)", "凸轮相位角:", "δ1=2π-(ζ1+ζ2)", "bi+L2-l2", "R2", "i", "cosζi=", ",i=1、2", "2LRbi", "摆杆相位角:", "δ2=Ψ01+Ψ02", "i-R2", "L2+l2", "bi", "cosΨ0i=", ",i=1、2", "2Lli", "2-2Ll2cosΨ02", "L2+l2", "Rb2=", "主凸轮:", "xC1=LΨ′", "1+Ψ′sinθ-[e1+Lsin(Ψ+Ψ01)/(1+Ψ′)]×", "cos(θ+Ψ+Ψ01)", "yC1=LΨ′", "1+Ψ′cosθ+[e1+Lsin(Ψ+Ψ01)/(1+Ψ′)]×", "sin(θ+Ψ+Ψ01)", "回凸轮:", "xC2=LΨ′", "1+Ψ′sinθ-[e2+Lsin(Ψ+Ψ02)/(1+Ψ′)]×", "cos(θ+Ψ+Ψ02)", "yC2=LΨ′", "1+Ψ′cosθ+[e2+Lsin(Ψ+Ψ02)/(1+Ψ′)]×", "sin(θ+Ψ+Ψ02)", "凸轮相位角:δ1=π+(Ψ01+Ψ02)  L=OA", "Rbi-ei", "摆杆相位角:δ2=Ψ01+Ψ02,sinΨ0i=", "L", "压力角:tanαi=-e(1+Ψ′)/Lcos(Ψ+Ψ0i)", "Rb2=Lsin(Ψ01+Ψm)+e1 Ψm———总摆角"]}]
+}

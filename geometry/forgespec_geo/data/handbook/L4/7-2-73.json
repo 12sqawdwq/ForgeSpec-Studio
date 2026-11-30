@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-73「偶合器调速原理」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-73 \"偶合器调速原理\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 559 页表 7-2-73，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 559, table 7-2-73, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-73",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "偶合器调速原理",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   559
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": ") =ηyηm"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 559, "text": ["调速原理", "调 速 原 理 及 说 明", "调速形式", "由外部油泵供应的进入偶合器流道的", "流量不变,勺管排油能力大于供油,流道", "内存油面(即充油度q)与勺管孔口齐", "平,移动勺管于最内和最外缘两极限位", "勺管,出口调节", "置(即全充油和排空)之间任一位置,可", "导管口调节原理", "得对应充油度q和输出转速n2,实现无", "1—泵轮;2—涡轮;3—流通孔;4—排油;5—导管;", "6—副叶片;7—转动外壳;8—进油管;9—旋转油环", "级调速", "流道外侧有数个喷油嘴常开连续喷", "油,流道的充满程度视勺管提供的油量", "而定。勺管伸入最下侧(外缘),旋转油", "壳内存油几乎全由勺管勺取供应流道,", "勺管和喷嘴,进口", "流道全充满,输出轴全速;勺管拉起至上", "调节", "限位置,流道内油由喷嘴排入旋转油壳,", "流道排空,输出最低速,勺管置于两极限", "位置之间,即得对应流道充油度q和输", "出转速n2实现无级调速"]}]
+}

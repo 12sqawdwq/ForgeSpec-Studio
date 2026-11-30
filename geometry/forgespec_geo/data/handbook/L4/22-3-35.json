@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-35「泵控马达流量方程」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-35 \"泵控马达流量方程\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 916–917 页表 22-3-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 916–917, table 22-3-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-35",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "泵控马达流量方程",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   916,
+   917
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": ") TL(s)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 916, "text": ["项  目", "图 或 公 式", "说", "明", "见表22-3-33中图b", "同表22-3-33", "物理模型", "泵的流量", "Qp(s)=Dpnp-Ctpp1(s)", "Dp=常数", "方程", "V0", "Qp(s)-Ctmp1(s)=Dmsθm(s)+", ") sp1(s)", "Kdm———变量马达的排量梯度,m3/rad2", "高压腔的", "(", "βe", "φm———马达变量的偏角,rad", "连续性方程", "式中 Dm=Kdmφm", "动态", "特性", "KT=Kdmp10,为马达力矩系数,N·m/rad", "马达轴的", "p10———高压腔压力的初始值,N/m2", "KTφm(s)+Dm0p1(s)=(Jts2+Bms+G)θm(s)+TL(s)", "力矩平衡", "Dm0=Kdmφm0,为马达的初始排量,m3/rad", "方程", "φm0———马达初始偏角,rad"]},
+  {"page": 917, "text": ["项  目", "图 或 公 式", "说  明", "方块图", "与变量泵-定量马达相比,方块图中多了一个KT环节的并联通道", "(3)变量泵-变量马达的动态特性", "变量泵-变量马达实质上是变量泵-定量马达和定量泵-变量马达两种情况的组合。"]}]
+}

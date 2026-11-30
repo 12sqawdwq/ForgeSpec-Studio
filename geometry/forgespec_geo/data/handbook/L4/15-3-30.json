@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-30「重合度系数Zε」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-30 \"重合度系数Zε\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1248 页表 15-3-30，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1248, table 15-3-30, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-30",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "重合度系数Zε",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1248
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "6.2 接触强度校核计算(摘自GB/T10062.2—2003)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1248, "text": ["斜齿、弧齿", "类  型", "直  齿", "εvβ<1", "εvβ≥1", "4-εvα", "4-εvα", "1", "εvβ", "Zε =", "Zε", "Zε =", "(1-εvβ)+", "Zε =", "3", "εvα", "3", "εvα", "注:εvα和εvβ按表15-3-31计算。"]}]
+}

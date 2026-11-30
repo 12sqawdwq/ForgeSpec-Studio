@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-99「螺旋线跑合量yβ计算」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-99 \"螺旋线跑合量yβ计算\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1093 页表 15-1-99，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1093, table 15-1-99, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-99",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "螺旋线跑合量yβ计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1093
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "8.4 疲劳强度校核计算(摘自GB/T3480—1997)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1093, "tables": [
+   {"header_rows": 4, "rows": [
+     [["齿轮材料"], ["螺旋线跑合量y (μm),跑合系数x", "β β"], ["适用范围及限制条件"]],
+     [["结构钢、调质钢、珠光体", "或贝氏体球墨铸铁"], ["320", "y = F", "β σ βx", "Hlim", "320", "x =1-", "β σ", "Hlim"], ["v>10m/s时,y ≤12800/σ ,F ≤40μm;", "β Hlim βx", "5<v≤10m/s时,y ≤25600/σ ,F ≤80μm;", "β Hlim βx", "v≤5m/s时,y 无限制", "β"]],
+     [["灰铸铁、铁素体球墨铸铁"], ["y =0.55F", "β βx", "x =0.45", "β"], ["v>10m/s时,y ≤22μm,F ≤40μm;", "β βx", "5<v≤10m/s时,y ≤45μm,F ≤80μm;", "β βx", "v≤5m/s时,y 无限制", "β"]],
+     [["渗碳淬火钢、表面硬化", "钢、氮化钢、氮碳共渗钢、表", "面硬化球墨铸铁"], ["y =0.15F", "β βx", "x =0.85", "β"], ["y ≤6μm,F ≤40μm", "β βx"]]],
+    "normalized": {"columns": ["齿轮材料 / 结构钢、调质钢、珠光体 或贝氏体球墨铸铁 / 灰铸铁、铁素体球墨铸铁 / 渗碳淬火钢、表面硬化 钢、氮化钢、氮碳共渗钢、表 面硬化球墨铸铁", "螺旋线跑合量y (μm),跑合系数x β β / 320 y = F β σ βx Hlim 320 x =1- β σ Hlim / y =0.55F β βx x =0.45 β / y =0.15F β βx x =0.85 β", "适用范围及限制条件 / v>10m/s时,y ≤12800/σ ,F ≤40μm; β Hlim βx 5<v≤10m/s时,y ≤25600/σ ,F ≤80μm; β Hlim βx v≤5m/s时,y 无限制 β / v>10m/s时,y ≤22μm,F ≤40μm; β βx 5<v≤10m/s时,y ≤45μm,F ≤80μm; β βx v≤5m/s时,y 无限制 β / y ≤6μm,F ≤40μm β βx"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

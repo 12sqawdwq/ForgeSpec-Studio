@@ -1,0 +1,63 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-13-2「Hexact型机床技术特性」的原样数据（第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-13-2 \"Hexact型机床技术特性\" as printed (第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 823 页表 1-13-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 823, table 1-13-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-13-2",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "Hexact型机床技术特性",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   823
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第13章  机械设计的巧（新）例与错例",
+  "section": "1.19 整机的合理布局"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 823, "tables": [
+   {"header_rows": 2, "rows": [
+     [["部件名称"], ["特 性"], ["技术规格"]],
+     [["主轴部件"], ["电主轴型号及制造商"], ["MFW-1230,Fisher公司"]],
+     [[], ["最高转速/r·min-1"], ["40000"]],
+     [[], ["功率/kW"], ["12.5"]],
+     [[], ["刀柄规格"], ["SK30"]],
+     [[], ["外形尺寸/mm×mm"], ["φ120×480"]],
+     [["伸缩杆"], ["杆件型号及制造商"], ["GLAE,INA公司"]],
+     [[], ["最大伸缩长度/mm"], ["400"]],
+     [[], ["滚珠丝杠螺距/mm"], ["5"]],
+     [[], ["铰链最大偏转角/(°)"], ["±40"]],
+     [["伺服驱动"], ["伺服电动机转速/r·min-1"], ["3000"]],
+     [[], ["伺服电动机转矩/N·m"], ["4.3"]],
+     [[], ["最大进给力/N"], ["5000"]],
+     [[], ["杆件最大伸缩速度/m·min-1"], ["15"]],
+     [[], ["主轴最大移动速度/m·min-1"], ["30"]],
+     [["机床外形尺寸/mm×mm×mm"], ["2150×1700×2100"], []]],
+    "normalized": {"columns": ["部件名称 / 主轴部件", "特 性 / 电主轴型号及制造商", "技术规格 / MFW-1230,Fisher公司"],
+     "rows": [
+      [null, "最高转速/r·min-1", "40000"],
+      [null, "功率/kW", "12.5"],
+      [null, "刀柄规格", "SK30"],
+      [null, "外形尺寸/mm×mm", "φ120×480"],
+      ["伸缩杆", "杆件型号及制造商", "GLAE,INA公司"],
+      [null, "最大伸缩长度/mm", "400"],
+      [null, "滚珠丝杠螺距/mm", "5"],
+      [null, "铰链最大偏转角/(°)", "±40"],
+      ["伺服驱动", "伺服电动机转速/r·min-1", "3000"],
+      [null, "伺服电动机转矩/N·m", "4.3"],
+      [null, "最大进给力/N", "5000"],
+      [null, "杆件最大伸缩速度/m·min-1", "15"],
+      [null, "主轴最大移动速度/m·min-1", "30"],
+      ["机床外形尺寸/mm×mm×mm", "2150×1700×2100", null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-2-112「NAZD、NAZF减速器热功率」的原样数据（第17篇  减速器、变速器 / 第2章  标准减速器及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-2-112 \"NAZD、NAZF减速器热功率\" as printed (第17篇  减速器、变速器 / 第2章  标准减速器及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 271 页表 17-2-112，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 271, table 17-2-112, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-2-112",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "NAZD、NAZF减速器热功率",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   271
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第2章  标准减速器及产品",
+  "section": "7.1 NGW型行星齿轮减速器(摘自JB/T6502—1993)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 271, "text": ["规   格", "散热冷却条件", "200224250280315355400450500560630710800900", "10001120125014001600", "环境条件", "Ph1/kW", "没有冷", "小空间、小厂房", "6", "8", "11", "16", "23", "28", "35", "47", "58", "69", "85104136171", "223", "267", "353", "425", "573", "却措施", "8.5", "12", "17", "24", "34", "42", "52", "70", "87103127156204257", "335", "400", "529", "628", "860", "较大空间或厂房", "12", "17", "24", "34", "48", "59", "7398.7123145179220288362", "472", "564", "746", "899", "1212", "户外露天", "Ph2按载荷P2及其工况条件、稀油站的流量和容积来确定", "稀油站循环油润滑", "kW"]}]
+}

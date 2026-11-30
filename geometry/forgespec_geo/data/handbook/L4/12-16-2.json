@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-16-2「橡胶弹簧许用应力及应变」的原样数据（第12篇  弹簧 / 第16章  橡胶弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-16-2 \"橡胶弹簧许用应力及应变\" as printed (第12篇  弹簧 / 第16章  橡胶弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 671 页表 12-16-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 671, table 12-16-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-16-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "橡胶弹簧许用应力及应变",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   671
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第16章  橡胶弹簧",
+  "section": "橡胶弹簧的许用应力及许用应变"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 671, "tables": [
+   {"header_rows": 2, "rows": [
+     [["变形形式"], ["许用应力σ/MPa"], [], ["许用应变ε/%"], []],
+     [[], ["静 载 荷"], ["变 载 荷"], ["静 载 荷"], ["变 载 荷"]],
+     [["压缩"], ["3"], ["1.0"], ["15"], ["5"]],
+     [["剪切"], ["1.5"], ["0.4"], ["25"], ["8"]],
+     [["扭转"], ["2"], ["0.7"], ["—"], ["—"]]],
+    "normalized": {"columns": ["变形形式", "许用应力σ/MPa / 静 载 荷", "许用应力σ/MPa / 变 载 荷", "许用应变ε/% / 静 载 荷", "许用应变ε/% / 变 载 荷"],
+     "rows": [
+      ["压缩", "3", "1.0", "15", "5"],
+      ["剪切", "1.5", "0.4", "25", "8"],
+      ["扭转", "2", "0.7", "—", "—"]],
+     "unaligned": [
+      ]}}]}]
+}

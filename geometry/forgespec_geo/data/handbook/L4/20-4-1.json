@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-1「轴心受压构件截面分类」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-1 \"轴心受压构件截面分类\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1204–1205 页表 20-4-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1204–1205, table 20-4-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轴心受压构件截面分类",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1204,
+   1205
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": "1.2 柱的截面形状"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1204, "text": ["轴心受压构件的截面类型", "对x轴", "对y轴", "截面分类", "y", "a类", "a类", "x", "x", "y", "ᐘᒜ", "b", "y", "a类", "b类", "x", "x", "h", "y", "0 İ", "ᐘᒜb  h    0.8", "板厚", "t<40mm", "b", "y", "y", "y", "y", "y", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "h", "b类", "b类", "y", "y", "y", "y", "y", "54Ў'ߛE", "&᥹", "E ǃ&᥹", "ɔӊᆑ !    20)", "̆", "&᥹", "\u0012", "̆", "E b  h    0.8"]},
+  {"page": 1205, "text": ["对x轴", "对y轴", "截面分类", "y", "y", "b类", "b类", "x", "x", "x", "x", "y", "y", "ᐘᒜ", "ᐘᒜ ܟ", "y", "y", "y", "y", "y", "b类", "c类", "x", "x", "x", "x", "x", "x", "x", "x", "x", "x", "y", "y", "y", "y", "y", "y", "y", "y", "y", "x", "x", "x", "x", "x", "x", "x", "x", "板厚", "t<40mm", "y", "y", "y", "y", "y", "y", "y", "x", "x", "x", "x", "x", "x", "y", "c类", "c类", "y", "y", "ᐘᒜĂ", "ፋᏏᆐᐘᒜ  ༤ܟ", "y", "y", "x", "x", "x", "x", "y", "y", "!ۇ   ܈!!!20", "İ", "40mm≤t<80mm", "b类", "c类", "b", "y", "x", "x", "h", "t≥80mm", "c类", "d类", "ᐘᒜ ᔊተ Hተ", "y", "b类", "b类", "y", "翼缘为焰切边", "x", "x", "c类", "d类", "y", "翼缘为轧制或剪切边", "ᔊተ  -ۇ t    40mm", "İ", "板件宽厚比>20", "b类", "b类", "y", "x", "x", "板件宽厚比≤20", "c类", "c类", "y", "ረተ  -ۇ t    40mm", "İ"]}]
+}

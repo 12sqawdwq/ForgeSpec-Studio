@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-4-13「单自由度系统传递函数」的原样数据（第19篇  机械振动的控制及利用 / 第4章  非线性振动与随机振动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-4-13 \"单自由度系统传递函数\" as printed (第19篇  机械振动的控制及利用 / 第4章  非线性振动与随机振动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 949 页表 19-4-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 949, table 19-4-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-4-13",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "单自由度系统传递函数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   949
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第4章  非线性振动与随机振动",
+  "section": "3.2 单自由度线性系统的传递函数"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 949, "text": ["项  目", "数 学 表 达 式", "动  态  特  征", "1", "H(ω)=", "̈x+2ζω0̇x+ω2", "0x=ω2", "0eiωt", "(ω2", "0-ω2)+i2ζω0ω", "m ζ =α", "C", "K", "1", "=", "式中 ω0=", "|H(ω)|=", "频率响应函数", "ω0", "2", "mK", "(ω2", "0-ω2)2+4ζ2ω2", "0ω2", "x(t)=H(ω)ω2", "0eiωt", "2ζω0ω", "α=arctan", "H(ω)可通过计算或测试得到", "ω2", "0-ω2", "上述方程的解:", "x(t)=∫", "t", "f(τ)h(t-τ)dτ (杜哈曼积分)", "ω2", "0", "0", "-ζω0tsinωdt", "h(t)=", "e", "ωd", "脉冲响应函数", "式中 f(τ)=ω2", "0eiωτ", "其中 ωd=ω0", "1-ζ2", "杜哈曼积分的卷积形式:", "x(t)=∫", "∞", "-∞h(θ)f(t-θ)dθ", "2π∫", "1", "∞", "-iωtdt", "-∞h(t)e", "H(ω)=", "H(ω)和h(t)的", "H(ω)、h(t)都是反映系统动态特性的,它只与系统本", "h(t)=∫", "身参数有关,与输入的性质无关", "∞", "关系", "-∞H(ω)eiωtdω", "注:1.系统的传递函数只反映系统的动态特性,与激励性质无关,简谐激励或随机激励都一样传递。", "2.频响函数为复数形式的输出(响应)和输入(激励)之比。", "3.3 单自由度线性系统的随机响应"]}]
+}

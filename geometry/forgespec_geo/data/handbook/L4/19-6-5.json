@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-6-5「料层厚度影响系数」的原样数据（第19篇  机械振动的控制及利用 / 第6章  机械振动的利用）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-6-5 \"料层厚度影响系数\" as printed (第19篇  机械振动的控制及利用 / 第6章  机械振动的利用). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1017 页表 19-6-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1017, table 19-6-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-6-5",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "料层厚度影响系数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1017
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第6章  机械振动的利用",
+  "section": "2.5 物料平均速度"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1017, "tables": [
+   {"header_rows": 3, "rows": [
+     [["表19-6-5"], ["料层厚度影响系数C", "h"], [], []],
+     [["料层厚度"], ["薄 料 层"], ["中厚料层"], ["厚 料 层"]],
+     [["C", "h"], ["0.9~1"], ["0.8~0.9"], ["0.7~0.8"]]],
+    "normalized": {"columns": ["表19-6-5 / 料层厚度 / C h", "料层厚度影响系数C h / 薄 料 层 / 0.9~1", "料层厚度影响系数C h / 中厚料层 / 0.8~0.9", "料层厚度影响系数C h / 厚 料 层 / 0.7~0.8"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

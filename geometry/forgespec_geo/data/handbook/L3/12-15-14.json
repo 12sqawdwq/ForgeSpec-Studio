@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-15-14「2.6.4 马氏体不锈弹簧钢的热处理」的原样数据（第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-15-14 \"2.6.4 马氏体不锈弹簧钢的热处理\" as printed (第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 665 页表 12-15-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 665, table 12-15-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-15-14",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "2.6.4 马氏体不锈弹簧钢的热处理",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   665
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第15章  弹簧的特殊处理及热处理",
+  "section": "2.6 不锈弹簧钢的热处理"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 665, "tables": [
+   {"header_rows": 4, "rows": [
+     [["材料牌号"], ["不 完 全 退 火"], [], [], ["低 温 退 火"], [], []],
+     [[], ["加热温度/°C"], ["冷却介质"], ["布氏硬度压痕/mm"], ["加热温度/°C"], ["冷却介质"], ["布氏硬度压痕/mm"]],
+     [["3Cr13"], ["800~900"], ["随炉冷却至600°C", "后出炉空气冷却"], ["≥4.2"], ["730~780"], ["空气"], ["≥4.0"]],
+     [["4Cr13"], [], [], ["≥4.0"], ["730~780"], [], ["≥4.0"]]],
+    "normalized": {"columns": ["材料牌号 / 3Cr13 / 4Cr13", "不 完 全 退 火 / 加热温度/°C / 800~900", "不 完 全 退 火 / 冷却介质 / 随炉冷却至600°C 后出炉空气冷却", "不 完 全 退 火 / 布氏硬度压痕/mm / ≥4.2 / ≥4.0", "低 温 退 火 / 加热温度/°C / 730~780", "低 温 退 火 / 冷却介质 / 空气", "低 温 退 火 / 布氏硬度压痕/mm / ≥4.0"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

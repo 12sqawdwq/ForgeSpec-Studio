@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-11「互包络线机构设计公式」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-11 \"互包络线机构设计公式\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1733 页表 4-2-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1733, table 4-2-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-11",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "互包络线机构设计公式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1733
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "2.4 互包络线机构的设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1733, "tables": [
+   {"header_rows": 9, "rows": [
+     [["名 称"], ["计 算 公 式 及 说 明"]],
+     [["K 的曲线方程式", "1"], ["给定:显式 y=y(x)", "或隐式 F(x,y)=0", "x=x(θ)", "或参变量式 {", "y=y(θ)"]],
+     [["共轭运动"], ["给定:φ =φ(φ ),f=f(φ ),h=h(φ )", "2 2 1 1 1"]],
+     [["K 曲线上任一点(x ,y )处的切线斜", "1 1 1", "率m", "1"], ["∂F dy", "1", "m =dy 1=-∂x 1= dθ", "1 dx ∂F dx", "1 1", "∂y 1 dθ"]],
+     [["点(x ,y )进入到共轭接触位置M时,对", "1 1", "应的转角φ", "1"], ["æ W ö", "φ =arccosç ÷ -δ", "1 è U2+V2ø", "式中 U=m 1( hd dφ φ2- dd φf ) +fd dφ φ2+ dd φh", "1 1 1 1", "V=m 1( fd dφ φ2+ dd φh ) -hd dφ φ2+ dd φf", "1 1 1 1", "dφ", "W=( 1+ dφ2) (x 1+m 1y 1)", "1", "V", "δ=arctan", "U", "一般情况下U、V、W、δ 是φ 的函数,可利用逐次逼近法求得对应的φ 值。", "1 1", "当 U、V、W、δ 不是 φ 的函数时,在主值范围内得两个 φ 值。 若|W|>", "1 1", "U2+V2,则无解,表示点(x ,y )不能进入共轭接触", "1 1"]],
+     [["点(x ,y )进入到共轭接触位置M时的", "1 1", "坐标位置(x ,y )", "M1 M1"], ["x =x cosφ -y sinφ", "M1 1 1 1 1", "y =x sinφ +y cosφ", "M1 1 1 1 1"]],
+     [["点(x ,y )进入到共轭接触位置M时,K", "1 1 2", "的对应转角φ 及f、h值", "2"], ["由共轭运动条件得:", "φ =φ(φ )", "2 2 1", "f=f(φ )", "1", "h=h(φ )", "1"]],
+     [["与K 曲线上点(x ,y )共轭接触的K 曲", "1 1 1 2", "线上的对应点的坐标位置(x ,y )", "2 2"], ["x =x cos(φ +φ )-y sin(φ +φ )-fcosφ +hsinφ", "2 1 1 2 1 1 2 2 2", "y =x sin(φ +φ )+y cos(φ +φ )-fsinφ -hcosφ", "2 1 1 2 1 1 2 2 2"]],
+     [["K 曲线上点(x ,y )处的切线斜率m", "2 2 2 2"], ["dy (1-m tanφ )tanφ +(m +tanφ )", "m = 2= 1 1 2 1 1", "2 dx (1-m tanφ )-(m +tanφ )tanφ", "2 1 1 1 1 2"]]],
+    "normalized": {"columns": ["名 称 / K 的曲线方程式 1 / 共轭运动 / K 曲线上任一点(x ,y )处的切线斜 1 1 1 率m 1 / 点(x ,y )进入到共轭接触位置M时,对 1 1 应的转角φ 1 / 点(x ,y )进入到共轭接触位置M时的 1 1 坐标位置(x ,y ) M1 M1 / 点(x ,y )进入到共轭接触位置M时,K 1 1 2 的对应转角φ 及f、h值 2 / 与K 曲线上点(x ,y )共轭接触的K 曲 1 1 1 2 线上的对应点的坐标位置(x ,y ) 2 2 / K 曲线上点(x ,y )处的切线斜率m 2 2 2 2", "计 算 公 式 及 说 明 / 给定:显式 y=y(x) 或隐式 F(x,y)=0 x=x(θ) 或参变量式 { y=y(θ) / 给定:φ =φ(φ ),f=f(φ ),h=h(φ ) 2 2 1 1 1 / ∂F dy 1 m =dy 1=-∂x 1= dθ 1 dx ∂F dx 1 1 ∂y 1 dθ / æ W ö φ =arccosç ÷ -δ 1 è U2+V2ø 式中 U=m 1( hd dφ φ2- dd φf ) +fd dφ φ2+ dd φh 1 1 1 1 V=m 1( fd dφ φ2+ dd φh ) -hd dφ φ2+ dd φf 1 1 1 1 dφ W=( 1+ dφ2) (x 1+m 1y 1) 1 V δ=arctan U 一般情况下U、V、W、δ 是φ 的函数,可利用逐次逼近法求得对应的φ 值。 1 1 当 U、V、W、δ 不是 φ 的函数时,在主值范围内得两个 φ 值。 若|W|> 1 1 U2+V2,则无解,表示点(x ,y )不能进入共轭接触 1 1 / x =x cosφ -y sinφ M1 1 1 1 1 y =x sinφ +y cosφ M1 1 1 1 1 / 由共轭运动条件得: φ =φ(φ ) 2 2 1 f=f(φ ) 1 h=h(φ ) 1 / x =x cos(φ +φ )-y sin(φ +φ )-fcosφ +hsinφ 2 1 1 2 1 1 2 2 2 y =x sin(φ +φ )+y cos(φ +φ )-fsinφ -hcosφ 2 1 1 2 1 1 2 2 2 / dy (1-m tanφ )tanφ +(m +tanφ ) m = 2= 1 1 2 1 1 2 dx (1-m tanφ )-(m +tanφ )tanφ 2 1 1 1 1 2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

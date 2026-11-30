@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-9-3「差动挂轮计算公式」的原样数据（第15篇  齿轮传动 / 第9章  点线啮合圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-9-3 \"差动挂轮计算公式\" as printed (第15篇  齿轮传动 / 第9章  点线啮合圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1555 页表 15-9-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1555, table 15-9-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-9-3",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "差动挂轮计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1555
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第9章  点线啮合圆柱齿轮传动",
+  "section": "3.5 螺旋角β的选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1555, "text": ["差动挂轮的计算", "“k”值差动挂轮计算公式ik", "机 床 型 号", "原差动挂轮计算公式i差", "7.95775sinβ", "=25", "×sinβ", "k", "zDπ", "40mnzD", "mnzD", "mn", "6sinβ", "=1376", "73× sinβ", "172", "k", "73×", "mnzDπ", "125mnzD", "mnzD", "7", "6.96301sinβ", "=175", "8× sinβ", "k", "8×", "mnzDπ", "40mnzD", "mnzD", "6.9320827sinβ", "=196", "9× sinβ", "49", "k", "9×", "mnzDπ", "250mnzD", "mnzD", "9.8145319sinβ", "=185", "6× sinβ", "37", "k", "6×", "mnzDπ", "200mnzD", "mnzD", "9sinβ", "=820", "29× sinβ", "41", "k", "29×", "mnzDπ", "50mnzD", "mnzD", "8.355615sinβ", "=105", "4× sinβ", "21", "k", "4×", "mnzDπ", "200mnzD", "mnzD", "=22× sinβ", "7sinβ", "11", "k", "500×", "mnzDπ", "mnzD", "mnzD", "6sinβ", "=355", "226× sinβ", "71", "k", "226×", "12mnzD", "mnzDπ", "200mnzD", "=688", "73× sinβ", "3sinβ", "86", "k", "73×", "mnzDπ", "125mnzD", "mnzD", "40×6×1=27", "81", "80,然后将27", "k", "80分解成a", "b× c", "=", "d的挂轮数值。", "40mnzD", "50×6×1=41×27", "=41", "81", "29×100=1107", "k", "29×", "29×", "2900,然后将", "50mnzD", "b× c", "d的挂轮数值,就可保证两台机床加工出来的螺旋角β 一致。", "渐开线齿轮变位系数选择的封闭图,是1954年前苏联学者В.А.加夫里连科(В.А.Гаврилеко)首先提出,后"]}]
+}

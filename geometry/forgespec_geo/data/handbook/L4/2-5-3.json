@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-5-3「孔连接形式及特性」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第5章  孔间距偏差）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-5-3 \"孔连接形式及特性\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第5章  孔间距偏差). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1124 页表 2-5-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1124, table 2-5-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-5-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "孔连接形式及特性",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1124
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第5章  孔间距偏差",
+  "section": "2.1 连接形式及特性"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1124, "text": ["简   图", "特 性 说 明", "连接形式", "无基准要求的2个孔(指一个对另", "I", "一个孔而言)", "沿直角排列,并无基准要求的2~4", "II", "个孔", "排列在一条直线上,并无基准要求", "的3个或3个以上的孔(以第一个孔", "为基准)", "III", "排列在一条直线上,并有基准要求", "的1个或1个以上的孔(装配时,以", "零件所依据的基准面为基准)", "双排排列,而每排有3个或3个以", "IV", "上的孔(并无基准要求)", "要求具有互相垂直基准面的1个", "或1个以上的孔(装配时其中每一个", "V", "孔均要以垂直基准面为准)", "排列在3排或3排以上,无基准要", "求的3个或3个以上的孔", "注:图中±ΔL值均按表2-5-4和表2-5-5选取。"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-12-10「缓冲回路」的原样数据（第23篇  气压传动 / 第12章  气动系统）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-12-10 \"缓冲回路\" as printed (第23篇  气压传动 / 第12章  气动系统). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1785 页表 23-12-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1785, table 23-12-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-12-10",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "缓冲回路",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1785
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第12章  气动系统",
+  "section": "2.6 缓冲回路"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1785, "text": ["采用溢流阀的缓冲回路", "采用缓冲阀的缓冲回路", "该回路采用具有中位封闭机能的三位五通电磁阀1控制气", "该回路为采用缓冲阀1的高速气缸缓冲回路。在缓冲阀1中", "缸的动作,电磁阀1和气缸有杆腔之间设置有一个溢流阀2。", "内藏一个气控溢流阀和一个机控二位二通换向阀。气控溢流阀", "当气缸快接近停止位置时,使电磁阀1断电。由于电磁阀的", "的开启压力,即气缸排气侧的缓冲压力,由一个小型减压阀设定。", "中位封闭机能,背压侧的气体只能通过溢流阀2流出,从而在", "在气缸进入缓冲行程之前,有杆腔气体经机控换向阀流出。气缸", "有杆腔形成一个由溢流阀所调定的背压,起到缓冲作用。该", "进入缓冲行程时,连接在活塞杆前端的机构使机控换向阀切换,", "回路的缓冲效果较好,但停止位置的控制较困难,最好能和气", "排气侧气体只能经溢流阀流出,并形成缓冲背压。使用该回路", "时,通常不需气缸内藏缓冲机构", "缸内藏的缓冲机构并用"]}]
+}

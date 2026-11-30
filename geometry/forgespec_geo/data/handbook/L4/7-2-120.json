@@ -1,0 +1,47 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-120「偶合器传动节能计算」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-120 \"偶合器传动节能计算\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 608 页表 7-2-120，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 608, table 7-2-120, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-120",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "偶合器传动节能计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   608
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "4.13 传动系统采用偶合器的节能计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 608, "tables": [
+   {"header_rows": 13, "rows": [
+     [["序 列"], ["名 称"], ["计算公式或来源"]],
+     [["1"], ["n 为定值时风机的压头流量特性", "1"], ["由风机制造厂提供H=f(Q)曲线图"]],
+     [["2"], ["通风管路的阻力特性"], ["由供风管路的沿程和局部阻力计算求得,R=KQ2", "选用风机时一般使阻力特性曲线通过对应于风机最高", "效率点的额定工况点e"]],
+     [["3"], ["任意流量Q 时的风机转速n /r·min-1", "A 2A"], ["Q", "n = An", "2A Q 1", "e", "式中 n 电动机的额定转速,r/min", "1", "Q 风机的额定流量,m3/s", "e"]],
+     [["4"], ["偶合器在A点的转速比i", "A"], ["n", "i = 2A", "A n", "1"]],
+     [["5"], ["偶合器在A点的液力效率η", "yA"], ["η =i", "yA A"]],
+     [["6"], ["偶合器在A点的滑差S", "A"], ["S =1-i", "A A"]],
+     [["7"], ["在A点运转的风机轴功率P /kW", "2A"], ["n 3", "P =( 2A) P =i3P", "2A n e A e", "1", "式中 P 风机在转速为n 时额定轴功率,kW", "e 1"]],
+     [["8"], ["偶合器输入功率或电动机轴功率P /kW", "1A"], ["P i3P", "P = 2A= A e=i2P", "1A η i A e", "yA A"]],
+     [["9"], ["偶合器的功率损失P /kW", "SA"], ["P =P -P =(i2-i3)P", "SA 1A 2A A A e"]],
+     [["10"], ["风机由电动机直接带动,并以n 恒速运转,用节流调", "1", "节得到流量Q 时风机(或电动机)轴功率P /kW", "A A"], ["ρQ H′", "P = A A", "A 1000η", "A", "式中 H′ 对应于Q 的压头,kPa", "A A", "ρ′ 流体密度,kg/m3", "η 对应于Q 的风机效率", "A A"]],
+     [["11"], ["与节流调节对比,风机用偶合器调速后所节约的功率", "ΔP/kW"], ["ΔP=P -P", "A 1A"]],
+     [["12"], ["在Q 工况运转h小时后所节约的电能A/kW·h", "A"], ["A=ΔPh"]]],
+    "normalized": {"columns": ["序 列 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12", "名 称 / n 为定值时风机的压头流量特性 1 / 通风管路的阻力特性 / 任意流量Q 时的风机转速n /r·min-1 A 2A / 偶合器在A点的转速比i A / 偶合器在A点的液力效率η yA / 偶合器在A点的滑差S A / 在A点运转的风机轴功率P /kW 2A / 偶合器输入功率或电动机轴功率P /kW 1A / 偶合器的功率损失P /kW SA / 风机由电动机直接带动,并以n 恒速运转,用节流调 1 节得到流量Q 时风机(或电动机)轴功率P /kW A A / 与节流调节对比,风机用偶合器调速后所节约的功率 ΔP/kW / 在Q 工况运转h小时后所节约的电能A/kW·h A", "计算公式或来源 / 由风机制造厂提供H=f(Q)曲线图 / 由供风管路的沿程和局部阻力计算求得,R=KQ2 选用风机时一般使阻力特性曲线通过对应于风机最高 效率点的额定工况点e / Q n = An 2A Q 1 e 式中 n 电动机的额定转速,r/min 1 Q 风机的额定流量,m3/s e / n i = 2A A n 1 / η =i yA A / S =1-i A A / n 3 P =( 2A) P =i3P 2A n e A e 1 式中 P 风机在转速为n 时额定轴功率,kW e 1 / P i3P P = 2A= A e=i2P 1A η i A e yA A / P =P -P =(i2-i3)P SA 1A 2A A A e / ρQ H′ P = A A A 1000η A 式中 H′ 对应于Q 的压头,kPa A A ρ′ 流体密度,kg/m3 η 对应于Q 的风机效率 A A / ΔP=P -P A 1A / A=ΔPh"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

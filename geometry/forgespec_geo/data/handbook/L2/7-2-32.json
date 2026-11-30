@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-32「SWP联轴器轴承容量系数」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-32 \"SWP联轴器轴承容量系数\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 499 页表 7-2-32，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 499, table 7-2-32, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-32",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "SWP联轴器轴承容量系数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   499
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "!\"#\"$!"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 499, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["SWP160"], ["SWP180"], ["SWP200"], ["SWP225"], ["SWP250"], ["SWP285"], ["SWP315"], ["SWP350"], ["SWP390"], ["SWP435"], ["SWP480"], ["SWP550"], ["SWP600"], ["SWP650"]],
+     [["K", "L"], ["0.51"], ["1.54"], ["4.80"], ["7.60"], ["25.20"], ["82.6"], ["261"], ["684"], ["1.67×", "103"], ["4.58×", "103"], ["10.7×", "103"], ["44.1×", "103"], ["131.5×", "103"], ["256.7×", "103"]]],
+    "normalized": {"columns": ["型号", "SWP160", "SWP180", "SWP200", "SWP225", "SWP250", "SWP285", "SWP315", "SWP350", "SWP390", "SWP435", "SWP480", "SWP550", "SWP600", "SWP650"],
+     "rows": [
+      ["K", "0.51", "1.54", "4.80", "7.60", "25.20", "82.6", "261", "684", "1.67×", "4.58×", "10.7×", "44.1×", "131.5×", "256.7×"],
+      ["L", "0.51", "1.54", "4.80", "7.60", "25.20", "82.6", "261", "684", "103", "103", "103", "103", "103", "103"]],
+     "unaligned": [
+      ]}}]}]
+}

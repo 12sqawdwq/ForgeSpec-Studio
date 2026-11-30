@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-2-13「弹簧工作载荷与极限应力」的原样数据（第12篇  弹簧 / 第2章  圆柱螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-2-13 \"弹簧工作载荷与极限应力\" as printed (第12篇  弹簧 / 第2章  圆柱螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 523 页表 12-2-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 523, table 12-2-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-2-13",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "弹簧工作载荷与极限应力",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   523
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第2章  圆柱螺旋弹簧",
+  "section": "3.2 圆柱螺旋弹簧参数选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 523, "tables": [
+   {"header_rows": 5, "rows": [
+     [["工作载荷种类"], ["压缩、拉伸弹簧"], [], ["扭转弹簧"]],
+     [[], ["工作极限切应力τ", "j"], ["工作极限载荷P", "j"], ["工作极限弯曲应力σ", "j"]],
+     [["I类"], ["≤1.67τ", "p"], [], []],
+     [["II类"], ["≤1.25τ", "p"], ["≥1.25P", "n"], ["0.625σ", "b"]],
+     [["III类"], ["≤1.12τ", "p"], ["≥P", "n"], ["0.8σ", "b"]]],
+    "normalized": {"columns": ["工作载荷种类 / I类 / II类 / III类", "压缩、拉伸弹簧 / 工作极限切应力τ j / ≤1.67τ p / ≤1.25τ p / ≤1.12τ p", "压缩、拉伸弹簧 / 工作极限载荷P j / ≤1.67τ p / ≥1.25P n / ≥P n", "扭转弹簧 / 工作极限弯曲应力σ j / ≤1.67τ p / 0.625σ b / 0.8σ b"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

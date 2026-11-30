@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-8-3「两支承单盘转子临界转速」的原样数据（第19篇  机械振动的控制及利用 / 第8章  轴和轴系的临界转速）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-8-3 \"两支承单盘转子临界转速\" as printed (第19篇  机械振动的控制及利用 / 第8章  轴和轴系的临界转速). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1090 页表 19-8-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1090, table 19-8-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-8-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "两支承单盘转子临界转速",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1090
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第8章  轴和轴系的临界转速",
+  "section": "2.3 两支承单盘转子的临界转速"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1090, "tables": [
+   {"header_rows": 5, "rows": [
+     [["支 承 形 式"], ["不计轴的质量m", "0"], ["考虑轴的质量m", "0"]],
+     [[], ["30 K", "n =", "c1 πL2 m", "1"], ["n =30λ 1 EJL", "c1 πL2 m +βm", "0 1"]],
+     [[], ["3EJL", "K=", "μ2(1-μ)2"], ["β =32.47μ2(1-μ)2"]],
+     [[], ["12EJL", "K=", "μ3(1-μ)2(4-μ)"], ["β =19.84μ3(1-μ)2(4-μ)"]],
+     [[], ["3EJL", "K=", "μ3(1-μ)3"], ["β =166.8μ3(1-μ)3"]],
+     [[], ["3EJL", "K=", "(1-μ)2"], ["1", "β = (1-μ)2λ2", "3 1"]]],
+    "normalized": {"columns": ["支 承 形 式", "不计轴的质量m 0 / 30 K n = c1 πL2 m 1 / 3EJL K= μ2(1-μ)2 / 12EJL K= μ3(1-μ)2(4-μ) / 3EJL K= μ3(1-μ)3", "考虑轴的质量m 0 / n =30λ 1 EJL c1 πL2 m +βm 0 1 / β =32.47μ2(1-μ)2 / β =19.84μ3(1-μ)2(4-μ) / β =166.8μ3(1-μ)3"],
+     "rows": [
+      [null, "3EJL", "1"],
+      [null, "K=", "β = (1-μ)2λ2"],
+      [null, "(1-μ)2", "3 1"]],
+     "unaligned": [
+      ]}}]}]
+}

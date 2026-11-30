@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-5-8「1.4.3 被连接件的尺寸」的原样数据（第6篇  连接与紧固 / 第5章  胀紧连接和型面连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-5-8 \"1.4.3 被连接件的尺寸\" as printed (第6篇  连接与紧固 / 第5章  胀紧连接和型面连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 333 页表 6-5-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 333, table 6-5-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-5-8",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "1.4.3 被连接件的尺寸",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   333
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第5章  胀紧连接和型面连接",
+  "section": "1.4 胀紧连接套的选用(摘自GB/T28701—2012)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 333, "text": ["空心轴内径", "图  示", "与胀套连接的空心轴内径di", "ReH———空心轴材料的屈服极限,MPa;", "ReH-2pfC", "pf———胀套与轴结合面上的压强,MPa;", "di≤d", "(mm)", "ReH", "d———胀套内径,mm", "ZJ1", "ZJ2", "ZJ3", "ZJ4", "ZJ5", "胀套型式", "一个连接中的胀套数", "1", "2", ">2", "1", "2", "0.6", "0.8", "1", "0.6", "0.8", "0.8", "0.85", "0.9", "系数C"]}]
+}

@@ -1,0 +1,56 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-17「窄V带中心距调整范围」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-17 \"窄V带中心距调整范围\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 814 页表 14-1-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 814, table 14-1-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-17",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "窄V带中心距调整范围",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   814
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "13575.2—2008、GB/T15531—2008)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 814, "tables": [
+   {"header_rows": 3, "rows": [
+     [[], ["有效长度", "L", "e"], ["带 型"], [], [], [], [], [], ["S", "2"], ["有效长度", "L", "e"], ["带 型"], [], [], [], ["S", "2"]],
+     [[], [], ["9N"], ["9J"], ["15N"], ["15J"], ["25N"], ["25J"], [], [], ["15N"], ["15J"], ["25N"], ["25J"], []],
+     [[], [], ["S", "1"], [], [], [], [], [], [], [], ["S", "1"], [], [], [], []],
+     [[], ["≤1205"], ["15"], ["30"], [], [], [], [], ["25", "30", "40", "45", "55", "65"], [">5080~6000", ">6000~6730", ">6730~7620", ">7620~9000", ">9000~9500", ">9500~12700"], ["30"], ["60"], ["45"], ["90"], ["75", "80", "90", "100", "115", "140"]],
+     [[], [">1205~1800", ">1800~2690", ">2690~3180", ">3180~4320", ">4320~5080"], ["20"], ["35"], ["25"], ["55"], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], ["40"], ["85"], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["50"], ["100"], []],
+     [[], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], ["45"], ["90"], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["", "有效长度 L e", "带 型 / 9N / S 1", "带 型 / 9J", "带 型 / 15N", "带 型 / 15J", "带 型 / 25N", "带 型 / 25J", "S 2 / 25J", "有效长度 L e / 25J", "带 型 / 15N / S 1", "带 型 / 15J", "带 型 / 25N", "带 型 / 25J", "S 2 / 25J"],
+     "rows": [
+      [null, "≤1205", "15", "30", null, null, null, null, "25", ">5080~6000", "30", "60", "45", "90", "75"],
+      [null, "≤1205", "15", "30", null, null, null, null, "30", ">6000~6730", "30", "60", "45", "90", "80"],
+      [null, "≤1205", "15", "30", null, null, null, null, "40", ">6730~7620", "30", "60", "45", "90", "90"],
+      [null, "≤1205", "15", "30", null, null, null, null, "45", ">7620~9000", "30", "60", "45", "90", "100"],
+      [null, "≤1205", "15", "30", null, null, null, null, "55", ">9000~9500", "30", "60", "45", "90", "115"],
+      [null, "≤1205", "15", "30", null, null, null, null, "65", ">9500~12700", "30", "60", "45", "90", "140"],
+      [null, ">1205~1800", "20", "35", "25", "55", null, null, null, null, null, null, null, null, null],
+      [null, ">1800~2690", "20", "35", "25", "55", null, null, null, null, null, null, null, null, null],
+      [null, ">2690~3180", "20", "35", "25", "55", null, null, null, null, null, null, null, null, null],
+      [null, ">3180~4320", "20", "35", "25", "55", null, null, null, null, null, null, null, null, null],
+      [null, ">4320~5080", "20", "35", "25", "55", null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, "40", "85", null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "50", "100", null],
+      [null, null, null, null, null, null, "45", "90", null, null, null, null, null, null, null]],
+     "unaligned": [
+      {"row": 7, "cells": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], []]}]}}]}]
+}

@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-1-30「蜗杆传动油黏度选择」的原样数据（第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-1-30 \"蜗杆传动油黏度选择\" as printed (第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 142 页表 17-1-30，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 142, table 17-1-30, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-1-30",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "蜗杆传动油黏度选择",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   142
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第1章  减速器设计一般资料及设计举例",
+  "section": "1.8 齿轮与蜗杆传动的润滑"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 142, "tables": [
+   {"header_rows": 5, "rows": [
+     [["蜗杆传动的滑动速度v /m·s-1", "h"], ["≤1"], ["1~2.5"], ["2.5~5"], ["5~10"], ["10~15"], ["15~25"], [">25"]],
+     [["工作条件"], ["重型"], ["重型"], ["中型"], ["—"], ["—"], ["—"], ["—"]],
+     [["润滑油黏度"], ["444 (52)"], ["266 (32.4)"], ["177 (20.5)"], ["118 (11.4)"], ["81.5"], ["59"], ["44"]],
+     [["给油方法"], ["浸油润滑"], [], [], ["浸油润滑"], ["压 力 喷 油"], [], []],
+     [[], [], [], [], [], ["0.0686MPa"], ["0.147MPa"], []]],
+    "normalized": {"columns": ["蜗杆传动的滑动速度v /m·s-1 h / 工作条件 / 润滑油黏度 / 给油方法", "≤1 / 重型 / 444 (52) / 浸油润滑", "1~2.5 / 重型 / 266 (32.4) / 浸油润滑", "2.5~5 / 中型 / 177 (20.5) / 浸油润滑", "5~10 / — / 118 (11.4) / 浸油润滑", "10~15 / — / 81.5 / 压 力 喷 油 / 0.0686MPa", "15~25 / — / 59 / 压 力 喷 油 / 0.147MPa", ">25 / — / 44 / 压 力 喷 油"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

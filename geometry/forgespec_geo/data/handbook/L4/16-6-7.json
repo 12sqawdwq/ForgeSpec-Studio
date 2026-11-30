@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 16-6-7「工作系数选定」的原样数据（第16篇  多点啮合柔性传动 / 第6章  整体结构的技术性能、尺寸系列和选型方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 16-6-7 \"工作系数选定\" as printed (第16篇  多点啮合柔性传动 / 第6章  整体结构的技术性能、尺寸系列和选型方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 86 页表 16-6-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 86, table 16-6-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "16-6-7",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "工作系数选定",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   86
+  ],
+  "part": "第16篇  多点啮合柔性传动",
+  "chapter": "第6章  整体结构的技术性能、尺寸系列和选型方法",
+  "section": "齿数比模数"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 86, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项目"], ["原动机分类"], ["载荷等级"], ["载荷状态"], ["工作时间(每天)"], []],
+     [[], [], [], [], ["<12h"], [">12h"]],
+     [["K", "A"], ["电动机", "涡轮机"], ["I", "II", "III"], ["载荷很少变化", "载荷有变化", "载荷有很大变化"], ["1.0", "0.80", "0.67"], ["0.95", "0.70", "0.57"]],
+     [[], ["多缸发动机"], ["I", "II", "III"], ["载荷很少变化", "载荷有变化", "载荷有很大变化"], ["0.80", "0.67", "0.57"], ["0.70", "0.57", "0.45"]]],
+    "normalized": {"columns": ["项目 / K A", "原动机分类 / 电动机 涡轮机 / 多缸发动机", "载荷等级 / I II III", "载荷状态 / 载荷很少变化 载荷有变化 载荷有很大变化", "工作时间(每天) / <12h / 1.0 0.80 0.67 / 0.80 0.67 0.57", "工作时间(每天) / >12h / 0.95 0.70 0.57 / 0.70 0.57 0.45"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

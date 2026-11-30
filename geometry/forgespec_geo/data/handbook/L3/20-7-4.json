@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-7-4「仪表铸造外壳最小壁厚」的原样数据（第20篇  机架设计 / 第7章  其他形式的机架）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-7-4 \"仪表铸造外壳最小壁厚\" as printed (第20篇  机架设计 / 第7章  其他形式的机架). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1289 页表 20-7-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1289, table 20-7-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-7-4",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "仪表铸造外壳最小壁厚",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1289
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第7章  其他形式的机架",
+  "section": "2.1 箱体结构参数的选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1289, "tables": [
+   {"header_rows": 3, "rows": [
+     [["合金种类"], ["铸 造 方 法"], [], [], [], []],
+     [[], ["砂型"], ["金属型"], ["压力铸造"], ["熔模铸造"], ["壳模铸造"]],
+     [["铝合金"], ["3"], ["2.5"], ["1~1.5"], ["1~1.5"], ["2~2.5"]],
+     [["镁合金"], ["3"], ["2.5"], ["1.2~1.8"], ["1.5"], ["2~2.5"]],
+     [["铜合金"], ["3"], ["3"], ["2"], ["2"], ["—"]],
+     [["锌合金"], ["—"], ["2"], ["1.5"], ["1"], ["2~2.5"]]],
+    "normalized": {"columns": ["合金种类 / 铝合金", "铸 造 方 法 / 砂型 / 3", "铸 造 方 法 / 金属型 / 2.5", "铸 造 方 法 / 压力铸造 / 1~1.5", "铸 造 方 法 / 熔模铸造 / 1~1.5", "铸 造 方 法 / 壳模铸造 / 2~2.5"],
+     "rows": [
+      ["镁合金", "3", "2.5", "1.2~1.8", "1.5", "2~2.5"],
+      ["铜合金", "3", "3", "2", "2", "—"],
+      ["锌合金", "—", "2", "1.5", "1", "2~2.5"]],
+     "unaligned": [
+      ]}}]}]
+}

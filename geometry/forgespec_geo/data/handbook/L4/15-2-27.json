@@ -1,0 +1,58 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-2-27「4.2.1 双圆弧齿轮的强度计算公式」的原样数据（第15篇  齿轮传动 / 第2章  圆弧圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-2-27 \"4.2.1 双圆弧齿轮的强度计算公式\" as printed (第15篇  齿轮传动 / 第2章  圆弧圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1194 页表 15-2-27，手册注明依据 GB/T 12759—1991、GB/T 13799—1992。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1194, table 15-2-27, citing GB/T 12759—1991, GB/T 13799—1992. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-2-27",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "4.2.1 双圆弧齿轮的强度计算公式",
+ "standards": [
+  "GB/T 12759—1991",
+  "GB/T 13799—1992"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1194
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第2章  圆弧圆柱齿轮传动",
+  "section": "4.2 圆弧齿轮的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1194, "tables": [
+   {"header_rows": 21, "rows": [
+     [["项 目"], ["单位"], [], ["齿根弯曲强度"], [], [], ["齿面接触强度"], []],
+     [["计算应力"], ["MPa"], [], ["T K K K K 0.86", "σ =( 1 A V 1 F2) ×", "F 2μ +K", "ε Δε", "Y Y Y Y Y", "E u β F End"], [], ["T K K K K 0.73", "σ =( 1 A V 1 H2) ×", "H 2μ +K", "ε Δε", "Z Z Z Z", "E u β a"], [], []],
+     [[], [], [], ["z m2.58", "1 n"], [], [], ["z m2.19", "1 n"], []],
+     [["法向模数"], ["mm"], [], ["T K K K K 1/3", "m ≥( 1 A V 1 F2) ×", "n 2μ +K", "ε Δε", "Y Y Y Y Y 1/2.58", "( E u β F End)", "z σ", "1 FP"], [], ["T K K K K 1/3", "m ≥( 1 A V 1 H2) ×", "n 2μ +K", "ε Δε", "Z Z Z Z 1/2.19", "( E u β a)", "z σ", "1 HP"], [], []],
+     [["小齿轮名义转矩"], ["N·mm"], [], ["2μ +K", "T = ε Δε m 3×", "1 K K K K n", "A V 1 F2", "z σ 1/0.86", "( 1 FP )", "Y Y Y Y Y", "E u β F End"], [], [], ["2μ +K", "T = ε Δε m 3×", "1 K K K K n", "A V 1 H2", "z σ 1/0.73", "( 1 HP )", "Z Z Z Z", "E u β a"], []],
+     [["许用应力"], ["MPa"], [], ["σ =σ Y Y /S ≥σ", "FP Flim N x Fmin F"], [], ["σ =σ Z Z Z /S ≥σ", "HP Hlim N L v Hmin H"], [], []],
+     [["安全系数"], [], [], ["S =σ Y Y /σ ≥S", "F Flim N x F Fmin"], [], ["S =σ Z Z Z /σ ≥S", "H Hlim N L v H Hmin"], [], []],
+     [["该公式适用"], ["于经正火、"], ["调质或"], ["渗氮处理的钢制齿轮和球墨铸铁齿"], ["轮。 公式"], ["中"], ["的长度单位为mm; 力单"], ["位为"]],
+     [["T 为小齿轮的名", "1"], ["义转矩,"], ["对人字齿"], ["轮取其值的一半即T /2, μ 和K", "1 ε Δ"], ["按半边", "ε"], ["齿"], ["宽取值; 式中各参数的意"], ["义和"]],
+     [["定方法见表15-2"], ["-29。"], [], [], [], [], [], []],
+     [["4.2.2 单圆"], ["弧齿轮的"], ["强度计"], ["算公式"], [], [], [], []],
+     [["表 15-2-28"], [], [], ["JB929—1967型单圆弧齿轮强度计算公式"], [], [], [], []],
+     [["项 目"], ["单位"], [], ["齿根弯曲强度"], [], [], ["齿面接触强度"], []],
+     [[], [], ["凸齿"], ["T K K K K 0.79", "σ =( 1 A V 1 F2) ×", "F1 μ +K", "ε Δε"], [], [], [], []],
+     [[], [], [], ["Y Y Y Y Y", "E1 u1 β1 F1 End1"], [], [], [], []],
+     [["计算应力"], ["MPa"], ["凹齿"], ["z m2.37", "1 n", "T K K K K 0.73", "σ =( 1 A V 1 F2) ×", "F2 μ +K", "ε Δε"], ["σ =(", "H"], [], ["T K K K K 0.7 Z Z Z Z", "1 A V 1 H2) × F u β a", "μ +K z m2.1", "ε Δε 1 n"], []],
+     [[], [], [], ["Y Y Y Y Y", "E2 u2 β2 F2 End2"], [], [], [], []],
+     [[], [], [], ["z m2.19", "1 n"], [], [], [], []],
+     [[], [], ["凸齿"], ["T K K K K 1/3", "m ≥( 1 A V 1 F2) ×", "n μ +K", "ε Δε"], [], [], [], []],
+     [["法向模数"], ["mm"], ["凹齿"], ["Y Y Y Y Y 1/2.37", "( E1 u1 β1 F1 End1)", "z σ", "1 FP1", "T K K K K 1/3", "m ≥( 1 A V 1 F2) ×", "n μ +K", "ε Δε"], ["m ≥(", "n"], ["T K K K K 1/3 Z Z Z Z", "1 A V 1 H2) × ( E u β a", "μ +K z σ", "ε Δε 1 HP"], [], ["1/2.1", ")"]],
+     [[], [], [], ["Y Y Y Y Y 1/2.19", "( E2 u2 β2 F2 End2)", "z σ", "1 FP2"], [], [], [], []]],
+    "normalized": {"columns": ["项 目 / 计算应力 / 法向模数 / 小齿轮名义转矩 / 许用应力 / 安全系数 / 该公式适用 / T 为小齿轮的名 1 / 定方法见表15-2 / 4.2.2 单圆 / 表 15-2-28", "单位 / MPa / mm / N·mm / 安全系数 / 于经正火、 / 义转矩, / -29。 / 弧齿轮的 / 表 15-2-28", "单位 / MPa / mm / N·mm / 安全系数 / 调质或 / 对人字齿 / -29。 / 强度计 / 表 15-2-28 / 凸齿 / 凹齿", "齿根弯曲强度 / T K K K K 0.86 σ =( 1 A V 1 F2) × F 2μ +K ε Δε Y Y Y Y Y E u β F End / z m2.58 1 n / T K K K K 1/3 m ≥( 1 A V 1 F2) × n 2μ +K ε Δε Y Y Y Y Y 1/2.58 ( E u β F End) z σ 1 FP / 2μ +K T = ε Δε m 3× 1 K K K K n A V 1 F2 z σ 1/0.86 ( 1 FP ) Y Y Y Y Y E u β F End / σ =σ Y Y /S ≥σ FP Flim N x Fmin F / S =σ Y Y /σ ≥S F Flim N x F Fmin / 渗氮处理的钢制齿轮和球墨铸铁齿 / 轮取其值的一半即T /2, μ 和K 1 ε Δ / -29。 / 算公式 / JB929—1967型单圆弧齿轮强度计算公式 / T K K K K 0.79 σ =( 1 A V 1 F2) × F1 μ +K ε Δε / Y Y Y Y Y E1 u1 β1 F1 End1 / z m2.37 1 n T K K K K 0.73 σ =( 1 A V 1 F2) × F2 μ +K ε Δε / Y Y Y Y Y E2 u2 β2 F2 End2 / z m2.19 1 n / T K K K K 1/3 m ≥( 1 A V 1 F2) × n μ +K ε Δε / Y Y Y Y Y 1/2.37 ( E1 u1 β1 F1 End1) z σ 1 FP1 T K K K K 1/3 m ≥( 1 A V 1 F2) × n μ +K ε Δε / Y Y Y Y Y 1/2.19 ( E2 u2 β2 F2 End2) z σ 1 FP2", "齿根弯曲强度 / T K K K K 0.86 σ =( 1 A V 1 F2) × F 2μ +K ε Δε Y Y Y Y Y E u β F End / z m2.58 1 n / T K K K K 1/3 m ≥( 1 A V 1 F2) × n 2μ +K ε Δε Y Y Y Y Y 1/2.58 ( E u β F End) z σ 1 FP / 2μ +K T = ε Δε m 3× 1 K K K K n A V 1 F2 z σ 1/0.86 ( 1 FP ) Y Y Y Y Y E u β F End / σ =σ Y Y /S ≥σ FP Flim N x Fmin F / S =σ Y Y /σ ≥S F Flim N x F Fmin / 轮。 公式 / 按半边 ε / -29。 / 算公式 / JB929—1967型单圆弧齿轮强度计算公式 / T K K K K 0.79 σ =( 1 A V 1 F2) × F1 μ +K ε Δε / Y Y Y Y Y E1 u1 β1 F1 End1 / σ =( H / Y Y Y Y Y E2 u2 β2 F2 End2 / z m2.19 1 n / T K K K K 1/3 m ≥( 1 A V 1 F2) × n μ +K ε Δε / m ≥( n", "齿根弯曲强度 / T K K K K 0.73 σ =( 1 A V 1 H2) × H 2μ +K ε Δε Z Z Z Z E u β a / z m2.58 1 n / T K K K K 1/3 m ≥( 1 A V 1 H2) × n 2μ +K ε Δε Z Z Z Z 1/2.19 ( E u β a) z σ 1 HP / 2μ +K T = ε Δε m 3× 1 K K K K n A V 1 F2 z σ 1/0.86 ( 1 FP ) Y Y Y Y Y E u β F End / σ =σ Z Z Z /S ≥σ HP Hlim N L v Hmin H / S =σ Z Z Z /σ ≥S H Hlim N L v H Hmin / 中 / 齿 / -29。 / 算公式 / JB929—1967型单圆弧齿轮强度计算公式 / T K K K K 0.79 σ =( 1 A V 1 F2) × F1 μ +K ε Δε / Y Y Y Y Y E1 u1 β1 F1 End1 / σ =( H / Y Y Y Y Y E2 u2 β2 F2 End2 / z m2.19 1 n / T K K K K 1/3 m ≥( 1 A V 1 F2) × n μ +K ε Δε / T K K K K 1/3 Z Z Z Z 1 A V 1 H2) × ( E u β a μ +K z σ ε Δε 1 HP", "齿面接触强度 / T K K K K 0.73 σ =( 1 A V 1 H2) × H 2μ +K ε Δε Z Z Z Z E u β a / z m2.19 1 n / T K K K K 1/3 m ≥( 1 A V 1 H2) × n 2μ +K ε Δε Z Z Z Z 1/2.19 ( E u β a) z σ 1 HP / 2μ +K T = ε Δε m 3× 1 K K K K n A V 1 H2 z σ 1/0.73 ( 1 HP ) Z Z Z Z E u β a / σ =σ Z Z Z /S ≥σ HP Hlim N L v Hmin H / S =σ Z Z Z /σ ≥S H Hlim N L v H Hmin / 的长度单位为mm; 力单 / 宽取值; 式中各参数的意 / -29。 / 算公式 / JB929—1967型单圆弧齿轮强度计算公式 / T K K K K 0.79 σ =( 1 A V 1 F2) × F1 μ +K ε Δε / Y Y Y Y Y E1 u1 β1 F1 End1 / T K K K K 0.7 Z Z Z Z 1 A V 1 H2) × F u β a μ +K z m2.1 ε Δε 1 n / Y Y Y Y Y E2 u2 β2 F2 End2 / T K K K K 1/3 m ≥( 1 A V 1 F2) × n μ +K ε Δε / T K K K K 1/3 Z Z Z Z 1 A V 1 H2) × ( E u β a μ +K z σ ε Δε 1 HP", "齿面接触强度 / T K K K K 0.73 σ =( 1 A V 1 H2) × H 2μ +K ε Δε Z Z Z Z E u β a / z m2.19 1 n / T K K K K 1/3 m ≥( 1 A V 1 H2) × n 2μ +K ε Δε Z Z Z Z 1/2.19 ( E u β a) z σ 1 HP / 2μ +K T = ε Δε m 3× 1 K K K K n A V 1 H2 z σ 1/0.73 ( 1 HP ) Z Z Z Z E u β a / σ =σ Z Z Z /S ≥σ HP Hlim N L v Hmin H / S =σ Z Z Z /σ ≥S H Hlim N L v H Hmin / 位为 / 义和 / -29。 / 算公式 / JB929—1967型单圆弧齿轮强度计算公式 / T K K K K 0.79 σ =( 1 A V 1 F2) × F1 μ +K ε Δε / Y Y Y Y Y E1 u1 β1 F1 End1 / T K K K K 0.7 Z Z Z Z 1 A V 1 H2) × F u β a μ +K z m2.1 ε Δε 1 n / Y Y Y Y Y E2 u2 β2 F2 End2 / T K K K K 1/3 m ≥( 1 A V 1 F2) × n μ +K ε Δε / 1/2.1 )"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

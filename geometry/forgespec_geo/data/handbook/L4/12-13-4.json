@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-13-4「游丝长厚比」的原样数据（第12篇  弹簧 / 第13章  游丝）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-13-4 \"游丝长厚比\" as printed (第12篇  弹簧 / 第13章  游丝). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 646 页表 12-13-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 646, table 12-13-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-13-4",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "游丝长厚比",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   646
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第13章  游丝",
+  "section": "游丝参数的选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 646, "text": ["测量游丝长厚比", "QSn4-3", "Ni42CrTi", "QBe2", "材料", ">2500", ">2000", ">1500", "L/h", "(4)螺距系数S", "一般取S≥3,否则易出现碰圈现象。", "5", "游丝的尺寸系列"]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-2-31「扭转弹簧安装结构示例」的原样数据（第12篇  弹簧 / 第2章  圆柱螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-2-31 \"扭转弹簧安装结构示例\" as printed (第12篇  弹簧 / 第2章  圆柱螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 552–553 页表 12-2-31，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 552–553, table 12-2-31, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-2-31",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "扭转弹簧安装结构示例",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   552,
+   553
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第2章  圆柱螺旋弹簧",
+  "section": "5.3 圆柱螺旋扭转弹簧安装及结构示例"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 552, "text": ["扭转弹簧安装和结构示例", "(b)", "(a)", "(d)", "(c)", "(e)", "(f)"]},
+  {"page": 553, "text": ["(g)", "(h)", "5.4 圆柱螺旋扭转弹簧应用实例", "1)图12-2-8为扭转弹簧在机电测力计中的应用。", "当被测力F对转轴O-O的转矩MF与扭转弹簧的弹簧", "力矩M2平衡时,即可测得被测力F的大小,并用电", "压U的相应变动值大小来表示。", "2)图12-2-9中的制动力调节装置是由两个扭簧", "4并联构成的,负载弹簧的两端分别与传力框架和汽", "车后轴相联系,由于汽车实际装载量的改变和制动时", "轴载荷转移所引起的后悬架挠度的改变都将导致扭簧", "力矩的变化,从而改变对比例阀的控制力,以起到自", "图12-2-8 测力计", "动调节起始点的作用。", "图12-2-9 扭簧在货车用制动力调节装置上的应用", "1—感应比例阀;2—传力框架;3—杠杆;4—扭簧"]}]
+}

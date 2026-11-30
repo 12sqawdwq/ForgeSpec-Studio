@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-3-21「同轴对称圆跳动与尺寸公差对应」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第3章  几何公差）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-3-21 \"同轴对称圆跳动与尺寸公差对应\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第3章  几何公差). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1075 页表 2-3-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1075, table 2-3-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-3-21",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "同轴对称圆跳动与尺寸公差对应",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1075
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第3章  几何公差",
+  "section": "几何公差的选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1075, "tables": [
+   {"header_rows": 0, "rows": [
+     [["同轴度、对称度、径向圆跳动、径向全跳", "动公差等级"], ["1"], ["2"], [], [], ["3"], [], [], ["4"], [], [], ["5"], [], [], ["6"], [], [], ["7"], [], [], ["8"], [], [], ["9"], [], [], ["10"], [], [], ["11"], [], [], ["12"], [], []],
+     [["尺寸公差等级(IT)"], ["2"], [], ["3"], [], [], ["4"], [], [], ["5"], [], [], ["6"], [], [], ["7,8"], [], [], ["8,9"], [], [], ["10"], [], [], ["11,12"], [], [], [], ["12,13"], [], [], ["14"], [], ["15"], []],
+     [["端面圆跳动、斜向圆跳动、端面全跳动公", "差等级"], ["1"], ["2"], [], [], ["3"], [], [], ["4"], [], [], ["5"], [], [], ["6"], [], [], ["7"], [], [], ["8"], [], [], ["9"], [], [], ["10"], [], [], ["11"], [], [], ["12"], [], []],
+     [["尺寸公差等级(IT)"], ["1"], [], [], ["2"], [], [], ["3"], [], [], ["4"], [], [], ["5"], [], [], ["6"], [], [], ["7,8"], [], [], ["8,9"], [], [], ["10"], [], ["11,12"], [], [], ["12,13"], [], [], [], ["14"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["同轴度、对称度、径向圆跳动、径向全跳", "1", "2", null, null, "3", null, null, "4", null, null, "5", null, null, "6", null, null, "7", null, null, "8", null, null, "9", null, null, "10", null, null, "11", null, null, "12", null, null],
+      ["动公差等级", "1", "2", null, null, "3", null, null, "4", null, null, "5", null, null, "6", null, null, "7", null, null, "8", null, null, "9", null, null, "10", null, null, "11", null, null, "12", null, null],
+      ["尺寸公差等级(IT)", "2", null, "3", null, null, "4", null, null, "5", null, null, "6", null, null, "7,8", null, null, "8,9", null, null, "10", null, null, "11,12", null, null, null, "12,13", null, null, "14", null, "15", null],
+      ["端面圆跳动、斜向圆跳动、端面全跳动公", "1", "2", null, null, "3", null, null, "4", null, null, "5", null, null, "6", null, null, "7", null, null, "8", null, null, "9", null, null, "10", null, null, "11", null, null, "12", null, null],
+      ["差等级", "1", "2", null, null, "3", null, null, "4", null, null, "5", null, null, "6", null, null, "7", null, null, "8", null, null, "9", null, null, "10", null, null, "11", null, null, "12", null, null],
+      ["尺寸公差等级(IT)", "1", null, null, "2", null, null, "3", null, null, "4", null, null, "5", null, null, "6", null, null, "7,8", null, null, "8,9", null, null, "10", null, "11,12", null, null, "12,13", null, null, null, "14"]],
+     "unaligned": [
+      ]}}]}]
+}

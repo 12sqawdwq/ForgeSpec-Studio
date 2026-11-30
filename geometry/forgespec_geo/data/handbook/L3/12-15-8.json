@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-15-8「回火温度对弹簧硬度的影响」的原样数据（第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-15-8 \"回火温度对弹簧硬度的影响\" as printed (第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 662 页表 12-15-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 662, table 12-15-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-15-8",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "回火温度对弹簧硬度的影响",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   662
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第15章  弹簧的特殊处理及热处理",
+  "section": "2.3 消应力回火"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 662, "tables": [
+   {"header_rows": 2, "rows": [
+     [["钢丝直径/mm"], ["材料供应状态"], ["用各种回火温度处理1h后的硬度HRC"], [], [], [], []],
+     [[], [], ["300°C"], ["350°C"], ["400°C"], ["450°C"], ["500°C"]],
+     [["4"], ["冷拉"], ["46.6"], ["48.2"], ["48.2"], ["48.5"], ["47.6"]],
+     [["6"], [], ["44.0"], ["45.5"], ["45.1"], ["45.3"], ["44.9"]]],
+    "normalized": {"columns": ["钢丝直径/mm", "材料供应状态", "用各种回火温度处理1h后的硬度HRC / 300°C", "用各种回火温度处理1h后的硬度HRC / 350°C", "用各种回火温度处理1h后的硬度HRC / 400°C", "用各种回火温度处理1h后的硬度HRC / 450°C", "用各种回火温度处理1h后的硬度HRC / 500°C"],
+     "rows": [
+      ["4", "冷拉", "46.6", "48.2", "48.2", "48.5", "47.6"],
+      ["6", null, "44.0", "45.5", "45.1", "45.3", "44.9"]],
+     "unaligned": [
+      ]}}]}]
+}

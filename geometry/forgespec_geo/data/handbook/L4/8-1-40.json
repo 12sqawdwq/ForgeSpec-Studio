@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-40「关节轴承寿命计算方法(摘自JB/T8565—2010)」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-40 \"关节轴承寿命计算方法(摘自JB/T8565—2010)\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 879 页表 8-1-40，手册注明依据 JB/T 8565—2010。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 879, table 8-1-40, citing JB/T 8565—2010. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-40",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "关节轴承寿命计算方法(摘自JB/T8565—2010)",
+ "standards": [
+  "JB/T 8565—2010"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   879
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.10 关节轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 879, "tables": [
+   {"header_rows": 1, "rows": [
+     [["摩擦副材料"], ["钢/钢"], ["钢/铜"], ["钢/PTFE织物"], ["钢/PTFE复合物"]],
+     [["耐压系数k"], ["100"], ["50"], ["150"], ["100"]]],
+    "normalized": {"columns": ["摩擦副材料", "钢/钢", "钢/铜", "钢/PTFE织物", "钢/PTFE复合物"],
+     "rows": [
+      ["耐压系数k", "100", "50", "150", "100"]],
+     "unaligned": [
+      ]}}]}]
+}

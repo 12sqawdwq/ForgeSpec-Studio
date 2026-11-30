@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-81「小型化设计方案比较」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-81 \"小型化设计方案比较\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1286 页表 15-3-81，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1286, table 15-3-81, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-81",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "小型化设计方案比较",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1286
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "9.6 小型化设计及实例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1286, "tables": [
+   {"header_rows": 1, "rows": [
+     [["设计方案"], ["二级减", "速传动"], ["一级减速", "零传动"], ["一级减速", "正传动"]],
+     [["长/mm", "宽/mm", "高/mm", "体积/m3", "体积比"], ["777", "120", "470", "0.04382", "1"], ["663", "85", "663", "0.03736", "0.85"], ["550", "71", "550", "0.02148", "0.5"]]],
+    "normalized": {"columns": ["设计方案", "二级减 速传动", "一级减速 零传动", "一级减速 正传动"],
+     "rows": [
+      ["长/mm", "777", "663", "550"],
+      ["宽/mm", "120", "85", "71"],
+      ["高/mm", "470", "663", "550"],
+      ["体积/m3", "0.04382", "0.03736", "0.02148"],
+      ["体积比", "1", "0.85", "0.5"]],
+     "unaligned": [
+      ]}}]}]
+}

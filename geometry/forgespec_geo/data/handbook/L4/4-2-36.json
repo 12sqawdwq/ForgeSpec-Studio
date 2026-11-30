@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-36「3.8.1 单圆弧凸轮(偏心轮)」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-36 \"3.8.1 单圆弧凸轮(偏心轮)\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1766 页表 4-2-36，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1766, table 4-2-36, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-36",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "3.8.1 单圆弧凸轮(偏心轮)",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1766
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "3.8 圆弧凸轮工作轮廓的设计"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1766, "text": ["单圆弧凸轮及其从动件运动参数的计算", "直 动 滚 子 从 动 件 凸 轮", "直 动 平 底 从 动 件 凸 轮", "凸轮名称", "简 图", "属简谐运动规律,有较好的加速度规律。Rk值不", "导路与凸轮转动中心间有偏距,其运动与偏置曲柄滑块", "机构中滑块的运动相同;对心直动滚子从动件凸轮机构只", "影响从动件运动参数。Rk值可由接触强度决定,从", "运动特点", "需将公式中e和α0以0代入即可。", "动件的运动与正弦机构中的滑块运动相同", "e∓resin(θ-α0)", "e", "] ,α0=arcsin", "α=arcsin", "α=90°-γ", "[", "(", ")", "压力角", "R+Rr-re", "R+Rr", "s=h(1-cosθ)/(2sinγ)", "位 移", "b-e2", "s=(Rk+Rr)cosα-recos(θ-α0)-", "R2", "v=reω1sin(θ-α0-α)/cosα", "v=hω1sinθ/(2sinγ)", "速 度", "计", "recos2(θ-α0)", "reω1", "算", "a=hω2", "a=", "cos(θ-α0-α)-", "1cosθ/(2sinγ)", "[", "]", "加速度", "cosα", "(R+Rr)cos2α", "项", "Rr≥(2~3)r,r为滚子轴半径", "Rb≥Rs(h)+(2~5)mm", "目", "Rb≥Rr+Rs(h)+(2~5)mm,Rs(h)为凸轮轴或凸轮轮毂的", "R=Rb+h", "凸轮", "2", "半径", "尺寸", "R=Rb-Rr+h", "2,Rk>Rr", "3.8.2 多圆弧凸轮"]}]
+}

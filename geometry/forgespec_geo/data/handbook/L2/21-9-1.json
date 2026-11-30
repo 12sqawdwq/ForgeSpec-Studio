@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-9-1「管道与法兰选用」的原样数据（第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-9-1 \"管道与法兰选用\" as printed (第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 806 页表 21-9-1，手册注明依据 JB/T 82.1。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 806, table 21-9-1, citing JB/T 82.1. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-9-1",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "管道与法兰选用",
+ "standards": [
+  "JB/T 82.1"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   806
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第9章  液压传动系统的安装、使用和维护",
+  "section": "1.2 管路安装与清洗"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 806, "tables": [
+   {"header_rows": 3, "rows": [
+     [["管道种类"], ["管子外径", "D", "0"], ["选用 JB/ZQ 4485、JB/ZQ 4463、", "JB/T82.1(PN=1.6MPa 法兰)时", "每根管道需要增加的位置量", "a", "i"], ["管道种类"], ["管子外径", "D", "0"], ["选用JB/ZQ 4485、JB/ZQ 4463、", "JB/T82.1(PN=1.6MPa法兰)时", "每根管道需要增加的位置量", "a", "i"]],
+     [["高压"], ["≤50"], ["30"], ["低压"], ["≤168"], ["40"]],
+     [[], [">50~114"], ["50"], [], [">168~351"], ["公称通径大于150mm管子的位", "置量必须根据托架(JB/ZQ4518)", "和卡箍(JB/ZQ4519)确定"]]],
+    "normalized": {"columns": ["管道种类 / 高压", "管子外径 D 0 / ≤50 / >50~114", "选用 JB/ZQ 4485、JB/ZQ 4463、 JB/T82.1(PN=1.6MPa 法兰)时 每根管道需要增加的位置量 a i / 30 / 50", "管道种类 / 低压", "管子外径 D 0 / ≤168 / >168~351", "选用JB/ZQ 4485、JB/ZQ 4463、 JB/T82.1(PN=1.6MPa法兰)时 每根管道需要增加的位置量 a i / 40 / 公称通径大于150mm管子的位 置量必须根据托架(JB/ZQ4518) 和卡箍(JB/ZQ4519)确定"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

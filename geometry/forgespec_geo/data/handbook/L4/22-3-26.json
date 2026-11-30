@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-26「动力元件传递函数简化」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-26 \"动力元件传递函数简化\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 906 页表 22-3-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 906, table 22-3-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-26",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "动力元件传递函数简化",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   906
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": "2.3 液压动力元件的动态特性"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 906, "tables": [
+   {"header_rows": 8, "rows": [
+     [["序号"], ["考虑因素"], ["简化条件"], [], ["简化后的传递函数"], ["动态参数"]],
+     [["1"], ["质量m", "t", "阻尼B", "p", "刚度K", "压缩性β", "e", "缸泄漏C", "tp"], ["B K", "p ce ≪1,", "A2(1+K/K )", "p h", "é K mK ù2", "ê ê ce t ú ú ≪1", "ëA2(1+K/K )û", "p h"], ["K任意"], ["×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s)", "A2 A 2", "x(s)= p", "p KK ce (1+ s )æ çs2 +2ζ 0s+1ö ÷", "ω èω2 ω ø", "r 0 0", "peæ ωs2 m+2 ωζ mms+1ö KA", "(s)=K èç ø÷ x v(s)+( Kp ce) sF L(s)", "2", "p", "L (1+ s )æ çs2 +2ζ 0s+1ö ÷", "ω èω2 ω ø", "r 0 0"], ["K", "ω =", "m m", "t", "B", "ζ = p", "m", "2 m /K", "t", "K", "ω = h", "h m", "t", "4β A2", "= e p", "Vm", "t t", "4β A2", "K = e p", "h V", "t", "K β m", "ζ = ce e t+", "h A V", "p t", "B V", "p t", "4A β m", "p e t", "ω = ω2+ω2", "0 h m", "=ω 1+K/K", "h h", "1", "ζ = ×", "0", "(1+ K )3", "K", "h", "K β m", "ce e t+", "A V", "p t", "1", "×", "K", "1+", "K", "h", "B V", "p t", "4A β m", "p e t", "ω K B", "ζ′≈ 1 h+ p", "0 2ω K 2mω", "m t m", "ω =4β K /V", "1 e ce t", "=K K /A2", "h ce p", "ω =K [A2( 1 + 1 )]", "r ce p K K", "h", "ω =KK /A2=ω K/K", "2 ce p 1 h", "K =K /K", "pe q ce", "ω =A2/mK", "3 p t ce"]],
+     [[], [], [], ["K≪K", "h"], ["×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s)", "A2 A 2", "x (s)= p", "p KK ce (1+ s )æ çs2 +2ζ hs+1ö ÷", "ω èω2 ω ø", "2 h h", "peæ ωs2 m+2 ωζ mms+1ö KA", "(s)=K èç ø÷ x v(s)+( Kp ce) sF L(s)", "2", "p", "L (1+ s )æ çs2 +2ζ hs+1ö ÷", "ω èω2 ω ø", "2 h h"], []],
+     [[], [], [], ["K≫K", "h"], ["×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s)", "A2 A 2", "x(s)= p", "p KK ce (1+ s )æ çs2 +2ζ 0′ s+1ö ÷", "ω èω2 ω ø", "1 m m", "peæ ωs2 m+2 ωζ mms+1ö KA", "(s)=K èç ø÷ x v(s)+( Kp ce) sF L(s)", "2", "p", "L (1+ s )æ çs2 +2ζ′ 0s+1ö ÷", "ω èω2 ω ø", "1 m m"], []],
+     [["2"], ["质量m", "t", "阻尼B", "p", "压缩性β", "e", "缸泄漏C", "tp"], ["K=0", "B K", "p ce≪1", "A2", "p"], [], ["(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s)", "A 2", "x (s)=", "p sæ çs2 +2ζ hs+1ö", "÷", "èω2 ω ø", "h", "h"], []],
+     [["3"], ["质量m", "t", "阻尼B", "p", "缸泄漏C", "tp"], ["K=0", "β =∞", "e", "B K", "p ce≪1", "A2", "p"], [], ["(K Aq) x v(s)-æ èçK Ac 2eö ø÷ F L(s)", "x (s)= p p", "p s(1+ s )", "ω", "3"], []],
+     [["4"], ["刚度K", "阻尼B", "p", "缸泄漏C", "tp"], ["m =0", "t", "B =0", "p"], [], ["×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s)", "A2 A 2", "x(s)= p", "p KK 1+s/ω", "ce r", "A", "K pex v(s)+( KKp ) sF L(s)", "p (s)= ce", "L 1+s/ω", "r"], []],
+     [["5"], ["空载"], ["m =0,B =0,K=0,", "t p", "β =0,F =0", "e L"], [], ["x (s) K /A", "p = q p", "x(s) s", "v"], []]],
+    "normalized": {"columns": ["序号 / 1 / 2 / 3 / 4 / 5", "考虑因素 / 质量m t 阻尼B p 刚度K 压缩性β e 缸泄漏C tp / 质量m t 阻尼B p 压缩性β e 缸泄漏C tp / 质量m t 阻尼B p 缸泄漏C tp / 刚度K 阻尼B p 缸泄漏C tp / 空载", "简化条件 / B K p ce ≪1, A2(1+K/K ) p h é K mK ù2 ê ê ce t ú ú ≪1 ëA2(1+K/K )û p h / K=0 B K p ce≪1 A2 p / K=0 β =∞ e B K p ce≪1 A2 p / m =0 t B =0 p / m =0,B =0,K=0, t p β =0,F =0 e L", "简化条件 / K任意 / K≪K h / K≫K h / K=0 B K p ce≪1 A2 p / K=0 β =∞ e B K p ce≪1 A2 p / m =0 t B =0 p", "简化后的传递函数 / ×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A2 A 2 x(s)= p p KK ce (1+ s )æ çs2 +2ζ 0s+1ö ÷ ω èω2 ω ø r 0 0 peæ ωs2 m+2 ωζ mms+1ö KA (s)=K èç ø÷ x v(s)+( Kp ce) sF L(s) 2 p L (1+ s )æ çs2 +2ζ 0s+1ö ÷ ω èω2 ω ø r 0 0 / ×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A2 A 2 x (s)= p p KK ce (1+ s )æ çs2 +2ζ hs+1ö ÷ ω èω2 ω ø 2 h h peæ ωs2 m+2 ωζ mms+1ö KA (s)=K èç ø÷ x v(s)+( Kp ce) sF L(s) 2 p L (1+ s )æ çs2 +2ζ hs+1ö ÷ ω èω2 ω ø 2 h h / ×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A2 A 2 x(s)= p p KK ce (1+ s )æ çs2 +2ζ 0′ s+1ö ÷ ω èω2 ω ø 1 m m peæ ωs2 m+2 ωζ mms+1ö KA (s)=K èç ø÷ x v(s)+( Kp ce) sF L(s) 2 p L (1+ s )æ çs2 +2ζ′ 0s+1ö ÷ ω èω2 ω ø 1 m m / (K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A 2 x (s)= p sæ çs2 +2ζ hs+1ö ÷ èω2 ω ø h h / (K Aq) x v(s)-æ èçK Ac 2eö ø÷ F L(s) x (s)= p p p s(1+ s ) ω 3 / ×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A2 A 2 x(s)= p p KK 1+s/ω ce r A K pex v(s)+( KKp ) sF L(s) p (s)= ce L 1+s/ω r / x (s) K /A p = q p x(s) s v", "动态参数 / K ω = m m t B ζ = p m 2 m /K t K ω = h h m t 4β A2 = e p Vm t t 4β A2 K = e p h V t K β m ζ = ce e t+ h A V p t B V p t 4A β m p e t ω = ω2+ω2 0 h m =ω 1+K/K h h 1 ζ = × 0 (1+ K )3 K h K β m ce e t+ A V p t 1 × K 1+ K h B V p t 4A β m p e t ω K B ζ′≈ 1 h+ p 0 2ω K 2mω m t m ω =4β K /V 1 e ce t =K K /A2 h ce p ω =K [A2( 1 + 1 )] r ce p K K h ω =KK /A2=ω K/K 2 ce p 1 h K =K /K pe q ce ω =A2/mK 3 p t ce / ×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A2 A 2 x (s)= p p KK ce (1+ s )æ çs2 +2ζ hs+1ö ÷ ω èω2 ω ø 2 h h peæ ωs2 m+2 ωζ mms+1ö KA (s)=K èç ø÷ x v(s)+( Kp ce) sF L(s) 2 p L (1+ s )æ çs2 +2ζ hs+1ö ÷ ω èω2 ω ø 2 h h / ×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A2 A 2 x(s)= p p KK ce (1+ s )æ çs2 +2ζ 0′ s+1ö ÷ ω èω2 ω ø 1 m m peæ ωs2 m+2 ωζ mms+1ö KA (s)=K èç ø÷ x v(s)+( Kp ce) sF L(s) 2 p L (1+ s )æ çs2 +2ζ′ 0s+1ö ÷ ω èω2 ω ø 1 m m / (K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A 2 x (s)= p sæ çs2 +2ζ hs+1ö ÷ èω2 ω ø h h / (K Aq) x v(s)-æ èçK Ac 2eö ø÷ F L(s) x (s)= p p p s(1+ s ) ω 3 / ×(K pq) x v(s)-æ èçK Ac peö ø÷(1+ ωs 1) F L(s) A2 A 2 x(s)= p p KK 1+s/ω ce r A K pex v(s)+( KKp ) sF L(s) p (s)= ce L 1+s/ω r"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

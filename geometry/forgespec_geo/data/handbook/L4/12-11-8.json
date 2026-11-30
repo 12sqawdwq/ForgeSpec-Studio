@@ -1,0 +1,52 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-11-8「板弹簧近似计算公式」的原样数据（第12篇  弹簧 / 第11章  板弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-11-8 \"板弹簧近似计算公式\" as printed (第12篇  弹簧 / 第11章  板弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 620–621 页表 12-11-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 620–621, table 12-11-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-11-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "板弹簧近似计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   620,
+   621
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第11章  板弹簧",
+  "section": "4.1 板弹簧的近似计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 620, "tables": [
+   {"header_rows": 3, "rows": [
+     [["板弹簧的类型"], [], ["静挠度f /mm", "c"], ["刚度P′/N·mm-1"], ["最大应力σ/MPa"], []],
+     [[], [], [], [], ["按静刚度"], ["按载荷"]],
+     [["半", "椭", "圆", "式"], [], ["PL3", "(I)f =δ", "c 48E(∑I )", "k", "PL3", "(II)f =δ", "c 4Enbh3"], ["1 ×4E(∑I k)", "P′=", "δ L3", "1 4Enbh3", "P′= ×", "δ L3"], ["σ= 1 ×12EI kf c", "δ L2W", "k", "σ= 1 ×6Ehf c", "δ L2"], ["PLI", "σ= k", "4(∑I )W", "k k", "3PL", "σ=", "2nbh2"]]],
+    "normalized": {"columns": ["板弹簧的类型 / 半 椭 圆 式", "板弹簧的类型", "静挠度f /mm c / PL3 (I)f =δ c 48E(∑I ) k PL3 (II)f =δ c 4Enbh3", "刚度P′/N·mm-1 / 1 ×4E(∑I k) P′= δ L3 1 4Enbh3 P′= × δ L3", "最大应力σ/MPa / 按静刚度 / σ= 1 ×12EI kf c δ L2W k σ= 1 ×6Ehf c δ L2", "最大应力σ/MPa / 按载荷 / PLI σ= k 4(∑I )W k k 3PL σ= 2nbh2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 621, "tables": [
+   {"header_rows": 7, "rows": [
+     [["板弹簧的类型"], [], ["静挠度f /mm", "c"], ["刚度P′/N·mm-1"], ["最大应力σ/MPa"], []],
+     [[], [], [], [], ["按静刚度"], ["按载荷"]],
+     [["半", "椭", "圆", "式"], [], ["PL′2L′′2", "(I)f =δ", "c 3EL(∑I )", "k", "4PL′2L′′2", "(II)f =δ", "c ELnbh3"], ["1 3ELnbh3", "P′= ×", "δ L′2L′′2", "1 ELnh3", "P′= ×", "δ 4L′2L′′2"], ["σ= 1 ×3EI kf c", "δ L′L′′W", "k", "σ= 1 ×3Ehf c", "δ 2L′L′′"], ["PL′L′′W", "σ= k", "L(∑I )W", "k k", "6PL′L′′", "σ=", "Lnbh2"]],
+     [["悬", "臂", "式"], [], ["PL3", "(I)f =δ", "c 12E(∑I )", "k", "PL3", "(II)f =δ", "c Enbh3"], ["1 ×12E(∑I k)", "P′=", "δ L3", "1 Enbh3", "P′= ×", "δ L3"], ["σ= 1 ×6EI kf c", "δ L2W", "k", "σ= 1 ×3Ehf c", "δ L2"], ["PLI", "σ= k", "2(∑I )W", "k k", "3PL", "σ=", "nbh2"]],
+     [[], [], ["PL′′2(L′+L′′)", "(I)f =δ", "c 3E(∑I )", "k", "4PL′′2(L′+L′′)", "(II)f =δ", "c Enbh3"], ["1 ×3E(∑I k)", "P′=", "δ L′′2(L′+L′′)", "1 Enbh3", "P′= ×", "δ 4L′′2(L′+L′′)"], ["σ= 1 × 3EI kf c", "δ L′′(L′+L′′)W", "k", "σ= 1 × 3Ehf c", "δ 2L′′(L′+L′′)"], ["PL′′W", "σ= k", "(∑I )W", "k k", "6PL′′", "σ=", "nbh2"]],
+     [["1/4", "椭", "圆", "式"], [], ["PL3", "(I)f =δ", "c 3E(∑I )", "k", "4PL3", "(II)f =δ", "c Enbh3"], ["1 ×3E(∑I k)", "P′=", "δ L3", "1 Enbh3", "P′= ×", "δ 4L3"], ["σ= 1 ×3EI kf c", "δ L2W", "k", "σ= 1 ×3Ehf c", "δ 2L2"], ["PLI", "σ= k", "(∑I )W", "k k", "6PL", "σ=", "nbh2"]],
+     [["备", "注"], ["P—载荷,N;L—板弹簧的伸直长度,mm;I —板弹簧第k片的断面惯性矩,mm4;W —板弹簧第k片的断面模数,mm3;δ—", "k k", "挠度增大系数;E—弹性模量,MPa;b—叶片宽度,mm;h—叶片厚度,mm;n—叶片数目;L′、L′′—中部固定处到两端的长度,", "mm;(I)—叶片任意截面;(II)—叶片为矩形截面"], [], [], [], []]],
+    "normalized": {"columns": ["板弹簧的类型 / 半 椭 圆 式 / 悬 臂 式 / 1/4 椭 圆 式 / 备 注", "板弹簧的类型 / 半 椭 圆 式 / 悬 臂 式 / 1/4 椭 圆 式 / P—载荷,N;L—板弹簧的伸直长度,mm;I —板弹簧第k片的断面惯性矩,mm4;W —板弹簧第k片的断面模数,mm3;δ— k k 挠度增大系数;E—弹性模量,MPa;b—叶片宽度,mm;h—叶片厚度,mm;n—叶片数目;L′、L′′—中部固定处到两端的长度, mm;(I)—叶片任意截面;(II)—叶片为矩形截面", "静挠度f /mm c / PL′2L′′2 (I)f =δ c 3EL(∑I ) k 4PL′2L′′2 (II)f =δ c ELnbh3 / PL3 (I)f =δ c 12E(∑I ) k PL3 (II)f =δ c Enbh3 / PL′′2(L′+L′′) (I)f =δ c 3E(∑I ) k 4PL′′2(L′+L′′) (II)f =δ c Enbh3 / PL3 (I)f =δ c 3E(∑I ) k 4PL3 (II)f =δ c Enbh3", "刚度P′/N·mm-1 / 1 3ELnbh3 P′= × δ L′2L′′2 1 ELnh3 P′= × δ 4L′2L′′2 / 1 ×12E(∑I k) P′= δ L3 1 Enbh3 P′= × δ L3 / 1 ×3E(∑I k) P′= δ L′′2(L′+L′′) 1 Enbh3 P′= × δ 4L′′2(L′+L′′) / 1 ×3E(∑I k) P′= δ L3 1 Enbh3 P′= × δ 4L3", "最大应力σ/MPa / 按静刚度 / σ= 1 ×3EI kf c δ L′L′′W k σ= 1 ×3Ehf c δ 2L′L′′ / σ= 1 ×6EI kf c δ L2W k σ= 1 ×3Ehf c δ L2 / σ= 1 × 3EI kf c δ L′′(L′+L′′)W k σ= 1 × 3Ehf c δ 2L′′(L′+L′′) / σ= 1 ×3EI kf c δ L2W k σ= 1 ×3Ehf c δ 2L2", "最大应力σ/MPa / 按载荷 / PL′L′′W σ= k L(∑I )W k k 6PL′L′′ σ= Lnbh2 / PLI σ= k 2(∑I )W k k 3PL σ= nbh2 / PL′′W σ= k (∑I )W k k 6PL′′ σ= nbh2 / PLI σ= k (∑I )W k k 6PL σ= nbh2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

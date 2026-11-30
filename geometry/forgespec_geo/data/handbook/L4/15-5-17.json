@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-17「小齿轮转矩及切向力」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-17 \"小齿轮转矩及切向力\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1432 页表 15-5-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1432, table 15-5-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-17",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "小齿轮转矩及切向力",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1432
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": "5.3 小齿轮转矩T1及切向力Ft"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1432, "tables": [
+   {"header_rows": 5, "rows": [
+     [["传动型式"], ["转 矩 T", "1"], [], [], [], [], [], ["切向力F /N", "t"]],
+     [[], ["A-C传动"], [], ["C-B传动"], ["D-B传动"], [], ["D-E传动"], []],
+     [[], ["z ≤z", "A C"], ["z >z", "A C"], [], ["z ≤z", "D B"], ["z >z", "D B"], [], []],
+     [["NGW", "NW", "WW"], ["T", "AK", "C c", "s"], ["T z", "AK C", "C c z", "s A"], [], [], ["T z z", "AK C B", "C cz z", "s A D"], ["—"], ["2000T", "F = 1", "t d", "1"]],
+     [["NGWN"], ["T", "AK", "C c", "s"], ["T z", "AK C", "C c z", "s A"], ["T A(iB AEηB AE-1) z", "K C", "C c z", "s B"], ["—"], [], ["T AiB AEηB z", "AEK D", "C c z", "s E"], []]],
+    "normalized": {"columns": ["传动型式 / NGW NW WW / NGWN", "转 矩 T 1 / A-C传动 / z ≤z A C / T AK C c s", "转 矩 T 1 / A-C传动 / z >z A C / T z AK C C c z s A", "转 矩 T 1 / C-B传动 / z >z A C / T z AK C C c z s A / T A(iB AEηB AE-1) z K C C c z s B", "转 矩 T 1 / D-B传动 / z ≤z D B / T z AK C C c z s A / —", "转 矩 T 1 / D-B传动 / z >z D B / T z z AK C B C cz z s A D", "转 矩 T 1 / D-E传动 / z >z D B / — / T AiB AEηB z AEK D C c z s E", "切向力F /N t / D-E传动 / z >z D B / 2000T F = 1 t d 1"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-79「偶合器调速离合时间」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-79 \"偶合器调速离合时间\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 562 页表 7-2-79，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 562, table 7-2-79, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-79",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "偶合器调速离合时间",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   562
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "4.4 设计原始参数及其分析"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 562, "tables": [
+   {"header_rows": 3, "rows": [
+     [["偶合器型式"], ["全程调速时间或离合时间", "/s"], ["说 明"]],
+     [["出口调节式(箱体式)"], ["10~30"], ["视泵轮转速、供油泵排量、有效直径和勺", "管管径大小等不同而有所差别"]],
+     [["进口调节式(旋转油壳式)"], ["升速 10~30", "降速 60~180"], []]],
+    "normalized": {"columns": ["偶合器型式 / 出口调节式(箱体式) / 进口调节式(旋转油壳式)", "全程调速时间或离合时间 /s / 10~30 / 升速 10~30 降速 60~180", "说 明 / 视泵轮转速、供油泵排量、有效直径和勺 管管径大小等不同而有所差别"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-123「内齿轮齿廓系数YFa公式」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-123 \"内齿轮齿廓系数YFa公式\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1113 页表 15-1-123，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1113, table 15-1-123, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-123",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "内齿轮齿廓系数YFa公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1113
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "] +0.5ρip"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1113, "tables": [
+   {"header_rows": 10, "rows": [
+     [["序 号"], ["名 称"], ["代 号"], ["计 算 公 式"], ["备 注"]],
+     [["1"], ["当量内齿轮分圆", "直径"], ["d", "n2"], ["d", "2 =m z", "cos2β n n", "b"], ["d ———内齿轮分圆直径", "2"]],
+     [["2"], ["当量内齿轮根圆", "直径"], ["d", "fn2"], ["d +d -d", "n2 f2 2"], ["d ———内齿轮根圆直径", "f2"]],
+     [["3"], ["当量内齿轮顶圆", "直径"], ["d", "an2"], ["d +d -d", "n2 a2 2"], ["d ———内齿轮顶圆直径", "a2"]],
+     [["4"], ["当量内齿轮齿", "根高"], ["h", "fP2"], ["d -d", "fn2 n2", "2"], []],
+     [["5"], ["内齿轮齿根过渡", "圆半径"], ["ρ", "F2"], ["当ρ 已知时取已知值;当ρ 未知时取为0.15m", "F2 F2 n"], []],
+     [["6"], ["刀具圆角半径"], ["ρ", "fP2"], ["当齿轮型插齿刀顶端ρ 已知时取已知值;当ρ", "fP2 fP2", "未知时取ρ ≈ρ", "fP2 F2"], []],
+     [["7"], ["危险截面齿厚与", "模数之比"], ["s", "Fn2", "m", "n"], ["2[ π +h fP2-ρ fP2tanα +ρ fP2-s pr-ρ fP2cos π ]", "4 m n m cosα m 6", "n n n n"], ["s =p -q,见图15-1-93", "pr r"]],
+     [["8"], ["弯曲力臂与模数", "之比"], ["h", "Fa2", "m", "n"], ["d fn 22 m-d an2-[ π -(d fn 22 m-d an2-h mfP2) tanα n] tanα n-ρ mfP2(1-sin π )", "4 6", "n n n n"], []],
+     [["9"], ["齿廓系数"], ["Y", "Fa"], ["(6h /m )/(s /m )2", "Fa2 n Fn2 n"], []]],
+    "normalized": {"columns": ["序 号 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9", "名 称 / 当量内齿轮分圆 直径 / 当量内齿轮根圆 直径 / 当量内齿轮顶圆 直径 / 当量内齿轮齿 根高 / 内齿轮齿根过渡 圆半径 / 刀具圆角半径 / 危险截面齿厚与 模数之比 / 弯曲力臂与模数 之比 / 齿廓系数", "代 号 / d n2 / d fn2 / d an2 / h fP2 / ρ F2 / ρ fP2 / s Fn2 m n / h Fa2 m n / Y Fa", "计 算 公 式 / d 2 =m z cos2β n n b / d +d -d n2 f2 2 / d +d -d n2 a2 2 / d -d fn2 n2 2 / 当ρ 已知时取已知值;当ρ 未知时取为0.15m F2 F2 n / 当齿轮型插齿刀顶端ρ 已知时取已知值;当ρ fP2 fP2 未知时取ρ ≈ρ fP2 F2 / 2[ π +h fP2-ρ fP2tanα +ρ fP2-s pr-ρ fP2cos π ] 4 m n m cosα m 6 n n n n / d fn 22 m-d an2-[ π -(d fn 22 m-d an2-h mfP2) tanα n] tanα n-ρ mfP2(1-sin π ) 4 6 n n n n / (6h /m )/(s /m )2 Fa2 n Fn2 n", "备 注 / d ———内齿轮分圆直径 2 / d ———内齿轮根圆直径 f2 / d ———内齿轮顶圆直径 a2 / d -d fn2 n2 2 / 当ρ 已知时取已知值;当ρ 未知时取为0.15m F2 F2 n / 当齿轮型插齿刀顶端ρ 已知时取已知值;当ρ fP2 fP2 未知时取ρ ≈ρ fP2 F2 / s =p -q,见图15-1-93 pr r / d fn 22 m-d an2-[ π -(d fn 22 m-d an2-h mfP2) tanα n] tanα n-ρ mfP2(1-sin π ) 4 6 n n n n"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

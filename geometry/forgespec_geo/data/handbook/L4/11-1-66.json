@@ -1,0 +1,48 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-66「5.2.1 润滑脂消耗量的计算」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-66 \"5.2.1 润滑脂消耗量的计算\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 100 页表 11-1-66，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 100, table 11-1-66, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-66",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "5.2.1 润滑脂消耗量的计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   100
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.2 干油集中润滑系统的设计计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 100, "tables": [
+   {"header_rows": 2, "rows": [
+     [["序号"], ["部位"], ["公 式 及 数 据"], [], [], [], [], [], [], [], [], ["单位"], ["说 明"]],
+     [["1", "2", "3"], ["滑动轴承", "滚动轴承", "滑动平面"], ["Q=0.025πDL(K +K )", "1 2", "Q=0.025πDN(K +K )", "1 2", "Q=0.025BL (K +K )", "1 1 2"], [], [], [], [], [], [], [], [], ["mL/班", "(每班8h)"], ["D———轴孔直径,cm", "L———轴承长度,cm", "N———系数,单列轴承2.5,", "双列轴承5", "B———滑动平面的宽度,cm", "L ———滑动平面的长度,cm", "1", "b———小齿轮的齿宽,cm", "d———小齿轮的节圆直径,cm"]],
+     [[], [], ["转速/r·min-1"], [], ["微动"], ["20"], ["50"], ["100"], ["200"], ["300"], ["400"], [], []],
+     [[], [], ["K", "1"], [], ["0.3"], ["0.5"], ["0.7"], ["1.0"], ["1.8"], [], ["2.5"], [], []],
+     [[], [], ["工况条件"], ["粉尘", "作业"], ["室外", "作业"], ["高温(>80°C)"], [], [], ["气体及水污染"], [], [], [], []],
+     [[], [], ["K", "2"], ["0.3~1"], [], ["0.3~6"], [], [], [], [], [], [], []],
+     [["4"], ["齿轮"], ["Q=0.025bd"], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["序号 / 1 2 3", "部位 / 滑动轴承 滚动轴承 滑动平面", "公 式 及 数 据 / Q=0.025πDL(K +K ) 1 2 Q=0.025πDN(K +K ) 1 2 Q=0.025BL (K +K ) 1 1 2", "公 式 及 数 据", "公 式 及 数 据", "公 式 及 数 据", "公 式 及 数 据", "公 式 及 数 据", "公 式 及 数 据", "公 式 及 数 据", "公 式 及 数 据", "单位 / mL/班 (每班8h)", "说 明 / D———轴孔直径,cm L———轴承长度,cm N———系数,单列轴承2.5, 双列轴承5 B———滑动平面的宽度,cm L ———滑动平面的长度,cm 1 b———小齿轮的齿宽,cm d———小齿轮的节圆直径,cm"],
+     "rows": [
+      [null, null, "转速/r·min-1", null, "微动", "20", "50", "100", "200", "300", "400", null, null],
+      [null, null, "K", null, "0.3", "0.5", "0.7", "1.0", "1.8", null, "2.5", null, null],
+      [null, null, "1", null, "0.3", "0.5", "0.7", "1.0", "1.8", null, "2.5", null, null],
+      [null, null, "工况条件", "粉尘", "室外", "高温(>80°C)", null, null, "气体及水污染", null, null, null, null],
+      [null, null, "工况条件", "作业", "作业", "高温(>80°C)", null, null, "气体及水污染", null, null, null, null],
+      [null, null, "K", "0.3~1", null, "0.3~6", null, null, null, null, null, null, null],
+      [null, null, "2", "0.3~1", null, "0.3~6", null, null, null, null, null, null, null],
+      ["4", "齿轮", "Q=0.025bd", null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-2-131「HZ型减速器负荷率系数f2」的原样数据（第17篇  减速器、变速器 / 第2章  标准减速器及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-2-131 \"HZ型减速器负荷率系数f2\" as printed (第17篇  减速器、变速器 / 第2章  标准减速器及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 287 页表 17-2-131，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 287, table 17-2-131, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-2-131",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "HZ型减速器负荷率系数f2",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   287
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第2章  标准减速器及产品",
+  "section": "7.3 垂直出轴星轮减速器(摘自JB/T7344—2010)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 287, "text": ["小时负荷率/%", "100", "80", "60", "40", "20", "1", "0.94", "0.86", "0.74", "0.56", "负荷率系数"]}]
+}

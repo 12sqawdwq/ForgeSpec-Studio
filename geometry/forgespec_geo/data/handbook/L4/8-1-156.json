@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-156「6.3.2 气体静压推力轴承」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-156 \"6.3.2 气体静压推力轴承\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1017 页表 8-1-156，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1017, table 8-1-156, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-156",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.3.2 气体静压推力轴承",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1017
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": ") pa"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1017, "tables": [
+   {"header_rows": 0, "rows": [
+     [["供气压力p /p", "s a"], ["2"], ["3"], ["5"]],
+     [["λ"], ["0.65"], ["0.72"], ["0.77"]],
+     [["p􀭰", "0"], ["0.68"], ["0.69"], ["0.70"]],
+     [["dp􀭰", "0h", "dh 0"], ["0.64"], ["0.61"], ["0.58"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ["供气压力p /p", "2", "3", "5"],
+      ["s a", "2", "3", "5"],
+      ["λ", "0.65", "0.72", "0.77"],
+      ["p􀭰", "0.68", "0.69", "0.70"],
+      ["0", "0.68", "0.69", "0.70"],
+      ["dp􀭰", "0.64", "0.61", "0.58"],
+      ["0h", "0.64", "0.61", "0.58"],
+      ["dh 0", "0.64", "0.61", "0.58"]],
+     "unaligned": [
+      ]}}]}]
+}

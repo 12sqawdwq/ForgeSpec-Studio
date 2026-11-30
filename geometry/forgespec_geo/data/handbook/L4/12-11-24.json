@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-11-24「板弹簧弧高及曲率半径」的原样数据（第12篇  弹簧 / 第11章  板弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-11-24 \"板弹簧弧高及曲率半径\" as printed (第12篇  弹簧 / 第11章  板弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 630 页表 12-11-24，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 630, table 12-11-24, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-11-24",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "板弹簧弧高及曲率半径",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   630
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第11章  板弹簧",
+  "section": "6.4 板弹簧总成在自由状态下的弧高及曲率半径"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 630, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["单位"], ["公 式 及 数 据"]],
+     [["板弹簧总成在自由状态下的弧高H"], ["cm"], ["H=H +f +Δ", "0 c", "式中 H =1.8;f =9.7;Δ =0.06f", "0 c 0", "L2 1212", "而 f = = =20.33", "0 Ah 800×0.9", "所以 Δ =0.06f =0.06×20.33=1.22", "0", "故 H=1.8+9.7+1.22=12.72"]],
+     [["板弹簧总成在自由状态下的曲率半径R", "0"], ["cm"], ["L2 1212", "R = = =143", "0 8H 8×12.72"]]],
+    "normalized": {"columns": ["项 目 / 板弹簧总成在自由状态下的弧高H / 板弹簧总成在自由状态下的曲率半径R 0", "单位 / cm", "公 式 及 数 据 / H=H +f +Δ 0 c 式中 H =1.8;f =9.7;Δ =0.06f 0 c 0 L2 1212 而 f = = =20.33 0 Ah 800×0.9 所以 Δ =0.06f =0.06×20.33=1.22 0 故 H=1.8+9.7+1.22=12.72 / L2 1212 R = = =143 0 8H 8×12.72"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-4-70「矩形螺纹螺旋密封计算」的原样数据（第11篇  润滑与密封 / 第4章  密封）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-4-70 \"矩形螺纹螺旋密封计算\" as printed (第11篇  润滑与密封 / 第4章  密封). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 379 页表 11-4-70，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 379, table 11-4-70, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-4-70",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "矩形螺纹螺旋密封计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   379
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第4章  密封",
+  "section": "9.3 矩形螺纹的螺旋密封计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 379, "tables": [
+   {"header_rows": 2, "rows": [
+     [["项 目"], ["符号"], ["计 算 公 式"], ["说 明"]],
+     [["螺纹导程/mm", "螺纹槽深/mm", "螺纹头数", "螺纹槽宽/mm", "螺纹齿宽/mm", "螺纹槽形状比", "密封系数", "单位压差的浸油长度", "/mm·MPa-1", "密封螺纹浸油长度/mm", "螺纹结构长度/mm", "功率消耗系数", "消耗功率/kW", "螺纹工作温度/°C", "雷诺数", "临界雷诺数"], ["S", "h", "i", "a", "b", "w", "C", "Δp", "l/Δp", "l", "L", "C", "P", "P", "T", "Re", "Re", "c"], ["S=πdtanα", "h=(v-1)c", "2d", "i≥ ,浸油长度短时,需要螺纹头数多;反之,需要螺纹", "l", "1", "头数少。 通常,根据轴径按表11-4-69选取", "uπdtanα uS", "a= =", "i i", "πdtanα S", "b=(1-u) =(1-u)", "i i", "a", "w≥", "h", "u(1-u)(v-1)(v3-1)tanα", "C =", "Δp (1+tan2α)v3+tan2α u(1-u)(v3-1)2", "或查表11-4-71,得出1/C", "Δp", "l 103c2 1", "= ×", "Δp 3μωd C", "Δp", "l=(l/Δp)×Δp", "L=l+a", "u tan2α(1-u)(v-1)2(1-u+uv3)", "C =1-u+ +3×", "P v (1+tan2α)v3+tan2α(1-u)(v3-1)2", "或查表11-4-72", "πμω2d3LC", "P= P", "4080c", "μU2", "T=T +ΔT=T +", "1 1 2λ", "ωdcρ", "Re= ≤Re", "2u c", "Re =41.1×[ d/2 ]1/2", "c (1-u)c+uvc"], ["d———密封轴径,m", "α ———螺旋角,(°)", "w———螺纹槽形状比", "u ———相对螺纹槽宽,mm", "v ———相对螺纹槽深,mm", "c ———密封间隙,mm", "μ ———密封液动力黏度,Pa·s", "ω ———轴的角速度,s-1", "πn", "ω=", "30", "n———轴的转速,r/min", "Δp———密封压差,MPa", "Δp=p -p", "1 2", "p ———密封腔压力,MPa", "1", "p ———密封腔外部压力,或大气", "2", "压力,MPa", "U———密封轴线速度,m/s", "λ ———密 封 油 热 导 率, W/", "(m·°C)", "ρ ———密封油密度,kg/m3"]]],
+    "normalized": {"columns": ["项 目 / 螺纹导程/mm 螺纹槽深/mm 螺纹头数 螺纹槽宽/mm 螺纹齿宽/mm 螺纹槽形状比 密封系数 单位压差的浸油长度 /mm·MPa-1 密封螺纹浸油长度/mm 螺纹结构长度/mm 功率消耗系数 消耗功率/kW 螺纹工作温度/°C 雷诺数 临界雷诺数", "符号 / S h i a b w C Δp l/Δp l L C P P T Re Re c", "计 算 公 式 / S=πdtanα h=(v-1)c 2d i≥ ,浸油长度短时,需要螺纹头数多;反之,需要螺纹 l 1 头数少。 通常,根据轴径按表11-4-69选取 uπdtanα uS a= = i i πdtanα S b=(1-u) =(1-u) i i a w≥ h u(1-u)(v-1)(v3-1)tanα C = Δp (1+tan2α)v3+tan2α u(1-u)(v3-1)2 或查表11-4-71,得出1/C Δp l 103c2 1 = × Δp 3μωd C Δp l=(l/Δp)×Δp L=l+a u tan2α(1-u)(v-1)2(1-u+uv3) C =1-u+ +3× P v (1+tan2α)v3+tan2α(1-u)(v3-1)2 或查表11-4-72 πμω2d3LC P= P 4080c μU2 T=T +ΔT=T + 1 1 2λ ωdcρ Re= ≤Re 2u c Re =41.1×[ d/2 ]1/2 c (1-u)c+uvc", "说 明 / d———密封轴径,m α ———螺旋角,(°) w———螺纹槽形状比 u ———相对螺纹槽宽,mm v ———相对螺纹槽深,mm c ———密封间隙,mm μ ———密封液动力黏度,Pa·s ω ———轴的角速度,s-1 πn ω= 30 n———轴的转速,r/min Δp———密封压差,MPa Δp=p -p 1 2 p ———密封腔压力,MPa 1 p ———密封腔外部压力,或大气 2 压力,MPa U———密封轴线速度,m/s λ ———密 封 油 热 导 率, W/ (m·°C) ρ ———密封油密度,kg/m3"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

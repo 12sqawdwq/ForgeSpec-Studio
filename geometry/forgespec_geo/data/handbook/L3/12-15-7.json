@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-15-7「油淬火弹簧回火性能影响」的原样数据（第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-15-7 \"油淬火弹簧回火性能影响\" as printed (第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 662 页表 12-15-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 662, table 12-15-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-15-7",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "油淬火弹簧回火性能影响",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   662
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第15章  弹簧的特殊处理及热处理",
+  "section": "2.3 消应力回火"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 662, "tables": [
+   {"header_rows": 2, "rows": [
+     [["钢丝直径/mm"], ["材料供应状态"], ["各种回火温度处理30min后的σ ,σ ,σ /MPa", "b s e"], [], [], [], [], []],
+     [[], [], ["温度"], ["100°C"], ["200°C"], ["300°C"], ["400°C"], ["500°C"]],
+     [["2.0"], ["冷拉"], ["σ", "b"], ["1520"], ["1550"], ["1600"], ["1600"], ["1350"]],
+     [[], [], ["σ", "s"], ["1400"], ["1400"], ["1400"], ["1380"], ["1200"]],
+     [[], [], ["σ", "e"], ["1300"], ["1300"], ["1280"], ["1260"], ["1150"]]],
+    "normalized": {"columns": ["钢丝直径/mm", "材料供应状态", "各种回火温度处理30min后的σ ,σ ,σ /MPa b s e / 温度", "各种回火温度处理30min后的σ ,σ ,σ /MPa b s e / 100°C", "各种回火温度处理30min后的σ ,σ ,σ /MPa b s e / 200°C", "各种回火温度处理30min后的σ ,σ ,σ /MPa b s e / 300°C", "各种回火温度处理30min后的σ ,σ ,σ /MPa b s e / 400°C", "各种回火温度处理30min后的σ ,σ ,σ /MPa b s e / 500°C"],
+     "rows": [
+      ["2.0", "冷拉", "σ", "1520", "1550", "1600", "1600", "1350"],
+      ["2.0", "冷拉", "b", "1520", "1550", "1600", "1600", "1350"],
+      [null, null, "σ", "1400", "1400", "1400", "1380", "1200"],
+      [null, null, "s", "1400", "1400", "1400", "1380", "1200"],
+      [null, null, "σ", "1300", "1300", "1280", "1260", "1150"],
+      [null, null, "e", "1300", "1300", "1280", "1260", "1150"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-71「偶合器基本关系式」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-71 \"偶合器基本关系式\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 557 页表 7-2-71，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 557, table 7-2-71, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-71",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "偶合器基本关系式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   557
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "4.3 基本关系和特性"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 557, "tables": [
+   {"header_rows": 6, "rows": [
+     [["名 称"], ["公 式"], ["说 明"]],
+     [["稳定运转下各转矩之间的关系"], ["M =M =M", "B T", "M ≈M≈M", "1 2"], ["M 输入(主动)轴转矩", "1", "M 输出(从动)轴转矩", "2", "M 泵轮液力转矩", "B", "M 涡轮液力转矩", "T", "M 偶合器所传转矩", "关系式中忽略了不大的外壳鼓风、轴承和油封的阻力", "转矩,工程上允许这种忽略"]],
+     [["液力效率η", "y"], ["M n n", "η = T 2= 2 =i", "y M n n", "B 1 1"], ["n n", "i= 2 = T 转速比", "n n", "1 B"]],
+     [["滑差(转差率)S"], ["n -n", "S= 1 2=1-i=1-η", "n y", "1"], ["在传递额定转矩时,偶合器的输出转速要比输入转速", "约低2%~5%,即额定滑差S∗=0.02~0.05"]],
+     [["偶合器效率η"], ["η=i(1-∑ NΔN)", "=η yη", "m", "1"], ["∑ΔN 偶合器空转时功率损失", "N 偶合器输入轴功率", "1", "η 机械效率", "m"]],
+     [["过载系数T", "g"], ["M", "T = max", "g M", "e"], ["M 偶合器最大转矩,一般出现在i=0工况", "max", "M 偶合器所传的额定转矩", "e"]]],
+    "normalized": {"columns": ["名 称 / 稳定运转下各转矩之间的关系 / 液力效率η y / 滑差(转差率)S / 偶合器效率η / 过载系数T g", "公 式 / M =M =M B T M ≈M≈M 1 2 / M n n η = T 2= 2 =i y M n n B 1 1 / n -n S= 1 2=1-i=1-η n y 1 / η=i(1-∑ NΔN) =η yη m 1 / M T = max g M e", "说 明 / M 输入(主动)轴转矩 1 M 输出(从动)轴转矩 2 M 泵轮液力转矩 B M 涡轮液力转矩 T M 偶合器所传转矩 关系式中忽略了不大的外壳鼓风、轴承和油封的阻力 转矩,工程上允许这种忽略 / n n i= 2 = T 转速比 n n 1 B / 在传递额定转矩时,偶合器的输出转速要比输入转速 约低2%~5%,即额定滑差S∗=0.02~0.05 / ∑ΔN 偶合器空转时功率损失 N 偶合器输入轴功率 1 η 机械效率 m / M 偶合器最大转矩,一般出现在i=0工况 max M 偶合器所传的额定转矩 e"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-2-8「ëêê」的原样数据（第23篇  气压传动 / 第2章  压缩空气站、管道网路及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-2-8 \"ëêê\" as printed (第23篇  气压传动 / 第2章  压缩空气站、管道网路及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1311 页表 23-2-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1311, table 23-2-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-2-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "ëêê",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1311
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第2章  压缩空气站、管道网路及产品",
+  "section": "2.2 空气设备最大耗气均值的计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1311, "tables": [
+   {"header_rows": 1, "rows": [
+     [["耗气设备"], [], [], ["钻头"], [], [], ["研磨机"], [], [], ["凿锤"], [], [], ["冲压机"], [], ["注塑机"], [], ["发爆机"], [], [], ["气动拧紧工具"], [], []],
+     [["CD/%"], [], [], ["30"], [], [], ["40"], [], [], ["30"], [], [], ["15"], [], ["20"], [], [], ["10"], [], [], ["80"], []],
+     [["表23-2-9"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["耗气设备数量"], [], ["1"], ["2"], ["3"], [], ["4"], ["5"], [], ["6"], ["7"], [], ["8"], ["9"], ["10 11"], [], ["12"], ["13"], [], ["14"], ["15"], ["100"]],
+     [["SF"], [], ["1"], ["0.94"], ["0.89"], [], ["0.86"], ["0.83"], [], ["0.80"], ["0.77"], [], ["0.75"], ["0.73"], ["0.71 0.69"], [], ["0.68"], ["0.67"], ["0.66"], [], ["0.65"], ["0.20"]]],
+    "normalized": {"columns": ["耗气设备", "", "", "钻头", "", "", "研磨机", "", "", "凿锤", "", "", "冲压机", "", "注塑机", "", "发爆机", "", "", "气动拧紧工具", "", ""],
+     "rows": [
+      ["CD/%", null, null, "30", null, null, "40", null, null, "30", null, null, "15", null, "20", null, null, "10", null, null, "80", null],
+      ["表23-2-9", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["耗气设备数量", null, "1", "2", "3", null, "4", "5", null, "6", "7", null, "8", "9", "10 11", null, "12", "13", null, "14", "15", "100"],
+      ["SF", null, "1", "0.94", "0.89", null, "0.86", "0.83", null, "0.80", "0.77", null, "0.75", "0.73", "0.71 0.69", null, "0.68", "0.67", "0.66", null, "0.65", "0.20"]],
+     "unaligned": [
+      ]}}]}]
+}

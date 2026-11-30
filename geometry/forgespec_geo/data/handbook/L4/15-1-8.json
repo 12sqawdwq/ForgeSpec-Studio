@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-8「齿轮b/a与b/d1」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-8 \"齿轮b/a与b/d1\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 964 页表 15-1-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 964, table 15-1-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "齿轮b/a与b/d1",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   964
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "渐开线圆柱齿轮传动的参数选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 964, "text": ["固定的传动装置在刚性地基上", "调质:b/a=0.5(极限0.7)", "渗碳或表面淬火:b/a=0.4(极限0.5)", "氮化:b/a=0.3(极限0.45)", "在钢架基础上的轻型结构", "约该b/a值的60%", "b/a及齿数比u对b/d1的影响", "b/d1=(b/a)(u+1)/2", "u           b/a", "0.3", "0.4", "0.5", "0.6", "0.7", "1", "0.3", "0.4", "0.5", "0.6", "0.7", "2", "0.9", "1.05", "1.22例:最大b/d1≈1.2", "2.5", "􀪋􀪋􀪋􀪋􀪋􀪋􀪋􀪋􀪋", "􀪋􀪋", "3", "0.6", "0.8", "1.0", "1.2", "1.4", "􀪋􀪋􀪋􀪋􀪋", "􀪋􀪋", "1.5", "4", "1.25", "􀪋􀪋􀪋􀪋􀪋", "􀪋􀪋", "5", "0.9", "1.2", "1.5", "􀪋􀪋􀪋􀪋􀪋", "每一级可能接受的", "→", "􀪋􀪋", "6", "1.05", "1.4", "最大传动比", "􀪋􀪋", "7", "1.2", "1.6", "在减速传动中:齿数比u=传动比i。"]}]
+}

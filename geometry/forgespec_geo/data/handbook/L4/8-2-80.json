@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-80「角接触球轴承当量载荷」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-80 \"角接触球轴承当量载荷\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1152 页表 8-2-80，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1152, table 8-2-80, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-80",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "角接触球轴承当量载荷",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1152
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "11.3 角接触球轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1152, "tables": [
+   {"header_rows": 7, "rows": [
+     [["接触角"], ["型 号"], ["计算项目"], ["单个轴承或串联配置"], ["面对面、背对背配置"], []],
+     [["15°"], ["7000C型、", "7000C/", "DT型"], ["当量动载荷"], ["当F /F ≤e时,P =F", "a r r r", "当F /F >e时,P =0.44F +YF", "a r r r a"], ["7000C/", "DB型、", "7000C/", "DF型"], ["当F /F ≤e时,P =F +Y F", "a r r r 1 a", "当F /F >e时,P =0.72F +Y F", "a r r r 2 a"]],
+     [[], [], ["当量静载荷"], ["P =0.5F +0.46F", "0r r a", "当P <F 时,取P =F", "0r r 0r r"], [], ["P =F +0.92F", "0r r a"]],
+     [["25°"], ["7000AC型、", "7000AC/", "DT型"], ["当量动载荷"], ["当F /F ≤0.68时,P =F", "a r r r", "当F /F >0.68时,", "a r", "P =0.41F +0.87F", "r r a"], ["7000AC/", "DB型、", "7000AC/", "DF型"], ["当F /F ≤0.68时,P =F +0.92F", "a r r r a", "当F /F >0.68时,", "a r", "P =0.67F +1.41F", "r r a"]],
+     [[], [], ["当量静载荷"], ["P =0.5F +0.38F", "0r r a", "当P <F 时,取P =F", "0r r 0r r"], [], ["P =F +0.76F", "0r r a"]],
+     [["40°"], ["7000B型", "7000B/", "DT型"], ["当量动载荷"], ["当F /F ≤1.14时,P =F", "a r r r", "当F /F >1.14时,", "a r", "P =0.35F +0.57F", "r r a"], ["7000B/", "DB型、", "7000B/", "DF型"], ["当F /F ≤1.14时,P =F +0.55F", "a r r r a", "当F /F >1.14时,", "a r", "P =0.57F +0.93F", "r r a"]],
+     [[], [], ["当量静载荷"], ["P =0.5F +0.26F", "0r r a", "当P <F 时,取P =F", "0r r 0r r"], [], ["P =F +0.52F", "0r r a"]]],
+    "normalized": {"columns": ["接触角 / 15° / 25° / 40°", "型 号 / 7000C型、 7000C/ DT型 / 7000AC型、 7000AC/ DT型 / 7000B型 7000B/ DT型", "计算项目 / 当量动载荷 / 当量静载荷", "单个轴承或串联配置 / 当F /F ≤e时,P =F a r r r 当F /F >e时,P =0.44F +YF a r r r a / P =0.5F +0.46F 0r r a 当P <F 时,取P =F 0r r 0r r / 当F /F ≤0.68时,P =F a r r r 当F /F >0.68时, a r P =0.41F +0.87F r r a / P =0.5F +0.38F 0r r a 当P <F 时,取P =F 0r r 0r r / 当F /F ≤1.14时,P =F a r r r 当F /F >1.14时, a r P =0.35F +0.57F r r a / P =0.5F +0.26F 0r r a 当P <F 时,取P =F 0r r 0r r", "面对面、背对背配置 / 7000C/ DB型、 7000C/ DF型 / P =0.5F +0.46F 0r r a 当P <F 时,取P =F 0r r 0r r / 7000AC/ DB型、 7000AC/ DF型 / P =0.5F +0.38F 0r r a 当P <F 时,取P =F 0r r 0r r / 7000B/ DB型、 7000B/ DF型", "面对面、背对背配置 / 当F /F ≤e时,P =F +Y F a r r r 1 a 当F /F >e时,P =0.72F +Y F a r r r 2 a / P =F +0.92F 0r r a / 当F /F ≤0.68时,P =F +0.92F a r r r a 当F /F >0.68时, a r P =0.67F +1.41F r r a / P =F +0.76F 0r r a / 当F /F ≤1.14时,P =F +0.55F a r r r a 当F /F >1.14时, a r P =0.57F +0.93F r r a / P =F +0.52F 0r r a"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

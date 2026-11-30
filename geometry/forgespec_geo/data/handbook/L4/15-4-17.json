@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-17「工作情况系数K5」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-17 \"工作情况系数K5\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1329 页表 15-4-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1329, table 15-4-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-17",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "工作情况系数K5",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1329
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "2.4 圆柱蜗杆传动强度计算和刚度验算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1329, "tables": [
+   {"header_rows": 3, "rows": [
+     [["载荷性质"], ["均匀、无冲击"], ["不均匀、小冲击"], ["不均匀、大冲击"]],
+     [["启动次数/次·h-1"], ["<25"], ["25~50"], [">50"]],
+     [["启动载荷"], ["小"], ["较大"], ["大"]],
+     [["K", "5"], ["1.0"], ["1.15"], ["1.2"]]],
+    "normalized": {"columns": ["载荷性质 / 启动次数/次·h-1 / 启动载荷", "均匀、无冲击 / <25 / 小", "不均匀、小冲击 / 25~50 / 较大", "不均匀、大冲击 / >50 / 大"],
+     "rows": [
+      ["K", "1.0", "1.15", "1.2"],
+      ["5", "1.0", "1.15", "1.2"]],
+     "unaligned": [
+      ]}}]}]
+}

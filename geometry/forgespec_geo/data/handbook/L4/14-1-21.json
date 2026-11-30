@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-21「包角修正系数Kα」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-21 \"包角修正系数Kα\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 827 页表 14-1-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 827, table 14-1-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-21",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "包角修正系数Kα",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   827
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "13575.2—2008、GB/T15531—2008)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 827, "text": ["包角α1/(°)", "180", "175", "170", "165", "160", "155", "150", "145", "140", "1.00", "0.99", "0.98", "0.96", "0.95", "0.93", "0.92", "0.91", "0.89", "Kα", "包角α1/(°)", "135", "130", "125", "120", "115", "110", "105", "100", "95", "90", "0.88", "0.86", "0.84", "0.82", "0.80", "0.78", "0.76", "0.74", "0.72", "0.69", "Kα"]}]
+}

@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-7「结构构件容许长细比」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-7 \"结构构件容许长细比\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1216 页表 20-4-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1216, table 20-4-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-7",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "结构构件容许长细比",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1216
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": "3.3 结构构件的容许长细比与长细比计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1216, "tables": [
+   {"header_rows": 1, "rows": [
+     [["构件名称"], [], ["受拉结构件"], ["受压结构件"]],
+     [["主要承载结构件"], ["对桁架的弦杆"], ["180"], ["150"]],
+     [[], ["对整个结构"], ["200"], ["180"]],
+     [["次要承载结构件(如主桁架的其他杆件、辅助桁架的弦杆等)"], [], ["250"], ["200"]],
+     [["其他构件"], [], ["350"], ["300"]]],
+    "normalized": {"columns": ["构件名称", "", "受拉结构件", "受压结构件"],
+     "rows": [
+      ["主要承载结构件", "对桁架的弦杆", "180", "150"],
+      [null, "对整个结构", "200", "180"],
+      ["次要承载结构件(如主桁架的其他杆件、辅助桁架的弦杆等)", null, "250", "200"],
+      ["其他构件", null, "350", "300"]],
+     "unaligned": [
+      ]}}]}]
+}

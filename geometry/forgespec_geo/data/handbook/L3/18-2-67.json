@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-67「管状电加热元件弯曲半径」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-67 \"管状电加热元件弯曲半径\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 824 页表 18-2-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 824, table 18-2-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-67",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "管状电加热元件弯曲半径",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   824
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "6.3 管状电加热元件的常用设计、计算公式和参考数据"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 824, "tables": [
+   {"header_rows": 1, "rows": [
+     [["管径φ/mm"], ["弯曲半径R/mm"], ["可加工长度/m"], ["管径φ/mm"], ["弯曲半径R/mm"], ["可加工长度/m"]],
+     [["8.5", "10", "12"], ["20", "25", "25,30"], ["<1", "<2", "<2.5"], ["16", "20"], ["40", "50"], ["<4.5", "<6"]]],
+    "normalized": {"columns": ["管径φ/mm", "弯曲半径R/mm", "可加工长度/m", "管径φ/mm", "弯曲半径R/mm", "可加工长度/m"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [["8.5", "10", "12"], ["20", "25", "25,30"], ["<1", "<2", "<2.5"], ["16", "20"], ["40", "50"], ["<4.5", "<6"]]}]}}]}]
+}

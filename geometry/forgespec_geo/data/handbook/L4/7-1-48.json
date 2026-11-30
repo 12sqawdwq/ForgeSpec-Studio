@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-48「1.7.4 等直径轴的一阶临界转速计算」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-48 \"1.7.4 等直径轴的一阶临界转速计算\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 415–416 页表 7-1-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 415–416, table 7-1-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-48",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "1.7.4 等直径轴的一阶临界转速计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   415,
+   416
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.7 轴的临界转速校核"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 415, "text": ["等直径轴的一阶临界转速计算公式", "临界转速ncr1/r·min-1", "简  图", "3.35×105d2", "ncr1≈", "W0l3+4.12∑c3", "1Gj", "9.36×105d2", "ncr1≈", "W0l3+32.47", "∑a2", "ib2", "iWi", "l", "14.65×105d2", "ncr1≈", "W0l3+19.82", "1(3ai+4bi)Wi", "∑a3", "1b2", "l3", "21.26×105d2", "ncr1≈", "W0l3+166.3", "∑a3", "ib3", "iWi", "l3"]},
+  {"page": 416, "text": ["临界转速ncr1/r·min-1", "简  图", "9.52×104λ1d2", "ncr1≈", "λ2", "1", "1", "W0l3+", "1+∑Gjc2", "1(l0+cj)", "∑Wia2", "1b2", "3", "l0", "一端外伸轴的系数λ1值见表7-1-49", "两端外伸轴的系数λ2值见表7-1-50", "说    明", "Wi", "支承间第i个圆盘重力,N", "l", "轴的全长,mm", "支承间距离,mm", "外伸端第j个圆盘重力,N", "l0", "Gj", "μ,μ1,μ2", "轴的重力,N。对实心钢轴W0=60.5×10-6d2l,", "外伸端长度与轴长l之比", "W0", "ai,bi", "支承间第i个圆盘至左及右支承的距", "对端空心钢轴应乘以1-α2", "离,mm", "α", "空心轴的内径d0与外径d之比", "外伸端第j个圆盘至支承间的距离,mm", "cj", "轴的直径,mm", "d", "注:1.表列公式适用于弹性模量E=206×103MPa的钢轴。", "1-α2。", "2.当计算空心轴的临界转速时,应将表列公式乘以"]}]
+}

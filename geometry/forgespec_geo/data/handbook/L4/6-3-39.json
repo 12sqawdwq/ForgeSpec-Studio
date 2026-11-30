@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-39「花键承载计算K值」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-39 \"花键承载计算K值\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 276 页表 6-3-39，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 276, table 6-3-39, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-39",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "花键承载计算K值",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   276
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.2 花键连接的强度计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 276, "text": ["0.5", "0.3", "轻系列矩形花键", "较少齿渐开线花键", "0.45", "0.15", "中系列矩形花键", "较多齿渐开线花键", "(5)示例(矩形花键副省略)", "渐开线花键副:INT/EXT44z×2m×30R×5H/5hGB/T3478.1—1995。", "输入功率P=1500kW,转速n=1250r/min,输入端为燃气轮机(平稳),输出端为螺旋桨(中等冲击),花", "键结合长度l=32mm,工作齿高hw=2mm,全齿高h=2.8mm,齿根圆角半径ρ =0.8mm,大径Dee=90mm,小径", "Die=84.4mm,渐开线起始圆直径DFe=85.7mm,材料为优质合金钢,硬度为293~341HB,σ0.2≥", "835MPa,σb≥980MPa。", "载荷计算", "输入转矩", "T=9549P/n=9549×1500/1250=11458.8N·m", "名义切向力", "Ft=2000T/D=2000×11458.8/(2×44)=260427N", "单位载荷", "W=Ft/(zlcosαD)=260427/(44×32×cos30°)=213.6N/mm", "齿面接触强度计算", "齿面压应力", "σH=W/hw=213.6/2=106.8MPa", "取SH=1.25,K1=1.25,K2=1.1,K3=1.1,K4=1.5。", "齿面许用压应力", "σHp=σ0.2/(SHK1K2K3K4)=835/(1.25×1.25×1.1×1.1×1.5)=294.4MPa", "计算结果:满足σH≤σHp的强度条件,安全。", "齿根弯曲强度计算", "DcosαD", "S", "é", "æ", "ö", "ù", "360°×", "D+invαD-invarccos", "ëêê", "ûúú", "ç", "÷", "DFe", "{", "}", "è", "ø", "SFn=DFesin", "2π", "2×44+inv30°-invarccos2×44×cos30°", "360°× 3.142", "[", "(", ")", "]", "85.7", "{", "}", "=85.7×sin", "2π", "=4.2977mm", "齿根弯曲应力"]}]
+}

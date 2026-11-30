@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-21「!\"#$%& !!\" !\"#$%&'()\"*++'#」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-21 \"!\"#$%& !!\" !\"#$%&'()\"*++'#\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 860 页表 8-1-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 860, table 8-1-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-21",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "!\"#$%& !!\" !\"#$%&'()\"*++'#",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   860
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.5 轴套与轴瓦"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 860, "tables": [
+   {"header_rows": 8, "rows": [
+     [["尺 寸"], [], ["装 配 形 式"], [], [], [], [], []],
+     [[], [], ["压 入"], [], [], ["粘 合"], [], []],
+     [["d"], ["装入前"], ["G7"], ["E9"], ["D10"], ["H7"], ["H8"], ["E9"]],
+     [[], ["装入后"], ["H7"], ["H8"], ["E9"], [], [], []],
+     [[], ["相配轴的公差"], ["g6,f7,e9"], [], ["h9,h11"], ["g6,f7,e9"], [], ["h9,h11"]],
+     [["D"], ["≤120mm"], ["s6"], [], [], ["g6"], [], []],
+     [[], [">120mm"], ["r6"], [], [], [], [], []],
+     [["轴承座孔的公差"], [], ["H7"], [], [], [], [], []]],
+    "normalized": {"columns": ["尺 寸 / d / D / 轴承座孔的公差", "尺 寸 / 装入前 / 装入后 / 相配轴的公差 / ≤120mm / >120mm", "装 配 形 式 / 压 入 / G7 / H7 / g6,f7,e9 / s6 / r6", "装 配 形 式 / 压 入 / E9 / H8 / g6,f7,e9 / s6 / r6", "装 配 形 式 / 压 入 / D10 / E9 / h9,h11 / s6 / r6", "装 配 形 式 / 粘 合 / H7 / E9 / g6,f7,e9 / g6 / r6", "装 配 形 式 / 粘 合 / H8 / E9 / g6,f7,e9 / g6 / r6", "装 配 形 式 / 粘 合 / E9 / h9,h11 / g6 / r6"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

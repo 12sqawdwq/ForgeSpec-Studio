@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-91「尼龙轴承材料pv值」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-91 \"尼龙轴承材料pv值\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 928 页表 8-1-91，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 928, table 8-1-91, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-91",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "尼龙轴承材料pv值",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   928
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.13 塑料轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 928, "tables": [
+   {"header_rows": 2, "rows": [
+     [["润滑条件"], ["无 润 滑"], ["装配时一次润滑"], ["间断润滑"], ["连续润滑"]],
+     [["pv值/MPa·m·s-1"], ["0.1"], ["0.15~0.25"], ["0.3~0.5"], ["0.6~0.75"]]],
+    "normalized": {"columns": ["润滑条件 / pv值/MPa·m·s-1", "无 润 滑 / 0.1", "装配时一次润滑 / 0.15~0.25", "间断润滑 / 0.3~0.5", "连续润滑 / 0.6~0.75"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

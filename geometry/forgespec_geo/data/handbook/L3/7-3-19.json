@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-3-19「摩擦盘沟槽型式特点」的原样数据（第7篇  轴及其连接 / 第3章  离合器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-3-19 \"摩擦盘沟槽型式特点\" as printed (第7篇  轴及其连接 / 第3章  离合器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 632 页表 7-3-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 632, table 7-3-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-3-19",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "摩擦盘沟槽型式特点",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   632
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第3章  离合器",
+  "section": "4.3 摩擦盘的型式与特点"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 632, "tables": [
+   {"header_rows": 6, "rows": [
+     [["型 式"], ["同心圆或螺旋槽"], ["辐 射 状"], ["同心辐射状"]],
+     [["简图"], [], [], []],
+     [["特点"], ["有利于排油,有利于破坏", "油膜层,使摩擦因数值提高,", "但冷却性能差"], ["向摩擦表面供油好,冷却效果好,", "磨损减小,能促使摩擦盘分离,但多", "形成液体润滑,使摩擦因数值降低"], ["摩擦因数较高,冷却效果好,制造较复杂"]],
+     [["型 式"], ["棱 状"], ["放射棱状"], ["方格状"]],
+     [["简图"], [], [], []],
+     [["特点"], ["加工方便,能通过足够的", "冷却油"], ["有较高的摩擦因数,能通过足够", "的油流,冷却效果好,制造也较简单"], ["加工方便,能保证足够的冷却油通过"]]],
+    "normalized": {"columns": ["型 式 / 简图 / 特点", "同心圆或螺旋槽 / 简图 / 有利于排油,有利于破坏 油膜层,使摩擦因数值提高, 但冷却性能差 / 棱 状 / 加工方便,能通过足够的 冷却油", "辐 射 状 / 简图 / 向摩擦表面供油好,冷却效果好, 磨损减小,能促使摩擦盘分离,但多 形成液体润滑,使摩擦因数值降低 / 放射棱状 / 有较高的摩擦因数,能通过足够 的油流,冷却效果好,制造也较简单", "同心辐射状 / 简图 / 摩擦因数较高,冷却效果好,制造较复杂 / 方格状 / 加工方便,能保证足够的冷却油通过"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

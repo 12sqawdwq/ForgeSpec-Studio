@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-6-18「内齿轮顶圆及止口孔径」的原样数据（第15篇  齿轮传动 / 第6章  渐开线少齿差行星齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-6-18 \"内齿轮顶圆及止口孔径\" as printed (第15篇  齿轮传动 / 第6章  渐开线少齿差行星齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1514 页表 15-6-18，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1514, table 15-6-18, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-6-18",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "内齿轮顶圆及止口孔径",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1514
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第6章  渐开线少齿差行星齿轮传动",
+  "section": "6.2 设计结构工艺性"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1514, "tables": [
+   {"header_rows": 1, "rows": [
+     [["项 目"], ["代号"], ["数 值"], [], [], [], [], [], [], [], [], [], []],
+     [["公称传动比"], ["i"], ["6"], ["35"], ["71"], ["11"], ["17"], ["25"], ["29"], ["43"], ["87"], ["100"], ["59"]],
+     [["内齿轮顶圆直径"], ["d", "a2"], ["177.42"], [], [], ["178.32"], ["177.62"], ["178.29"], [], ["178.45"], [], [], ["179.18"]],
+     [["止口孔径"], [], ["177"], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["项 目", "代号", "数 值", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["公称传动比", "i", "6", "35", "71", "11", "17", "25", "29", "43", "87", "100", "59"],
+      ["内齿轮顶圆直径", "d", "177.42", null, null, "178.32", "177.62", "178.29", null, "178.45", null, null, "179.18"],
+      ["内齿轮顶圆直径", "a2", "177.42", null, null, "178.32", "177.62", "178.29", null, "178.45", null, null, "179.18"],
+      ["止口孔径", null, "177", null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

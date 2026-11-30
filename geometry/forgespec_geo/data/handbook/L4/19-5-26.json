@@ -1,0 +1,47 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-26「5.2.2 减振吸振器的最佳参数」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-26 \"5.2.2 减振吸振器的最佳参数\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 996 页表 19-5-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 996, table 19-5-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-26",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "5.2.2 减振吸振器的最佳参数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   996
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": ") 、等频率调谐(S=1)和兰契司特(S=0)三"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 996, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["最佳调谐黏性", "阻尼减振吸振器"], [], ["等频率调谐黏性", "阻尼减振吸振器"], ["兰契司特黏", "性阻尼减振吸振器"]],
+     [["调谐频率比", "S=ω /ω", "22 n"], ["1", "S=", "1+μ"], [], ["S=1"], ["S=0"]],
+     [["阻尼比", "ζ =C/C", "c"], ["3μ", "ζ2=", "8(1+μ)3"], [], ["μ(μ+3)[1+ μ/(μ+2)]", "ζ2=", "8(1+μ)"], ["1", "ζ2=", "2(2+μ)(1+μ)"]],
+     [["减振吸振系数", "T=B /(F /K )", "1 0 1"], ["2", "T= 1+", "μ"], [], ["1", "T=", "-μ+(1+μ) μ/(μ+2)"], ["2", "T=1+", "μ"]],
+     [["最大相对位移比", "Δ =δ /(F /K )", "max 0 1"], [], [], [], []],
+     [["兰契司特库仑阻尼减振吸振器"], [], ["调谐频率比", "S=0"], [], []]],
+    "normalized": {"columns": ["项 目 / 调谐频率比 S=ω /ω 22 n / 阻尼比 ζ =C/C c", "最佳调谐黏性 阻尼减振吸振器 / 1 S= 1+μ / 3μ ζ2= 8(1+μ)3", "最佳调谐黏性 阻尼减振吸振器 / 1 S= 1+μ", "等频率调谐黏性 阻尼减振吸振器 / S=1 / μ(μ+3)[1+ μ/(μ+2)] ζ2= 8(1+μ)", "兰契司特黏 性阻尼减振吸振器 / S=0 / 1 ζ2= 2(2+μ)(1+μ)"],
+     "rows": [
+      ["减振吸振系数", "2", null, "1", "2"],
+      ["T=B /(F /K )", "T= 1+", null, "T=", "T=1+"],
+      ["1 0 1", "μ", null, "-μ+(1+μ) μ/(μ+2)", "μ"],
+      ["最大相对位移比", null, null, null, null],
+      ["Δ =δ /(F /K )", null, null, null, null],
+      ["max 0 1", null, null, null, null],
+      ["兰契司特库仑阻尼减振吸振器", null, "调谐频率比", null, null],
+      ["兰契司特库仑阻尼减振吸振器", null, "S=0", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

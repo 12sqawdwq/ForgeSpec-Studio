@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-11-3「公差要求结构设计准则」的原样数据（第1篇   一般设计资料 / 第11章  符号造型、载荷、材料等因素要求的零部件结构设计准则）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-11-3 \"公差要求结构设计准则\" as printed (第1篇   一般设计资料 / 第11章  符号造型、载荷、材料等因素要求的零部件结构设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 765–766 页表 1-11-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 765–766, table 1-11-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-11-3",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "公差要求结构设计准则",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   765,
+   766
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第11章  符号造型、载荷、材料等因素要求的零部件结构设计准则",
+  "section": "符合公差要求的结构设计准则"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 765, "text": ["准  则", "改进前的设计", "改进后的设计", "1.通过避免双重配合来避免", "小的公差"]},
+  {"page": 766, "text": ["准  则", "改进前的设计", "改进后的设计", "2.通过弹性元件来避免小的", "公差和消除间隙配合", "图a为通过弹簧", "图b是通过在电动机1和减", "速器3中引入浮动轴2使起升", "系统的力流长度加长,弹性增", "加,达到补偿制造和安装误差", "3.通过采用调整元件避免小", "公差", "4.利用小的绝对尺寸可以得", "到低成本的小公差", "5.延伸较小的面比延伸较大", "的面更能低成本地实现小公差", "6.通过减少中间构件的数量", "(尺寸的数量或“ 尺寸链的长", "度”)可以低成本地获得小公差"]}]
+}

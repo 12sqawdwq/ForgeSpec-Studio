@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-83「叶轮断面与强度计算」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-83 \"叶轮断面与强度计算\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 569 页表 7-2-83，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 569, table 7-2-83, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-83",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "叶轮断面与强度计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   569
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "4.7 叶轮断面设计与强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 569, "tables": [
+   {"header_rows": 10, "rows": [
+     [["名 称"], ["公 式 或 参 数 选 择"]],
+     [["泵轮最大浸油半径 R /m", "j"], ["视所设计结构而定(见图7-2-12中j点)"]],
+     [["泵轮最小浸油半径 R /m", "0"], ["全充油时常取d /2 d 流道内径,m", "0 0"]],
+     [["油在j点的圆周速度 u /m·s-1", "j"], ["2πR", "u = j·n n 泵轮额定转速,r/min", "j 60 B B"]],
+     [["油在R 处圆周速度 u /m·s-1", "0 0"], ["2πR", "u = 0·n", "0 60 B"]],
+     [["泵轮最大浸油半径处的油压力 p /Pa", "ωj"], ["p =p + ρ (u2-u2) p 0 偶合器供油压力,Pa", "ωj 0 2 j 0 ρ 油的密度,kg/m3"]],
+     [["因油压力而引起的泵轮侧向推力 F /N", "0"], ["ρπ", "F =p π(R2-R2)+ ×(R2u2-2R2u2+R2u2)", "0 0 j 0 4 j j 0 j 0 0"]],
+     [["偶合器的轴向推力F/N"], ["由表7-2-69计算确定(按图示方向为“-”)"]],
+     [["泵轮外缘的轴向力 P /N", "A"], ["P =F +F", "A 0"]],
+     [["偶合器外缘每个螺栓的拉力 P /N", "l"], ["(2.4~2.7)P z为外缘螺栓数目,为保证在油压作用下不漏油,螺栓应", "P = A", "l z 用紧连接"]]],
+    "normalized": {"columns": ["名 称 / 泵轮最大浸油半径 R /m j / 泵轮最小浸油半径 R /m 0 / 油在j点的圆周速度 u /m·s-1 j / 油在R 处圆周速度 u /m·s-1 0 0 / 泵轮最大浸油半径处的油压力 p /Pa ωj / 因油压力而引起的泵轮侧向推力 F /N 0 / 偶合器的轴向推力F/N / 泵轮外缘的轴向力 P /N A / 偶合器外缘每个螺栓的拉力 P /N l", "公 式 或 参 数 选 择 / 视所设计结构而定(见图7-2-12中j点) / 全充油时常取d /2 d 流道内径,m 0 0 / 2πR u = j·n n 泵轮额定转速,r/min j 60 B B / 2πR u = 0·n 0 60 B / p =p + ρ (u2-u2) p 0 偶合器供油压力,Pa ωj 0 2 j 0 ρ 油的密度,kg/m3 / ρπ F =p π(R2-R2)+ ×(R2u2-2R2u2+R2u2) 0 0 j 0 4 j j 0 j 0 0 / 由表7-2-69计算确定(按图示方向为“-”) / P =F +F A 0 / (2.4~2.7)P z为外缘螺栓数目,为保证在油压作用下不漏油,螺栓应 P = A l z 用紧连接"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

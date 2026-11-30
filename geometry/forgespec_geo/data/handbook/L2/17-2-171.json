@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-2-171「可靠度系数KR」的原样数据（第17篇  减速器、变速器 / 第2章  标准减速器及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-2-171 \"可靠度系数KR\" as printed (第17篇  减速器、变速器 / 第2章  标准减速器及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 370 页表 17-2-171，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 370, table 17-2-171, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-2-171",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "可靠度系数KR",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   370
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第2章  标准减速器及产品",
+  "section": "10.6 减速器的选用"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 370, "tables": [
+   {"header_rows": 2, "rows": [
+     [["表17-2-171"], [], ["可靠度系数K", "R"], [], [], []],
+     [["失效概率低于"], ["1/100"], [], [], ["1/1000"], ["1/10000"]],
+     [["可靠度系数K", "R"], ["1.00"], [], [], ["1.25"], ["1.50"]]],
+    "normalized": {"columns": ["表17-2-171 / 失效概率低于", "表17-2-171 / 1/100", "可靠度系数K R", "可靠度系数K R", "可靠度系数K R / 1/1000", "可靠度系数K R / 1/10000"],
+     "rows": [
+      ["可靠度系数K", "1.00", null, null, "1.25", "1.50"],
+      ["R", "1.00", null, null, "1.25", "1.50"]],
+     "unaligned": [
+      ]}}]}]
+}

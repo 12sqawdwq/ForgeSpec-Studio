@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-5-1「链式与阶梯式孔间距偏差计算」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第5章  孔间距偏差）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-5-1 \"链式与阶梯式孔间距偏差计算\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第5章  孔间距偏差). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1123 页表 2-5-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1123, table 2-5-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-5-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "链式与阶梯式孔间距偏差计算",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1123
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第5章  孔间距偏差",
+  "section": "孔间距偏差的计算公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1123, "text": ["孔数n>3一般不推荐按链式法标注,因偏差值随孔数增加而减少,孔数愈多,孔间距偏差愈小,加工愈困", "难,若按阶梯式法标注,其孔间距偏差与孔数无关。", "对于鱼眼孔及沉头螺孔以及类似这类连接的其他孔,其孔间距偏差ΔL′推荐按表2-5-2中的公式计算。"]}]
+}

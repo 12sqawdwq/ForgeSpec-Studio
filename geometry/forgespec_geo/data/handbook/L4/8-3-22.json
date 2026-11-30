@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-3-22「!\"#$%& !'%()*+,-./01! 23456789:」的原样数据（第8篇  轴承 / 第3章  直线运动滚动功能部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-3-22 \"!\"#$%& !'%()*+,-./01! 23456789:\" as printed (第8篇  轴承 / 第3章  直线运动滚动功能部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1356 页表 8-3-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1356, table 8-3-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-3-22",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "!\"#$%& !'%()*+,-./01! 23456789:",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1356
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第3章  直线运动滚动功能部件",
+  "section": "4.5 滚动直线导轨副系列产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1356, "text": ["式中 C———额定动载荷,N", "载荷方向", "C0———额定静载荷,N", "C1———每个滚子的额定动载荷,N", "C01———每个滚子的额定静载荷,N", "3/4", "3/4", "N", "N", "N———滚子数", "C=", "C=2", "C1", "C1", "(", ")", "(", ")", "额定动载荷", "2", "2", "N/2———滚子数(忽略小数点后之值)", "N", "N", "C0=", "C0=2", ") C01", ") C01", "(", "(", "额定静载荷", "2", "2", "微型SGW滚动直线导轨副", "微型滚动直线导轨副,是由钢板冲制成形,重量", "轻、滚动轻便、摩擦阻力小、惯性小、反应灵敏。适", "用于录像机、半导体装置、硬盘等存储装置的读出与", "写入部位及医疗设备、绘图仪等高精度机械设备。"]}]
+}

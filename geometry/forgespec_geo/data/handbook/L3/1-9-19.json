@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-9-19「烧结零件尺寸范围」的原样数据（第1篇   一般设计资料 / 第9章  工程用塑料和粉末冶金零件设计要素）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-9-19 \"烧结零件尺寸范围\" as printed (第1篇   一般设计资料 / 第9章  工程用塑料和粉末冶金零件设计要素). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 725 页表 1-9-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 725, table 1-9-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-9-19",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "烧结零件尺寸范围",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   725
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第9章  工程用塑料和粉末冶金零件设计要素",
+  "section": "2.2 粉末冶金零件最小厚度、尺寸范围及其精度"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 725, "tables": [
+   {"header_rows": 2, "rows": [
+     [["表 1-9-19 最小壁厚"], [], [], ["mm"], ["表 1-9-20"], [], ["一般烧结零件的尺寸范围"], [], [], [], []],
+     [["最大外径", "10"], [], ["最小壁厚", "0.80"], [], ["材 料"], ["最大横断面", "面积/cm2"], [], ["宽 度/mm", "最大 最小"], [], ["高 度/mm", "最大 最小"], []],
+     [["20"], [], [], ["1.00"], [], [], [], [], [], [], []],
+     [["30"], [], [], ["1.50"], ["铁基"], [], ["40"], ["120"], ["5"], ["40"], ["3"]],
+     [["40"], [], [], ["1.75"], [], [], [], [], [], [], []],
+     [["50"], [], [], ["2.15"], ["铜基"], [], ["50"], ["120"], ["5"], ["50"], ["3"]],
+     [["60"], [], [], ["2.50"], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["表 1-9-19 最小壁厚 / 最大外径 10", "表 1-9-19 最小壁厚", "表 1-9-19 最小壁厚 / 最小壁厚 0.80", "mm", "表 1-9-20 / 材 料", "表 1-9-20 / 最大横断面 面积/cm2", "一般烧结零件的尺寸范围", "一般烧结零件的尺寸范围 / 宽 度/mm 最大 最小", "一般烧结零件的尺寸范围", "一般烧结零件的尺寸范围 / 高 度/mm 最大 最小", "一般烧结零件的尺寸范围"],
+     "rows": [
+      ["20", null, null, "1.00", null, null, null, null, null, null, null],
+      ["30", null, null, "1.50", "铁基", null, "40", "120", "5", "40", "3"],
+      ["40", null, null, "1.75", null, null, null, null, null, null, null],
+      ["50", null, null, "2.15", "铜基", null, "50", "120", "5", "50", "3"],
+      ["60", null, null, "2.50", null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

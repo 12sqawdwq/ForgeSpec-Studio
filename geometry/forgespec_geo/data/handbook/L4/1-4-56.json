@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-4-56「折减系数和许用应力降低系数」的原样数据（第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-4-56 \"折减系数和许用应力降低系数\" as printed (第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 417 页表 1-4-56，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 417, table 1-4-56, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-4-56",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "折减系数和许用应力降低系数",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   417
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第4章  焊接和铆接设计工艺性",
+  "section": "1.4 焊缝"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 417, "text": ["mm"]}]
+}

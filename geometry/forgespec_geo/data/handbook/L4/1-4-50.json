@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-4-50「点焊接头强度计算」的原样数据（第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-4-50 \"点焊接头强度计算\" as printed (第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 415 页表 1-4-50，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 415, table 1-4-50, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-4-50",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "点焊接头强度计算",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   415
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第4章  焊接和铆接设计工艺性",
+  "section": "1.4 焊缝"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 415, "text": ["点焊接头静载强度计算方法及焊点布置", "弯:式中符号含义同左", "单面剪切", "4Mymax", "拉或压:", "τmax=", "≤τ0p′", "iπd2∑y2i", "4P", "单面剪切τ =", "niπd2≤τ0p′", "双面剪切", "2Mymax", "2P", "τmax=", "双面剪切τ =", "≤τ0p′", "niπd2≤τ0p′", "iπd2∑y2i", "τ0p′ ———焊点的剪切许用应力,见表", "偏心力:", "1-4-59", "i———焊点的列数", "4PLymax", "τM=", "(单面剪)或", "n———每列的焊点数", "iπd2∑y2i", "2PLymax", "τM=", "(双面剪)", "iπd2∑y2i", "4P", "2P", "τQ=", "niπd2(单面剪)或τQ=", "niπd2(双面剪)", "焊点直径d见表1-4-50或d=5δ ,δ 为被焊板", "焊点布置", "中较薄者", "M+τ2", "τR=", "Q≤τ0p′", "τ2", "节距e≥3d,边距e1≥2d,e2≥1.5d", "mm"]}]
+}

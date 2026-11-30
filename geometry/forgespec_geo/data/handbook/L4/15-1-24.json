@@ -1,0 +1,62 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-24「高变位齿轮几何计算」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-24 \"高变位齿轮几何计算\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 988–989 页表 15-1-24，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 988–989, table 15-1-24, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-24",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "高变位齿轮几何计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   988,
+   989
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "4.2 高变位齿轮传动的几何计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 988, "tables": [
+   {"header_rows": 7, "rows": [
+     [["项 目"], [], ["代 号"], ["计 算 公 式 及 说 明"], []],
+     [[], [], [], ["直齿轮(外啮合、内啮合)"], ["斜齿轮(外啮合、内啮合)"]],
+     [["分度圆直径"], [], ["d"], ["d =mz", "1 1", "d =mz", "2 2"], ["m z", "d =mz = n 1", "1 t 1 cosβ", "m z", "d =mz = n 2", "2 t 2 cosβ"]],
+     [["齿顶高"], ["外啮合"], ["h", "a"], ["h =(h∗+x )m", "a1 a 1", "h =(h∗+x )m", "a2 a 2"], ["h =(h∗+x )m", "a1 an n1 n", "h =(h∗+x )m", "a2 an n2 n"]],
+     [[], ["内啮合"], [], ["h =(h∗+x )m", "a1 a 1", "h =(h∗-Δh∗-x )m", "a2 a a 2", "(h∗-x )2", "式中,Δh∗= a 2 是为避免过渡曲", "a z tan2α", "2", "线干涉而将齿顶高系数减小的量。 当h∗=", "a", "1、α=20°时", "7.55(1-x )2", "Δh∗= 2", "a z", "2"], ["h =(h∗+x )m", "a1 an n1 n", "h =(h∗-Δh∗-x )m", "a2 an an n2 n", "(h∗-x )2cos3β", "式中,Δh∗= an n2 是为避免过", "an z tan2α", "2 n", "渡曲线干涉而将齿顶高系数减小的量。 当", "h∗=1、α =20°时", "an n", "7.55(1-x )2cos3β", "Δh∗= n2", "an z", "2"]],
+     [["齿根高"], [], ["h", "f"], ["h =(h∗+c∗-x )m", "f1 a 1", "h =(h∗+c∗∓x )m", "f2 a 2"], ["h =(h∗+c∗-x )m", "f1 an n n1 n", "h =(h∗+c∗∓x )m", "f2 an n n2 n"]],
+     [["齿高"], [], ["h"], ["h =h +h", "1 a1 f1", "h =h +h", "2 a2 f2"], ["h =h +h", "1 a1 f1", "h =h +h", "2 a2 f2"]]],
+    "normalized": {"columns": ["项 目 / 分度圆直径 / 齿顶高 / 齿根高 / 齿高", "项 目 / 分度圆直径 / 外啮合 / 内啮合 / 齿根高", "代 号 / d / h a / 内啮合 / h f / h", "计 算 公 式 及 说 明 / 直齿轮(外啮合、内啮合) / d =mz 1 1 d =mz 2 2 / h =(h∗+x )m a1 a 1 h =(h∗+x )m a2 a 2 / h =(h∗+x )m a1 a 1 h =(h∗-Δh∗-x )m a2 a a 2 (h∗-x )2 式中,Δh∗= a 2 是为避免过渡曲 a z tan2α 2 线干涉而将齿顶高系数减小的量。 当h∗= a 1、α=20°时 7.55(1-x )2 Δh∗= 2 a z 2 / h =(h∗+c∗-x )m f1 a 1 h =(h∗+c∗∓x )m f2 a 2 / h =h +h 1 a1 f1 h =h +h 2 a2 f2", "计 算 公 式 及 说 明 / 斜齿轮(外啮合、内啮合) / m z d =mz = n 1 1 t 1 cosβ m z d =mz = n 2 2 t 2 cosβ / h =(h∗+x )m a1 an n1 n h =(h∗+x )m a2 an n2 n / h =(h∗+x )m a1 an n1 n h =(h∗-Δh∗-x )m a2 an an n2 n (h∗-x )2cos3β 式中,Δh∗= an n2 是为避免过 an z tan2α 2 n 渡曲线干涉而将齿顶高系数减小的量。 当 h∗=1、α =20°时 an n 7.55(1-x )2cos3β Δh∗= n2 an z 2 / h =(h∗+c∗-x )m f1 an n n1 n h =(h∗+c∗∓x )m f2 an n n2 n / h =h +h 1 a1 f1 h =h +h 2 a2 f2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 989, "tables": [
+   {"header_rows": 13, "rows": [
+     [["项 目"], [], ["代 号"], ["计 算 公 式 及 说 明"], []],
+     [[], [], [], ["直齿轮(外啮合、内啮合)"], ["斜齿轮(外啮合、内啮合)"]],
+     [["齿顶圆直径"], [], ["d", "a"], ["d =d +2h", "a1 1 a1", "d =d ±2h", "a2 2 a2"], ["d =d +2h", "a1 1 a1", "d =d ±2h", "a2 2 a2"]],
+     [["齿根圆直径"], [], ["d", "f"], ["d =d -2h", "f1 1 f1", "d =d ∓2h", "f2 2 f2"], ["d =d -2h", "f1 1 f1", "d =d ∓2h", "f2 2 f2"]],
+     [["中 心 距"], [], ["a"], ["1 m", "a= (d ±d )= (z ±z )", "2 2 1 2 2 1"], ["a= 1 (d ±d )= m n (z ±z )", "2 2 1 2cosβ 2 1"]],
+     [[], [], [], ["一般希望a为圆整的数值"], []],
+     [["基圆直径"], [], ["d", "b"], ["d =d cosα", "b1 1", "d =d cosα", "b2 2"], ["d =d cosα", "b1 1 t", "d =d cosα", "b2 2 t"]],
+     [["齿顶圆压力角"], [], ["α", "a"], ["d", "α =arccos b1", "a1 d", "a1", "d", "α =arccos b2", "a2 d", "a2"], ["d", "α =arccos b1", "at1 d", "a1", "d", "α =arccos b2", "at2 d", "a2"]],
+     [["重", "合", "度"], ["端面重合度"], ["ε", "α"], ["1", "ε = 2π[z 1(tanα a1-tanα)±z 2(tanα a2-tanα)]", "α"], ["1", "ε = 2π[z 1(tanα at1-tanα t)±z 2(tanα at2-tanα t)]", "α"]],
+     [[], [], [], ["α(或α n)=20°的ε 可由图15-1-29或图15-1-27查出", "α"], []],
+     [[], ["纵向重合度"], ["ε", "β"], ["ε =0", "β"], ["bsinβ", "ε =", "β πm", "n"]],
+     [[], ["总重合度"], ["ε", "γ"], ["ε =ε", "γ α"], ["ε =ε α+ε", "γ β"]],
+     [["当量齿数"], [], ["z", "v"], [], ["z z", "z = 1 ≈ 1", "v1 cos2β cosβ cos3β", "b", "z z", "z = 2 ≈ 2", "v2 cos2β cosβ cos3β", "b"]]],
+    "normalized": {"columns": ["项 目 / 齿顶圆直径 / 齿根圆直径 / 中 心 距 / 基圆直径 / 齿顶圆压力角 / 重 合 度 / 当量齿数", "项 目 / 齿顶圆直径 / 齿根圆直径 / 中 心 距 / 基圆直径 / 齿顶圆压力角 / 端面重合度 / 纵向重合度 / 总重合度", "代 号 / d a / d f / a / d b / α a / ε α / ε β / ε γ / z v", "计 算 公 式 及 说 明 / 直齿轮(外啮合、内啮合) / d =d +2h a1 1 a1 d =d ±2h a2 2 a2 / d =d -2h f1 1 f1 d =d ∓2h f2 2 f2 / 1 m a= (d ±d )= (z ±z ) 2 2 1 2 2 1 / 一般希望a为圆整的数值 / d =d cosα b1 1 d =d cosα b2 2 / d α =arccos b1 a1 d a1 d α =arccos b2 a2 d a2 / 1 ε = 2π[z 1(tanα a1-tanα)±z 2(tanα a2-tanα)] α / α(或α n)=20°的ε 可由图15-1-29或图15-1-27查出 α / ε =0 β / ε =ε γ α", "计 算 公 式 及 说 明 / 斜齿轮(外啮合、内啮合) / d =d +2h a1 1 a1 d =d ±2h a2 2 a2 / d =d -2h f1 1 f1 d =d ∓2h f2 2 f2 / a= 1 (d ±d )= m n (z ±z ) 2 2 1 2cosβ 2 1 / 一般希望a为圆整的数值 / d =d cosα b1 1 t d =d cosα b2 2 t / d α =arccos b1 at1 d a1 d α =arccos b2 at2 d a2 / 1 ε = 2π[z 1(tanα at1-tanα t)±z 2(tanα at2-tanα t)] α / α(或α n)=20°的ε 可由图15-1-29或图15-1-27查出 α / bsinβ ε = β πm n / ε =ε α+ε γ β / z z z = 1 ≈ 1 v1 cos2β cosβ cos3β b z z z = 2 ≈ 2 v2 cos2β cosβ cos3β b"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

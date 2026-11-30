@@ -197,12 +197,12 @@ def report(rows: list[dict]) -> None:
     order = ["L1", "L2", "L3", "L4", "L5", "vendor", "other"]
     parts: dict[str, dict[str, list[int]]] = defaultdict(dict)
     for r in rows:
-        c = parts[r["part"]].setdefault(r["layer"], [0, 0, 0])
+        c = parts[r["part"]].setdefault(r["layer"], [0, 0])
         c[0] += 1
         c[1] += r.get("raw") in ("ruled", "text_only")
-        c[2] += r["extracted"] == "yes"
-    tot = {k: [sum(p.get(k, [0, 0, 0])[i] for p in parts.values()) for i in range(3)] for k in order}
-    fmt = lambda c: f"{c[2]} / {c[1]} / {c[0]}" if c else ""  # noqa: E731
+    tot = {k: [sum(p.get(k, [0, 0])[i] for p in parts.values()) for i in range(2)] for k in order}
+    def fmt(c):
+        return f"{c[1]} / {c[0]}" if c else ""
     std = sum(r["standard_based"] == "True" for r in rows)
     ruled = sum(r.get("raw") == "ruled" for r in rows if r["layer"] == "L1")
     text = sum(r.get("raw") == "text_only" for r in rows if r["layer"] == "L1")
@@ -210,15 +210,15 @@ def report(rows: list[dict]) -> None:
     out = [
         "# Handbook coverage",
         "",
-        "Every numbered table in the Machinery Design Handbook (6th ed.), sorted into library layers. The per-table list with page, title, cited standards and layer is `geometry/tools/handbook/inventory.csv`, built by `inventory.py`; layers were proposed by `classify.py` from each table's title, section and first lines and are open for review.",
+        "Detected numbered tables in the Machinery Design Handbook (6th ed.), provisionally sorted into library layers. The per-table list with page, title, cited standards and layer is `geometry/tools/handbook/inventory.csv`, built by `inventory.py`; layers were proposed by `classify.py` from each table's title, section and first lines and are open for review.",
         "",
-        "Scope (2026-11-30): every standard-based table is collected; vendor catalogues are listed but not extracted. Layers are done in order, L1 first.",
+        "Scope: automatically detected numbered tables and provisional layer assignments. Whole-book coverage is not verified. Vendor/other candidates still require review; figures and prose rules are not systematically captured. See [review inventory](handbook-review/tables.csv), [quality flags](handbook-review/issues.csv), and [unassigned candidates](handbook-review/unassigned.csv).",
         "",
         "Two tiers. Raw (tier 1, `raw.py`, no model): the table as printed, cell by cell, under `geometry/forgespec_geo/data/handbook/<layer>/`. Library (tier 2, `specs.py`): named and checked columns under `geometry/forgespec_geo/data/library/`, the only tier the system reads.",
         "",
-        f"Tables: {len(rows)}; standard-based: {std}. L1 raw: {ruled} ruled tables, {text} saved as text (printed without rules), {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}.",
+        f"Detected tables: {len(rows)}; model-labelled standard-based candidates: {std} (unverified). L1 extraction statuses: {ruled} with detected table grids, {text} text-only, {len(failed)} extraction errors. These statuses do not establish completeness or numerical correctness.",
         "",
-        "Cells read `library / raw / tables`.",
+        "Cells read `raw files / candidate tables`. Historical page-based library counts were removed because they matched unrelated tables on the same page. Six curated library files exist; this is not an engineering approval count.",
         "",
         "| Part | " + " | ".join(order) + " |",
         "|" + "---|" * (len(order) + 1),

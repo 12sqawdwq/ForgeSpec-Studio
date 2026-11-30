@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-123「6.2.6 润滑油的选择」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-123 \"6.2.6 润滑油的选择\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 153 页表 11-1-123，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 153, table 11-1-123, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-123",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "6.2.6 润滑油的选择",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   153
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "6.2 油雾润滑系统的设计和计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 153, "tables": [
+   {"header_rows": 2, "rows": [
+     [["润滑油黏度(40°C)", "/mm2·s-1"], ["润滑部位类别"]],
+     [["20~100", "100~200", "150~330", "330~520", "440~520", "440~650", "650~1300"], ["高速轻负荷滚动轴承", "中等负荷滚动轴承", "较高负荷滚动轴承", "高负荷的大型滚动轴承,冷轧机轧辊辊颈轴承", "热轧机轧辊辊颈轴承", "低速重载滚子轴承,联轴器,滑板等", "连续运转的低速高负荷大齿轮及蜗轮传动"]]],
+    "normalized": {"columns": ["润滑油黏度(40°C) /mm2·s-1 / 20~100 100~200 150~330 330~520 440~520 440~650 650~1300", "润滑部位类别 / 高速轻负荷滚动轴承 中等负荷滚动轴承 较高负荷滚动轴承 高负荷的大型滚动轴承,冷轧机轧辊辊颈轴承 热轧机轧辊辊颈轴承 低速重载滚子轴承,联轴器,滑板等 连续运转的低速高负荷大齿轮及蜗轮传动"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

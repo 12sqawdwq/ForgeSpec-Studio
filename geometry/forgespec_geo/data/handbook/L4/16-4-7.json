@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 16-4-7「液压阻尼器设计」的原样数据（第16篇  多点啮合柔性传动 / 第4章  柔性支撑的结构型式和设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 16-4-7 \"液压阻尼器设计\" as printed (第16篇  多点啮合柔性传动 / 第4章  柔性支撑的结构型式和设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 64 页表 16-4-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 64, table 16-4-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "16-4-7",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "液压阻尼器设计",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   64
+  ],
+  "part": "第16篇  多点啮合柔性传动",
+  "chapter": "第4章  柔性支撑的结构型式和设计计算",
+  "section": "液压阻尼器"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 64, "text": ["液压阻尼器", "型式", "简", "1—活塞杆(与悬挂装置相连);", "2—活塞;3—液压缸", "图", "将传动系统视为具有黏滞阻尼的强迫振动,近似为单自", "上式可确定液压阻尼器有关结构尺寸", "由度系统使共振放大减至最小时的阻尼系数(临界阻", "式中 ωn———系统的固有频率,rad/s;", "尼)为", "J———转动惯量,kg·mm2;", "2ωnJ", "Cer=", "计", "R———主轴中心到液压阻尼器间的距离,mm;", "R2", "算", "μ———动力黏度,Pa·s;", "与", "阻尼系数与液压阻尼器结构参数的关系", "说", "l———阻尼小孔长度,mm;", "Cer=8πμl", "4", "D", "明", "m———阻尼小孔数量;", "(", ")", "dk", "m", "D———活塞直径,mm;", "2ωnJ", "R2=8πμh", "4", "D", "dk———阻尼小孔直径,mm", "由以上二式可得", "(", ")", "m", "dk"]}]
+}

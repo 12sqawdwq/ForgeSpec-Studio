@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-6-26「缓冲用单向阀结构」的原样数据（第21篇  液压传动 / 第6章  液压缸）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-6-26 \"缓冲用单向阀结构\" as printed (第21篇  液压传动 / 第6章  液压缸). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 333 页表 21-6-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 333, table 21-6-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-6-26",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "缓冲用单向阀结构",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   333
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第6章  液压缸",
+  "section": "5.9 单向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 333, "tables": [
+   {"header_rows": 2, "rows": [
+     [["单向阀结构"], ["说 明"]],
+     [[], ["带缓冲装置的液压缸需装有单向阀与缓冲装置成组使用。 活", "塞正向运动,在启动时,进入液压缸的压力油流经单向阀推动活", "塞运动,解决了活塞不会因推力不足而产生启动缓慢或困难的", "现象。 反之,活塞反向运动,当活塞进入缓冲区时,单向阀封闭,", "缓冲腔内油液经缓冲调节阀(节流阀或环形缝隙)使缓冲压力", "上升活塞减速制动,达到缓冲的要求"]]],
+    "normalized": {"columns": ["单向阀结构", "说 明 / 带缓冲装置的液压缸需装有单向阀与缓冲装置成组使用。 活 塞正向运动,在启动时,进入液压缸的压力油流经单向阀推动活 塞运动,解决了活塞不会因推力不足而产生启动缓慢或困难的 现象。 反之,活塞反向运动,当活塞进入缓冲区时,单向阀封闭, 缓冲腔内油液经缓冲调节阀(节流阀或环形缝隙)使缓冲压力 上升活塞减速制动,达到缓冲的要求"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

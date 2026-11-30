@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-14「1.3.3 电液负载力伺服系统的分析与设计」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-14 \"1.3.3 电液负载力伺服系统的分析与设计\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 946–947 页表 22-4-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 946–947, table 22-4-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-14",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "1.3.3 电液负载力伺服系统的分析与设计",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   946,
+   947
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": ") s+1"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 946, "tables": [
+   {"header_rows": 2, "rows": [
+     [["项目"], ["分 析"], ["说 明"]],
+     [["动态", "方程"], ["与驱动力系统相比,仅力平衡方程有所不同:", "A p (s)=(ms2+Bs+K)x (s)+F (s)", "p L t t p L", "F (s)=(B s+K)x (s)", "L L p"], ["参见表22-4-10中系统原理图"]]],
+    "normalized": {"columns": ["项目 / 动态 方程", "分 析 / 与驱动力系统相比,仅力平衡方程有所不同: A p (s)=(ms2+Bs+K)x (s)+F (s) p L t t p L F (s)=(B s+K)x (s) L L p", "说 明 / 参见表22-4-10中系统原理图"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 947, "text": ["分     析", "说    明", "项目", "方块", "图", "图中W6(s)系以xv(s)为输入、xp(s)为输出的具有弹簧负", "载的阀控动力元件的传递函数。可直接引用表22-3-26中", "结果,即", "xp(s)", "ApKq", "1", "W6(s)=", "xv(s)=", "×", "2ζ0s", "KKce", "s2", "1+s", "+", "+1", "(", ")", "(", ")", "ωr", "ω0", "ω2", "0", "图中 W7(s)=BLs+K=K(1+1/ωb)", "于是开环传递函数", "KceK", "Kv(1+s/ωb)", "] =", "ωr=Kce/", "p(1/K+1/Kh)", "(1+K/Kh)", "A2", "[", "W(s)=", "A2", "2ζ0s", "p", "s2", "1+s", "+", "+1", "(", ")", "(", ")", "Kh=4βeA2", "p/Vt", "ωr", "ω0", "ω2", "0", "ω0=", "h+ω2", "m=ωh", "1+K/Kh", "Kv=KiKsvKqApKf/Kce", "ω2", "ζ0见表22-4-11", "传递", "Kv———开环增益", "函数", "ωb=K/BL", "(Bp+BL)Kce", "/(1+K/Kh)", "考虑到", "] ≪1,且", "[", "结论:", "A2", "p", "(1)采用Q阀的负载力系统,不易出现采用Q阀的驱动", "Bp≪BL,则有", "力系统那样的严重稳定性问题", "KL", "KceK", "ωr=", "=ωb", "/(1+K/Kh)", "] ≪", "(2)可以采用PI放大器,使O型系统变成I型系统", "[", "BL", "A2", "p", "于是W(s)可以简化成", "Kv", "W(s)=", "2ζ0s", "s2", "1+s", "+", "+1", "(", ")", "(", ")", "ωr", "ω0", "ω2", "0", "如果ω0≫ωr,则", "Kv", "W(s)≈", "1+s/ωr", "(2)采用P阀的单自由度负载力系统"]}]
+}

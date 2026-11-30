@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-12-8「地脚螺栓埋入深度」的原样数据（第1篇   一般设计资料 / 第12章  装运要求及设备基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-12-8 \"地脚螺栓埋入深度\" as printed (第1篇   一般设计资料 / 第12章  装运要求及设备基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 781 页表 1-12-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 781, table 1-12-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-12-8",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "地脚螺栓埋入深度",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   781
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第12章  装运要求及设备基础",
+  "section": "2.3 设备和基础的连接方法及适应范围"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 781, "text": ["地脚螺栓埋入深度", "10~20", "24~30", "30~42", "42~48", "52~64", "68~80", "地脚螺栓直径d", "200~400", "500", "600~700", "700~800", "最小埋入深度", "弯钩式", "200~400", "400", "400~500", "500", "600", "700~800", "L0", "锚定式", "注:本表是采用100号混凝土时,地脚螺栓的埋入深度。", "mm"]}]
+}

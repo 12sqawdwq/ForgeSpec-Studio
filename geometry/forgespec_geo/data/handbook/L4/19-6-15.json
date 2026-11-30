@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-6-15「6.1.2 激振器动力参数设计」的原样数据（第19篇  机械振动的控制及利用 / 第6章  机械振动的利用）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-6-15 \"6.1.2 激振器动力参数设计\" as printed (第19篇  机械振动的控制及利用 / 第6章  机械振动的利用). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1040 页表 19-6-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1040, table 19-6-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-6-15",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.1.2 激振器动力参数设计",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1040
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第6章  机械振动的利用",
+  "section": ") K,K0≈(0.2~0.5)K"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1040, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["计 算 公 式"], ["概 算 公 式"]],
+     [["激振力振幅和", "偏心块质量矩"], ["m′B(K-mω2)", "∑m rω2=- 2 (N)", "0 mcosα", "∑m r=(∑m rω2)/ω2 (kg·m)", "0 0"], ["m′B(1-Z2)", "∑m r=- 2", "0 Z2", "Z———频率比,通常取Z=0.75~0.95"]],
+     [["电机功率"], ["振动阻尼所消耗的功率:", "1", "N = Cω2B2", "z 2000", "轴承摩擦所消耗的功率:", "1", "N = f ∑m rω3d", "f 2000d 0 1", "总功率:", "1", "N= (N +N)", "η z f", "C=2ζmω/Z"], ["ζ———阻尼比,通常取ζ =0.02~0.07", "f ———轴承摩擦因数,通常取", "d", "f =0.005~0.007", "d", "d ———轴承内外圈平均直径,m", "1", "η———传动效率,通常取η=0.95", "m———诱导质量,见表19-6-14"]]],
+    "normalized": {"columns": ["项 目 / 激振力振幅和 偏心块质量矩 / 电机功率", "计 算 公 式 / m′B(K-mω2) ∑m rω2=- 2 (N) 0 mcosα ∑m r=(∑m rω2)/ω2 (kg·m) 0 0 / 振动阻尼所消耗的功率: 1 N = Cω2B2 z 2000 轴承摩擦所消耗的功率: 1 N = f ∑m rω3d f 2000d 0 1 总功率: 1 N= (N +N) η z f C=2ζmω/Z", "概 算 公 式 / m′B(1-Z2) ∑m r=- 2 0 Z2 Z———频率比,通常取Z=0.75~0.95 / ζ———阻尼比,通常取ζ =0.02~0.07 f ———轴承摩擦因数,通常取 d f =0.005~0.007 d d ———轴承内外圈平均直径,m 1 η———传动效率,通常取η=0.95 m———诱导质量,见表19-6-14"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

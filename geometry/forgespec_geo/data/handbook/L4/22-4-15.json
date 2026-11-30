@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-15「P阀动态分析」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-15 \"P阀动态分析\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 947–948 页表 22-4-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 947–948, table 22-4-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-15",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "P阀动态分析",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   947,
+   948
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": "] ≪"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 947, "text": ["分    析", "说    明", "项目", "见表22-4-13", "为说明本质问题,设P阀的频宽很高,其传递函数可", "Ks1———P阀的压力增益,N/(m2·A)", "动态", "简化为", "Ks2———P阀的流量-压力系数,N·s/m5", "方程", "pL(s)=Ks1I(s)-Ks2Qv(s)", "=Ks1I(s)-Ks2Apsxp(s)"]},
+  {"page": 948, "text": ["分    析", "说    明", "项目", "方块", "图", "图中:", "ωm=", "K/mt", "Ap/K", "ωm———机械谐振频率,rad/s", "W8(s)=", "+2ζm", ") s+1+Ks2A2", "s2", "ζm=Bt/(2", "mtK)", "p", ") s", "(", "(", "ω2", "ωm", "K", "ζm———机械阻尼系数", "m", "Ap/K", "结论:", "=", "(1)采用P阀的负载力系统,亦为0", "+2ζm1", "s2", ") s+1", "(", "传递", "型系统", "ω2", "ωm", "m", "(2)对于负载力系统,看不出采用P", "函数", "于是系统开环传递函数", "阀有什么更为显著的好处", "K′v", "W(s)=", "2ζm1", "s2", "+", "s+1", "ωm", "ω2", "m", "K′v=KiKs1ApKf", "K′v———开环增益,V/V", "1.4 电液伺服系统的设计方法及步骤"]}]
+}

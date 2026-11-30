@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-72「齿廓传动性能对比」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-72 \"齿廓传动性能对比\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1278 页表 15-3-72，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1278, table 15-3-72, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-72",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "齿廓传动性能对比",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1278
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "9.3 锥齿轮设计的选型"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1278, "tables": [
+   {"header_rows": 3, "rows": [
+     [["传动性能"], ["长寿命"], ["高强度"], [], ["低噪声"], ["小体积"], ["大齿数比"], ["齿 廓 对 照"]],
+     [["世界各国通用"], ["1"], ["1"], [], ["A(dB)"], ["1"], ["<8"], ["零传动"]],
+     [["本发明技术"], [">1.5"], [">1.2"], [], ["A-2"], ["<2/3"], [">8"], ["正传动"]],
+     [["专利号"], ["8476"], [], ["8571"], [], ["8477"], [], []],
+     [[], ["正传动"], [], ["负传动"], [], ["小型传动"], [], []]],
+    "normalized": {"columns": ["传动性能 / 世界各国通用 / 本发明技术", "长寿命 / 1 / >1.5", "高强度 / 1 / >1.2", "高强度 / 1", "低噪声 / A(dB) / A-2", "小体积 / 1 / <2/3", "大齿数比 / <8 / >8", "齿 廓 对 照 / 零传动 / 正传动"],
+     "rows": [
+      ["专利号", "8476", null, "8571", null, "8477", null, null],
+      [null, "正传动", null, "负传动", null, "小型传动", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

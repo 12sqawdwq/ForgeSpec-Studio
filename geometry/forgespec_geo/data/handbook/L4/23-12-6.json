@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-12-6「延时回路」的原样数据（第23篇  气压传动 / 第12章  气动系统）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-12-6 \"延时回路\" as printed (第23篇  气压传动 / 第12章  气动系统). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1783 页表 23-12-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1783, table 23-12-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-12-6",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "延时回路",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1783
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第12章  气动系统",
+  "section": "2.2 延时回路"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1783, "text": ["延时给气回路", "延时排气回路", "按钮1必须按下一段时间后,阀2才能动作", "当按钮1松开一段时间后,阀2才切断", "延时返回回路", "当手动阀1按下后,阀2立即切换至右边工作。活塞杆伸出,", "同时压缩空气经管路A流向气室3,待气室3中的压力增高后,", "差压阀2又换向,活塞杆收回。延时长短根据需要选用不同大", "小气室及调节进气快慢而定", "2.3 自动往复回路"]}]
+}

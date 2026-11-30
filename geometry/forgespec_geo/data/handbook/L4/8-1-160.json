@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-160「8.1.3 静电轴承的常用材料与结构参数」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-160 \"8.1.3 静电轴承的常用材料与结构参数\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1025 页表 8-1-160，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1025, table 8-1-160, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-160",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "8.1.3 静电轴承的常用材料与结构参数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1025
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "8.1 静电轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1025, "tables": [
+   {"header_rows": 4, "rows": [
+     [["参 数 名 称"], [], ["荐 用 值"], ["附 注"]],
+     [["电参数"], ["外加电压/V", "电场强度/MV·m-1"], ["2000~4000", "40~50"], ["受击穿场强限制"]],
+     [["几何参数"], ["轴承相对间隙/m", "形状误差", "表面粗糙度参数Ra/μm"], ["(2~10)×10-4", "小于间隙值的1/ ~1/", "10 100", "<0.1"], ["按电压和加工精度确定", "按仪器要求精度确定最小误差", "影响击穿场强"]],
+     [["环境参数"], ["真空度/Pa"], ["常在真空环境,真空度高于1.33×10-4"], ["真空度低,击穿场强也低"]]],
+    "normalized": {"columns": ["参 数 名 称 / 电参数 / 几何参数 / 环境参数", "参 数 名 称 / 外加电压/V 电场强度/MV·m-1 / 轴承相对间隙/m 形状误差 表面粗糙度参数Ra/μm / 真空度/Pa", "荐 用 值 / 2000~4000 40~50 / (2~10)×10-4 小于间隙值的1/ ~1/ 10 100 <0.1 / 常在真空环境,真空度高于1.33×10-4", "附 注 / 受击穿场强限制 / 按电压和加工精度确定 按仪器要求精度确定最小误差 影响击穿场强 / 真空度低,击穿场强也低"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

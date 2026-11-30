@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-5-1「2.1.2 连接板的厚度和焊缝高度」的原样数据（第20篇  机架设计 / 第5章  桁架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-5-1 \"2.1.2 连接板的厚度和焊缝高度\" as printed (第20篇  机架设计 / 第5章  桁架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1231 页表 20-5-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1231, table 20-5-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-5-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "2.1.2 连接板的厚度和焊缝高度",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1231
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第5章  桁架的设计与计算",
+  "section": "2.1 桁架结点"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1231, "tables": [
+   {"header_rows": 3, "rows": [
+     [["表20-5-1"], [], ["结点板的厚度"], [], [], []],
+     [["腹杆内力N/kN"], ["<100"], ["100≤N<150"], ["150~300"], [">300~400"], [">400"]],
+     [["结点板的厚度t/mm"], ["6"], ["8"], ["10~12"], ["12~14"], ["16~18"]]],
+    "normalized": {"columns": ["表20-5-1 / 腹杆内力N/kN / 结点板的厚度t/mm", "表20-5-1 / <100 / 6", "结点板的厚度 / 100≤N<150 / 8", "结点板的厚度 / 150~300 / 10~12", "结点板的厚度 / >300~400 / 12~14", "结点板的厚度 / >400 / 16~18"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

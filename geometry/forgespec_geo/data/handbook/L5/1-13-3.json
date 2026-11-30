@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-13-3「自动变速器换挡方案」的原样数据（第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-13-3 \"自动变速器换挡方案\" as printed (第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 825 页表 1-13-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 825, table 1-13-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-13-3",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "自动变速器换挡方案",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   825
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第13章  机械设计的巧（新）例与错例",
+  "section": "1.20 现代轿车自动变速器系统"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 825, "tables": [
+   {"header_rows": 5, "rows": [
+     [["操纵手", "柄位置"], ["挡位"], ["换挡执行元件"], [], [], [], ["操纵手", "挡位", "柄位置 C"], ["换挡执行元件"], ["注"]],
+     [[], [], ["C", "1"], ["C", "2"], ["B", "1"], ["F", "1"], [], ["C B", "1 2 2"], []],
+     [["D"], ["1挡"], [], ["○"], [], ["○"], ["R 倒挡"], ["○ ○"], ["○代表", "结合,制动", "或锁止"]],
+     [[], ["2挡"], [], ["○"], ["○"], [], ["1挡", "S、L", "2挡"], ["○ ○"], []],
+     [[], ["3挡"], ["○"], ["○"], [], [], [], ["○"], []]],
+    "normalized": {"columns": ["操纵手 柄位置 / D", "挡位 / 1挡 / 2挡 / 3挡", "换挡执行元件 / C 1 / 1挡 / 2挡 / ○", "换挡执行元件 / C 2 / ○", "换挡执行元件 / B 1 / ○", "换挡执行元件 / F 1 / ○", "操纵手 挡位 柄位置 C / F 1 / R 倒挡 / 1挡 S、L 2挡", "换挡执行元件 / C B 1 2 2 / ○ ○ / ○", "注 / C B 1 2 2 / ○代表 结合,制动 或锁止 / ○ ○"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-3-4「20- 71」的原样数据（第20篇  机架设计 / 第3章  梁的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-3-4 \"20- 71\" as printed (第20篇  机架设计 / 第3章  梁的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1183 页表 20-3-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1183, table 20-3-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-3-4",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "20- 71",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1183
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第3章  梁的设计与计算",
+  "section": "1.5 梁的局部稳定性"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1183, "text": ["受压翼缘的宽厚比", "截   面   形   式", "规  定  值", "15  (Q235)", "ì", "ï", "12.4  (16Mn、16Mnq钢)", "ï", "b", "11.6  (15MnV、15MnVq钢)", "t≤", "í", "ï", "235", "15", "(其他钢号)", "ï", "σs", "î", "b", "t同上", "40  (Q235)", "ì", "ï", "33  (16Mn、16Mnq钢)", "b0", "ï", "31  (15MnV、15MnVq钢)", "t≤", "í", "ï", "235", "40", "(其他钢号)", "ï", "σs", "î", "注:表中σs为钢的屈服点。对Q235钢,取σs=235N/mm2;对16Mn、16Mnq钢,取σs=345N/mm2;对15MnV、15MnVq", "钢,取σs=390N/mm2。"]}]
+}

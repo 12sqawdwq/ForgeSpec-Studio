@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-2-37「矩形截面弹簧参数选择」的原样数据（第12篇  弹簧 / 第2章  圆柱螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-2-37 \"矩形截面弹簧参数选择\" as printed (第12篇  弹簧 / 第2章  圆柱螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 559 页表 12-2-37，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 559, table 12-2-37, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-2-37",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "矩形截面弹簧参数选择",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   559
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第2章  圆柱螺旋弹簧",
+  "section": "7.2 矩形截面圆柱螺旋压缩弹簧有关参数的选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 559, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["公 式 及 数 据"]],
+     [["旋绕比C"], ["D", "C= ,其中a为矩形截面材料垂直于弹簧轴线的边长", "a", "a 0.2~0.4 0.5~1 1.1~2.4 2.5~6 7~16 18~50", "C 4~7 5~12 5~10 4~9 4~8 4~6"]],
+     [["b/a及a/b的值"], ["当b>a时,b/a<4,及当a>b时,a/b>4的矩形截面圆柱螺旋压缩弹簧,由于制造困难,内应", "力过大,建议不要使用", "因此推荐如下", "当b>a时,选取b/a>4的值", "当a>b时,选取a/b<4的值"]],
+     [["工作极限应力τ", "j"], ["I类载荷:τ≤1.67τ", "j p", "II类载荷:τ≤1.26τ", "j p", "III类载荷:τ≤1.12τ", "j p"]]],
+    "normalized": {"columns": ["项 目 / 旋绕比C / b/a及a/b的值 / 工作极限应力τ j", "公 式 及 数 据 / D C= ,其中a为矩形截面材料垂直于弹簧轴线的边长 a a 0.2~0.4 0.5~1 1.1~2.4 2.5~6 7~16 18~50 C 4~7 5~12 5~10 4~9 4~8 4~6 / 当b>a时,b/a<4,及当a>b时,a/b>4的矩形截面圆柱螺旋压缩弹簧,由于制造困难,内应 力过大,建议不要使用 因此推荐如下 当b>a时,选取b/a>4的值 当a>b时,选取a/b<4的值 / I类载荷:τ≤1.67τ j p II类载荷:τ≤1.26τ j p III类载荷:τ≤1.12τ j p"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

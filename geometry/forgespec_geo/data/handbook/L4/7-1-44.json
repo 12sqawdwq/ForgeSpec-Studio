@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-44「阶梯轴当量直径公式」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-44 \"阶梯轴当量直径公式\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 410 页表 7-1-44，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 410, table 7-1-44, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-44",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "阶梯轴当量直径公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   410
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.6 轴的刚度校核"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 410, "text": ["载荷位置(参见表7-1-45简图)", "载荷作用于支点间时", "载荷作用于外伸端时", "c+l", "l", "v1=", "v2=", "d4", "d4", "li", "li", "n", "n", "dv计算公式", "∑", "∑", "d4", "d4", "i=1", "i=1", "i", "i", "l", "支点间距离,mm", "外伸端长度,mm", "说   明", "c", "li,di", "轴上第i段的长度和直径,mm", "注:为计算方便,当量直径以d4", "v形式保留不必开方(见表7-1-45中的公式)。"]}]
+}

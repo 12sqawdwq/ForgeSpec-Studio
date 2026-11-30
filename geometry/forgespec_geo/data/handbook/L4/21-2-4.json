@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-2-4「液压开关系统逻辑设计法」的原样数据（第21篇  液压传动 / 第2章  液压系统设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-2-4 \"液压开关系统逻辑设计法\" as printed (第21篇  液压传动 / 第2章  液压系统设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 52 页表 21-2-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 52, table 21-2-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-2-4",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "液压开关系统逻辑设计法",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   52
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第2章  液压系统设计",
+  "section": "1.4 液压开关系统逻辑设计法"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 52, "tables": [
+   {"header_rows": 5, "rows": [
+     [["设计方法名称"], ["输入-输出布尔函数表达方式"], ["设计方法的特点"]],
+     [["运算法"], ["布尔代数方程组"], ["繁琐、工作量大"]],
+     [["列表法"], ["卡诺-魏其表(简称K-V表)"], ["简单、方便,但必须对每种可能的方案逐一求解后才能评出最", "佳结构,工作量较大"]],
+     [["图解法"], ["“总调度阀”图形"], ["清晰、直观,但分解、整理费时"]],
+     [["矩阵法"], ["布尔矩阵"], ["简明、运算方便,能直接地找出各种分解型式的最佳方案,为应", "用CAD打下基础"]]],
+    "normalized": {"columns": ["设计方法名称 / 运算法 / 列表法 / 图解法 / 矩阵法", "输入-输出布尔函数表达方式 / 布尔代数方程组 / 卡诺-魏其表(简称K-V表) / “总调度阀”图形 / 布尔矩阵", "设计方法的特点 / 繁琐、工作量大 / 简单、方便,但必须对每种可能的方案逐一求解后才能评出最 佳结构,工作量较大 / 清晰、直观,但分解、整理费时 / 简明、运算方便,能直接地找出各种分解型式的最佳方案,为应 用CAD打下基础"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-1-11「2.2.1 矢量图解法」的原样数据（第4篇  机构 / 第1章  机构分析的常用方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-1-11 \"2.2.1 矢量图解法\" as printed (第4篇  机构 / 第1章  机构分析的常用方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1670 页表 4-1-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1670, table 4-1-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-1-11",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "2.2.1 矢量图解法",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1670
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第1章  机构分析的常用方法",
+  "section": "2.2 机构的速度与加速度分析"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1670, "text": ["以B为圆心,BC为半径,作圆弧与C点的轨", "迹x-x相交于C,得C和BC杆上M、N点的一个", "位置;如将B点轨迹分12等分,顺序改变B的", "几何作图法", "位置,以同样方法求得C点、M点和N点的一系", "列对应位置", "图b为平板印刷机台板往复运动机构,图中", "C、D、F点的轨迹分别为以B为圆心、BC为半径", "的圆弧αα 和以E为圆心、ED为半径的圆ββ 和", "样板试凑法", "直线xx,用透明纸DCF覆盖在这些已作出的轨", "迹αα、ββ 和xx上试凑,使D、C、F点落在各自的", "轨迹上,得机构位置图", "图c为缝纫机送布机构,给定主动件1的位", "置(即B、F的位置给定),E点作为杆3上的点,", "当C点处于不同位置时,E3的轨迹是αα;E点", "作为杆5上的点,当G点处于不同位置时,E5", "拆副交轨法", "的轨迹是ββ;αα、ββ 的交点就是在给定B、F位", "置下的E点位置,E点的位置确定后,杆3和", "杆5的位置随之确定"]}]
+}

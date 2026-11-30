@@ -1,0 +1,32 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-60「8.2.1 建模步骤」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-60 \"8.2.1 建模步骤\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 992–994 页表 22-4-60，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 992–994, table 22-4-60, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-60",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "8.2.1 建模步骤",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   992,
+   993,
+   994
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": "8.2 液压控制系统位置自动控制(APC)仿真实例"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 992, "text": ["内  容", "说  明", "项目", "组成框图", "6.67×10-4", "Ksv", "伺服阀:Gsv(s)=", "=", "2ξsv", "942.52+2×0.7", "s2", "s2", "æ", "ö", "942.5s+1", "+", "÷ s+1", "ç", "ω2", "ωsv", "ø", "è", "主要传", "sv", "1/Ac", "Kh", "递函数", "伺服缸:Gh(s)=", "=", "2ξhs", "469.532+2×0.3s", "s2", "s2", "æ", "ö", "469.53+1", "+", "+1", "s", "s", "(", ")", "ç", "÷", "ωh", "ω2", "è", "ø", "h"]},
+  {"page": 993, "text": ["内  容", "说  明", "项目", "点出“ SimulinkLibrary", "”", "Brower” 下的图标“", "按钮,新建Untited∗模型", "新建模", "窗口", "型窗口", "或者选择MATLAB命令", "窗口中的File\\New\\Model", "菜单选项", "从Simulink元件库中浏", "览窗口的“Continuous”子元", "件库中点击“ TransferFcn”", "成员块,并拖到模型窗口", "同样方法把“ Commonly", "UsedBlocks”子元件库中的", "拖入成", "“Sum”、“ Gain”、“ Switch”", "员块", "成员块拖到模型窗口", "Sources/Pulse", "把", "Generator和Discrete/Zero-", "OrderHold等成员块拖到", "模型窗口;按图示顺序排列", "鼠标点出“ TransferFcn”", "成员块的同时按住“ Ctr1”", "键,移动鼠标,复制一传递", "函数“ TransferFcn1” 成员", "块,同样方法复制“ Gain1”", "和“Gain2”成员块。复制等", "编辑过程遵循Windows规", "复制、", "范操作。选中“Gain2”成员", "旋转成", "块,点出Format\\Rotate", "员块", "Block两次或按“ Ctr1+R”", "键两次使“Gain2”成员块旋", "转180°;同样方法旋转", "“ DiscretePulseGenerator”", "成员块", "单击成员块并移动鼠标,", "调整成员块相对位置"]},
+  {"page": 994, "text": ["内  容", "说  明", "项目", "双击每个成员块", "(Block),均能在弹出的对", "话框中对该块的参数进行", "编辑修改", "双击“TransferFcn” 成员", "块,把“Numerator”值[1]改为", "[6.67e-4];“Denominator” 值", "[11]改为[1/942.50^22∗", "0.7/942.50", "1],“ Transfer", "编辑", "Fcn”成员块表达传递函数", "成员块", "Gsv(s)。同样方法修改", "“TransferFcn1”成员块,使它", "表达传递函数Gh(s)", "对其他成员块进行相应", "的修改", "单击成员块后,用鼠标拖", "动成员块的任一角点,可改", "变成员块尺寸大小,使函数", "表达式显示完整", "用鼠标点住成员块上的", "“>”,并拖到下一成员块的", "“>”处,在两成员块间自动", "连上流程线。从流程线上", "做分支线时,在点击鼠标前", "连接成", "需按住“ Ctr1” 键。如左图", "方框图", "示,其结果和通常书写的传", "递函数相同", "选择菜单File\\save,取文", "件名为“ APC”,将保存为", "APC.md1模型文件"]}]
+}

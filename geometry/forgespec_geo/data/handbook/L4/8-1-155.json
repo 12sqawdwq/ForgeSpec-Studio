@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-155「6.3.1 气体静压径向轴承」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-155 \"6.3.1 气体静压径向轴承\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1013 页表 8-1-155，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1013, table 8-1-155, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-155",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.3.1 气体静压径向轴承",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1013
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "6.3 气体静压轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1013, "tables": [
+   {"header_rows": 4, "rows": [
+     [["设计参数"], [], ["供气参数"], [], ["结构参数"], [], ["运转参数"], ["节流器参数"]],
+     [[], [], ["p /p", "s a"], ["p􀭰", "0"], ["B/D"], ["b/B"], ["ε"], ["Z、d、λ", "j"]],
+     [["节", "流", "类", "型"], ["孔式节流"], ["2~10"], ["0.35~0.8"], ["0.5~2"], ["1/2(单列)", "1/ ~1/(双列)", "4 8"], ["0.1~0.5"], ["Z=6~12", "d =(1~5)×10-2", "j"]],
+     [[], ["缝式节流"], [], [], ["≤1(周)", "≥2(轴)"], [], [], ["λ =1~2"]]],
+    "normalized": {"columns": ["设计参数 / 节 流 类 型", "设计参数 / 孔式节流 / 缝式节流", "供气参数 / p /p s a / 2~10", "供气参数 / p􀭰 0 / 0.35~0.8", "结构参数 / B/D / 0.5~2 / ≤1(周) ≥2(轴)", "结构参数 / b/B / 1/2(单列) 1/ ~1/(双列) 4 8", "运转参数 / ε / 0.1~0.5", "节流器参数 / Z、d、λ j / Z=6~12 d =(1~5)×10-2 j / λ =1~2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

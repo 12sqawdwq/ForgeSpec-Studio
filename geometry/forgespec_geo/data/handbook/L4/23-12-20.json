@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-12-20「输入输出分配表」的原样数据（第23篇  气压传动 / 第12章  气动系统）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-12-20 \"输入输出分配表\" as printed (第23篇  气压传动 / 第12章  气动系统). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1806 页表 23-12-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1806, table 23-12-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-12-20",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "输入输出分配表",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1806
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第12章  气动系统",
+  "section": "3.3 可编程控制器的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1806, "text": ["输出分配", "输出信号", "电磁铁", "YVA0", "YVA1", "YVB0", "符  号", "1", "2", "3", "连接端子号", "0/1", "0/2", "0/3", "内部地址"]}]
+}

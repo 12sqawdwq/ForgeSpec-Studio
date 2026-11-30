@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-14「桁架弦杆腹杆计算长度」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-14 \"桁架弦杆腹杆计算长度\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1220 页表 20-4-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1220, table 20-4-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-14",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "桁架弦杆腹杆计算长度",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1220
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": "3.4 结构件的计算长度"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1220, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 次"], ["弯 曲 方 向"], ["弦 杆"], ["腹 杆"], []],
+     [[], [], [], ["支座斜杆和支座竖杆"], ["其他腹杆"]],
+     [["1", "2", "3"], ["在桁架平面内", "在桁架平面外", "斜平面"], ["l", "l", "1", "—"], ["l", "l", "l"], ["0.8l", "l", "0.9l"]]],
+    "normalized": {"columns": ["项 次 / 1 2 3", "弯 曲 方 向 / 在桁架平面内 在桁架平面外 斜平面", "弦 杆 / l l 1 —", "腹 杆 / 支座斜杆和支座竖杆 / l l l", "腹 杆 / 其他腹杆 / 0.8l l 0.9l"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

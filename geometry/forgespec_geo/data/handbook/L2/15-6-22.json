@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-6-22「主要零件配合公差」的原样数据（第15篇  齿轮传动 / 第6章  渐开线少齿差行星齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-6-22 \"主要零件配合公差\" as printed (第15篇  齿轮传动 / 第6章  渐开线少齿差行星齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1518 页表 15-6-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1518, table 15-6-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-6-22",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "主要零件配合公差",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1518
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第6章  渐开线少齿差行星齿轮传动",
+  "section": "7.1 主要零件的技术要求"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1518, "tables": [
+   {"header_rows": 10, "rows": [
+     [["项 目"], ["公差或配合代号"], ["项 目"], ["公差或配合代号"]],
+     [["与滚动轴承配合的轴"], ["js6、j6、k6、m6"], ["镶套孔径"], ["H7、H8、G7、F7"]],
+     [["行星轮中心轴承孔"], ["J6、Js6、K6、M6"], [], []],
+     [[], [], ["输出轴盘等分孔与柱销"], ["R7 H7 H7", "、 、", "h6 r6 r5"]],
+     [["行星轮等分孔"], ["H7"], [], []],
+     [["销套孔与柱销"], ["H7 H7 F7 G7", "、 、 、", "f6 f5 h6 h6"], ["与滚动轴承配合的孔"], ["H7"]],
+     [[], [], ["输出轴与齿轮孔(2Z-X型)"], ["H7", "k6"]],
+     [["销套外径"], ["h6、h5"], [], []],
+     [["行星轮等分孔与镶套外径"], ["H7 H7 H7 H7", "、 、 、", "p6 p5 r6 r5"], [], []],
+     [[], [], ["浮动盘槽与销套外径或滚", "动轴承外径"], ["H7 H7 F7 G7", "、 、 、", "f6 f5 h6 h6"]]],
+    "normalized": {"columns": ["项 目 / 与滚动轴承配合的轴 / 行星轮中心轴承孔 / 行星轮等分孔 / 销套孔与柱销 / 销套外径 / 行星轮等分孔与镶套外径", "公差或配合代号 / js6、j6、k6、m6 / J6、Js6、K6、M6 / H7 / H7 H7 F7 G7 、 、 、 f6 f5 h6 h6 / h6、h5 / H7 H7 H7 H7 、 、 、 p6 p5 r6 r5", "项 目 / 镶套孔径 / J6、Js6、K6、M6 / 输出轴盘等分孔与柱销 / H7 / 与滚动轴承配合的孔 / 输出轴与齿轮孔(2Z-X型) / h6、h5 / H7 H7 H7 H7 、 、 、 p6 p5 r6 r5 / 浮动盘槽与销套外径或滚 动轴承外径", "公差或配合代号 / H7、H8、G7、F7 / J6、Js6、K6、M6 / R7 H7 H7 、 、 h6 r6 r5 / H7 / H7 k6 / h6、h5 / H7 H7 H7 H7 、 、 、 p6 p5 r6 r5 / H7 H7 F7 G7 、 、 、 f6 f5 h6 h6"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

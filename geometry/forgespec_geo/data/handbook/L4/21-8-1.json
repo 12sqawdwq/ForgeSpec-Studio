@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-1「管路参数计算」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-1 \"管路参数计算\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 617 页表 21-8-1，手册注明依据 GB/T 14976、GB/T 3639、GB/T 8163。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 617, table 21-8-1, citing GB/T 14976, GB/T 3639, GB/T 8163. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "管路参数计算",
+ "standards": [
+  "GB/T 14976",
+  "GB/T 3639",
+  "GB/T 8163"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   617
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "1.1 管路"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 617, "tables": [
+   {"header_rows": 5, "rows": [
+     [["计算项目"], ["计 算 公 式"], ["说 明"]],
+     [["金属管内油液的", "流速推荐值v"], ["(1)吸油管路取v≤0.5~2m/s", "(2)压油管路取v≤2.5~6m/s", "(3)短管道及局部收缩处取v=5~10m/s", "(4)回流管路取v≤1.5~3m/s", "(5)泄油管路取v≤1m/s"], ["一般取1m/s以下", "压力高或管路较短时取大值,压力低或管路较长时取小", "值,油液黏度大时取小值"]],
+     [["管子内径d"], ["Q", "d≥4.61 (mm)", "v"], ["Q———液体流量,L/min", "v按推荐值选定"]],
+     [["管子壁厚δ"], ["pd", "δ≥ (mm)", "2σ", "p", "σ", "钢管:σ = b", "p n", "铜管:σ ≤25MPa", "p"], ["p———工作压力,MPa", "σ ———许用应力,MPa", "p", "σ ———抗拉强度,MPa", "b", "n———安全系数,当p<7MPa时,n=8;p≤17.5MPa时,n=", "6;p>17.5MPa时,n=4"]],
+     [["管子弯曲半径"], ["钢管的弯曲半径应尽可能大,其最小弯曲半径一般取3倍的管子外径,或见本手册第1卷第1篇有关规范"], []]],
+    "normalized": {"columns": ["计算项目 / 金属管内油液的 流速推荐值v / 管子内径d / 管子壁厚δ / 管子弯曲半径", "计 算 公 式 / (1)吸油管路取v≤0.5~2m/s (2)压油管路取v≤2.5~6m/s (3)短管道及局部收缩处取v=5~10m/s (4)回流管路取v≤1.5~3m/s (5)泄油管路取v≤1m/s / Q d≥4.61 (mm) v / pd δ≥ (mm) 2σ p σ 钢管:σ = b p n 铜管:σ ≤25MPa p / 钢管的弯曲半径应尽可能大,其最小弯曲半径一般取3倍的管子外径,或见本手册第1卷第1篇有关规范", "说 明 / 一般取1m/s以下 压力高或管路较短时取大值,压力低或管路较长时取小 值,油液黏度大时取小值 / Q———液体流量,L/min v按推荐值选定 / p———工作压力,MPa σ ———许用应力,MPa p σ ———抗拉强度,MPa b n———安全系数,当p<7MPa时,n=8;p≤17.5MPa时,n= 6;p>17.5MPa时,n=4"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

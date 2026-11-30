@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-28「3.3.3 载荷和速度均变动时的平均当量动载荷计算」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-28 \"3.3.3 载荷和速度均变动时的平均当量动载荷计算\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1068 页表 8-2-28，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1068, table 8-2-28, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-28",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "3.3.3 载荷和速度均变动时的平均当量动载荷计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1068
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "3.3 按额定动载荷选择轴承(摘自GB/T6391—2010)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1068, "text": ["一 般 情 况", "正 弦 曲 线", "正弦曲线上半部", "Pm=1", "Pm=0.75Pmax", "Pm=0.65Pmax", "3(Pmin+2Pmax)", "若轴承载荷由大小和方向都不变的载荷F1", "(如转子重力等)以及大小不变的旋转载荷F2", "(如不平衡量引起的离心力等)组成,如图8-2-2", "所示,则其平均载荷可按式(8-2-5)计算。", "Fm=φm(F1+F2)", "(8-2-5)", "式中 Fm———平均载荷;", "φm———因数,可按图8-2-2确定。", "求出Fm后,可根据F1和F2的合成载荷平面", "方向,将Fm按式(8-2-2)再转换成平均当量动", "载荷Pm。", "有关修正额定寿命(Lnm=a1aISOL10)的计算", "图8-2-2 因数φm", "见标准GB/T6391—2010,本章10节有该标准", "摘编。", "补充说明,基本额定寿命L10h(以小时计)与基本额定动载荷(C)(N)和当量动载荷P(N)间的关系如下", "L10h=106", "ε", "C", "(", ")", "60n", "P"]}]
+}

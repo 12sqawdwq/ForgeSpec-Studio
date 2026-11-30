@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-5「变位系数x2」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-5 \"变位系数x2\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1301 页表 15-4-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1301, table 15-4-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-5",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "变位系数x2",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1301
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "2.1 圆柱蜗杆传动主要参数的选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1301, "text": ["变位系数x2 圆柱蜗杆传动变位的主要目的是配凑中心距。此外,通过变位还可以提高承载能力和效率,", "消除蜗轮轮齿根切现象。根据使用要求,还可以改变接触线的位置使之有利于润滑。", "蜗杆传动的变位方法与渐开线圆柱齿轮相似,即利用改变切齿时刀具与轮坯的径向位置来实现变位。在蜗杆", "传动的中间平面中,其啮合状况相当于齿轮齿条传动,因此蜗杆不变位,其尺寸也不改变,只是蜗轮变位,变位", "后蜗轮的节圆仍然与分度圆重合,而蜗杆的节圆不再与分度圆重合。图15-4-2为几种变位情况,a′为变位后的", "中心距,a是变位前的中心距。", "变位系数x2过大会使蜗轮齿顶变尖,过小会使蜗轮轮齿根切。对普通圆柱蜗杆传动,一般取-1≤x2≤1。", "图15-4-2 蜗杆传动的变位", "圆柱蜗杆、蜗轮参数的匹配见表15-4-6。表中所列参数的匹配关系适用于表15-4-3规定中心距的ZA、ZN、", "ZI和ZK蜗杆传动。", "蜗杆的基本尺寸和参数(摘自GB/T10085—1988)"]}]
+}

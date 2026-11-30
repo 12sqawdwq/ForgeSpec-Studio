@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-103「CHB橡胶轴承计算」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-103 \"CHB橡胶轴承计算\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 934 页表 8-1-103，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 934, table 8-1-103, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-103",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "CHB橡胶轴承计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   934
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.15 橡胶轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 934, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["计算公式"], ["说 明"]],
+     [["承载力"], ["P=Fp", "p"], ["P 载荷,N", "p 许用压强,一般取0.1~0.15MPa,最大可取0.25MPa", "p", "F 轴承投影面积,mm2"]],
+     [["给水量", "(强制给水)"], ["Q=(8~10)d"], ["Q 给水量, L/min", "d 轴承内径, cm"]]],
+    "normalized": {"columns": ["项 目 / 承载力 / 给水量 (强制给水)", "计算公式 / P=Fp p / Q=(8~10)d", "说 明 / P 载荷,N p 许用压强,一般取0.1~0.15MPa,最大可取0.25MPa p F 轴承投影面积,mm2 / Q 给水量, L/min d 轴承内径, cm"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

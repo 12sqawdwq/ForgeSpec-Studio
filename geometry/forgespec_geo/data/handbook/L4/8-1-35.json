@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-35「滑动轴承润滑油选用」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-35 \"滑动轴承润滑油选用\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 868 页表 8-1-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 868, table 8-1-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-35",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "滑动轴承润滑油选用",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   868
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.8 滑动轴承润滑"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 868, "tables": [
+   {"header_rows": 5, "rows": [
+     [["平均压力"], [], ["机 械 油 牌 号"], [], []],
+     [["/MPa"], ["I"], ["II"], ["III"], ["IV"]],
+     [["<0.5"], ["20号"], ["20号"], ["10号"], ["10号"]],
+     [["0.5~6.5"], ["50号"], ["40号"], ["30号"], ["20号"]],
+     [["6.5~15"], ["70号"], ["50号"], ["40号"], ["30号"]]],
+    "normalized": {"columns": ["平均压力 / /MPa / <0.5 / 0.5~6.5 / 6.5~15", "平均压力 / I / 20号 / 50号 / 70号", "机 械 油 牌 号 / II / 20号 / 40号 / 50号", "机 械 油 牌 号 / III / 10号 / 30号 / 40号", "机 械 油 牌 号 / IV / 10号 / 20号 / 30号"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

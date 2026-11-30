@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-34「轴承系数KHβbe」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-34 \"轴承系数KHβbe\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1249 页表 15-3-34，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1249, table 15-3-34, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-34",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轴承系数KHβbe",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1249
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "6.2 接触强度校核计算(摘自GB/T10062.2—2003)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1249, "tables": [
+   {"header_rows": 1, "rows": [
+     [["应 用"], ["两轮都是两端支承"], ["两轮都是悬臂支承"], ["一轮两端支承,一轮悬臂支承"]],
+     [["工业、船舶"], ["1.10"], ["1.50"], ["1.25"]],
+     [["飞机、车辆"], ["1"], ["1.25"], ["1.10"]]],
+    "normalized": {"columns": ["应 用", "两轮都是两端支承", "两轮都是悬臂支承", "一轮两端支承,一轮悬臂支承"],
+     "rows": [
+      ["工业、船舶", "1.10", "1.50", "1.25"],
+      ["飞机、车辆", "1", "1.25", "1.10"]],
+     "unaligned": [
+      ]}}]}]
+}

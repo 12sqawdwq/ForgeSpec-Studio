@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-62「残余预紧力推荐值」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-62 \"残余预紧力推荐值\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 89 页表 6-1-62，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 89, table 6-1-62, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-62",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "残余预紧力推荐值",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   89
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "3.3 螺栓组连接的设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 89, "tables": [
+   {"header_rows": 3, "rows": [
+     [["工作情况"], ["一般连接"], ["变载荷"], ["冲击载荷"], ["压力容器", "或重要连接"]],
+     [["F′′值"], ["(0.2~0.6)F"], ["(0.6~1.0)F"], ["(1.0~1.5)F"], ["(1.5~1.8)F"]],
+     [["垫片材料"], ["金属(或无垫片)"], ["皮革"], ["铜皮石棉"], ["橡胶"]],
+     [["C", "L", "C +C", "L F"], ["0.2~0.3"], ["0.7"], ["0.8"], ["0.9"]]],
+    "normalized": {"columns": ["工作情况 / F′′值 / 垫片材料", "一般连接 / (0.2~0.6)F / 金属(或无垫片)", "变载荷 / (0.6~1.0)F / 皮革", "冲击载荷 / (1.0~1.5)F / 铜皮石棉", "压力容器 或重要连接 / (1.5~1.8)F / 橡胶"],
+     "rows": [
+      ["C", "0.2~0.3", "0.7", "0.8", "0.9"],
+      ["L", "0.2~0.3", "0.7", "0.8", "0.9"],
+      ["C +C", "0.2~0.3", "0.7", "0.8", "0.9"],
+      ["L F", "0.2~0.3", "0.7", "0.8", "0.9"]],
+     "unaligned": [
+      ]}}]}]
+}

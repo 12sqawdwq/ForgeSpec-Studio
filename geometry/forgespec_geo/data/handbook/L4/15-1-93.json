@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-93「行星轮诱导质量mred」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-93 \"行星轮诱导质量mred\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1089 页表 15-1-93，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1089, table 15-1-93, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-93",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "行星轮诱导质量mred",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1089
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "8.4 疲劳强度校核计算(摘自GB/T3480—1997)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1089, "text": ["备  注", "mred计算公式或提示", "齿轮组合", "nP———轮系的行星轮数", "mPmS", "太阳轮(S)|", "mred=", "mS,mP———太阳轮、行星轮的当量质量,可用表15-1-92", "nPmP+mS", "行星轮(P)", "中求小、大齿轮当量质量的公式计算", "把内齿圈质量视为无穷大处理", "d4", "mred=mP=π", "行星轮(P)|", "mP", "ρP———行星轮材料密度", "(1-q4", "P)ρP", "8", "d2", "固定内齿圈", "dm,db,q定义及计算参见表15-1-92及表中图", "bP", "mred按表15-1-92中一般外啮合的公式计算,", "行星轮(P)|", "内齿圈的当量质量可当作外齿轮处理", "转动内齿圈", "有若干个行星轮时可按单个行星轮分别计算"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-27「摆式减振器原理计算」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-27 \"摆式减振器原理计算\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1000 页表 19-5-27，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1000, table 19-5-27, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-27",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "摆式减振器原理计算",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1000
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": ") ω"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1000, "text": ["原  理", "结  构", "类型", "计算公式", "1", "S2=R", "l×", "4I2", "1+", "md2", "滚摆式", "Mj", "φ0=", "m(R+l)+2I2", "2", "] lω", "[", "d", "j", "1", "S2=R", "l×", "4I2", "1+", "mD2", "环摆式", "Mj", "φ0=", "m(R+l)+2I2", "2", "] lω", "[", "D", "j", "注:S—调谐比;φ0—共振时摆的振幅;m—摆的质量,kg;I2—摆的转动惯量,kg·m2;Mj—激振力矩,N·m;ωj—激振", "角频率,rad/s;d—滚子的外径,m;D—环的外径,m。", "5.5 冲击减振器", "冲击阻尼减振器是利用非完全弹性体碰撞时所引起动能损耗的原理设计制造的。这类减振器重量轻、体积小、", "制造简单,通常适用于减少振动力不大的高频振动的振幅,也属于动力减振器。最常用的是车床上的车刀减振器。", "图19-5-51为最简单的冲击减振器。为减少轴3的振动,轴上套有冲击环4,当轴产生弯曲振动时,冲击环4"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-1-50「各级安全系数」的原样数据（第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-1-50 \"各级安全系数\" as printed (第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 170 页表 17-1-50，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 170, table 17-1-50, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-1-50",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "各级安全系数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   170
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第1章  减速器设计一般资料及设计举例",
+  "section": "2.2 风力发电用增速齿轮箱设计"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 170, "text": ["项目", "一级行星", "二级行星", "三级平行轴", "19/31/80", "17/28/73", "31/127", "齿数", "12", "10", "6", "模数", "-0.149", "0.197", "0.229", "-0.193", "-0.175", "变位系数", "0.264", "-0.122", "0.352", "338", "148", "132", "齿宽", "20", "20", "20", "压力角", "8", "10", "10", "螺旋角"]}]
+}

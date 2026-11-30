@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-43「平带接头型式及应用」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-43 \"平带接头型式及应用\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 839–840 页表 14-1-43，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 839–840, table 14-1-43, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-43",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "平带接头型式及应用",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   839,
+   840
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "4.3 设计计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 839, "text": ["接头种类", "接头型式", "特点及应用", "接头种类", "接头型式", "特点及应用", "带扣接头", "接头平滑、可靠、连", "连接迅速方便,但", "接强度高,但粘接技术", "接头强度及工作平稳", "要求也高。可用于高", "性较差。可用于v<", "速(v<30m/s)、大功率", "20m/s、经常改接的", "粘接接头", "中、小功率的双面", "及有张紧轮的双面传", "动中", "传动中", "接头效率80%~90%", "接头效率80%~90%", "铁丝钩接头"]},
+  {"page": 840, "tables": [
+   {"header_rows": 2, "rows": [
+     [["接头种类"], ["接 头 型 式"], [], [], [], ["特点及应用"]],
+     [["螺栓接头"], [], [], [], [], ["连接方便,接头强度高,但冲击力大,可用于低速(v<", "10m/s)、大功率的单面传动中", "接头效率30%~65%"]]],
+    "normalized": {"columns": ["接头种类 / 螺栓接头", "接 头 型 式", "接 头 型 式", "接 头 型 式", "接 头 型 式", "特点及应用 / 连接方便,接头强度高,但冲击力大,可用于低速(v< 10m/s)、大功率的单面传动中 接头效率30%~65%"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-1-32「液压冲击公式」的原样数据（第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-1-32 \"液压冲击公式\" as printed (第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 50 页表 21-1-32，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 50, table 21-1-32, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-1-32",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "液压冲击公式",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   50
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第1章  基础标准及液压流体力学常用公式",
+  "section": "3.8 液压冲击公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 50, "tables": [
+   {"header_rows": 7, "rows": [
+     [["项 目"], ["公 式"], ["单位"], ["符 号 意 义"]],
+     [["冲击波在管内的传播速度"], ["E", "0", "ρ", "a=", "E d", "1+ 0", "Eδ"], ["m/s"], ["E ———液体体积弹性模量,Pa,对石油基液压油,E =1.67×109Pa", "0 0", "ρ———液体密度,kg/m3", "d———管道内径,m", "δ———管壁厚度,m", "E———管道材料的弹性模量,Pa", "钢 E≈2.1×1011Pa", "紫铜 E≈1.2×1011Pa", "黄铜 E≈1×1011Pa", "橡胶 E≈(2~6)×106Pa", "铝合金 E≈7.2×1010Pa", "l———管道长度,m", "t———关闭或打开液流通道时间,s", "v ———管内原流速,m/s", "1", "v ———关闭或打开液流通道后的管内流速,m/s", "2"]],
+     [["冲击波在管内往复所需时间"], ["2l", "T=", "a"], ["s"], []],
+     [["直接冲击"], ["t<T"], ["s"], []],
+     [["直接冲击时管内压力增大值"], ["Δp=aρ(v -v )", "1 2"], ["Pa"], []],
+     [["间接冲击"], ["t>T"], ["s"], []],
+     [["间接冲击时管内压力增大值"], ["T", "Δp=aρ(v -v )", "1 2 t"], ["Pa"], []]],
+    "normalized": {"columns": ["项 目 / 冲击波在管内的传播速度 / 冲击波在管内往复所需时间 / 直接冲击 / 直接冲击时管内压力增大值 / 间接冲击 / 间接冲击时管内压力增大值", "公 式 / E 0 ρ a= E d 1+ 0 Eδ / 2l T= a / t<T / Δp=aρ(v -v ) 1 2 / t>T / T Δp=aρ(v -v ) 1 2 t", "单位 / m/s / s / Pa", "符 号 意 义 / E ———液体体积弹性模量,Pa,对石油基液压油,E =1.67×109Pa 0 0 ρ———液体密度,kg/m3 d———管道内径,m δ———管壁厚度,m E———管道材料的弹性模量,Pa 钢 E≈2.1×1011Pa 紫铜 E≈1.2×1011Pa 黄铜 E≈1×1011Pa 橡胶 E≈(2~6)×106Pa 铝合金 E≈7.2×1010Pa l———管道长度,m t———关闭或打开液流通道时间,s v ———管内原流速,m/s 1 v ———关闭或打开液流通道后的管内流速,m/s 2 / s / Pa"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

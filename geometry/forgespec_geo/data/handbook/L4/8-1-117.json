@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-117「可倾瓦推力轴承计算」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-117 \"可倾瓦推力轴承计算\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 959 页表 8-1-117，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 959, table 8-1-117, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-117",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "可倾瓦推力轴承计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   959
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": ")  Dt"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 959, "tables": [
+   {"header_rows": 3, "rows": [
+     [["名 称"], ["计算公式"], ["名 称"], ["计算公式"]],
+     [["最小油膜厚度", "h /m", "2"], ["1", "ηωB4", "(W ) 2 F 为每块瓦上的载荷", "m F m", "m"], ["温升Δt/°C"], ["Δt=5.9×10-4N/Q"]],
+     [["功耗N/kW"], ["ηω2B4", "zk W􀭺", "N m h", "2"], ["径向偏置距离e"], ["e= (0.015~0.06) B偏向瓦外侧"]]],
+    "normalized": {"columns": ["名 称 / 最小油膜厚度 h /m 2 / 功耗N/kW", "计算公式 / 1 ηωB4 (W ) 2 F 为每块瓦上的载荷 m F m m / ηω2B4 zk W􀭺 N m h 2", "名 称 / 温升Δt/°C / 径向偏置距离e", "计算公式 / Δt=5.9×10-4N/Q / e= (0.015~0.06) B偏向瓦外侧"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

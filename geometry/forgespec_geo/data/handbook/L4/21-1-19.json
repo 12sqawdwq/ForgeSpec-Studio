@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-1-19「圆管沿程阻力系数计算」的原样数据（第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-1-19 \"圆管沿程阻力系数计算\" as printed (第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 43 页表 21-1-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 43, table 21-1-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-1-19",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "圆管沿程阻力系数计算",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   43
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第1章  基础标准及液压流体力学常用公式",
+  "section": "3.4 雷诺数、流态、压力损失公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 43, "text": ["λ 计算公式", "流动区域", "雷诺数范围", "λ =64", "层  流", "Re<2320", "Re", "λ =0.3164Re-0.25", "3000<Re<105", "8/7", "d", "Re<22", "0.308", "(", ")", "水力光滑管区", "λ =", "ε", "105≤Re<108", "(0.842-lgRe)2", "紊", "d+21.25", "-2", "8/7", "9/8", "ε", "d", "d", "λ =", "1.14-2lg", "≤Re≤597", "22", "[", "(", ")", "]", "(", ")", "(", ")", "水力粗糙管区", "Re0.9", "ε", "ε", "流", "9/8", "0.25", "ε", "d", "λ =0.11", "Re>597", "(", ")", "(", ")", "阻力平方区", "d", "ε", "图21-1-1 在粗糙管道内油的摩擦阻力系数"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-41「固定弦齿厚计算」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-41 \"固定弦齿厚计算\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1022 页表 15-1-41，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1022, table 15-1-41, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-41",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "固定弦齿厚计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1022
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "5.4 固定弦齿厚"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1022, "text": ["固定弦齿厚的计算公式", "名   称", "直齿轮(外啮合、内啮合)", "斜齿轮(外啮合、内啮合)", "πmn", "hc=ha-πm", "􀭵", "􀭵", "8sin2α", "hcn=ha-", "8sin2αn", "外齿轮", "πmn", "hc2=ha2-πm", "􀭵", "8sin2α+Δ􀭵", "2sin2αn+Δ􀭵", "􀭵", "hcn2=ha2-", "h2", "h2", "固定弦", "齿高􀭵", "标", "hc", "da2", "da2", "式中 Δ􀭵", "式中 Δ􀭵", "h2=", "2(1-cosδa2)", "h2=", "2(1-cosδa2)", "内齿轮", "准", "δa2=π", "δa2=π", "齿", "-invα+invαa2", "-invαt+invαat2", "2z2", "2z2", "轮", "πmn", "sc=πm", "固定弦齿厚􀭰", "2cos2α", "scn=", "sc", "􀭰", "2cos2αn", "􀭰", "an=1)的􀭵", "sc(或􀭵", "α=20°、h∗", "a=1(或αn=20°、h∗", "hc、􀭰", "hcn、􀭰", "scn)可由表15-1-42查出", "π", "π", "􀭵", "􀭵", "hc=ha-m", "8sin2α+xsin2α", "hcn=ha-mn", "8sin2αn+xnsin2αn", "(", ")", "(", ")", "外齿轮", "π", "π", "􀭵", ") +Δ􀭵", "􀭵", ") +Δ􀭵", "hc2=ha2-m", "8sin2α-x2sin2α", "hcn2=ha2-mn", "8sin2αn-xn2sin2αn", "h2", "h2", "(", "(", "固定弦", "齿高􀭵", "变", "hc", "da2", "da2", "式中 Δ􀭵", "式中 Δ􀭵", "h2=", "2(1-cosδa2)", "h2=", "2(1-cosδa2)", "内齿轮", "位", "2x2tanα", "2xn2tanαt", "δa2=π", "δa2=π", "齿", "-invα+invαa2-", "-invαt+invαat2-", "2z2", "2z2", "z2", "z2", "轮", "π", "π", "sc=m", "scn=mn", "固定弦齿厚􀭰", "2cos2α±xsin2α", "2cos2αn±xnsin2αn", "sc", "􀭰", "􀭰", "(", ")", "(", ")", "an=1)的外齿轮的􀭵", "sc(或􀭵", "α=20°、h∗", "a=1(或αn=20°、h∗", "scn)可由表15-1-43查出", "hc、􀭰", "hcn、􀭰", "注:有“±” 号处,+号用于外齿轮,-号用于内齿轮。"]}]
+}

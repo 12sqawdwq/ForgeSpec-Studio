@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-95「CV系数值」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-95 \"CV系数值\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1090 页表 15-1-95，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1090, table 15-1-95, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-95",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "CV系数值",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1090
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "8.4 疲劳强度校核计算(摘自GB/T3480—1997)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1090, "text": ["1<εγ≤2", "εγ>2", "总重合度", "系数代号", "0.32", "0.32", "CV1", "0.57", "0.34", "CV2", "εγ-0.3", "0.096", "0.23", "CV3", "εγ-1.56", "0.57-0.05εγ", "0.90", "CV4", "εγ-1.44", "0.47", "0.47", "CV5", "0.12", "0.47", "CV6", "εγ-1.74", "1<εγ≤1.5", "1.5<εγ≤2.5", "εγ>2.5", "总重合度", "系数代号", "0.125sin[π(εγ-2)]+0.875", "1.0", "0.75", "CV7", "图15-1-72 系数CV1,...,CV7的数值"]}]
+}

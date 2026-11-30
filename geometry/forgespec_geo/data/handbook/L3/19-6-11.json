@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-6-11「激振力调整方式」的原样数据（第19篇  机械振动的控制及利用 / 第6章  机械振动的利用）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-6-11 \"激振力调整方式\" as printed (第19篇  机械振动的控制及利用 / 第6章  机械振动的利用). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1023 页表 19-6-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1023, table 19-6-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-6-11",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "激振力调整方式",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1023
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第6章  机械振动的利用",
+  "section": "3.4 激振力的调整及滚动轴承"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1023, "text": ["调整方式", "结构简图", "调整说明及调整范围", "两偏心块,一块固定,另一块可调,动块相对定块可转动", "2θ 角,转动某一角度后,用螺栓将动块夹紧固定在轴上。单", "块离心力F=m0rω2,两块合成离心力,即激振力Fy=", "无级调整", "2m0rω2cosθ。激振力可在0~2m0rω2范围内无级调整", "偏心块上钻三个孔,用圆环和圆柱或灌铅的方式,对称填", "充不同位置的孔,使离心力即激振力增加相应的值,实现有", "级调整激振力,调整范围有限", "有级调整", "在偏心块侧面切槽,然后加扇形调整片调整激振力,调整", "范围有限,但较前一种有级调整方法略宽些", "(2)滚动轴承的载荷及径向游隙", "滚动轴承的径向载荷为∑m0rω2(N),轴向载荷通常取为(0.1~0.2)∑m0rω2,然后按轴承常规方法进行设计。", "为了提高滚动轴承的极限转速、降低滚动轴承的摩擦力矩,防止由配合和温升所造成的径向游隙过小,惯性", "激振器的轴承应当选用大游隙轴承。", "3.5 用单轴激振器的几种机械示例", "3.5.1 混凝土振捣器", "通常将混凝土振动器按频率分为:低频振动器,其振动频率在50Hz左右;高频振动器,其振动频率在"]}]
+}

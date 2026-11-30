@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-67「拧紧力矩系数K」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-67 \"拧紧力矩系数K\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 94 页表 6-1-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 94, table 6-1-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-67",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "拧紧力矩系数K",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   94
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "3.5 螺纹连接拧紧力矩的计算和预紧力的控制"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 94, "tables": [
+   {"header_rows": 2, "rows": [
+     [["摩擦表", "面状态"], ["精加工表面"], [], ["一般加工表面"], [], ["表面氧化"], [], ["表面镀锌"], [], ["干燥粗加工表面"], []],
+     [[], ["有润滑"], ["无润滑"], ["有润滑"], ["无润滑"], ["有润滑"], ["无润滑"], ["有润滑"], ["无润滑"], ["有润滑"], ["无润滑"]],
+     [["K值"], ["0.10"], ["0.12"], ["0.13~0.15"], ["0.18~0.21"], ["0.20"], ["0.24"], ["0.18"], ["0.22"], ["—"], ["0.26~0.30"]]],
+    "normalized": {"columns": ["摩擦表 面状态", "精加工表面 / 有润滑", "精加工表面 / 无润滑", "一般加工表面 / 有润滑", "一般加工表面 / 无润滑", "表面氧化 / 有润滑", "表面氧化 / 无润滑", "表面镀锌 / 有润滑", "表面镀锌 / 无润滑", "干燥粗加工表面 / 有润滑", "干燥粗加工表面 / 无润滑"],
+     "rows": [
+      ["K值", "0.10", "0.12", "0.13~0.15", "0.18~0.21", "0.20", "0.24", "0.18", "0.22", "—", "0.26~0.30"]],
+     "unaligned": [
+      ]}}]}]
+}

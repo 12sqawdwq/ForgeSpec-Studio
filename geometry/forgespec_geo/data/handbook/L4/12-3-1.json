@@ -1,0 +1,62 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-3-1「等节距截锥弹簧计算」的原样数据（第12篇  弹簧 / 第3章  截锥螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-3-1 \"等节距截锥弹簧计算\" as printed (第12篇  弹簧 / 第3章  截锥螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 563–564 页表 12-3-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 563–564, table 12-3-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-3-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "等节距截锥弹簧计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   563,
+   564
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第3章  截锥螺旋弹簧",
+  "section": "截锥螺旋弹簧的计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 563, "tables": [
+   {"header_rows": 10, "rows": [
+     [["所求项目"], ["代号"], ["单位"], ["计 算 公 式"], []],
+     [[], [], [], ["等节距t=常数"], []],
+     [[], [], [], ["R -R ≥nd", "2 1"], ["R -R <nd", "2 1"]],
+     [["簧丝上任意圈的", "曲率半径"], ["R"], ["mm"], ["R=R +(R -R )θ/(2πn)", "1 2 1"], []],
+     [["自由高度"], ["H", "0"], ["mm"], ["H =nt", "0"], []],
+     [["节距"], ["t"], ["mm"], ["t=(H -d)/n", "0"], []],
+     [["弹簧丝有效圈的", "展开长度"], ["L"], ["mm"], ["L=n π(R +R )", "1 2 1"], []],
+     [["钢丝直径"], ["d"], ["mm"], ["3 16R P", "d= 2", "π[τ]"], []],
+     [["压并时高度"], ["H", "b"], ["mm"], ["H =d", "b"], ["H = (nd)2-(R -R )2", "b 2 1"]],
+     [["大端开始触合", "时的负荷"], ["P", "c"], ["N"], ["Gd4H", "P = 0", "c 64R3n", "2"], ["Gd4", "P c= 64R3n[ H 0- (nd)2-(R 2-R 1)2 ]", "2"]]],
+    "normalized": {"columns": ["所求项目 / 簧丝上任意圈的 曲率半径 / 自由高度 / 节距 / 弹簧丝有效圈的 展开长度 / 钢丝直径 / 压并时高度 / 大端开始触合 时的负荷", "代号 / R / H 0 / t / L / d / H b / P c", "单位 / mm / N", "计 算 公 式 / 等节距t=常数 / R -R ≥nd 2 1 / R=R +(R -R )θ/(2πn) 1 2 1 / H =nt 0 / t=(H -d)/n 0 / L=n π(R +R ) 1 2 1 / 3 16R P d= 2 π[τ] / H =d b / Gd4H P = 0 c 64R3n 2", "计 算 公 式 / 等节距t=常数 / R -R <nd 2 1 / R=R +(R -R )θ/(2πn) 1 2 1 / H =nt 0 / t=(H -d)/n 0 / L=n π(R +R ) 1 2 1 / 3 16R P d= 2 π[τ] / H = (nd)2-(R -R )2 b 2 1 / Gd4 P c= 64R3n[ H 0- (nd)2-(R 2-R 1)2 ] 2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 564, "tables": [
+   {"header_rows": 10, "rows": [
+     [["所求项目"], ["代号"], ["单位"], ["计 算 公 式"], []],
+     [[], [], [], ["等节距t=常数"], []],
+     [[], [], [], ["R -R ≥nd", "2 1"], ["R -R <nd", "2 1"]],
+     [["全压并时的", "极限负荷"], ["P", "J"], ["N"], ["Gd4H", "P = 0", "J 64R3n", "1"], ["Gd4", "P J= 64R3n[ H 0- (nd)2-(R 2-R 1)2 ]", "1"]],
+     [["在0<P≤P 阶段", "c", "时的变形量"], ["F", "c"], ["mm"], ["16Pn(R2+R2)(R +R )", "F = 2 1 2 1", "c Gd4"], []],
+     [["在0<P≤P 阶", "c", "段时的刚度"], ["P′"], ["N/mm"], ["Gd4", "P′=", "16n(R2+R2)(R +R )", "2 1 2 1"], []],
+     [["在P <P≤P 阶", "c J", "段时的变形量"], ["F", "J"], ["mm"], ["F J= 1-H 0 é ëêê4-3 3 P Pc - PP c(R R1 2)4ù ûúú", "R", "4( 1)", "R", "2"], ["F J=H 0- 4( (n 1d -) R2( 1R )2-R 1)2 é ëêê4-3 3 P Pc - PP c(R R1 2)4ù ûúú", "R", "2"]],
+     [["强度校核", "剪切应力"], ["τ"], ["MPa"], ["16PR", "在0<P≤P 时 τ = 2K", "c πd3", "3 P", "16PR c", "2 P", "在P <P≤P 时 τ = K", "c J πd3"], []],
+     [["曲率系数"], ["K"], [], ["4C-1 0.615", "K= +", "4C-3 C"], []],
+     [["指数"], ["C"], [], ["2R P", "C= n,R =R c", "d n 2 P"], []]],
+    "normalized": {"columns": ["所求项目 / 全压并时的 极限负荷 / 在0<P≤P 阶段 c 时的变形量 / 在0<P≤P 阶 c 段时的刚度 / 在P <P≤P 阶 c J 段时的变形量 / 强度校核 剪切应力 / 曲率系数 / 指数", "代号 / P J / F c / P′ / F J / τ / K / C", "单位 / N / mm / N/mm / MPa / K", "计 算 公 式 / 等节距t=常数 / R -R ≥nd 2 1 / Gd4H P = 0 J 64R3n 1 / 16Pn(R2+R2)(R +R ) F = 2 1 2 1 c Gd4 / Gd4 P′= 16n(R2+R2)(R +R ) 2 1 2 1 / F J= 1-H 0 é ëêê4-3 3 P Pc - PP c(R R1 2)4ù ûúú R 4( 1) R 2 / 16PR 在0<P≤P 时 τ = 2K c πd3 3 P 16PR c 2 P 在P <P≤P 时 τ = K c J πd3 / 4C-1 0.615 K= + 4C-3 C / 2R P C= n,R =R c d n 2 P", "计 算 公 式 / 等节距t=常数 / R -R <nd 2 1 / Gd4 P J= 64R3n[ H 0- (nd)2-(R 2-R 1)2 ] 1 / 16Pn(R2+R2)(R +R ) F = 2 1 2 1 c Gd4 / Gd4 P′= 16n(R2+R2)(R +R ) 2 1 2 1 / F J=H 0- 4( (n 1d -) R2( 1R )2-R 1)2 é ëêê4-3 3 P Pc - PP c(R R1 2)4ù ûúú R 2 / 16PR 在0<P≤P 时 τ = 2K c πd3 3 P 16PR c 2 P 在P <P≤P 时 τ = K c J πd3 / 4C-1 0.615 K= + 4C-3 C"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-2-34「起重机起升状态级别」的原样数据（第17篇  减速器、变速器 / 第2章  标准减速器及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-2-34 \"起重机起升状态级别\" as printed (第17篇  减速器、变速器 / 第2章  标准减速器及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 207 页表 17-2-34，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 207, table 17-2-34, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-2-34",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "起重机起升状态级别",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   207
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第2章  标准减速器及产品",
+  "section": "2.4 减速器的选用"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 207, "tables": [
+   {"header_rows": 7, "rows": [
+     [["起重机类型"], ["起升状态级别"]],
+     [["手动起重机"], ["HC1"]],
+     [["动力(电)站起重机", "安装起重机", "车间起重机"], ["HC2~HC3"]],
+     [["卸船机(用起重横梁、吊钩用夹钳)", "储料场起重机(用起重横梁、吊钩用夹钳)"], ["HC3"]],
+     [["卸船机(用抓斗或电磁盘)", "储料场起重机(用抓斗或电磁盘)"], ["HC3~HC4"]],
+     [["铸造起重机", "平炉加料起重机", "加热炉装取料起重机(用水平夹钳)", "均热炉夹钳起重机(用垂直夹钳)"], ["HC3~HC4"]],
+     [["脱锭起重机", "锻造起重机"], ["HC4"]]],
+    "normalized": {"columns": ["起重机类型 / 手动起重机 / 动力(电)站起重机 安装起重机 车间起重机 / 卸船机(用起重横梁、吊钩用夹钳) 储料场起重机(用起重横梁、吊钩用夹钳) / 卸船机(用抓斗或电磁盘) 储料场起重机(用抓斗或电磁盘) / 铸造起重机 平炉加料起重机 加热炉装取料起重机(用水平夹钳) 均热炉夹钳起重机(用垂直夹钳) / 脱锭起重机 锻造起重机", "起升状态级别 / HC1 / HC2~HC3 / HC3 / HC3~HC4 / HC4"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

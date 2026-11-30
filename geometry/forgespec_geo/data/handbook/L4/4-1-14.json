@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-1-14「→(m/s2)」的原样数据（第4篇  机构 / 第1章  机构分析的常用方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-1-14 \"→(m/s2)\" as printed (第4篇  机构 / 第1章  机构分析的常用方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1674–1675 页表 4-1-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1674–1675, table 4-1-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-1-14",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "→(m/s2)",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1674,
+   1675
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第1章  机构分析的常用方法",
+  "section": "或方向#"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1674, "text": ["III类三序六杆机构", "已知:固定铰A、F、G位置及各杆长度、主动件1的ω1、ε1=0及方向、位置φ1选用作图比例尺μl、μv、μa,vB=ω1LAB,方向垂直AB", "并与ω1一致aB=ω2", "1LAB,方向平行AB,由B指向A", "→", "→", "→  +   vCB+vSC", "→  +  vDF+vSD", "→=", "=  vF", "(a)", "vS", "vB", "方向   ⊥AB     ⊥SCB      √     ⊥SDF", "?(ω4LDF+ω3LSF)", "?(ω2LBC+ω3LSC)", "0", "ω1LAB", "大小", "→·μv  ω2=μvbc/LBC  ω3=μvse/LSE  ω4=μvPvd/LDF", "由式(a)求出:vS=PvS", "→", "→", "→", "→ + vES", "→ + vEG", "= vS", "= vG", "vE", "(b)", "方向    √  ⊥ES   √  ⊥EG", "速", "√", "0", "ω3LES", "ω5LEG", "大小", "度", "→  ω5=μvPve", "→/LEG", "、角", "由式(b)求出 vE=μvPve", "速", "利用速度影像法求得", "度", "→   vD=μvPvd", "→", "vC=μvPvc", "机构图中闭链CDE的三根悬杆2、4、5延长线的交点,在杆3上的投影称为特殊(辅助)点S。在运动分析时不能选", "择与绝对瞬心P36重合的S45作为S点,因为这时vS45=vP36=0。本例中用S24作为S点,这样可以使在同一直线SCB及", "SD、an", "DF(at", "SC、at", "CB;at", "SD、St", "DF)等共线,", "SDF上各点间的相对速度(vSC、vCB;vSD、vDF等)、相对法向(切向)加速度an", "SC、an", "CB;an", "减少了未知量,从而可以解出vS和aS;这就是S点的特殊性质。若取S25作为S点,则只需将矢量中的D、F用E、G相", "互置换即可,而所得结果完全相同", "→ + at", "→", "→ + at", "→", "→ +  an", "→ + an", "→=aB", "C2B2+an", "C2B2 + at", "= aF", "D4F4+an", "D4F4+at", "aS", "(c)", "S3B3", "S3D3", "S3D3", "S3B3", "方向  B→A   ∥SCB        ⊥SCB     √     ∥SDF     ⊥SDF", "ω2", "ω2", "4LDF+ω2", "2LBC+ω2", "?(ε2LBC+ε3LSB)", "?(ε4LDF+ε3LSD)", "0", "ω2", "1LAB", "3LSB", "3LSD", "大小", "→,ε2=μan′CBc′3/LCB,ε3=μan′SCS′/LSC,ε4=μan′Dd′3/LSD", "加", "由式(c)及加速度矢量图求得:aS=μaPaS", "速", "→", "→ + at", "→", "→ + at", "→= aS", "→ + an", "→ + an", "度", "= aG", "aE", "(d)", "、角", "ES", "ES", "EG", "EG", "方向   √   ∥ES  ⊥ES   √  ∥EG  ⊥EG", "加", "速", "ω2", "√", "?ε3LES", "0", "?ε5LEG", "ω2", "3LES", "5LEG", "大小", "度", "由式(d)及加速度矢量图求得:", "→  ε5=μan′Ee′3/LEG", "aE=μaPae′3", "→,aD=μaPad′3", "→", "利用加速度影像法求得:ac=μaPac′3"]},
+  {"page": 1675, "text": ["IV类二序六杆机构", "已知:固定铰A、G的位置及各杆长度主动件1的位置φ1、角速度ω1、角加速度ε1=0", "求:各杆的角速度ωi及角加速度εi", "各活动铰(C、D、E、F)的速度及加速度", "→", "→", "→", "→ + vC2B2+vS3C3", "→  +  vFG+vSF", "= vB2", "=  vG", "vS3", "(a)", "方向    ⊥AB    ⊥S3CB    √     ⊥SFG", "?ω5LFG+ω3LSF", "?ω2LBC+ω3LSC", "0", "ω1LAB", "大小", "→", "→", "→", "→  +  vEG+vSE", "= vB2 + vD2B2+vS4D", "=  vG", "vS4", "(b)", "方向    ⊥AB    ⊥S4DB    √     ⊥SEG", "?ω5LEG+ω4LSE", "?ω2LDB+ω4LSD", "0", "ω1LAB", "速", "大小", "→,", "度", "由式(a)及速度矢量图,过速度极点Pv及vB矢端点b分别作直线f⊥GF、c⊥BC,c与f的交点为S3,则vS3=μvPvS3", "、角", "→。", "速", "同理按式(b),由Pv及b点作直线e⊥GE、d⊥BD,d与e的交点为S4,vS4=μvPvS4", "度", "以速度比例尺μv=ω1μlAB/Pvb作△cS3f∽△CS3F、△dS4e∽△DS4E,将△cS3f、△dS4e分别绕速度矢量图中S3、S4转", "→、vD=μvPvd", "→、vE=μvPve", "→、vF=", "动试凑,使△cS3f的c、f点落在c、f直线上,使△dS4e的d、e点落在e、dC上,则vC=μvPvc", "→,ω2=μvbc/LBC,ω3=μvcf/LCF,ω4=μvde/LDE、ω5=μvPvf/LFG,方向如图示。S3、S4为杆3、4上的特殊点。", "μvPvf", "也可以上述特殊比例尺μv作△Pvef∽△GEF及△bcd∽△BCD,再将△Pvef及△bcd分别绕矢量图中Pv及b点转动,", "并使△Pvef及△bcd的e、f、c、d分别落在直线e、f、c、d上,求得结果仍相同", "→ + at", "→= aG", "→ + at", "→", "→ +  an", "aS3=aB  +  an", "C2B2+an", "C2B2+at", "FG+an", "FG+at", "(c)", "S3F3", "S3C3", "S3C3", "S3F3", "方向  B→A     ∥SCB     ⊥SCB    √     ∥SFG", "ω2", "ω2", "ω2", "5LFG+ω2", "2LCB+ω3LSC", "?ε2LCB+ε3LSC", "?ε5LFG+ε3LSF", "0", "1LAB", "4LSF", "大小", "→ + at", "→", "→  +  at", "→", "→=aB", "→  +  an", "→ +  an", "DB+an", "DB+at", "= aG", "EG+an", "EG+at", "aS4", "(d)", "S4D4", "S4D4", "SE", "SE", "方向  B→A     ∥SDB     ⊥SDB    √     ∥SEG", "ω2", "ω2", "ω2", "5LEG+ω2", "2LDB+ω2", "?ε2LDB+ε4LSD", "?ε5LEG+ε4LSE", "0", "加", "1LAB", "4LSD", "4LSE", "大小", "速", "由式(c)及加速度矢量图(比例尺μa=ω2", "1μlAB/Pab),分别从加速度极点Pa及aB矢端点b′,作直线Pan′SE=(ω2", "5LEG+", "度", "、角", "ω2", "4LSE)/μa且平行于SEG,Pan′SF=(ω2", "5LFG+ω2", "4LSF)/μa且平行于SFG;b′n′SC=(ω2", "2LBC+ω2", "3LSC)/μa且平行于S3CB,b′n′SD", "加", "→μa=aS3,同理", "速", "=(ω2", "2LDB+ω2", "4LSD)/μa且平行于S4DB;再过n′SF、n′SC作Pan′SF、b′n′SC的垂线,得两垂线的交点S′3,则PaS′3", "度", "→。过n′CB、n′DB、n′FG、n′EG依次作b′n′CB、b′n′DB、Pan′FG和Pan′EG的垂线c、d、f和e,则aC、aD、aF和aE的", "可得aS4=μaPaS′4", "矢端应在c、d、f线上,以比例尺μa作△Pae′f′∽△GEF、△b′d′c′∽△BDC,用试凑法使△Pae′f′、△b′d′c′分别绕Pa、b′转", "→、aD=μaPad′", "→、aE=μaPae′", "→、aF=μa", "动,使e′、f′分别落在e、f直线上,d′、c′分别落在d、c直线上,便可求得aC=μaPac′", "→,ε2=μan′DBd′", "→/LDB、ε3=μan′CBc′", "→/LCB、ε4=μan′DBd′", "→/LDB、ε5=μan′FGf′", "→/LFG,方向如图示。亦可仿速度分析,先以", "Paf′", "△Pae′f′及△b′c′d′绕Pa、b′转动,求出e′、f′、c′、d′,再求S′3、S′4"]}]
+}

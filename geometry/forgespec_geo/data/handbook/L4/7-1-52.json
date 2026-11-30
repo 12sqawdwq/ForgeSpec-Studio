@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-52「2.3.3 曲轴的静强度校核」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-52 \"2.3.3 曲轴的静强度校核\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 425 页表 7-1-52，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 425, table 7-1-52, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-52",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "2.3.3 曲轴的静强度校核",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   425
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "2.3 曲轴的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 425, "tables": [
+   {"header_rows": 6, "rows": [
+     [["截面编号"], ["绕x轴转矩", "T", "x"], ["绕y轴转矩", "T", "y"], ["绕x轴", "(yz平面内)弯矩", "M", "x"], ["绕y轴", "(zx平面内)弯矩", "M", "y"], ["绕z轴", "(xy平面内)弯矩", "M", "z"], ["轴向力F", "a", "/N"]],
+     [["I"], ["T"], ["0"], ["0"], ["Ml-Rlj"], ["ml+rlj"], ["0"]],
+     [["II"], ["T+SR"], ["0"], ["0"], ["-Mr-Rrj′"], ["-mr+rrj′"], ["0"]],
+     [["III"], ["T+RlR"], ["0"], ["0"], ["Ml-Rla"], ["arl-(a-e)Q+ml"], ["0"]],
+     [["IV"], ["0"], ["Ml-Rle"], ["T+Rly"], [], ["rle+ml"], ["rl"]],
+     [["V"], ["0"], ["-Mr-Rre′"], ["T+SR-Rry"], [], ["rre′-mr"], ["rr"]]],
+    "normalized": {"columns": ["截面编号 / I / II / III / IV / V", "绕x轴转矩 T x / T / T+SR / T+RlR / 0", "绕y轴转矩 T y / 0 / Ml-Rle / -Mr-Rre′", "绕x轴 (yz平面内)弯矩 M x / 0 / T+Rly / T+SR-Rry", "绕y轴 (zx平面内)弯矩 M y / Ml-Rlj / -Mr-Rrj′ / Ml-Rla / T+Rly", "绕z轴 (xy平面内)弯矩 M z / ml+rlj / -mr+rrj′ / arl-(a-e)Q+ml / rle+ml / rre′-mr", "轴向力F a /N / 0 / rl / rr"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

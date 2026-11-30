@@ -1,0 +1,46 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-13-4「麦芽翻拌机少齿差减速器技术特性」的原样数据（第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-13-4 \"麦芽翻拌机少齿差减速器技术特性\" as printed (第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 829 页表 1-13-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 829, table 1-13-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-13-4",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "麦芽翻拌机少齿差减速器技术特性",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   829
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第13章  机械设计的巧（新）例与错例",
+  "section": "2.4 麦芽翻拌机少齿差减速器工艺差、结构笨重"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 829, "tables": [
+   {"header_rows": 1, "rows": [
+     [["名称"], ["数值"], ["名称"], ["数值"]],
+     [["传动比i"], ["702.25"], ["外齿轮齿数z", "1"], ["53"]],
+     [["传动功率P"], ["1.1kW"], ["外齿轮齿数z", "3"], ["51"]],
+     [["输入轴转速n"], ["1100r/min"], ["内齿轮齿数z", "2"], ["55"]],
+     [["模数m"], ["2.5"], ["内齿轮齿数z", "4"], ["53"]]],
+    "normalized": {"columns": ["名称", "数值", "名称", "数值"],
+     "rows": [
+      ["传动比i", "702.25", "外齿轮齿数z", "53"],
+      ["传动比i", "702.25", "1", "53"],
+      ["传动功率P", "1.1kW", "外齿轮齿数z", "51"],
+      ["传动功率P", "1.1kW", "3", "51"],
+      ["输入轴转速n", "1100r/min", "内齿轮齿数z", "55"],
+      ["输入轴转速n", "1100r/min", "2", "55"],
+      ["模数m", "2.5", "内齿轮齿数z", "53"],
+      ["模数m", "2.5", "4", "53"]],
+     "unaligned": [
+      ]}}]}]
+}

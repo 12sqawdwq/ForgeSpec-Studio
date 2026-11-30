@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-10「变截面长度系数μ2值」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-10 \"变截面长度系数μ2值\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1218 页表 20-4-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1218, table 20-4-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-10",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "变截面长度系数μ2值",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1218
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": "3.4 结构件的计算长度"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1218, "tables": [
+   {"header_rows": 1, "rows": [
+     [["变截面形式"], ["I /I", "min max"], ["μ", "2"], ["变截面形式"], ["I /I", "min max"], ["μ", "2"]],
+     [[], ["0.1", "0.2", "0.4", "0.6", "0.8"], ["1.45", "1.35", "1.21", "1.13", "1.06"], [], ["0.1", "0.2", "0.4", "0.6", "0.8"], ["1.66", "1.45", "1.24", "1.13", "1.05"]]],
+    "normalized": {"columns": ["变截面形式", "I /I min max", "μ 2", "变截面形式", "I /I min max", "μ 2"],
+     "rows": [
+      [null, "0.1", "1.45", null, "0.1", "1.66"],
+      [null, "0.2", "1.35", null, "0.2", "1.45"],
+      [null, "0.4", "1.21", null, "0.4", "1.24"],
+      [null, "0.6", "1.13", null, "0.6", "1.13"],
+      [null, "0.8", "1.06", null, "0.8", "1.05"]],
+     "unaligned": [
+      ]}}]}]
+}

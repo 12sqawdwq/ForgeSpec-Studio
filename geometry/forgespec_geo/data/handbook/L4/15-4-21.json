@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-21「直廓环面蜗杆修型计算」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-21 \"直廓环面蜗杆修型计算\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1337 页表 15-4-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1337, table 15-4-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-21",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "直廓环面蜗杆修型计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1337
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "3.4 环面蜗杆传动的修型和修缘计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1337, "tables": [
+   {"header_rows": 8, "rows": [
+     [["项 目"], ["计 算 公 式 及 说 明"]],
+     [["传动比增量系数K", "i"], ["Δcos(0.42φ +α)", "K = f w", "i 0.5d [sin(0.42φ +α)-sinφ -1.42φ cos(0.42φ +α)]+Δcosα", "2 w 0 w w f", "式中 1.42φ 以弧度计", "w"]],
+     [["分齿挂轮速比i", "0"], ["i = i =z′ 2;z′ ———假想蜗轮齿数", "0 1-K z 2", "i 1"]],
+     [["中心距增量Δ", "a"], ["Kd cosα", "Δ = i 2", "a 2[cos(a+0.42φ )-Kcosα]", "w i"]],
+     [["修型成形圆直径d", "b0"], ["d =d +2Δ sinα", "b0 b a"]],
+     [["修型方程Δ", "y"], ["Δ d", "Δ y={ cosa α[sinα-sin(a+ψ)]+K iψ ( Δ a+ 22 )} -", "Δ d", "{ a [sinα-sin(α+0.42φ )]+0.42φ K ( Δ + 2 )}", "cosα w w i a 2", "式中 Kψ 和0.42φ K 以弧度计,-φ ≤ψ≤+φ", "i w i w w"]],
+     [["蜗杆修缘时中心距再增加值Δ′", "a"], ["Δ cos(ψ +ψ )", "Δ′ = fr r 0", "a sinψ", "r"]],
+     [["蜗杆修缘时的轴向偏移值Δ", "x"], ["Δ sin(ψ +ψ )", "Δ = fr r 0", "x sinψ", "r"]]],
+    "normalized": {"columns": ["项 目 / 传动比增量系数K i / 分齿挂轮速比i 0 / 中心距增量Δ a / 修型成形圆直径d b0 / 修型方程Δ y / 蜗杆修缘时中心距再增加值Δ′ a / 蜗杆修缘时的轴向偏移值Δ x", "计 算 公 式 及 说 明 / Δcos(0.42φ +α) K = f w i 0.5d [sin(0.42φ +α)-sinφ -1.42φ cos(0.42φ +α)]+Δcosα 2 w 0 w w f 式中 1.42φ 以弧度计 w / i = i =z′ 2;z′ ———假想蜗轮齿数 0 1-K z 2 i 1 / Kd cosα Δ = i 2 a 2[cos(a+0.42φ )-Kcosα] w i / d =d +2Δ sinα b0 b a / Δ d Δ y={ cosa α[sinα-sin(a+ψ)]+K iψ ( Δ a+ 22 )} - Δ d { a [sinα-sin(α+0.42φ )]+0.42φ K ( Δ + 2 )} cosα w w i a 2 式中 Kψ 和0.42φ K 以弧度计,-φ ≤ψ≤+φ i w i w w / Δ cos(ψ +ψ ) Δ′ = fr r 0 a sinψ r / Δ sin(ψ +ψ ) Δ = fr r 0 x sinψ r"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

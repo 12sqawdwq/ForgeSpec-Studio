@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-24「齿轮联轴器类型」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-24 \"齿轮联轴器类型\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1441 页表 15-5-24，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1441, table 15-5-24, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-24",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "齿轮联轴器类型",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1441
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": ") +cos"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1441, "tables": [
+   {"header_rows": 3, "rows": [
+     [["名 称"], ["简 图"], ["特 点"]],
+     [["单联齿轮联轴器"], [], ["内齿套固定不动,浮动齿轮只能偏转一", "个角度,因而会引起载荷沿齿宽方向分布", "不均匀,为改善这种状况,需有较大的轴向", "尺寸,推荐L/b>4", "为了减小轴向尺寸常用于无多余约束浮", "动机构中"]],
+     [["双联齿轮联轴器"], [], ["内齿套浮动,因此浮动齿轮可以平行位", "移,保证了啮合齿轮的载荷沿齿宽均匀分", "布。 如果太阳轮直径较大,可以制成如图b", "所示的结构,这样既可减小轴向尺寸,又可", "减小浮动件的质量"]]],
+    "normalized": {"columns": ["名 称 / 单联齿轮联轴器 / 双联齿轮联轴器", "简 图 / 单联齿轮联轴器", "特 点 / 内齿套固定不动,浮动齿轮只能偏转一 个角度,因而会引起载荷沿齿宽方向分布 不均匀,为改善这种状况,需有较大的轴向 尺寸,推荐L/b>4 为了减小轴向尺寸常用于无多余约束浮 动机构中 / 内齿套浮动,因此浮动齿轮可以平行位 移,保证了啮合齿轮的载荷沿齿宽均匀分 布。 如果太阳轮直径较大,可以制成如图b 所示的结构,这样既可减小轴向尺寸,又可 减小浮动件的质量"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

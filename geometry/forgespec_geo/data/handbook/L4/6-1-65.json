@@ -1,0 +1,59 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-65「螺栓KσSa系数」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-65 \"螺栓KσSa系数\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 91 页表 6-1-65，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 91, table 6-1-65, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-65",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "螺栓KσSa系数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   91
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "3.4 单个螺栓连接的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 91, "tables": [
+   {"header_rows": 0, "rows": [
+     [["尺寸因数ε"], ["螺栓直径", "d/mm"], ["<12"], ["16"], ["20"], ["24"], ["30"], ["36"], ["42"], ["48"], ["56"], ["64"]],
+     [[], ["ε"], ["1"], ["0.87"], ["0.80"], ["0.74"], ["0.65"], ["0.64"], ["0.60"], ["0.57"], ["0.54"], ["0.53"]],
+     [["螺纹制造工艺因数K", "t"], ["切制螺纹K =1,搓制螺纹K =1.25", "t t"], [], [], [], [], [], [], [], [], [], []],
+     [["受力不均匀因数K", "u"], ["受压螺母K =1,受拉螺母K =1.5~1.6", "u u"], [], [], [], [], [], [], [], [], [], []],
+     [["试件的疲劳极限σ", "-1t"], ["见表6-1-61"], [], [], [], [], [], [], [], [], [], []],
+     [["缺口应力集中因数K", "σ"], ["螺栓材料σ /MPa", "B"], [], [], ["400"], [], ["600"], [], ["800"], [], ["1000"], []],
+     [[], ["K", "σ"], [], [], ["3"], [], ["3.9"], [], ["4.8"], [], ["5.2"], []],
+     [["安全因数S", "a"], ["安装螺栓情况"], [], [], ["控制预紧力"], [], [], [], ["不控制预紧力"], [], [], []],
+     [[], ["S", "a"], [], [], ["1.5~2.5"], [], [], [], ["2.5~5"], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["尺寸因数ε", "螺栓直径", "<12", "16", "20", "24", "30", "36", "42", "48", "56", "64"],
+      ["尺寸因数ε", "d/mm", "<12", "16", "20", "24", "30", "36", "42", "48", "56", "64"],
+      [null, "ε", "1", "0.87", "0.80", "0.74", "0.65", "0.64", "0.60", "0.57", "0.54", "0.53"],
+      ["螺纹制造工艺因数K", "切制螺纹K =1,搓制螺纹K =1.25", null, null, null, null, null, null, null, null, null, null],
+      ["t", "t t", null, null, null, null, null, null, null, null, null, null],
+      ["受力不均匀因数K", "受压螺母K =1,受拉螺母K =1.5~1.6", null, null, null, null, null, null, null, null, null, null],
+      ["u", "u u", null, null, null, null, null, null, null, null, null, null],
+      ["试件的疲劳极限σ", "见表6-1-61", null, null, null, null, null, null, null, null, null, null],
+      ["-1t", "见表6-1-61", null, null, null, null, null, null, null, null, null, null],
+      ["缺口应力集中因数K", "螺栓材料σ /MPa", null, null, "400", null, "600", null, "800", null, "1000", null],
+      ["σ", "B", null, null, "400", null, "600", null, "800", null, "1000", null],
+      [null, "K", null, null, "3", null, "3.9", null, "4.8", null, "5.2", null],
+      [null, "σ", null, null, "3", null, "3.9", null, "4.8", null, "5.2", null],
+      ["安全因数S", "安装螺栓情况", null, null, "控制预紧力", null, null, null, "不控制预紧力", null, null, null],
+      ["a", "安装螺栓情况", null, null, "控制预紧力", null, null, null, "不控制预紧力", null, null, null],
+      [null, "S", null, null, "1.5~2.5", null, null, null, "2.5~5", null, null, null],
+      [null, "a", null, null, "1.5~2.5", null, null, null, "2.5~5", null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

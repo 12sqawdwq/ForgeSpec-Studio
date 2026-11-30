@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-66「锥齿轮结构尺寸」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-66 \"锥齿轮结构尺寸\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1275 页表 15-3-66，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1275, table 15-3-66, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-66",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "锥齿轮结构尺寸",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1275
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "8.2 锥齿轮轮体结构"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1275, "text": ["锥齿轮结构尺寸", "结    构    图", "结  构  尺  寸", "当小端齿根圆角离键槽顶部的距离δ <", "1.6m(m为大端模数)时(图b),齿轮与轴作", "成整体(图a)", "D1=1.6D;L=(1~1.2)D", "δ=(3~4)m,但不小于10mm", "c=(0.1~0.17)R,D0、d0按结构确定", "D1=1.6D(铸钢)", "D1=1.8D(铸铁)", "L=(1~1.2)D", "δ=(3~4)m,但不小于10mm", "c=(0.1~0.17)R,但不小于10mm", "S=0.8c,但不小于10mm", "D0、d0按结构确定", "9", "设计方法与产品开发设计", "9.1 设计方法简述", "1)随着机械产品向重载、高速、可靠、高效、低噪声和小型化方向发展,要求齿轮具有高强度、长寿命、", "低噪声、小体积等高传动品质。此非传统的经验方法(类比方法)所能达到的,需要用现代设计法。它是运用", "创造性思维和现代设计技术(优化设计,载荷谱信息反馈,有限元法,仿真法,失效诊断,可靠性设计,计算", "机辅助设计......),采用行之有效的新材料、新齿形、新工艺,进行设计和计算。"]}]
+}

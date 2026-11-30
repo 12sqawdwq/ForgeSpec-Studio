@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-8-20「管壁厚与焊接坡口」的原样数据（第1篇   一般设计资料 / 第8章  装配工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-8-20 \"管壁厚与焊接坡口\" as printed (第1篇   一般设计资料 / 第8章  装配工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 717 页表 1-8-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 717, table 1-8-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-8-20",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "管壁厚与焊接坡口",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   717
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第8章  装配工艺性",
+  "section": "配管通用技术条件(摘自JB/T5000.11—2007)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 717, "text": ["图 示", "管壁厚t", "焊缝符号", "用药皮焊条焊接的坡口形状", "用气体保护焊焊接的坡口形状", "≤2.0", ">2.0~20", ">20", "14)支座等部件点焊定位时,点焊长度L1为6~10mm,点焊距离L为100mm,见图1-8-12。管子点焊定位", "时可沿圆周均匀点焊3~4点。", "图1-8-12 点焊定位", "15)管道应设放气阀,充液体的管道内气体应排尽,泵和管道末端各装一块压力表(刻度极限值应大于试", "验压力的1.5倍)。", "16)严禁用管道(特别是装有易燃介质的管道)作为地线。"]}]
+}

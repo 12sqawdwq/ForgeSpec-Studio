@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-28「轴截面系数计算公式」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-28 \"轴截面系数计算公式\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 404 页表 7-1-28，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 404, table 7-1-28, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-28",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轴截面系数计算公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   404
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.5 轴的强度计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 404, "text": ["截面系数计算公式", "截 面", "截 面", "Zp", "Zp", "Z", "Z", "32-bt(d-t)2", "16-bt(d-t)2", "Z=πd3", "Zp=πd3", "Z=πd3", "Zp=πd3", "16=2Z", "32", "d", "d", "Z=πd3", "32(1-α4)", "Z=πd3", "Zp=πd3", "Zp=πd3", "d0", "d0", "16(1-α4)=2Z", "1-1.54", "1-", "(", ")", "(", ")", "32", "16", "d", "d", "α=d1/d", "Zp=", "Z=", "32-bt(d-t)2", "16-bt(d-t)2", "πd4+bz(D-d)(D+d)2", "Z=πd3", "Zp=πd3", "πd4+bz(D-d)(D+d)2", "2d", "2d", "32D", "16D", "(z———花键齿数)", "=2Z", "注:公式中各几何尺寸均以cm计。"]}]
+}

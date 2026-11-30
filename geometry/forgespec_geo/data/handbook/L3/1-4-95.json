@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-4-95「低合金钢焊前预热温度」的原样数据（第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-4-95 \"低合金钢焊前预热温度\" as printed (第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 451 页表 1-4-95，手册注明依据 JB/T 5000.3。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 451, table 1-4-95, citing JB/T 5000.3. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-4-95",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "低合金钢焊前预热温度",
+ "standards": [
+  "JB/T 5000.3"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   451
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第4章  焊接和铆接设计工艺性",
+  "section": "焊接件通用技术条件(摘自JB/T5000.3—2007)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 451, "tables": [
+   {"header_rows": 9, "rows": [
+     [["钢 号"], ["厚度/mm"], ["焊前预热/°C"], ["钢 号"], ["厚度/mm"], ["焊前预热/°C"]],
+     [["09Mn2(Q295)"], [], ["不预热"], ["15MnTi(Q390)"], [">32"], ["≥100"]],
+     [["09Mn2Si"], [], ["不预热"], ["14MnMoNb"], [">32"], ["≥100"]],
+     [["09MnV(Q295)"], [], ["不预热"], ["15MnVN(Q420)"], ["≤32"], []],
+     [["12Mn(Q295)"], [], ["不预热"], ["14MnVTiRE(Q420)"], [">32"], ["≥100"]],
+     [["16Mn(Q345)"], [">40"], ["≥100"], ["18MnMoNb"], [], ["≥150"]],
+     [["16MnRE(Q345)"], [">40"], ["≥100"], ["14MnMoV"], [], ["≥150"]],
+     [["14MnNb(Q345)"], [">40"], ["≥100"], ["14MnMoVB"], [], ["≥150"]],
+     [["15MnV(Q390)"], ["≤32"], ["不预热"], [], [], []]],
+    "normalized": {"columns": ["钢 号 / 09Mn2(Q295) / 09Mn2Si / 09MnV(Q295) / 12Mn(Q295) / 16Mn(Q345) / 16MnRE(Q345) / 14MnNb(Q345) / 15MnV(Q390)", "厚度/mm / 09Mn2(Q295) / 09Mn2Si / 09MnV(Q295) / 12Mn(Q295) / >40 / ≤32", "焊前预热/°C / 不预热 / ≥100", "钢 号 / 15MnTi(Q390) / 14MnMoNb / 15MnVN(Q420) / 14MnVTiRE(Q420) / 18MnMoNb / 14MnMoV / 14MnMoVB", "厚度/mm / >32 / ≤32 / 18MnMoNb / 14MnMoV / 14MnMoVB", "焊前预热/°C / ≥100 / ≤32 / ≥150"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

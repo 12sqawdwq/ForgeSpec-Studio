@@ -1,0 +1,47 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-7-2「销齿传动强度计算」的原样数据（第15篇  齿轮传动 / 第7章  销齿传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-7-2 \"销齿传动强度计算\" as printed (第15篇  齿轮传动 / 第7章  销齿传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1523–1524 页表 15-7-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1523–1524, table 15-7-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-7-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "销齿传动强度计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1523,
+   1524
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第7章  销齿传动",
+  "section": "销齿传动的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1523, "tables": [
+   {"header_rows": 2, "rows": [
+     [["项 目"], ["计算公式"], ["说 明"]],
+     [["接触强度"], ["设计公式", "d ≥310 × F t (mm)", "p σ φ", "Hp", "3 T(d /p)", "或d ≥843× 2 p (mm)", "p iz φσ", "1 Hp", "验算公式", "σ =310 · F t ≤σ (MPa)", "H d φ Hp", "p"], ["d ———销轮销齿直径,mm", "p", "F———额定负荷下圆周力,N", "t", "σ ———许用接触应力,MPa(见表15-7-3)", "Hp", "φ———齿轮齿宽系数(见表15-7-1)", "T ———额定负荷下销轮转矩,N·m", "2", "p———齿距,mm(见表15-7-1)", "i———传动比", "z ———齿轮齿数", "1", "σ ———计算接触应力,MPa", "H"]]],
+    "normalized": {"columns": ["项 目 / 接触强度", "计算公式 / 设计公式 d ≥310 × F t (mm) p σ φ Hp 3 T(d /p) 或d ≥843× 2 p (mm) p iz φσ 1 Hp 验算公式 σ =310 · F t ≤σ (MPa) H d φ Hp p", "说 明 / d ———销轮销齿直径,mm p F———额定负荷下圆周力,N t σ ———许用接触应力,MPa(见表15-7-3) Hp φ———齿轮齿宽系数(见表15-7-1) T ———额定负荷下销轮转矩,N·m 2 p———齿距,mm(见表15-7-1) i———传动比 z ———齿轮齿数 1 σ ———计算接触应力,MPa H"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 1524, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["计算公式"], ["说 明"]],
+     [["弯曲强度"], ["齿轮轮齿验算公式", "16F", "σ = c≤σ (MPa)", "F1 b·p F1p", "销轮销齿验算公式", "σ F2=2 d.5 3F t(L- 2b ) ≤σ F2p(MPa)", "p"], ["σ ———齿轮轮齿计算弯曲应力,MPa", "F1", "σ ———销齿计算弯曲应力,MPa", "F2", "b———齿轮齿宽,mm(见表15-7-1)", "σ ———齿轮轮齿许用弯曲应力,MPa(见表15-7-3)", "F1p", "σ ———销齿许用应力,MPa(见表15-7-4)", "F2p", "L———销齿计算长度,mm(见表15-7-1)", "δ———销轮夹板厚度,mm(见表15-7-1)", "σ ———许用挤压应力,对钢Q235σ =98~118MPa", "prp prp", "σ ———计算挤压应力,MPa", "pr"]],
+     [["夹板挤压强度"], ["验算公式", "F", "σ = t ≤σ (MPa)", "pr 2d ·δ prp", "p"], []]],
+    "normalized": {"columns": ["项 目 / 弯曲强度 / 夹板挤压强度", "计算公式 / 齿轮轮齿验算公式 16F σ = c≤σ (MPa) F1 b·p F1p 销轮销齿验算公式 σ F2=2 d.5 3F t(L- 2b ) ≤σ F2p(MPa) p / 验算公式 F σ = t ≤σ (MPa) pr 2d ·δ prp p", "说 明 / σ ———齿轮轮齿计算弯曲应力,MPa F1 σ ———销齿计算弯曲应力,MPa F2 b———齿轮齿宽,mm(见表15-7-1) σ ———齿轮轮齿许用弯曲应力,MPa(见表15-7-3) F1p σ ———销齿许用应力,MPa(见表15-7-4) F2p L———销齿计算长度,mm(见表15-7-1) δ———销轮夹板厚度,mm(见表15-7-1) σ ———许用挤压应力,对钢Q235σ =98~118MPa prp prp σ ———计算挤压应力,MPa pr"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

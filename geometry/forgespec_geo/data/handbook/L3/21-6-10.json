@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-6-10「活塞结构型式」的原样数据（第21篇  液压传动 / 第6章  液压缸）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-6-10 \"活塞结构型式\" as printed (第21篇  液压传动 / 第6章  液压缸). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 320 页表 21-6-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 320, table 21-6-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-6-10",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "活塞结构型式",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   320
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第6章  液压缸",
+  "section": "5.2 活塞"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 320, "text": ["活塞结构型式", "整体活塞", "组合活塞", "无活塞(整套密封", "适用于2.5MPa以下液压油密", "件代替活塞)", "封,结构简单,更换容易", "注:1—活塞;2—密封装置;3—导向套;4—活塞杆。", "(2)活塞与活塞杆连接型式", "活塞与活塞杆连接有多种型式,所有型式均需有锁紧措施,以防止工作时由于往复运动而松开。同时在活塞", "与活塞杆之间需设置静密封。"]}]
+}

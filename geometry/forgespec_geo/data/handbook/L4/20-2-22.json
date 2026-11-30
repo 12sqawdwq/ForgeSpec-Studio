@@ -1,0 +1,54 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-2-22「铆焊许用应力折减系数」的原样数据（第20篇  机架设计 / 第2章  机架设计的一般规定）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-2-22 \"铆焊许用应力折减系数\" as printed (第20篇  机架设计 / 第2章  机架设计的一般规定). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1162 页表 20-2-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1162, table 20-2-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-2-22",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "铆焊许用应力折减系数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1162
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第2章  机架设计的一般规定",
+  "section": "3.3 铆焊连接基本许用应力"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1162, "tables": [
+   {"header_rows": 5, "rows": [
+     [["表20-2-22"], ["铆焊连接许用应力折减系数K 值", "r"], [], [], [], [], [], []],
+     [["铆 接"], ["变 号 应 力", "Q195、Q215、Q235、Q255"], [], [], ["Q275"], [], [], ["同 号 应 力"]],
+     [[], ["按式(20-2-22)"], [], [], ["按式(20-2-23)"], [], [], ["—"]],
+     [[], ["对 接 焊"], [], [], ["填 角 焊"], [], [], []],
+     [["焊 接"], ["变号应力"], [], ["同号应力"], ["变号应力"], [], [], ["同号应力"]],
+     [[], ["按式(20-2-22)"], [], ["1"], ["按式(20-2-23)"], [], [], ["0.85"]],
+     [[], [], [], ["1", "K =", "r N", "1-0.3 min"], [], [], [], ["(20-2-22)"]],
+     [[], [], [], ["N", "max", "1", "K =", "r N", "1.2-0.8 min", "N", "max"], [], [], [], ["(20-2-23)"]]],
+    "normalized": {"columns": ["表20-2-22 / 铆 接 / 焊 接", "铆焊连接许用应力折减系数K 值 r / 变 号 应 力 Q195、Q215、Q235、Q255 / 按式(20-2-22) / 对 接 焊 / 变号应力", "铆焊连接许用应力折减系数K 值 r / 变 号 应 力 Q195、Q215、Q235、Q255 / 按式(20-2-22) / 对 接 焊", "铆焊连接许用应力折减系数K 值 r / 变 号 应 力 Q195、Q215、Q235、Q255 / 按式(20-2-22) / 对 接 焊 / 同号应力", "铆焊连接许用应力折减系数K 值 r / Q275 / 按式(20-2-23) / 填 角 焊 / 变号应力", "铆焊连接许用应力折减系数K 值 r / Q275 / 按式(20-2-23) / 填 角 焊", "铆焊连接许用应力折减系数K 值 r / Q275 / 按式(20-2-23) / 填 角 焊", "铆焊连接许用应力折减系数K 值 r / 同 号 应 力 / — / 填 角 焊 / 同号应力"],
+     "rows": [
+      [null, "按式(20-2-22)", null, "1", "按式(20-2-23)", null, null, "0.85"],
+      [null, null, null, "1", null, null, null, "(20-2-22)"],
+      [null, null, null, "K =", null, null, null, "(20-2-22)"],
+      [null, null, null, "r N", null, null, null, "(20-2-22)"],
+      [null, null, null, "1-0.3 min", null, null, null, "(20-2-22)"],
+      [null, null, null, "N", null, null, null, "(20-2-23)"],
+      [null, null, null, "max", null, null, null, "(20-2-23)"],
+      [null, null, null, "1", null, null, null, "(20-2-23)"],
+      [null, null, null, "K =", null, null, null, "(20-2-23)"],
+      [null, null, null, "r N", null, null, null, "(20-2-23)"],
+      [null, null, null, "1.2-0.8 min", null, null, null, "(20-2-23)"],
+      [null, null, null, "N", null, null, null, "(20-2-23)"],
+      [null, null, null, "max", null, null, null, "(20-2-23)"]],
+     "unaligned": [
+      ]}}]}]
+}

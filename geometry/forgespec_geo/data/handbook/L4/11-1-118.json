@@ -1,0 +1,48 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-118「油雾量载荷系数K」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-118 \"油雾量载荷系数K\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 152 页表 11-1-118，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 152, table 11-1-118, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-118",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "油雾量载荷系数K",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   152
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "6.2 油雾润滑系统的设计和计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 152, "tables": [
+   {"header_rows": 1, "rows": [
+     [["轴承类型"], [], ["球轴承"], ["螺旋滚", "子轴承"], ["滚针轴承"], ["短圆柱滚", "子轴承"], ["调心滚", "子轴承"], ["圆锥滚", "子轴承"], ["径向滑", "动轴承"]],
+     [["未加预加负荷"], [], ["1"], ["3"], ["1"], ["1"], ["2"], ["1"], []],
+     [["已加预加负荷"], [], ["2"], ["3"], ["3"], ["3"], ["2"], ["3"], []],
+     [["F", "bd", "/MPa"], ["<0.7"], [], [], [], [], [], [], ["1"]],
+     [[], ["0.7~1.5"], [], [], [], [], [], [], ["2"]],
+     [[], ["1.5~3.0"], [], [], [], [], [], [], ["4"]],
+     [[], ["3.0~3.5"], [], [], [], [], [], [], ["8"]]],
+    "normalized": {"columns": ["轴承类型", "", "球轴承", "螺旋滚 子轴承", "滚针轴承", "短圆柱滚 子轴承", "调心滚 子轴承", "圆锥滚 子轴承", "径向滑 动轴承"],
+     "rows": [
+      ["未加预加负荷", null, "1", "3", "1", "1", "2", "1", null],
+      ["已加预加负荷", null, "2", "3", "3", "3", "2", "3", null],
+      ["F", "<0.7", null, null, null, null, null, null, "1"],
+      ["bd", "<0.7", null, null, null, null, null, null, "1"],
+      ["/MPa", "<0.7", null, null, null, null, null, null, "1"],
+      [null, "0.7~1.5", null, null, null, null, null, null, "2"],
+      [null, "1.5~3.0", null, null, null, null, null, null, "4"],
+      [null, "3.0~3.5", null, null, null, null, null, null, "8"]],
+     "unaligned": [
+      ]}}]}]
+}

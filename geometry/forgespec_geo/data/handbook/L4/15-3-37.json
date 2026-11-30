@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-37「锥齿轮弯曲强度校核公式」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-37 \"锥齿轮弯曲强度校核公式\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1250 页表 15-3-37，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1250, table 15-3-37, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-37",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "锥齿轮弯曲强度校核公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1250
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "6.3 弯曲强度校核计算(摘自GB/T10062.3—2003)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1250, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["计 算 公 式"]],
+     [["计算齿根应力"], ["K K K K F", "σ F= A V F mβ Fα tmY FaY SaY Y βY (N/mm2)", "b ε K", "eF nm"]],
+     [["许用齿根应力"], ["σ Y", "σ = Flim STY Y Y (N/mm2)", "FP S δrelT RrelT X", "Fmin"]],
+     [["强度条件"], ["σ ≤σ", "F FP"]]],
+    "normalized": {"columns": ["项 目 / 计算齿根应力 / 许用齿根应力 / 强度条件", "计 算 公 式 / K K K K F σ F= A V F mβ Fα tmY FaY SaY Y βY (N/mm2) b ε K eF nm / σ Y σ = Flim STY Y Y (N/mm2) FP S δrelT RrelT X Fmin / σ ≤σ F FP"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

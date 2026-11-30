@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-122「偶合器发热与散热计算」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-122 \"偶合器发热与散热计算\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 611 页表 7-2-122，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 611, table 7-2-122, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-122",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "偶合器发热与散热计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   611
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "4.14 发热与散热计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 611, "tables": [
+   {"header_rows": 8, "rows": [
+     [["偶合器型式"], ["牵引型,限矩型"], ["调 速 型"], []],
+     [["负荷型式"], ["长期运转于额", "定工况"], ["负荷功率P 随转速n 的变化关系", "2 2"], []],
+     [[], [], ["P ∝n3(或P ∝i3)", "2 2 2"], ["P ∝n (或P ∝i)", "2 2 2"]],
+     [["负荷实例"], ["运输机,破碎机"], ["离心泵、离心鼓风机"], ["往复机、提升机"]],
+     [["滑差损失值和计", "算公式"], ["P =S∗P", "S e"], ["P =(i2-i3)P", "S e"], ["P =(1-i)P", "S e"]],
+     [["P 随 i 的变化", "S", "规律"], [], [], []],
+     [["最 大 滑 差 损", "失P", "Smax"], [], ["P =0.148P", "Smax e"], ["P =P", "Smax e"]],
+     [["与 P 对应的", "Smax", "偶合器转速比"], [], ["i=0.666"], ["i=0"]]],
+    "normalized": {"columns": ["偶合器型式 / 负荷型式 / 负荷实例 / 滑差损失值和计 算公式 / P 随 i 的变化 S 规律 / 最 大 滑 差 损 失P Smax / 与 P 对应的 Smax 偶合器转速比", "牵引型,限矩型 / 长期运转于额 定工况 / 运输机,破碎机 / P =S∗P S e / P 随 i 的变化 S 规律 / 最 大 滑 差 损 失P Smax", "调 速 型 / 负荷功率P 随转速n 的变化关系 2 2 / P ∝n3(或P ∝i3) 2 2 2 / 离心泵、离心鼓风机 / P =(i2-i3)P S e / P 随 i 的变化 S 规律 / P =0.148P Smax e / i=0.666", "调 速 型 / 负荷功率P 随转速n 的变化关系 2 2 / P ∝n (或P ∝i) 2 2 2 / 往复机、提升机 / P =(1-i)P S e / P 随 i 的变化 S 规律 / P =P Smax e / i=0"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

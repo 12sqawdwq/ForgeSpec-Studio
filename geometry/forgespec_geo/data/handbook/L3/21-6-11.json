@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-6-11「活塞与活塞杆连接型式」的原样数据（第21篇  液压传动 / 第6章  液压缸）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-6-11 \"活塞与活塞杆连接型式\" as printed (第21篇  液压传动 / 第6章  液压缸). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 320 页表 21-6-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 320, table 21-6-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-6-11",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "活塞与活塞杆连接型式",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   320
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第6章  液压缸",
+  "section": "5.2 活塞"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 320, "text": ["常用活塞与活塞杆连接型式", "两半卡环卡入卡环槽后会松脱,需套", "上卡环帽,再装上弹性挡圈。装拆方便,", "卡", "环", "低速时使用广泛。注意,不应使弹性挡", "型", "圈承受大的轴向力", "螺钉固定式不便于设计缓冲柱塞,活", "轴", "塞杆缩回撞击缸底时,螺钉易损坏,所以", "套", "型", "螺钉头不宜凸出活塞端面", "锁", "螺", "紧", "焊", "母", "螺", "接", "型", "母", "型", "型", "注:1—卡环;2—轴套;3—弹性挡圈;4—活塞杆;5—活塞;6—螺钉;7—钎焊点。", "(3)活塞密封结构", "活塞的密封型式与活塞的结构有关,可根据液压缸的不同作用和不同工作压力来选择。"]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-35「花键使用系数K1」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-35 \"花键使用系数K1\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 273 页表 6-3-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 273, table 6-3-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-35",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "花键使用系数K1",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   273
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.2 花键连接的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 273, "tables": [
+   {"header_rows": 2, "rows": [
+     [["原动机(输入端)"], ["工作机(输出端)"], [], []],
+     [[], ["均匀、平稳"], ["中等冲击"], ["严重冲击"]],
+     [["均匀、平稳"], ["1.00"], ["1.25"], ["1.75或更大"]],
+     [["轻微冲击"], ["1.25"], ["1.50"], ["2.00或更大"]],
+     [["中等冲击"], ["1.50"], ["1.75"], ["2.25或更大"]]],
+    "normalized": {"columns": ["原动机(输入端)", "工作机(输出端) / 均匀、平稳", "工作机(输出端) / 中等冲击", "工作机(输出端) / 严重冲击"],
+     "rows": [
+      ["均匀、平稳", "1.00", "1.25", "1.75或更大"],
+      ["轻微冲击", "1.25", "1.50", "2.00或更大"],
+      ["中等冲击", "1.50", "1.75", "2.25或更大"]],
+     "unaligned": [
+      ]}}]}]
+}

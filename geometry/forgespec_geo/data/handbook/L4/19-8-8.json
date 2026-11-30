@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-8-8「滚动轴承径向弹性位移计算」的原样数据（第19篇  机械振动的控制及利用 / 第8章  轴和轴系的临界转速）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-8-8 \"滚动轴承径向弹性位移计算\" as printed (第19篇  机械振动的控制及利用 / 第8章  轴和轴系的临界转速). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1096 页表 19-8-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1096, table 19-8-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-8-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "滚动轴承径向弹性位移计算",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1096
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第8章  轴和轴系的临界转速",
+  "section": "4.2 滚动轴承支承刚度"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1096, "tables": [
+   {"header_rows": 5, "rows": [
+     [["轴 承 类 型"], ["径向弹性位移δ /μm", "0"], ["轴 承 类 型"], ["径向弹性位移δ /μm", "0"]],
+     [["深沟球轴承"], ["δ =0.437 3 Q2/d", "0 δ", "3", "=1.277 ( F )2 d", "z δ"], ["角接触球轴承"], ["0.437 3 Q2", "δ =", "0 cosα d", "δ"]],
+     [["调心球轴承"], ["0.699 3 Q2", "δ =", "0 cosα d", "δ"], ["圆柱滚子轴承"], ["δ =0.0769(Q0.9/d0.8)", "0 δ", "=0.3333( F )0.9 l0.8", "iz n"]],
+     [["双列圆柱滚子轴承"], ["0.0625F0.893", "δ =", "0 d0.815"], ["内圈无挡边双列圆柱", "滚子轴承"], ["0.045F0.897", "δ =", "0 d0.8"]],
+     [["圆锥滚子轴承"], ["0.0769Q0.9", "δ =", "0 l0.8cosα", "a"], ["滚动体上的负荷"], ["5F", "Q= (N)", "izcosα"]]],
+    "normalized": {"columns": ["轴 承 类 型 / 深沟球轴承 / 调心球轴承 / 双列圆柱滚子轴承 / 圆锥滚子轴承", "径向弹性位移δ /μm 0 / δ =0.437 3 Q2/d 0 δ 3 =1.277 ( F )2 d z δ / 0.699 3 Q2 δ = 0 cosα d δ / 0.0625F0.893 δ = 0 d0.815 / 0.0769Q0.9 δ = 0 l0.8cosα a", "轴 承 类 型 / 角接触球轴承 / 圆柱滚子轴承 / 内圈无挡边双列圆柱 滚子轴承 / 滚动体上的负荷", "径向弹性位移δ /μm 0 / 0.437 3 Q2 δ = 0 cosα d δ / δ =0.0769(Q0.9/d0.8) 0 δ =0.3333( F )0.9 l0.8 iz n / 0.045F0.897 δ = 0 d0.8 / 5F Q= (N) izcosα"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

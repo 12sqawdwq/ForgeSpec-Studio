@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-4-64「盘式制动器设计计算」的原样数据（第7篇  轴及其连接 / 第4章  制动器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-4-64 \"盘式制动器设计计算\" as printed (第7篇  轴及其连接 / 第4章  制动器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 818 页表 7-4-64，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 818, table 7-4-64, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-4-64",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "盘式制动器设计计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   818
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第4章  制动器",
+  "section": "5.2 盘式制动器的设计计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 818, "tables": [
+   {"header_rows": 4, "rows": [
+     [["计算简图"], ["计算内容"], ["计算公式"], ["说 明", "T 计算制动转矩,N·mm", "R ,R 有效摩擦面的外、内半", "y n", "径, mm, R 取 1.2 ~", "y", "2.5R ,R 取结构允许", "n n", "的最小值", "n 摩擦副数目", "μ 摩擦因数,见表7-4-5", "p′ 工作油压,MPa", "d 活塞直径,mm", "R 点盘中心到制动盘旋转", "中心的距离,mm", "P 每副点盘装置的推力,N", "A′ 单缸的摩擦块面积,mm2", "A 摩擦面积总和,mm2", "p 许用压强, MPa, 见", "p", "表7-4-5", "m 分泵或液压缸个数", "S 制动安全系数, 见", "表7-4-3", "C 弹簧刚度,N/mm", "ε 退距,mm", "n 蝶形弹簧数目", "1", "W 缸内各运动部分的摩擦", "阻力,N", "d 活塞轴径,mm", "1", "W 弹簧外力,N", "1", "D 液压缸内径,mm", "R′,R′ 摩擦面的外、内半径,mm", "y n", "取R′ =(1.2~1.6)R ′,", "y n", "R ′由结构限制决定", "n"]],
+     [["圆盘式"], ["轴向推力F", "摩擦盘有效半径R", "e"], ["T", "F= (N)", "nμR", "e", "R = 2 R3 y-R3 n(mm)", "e 3 R2-R2", "y n", "当R ≤1.8R 时,可取", "y n", "R +R", "R = y n(mm)", "e 2", "4F", "m=", "p′πd2"], []],
+     [["点盘常开式"], ["总轴向推力F", "点盘装置的副数X", "摩擦块的压强p"], ["T", "F= (N)", "μR", "F", "X=", "P", "P=pA′(N)", "F", "p= ≤p (MPa)", "A p"], []],
+     [["点盘常闭式"], ["总轴向推力F", "单缸正压力F", "1", "松闸时作用在弹簧上", "的力F", "2"], ["T", "F=S (N)", "μR", "F", "F = (N)", "1 m", "F =F +W(N)", "2 1 1", "Cε", "W = +W", "1 n", "1", "4F", "D= 1+d2(mm)", "πp′ 1", "F", "p= 1≤p (MPa)", "A′ p"], []]],
+    "normalized": {"columns": ["计算简图 / 圆盘式 / 点盘常开式 / 点盘常闭式", "计算内容 / 轴向推力F 摩擦盘有效半径R e / 总轴向推力F 点盘装置的副数X 摩擦块的压强p / 总轴向推力F 单缸正压力F 1 松闸时作用在弹簧上 的力F 2", "计算公式 / T F= (N) nμR e R = 2 R3 y-R3 n(mm) e 3 R2-R2 y n 当R ≤1.8R 时,可取 y n R +R R = y n(mm) e 2 4F m= p′πd2 / T F= (N) μR F X= P P=pA′(N) F p= ≤p (MPa) A p / T F=S (N) μR F F = (N) 1 m F =F +W(N) 2 1 1 Cε W = +W 1 n 1 4F D= 1+d2(mm) πp′ 1 F p= 1≤p (MPa) A′ p", "说 明 T 计算制动转矩,N·mm R ,R 有效摩擦面的外、内半 y n 径, mm, R 取 1.2 ~ y 2.5R ,R 取结构允许 n n 的最小值 n 摩擦副数目 μ 摩擦因数,见表7-4-5 p′ 工作油压,MPa d 活塞直径,mm R 点盘中心到制动盘旋转 中心的距离,mm P 每副点盘装置的推力,N A′ 单缸的摩擦块面积,mm2 A 摩擦面积总和,mm2 p 许用压强, MPa, 见 p 表7-4-5 m 分泵或液压缸个数 S 制动安全系数, 见 表7-4-3 C 弹簧刚度,N/mm ε 退距,mm n 蝶形弹簧数目 1 W 缸内各运动部分的摩擦 阻力,N d 活塞轴径,mm 1 W 弹簧外力,N 1 D 液压缸内径,mm R′,R′ 摩擦面的外、内半径,mm y n 取R′ =(1.2~1.6)R ′, y n R ′由结构限制决定 n / T F= (N) nμR e R = 2 R3 y-R3 n(mm) e 3 R2-R2 y n 当R ≤1.8R 时,可取 y n R +R R = y n(mm) e 2 4F m= p′πd2 / T F= (N) μR F X= P P=pA′(N) F p= ≤p (MPa) A p"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

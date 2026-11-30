@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-5-7「1.4.2 结合面公差及表面粗糙度」的原样数据（第6篇  连接与紧固 / 第5章  胀紧连接和型面连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-5-7 \"1.4.2 结合面公差及表面粗糙度\" as printed (第6篇  连接与紧固 / 第5章  胀紧连接和型面连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 332 页表 6-5-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 332, table 6-5-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-5-7",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "1.4.2 结合面公差及表面粗糙度",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   332
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第5章  胀紧连接和型面连接",
+  "section": "1.4 胀紧连接套的选用(摘自GB/T28701—2012)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 332, "tables": [
+   {"header_rows": 7, "rows": [
+     [["胀套型式"], ["结合面公差"], [], [], ["结合面表面粗糙度Ra/μm"], []],
+     [[], ["胀套内径d/mm"], ["与胀套结合的轴的公差带"], ["与胀套结合的孔的公差带"], ["与胀套结合的轴"], ["与胀套结合的孔"]],
+     [["ZJ1"], ["所有直径"], ["h8"], ["H8"], ["≤1.6"], ["≤1.6"]],
+     [[], [">38"], ["h8"], ["H8"], ["≤1.6"], ["≤1.6"]],
+     [["其他型式"], ["所有直径"], ["h8"], ["H8"], ["≤3.2"], ["≤3.2"]],
+     [["ZJ3、ZJ5"], ["所有直径"], ["h8"], ["H8"], ["≤3.2"], ["≤3.2"]],
+     [["ZJ4"], ["所有直径"], ["h9或k9"], ["N9或H9"], ["≤3.2"], ["≤3.2"]]],
+    "normalized": {"columns": ["胀套型式 / ZJ1 / 其他型式 / ZJ3、ZJ5 / ZJ4", "结合面公差 / 胀套内径d/mm / 所有直径 / >38", "结合面公差 / 与胀套结合的轴的公差带 / h8 / h9或k9", "结合面公差 / 与胀套结合的孔的公差带 / H8 / N9或H9", "结合面表面粗糙度Ra/μm / 与胀套结合的轴 / ≤1.6 / ≤3.2", "结合面表面粗糙度Ra/μm / 与胀套结合的孔 / ≤1.6 / ≤3.2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

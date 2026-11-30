@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-1-31「环形缝隙流公式」的原样数据（第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-1-31 \"环形缝隙流公式\" as printed (第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 49 页表 21-1-31，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 49, table 21-1-31, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-1-31",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "环形缝隙流公式",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   49
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第1章  基础标准及液压流体力学常用公式",
+  "section": "3.7 环形缝隙流公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 49, "text": ["项目", "同心环形缝隙", "偏心环形缝隙", "最大偏心环形缝隙", "简 图", "Q=πdδ3", "Q=πdδ3", "Q=2.5πdδ3", "12μL(1+1.5ε2)Δp", "流量Q/m3·s-1", "12μLΔp", "12μLΔp", "Δp=12μLQ", "12μLQ", "Δp=4.8μLQ", "Δp=", "压力差Δp/MPa", "πdδ3(1+1.5ε2)", "πdδ3", "πdδ3", "d-d0", ";e———偏心距,m;ε———ε =e", "符号意义:d———孔直径,m;d0———轴直径,m;δ———缝隙量,m,δ =", "δ ;其余符号的意义同表", "2", "21-1-30"]}]
+}

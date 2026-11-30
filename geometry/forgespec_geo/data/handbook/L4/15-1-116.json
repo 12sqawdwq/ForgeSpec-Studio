@@ -1,0 +1,46 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-116「润滑速度粗糙度系数」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-116 \"润滑速度粗糙度系数\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1106 页表 15-1-116，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1106, table 15-1-116, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-116",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "润滑速度粗糙度系数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1106
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "] +"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1106, "tables": [
+   {"header_rows": 2, "rows": [
+     [["计算类型"], ["加工工艺及齿面粗糙度Rz", "10"], ["(Z Z Z )", "L v R N0,Nc"]],
+     [["持久强度", "(N ≥N )", "L c"], ["Rz >4μm经展成法滚、插或刨削加工的齿轮副", "10"], ["0.85"]],
+     [[], ["研、磨或剃齿的齿轮副(Rz >4μm);滚、插、研磨的齿轮与Rz ≤4μm的磨或剃齿", "10 10", "轮啮合"], ["0.92"]],
+     [[], ["Rz <4μm的磨削或剃的齿轮副", "10"], ["1.00"]],
+     [["静强度", "(N ≤N )", "L 0"], ["各种加工方法"], ["1.00"]]],
+    "normalized": {"columns": ["计算类型 / 持久强度 (N ≥N ) L c", "加工工艺及齿面粗糙度Rz 10 / Rz >4μm经展成法滚、插或刨削加工的齿轮副 10", "(Z Z Z ) L v R N0,Nc / 0.85"],
+     "rows": [
+      [null, "研、磨或剃齿的齿轮副(Rz >4μm);滚、插、研磨的齿轮与Rz ≤4μm的磨或剃齿", "0.92"],
+      [null, "10 10", "0.92"],
+      [null, "轮啮合", "0.92"],
+      [null, "Rz <4μm的磨削或剃的齿轮副", "1.00"],
+      [null, "10", "1.00"],
+      ["静强度", "各种加工方法", "1.00"],
+      ["(N ≤N )", "各种加工方法", "1.00"],
+      ["L 0", "各种加工方法", "1.00"]],
+     "unaligned": [
+      ]}}]}]
+}

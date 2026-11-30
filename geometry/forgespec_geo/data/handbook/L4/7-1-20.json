@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-20「轴许用扭转角及计算参数」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-20 \"轴许用扭转角及计算参数\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 401 页表 7-1-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 401, table 7-1-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-20",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轴许用扭转角及计算参数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   401
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.5 轴的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 401, "tables": [
+   {"header_rows": 1, "rows": [
+     [["表7-1-20"], [], ["剪切弹性模量G=79.4GPa时的B值"], [], [], [], []],
+     [["φ ,(°)/m", "p"], ["0.25"], ["0.5"], ["1"], ["1.5"], ["2"], ["2.5"]],
+     [["B"], ["129"], ["109"], ["91.5"], ["82.7"], ["77"], ["72.8"]]],
+    "normalized": {"columns": ["表7-1-20", "", "剪切弹性模量G=79.4GPa时的B值", "", "", "", ""],
+     "rows": [
+      ["φ ,(°)/m", "0.25", "0.5", "1", "1.5", "2", "2.5"],
+      ["p", "0.25", "0.5", "1", "1.5", "2", "2.5"],
+      ["B", "129", "109", "91.5", "82.7", "77", "72.8"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-65「2.9.7 真空吸盘/摆动气缸/无杆气缸对板料旋转输送上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-65 \"2.9.7 真空吸盘/摆动气缸/无杆气缸对板料旋转输送上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1452 页表 23-4-65，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1452, table 23-4-65, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-65",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "2.9.7 真空吸盘/摆动气缸/无杆气缸对板料旋转输送上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1452
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.9 真空/比例伺服/测量工艺的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1452, "text": ["1—吸盘;2—传送带;3—加工机械;4—旋转手臂;", "应用", "5—旋转驱动(摆动气缸);6—升降驱动;", "原理", "7—丝杠驱动单元;8—叠板;", "9—直线导向;10—升降平台", "板料的旋转输送", "在这个例子中,加工机械的工作材料为板料,吸盘安装于对称臂上,吸料和放料同时进行。这种平行操作能节省时间。", "堆放的板料一步一步上升,使每次吸取板料的高度相同,吸盘上装有补偿弹簧。当板料取完后,升降平台必须复位和装", "料,在这段时间内,加工机械无法供料,这是对操作不利的方面。如果要利用这一段时间,则需要提供两套升降工作平台", "适用", "带导轨的无杆气缸或小型滑块;单气控阀;丝杠驱动单元;传感器;安装附件;摆动气缸", "组件"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-3-49「无凸缘椭圆形件拉深参数」的原样数据（第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-3-49 \"无凸缘椭圆形件拉深参数\" as printed (第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 287 页表 1-3-49，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 287, table 1-3-49, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-3-49",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "无凸缘椭圆形件拉深参数",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   287
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第3章  锻造、冲压和拉深设计的工艺性及结构要素",
+  "section": "3.4 无凸缘椭圆形件的拉深"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 287, "text": ["工件相对高度h/2b", "工件高度", ">0.5~0.8", ">0.8~1.6", ">1.6~2.5", ">2.5~4.0", "h", "≤10", "1.0", "1.2", "1.5", "2.0", ">10~20", "1.2", "1.6", "2.0", "2.5", ">20~50", "2.0", "2.5", "3.3", "4.0", ">50~100", "3.0", "3.8", "5.0", "6.0", ">100~150", "4.0", "5.0", "6.5", "8.0", ">150~200", "5.0", "6.3", "8.0", "10.0", ">200~250", "6.0", "7.5", "9.0", "11.0", ">250", "7.0", "8.5", "10.0", "12.0", "ra", "ma=", "(1-3-6)", "Ra", "Ra=", "r2", "a-0.86rarp-0.14r2", "p+2rah", "(1-3-7)", "b", "[ma1]=Ka", "a[m1]", "(1-3-8)"]}]
+}

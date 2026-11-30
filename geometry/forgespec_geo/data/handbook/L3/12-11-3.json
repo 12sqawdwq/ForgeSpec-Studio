@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-11-3「板端无卷耳结构」的原样数据（第12篇  弹簧 / 第11章  板弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-11-3 \"板端无卷耳结构\" as printed (第12篇  弹簧 / 第11章  板弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 618 页表 12-11-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 618, table 12-11-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-11-3",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "板端无卷耳结构",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   618
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第11章  板弹簧",
+  "section": "2.2 主板的端部结构"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 618, "text": ["不用卷耳的板端结构", "结 构 简 图", "特  点  及  应  用", "图a、图b所示是最简单的支撑板端,这种结构不能传递", "推力,因此必须有特殊的推件", "图d所示是在板端固装一个带孔的钢枕,以代替主板卷", "耳,可传递很大的推(拉)力", "图e用作铁路上用的椭圆形板弹簧", "图f和图g表示固装在橡胶中的结构,应用于公共汽车", "或载货汽车", "2.3 副板端部结构"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-61「软轴接头与轴端连接方式」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-61 \"软轴接头与轴端连接方式\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 432 页表 7-1-61，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 432, table 7-1-61, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-61",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "软轴接头与轴端连接方式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   432
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "3.1 软轴的结构组成和规格"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 432, "text": ["常用钢丝软轴接头与轴端连接方式", "焊  接", "镦  压", "滚  压", "常用锡焊,接头可重复使用,但费工", "工艺简单,应用广泛", "工艺简单,应用广泛", "费料,使用渐少", "3.1.4 软管接头", "软管接头用于连接软管和传动装置及工作部件,它也是软轴接头的轴承座。软管接头有带滑动轴承及带滚动", "轴承两种。带滑动轴承的管接头外形尺寸较小,但维护调整不如后者方便。软管及软管接头的连接方式有焊接、", "滚压、镦压连接及锥套连接,以焊接应用最多,见表7-1-62。带滑动轴承的软管、软轴接头结构尺寸见表7-", "1-63。"]}]
+}

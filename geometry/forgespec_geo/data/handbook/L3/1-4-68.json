@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-4-68「典型钎焊的接头形式」的原样数据（第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-4-68 \"典型钎焊的接头形式\" as printed (第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 423–424 页表 1-4-68，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 423–424, table 1-4-68, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-4-68",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "典型钎焊的接头形式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   423,
+   424
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第4章  焊接和铆接设计工艺性",
+  "section": "1.6 钎焊"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 423, "text": ["接头", "接头", "简  图", "简    图", "形式", "形式", "平", "面", "容", "接", "器", "头", "堵", "搭", "头", "接", "接", "头", "闭", "合", "接", "线", "头", "接", "头", "套", "薄", "管", "壁", "法", "锁", "兰", "边", "接", "接", "头", "头"]},
+  {"page": 424, "text": ["接头", "接头", "简  图", "简  图", "形式", "形式", "T", "形", "接", "角", "头", "接", "头", "不", "同", "厚", "度", "零", "件", "接", "头", "管", "接", "紧", "头", "配", "合", "接", "头"]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-3-3「截锥弹簧计算示例」的原样数据（第12篇  弹簧 / 第3章  截锥螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-3-3 \"截锥弹簧计算示例\" as printed (第12篇  弹簧 / 第3章  截锥螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 565–566 页表 12-3-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 565–566, table 12-3-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-3-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "截锥弹簧计算示例",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   565,
+   566
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第3章  截锥螺旋弹簧",
+  "section": "截锥螺旋弹簧的计算示例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 565, "text": ["项  目", "单位", "公式或数据", "弹簧类型", "等节距截锥螺旋弹簧的计算", "等螺旋升角截锥螺旋弹簧的计算", "d=2mm", "d=2mm", "mm", "弹簧钢丝直径d", "R2=20mm", "R2=20mm", "mm", "大端圈半径R2", "已", "知", "R1=10mm", "R1=10mm", "mm", "小端圈半径R1", "条", "H0=25mm", "H0=25mm", "mm", "弹簧的自由高度H0", "件", "t=5.4mm", "mm或(°)", "3°43′", "节距t或螺旋升角", "n=4.25圈", "n=4.25圈", "有效圈数n", "圈", "Gd4", "P′=", "大端圈开始触合前", "16n(R2", "2+R2", "1)(R2+R1)", "N/mm", "—", "的刚度P′", "参", "P′=1.23N/mm", "数", "H0mπGd4", "Gd4H0", "计", "Pc=", "Pc=", "64R3", "32R2", "2(R2-R1)", "算", "N", "大端圈开始触合时的载荷Pc", "2n", "Pc=14.43N", "Pc=20.38N"]},
+  {"page": 566, "tables": [
+   {"header_rows": 5, "rows": [
+     [["项 目"], [], ["单位"], ["公式或数据"], []],
+     [["参", "数", "计", "算"], ["大端圈开始触合时", "的变形F", "c"], ["mm"], ["16Pn(R2+R2)(R +R )", "F = 2 1 2 1", "c Gd4", "F =11.72mm", "c"], ["×R3 2-R3", "F = 32P 1", "c mπGd4 3", "F =14.58mm", "c"]],
+     [[], ["弹簧完全压并时", "的载荷P", "J"], ["N"], ["Gd4H", "P = 0", "J 64R3n", "1", "P =115.45N", "J"], ["H mπGd4", "P = 0", "J 32R2(R -R )", "1 2 1", "P =81.54N", "J"]],
+     [[], ["弹簧完全压并时", "的应力τ"], ["MPa"], ["3 P", "16PR c", "2 P", "τ = K", "πd3", "τ =855.88MPa"], ["16R P P", "τ = 2 c K", "πd3", "τ =593.25MPa"]],
+     [[], ["弹簧丝有效圈的", "展开长度L"], ["mm"], ["L=nπ(R +R )", "2 1", "L=400.55mm"], ["R -R", "L= 2 1", "m", "L=385mm"]]],
+    "normalized": {"columns": ["项 目 / 参 数 计 算", "项 目 / 大端圈开始触合时 的变形F c / 弹簧完全压并时 的载荷P J / 弹簧完全压并时 的应力τ / 弹簧丝有效圈的 展开长度L", "单位 / mm / N / MPa", "公式或数据 / 16Pn(R2+R2)(R +R ) F = 2 1 2 1 c Gd4 F =11.72mm c / Gd4H P = 0 J 64R3n 1 P =115.45N J / 3 P 16PR c 2 P τ = K πd3 τ =855.88MPa / L=nπ(R +R ) 2 1 L=400.55mm", "公式或数据 / ×R3 2-R3 F = 32P 1 c mπGd4 3 F =14.58mm c / H mπGd4 P = 0 J 32R2(R -R ) 1 2 1 P =81.54N J / 16R P P τ = 2 c K πd3 τ =593.25MPa / R -R L= 2 1 m L=385mm"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-4-8「等应力蜗卷弹簧计算」的原样数据（第12篇  弹簧 / 第4章  蜗卷螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-4-8 \"等应力蜗卷弹簧计算\" as printed (第12篇  弹簧 / 第4章  蜗卷螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 574 页表 12-4-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 574, table 12-4-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-4-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "等应力蜗卷弹簧计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   574
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第4章  蜗卷螺旋弹簧",
+  "section": "4.3 等应力蜗卷螺旋弹簧的计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 574, "tables": [
+   {"header_rows": 6, "rows": [
+     [["项 目"], [], ["单位"], ["公 式 及 数 据", "R", "α =α i =1.246×10-3R", "i 2 R i", "2", "式中 α =0.05358rad=3.06°", "2", "=2πnα 2æ çR3 2-R3 iö", "H ÷ +b", "i 3R èR 2-R 1ø", "2", "=4.5×10-4×(7.9507×104-R3)+28", "i", "=ξ 1Gbh3α 2=5.418×103", "P", "i R R R", "2 i i", "nπ é êê2α 2(R3-R3)+æ R4 i-R4 ö ù", "F = ç 1 ÷ P úú", "i R 2-R 1ë3R 2 i è2ξ 1Gbh3ø iû", "2", "=4.5×10-4×(7.9507×104-R3)+6.229×10-8×(R4-3.8416×104)P", "i i i", "τ i=7.36×10-3(1+ R2 ) R iP", "i", "i"]],
+     [["参", "数", "计", "算"], ["弹簧圈n 的螺旋角α", "i i"], ["(°)"], []],
+     [[], ["从大端到弹簧圈n 的", "i", "自由高度H", "i"], ["mm"], []],
+     [[], ["弹簧圈n 开始接触时", "i", "弹簧所受的载荷P", "i"], ["N"], []],
+     [[], ["弹簧圈n 接触后弹簧", "i", "的变形F", "i"], ["mm"], []],
+     [[], ["弹簧圈n 接触后的应", "i", "力τ", "i"], ["MPa"], []]],
+    "normalized": {"columns": ["项 目 / 参 数 计 算", "项 目 / 弹簧圈n 的螺旋角α i i / 从大端到弹簧圈n 的 i 自由高度H i / 弹簧圈n 开始接触时 i 弹簧所受的载荷P i / 弹簧圈n 接触后弹簧 i 的变形F i / 弹簧圈n 接触后的应 i 力τ i", "单位 / (°) / mm / N / MPa", "公 式 及 数 据 R α =α i =1.246×10-3R i 2 R i 2 式中 α =0.05358rad=3.06° 2 =2πnα 2æ çR3 2-R3 iö H ÷ +b i 3R èR 2-R 1ø 2 =4.5×10-4×(7.9507×104-R3)+28 i =ξ 1Gbh3α 2=5.418×103 P i R R R 2 i i nπ é êê2α 2(R3-R3)+æ R4 i-R4 ö ù F = ç 1 ÷ P úú i R 2-R 1ë3R 2 i è2ξ 1Gbh3ø iû 2 =4.5×10-4×(7.9507×104-R3)+6.229×10-8×(R4-3.8416×104)P i i i τ i=7.36×10-3(1+ R2 ) R iP i i / (°) / mm / N"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

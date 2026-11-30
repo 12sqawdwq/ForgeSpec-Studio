@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-4-6「等节距蜗卷弹簧计算」的原样数据（第12篇  弹簧 / 第4章  蜗卷螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-4-6 \"等节距蜗卷弹簧计算\" as printed (第12篇  弹簧 / 第4章  蜗卷螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 573 页表 12-4-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 573, table 12-4-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-4-6",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "等节距蜗卷弹簧计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   573
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第4章  蜗卷螺旋弹簧",
+  "section": "4.2 等节距蜗卷螺旋弹簧的计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 573, "tables": [
+   {"header_rows": 5, "rows": [
+     [["项 目"], [], ["单位"], ["公 式 及 数 据"]],
+     [["参", "数", "计", "算"], ["从大端到弹簧圈n 的", "i", "自由高度H", "i"], ["mm"], ["R -R", "H i=nt( R2 -Ri ) +b", "2 1", "=9.6n+28", "i"]],
+     [[], ["弹簧圈n 开始接触时", "i", "弹簧所受的载荷P", "i"], ["N"], ["ξ Gbh3t", "P = 1", "i 2πR3", "i", "6.643×107", "=", "R3", "i"]],
+     [[], ["弹簧圈n 接触后弹簧", "i", "的变形F", "i"], ["mm"], ["R4-R4", "nπ é t æ ö ù", "F = êê(R -R) +ç i 1 ÷ P úú", "i R 2-R 1ë 2 i π è2ξ 1Gbh3ø iû", "=9.6n+6.229×10-8(R4-3.8416×103)P", "i i i"]],
+     [[], ["弹簧圈n 接触后的应", "i", "力τ", "i"], ["MPa"], ["τ i=7.36×10-3(1+ R2 ) R iP", "i", "i"]]],
+    "normalized": {"columns": ["项 目 / 参 数 计 算", "项 目 / 从大端到弹簧圈n 的 i 自由高度H i / 弹簧圈n 开始接触时 i 弹簧所受的载荷P i / 弹簧圈n 接触后弹簧 i 的变形F i / 弹簧圈n 接触后的应 i 力τ i", "单位 / mm / N / MPa", "公 式 及 数 据 / R -R H i=nt( R2 -Ri ) +b 2 1 =9.6n+28 i / ξ Gbh3t P = 1 i 2πR3 i 6.643×107 = R3 i / R4-R4 nπ é t æ ö ù F = êê(R -R) +ç i 1 ÷ P úú i R 2-R 1ë 2 i π è2ξ 1Gbh3ø iû =9.6n+6.229×10-8(R4-3.8416×103)P i i i / τ i=7.36×10-3(1+ R2 ) R iP i i"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-10-38「3.4.2 齿轮用材料的改性研究」的原样数据（第15篇  齿轮传动 / 第10章  塑料齿轮）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-10-38 \"3.4.2 齿轮用材料的改性研究\" as printed (第15篇  齿轮传动 / 第10章  塑料齿轮). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1614 页表 15-10-38，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1614, table 15-10-38, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-10-38",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "3.4.2 齿轮用材料的改性研究",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1614
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第10章  塑料齿轮",
+  "section": "3.4 塑料齿轮材料的匹配及其改性研究"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1614, "tables": [
+   {"header_rows": 2, "rows": [
+     [["齿轮工况变化"], ["材料改性要求"], ["齿轮工况变化"], ["材料改性要求"]],
+     [["当对啮合噪声的要求", "比传递动力更重要时"], ["多选用未填充材料"], ["当对传递动力的要求比", "啮合噪声更重要时"], ["应首选增强性材料"]]],
+    "normalized": {"columns": ["齿轮工况变化 / 当对啮合噪声的要求 比传递动力更重要时", "材料改性要求 / 多选用未填充材料", "齿轮工况变化 / 当对传递动力的要求比 啮合噪声更重要时", "材料改性要求 / 应首选增强性材料"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

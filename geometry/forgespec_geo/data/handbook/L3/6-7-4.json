@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-7-4「表面处理对环氧胶剪切强度」的原样数据（第6篇  连接与紧固 / 第7章  粘接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-7-4 \"表面处理对环氧胶剪切强度\" as printed (第6篇  连接与紧固 / 第7章  粘接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 375 页表 6-7-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 375, table 6-7-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-7-4",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "表面处理对环氧胶剪切强度",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   375
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第7章  粘接",
+  "section": "3.1 表面处理"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 375, "tables": [
+   {"header_rows": 2, "rows": [
+     [["被 粘 物"], ["处 理 方 法"], [], [], []],
+     [[], ["溶剂除油"], ["蒸汽脱油"], ["喷 砂"], ["化学浸蚀"]],
+     [["铝", "钢", "铜"], ["3", "20.3", "—"], ["5.9", "20.4", "12.5"], ["12.3", "29.6", "—"], ["19.4", "31.6", "16.3"]]],
+    "normalized": {"columns": ["被 粘 物", "处 理 方 法 / 溶剂除油", "处 理 方 法 / 蒸汽脱油", "处 理 方 法 / 喷 砂", "处 理 方 法 / 化学浸蚀"],
+     "rows": [
+      ["铝", "3", "5.9", "12.3", "19.4"],
+      ["钢", "20.3", "20.4", "29.6", "31.6"],
+      ["铜", "—", "12.5", "—", "16.3"]],
+     "unaligned": [
+      ]}}]}]
+}

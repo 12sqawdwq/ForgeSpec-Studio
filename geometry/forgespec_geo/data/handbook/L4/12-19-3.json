@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-19-3「大位移平膜片计算公式」的原样数据（第12篇  弹簧 / 第19章  膜片）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-19-3 \"大位移平膜片计算公式\" as printed (第12篇  弹簧 / 第19章  膜片). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 697 页表 12-19-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 697, table 12-19-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-19-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "大位移平膜片计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   697
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第19章  膜片",
+  "section": "3.2 大位移平膜片的计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 697, "tables": [
+   {"header_rows": 8, "rows": [
+     [["项 目"], ["参 数 的 无 量 纲 公 式"], []],
+     [[], ["无硬心,受均布力"], ["有硬心,受均布力"]],
+     [["位移w􀭵"], ["w", "w􀭵= 0", "h", "式中 w ———膜片中心位移,mm;", "0", "h———膜片厚度,mm"], []],
+     [["压力p􀭰"], ["pR4", "p􀭰=", "Eh4", "式中 p———膜片上的压力,MPa;", "R———膜片厚度,mm;", "E———弹性模量,MPa"], []],
+     [["应力σ􀭺"], ["σR2", "σ􀭺=", "Eh2", "式中 σ———最大应力,MPa"], []],
+     [["容积v􀭰"], ["V", "v􀭰=", "πR2h", "式中 V———膜片位移时所包含的容积,mm3"], []],
+     [["硬心无量纲半径ρ", "0"], [], ["r", "ρ = 0", "0 R", "式中 r ———硬心半径,mm", "0"]],
+     [["相对有效面积f", "0"], [], ["F", "f = e", "0 πR2", "式中 F ———有效面积,mm2", "e"]]],
+    "normalized": {"columns": ["项 目 / 位移w􀭵 / 压力p􀭰 / 应力σ􀭺 / 容积v􀭰 / 硬心无量纲半径ρ 0 / 相对有效面积f 0", "参 数 的 无 量 纲 公 式 / 无硬心,受均布力 / w w􀭵= 0 h 式中 w ———膜片中心位移,mm; 0 h———膜片厚度,mm / pR4 p􀭰= Eh4 式中 p———膜片上的压力,MPa; R———膜片厚度,mm; E———弹性模量,MPa / σR2 σ􀭺= Eh2 式中 σ———最大应力,MPa / V v􀭰= πR2h 式中 V———膜片位移时所包含的容积,mm3 / 硬心无量纲半径ρ 0", "参 数 的 无 量 纲 公 式 / 有硬心,受均布力 / w w􀭵= 0 h 式中 w ———膜片中心位移,mm; 0 h———膜片厚度,mm / pR4 p􀭰= Eh4 式中 p———膜片上的压力,MPa; R———膜片厚度,mm; E———弹性模量,MPa / σR2 σ􀭺= Eh2 式中 σ———最大应力,MPa / V v􀭰= πR2h 式中 V———膜片位移时所包含的容积,mm3 / r ρ = 0 0 R 式中 r ———硬心半径,mm 0 / F f = e 0 πR2 式中 F ———有效面积,mm2 e"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

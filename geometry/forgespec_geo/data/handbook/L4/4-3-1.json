@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-3-1「行星轮系与杆组组合机构」的原样数据（第4篇  机构 / 第3章  组合机构的分析与设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-3-1 \"行星轮系与杆组组合机构\" as printed (第4篇  机构 / 第3章  组合机构的分析与设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1832 页表 4-3-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1832, table 4-3-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-3-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "行星轮系与杆组组合机构",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1832
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第3章  组合机构的分析与设计",
+  "section": "3.1 行星轮系与II级杆组的组合机构"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1832, "text": ["具有近似直线段的带圆角三角形如图b;当λ=1.5时,则C点的轨迹为长幅内摆线(图未示出)。若选取适当的", "连杆长度l3,使以D为中心、l3为半径的圆弧通过内摆线mm上的C、C′和C′′点,则输出滑块4将出现近似停歇", "段,且有相应于主动转臂转角为±φ 的停歇时间。如果将图a的滑块4改为摇杆5(如虚线所示),则输出摇杆5", "在摆动到其右极限位置时将具有停歇期。改变K和λ 可以得到不同形状的变幅内摆线,图c所示为K=4,", "λ=1/3时,C点的轨迹为具有近似直线段的带圆角正方形;如取K=2.5,λ=2/3,此时C点的轨迹为具有近似直", "线段的带圆角五角星形(如图d)。图b、c为C点处再铰接一个双滑块杆组34,则当C点途经近似直线段时,输", "出杆4将出现停歇期。这种组合机构的设计步骤和方法见表4-3-1。"]}]
+}

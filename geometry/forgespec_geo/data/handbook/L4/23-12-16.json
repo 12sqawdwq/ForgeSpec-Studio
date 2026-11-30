@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-12-16「电-气控制回路」的原样数据（第23篇  气压传动 / 第12章  气动系统）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-12-16 \"电-气控制回路\" as printed (第23篇  气压传动 / 第12章  气动系统). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1796–1797 页表 23-12-16，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1796–1797, table 23-12-16, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-12-16",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "电-气控制回路",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1796,
+   1797
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第12章  气动系统",
+  "section": "3.2 继电器控制系统"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1796, "text": ["程序", "A1A0B1B0", "的电气控", "制回路", "SZ为手动/自动转换开关,S是手动位置,Z是自动位", "置,SA、SB是手动开关", "主控阀为单电控电磁阀的电-气控制回路", "程序", "A1B1C0", "B0A0C1", "的电-气联", "合控制回路"]},
+  {"page": 1797, "text": ["主控阀为双电控电磁阀的电-气控制回路", "程序", "A1B1C0", "B0A0C1", "的电-气联", "合控制回路", "程序", "A1B1C1", "(延时t)", "C0B0A0的", "电-气联合", "控制回路", "电-气控制回路", "程序", "A1B1B0B1", "[", "A0", "( ) ] 的双", "B0", "缸多往复", "电-气联合", "控制回路", "电磁阀为单电控电磁阀,J0为全程继电器,由启动按钮q", "和停止按钮t控制。J1、J2是中间记忆元件。J5是用于扩展", "行程开关b1的触点(假定行程开关只有一对常开-常闭触", "点)。为了满足电磁阀DFA的零位要求,引进了J4继电器,", "继电器J1的触点最多,应选用至少有四常开二常闭的型号"]}]
+}

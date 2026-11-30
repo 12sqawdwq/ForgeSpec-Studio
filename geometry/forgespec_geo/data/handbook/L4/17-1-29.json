@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-1-29「齿轮油黏度等级选择」的原样数据（第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-1-29 \"齿轮油黏度等级选择\" as printed (第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 141 页表 17-1-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 141, table 17-1-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-1-29",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "齿轮油黏度等级选择",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   141
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第1章  减速器设计一般资料及设计举例",
+  "section": "1.8 齿轮与蜗杆传动的润滑"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 141, "tables": [
+   {"header_rows": 3, "rows": [
+     [["平行轴及锥齿轮传动"], ["环境温度/°C"], [], []],
+     [["低速级齿轮节圆圆", "周速度v/m·s-1"], ["-40~-10 -10~10"], ["10~35"], ["35~55"]],
+     [[], ["润滑油黏度等级v °C/mm2·s-1", "40"], [], []],
+     [["≤5", ">5~15", ">15~25", ">25~80"], ["100(合成型) 150", "100(合成型) 100", "68(合成型) 68", "32(合成型) 46"], ["320", "220", "150", "68"], ["680", "460", "320", "100"]]],
+    "normalized": {"columns": ["平行轴及锥齿轮传动 / 低速级齿轮节圆圆 周速度v/m·s-1", "环境温度/°C / -40~-10 -10~10 / 润滑油黏度等级v °C/mm2·s-1 40", "环境温度/°C / 10~35", "环境温度/°C / 35~55"],
+     "rows": [
+      ["≤5", "100(合成型) 150", "320", "680"],
+      [">5~15", "100(合成型) 100", "220", "460"],
+      [">15~25", "68(合成型) 68", "150", "320"],
+      [">25~80", "32(合成型) 46", "68", "100"]],
+     "unaligned": [
+      ]}}]}]
+}

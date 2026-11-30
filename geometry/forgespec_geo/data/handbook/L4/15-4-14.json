@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-14「许用接触应力σHbp」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-14 \"许用接触应力σHbp\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1328 页表 15-4-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1328, table 15-4-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-14",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "许用接触应力σHbp",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1328
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "2.4 圆柱蜗杆传动强度计算和刚度验算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1328, "tables": [
+   {"header_rows": 1, "rows": [
+     [["蜗 轮 材 料"], ["蜗杆材料"], ["滑动速度v /m·s-1", "s"], [], [], [], [], [], [], []],
+     [[], [], ["0.25"], ["0.5"], ["1"], ["2"], ["3"], ["4"], ["6"], ["8"]],
+     [["ZCuAl10Fe3、ZCuAl10Fe3Mn2", "ZCuZn38Mn2Pb2", "HT200、HT150(120~150HB)", "HT150(120~150HB)"], ["钢经淬火∗", "钢经淬火∗", "渗碳钢", "调质或淬火钢"], ["—", "—", "160", "140"], ["245", "210", "130", "110"], ["225", "200", "115", "90"], ["210", "180", "90", "70"], ["180", "150", "—", "—"], ["160", "130", "—", "—"], ["115", "95", "—", "—"], ["90", "75", "—", "—"]]],
+    "normalized": {"columns": ["蜗 轮 材 料", "蜗杆材料", "滑动速度v /m·s-1 s", "", "", "", "", "", "", ""],
+     "rows": [
+      [null, null, "0.25", "0.5", "1", "2", "3", "4", "6", "8"],
+      ["ZCuAl10Fe3、ZCuAl10Fe3Mn2", "钢经淬火∗", "—", "245", "225", "210", "180", "160", "115", "90"],
+      ["ZCuZn38Mn2Pb2", "钢经淬火∗", "—", "210", "200", "180", "150", "130", "95", "75"],
+      ["HT200、HT150(120~150HB)", "渗碳钢", "160", "130", "115", "90", "—", "—", "—", "—"],
+      ["HT150(120~150HB)", "调质或淬火钢", "140", "110", "90", "70", "—", "—", "—", "—"]],
+     "unaligned": [
+      ]}}]}]
+}

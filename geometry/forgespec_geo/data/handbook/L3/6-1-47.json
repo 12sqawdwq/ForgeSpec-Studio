@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-47「孔沿圆周配置」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-47 \"孔沿圆周配置\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 75 页表 6-1-47，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 75, table 6-1-47, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-47",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "孔沿圆周配置",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   75
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "2.6 孔沿圆周的配置"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 75, "text": ["Pmax", "Pmax", "Pmax", "D1", "D1", "D1", "D", "d", "n", "D", "d", "n", "D", "d", "n", "/kN", "/kN", "/kN", "420", "560", "800", "430480M20", "8", "93", "580640M2410", "167", "810880M3012", "319", "440", "590", "820", "485", "600", "915", "500570M20", "8", "93", "620700M3012", "319", "9301020M3612", "471", "530", "640", "945", "535", "650", "1030", "680740M3012", "319", "10701140M3612", "471", "540600M2410", "167", "545", "730", "740800M3012", "319", "11301200M3612", "471", "550", "注:螺栓上允许最大载荷(Pmax)是以螺栓承受拉应力54MPa计算得出的。"]}]
+}

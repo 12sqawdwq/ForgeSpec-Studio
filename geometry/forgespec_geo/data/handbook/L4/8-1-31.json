@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-31「滑动轴承润滑方法选择」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-31 \"滑动轴承润滑方法选择\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 866 页表 8-1-31，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 866, table 8-1-31, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-31",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "滑动轴承润滑方法选择",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   866
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.8 滑动轴承润滑"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 866, "tables": [
+   {"header_rows": 2, "rows": [
+     [["K"], ["润 滑 方 法"], ["K值计算方式"], ["说 明"]],
+     [["≤2", ">2~15", ">15~30", ">30"], ["用润滑脂润滑(可用黄油杯)", "用润滑油润滑(可用针阀油杯等)", "用油环,飞溅润滑,需用水或循环油冷却", "必须用循环压力润滑"], ["K= pv3", "P", "p=", "d×B"], ["p 轴颈上的平均压强,MPa", "v 轴颈的圆周速度,m/s", "P 轴承所受的最大径向载荷,N", "d 轴颈直径,mm", "B 轴承工作宽度,mm"]]],
+    "normalized": {"columns": ["K / ≤2 >2~15 >15~30 >30", "润 滑 方 法 / 用润滑脂润滑(可用黄油杯) 用润滑油润滑(可用针阀油杯等) 用油环,飞溅润滑,需用水或循环油冷却 必须用循环压力润滑", "K值计算方式 / K= pv3 P p= d×B", "说 明 / p 轴颈上的平均压强,MPa v 轴颈的圆周速度,m/s P 轴承所受的最大径向载荷,N d 轴颈直径,mm B 轴承工作宽度,mm"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

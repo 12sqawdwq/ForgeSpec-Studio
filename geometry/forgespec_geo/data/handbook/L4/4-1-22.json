@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-1-22「机构动态静力分析步骤」的原样数据（第4篇  机构 / 第1章  机构分析的常用方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-1-22 \"机构动态静力分析步骤\" as printed (第4篇  机构 / 第1章  机构分析的常用方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1689 页表 4-1-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1689, table 4-1-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-1-22",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "机构动态静力分析步骤",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1689
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第1章  机构分析的常用方法",
+  "section": "3.3 机构的受力分析"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1689, "tables": [
+   {"header_rows": 5, "rows": [
+     [["解 题 步 骤"], ["方 法 与 数 值"], []],
+     [["1. 作速度图"], ["以某一比例尺,可用表4-1-21的图b"], []],
+     [["2. 将全部外力沿同一方向旋转90°", "后加到速度图的对应点上"], ["本题即将表4-1-21图a中全部外力", "均沿逆时针方向旋转90°后加到速度图", "b的对应点上,如右图"], []],
+     [["3. 过速度极点 P 作各转向力的", "v", "垂线"], ["如右图中的h 、h 、h 、...", "p Fg2 G2"], []],
+     [["4. 对P 取矩,求得平衡力F 或平", "v p", "衡力矩M", "p"], ["(F +F )P c+F h +G h +G ×0+G ×0", "z g3 v g2 F 2 G2 1 3", "F = g2", "p h", "p", "M =F L", "p p AB", "若求出的F 为负值,表示F 的方向与原假设相反", "p p"], []]],
+    "normalized": {"columns": ["解 题 步 骤 / 1. 作速度图 / 2. 将全部外力沿同一方向旋转90° 后加到速度图的对应点上 / 3. 过速度极点 P 作各转向力的 v 垂线 / 4. 对P 取矩,求得平衡力F 或平 v p 衡力矩M p", "方 法 与 数 值 / 以某一比例尺,可用表4-1-21的图b / 本题即将表4-1-21图a中全部外力 均沿逆时针方向旋转90°后加到速度图 b的对应点上,如右图 / 如右图中的h 、h 、h 、... p Fg2 G2 / (F +F )P c+F h +G h +G ×0+G ×0 z g3 v g2 F 2 G2 1 3 F = g2 p h p M =F L p p AB 若求出的F 为负值,表示F 的方向与原假设相反 p p", "方 法 与 数 值 / 以某一比例尺,可用表4-1-21的图b / 本题即将表4-1-21图a中全部外力 均沿逆时针方向旋转90°后加到速度图 b的对应点上,如右图 / 如右图中的h 、h 、h 、... p Fg2 G2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

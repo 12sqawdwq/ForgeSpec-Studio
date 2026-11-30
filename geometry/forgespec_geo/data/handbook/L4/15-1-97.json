@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-97「传动精度系数C计算」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-97 \"传动精度系数C计算\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1091 页表 15-1-97，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1091, table 15-1-97, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-97",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "传动精度系数C计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1091
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "8.4 疲劳强度校核计算(摘自GB/T3480—1997)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1091, "text": ["项  目", "计 算 公 式", "备    注", "分别以z1、fpt1和z2、fpt2代入计算,取大值,并将", "C=-0.5048ln(z)-1.144ln(mn)+2.852ln(fpt)+3.32", "传动精度系数C", "C值圆整,C=6~12", "适用的条件", "a.法向模数mn=1.25~50mm;", "b.齿数z=6~1200( 当mn>8.33mm时,z=6~", "-B", "A", "KV=", "[", "]", "A+", "200v", "动载系数KV", "10000", "A=50+56(1.0-B)", "mn)", "B=0.25(C-5.0)0.667", "c.传动精度系数C=6~12", "d.齿轮节圆线速度vmax≤[A+(14-C)]2", "200"]}]
+}

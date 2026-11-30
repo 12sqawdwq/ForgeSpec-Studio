@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-14「2.3.1 管件级别」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-14 \"2.3.1 管件级别\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1619 页表 10-2-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1619, table 10-2-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-14",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "2.3.1 管件级别",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1619
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "2.3 锻制承插焊和螺纹管件(摘自GB/T14383—2008)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1619, "tables": [
+   {"header_rows": 2, "rows": [
+     [["连接形式"], ["级别代号"], ["适配的管子壁厚等级"], ["连接形式"], ["级别代号"], ["适配的管子壁厚等级"]],
+     [["承插焊"], ["3000"], ["Sch80、XS"], ["承插焊"], ["2000"], ["Sch80、XS"]],
+     [[], ["6000"], ["Sch160"], [], ["3000"], ["Sch160"]],
+     [[], ["9000"], ["XXS"], [], ["6000"], ["XXS"]]],
+    "normalized": {"columns": ["连接形式 / 承插焊", "级别代号 / 3000", "适配的管子壁厚等级 / Sch80、XS", "连接形式 / 承插焊", "级别代号 / 2000", "适配的管子壁厚等级 / Sch80、XS"],
+     "rows": [
+      [null, "6000", "Sch160", null, "3000", "Sch160"],
+      [null, "9000", "XXS", null, "6000", "XXS"]],
+     "unaligned": [
+      ]}}]}]
+}

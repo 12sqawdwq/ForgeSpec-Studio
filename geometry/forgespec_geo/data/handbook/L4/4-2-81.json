@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-81「螺旋机构升角推荐值」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-81 \"螺旋机构升角推荐值\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1821 页表 4-2-81，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1821, table 4-2-81, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-81",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "螺旋机构升角推荐值",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1821
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "6.3 参数选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1821, "tables": [
+   {"header_rows": 6, "rows": [
+     [["使用场合"], ["要 求"], ["α 值"]],
+     [["手动夹压机构"], ["如手动千斤顶,用人力操作,要求省力,即i 高;操作中要停歇,所", "p", "以反行程要自锁,而正行程效率无特殊要求,则可按反行程自锁条", "件,升角取较小值"], ["4° ~6°"]],
+     [["液动、气动夹压", "机构"], ["气动夹压机构:对省力和反行程自锁无特殊要求,可按最大效率", "升角取较大值"], ["15° ~45°"]],
+     [[], ["螺旋压力机:由于α 较大,加工困难"], ["18° ~25°"]],
+     [["微动进给机构"], ["微动(即i 低)且灵敏;反行程自锁", "v"], ["取很小的α 和ρ′"]],
+     [["螺纹连接"], ["主要是自锁"], ["1.5° ~5°"]]],
+    "normalized": {"columns": ["使用场合 / 手动夹压机构 / 液动、气动夹压 机构 / 微动进给机构 / 螺纹连接", "要 求 / 如手动千斤顶,用人力操作,要求省力,即i 高;操作中要停歇,所 p 以反行程要自锁,而正行程效率无特殊要求,则可按反行程自锁条 件,升角取较小值 / 气动夹压机构:对省力和反行程自锁无特殊要求,可按最大效率 升角取较大值 / 螺旋压力机:由于α 较大,加工困难 / 微动(即i 低)且灵敏;反行程自锁 v / 主要是自锁", "α 值 / 4° ~6° / 15° ~45° / 18° ~25° / 取很小的α 和ρ′ / 1.5° ~5°"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

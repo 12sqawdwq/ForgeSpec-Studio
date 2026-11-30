@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-10-1「片弹簧结构与用途」的原样数据（第12篇  弹簧 / 第10章  片弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-10-1 \"片弹簧结构与用途\" as printed (第12篇  弹簧 / 第10章  片弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 611 页表 12-10-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 611, table 12-10-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-10-1",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "片弹簧结构与用途",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   611
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第10章  片弹簧",
+  "section": "片弹簧的结构与用途"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 611, "tables": [
+   {"header_rows": 4, "rows": [
+     [["尺寸"], ["铆 接"], ["螺钉连接"]],
+     [["d"], ["0.3b", "1"], ["0.5b", "1"]],
+     [["a"], ["(3~4)d"], ["(3~4)d"]],
+     [["c"], ["0.5b", "1"], ["0.5b", "1"]]],
+    "normalized": {"columns": ["尺寸 / d / a / c", "铆 接 / 0.3b 1 / (3~4)d / 0.5b 1", "螺钉连接 / 0.5b 1 / (3~4)d"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

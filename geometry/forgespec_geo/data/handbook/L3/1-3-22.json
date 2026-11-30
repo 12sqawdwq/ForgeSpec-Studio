@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-3-22「翻孔尺寸及其距离边缘的最小距离」的原样数据（第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-3-22 \"翻孔尺寸及其距离边缘的最小距离\" as printed (第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 269 页表 1-3-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 269, table 1-3-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-3-22",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "翻孔尺寸及其距离边缘的最小距离",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   269
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第3章  锻造、冲压和拉深设计的工艺性及结构要素",
+  "section": "2.2 冷冲压件的结构要素"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 269, "tables": [
+   {"header_rows": 6, "rows": [
+     [["翻孔的圆角半径"], [], [], ["t≤2时,R=(4~5)t;t>2时,R=(2~3)t"], [], []],
+     [["翻孔边缘的最小厚度"], [], [], [], ["t =t K", "1"], []],
+     [["翻边高度"], [], [], [], ["D-d", "H= +0.43R+0.72t", "2"], []],
+     [["翻边前孔的直径"], [], [], [], ["d=D -[π (R+ t", "1 2"], [") +2h]"]],
+     [["翻孔的适宜板厚"], ["t=0.25~0.30"], [], [], ["翻孔离边缘的距离"], ["a一般不宜小于", "(7~8)t"]],
+     [["凸缘的最大允许直径"], [], ["(根据中线)D=d/K"], [], [], []]],
+    "normalized": {"columns": ["翻孔的圆角半径 / 翻孔边缘的最小厚度 / 翻边高度 / 翻边前孔的直径 / 翻孔的适宜板厚 / 凸缘的最大允许直径", "翻孔的圆角半径 / 翻孔边缘的最小厚度 / 翻边高度 / 翻边前孔的直径 / t=0.25~0.30", "翻孔的圆角半径 / 翻孔边缘的最小厚度 / 翻边高度 / 翻边前孔的直径 / t=0.25~0.30 / (根据中线)D=d/K", "t≤2时,R=(4~5)t;t>2时,R=(2~3)t / 翻孔边缘的最小厚度 / 翻边高度 / 翻边前孔的直径 / t=0.25~0.30", "t≤2时,R=(4~5)t;t>2时,R=(2~3)t / t =t K 1 / D-d H= +0.43R+0.72t 2 / d=D -[π (R+ t 1 2 / 翻孔离边缘的距离", "t≤2时,R=(4~5)t;t>2时,R=(2~3)t / t =t K 1 / D-d H= +0.43R+0.72t 2 / ) +2h] / a一般不宜小于 (7~8)t"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

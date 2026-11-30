@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-62「3.1.4 软管接头」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-62 \"3.1.4 软管接头\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 432–433 页表 7-1-62，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 432–433, table 7-1-62, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-62",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "3.1.4 软管接头",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   432,
+   433
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "3.1 软轴的结构组成和规格"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 432, "text": ["常用软管接头型式及连接方式", "焊   接", "锥 套 连 接", "固定式", "装拆较方便,但结构较复杂。用于有橡胶保护层的软管与接", "用锡焊,用于金属软管与接头的连接", "头的连接"]},
+  {"page": 433, "text": ["镦  压", "滚  压", "固定式", "工艺简单,用于金属软管与接头的连接", "工艺简单,用于有橡胶保护层的软管与接头的连接", "滑动式", "软管接头为伸缩套式,用于钢丝软轴两端均为固定式连接的场合", "1—轴接头;2—青铜衬套;3—外壳;4—螺钉;5—软管接头", "mm"]}]
+}

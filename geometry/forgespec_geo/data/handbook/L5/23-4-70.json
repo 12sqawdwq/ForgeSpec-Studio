@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-70「2.9.12 倍力气缸在传送带上的张紧/跑偏工艺上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-70 \"2.9.12 倍力气缸在传送带上的张紧/跑偏工艺上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1455 页表 23-4-70，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1455, table 23-4-70, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-70",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "2.9.12 倍力气缸在传送带上的张紧/跑偏工艺上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1455
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.9 真空/比例伺服/测量工艺的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1455, "text": ["1—传送带;2—辊轴;3—旋转轴承;", "4—压力弹簧;5—倍力气缸;", "应用", "6—气缸;7—辊轴张紧臂", "原理", "传送带上的张紧功能", "传送带系统一般都装有驱动、导向、张紧和调整滚子。为了保证传送带的正常工作,必须要保证两个功能,即笔直的路", "线传送和正确的传送带拉紧力。笔直的路线可以通过调整微呈凹形的辊轴,有30~40mm的调整范围就足够了。机械的", "边缘导向也可用作保证传送带的笔直线路,在这个系统中,传送带在边缘或中心提供了合适的缩颈,如图c和d所示。对", "于传送带的拉紧也有许多办法,在这个例子中,传送带空的侧面是以S形的方式通过一对拉紧滚子(如图b所示),所需的", "张力可以通过调节气缸的压力调整。拉紧和控制功能也可以组合到一个单滚子的结构中", "适用", "倍力气缸;调压阀;接近开关;标准气缸;安装脚架;双耳环;单气控阀;安装附件、管接头", "组件", "2.10 带导轨无杆气缸/叶片摆动气缸在包装上的应用"]}]
+}

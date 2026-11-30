@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 13-1-7「螺杆螺母摩擦系数f」的原样数据（第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 13-1-7 \"螺杆螺母摩擦系数f\" as printed (第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 734 页表 13-1-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 734, table 13-1-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "13-1-7",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "螺杆螺母摩擦系数f",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   734
+  ],
+  "part": "第13篇  螺旋传动、摩擦轮传动",
+  "chapter": "第1章  螺旋传动",
+  "section": "1.2 滑动螺旋传动计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 734, "tables": [
+   {"header_rows": 2, "rows": [
+     [["螺杆和螺母材料"], ["f 值"], ["螺杆和螺母材料"], ["f 值"]],
+     [["淬火钢和青铜", "钢和青铜", "钢和耐磨铸铁"], ["0.06~0.08", "0.08~0.10", "0.10~0.12"], ["钢和铸铁", "钢和钢"], ["0.12~0.15", "0.15~0.17"]]],
+    "normalized": {"columns": ["螺杆和螺母材料 / 淬火钢和青铜 钢和青铜 钢和耐磨铸铁", "f 值 / 0.06~0.08 0.08~0.10 0.10~0.12", "螺杆和螺母材料 / 钢和铸铁 钢和钢", "f 值 / 0.12~0.15 0.15~0.17"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

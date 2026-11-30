@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-12-9「防止落下回路」的原样数据（第23篇  气压传动 / 第12章  气动系统）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-12-9 \"防止落下回路\" as printed (第23篇  气压传动 / 第12章  气动系统). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1785 页表 23-12-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1785, table 23-12-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-12-9",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "防止落下回路",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1785
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第12章  气动系统",
+  "section": "2.5 防止落下回路"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1785, "text": ["利用制动气缸的防止落下回路", "利用端点锁定气缸的防止落下回路", "利用三通锁定阀1的调压弹簧可以设定一个安全压力。当", "利用单向减压阀2调节负载平衡压力。在上端点使五通电磁", "气源压力正常,即高于所设定的安全压力时,三通锁定阀1在", "阀1断电,控制端点锁定气缸4的锁定机构,可防止气缸落下。", "气源压力的作用下切换,使制动气缸的制动机构松开。当气", "此外,当气缸在行程中间,由于非正常情况使五通电磁阀断电时,", "源压力低于所设定的安全压力时,三通锁定阀1在复位弹簧", "利用气控单向阀3使气缸在行程中间停止。该回路使用控制阀", "的作用下复位,使其出口和排气口相通,制动机构锁紧,从而", "较少,回路较简单", "防止气缸落下。为了提高制动机构的响应速度,三通锁定阀", "1应尽可能靠近制动机构的气控口", "2.6 缓冲回路"]}]
+}

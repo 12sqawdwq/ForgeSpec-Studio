@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-6-18「振动输送槽固有频率」的原样数据（第19篇  机械振动的控制及利用 / 第6章  机械振动的利用）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-6-18 \"振动输送槽固有频率\" as printed (第19篇  机械振动的控制及利用 / 第6章  机械振动的利用). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1044 页表 19-6-18，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1044, table 19-6-18, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-6-18",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "振动输送槽固有频率",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1044
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第6章  机械振动的利用",
+  "section": "6.5 振动输送类振动机整体刚度和局部刚度的计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1044, "text": ["振动输送槽体段的固有角频率", "固有角频率/rad·s-1", "典型模型", "适用范围", "EJa", "nπ", "2", "振动输送机导向杆之间的各段槽体", "ωn1=", "(n=1,2,3,...)", "l(", ")", "mc", "振动输送机两端槽体段,系数a1参", "2", "EJa", "a1", "ωn1=", "l(", ")", "见表19-6-19", "mc", "振动输送机安装有传动部或给料口、", "3EJa", "ωn1=", "排料口的槽体段。集中力为相应部分", "(m/l+0.49mc)a2b2", "质量的惯性力", "3EJa", "振动输送机两端有给料口或排料口", "ωn1=", "(m/l+0.24mc)l4", "槽体段", "注:Ja—槽体的截面惯性矩,m4;m—集中质量,kg;mc—分布质量,kg/m;l—两支承的距离或悬臂长度,m;l1—外伸", "端长度,m;a,b—集中质量与两端的距离。"]}]
+}

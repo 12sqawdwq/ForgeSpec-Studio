@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-30「材料搭配系数KMP」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-30 \"材料搭配系数KMP\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1343 页表 15-4-30，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1343, table 15-4-30, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-30",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "材料搭配系数KMP",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1343
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "3.5 环面蜗杆传动承载能力计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1343, "text": ["KMP", "适用齿面滑动速度/m·s-1", "蜗杆硬度", "蜗轮材料", "ZCuSn10P1ZCuSn5Pb5Zn5", "<30", "1.0", "≥53HRC,=32~38HRC", "ZCuAl10Fe3", "<8", "0.8", "HT150", "<3", "0.4", "ZCuSn10P1ZCuSn5Pb5Zn5", "<10", "0.85", "≤280HB", "ZCuAl10Fe3", "<4", "0.75", "HT150", "<2", "0.3", "平面二次包络环面蜗杆传动承载能力计算", "已知平面二次包络环面蜗杆传动的传动比i12、蜗杆转速n1,输入功率P1或输出转矩T2,可按GB/T", "16444—1996中的额定输入功率P1和额定输出转矩T2(见表15-4-31)查得中心距a。", "功率表按工作载荷平稳、每天工作8h、每小时启动次数不大于10次、启动转矩为额定转矩的2.5倍、小时", "负荷率JC=100%、环境温度为20°C时,给出额定输入功率P1及额定输出转矩T2。当所设计传动的工作条件与", "上述情况不相同时,需要按以下公式计算:", "机械功率和输出转矩为", "P1≥P1wKAK1", "T2≥T2wKAK1", "热功率和输出转矩为", "P1≥P1wK2K3K4", "T2≥T2wK2K3K4", "式中 P1w———实际输入功率,kW;", "T2w———实际输出转矩,N·m;", "KA———使用系数,见表15-4-32;", "K1———启动频率系数,见表15-4-33;", "K2———小时负荷率系数,见表15-4-34;", "K3———环境温度系数,见表15-4-35;", "K4———冷却方式系数,见表15-4-36。", "传动效率可参考表15-4-37。"]}]
+}

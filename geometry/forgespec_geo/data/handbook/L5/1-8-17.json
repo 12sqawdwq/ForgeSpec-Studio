@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-8-17「管道入口压力及过滤」的原样数据（第1篇   一般设计资料 / 第8章  装配工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-8-17 \"管道入口压力及过滤\" as printed (第1篇   一般设计资料 / 第8章  装配工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 715 页表 1-8-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 715, table 1-8-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-8-17",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "管道入口压力及过滤",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   715
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第8章  装配工艺性",
+  "section": "配管通用技术条件(摘自JB/T5000.11—2007)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 715, "tables": [
+   {"header_rows": 2, "rows": [
+     [["管道名称"], ["入口压力、流量"], ["出口处液体状态"], ["出口液体过滤要求"], ["备 注"]],
+     [["等通径的工业用水", "管道"], ["选择适当的压力和流", "量,使管内液体达到紊", "流状态"], ["液柱离开管口水平喷", "射长度不小于100mm"], ["用180~240 目的过", "滤网接 2min,目测,无", "残留物为合格"], ["在冲洗过程中,用木", "棒或塑料棒逐段敲击,", "使杂质冲洗下去"]]],
+    "normalized": {"columns": ["管道名称 / 等通径的工业用水 管道", "入口压力、流量 / 选择适当的压力和流 量,使管内液体达到紊 流状态", "出口处液体状态 / 液柱离开管口水平喷 射长度不小于100mm", "出口液体过滤要求 / 用180~240 目的过 滤网接 2min,目测,无 残留物为合格", "备 注 / 在冲洗过程中,用木 棒或塑料棒逐段敲击, 使杂质冲洗下去"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-3-23「允许摩擦功与温升」的原样数据（第7篇  轴及其连接 / 第3章  离合器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-3-23 \"允许摩擦功与温升\" as printed (第7篇  轴及其连接 / 第3章  离合器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 637 页表 7-3-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 637, table 7-3-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-3-23",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "允许摩擦功与温升",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   637
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第3章  离合器",
+  "section": ") +J21-"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 637, "tables": [
+   {"header_rows": 2, "rows": [
+     [["A /J·m-2", "p"], ["Δt /°C", "p"]],
+     [["干式离合器(衬面材料为铜丝石棉) 5×105", "轻型坦克 (0.981~1.472)×105", "中型坦克 (1.472~2.452)×105", "重型坦克 (2.452~3.924)×105"], ["拖拉机(干式离合器) 3~5", "推土机、叉车(干式离合器) 约3", "履带车辆(坦克) 15~20", "离心离合器 70~75", "机床 150"]]],
+    "normalized": {"columns": ["A /J·m-2 p / 干式离合器(衬面材料为铜丝石棉) 5×105 轻型坦克 (0.981~1.472)×105 中型坦克 (1.472~2.452)×105 重型坦克 (2.452~3.924)×105", "Δt /°C p / 拖拉机(干式离合器) 3~5 推土机、叉车(干式离合器) 约3 履带车辆(坦克) 15~20 离心离合器 70~75 机床 150"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

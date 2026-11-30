@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-4-11「块式制动器计算」的原样数据（第7篇  轴及其连接 / 第4章  制动器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-4-11 \"块式制动器计算\" as printed (第7篇  轴及其连接 / 第4章  制动器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 752 页表 7-4-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 752, table 7-4-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-4-11",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "块式制动器计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   752
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第4章  制动器",
+  "section": "3.2 块(鼓)式制动器的设计计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 752, "text": ["计 算 公 式", "说    明", "计算内容", "D", "制动轮直径,mm", "制动瓦销轴孔长,mm", "l1+l2", "2F1", "δ1", "制动块摩擦面压强p3/MPa", "p3=", "DB2β×", "≤pp", "制动瓦宽,mm", "l1", "B2", "制动块包角,rad一般取β=70°或88°", "β", "许用压强(见表7-4-5)", "pp", "许用静压强,见表7-4-10", "psp", "1+μ2", "l1+l2", "KF1", "制动瓦销轴孔压强p4/MPa", "p4=", "×", "≤psp", "制动臂销轴孔径,mm", "d0", "2δ1d0", "l1", "l1,l2", "长度,mm"]}]
+}

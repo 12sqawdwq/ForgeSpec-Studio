@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-4-9「长行程块式主弹簧计算」的原样数据（第7篇  轴及其连接 / 第4章  制动器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-4-9 \"长行程块式主弹簧计算\" as printed (第7篇  轴及其连接 / 第4章  制动器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 751 页表 7-4-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 751, table 7-4-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-4-9",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "长行程块式主弹簧计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   751
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第4章  制动器",
+  "section": "3.2 块(鼓)式制动器的设计计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 751, "tables": [
+   {"header_rows": 6, "rows": [
+     [["计 算 内 容"], ["公 式"], ["说 明"]],
+     [["额定工作力F /N", "e"], ["F", "F = n", "e i η′", "2"], ["K 行程利用系数,", "h", "对电磁液压推动器,K =1", "h", "对其他推动器,K =0.5~0.6", "h", "L 主弹簧自由长度,mm", "0", "C 主弹簧刚度,N/mm", "η′ 弹簧到闸瓦间的机械效率0.9~0.95", "i ,i 见表7-4-7", "1 2", "F 制动瓦额定正压力(见表7-4-8)", "n"]],
+     [["与闸瓦磨损量对应的弹簧", "伸长量L′/mm"], ["当驱动装置有补偿行程时", "h", "L′=0.95 1", "i", "1", "当利用额定行程h 的一部分作为补偿行", "e", "程时", "h", "L′=0.95(1-K ) e", "h i", "1"], []],
+     [["安装长度L /mm", "1"], ["F", "L =L -( e+L′)", "1 0 C"], []],
+     [["安装力F /N", "1"], ["F =F +CL′", "1 e"], []],
+     [["最大工作力F /N", "emax"], ["K h", "F =F +C( L′+ h e)", "emax e i", "1"], []]],
+    "normalized": {"columns": ["计 算 内 容 / 额定工作力F /N e / 与闸瓦磨损量对应的弹簧 伸长量L′/mm / 安装长度L /mm 1 / 安装力F /N 1 / 最大工作力F /N emax", "公 式 / F F = n e i η′ 2 / 当驱动装置有补偿行程时 h L′=0.95 1 i 1 当利用额定行程h 的一部分作为补偿行 e 程时 h L′=0.95(1-K ) e h i 1 / F L =L -( e+L′) 1 0 C / F =F +CL′ 1 e / K h F =F +C( L′+ h e) emax e i 1", "说 明 / K 行程利用系数, h 对电磁液压推动器,K =1 h 对其他推动器,K =0.5~0.6 h L 主弹簧自由长度,mm 0 C 主弹簧刚度,N/mm η′ 弹簧到闸瓦间的机械效率0.9~0.95 i ,i 见表7-4-7 1 2 F 制动瓦额定正压力(见表7-4-8) n / 当驱动装置有补偿行程时 h L′=0.95 1 i 1 当利用额定行程h 的一部分作为补偿行 e 程时 h L′=0.95(1-K ) e h i 1 / F L =L -( e+L′) 1 0 C / F =F +CL′ 1 e"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

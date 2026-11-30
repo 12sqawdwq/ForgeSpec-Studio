@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-44「量柱测量距计算」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-44 \"量柱测量距计算\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1024 页表 15-1-44，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1024, table 15-1-44, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-44",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "量柱测量距计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1024
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "5.5 量柱(球)测量距"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1024, "tables": [
+   {"header_rows": 11, "rows": [
+     [["名 称"], [], [], ["直齿轮(外啮合、内啮合)"], ["斜齿轮(外啮合、内啮合)"]],
+     [["标准", "齿轮"], ["量柱", "(球)直", "径d", "p"], ["外齿轮"], ["对α(或α )=20°的齿轮,按z(斜齿轮用z )和x =0查图15-1-32", "n v n"], []],
+     [[], [], ["内齿轮"], ["d =1.65m", "p"], ["d =1.65m", "p n"]],
+     [[], ["量柱(球)中心所", "在圆的压力角α", "M"], [], ["invα =invα± d p ∓π", "M mzcosα 2z"], ["invα =invα± d p ∓π", "Mt t m zcosα 2z", "n n"]],
+     [[], ["量柱", "(球)测", "量距M"], ["偶数齿"], ["mzcosα", "M= ±d", "cosα p", "M"], ["mzcosα", "M= t t±d", "cosα p", "Mt"]],
+     [[], [], ["奇数齿"], ["mzcosα 90°", "M= cos ±d", "cosα z p", "M"], ["M=m tzcosα tcos90°", "±d", "cosα z p", "Mt"]],
+     [["变位", "齿轮"], ["量柱", "(球)直", "径d", "p"], ["外齿轮"], ["对α(或α )=20°的齿轮,按z(斜齿轮用z )和x 查图15-1-32", "n v n"], []],
+     [[], [], ["内齿轮"], ["d =1.65m", "p"], ["d =1.65m", "p n"]],
+     [[], ["量柱(球)中心所", "在圆的压力角α", "M"], [], ["invα =invα± d p ∓π +2xtanα", "M mzcosα 2z z"], ["invα =invα± d p ∓π +2x ntanα n", "Mt t m zcosα 2z z", "n n"]],
+     [[], ["量柱", "(球)测", "量距M"], ["偶数齿"], ["mzcosα", "M= ±d", "cosα p", "M"], ["mzcosα", "M= t t±d", "cosα p", "Mt"]],
+     [[], [], ["奇数齿"], ["mzcosα 90°", "M= cos ±d", "cosα z p", "M"], ["M=m tzcosα tcos90°", "±d", "cosα z p", "Mt"]]],
+    "normalized": {"columns": ["名 称 / 标准 齿轮 / 变位 齿轮", "名 称 / 量柱 (球)直 径d p / 量柱(球)中心所 在圆的压力角α M / 量柱 (球)测 量距M", "名 称 / 外齿轮 / 内齿轮 / 量柱(球)中心所 在圆的压力角α M / 偶数齿 / 奇数齿", "直齿轮(外啮合、内啮合) / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x =0查图15-1-32 n v n / d =1.65m p / invα =invα± d p ∓π M mzcosα 2z / mzcosα M= ±d cosα p M / mzcosα 90° M= cos ±d cosα z p M / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x 查图15-1-32 n v n / invα =invα± d p ∓π +2xtanα M mzcosα 2z z", "斜齿轮(外啮合、内啮合) / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x =0查图15-1-32 n v n / d =1.65m p n / invα =invα± d p ∓π Mt t m zcosα 2z n n / mzcosα M= t t±d cosα p Mt / M=m tzcosα tcos90° ±d cosα z p Mt / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x 查图15-1-32 n v n / invα =invα± d p ∓π +2x ntanα n Mt t m zcosα 2z z n n"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-1-19「杆组静定与惯性力」的原样数据（第4篇  机构 / 第1章  机构分析的常用方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-1-19 \"杆组静定与惯性力\" as printed (第4篇  机构 / 第1章  机构分析的常用方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1685 页表 4-1-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1685, table 4-1-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-1-19",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "杆组静定与惯性力",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1685
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第1章  机构分析的常用方法",
+  "section": "3.1 杆组静定条件和构件惯性力的计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1685, "tables": [
+   {"header_rows": 4, "rows": [
+     [["运动副类", "型及简图"], ["转动副(P )", "5"], [], ["移动副(P )", "5"], ["平面高副(P )", "4"]],
+     [["运动副反", "力要素"], ["已知"], ["R 作用点通过转动副", "12", "中心"], ["R 垂直于导路(不计摩擦)", "12"], ["R 通过接触点K,方向沿公法线nn", "12"]],
+     [[], ["待求"], ["R 的大小和方向", "12"], ["R 的大小和作用点", "12"], ["R 的大小", "12"]],
+     [["静定条件"], ["杆组有n个杆件,可列出3n个独立的力平衡方程式,杆组的F=3n-2P -P =0,因而当作用于n个构件、P 和P", "5 4 5 4", "运动副的杆组上的外力已知时,平衡方程数3n恰好等于2P +P 个未知反力要素。 故杆组中的所有未知力均可求", "5 4", "得。 求P =0时,n/P =2/3;当P ≠0时,n∶P ∶P =1∶1∶1,所有杆组均满足静定条件", "4 5 4 5 4"], [], [], []]],
+    "normalized": {"columns": ["运动副类 型及简图 / 运动副反 力要素 / 静定条件", "转动副(P ) 5 / 已知 / 待求 / 杆组有n个杆件,可列出3n个独立的力平衡方程式,杆组的F=3n-2P -P =0,因而当作用于n个构件、P 和P 5 4 5 4 运动副的杆组上的外力已知时,平衡方程数3n恰好等于2P +P 个未知反力要素。 故杆组中的所有未知力均可求 5 4 得。 求P =0时,n/P =2/3;当P ≠0时,n∶P ∶P =1∶1∶1,所有杆组均满足静定条件 4 5 4 5 4", "转动副(P ) 5 / R 作用点通过转动副 12 中心 / R 的大小和方向 12", "移动副(P ) 5 / R 垂直于导路(不计摩擦) 12 / R 的大小和作用点 12", "平面高副(P ) 4 / R 通过接触点K,方向沿公法线nn 12 / R 的大小 12"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

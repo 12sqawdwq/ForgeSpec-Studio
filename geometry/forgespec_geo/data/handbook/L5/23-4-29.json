@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-29「2.2.6 标准气缸/倍力气缸在木梯横挡的装配工艺的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-29 \"2.2.6 标准气缸/倍力气缸在木梯横挡的装配工艺的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1437 页表 23-4-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1437, table 23-4-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-29",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "2.2.6 标准气缸/倍力气缸在木梯横挡的装配工艺的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1437
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.2 气动产品在装配工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1437, "text": ["虽然铝型材的梯子已变得越来越", "流行,但传统的木头梯子依然在生", "产。安装横挡条的工作可通过气缸", "实现,并能做到压力均衡。为了能较", "1—气缸或倍力气缸;", "好地完成该工作,特别需要注意的是", "2—压块;3—木制横挡;", "工件(横挡)必须被安装在一条直线", "应用", "4—支撑;5—基架;", "上,支撑架由弹簧钢制成。完成这一", "原理", "6—安装脚架;7—梯子侧板;", "操作的方法很简单,而且还可以将这", "8—压合工作台", "一方法用于其他同类的操作。例如,", "多个气缸冲压能被用来制作家具。", "也可将此方法推广,例如,通过一个", "钻模用于安装气缸,或用于安装侧面", "托架", "适用", "标准气缸或倍力气缸;接近开关;单气控阀;安装脚架;双手安全启动模块;安装附件;管接头", "组件"]}]
+}

@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-7-9「真空吸盘运动受力计算」的原样数据（第23篇  气压传动 / 第7章  真空元件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-7-9 \"真空吸盘运动受力计算\" as printed (第23篇  气压传动 / 第7章  真空元件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1647 页表 23-7-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1647, table 23-7-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-7-9",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "真空吸盘运动受力计算",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1647
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第7章  真空元件",
+  "section": "3.3 真空吸盘运动时力的分析及计算、举例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1647, "tables": [
+   {"header_rows": 4, "rows": [
+     [["运动方式"], ["原 理"], ["计算公式"], ["说明"]],
+     [["情况1"], ["真空气爪处于水平位置,动作方向为垂", "直方向(最佳的情况)"], ["F =m(g+a)S", "H"], ["m—质量,kg", "g—重力加速度,m/s2", "a—加速度,m/s2", "μ—摩擦因数", "S—安全系数"]],
+     [["情况2"], ["真空气爪处于水平位置,动作方向为", "水平方向"], ["a", "F =m(g+ )S", "H μ"], []],
+     [["情况3"], ["真空气爪处于垂直位置,动作方向为垂直方向", "(最糟糕的情况)"], ["m", "F = (g+a)S", "H μ"], []]],
+    "normalized": {"columns": ["运动方式 / 情况1 / 情况2 / 情况3", "原 理 / 真空气爪处于水平位置,动作方向为垂 直方向(最佳的情况) / 真空气爪处于水平位置,动作方向为 水平方向 / 真空气爪处于垂直位置,动作方向为垂直方向 (最糟糕的情况)", "计算公式 / F =m(g+a)S H / a F =m(g+ )S H μ / m F = (g+a)S H μ", "说明 / m—质量,kg g—重力加速度,m/s2 a—加速度,m/s2 μ—摩擦因数 S—安全系数 / a F =m(g+ )S H μ"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-192「油箱油液冷却与加热计算」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-192 \"油箱油液冷却与加热计算\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 780 页表 21-8-192，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 780, table 21-8-192, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-192",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "油箱油液冷却与加热计算",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   780
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "5.4 油箱中油液的冷却与加热"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 780, "tables": [
+   {"header_rows": 0, "rows": [
+     [["蒸汽压力/kPa"], ["45"], ["83"], ["125"], [], ["150"], ["200"], [], ["300"], ["400"], ["500"]],
+     [["( L )", "d", "max"], ["100"], ["125"], ["150"], [], ["175"], ["200"], [], ["225"], ["250"], ["275"]],
+     [["(2)电加热器的计算"], [], [], [], ["η———热效率,取0.6~0.8"], [], [], [], [], [], []],
+     [["电加热器的功率"], [], [], [], [], [], [], [], [], [], []],
+     [["N=H/860η (kW)"], [], [], [], [], [], [], [], [], [], []],
+     [["装设电加热器后,可以根据允许的最高、最低油温自动"], [], [], [], [], [], [], [], [], [], []],
+     [["进行"], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["蒸汽压力/kPa", "45", "83", "125", null, "150", "200", null, "300", "400", "500"],
+      ["( L )", "100", "125", "150", null, "175", "200", null, "225", "250", "275"],
+      ["d", "100", "125", "150", null, "175", "200", null, "225", "250", "275"],
+      ["max", "100", "125", "150", null, "175", "200", null, "225", "250", "275"],
+      ["(2)电加热器的计算", null, null, null, "η———热效率,取0.6~0.8", null, null, null, null, null, null],
+      ["电加热器的功率", null, null, null, null, null, null, null, null, null, null],
+      ["N=H/860η (kW)", null, null, null, null, null, null, null, null, null, null],
+      ["装设电加热器后,可以根据允许的最高、最低油温自动", null, null, null, null, null, null, null, null, null, null],
+      ["进行", null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

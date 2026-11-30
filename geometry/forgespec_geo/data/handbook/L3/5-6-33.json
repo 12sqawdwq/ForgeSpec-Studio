@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-6-33「触觉要求设计准则」的原样数据（第5篇  机械产品结构设计 / 第6章  符合人机工程学的设计准则）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-6-33 \"触觉要求设计准则\" as printed (第5篇  机械产品结构设计 / 第6章  符合人机工程学的设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 2002 页表 5-6-33，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 2002, table 5-6-33, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-6-33",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "触觉要求设计准则",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   2002
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第6章  符合人机工程学的设计准则",
+  "section": "5.3 满足触觉要求的设计准则"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 2002, "text": ["(1)与人接触", "机械的座椅、手柄、脚踏板等都是与人直接接触的部分。这些部分的表面形状应适合使用者的身体形状和", "的零件表面形状", "使用要求,采用适当的曲面", "设计宜人准则", "(2)与人接触", "在汽车紧急制动的时候,如果制动踏板表面太光滑而使操作者的脚从制动踏板上面滑脱,必将导致发生事", "故。因此,手柄、脚踏板等表面质量设计也是一个不能忽视的问题。经常用手操作的手柄手轮等,应该有适当", "的零件表面性质", "粗糙度和硬度,使手感柔软,不易打滑,操作省力,利于长时间搬动", "选择准则", "6", "按美学造型要求的人机学设计准则", "机械产品美观会给使用者以快感,不易疲劳。可以减少由于精力疲惫而产生的误操作,而且能提高产品的竞", "争能力。工业美术设计目前已迅速地得到了重视。机械产品的品种很多,它们的美术设计应随产品而异。工业美", "术设计主要包括尺度比例适当、造型舒适、色彩谐调三个方面,下面分别介绍。"]}]
+}

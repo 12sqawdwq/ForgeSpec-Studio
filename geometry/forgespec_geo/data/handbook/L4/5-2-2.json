@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-2-2「静应力强度计算公式」的原样数据（第5篇  机械产品结构设计 / 第2章  提高强度、刚度和延长疲劳寿命的设计准则）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-2-2 \"静应力强度计算公式\" as printed (第5篇  机械产品结构设计 / 第2章  提高强度、刚度和延长疲劳寿命的设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1938 页表 5-2-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1938, table 5-2-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-2-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "静应力强度计算公式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1938
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第2章  提高强度、刚度和延长疲劳寿命的设计准则",
+  "section": "提高静强度的结构设计准则"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1938, "tables": [
+   {"header_rows": 4, "rows": [
+     [["计算项目"], [], ["计算公式"], ["符号说明"]],
+     [["拉、压"], ["强度计算"], ["F", "σ= ≤[σ]", "A"], ["F———零件所受拉(压)力,N;", "A———零件截面面积,mm2;", "σ———拉(压)应力,MPa;", "[σ]———许用拉(压)应力,MPa"]],
+     [["弯曲"], [], ["M", "σ= ≤[σ]", "W"], ["M———零件所受弯曲力矩,N·mm;", "W———零件抗弯截面系数,mm3;", "σ———弯曲应力,MPa;", "[σ]———许用弯曲应力,MPa"]],
+     [["扭转"], [], ["T", "τ = ≤[τ]", "W", "k"], ["T———零件所受弯曲力矩,N·mm;", "W ———零件抗扭截面系数,mm3;", "k", "τ———扭剪应力,MPa;", "[τ]———许用扭剪应力,MPa"]]],
+    "normalized": {"columns": ["计算项目 / 拉、压 / 弯曲 / 扭转", "计算项目 / 强度计算 / 弯曲", "计算公式 / F σ= ≤[σ] A / M σ= ≤[σ] W / T τ = ≤[τ] W k", "符号说明 / F———零件所受拉(压)力,N; A———零件截面面积,mm2; σ———拉(压)应力,MPa; [σ]———许用拉(压)应力,MPa / M———零件所受弯曲力矩,N·mm; W———零件抗弯截面系数,mm3; σ———弯曲应力,MPa; [σ]———许用弯曲应力,MPa / T———零件所受弯曲力矩,N·mm; W ———零件抗扭截面系数,mm3; k τ———扭剪应力,MPa; [τ]———许用扭剪应力,MPa"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

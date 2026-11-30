@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-11-7「板弹簧许用弯曲应力」的原样数据（第12篇  弹簧 / 第11章  板弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-11-7 \"板弹簧许用弯曲应力\" as printed (第12篇  弹簧 / 第11章  板弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 620 页表 12-11-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 620, table 12-11-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-11-7",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "板弹簧许用弯曲应力",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   620
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第11章  板弹簧",
+  "section": "3.2 许用弯曲应力"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 620, "tables": [
+   {"header_rows": 4, "rows": [
+     [["板弹簧种类"], ["许用弯曲应力σ /MPa", "p"], ["板弹簧种类"], ["许用弯曲应力σ /MPa", "p"]],
+     [["机车、货车、电车等的板簧"], ["441~490"], ["载重汽车的前板簧"], ["343~441"]],
+     [["轻型汽车的前板簧"], ["441~490"], ["载重汽车、拖车的后板簧"], ["441~490"]],
+     [["轻型汽车的后板簧"], ["490~588"], ["缓冲器板簧"], ["294~392"]]],
+    "normalized": {"columns": ["板弹簧种类 / 机车、货车、电车等的板簧 / 轻型汽车的前板簧 / 轻型汽车的后板簧", "许用弯曲应力σ /MPa p / 441~490 / 490~588", "板弹簧种类 / 载重汽车的前板簧 / 载重汽车、拖车的后板簧 / 缓冲器板簧", "许用弯曲应力σ /MPa p / 343~441 / 441~490 / 294~392"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

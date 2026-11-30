@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-68「锥齿轮类型选择」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-68 \"锥齿轮类型选择\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1277 页表 15-3-68，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1277, table 15-3-68, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-68",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "锥齿轮类型选择",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1277
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "9.3 锥齿轮设计的选型"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1277, "tables": [
+   {"header_rows": 6, "rows": [
+     [["锥 齿 轮 类 型"], [], ["直 齿"], ["斜 齿"], ["曲 齿"]],
+     [["特 征"], ["强度比"], ["弱(d =100)", "1"], ["中(d =83~90)", "1"], ["强(d =80~83)", "1"]],
+     [[], ["噪 声"], ["高"], ["中"], ["低"]],
+     [[], ["加工费用"], ["低(刨齿)"], [], ["高(铣齿)"]],
+     [[], ["速 度"], ["低 速"], ["中 速"], ["高 速"]],
+     [[], ["轴向力"], ["安全(离开锥顶)"], ["选择得当,主传动可离开锥顶"], []]],
+    "normalized": {"columns": ["锥 齿 轮 类 型 / 特 征", "锥 齿 轮 类 型 / 强度比 / 噪 声 / 加工费用 / 速 度 / 轴向力", "直 齿 / 弱(d =100) 1 / 高 / 低(刨齿) / 低 速 / 安全(离开锥顶)", "斜 齿 / 中(d =83~90) 1 / 中 / 低(刨齿) / 中 速 / 选择得当,主传动可离开锥顶", "曲 齿 / 强(d =80~83) 1 / 低 / 高(铣齿) / 高 速"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

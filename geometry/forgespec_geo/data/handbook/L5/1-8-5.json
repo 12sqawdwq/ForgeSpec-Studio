@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-8-5「4.3.1 滚动轴承」的原样数据（第1篇   一般设计资料 / 第8章  装配工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-8-5 \"4.3.1 滚动轴承\" as printed (第1篇   一般设计资料 / 第8章  装配工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 709 页表 1-8-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 709, table 1-8-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-8-5",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "4.3.1 滚动轴承",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   709
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第8章  装配工艺性",
+  "section": "4.3 典型部件的装配"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 709, "tables": [
+   {"header_rows": 1, "rows": [
+     [["轴承外径D"], ["b", "max"], ["h", "max"]],
+     [["≤120"], ["0.10"], ["10"]],
+     [[">120~260"], ["0.15"], ["15"]],
+     [[">260~400"], ["0.20"], ["20"]],
+     [[">400"], ["0.25"], ["30"]]],
+    "normalized": {"columns": ["轴承外径D", "b max", "h max"],
+     "rows": [
+      ["≤120", "0.10", "10"],
+      [">120~260", "0.15", "15"],
+      [">260~400", "0.20", "20"],
+      [">400", "0.25", "30"]],
+     "unaligned": [
+      ]}}]}]
+}

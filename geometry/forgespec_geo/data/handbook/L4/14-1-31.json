@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-31「小带轮包角计算」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-31 \"小带轮包角计算\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 830–831 页表 14-1-31，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 830–831, table 14-1-31, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-31",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "小带轮包角计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   830,
+   831
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "3.3 设计计算(摘自JB/T5983—1992)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 830, "text": ["一般α1≥120°,如α1较小,应增大", "a或采用张紧轮", "特定条件:i=1,α1=α2=180°", "特定有效长度,平稳载荷"]},
+  {"page": 831, "tables": [
+   {"header_rows": 6, "rows": [
+     [["计算项目"], ["单位"], ["公 式 及 数 据"], ["说 明"]],
+     [["带的楔数z"], [], ["P", "z= d", "(P +ΔP )K K", "1 1 α L", "z按表14-1-24取整数"], ["K ———包角修正系数,见表14-1-35", "α", "K ———带长修正系数,见表14-1-36", "L"]],
+     [["有效圆周力F", "t"], ["N"], ["P", "F = d103", "t v"], []],
+     [["带的紧边拉力F", "1"], ["N"], ["K", "F =F ( r )", "1 t K -1", "r"], ["K ———带与带轮的楔合系数,见表14-1-37", "r"]],
+     [["带的松边拉力F", "2"], ["N"], ["F =F -F", "2 1 t"], []],
+     [["作用在轴上的力F", "r"], ["N"], ["α", "F =(F +F )sin 1", "r 1 2 2"], []]],
+    "normalized": {"columns": ["计算项目 / 带的楔数z / 有效圆周力F t / 带的紧边拉力F 1 / 带的松边拉力F 2 / 作用在轴上的力F r", "单位 / 带的楔数z / N", "公 式 及 数 据 / P z= d (P +ΔP )K K 1 1 α L z按表14-1-24取整数 / P F = d103 t v / K F =F ( r ) 1 t K -1 r / F =F -F 2 1 t / α F =(F +F )sin 1 r 1 2 2", "说 明 / K ———包角修正系数,见表14-1-35 α K ———带长修正系数,见表14-1-36 L / P F = d103 t v / K ———带与带轮的楔合系数,见表14-1-37 r / F =F -F 2 1 t"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

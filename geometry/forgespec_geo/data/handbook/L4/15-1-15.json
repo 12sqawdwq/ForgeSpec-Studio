@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-15「不产生顶切最多齿数」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-15 \"不产生顶切最多齿数\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 971 页表 15-1-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 971, table 15-1-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-15",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "不产生顶切最多齿数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   971
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": ") ≥(0.25~0.4)m"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 971, "text": ["不产生顶切的最多齿数", "10", "11", "12", "13", "14", "15", "16", "17", "z0", "5", "7", "11", "16", "26", "45", "101", "zmax", "∞", "3.5 外啮合齿轮变位系数的选择", "3.5.1 变位系数的选择方法"]}]
+}

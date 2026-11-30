@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-2-23「液压泵流量计算」的原样数据（第21篇  液压传动 / 第2章  液压系统设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-2-23 \"液压泵流量计算\" as printed (第21篇  液压传动 / 第2章  液压系统设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 68 页表 21-2-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 68, table 21-2-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-2-23",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "液压泵流量计算",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   68
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第2章  液压系统设计",
+  "section": "2.14 液压系统设计计算举例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 68, "tables": [
+   {"header_rows": 5, "rows": [
+     [["项 目"], ["计 算 式"], ["单位"], ["式中符号的意义"]],
+     [["大泵流量Q", "1"], ["Q =Q ×80%=132×80%=106", "1 max"], ["L/min"], ["Q ———系统最大所需流量,Q =132L/min", "max max", "n ———驱动泵的电动机工作转速,n =", "D D", "1470r/min"]],
+     [["小泵流量Q", "2"], ["Q =Q ×20%=132×20%=26.4", "2 max"], ["L/min"], []],
+     [["大泵排量q", "1"], ["q =Q 1×103= 106 ×103=72", "1 n 1470", "D"], ["mL/r"], []],
+     [["小泵排量q", "2"], ["=Q 2×103=26.4", "q ×103=18", "2 n 1470", "D"], ["mL/r"], []]],
+    "normalized": {"columns": ["项 目 / 大泵流量Q 1 / 小泵流量Q 2 / 大泵排量q 1 / 小泵排量q 2", "计 算 式 / Q =Q ×80%=132×80%=106 1 max / Q =Q ×20%=132×20%=26.4 2 max / q =Q 1×103= 106 ×103=72 1 n 1470 D / =Q 2×103=26.4 q ×103=18 2 n 1470 D", "单位 / L/min / mL/r", "式中符号的意义 / Q ———系统最大所需流量,Q =132L/min max max n ———驱动泵的电动机工作转速,n = D D 1470r/min / L/min / mL/r"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

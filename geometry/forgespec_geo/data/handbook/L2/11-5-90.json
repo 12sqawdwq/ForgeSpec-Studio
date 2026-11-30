@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-5-90「密封圈材料及使用范围」的原样数据（第11篇  润滑与密封 / 第5章  密封件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-5-90 \"密封圈材料及使用范围\" as printed (第11篇  润滑与密封 / 第5章  密封件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 504 页表 11-5-90，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 504, table 11-5-90, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-5-90",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "密封圈材料及使用范围",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   504
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第5章  密封件",
+  "section": "U形内骨架橡胶密封圈(摘自JB/T6997—2007)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 504, "tables": [
+   {"header_rows": 3, "rows": [
+     [["表11-5-90"], [], ["密封圈材料特性与使用范围"], [], []],
+     [["胶料材质"], ["胶料特性"], ["工作压力", "/MPa"], ["工作温度", "/°C"], ["工作介质"]],
+     [["丁腈橡胶XA7453", "氟橡胶XD7433"], ["耐油", "耐油、耐高温"], ["≤4"], ["-40~100", "-25~200"], ["矿物油、水-乙二醇、空气、水", "空气、水、矿物油"]]],
+    "normalized": {"columns": ["表11-5-90 / 胶料材质 / 丁腈橡胶XA7453 氟橡胶XD7433", "表11-5-90 / 胶料特性 / 耐油 耐油、耐高温", "密封圈材料特性与使用范围 / 工作压力 /MPa / ≤4", "密封圈材料特性与使用范围 / 工作温度 /°C / -40~100 -25~200", "密封圈材料特性与使用范围 / 工作介质 / 矿物油、水-乙二醇、空气、水 空气、水、矿物油"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

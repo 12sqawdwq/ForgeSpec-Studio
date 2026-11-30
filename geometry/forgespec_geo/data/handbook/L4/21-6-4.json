@@ -1,0 +1,63 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-6-4「液压缸允许行程计算」的原样数据（第21篇  液压传动 / 第6章  液压缸）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-6-4 \"液压缸允许行程计算\" as printed (第21篇  液压传动 / 第6章  液压缸). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 312 页表 21-6-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 312, table 21-6-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-6-4",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "液压缸允许行程计算",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   312
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第6章  液压缸",
+  "section": "液压缸主要技术性能参数的计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 312, "tables": [
+   {"header_rows": 5, "rows": [
+     [["欧拉载荷条件", "(末端条件)"], ["图 示"], ["液压缸安装型式"], ["最大允许", "长度L", "k"], ["计算长度", "L"], ["允许行程S"]],
+     [["两端铰接,", "刚 性 导 向", "n=1"], [], [], ["192.4d2", "L =", "k", "D p", "(安全系数n =", "k", "3.5时)", "L ———最大计算", "k", "长度,mm", "D———液压缸内", "径,mm", "d———活塞杆直", "径,mm", "p———工作压力,", "MPa"], ["L=L", "k"], ["1", "S= (L-l -l )", "2 1 2"]],
+     [[], [], [], [], [], ["S=L-l -K", "2"]],
+     [["一端铰接,", "刚性导向,一", "端刚性固定", "n=2"], [], [], [], ["L= 2L", "k"], ["S=L-l -l", "1 2"]],
+     [[], [], [], [], [], ["S=L-l -l", "1 2"]],
+     [[], [], [], [], [], ["1", "S= (L-l -l )", "2 1 2"]],
+     [["两端刚性", "固定,刚性导", "向n=4"], [], [], [], ["L=2L", "k"], ["S=L-l", "1"]],
+     [[], [], [], [], [], ["S=L-l", "1"]],
+     [[], [], [], [], [], ["1", "S= (L-l )", "2 1"]],
+     [["一端刚性", "固定,一端自", "1", "由n=", "4"], [], [], [], ["L", "L= k", "2"], ["S=L-l", "1"]],
+     [[], [], [], [], [], ["S=L-l", "1"]],
+     [[], [], [], [], [], []],
+     [[], [], [], [], [], ["1", "S= (L-l )", "2 1"]],
+     [[], [], [], [], [], []]],
+    "normalized": {"columns": ["欧拉载荷条件 (末端条件) / 两端铰接, 刚 性 导 向 n=1 / 一端铰接, 刚性导向,一 端刚性固定 n=2", "图 示 / 两端铰接, 刚 性 导 向 n=1 / 一端铰接, 刚性导向,一 端刚性固定 n=2", "液压缸安装型式 / 两端铰接, 刚 性 导 向 n=1 / 一端铰接, 刚性导向,一 端刚性固定 n=2", "最大允许 长度L k / 192.4d2 L = k D p (安全系数n = k 3.5时) L ———最大计算 k 长度,mm D———液压缸内 径,mm d———活塞杆直 径,mm p———工作压力, MPa / 一端铰接, 刚性导向,一 端刚性固定 n=2", "计算长度 L / L=L k / L= 2L k", "允许行程S / 1 S= (L-l -l ) 2 1 2 / S=L-l -K 2 / S=L-l -l 1 2"],
+     "rows": [
+      [null, null, null, null, null, "1"],
+      [null, null, null, null, null, "S= (L-l -l )"],
+      [null, null, null, null, null, "2 1 2"],
+      [null, null, null, null, null, "S=L-l"],
+      [null, null, null, null, null, "1"],
+      [null, null, null, null, null, "1"],
+      [null, null, null, null, null, "S= (L-l )"],
+      [null, null, null, null, null, "2 1"],
+      [null, null, null, null, null, "S=L-l"],
+      [null, null, null, null, null, "1"],
+      [null, null, null, null, null, "1"],
+      [null, null, null, null, null, "S= (L-l )"],
+      [null, null, null, null, null, "2 1"]],
+     "unaligned": [
+      {"row": 6, "cells": [["两端刚性", "固定,刚性导", "向n=4"], [], [], [], ["L=2L", "k"], ["S=L-l", "1"]]},
+      {"row": 9, "cells": [["一端刚性", "固定,一端自", "1", "由n=", "4"], [], [], [], ["L", "L= k", "2"], ["S=L-l", "1"]]},
+      {"row": 11, "cells": [[], [], [], [], [], []]},
+      {"row": 13, "cells": [[], [], [], [], [], []]}]}}]}]
+}

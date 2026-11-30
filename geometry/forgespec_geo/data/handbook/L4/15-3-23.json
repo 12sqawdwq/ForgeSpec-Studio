@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-23「轴向力的选择设计」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-23 \"轴向力的选择设计\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1242 页表 15-3-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1242, table 15-3-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-23",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轴向力的选择设计",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1242
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "5.2 轴向力的选择设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1242, "tables": [
+   {"header_rows": 4, "rows": [
+     [["a"], ["b"], ["c"], ["d"]],
+     [["减速传动"], ["增速传动"], ["同向组合"], ["异向组合"]],
+     [["小轮主动"], ["大轮主动"], ["+"], ["-"]],
+     [["大轮从动"], ["小轮从动"], ["-"], ["+"]]],
+    "normalized": {"columns": ["a / 减速传动 / 小轮主动 / 大轮从动", "b / 增速传动 / 大轮主动 / 小轮从动", "c / 同向组合 / + / -", "d / 异向组合 / - / +"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

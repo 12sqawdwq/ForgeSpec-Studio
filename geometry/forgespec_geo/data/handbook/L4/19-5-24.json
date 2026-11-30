@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-24「5.1.1 动力吸振器工作原理」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-24 \"5.1.1 动力吸振器工作原理\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 992 页表 19-5-24，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 992, table 19-5-24, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-24",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "5.1.1 动力吸振器工作原理",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   992
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": "5.1 动力吸振器设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 992, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["简 图"], ["说 明"]],
+     [["使用条件"], [], ["基本恒定的激振圆频率ω 接近于主系统的固有角频", "率ω = K /m ,系统处于共振状态,又无足够阻尼抑", "n 1 1", "制振动,振动比较强烈"]],
+     [["增设辅助弹簧质", "量系统"], [], ["当ω≈ω = K /m 时,在主系统上再安装一个m", "n 1 1 2", "和K 的辅助系统,要求条件是ω = K /m =ω ,把", "2 22 2 2 n", "单自由度系统变为二自由度系统"]],
+     [["二自由度系统的", "稳态响应"], [], ["系统不可能无阻尼:", "B ≈0", "1", "B = 1 ×F 0", "2 (1-Z2)(1+S -Z2)-S K", "1 1 1", "主系统的强烈振动为辅助系统所吸收"]]],
+    "normalized": {"columns": ["项 目 / 使用条件 / 增设辅助弹簧质 量系统 / 二自由度系统的 稳态响应", "简 图 / 使用条件 / 增设辅助弹簧质 量系统", "说 明 / 基本恒定的激振圆频率ω 接近于主系统的固有角频 率ω = K /m ,系统处于共振状态,又无足够阻尼抑 n 1 1 制振动,振动比较强烈 / 当ω≈ω = K /m 时,在主系统上再安装一个m n 1 1 2 和K 的辅助系统,要求条件是ω = K /m =ω ,把 2 22 2 2 n 单自由度系统变为二自由度系统 / 系统不可能无阻尼: B ≈0 1 B = 1 ×F 0 2 (1-Z2)(1+S -Z2)-S K 1 1 1 主系统的强烈振动为辅助系统所吸收"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

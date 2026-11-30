@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-48「6.3.2 精度等级的选择」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-48 \"6.3.2 精度等级的选择\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1041 页表 15-1-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1041, table 15-1-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-48",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.3.2 精度等级的选择",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1041
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "6.3 齿轮精度等级及其选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1041, "tables": [
+   {"header_rows": 5, "rows": [
+     [["类型"], ["精度等级"], ["类型"], ["精度等级"], ["类型"], ["精度等级"], ["类型"], ["精度等级"]],
+     [["测量齿轮"], ["2~5"], ["汽车底盘"], ["5~8"], ["拖拉机"], ["6~9"], ["矿用绞车"], ["8~10"]],
+     [["透平齿轮"], ["3~6"], ["轻型汽车"], ["5~8"], ["通用减速器"], ["6~9"], ["起重机械"], ["6~10"]],
+     [["金属切削机床"], ["3~8"], ["载货汽车"], ["6~9"], ["轧钢机"], ["5~9"], ["农用机械"], ["8~11"]],
+     [["内燃机车"], ["5~7"], ["航空发动机"], ["4~8"], [], [], [], []]],
+    "normalized": {"columns": ["类型 / 测量齿轮 / 透平齿轮 / 金属切削机床 / 内燃机车", "精度等级 / 2~5 / 3~6 / 3~8 / 5~7", "类型 / 汽车底盘 / 轻型汽车 / 载货汽车 / 航空发动机", "精度等级 / 5~8 / 6~9 / 4~8", "类型 / 拖拉机 / 通用减速器 / 轧钢机", "精度等级 / 6~9 / 5~9", "类型 / 矿用绞车 / 起重机械 / 农用机械", "精度等级 / 8~10 / 6~10 / 8~11"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

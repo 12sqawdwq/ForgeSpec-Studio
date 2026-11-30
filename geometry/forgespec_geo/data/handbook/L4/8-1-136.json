@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-136「油腔有效承载面积」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-136 \"油腔有效承载面积\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 982–983 页表 8-1-136，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 982–983, table 8-1-136, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-136",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "油腔有效承载面积",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   982,
+   983
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "5.5 液体静压轴承计算的基本公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 982, "text": ["油腔的有效承载面积,cm2", "有效承载面积系数", "􀭵", "轴承承载系数,见表8-1-137", "Fn", "分别为油腔压力,N/cm2", "分别为有效承载面积,cm2"]},
+  {"page": 983, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], [], ["公 式"], ["说 明"]],
+     [["节", "流", "器"], ["节", "流", "器", "流", "量", "Q", "j0"], ["p h3", "Q =Q s 0 (cm3/s)", "j0 j0 η", "对于毛细管及薄膜反馈节流", "C", "Q =C β = j(1-β)", "j0 d h3", "0", "毛细管节流 C =(πd4)/(128l )", "j c c", "d", "薄膜反馈节流 C =(πh3) ( 6ln j2)", "j j0 d", "j1", "=C jη 1-β", "对于小孔节流 Q =C β", "j0 d h3 ρp", "s", "0", "πd2", "C = 0 2a", "j 4"], ["d 毛细管直径,cm", "c", "l 毛细管长度,cm", "c", "d ,d 薄膜工作范围直径,cm", "j1 j2", "d 小孔直径,cm", "0", "ρ 润滑油密度,N·s2/cm4", "a 小孔节流器流量系数,a=0.6~0.7", "β 节流比"]],
+     [[], ["节", "流", "器", "尺", "寸"], ["尺寸代号参见表8-1-132各图", "l =π(1-β)(d )3", "(1)毛细管节流器尺寸 c c", "d 128C β h", "c d 0", "Q d ρ", "核算层流条件 Re= j0 c ≤2000", "A η", "e", "毛细管起始长度 l =0.065d Re<l", "jc c c", "(2)小孔节流器尺寸", "2 2h3 0C d ρp sβ2", "d = (cm)", "0 πaη 1-β", "(3)薄膜节流器尺寸", "3 d", "6ln j2C β", "d d", "h =h j1 (cm)", "j0 0 π(1-β)"], ["当毛细管为圆形截面时:", "d ≥ 0.05cm, 注射管 内 径 有 0.056cm,", "c", "0.071cm,0.084cm,0.107cm", "l /d >20", "c c", "当毛细管为非圆截面时,", "4A", "d = e", "c S", "A 截面积,cm2", "e", "S 湿周长度,cm", "d 当量直径,cm", "c", "Re 雷诺数", "d ≥0.045cm", "0", "p 油腔压力,N/cm2", "s", "h 节流间隙,cm,h ≥0.003cm", "j0 j0", "d 薄膜直径,d =2.5~3.5cm", "j j", "d -d", "j2 j1≥0.3~0.4cm", "2"]]],
+    "normalized": {"columns": ["项 目 / 节 流 器", "项 目 / 节 流 器 流 量 Q j0 / 节 流 器 尺 寸", "公 式 / p h3 Q =Q s 0 (cm3/s) j0 j0 η 对于毛细管及薄膜反馈节流 C Q =C β = j(1-β) j0 d h3 0 毛细管节流 C =(πd4)/(128l ) j c c d 薄膜反馈节流 C =(πh3) ( 6ln j2) j j0 d j1 =C jη 1-β 对于小孔节流 Q =C β j0 d h3 ρp s 0 πd2 C = 0 2a j 4 / 尺寸代号参见表8-1-132各图 l =π(1-β)(d )3 (1)毛细管节流器尺寸 c c d 128C β h c d 0 Q d ρ 核算层流条件 Re= j0 c ≤2000 A η e 毛细管起始长度 l =0.065d Re<l jc c c (2)小孔节流器尺寸 2 2h3 0C d ρp sβ2 d = (cm) 0 πaη 1-β (3)薄膜节流器尺寸 3 d 6ln j2C β d d h =h j1 (cm) j0 0 π(1-β)", "说 明 / d 毛细管直径,cm c l 毛细管长度,cm c d ,d 薄膜工作范围直径,cm j1 j2 d 小孔直径,cm 0 ρ 润滑油密度,N·s2/cm4 a 小孔节流器流量系数,a=0.6~0.7 β 节流比 / 当毛细管为圆形截面时: d ≥ 0.05cm, 注射管 内 径 有 0.056cm, c 0.071cm,0.084cm,0.107cm l /d >20 c c 当毛细管为非圆截面时, 4A d = e c S A 截面积,cm2 e S 湿周长度,cm d 当量直径,cm c Re 雷诺数 d ≥0.045cm 0 p 油腔压力,N/cm2 s h 节流间隙,cm,h ≥0.003cm j0 j0 d 薄膜直径,d =2.5~3.5cm j j d -d j2 j1≥0.3~0.4cm 2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

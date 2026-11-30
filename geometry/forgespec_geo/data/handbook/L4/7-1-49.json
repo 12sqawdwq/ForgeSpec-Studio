@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-49「一端外伸轴系数λ1」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-49 \"一端外伸轴系数λ1\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 416 页表 7-1-49，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 416, table 7-1-49, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-49",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "一端外伸轴系数λ1",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   416
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.7 轴的临界转速校核"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 416, "text": ["0", "0.05", "0.10", "0.15", "0.20", "0.25", "0.30", "0.35", "0.40", "0.450.500.550.600.650.700.750.800.850.900.95", "1", "μ", "λ19.87", "10.9", "12.1", "13.3", "14.4", "15.1", "14.6", "13.1", "11.5", "10", "8.7", "7.7", "6.9", "6.2", "5.6", "5.2", "4.8", "4.4", "4", "3.73.5"]}]
+}

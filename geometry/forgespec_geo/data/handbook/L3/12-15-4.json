@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-15-4「2.2.1 常用碳素弹簧钢和合金弹簧钢的预备热处理工艺」的原样数据（第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-15-4 \"2.2.1 常用碳素弹簧钢和合金弹簧钢的预备热处理工艺\" as printed (第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 661 页表 12-15-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 661, table 12-15-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-15-4",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "2.2.1 常用碳素弹簧钢和合金弹簧钢的预备热处理工艺",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   661
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第15章  弹簧的特殊处理及热处理",
+  "section": "2.2 预备热处理"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 661, "tables": [
+   {"header_rows": 6, "rows": [
+     [["材料牌号"], ["正火"], ["完全(或等温)退火"], [], ["低温退火"]],
+     [[], ["加热温度/°C"], ["加热温度/°C"], ["布氏硬度压痕直径/mm"], ["加热温度/°C"]],
+     [["65、70、85钢"], ["810~830"], ["770"], ["≥4.4"], ["690~710"]],
+     [["65Mn"], ["800~820"], ["810"], ["≥3.7"], ["680~700"]],
+     [["60Si2MnA"], ["850~870"], ["860"], ["≥3.5"], ["680~700"]],
+     [["50CrVA"], ["850~870"], ["860"], ["3.8~4.8"], ["680~700"]]],
+    "normalized": {"columns": ["材料牌号 / 65、70、85钢 / 65Mn / 60Si2MnA / 50CrVA", "正火 / 加热温度/°C / 810~830 / 800~820 / 850~870", "完全(或等温)退火 / 加热温度/°C / 770 / 810 / 860", "完全(或等温)退火 / 布氏硬度压痕直径/mm / ≥4.4 / ≥3.7 / ≥3.5 / 3.8~4.8", "低温退火 / 加热温度/°C / 690~710 / 680~700"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

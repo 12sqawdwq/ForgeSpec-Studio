@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-8-14「4.3.5 联轴器装配」的原样数据（第1篇   一般设计资料 / 第8章  装配工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-8-14 \"4.3.5 联轴器装配\" as printed (第1篇   一般设计资料 / 第8章  装配工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 713 页表 1-8-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 713, table 1-8-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-8-14",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "4.3.5 联轴器装配",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   713
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第8章  装配工艺性",
+  "section": "4.3 典型部件的装配"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 713, "tables": [
+   {"header_rows": 4, "rows": [
+     [["联轴器轴孔直径"], ["两轴线的同轴度允差(圆周跳动)"], ["两轴线的角度偏差"]],
+     [["≤100"], ["0.05"], ["0.05°"]],
+     [[">100~180"], [], []],
+     [[">180~250"], [], ["0.10°"]],
+     [[">250~315"], ["0.10"], []],
+     [[">315~450"], [], ["0.15°"]],
+     [[">450~560"], ["0.15"], ["0.20°"]],
+     [[">560~630"], [], []],
+     [[">630~710"], ["0.20"], ["0.25°"]],
+     [[">710~800"], [], ["0.30°"]]],
+    "normalized": {"columns": ["联轴器轴孔直径 / ≤100 / >100~180 / >180~250", "两轴线的同轴度允差(圆周跳动) / 0.05 / >100~180", "两轴线的角度偏差 / 0.05° / >100~180 / 0.10°"],
+     "rows": [
+      [">250~315", "0.10", null],
+      [">315~450", null, "0.15°"],
+      [">450~560", "0.15", "0.20°"],
+      [">560~630", null, null],
+      [">630~710", "0.20", "0.25°"],
+      [">710~800", null, "0.30°"]],
+     "unaligned": [
+      ]}}]}]
+}

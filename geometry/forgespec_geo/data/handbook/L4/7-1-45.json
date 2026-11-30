@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-45「轴挠度及偏转角公式」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-45 \"轴挠度及偏转角公式\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 411–412 页表 7-1-45，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 411–412, table 7-1-45, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-45",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轴挠度及偏转角公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   411,
+   412
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.6 轴的刚度校核"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 411, "tables": [
+   {"header_rows": 5, "rows": [
+     [["梁的类型及载荷简图"], ["偏转角θ/rad"], ["挠度y/mm"]],
+     [[], ["Fcl", "θ =", "A 6×104d4", "v2", "Fcl", "θ =- =-2θ", "B 3×104d4 A", "v2", "Fc2", "θ =θ -", "C B 2×104d4", "v2", "θ x=θ A[1-3( x )2 ] (在A—B段)", "l"], ["Fc3", "y =θ c-", "C B 3×104d4", "v2", "y x=θ Ax[1-( x )2 ] (在A—B段)", "l", "Fcl2", "y = ≈0.384lθ", "max 9 3×104d4 A", "v2", "l", "(在x= ≈0.577l处)", "3"]],
+     [[], ["Ml", "θ =-", "A 6×104d4", "v2", "Ml", "θ = =-2θ", "B 3×104d4 A", "v2", "Mc", "θ =θ +", "C B 104d4", "v2", "θ x=θ A[1-3( x )2 ] (在A—B段)", "l"], ["Mc2", "y =θ c+", "C B 2×104d4", "v2", "y x=θ Ax[1-( x )2 ] (在A—B段)", "l", "Ml2", "y =- ≈0.384lθ", "max 9 3×104d4 A", "v2", "l", "(在x= ≈0.577l处)", "3"]],
+     [[], ["θ =- Fab (1+ b )", "A 6×104d4 l", "v1", "θ = Fab (1+ a )", "B 6×104d4 l", "v1", "θ =θ", "C B", "θ =- Fab (1-2 a )", "D 3×104d4 l", "v1", "θ =- Fbl [1-( b )2 -3( x )2 ]", "x 6×104d4 l l", "v1", "(在A—D段)", "θ = Fal [1-( a )2 -3(x 1 )2 ]", "x1 6×104d4 l l", "v1", "(在B—D段)"], ["y =θ c", "C B", "y =- Fblx [1-( b )2 -( x )2 ]", "x 6×104d4 l l", "v1", "(在A—D段)", "y =- Falx 1 [1-( a )2 -(x 1 )2 ]", "x1 6×104d4 l l", "v1", "(在B—D段)", "Fa2b2", "y =-", "D 3×104ld4", "v1", "y∗ =- Fbl2 [1-( b )2 ]3/2", "max 9 3×104d4 l", "v1", "≈0.384lθ 1-( b )2", "A l", "æ l2-b2 ö", "ç在x= ≈0.577 l2-b2处÷", "è 3 ø"]],
+     [[], ["θ =- Ml [1-3( b )2 ]", "A 6×104d4 l", "v1", "θ =- Ml [1-3( a )2 ]", "B 6×104d4 l", "v1", "θ =θ", "C B", "θ D= 3×1M 04l [1-3( a ) +3( a )2 ]", "d4 l l", "v1", "θ =- Ml [1-3( b )2 -3( x )2 ]", "x 6×104d4 l l", "v1", "(在A—D段)", "θ =- Ml [1-3( a )2 -3(x 1 )2 ]", "x1 6×104d4 l l", "v1", "(在B—D段)"], ["y =θ c", "C B", "y =- Mlx [1-3( b )2 -( x )2 ]", "x 6×104d4 l l", "v1", "(在A—D段)", "y = Mlx 1 [1-3( a )2 -(x 1 )2 ]", "x1 6×104d4 l l", "v1", "(在B—D段)", "y =- Mab (1-2 b )", "D 3×104d4 l", "v1", "y∗ =- Ml2 [1-3( b )2 ]3/2", "max 9 3×104d4 l", "v1", "≈0.384lθ 1-3( b )2", "A l", "æ l2-3b2 ö", "ç在x= ≈0.577 l2-3b2处÷", "è 3 ø"]]],
+    "normalized": {"columns": ["梁的类型及载荷简图", "偏转角θ/rad / Fcl θ = A 6×104d4 v2 Fcl θ =- =-2θ B 3×104d4 A v2 Fc2 θ =θ - C B 2×104d4 v2 θ x=θ A[1-3( x )2 ] (在A—B段) l / Ml θ =- A 6×104d4 v2 Ml θ = =-2θ B 3×104d4 A v2 Mc θ =θ + C B 104d4 v2 θ x=θ A[1-3( x )2 ] (在A—B段) l / θ =- Fab (1+ b ) A 6×104d4 l v1 θ = Fab (1+ a ) B 6×104d4 l v1 θ =θ C B θ =- Fab (1-2 a ) D 3×104d4 l v1 θ =- Fbl [1-( b )2 -3( x )2 ] x 6×104d4 l l v1 (在A—D段) θ = Fal [1-( a )2 -3(x 1 )2 ] x1 6×104d4 l l v1 (在B—D段) / θ =- Ml [1-3( b )2 ] A 6×104d4 l v1 θ =- Ml [1-3( a )2 ] B 6×104d4 l v1 θ =θ C B θ D= 3×1M 04l [1-3( a ) +3( a )2 ] d4 l l v1 θ =- Ml [1-3( b )2 -3( x )2 ] x 6×104d4 l l v1 (在A—D段) θ =- Ml [1-3( a )2 -3(x 1 )2 ] x1 6×104d4 l l v1 (在B—D段)", "挠度y/mm / Fc3 y =θ c- C B 3×104d4 v2 y x=θ Ax[1-( x )2 ] (在A—B段) l Fcl2 y = ≈0.384lθ max 9 3×104d4 A v2 l (在x= ≈0.577l处) 3 / Mc2 y =θ c+ C B 2×104d4 v2 y x=θ Ax[1-( x )2 ] (在A—B段) l Ml2 y =- ≈0.384lθ max 9 3×104d4 A v2 l (在x= ≈0.577l处) 3 / y =θ c C B y =- Fblx [1-( b )2 -( x )2 ] x 6×104d4 l l v1 (在A—D段) y =- Falx 1 [1-( a )2 -(x 1 )2 ] x1 6×104d4 l l v1 (在B—D段) Fa2b2 y =- D 3×104ld4 v1 y∗ =- Fbl2 [1-( b )2 ]3/2 max 9 3×104d4 l v1 ≈0.384lθ 1-( b )2 A l æ l2-b2 ö ç在x= ≈0.577 l2-b2处÷ è 3 ø / y =θ c C B y =- Mlx [1-3( b )2 -( x )2 ] x 6×104d4 l l v1 (在A—D段) y = Mlx 1 [1-3( a )2 -(x 1 )2 ] x1 6×104d4 l l v1 (在B—D段) y =- Mab (1-2 b ) D 3×104d4 l v1 y∗ =- Ml2 [1-3( b )2 ]3/2 max 9 3×104d4 l v1 ≈0.384lθ 1-3( b )2 A l æ l2-3b2 ö ç在x= ≈0.577 l2-3b2处÷ è 3 ø"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 412, "tables": [
+   {"header_rows": 3, "rows": [
+     [[], ["梁的类型及载荷简图"], [], ["偏转角θ/rad"], ["挠度y/mm"]],
+     [[], [], [], ["说 明"], []],
+     [["F", "M", "a,b", "x,x", "1", "d", "v2"], ["集中载荷,N", "外力矩,N·mm", "载荷至左及右支点的距离,mm", "截面至左及右支点的距离,mm", "载荷作用于外伸端时的当量直径,mm"], [], ["l 支点间距,mm", "c 外伸端长度,mm", "d 载荷作用于支点间时的当量直径,mm", "v1", "下角标:A、B、C、D、x、x 等表示各处截面", "1"], []]],
+    "normalized": {"columns": ["F M a,b x,x 1 d v2", "梁的类型及载荷简图 / 集中载荷,N 外力矩,N·mm 载荷至左及右支点的距离,mm 截面至左及右支点的距离,mm 载荷作用于外伸端时的当量直径,mm", "梁的类型及载荷简图", "偏转角θ/rad / 说 明 / l 支点间距,mm c 外伸端长度,mm d 载荷作用于支点间时的当量直径,mm v1 下角标:A、B、C、D、x、x 等表示各处截面 1", "挠度y/mm / 说 明"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-2「行星传动传动比及啮合效率公式」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-2 \"行星传动传动比及啮合效率公式\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1398–1400 页表 15-5-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1398–1400, table 15-5-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "行星传动传动比及啮合效率公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1398,
+   1399,
+   1400
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": "传动型式及特点"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1398, "text": ["行星齿轮传动的传动比及啮合效率计算公式", "简  图", "啮 合 效 率 计 算 公 式 及 图 形", "传动型式", "传动比计算公式", "zB", "iB", "AX=1+", "ψX", "zA", "ηB", "AX=ηB", "XA=1-", "1+|iX", "XA=1", "BA|", "iB", "iB", "AX", "zA", "iA", "BX=1+", "ψX", "zB", "ηA", "BX=ηA", "XB=1-", "NGW", "1+|iX", "XB=1", "AB|", "iA", "(2Z-X负", "iA", "号机构)", "BX", "iX数值:", "zB", "(效率曲线按ψX=0.025作出)", "iX", "AB=-", "zA", "ηX", "AB=ηX", "BA=1-ψX", "zA", "BA=1", "iX", "=-", "zB", "iX", "AB"]},
+  {"page": 1399, "tables": [
+   {"header_rows": 6, "rows": [
+     [["传动型式"], ["简 图"], ["传动比计算公式"], ["啮 合 效 率 计 算 公 式 及 图 形"], [], []],
+     [["NW(2Z-", "X 负号机", "构)"], [], ["z z", "iB =1+ B C", "AX z z", "A D", "1", "iB =", "XA iB", "AX"], ["ψX", "ηB =ηB =1-", "AX XA 1+ iX", "BA"], [], []],
+     [[], [], ["z z", "iA =1+ A D", "BX z z", "C B", "1", "iA =", "XB iA", "BX"], ["ψX", "ηA =ηA =1-", "BX XB 1+ iX", "AB"], [], []],
+     [[], [], ["iX数值:", "z z", "iX =- B C", "AB z z", "A D", "1", "iX =", "BA iX", "AB"], ["ηX =ηX =1-ψX", "AB BA"], [], []],
+     [["NN(2Z-", "X 正号机", "构)"], [], ["1", "iB =", "XE 1-iX", "EB", "z z", "iX = D B", "EB z z", "E C"], ["iX ψΧ", "ηB =1- EB", "XE iX -1+ψΧ", "EB", "z z ψX", "=1- BD", "z z -z z(1-ψΧ)", "BD EC", "iX", "ηB =1- EB ψΧ", "EX iX -1", "EB", "z z", "=1- B D ψX", "z z -z z", "B D E C"], [], ["(曲线按齿面摩擦因数μ =0.12、", "z", "行星轮轴承摩擦因数μ=0.006", "作出,见参考文献[2])", "(效率曲线按ψΧ =0.06作出)"]],
+     [["WW(2Z-", "X 正号机", "构)"], [], ["z z", "iB = A D", "XA z z -z z", "A D B C", "z z", "iA = B C", "XB z z -z z", "B C A D", "z z", "iB =1- B C", "AX z z", "A D", "z z", "iA =1- A D", "BX z z", "B C", "iX数值:", "z z", "iX = B C", "AB z z", "A D", "z z", "iX = A D", "BA z z", "B C"], ["iX", "AB", ">1"], ["1-ψΧ", "ηB =", "XA 1+ iB ψΧ", "XA", "1-ψΧ", "ηA =", "XB 1+ iA ψΧ", "XB", "ηB =1- iB -1 ψΧ", "AX XA", "ηA =1- iA -1 ψΧ", "BX XB"], []],
+     [[], [], [], ["0<", "iX", "AB", "<1"], ["1", "ηB =", "XA 1+ iB -1 ψΧ", "XA", "1", "ηA =", "XB 1+ iA -1 ψΧ", "XB", "1- iB ψΧ", "ηB = XA", "AX 1-ψΧ", "1- iA ψΧ", "ηA = XB", "BX 1-ψΧ"], []]],
+    "normalized": {"columns": ["传动型式 / NW(2Z- X 负号机 构) / NN(2Z- X 正号机 构) / WW(2Z- X 正号机 构)", "简 图 / NW(2Z- X 负号机 构) / NN(2Z- X 正号机 构)", "传动比计算公式 / z z iB =1+ B C AX z z A D 1 iB = XA iB AX / z z iA =1+ A D BX z z C B 1 iA = XB iA BX / iX数值: z z iX =- B C AB z z A D 1 iX = BA iX AB / 1 iB = XE 1-iX EB z z iX = D B EB z z E C / z z iB = A D XA z z -z z A D B C z z iA = B C XB z z -z z B C A D z z iB =1- B C AX z z A D z z iA =1- A D BX z z B C iX数值: z z iX = B C AB z z A D z z iX = A D BA z z B C", "啮 合 效 率 计 算 公 式 及 图 形 / ψX ηB =ηB =1- AX XA 1+ iX BA / ψX ηA =ηA =1- BX XB 1+ iX AB / ηX =ηX =1-ψX AB BA / iX ψΧ ηB =1- EB XE iX -1+ψΧ EB z z ψX =1- BD z z -z z(1-ψΧ) BD EC iX ηB =1- EB ψΧ EX iX -1 EB z z =1- B D ψX z z -z z B D E C / iX AB >1", "啮 合 效 率 计 算 公 式 及 图 形 / ψX ηB =ηB =1- AX XA 1+ iX BA / ψX ηA =ηA =1- BX XB 1+ iX AB / ηX =ηX =1-ψX AB BA / iX ψΧ ηB =1- EB XE iX -1+ψΧ EB z z ψX =1- BD z z -z z(1-ψΧ) BD EC iX ηB =1- EB ψΧ EX iX -1 EB z z =1- B D ψX z z -z z B D E C / 1-ψΧ ηB = XA 1+ iB ψΧ XA 1-ψΧ ηA = XB 1+ iA ψΧ XB ηB =1- iB -1 ψΧ AX XA ηA =1- iA -1 ψΧ BX XB", "啮 合 效 率 计 算 公 式 及 图 形 / ψX ηB =ηB =1- AX XA 1+ iX BA / ψX ηA =ηA =1- BX XB 1+ iX AB / ηX =ηX =1-ψX AB BA / (曲线按齿面摩擦因数μ =0.12、 z 行星轮轴承摩擦因数μ=0.006 作出,见参考文献[2]) (效率曲线按ψΧ =0.06作出)"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 6, "cells": [[], [], [], ["0<", "iX", "AB", "<1"], ["1", "ηB =", "XA 1+ iB -1 ψΧ", "XA", "1", "ηA =", "XB 1+ iA -1 ψΧ", "XB", "1- iB ψΧ", "ηB = XA", "AX 1-ψΧ", "1- iA ψΧ", "ηA = XB", "BX 1-ψΧ"], []]}]}}]},
+  {"page": 1400, "text": ["简  图", "啮 合 效 率 计 算 公 式 及 图 形", "传动型式", "传动比计算公式", "1-iX", "AB", "iB", "AE=", "dB>", "1-iX", "ηB", "AE=", "EB", "dE", "0.98", "zB", "1+", "iB", "zA", "(推", "=", "æ", "ö", "AE", "÷ ψX", "1+", "-1", "ç", "zBzD", "EB", "1-iX", "1-", "è", "ø", "荐", "NGWN", "AB", ")", "zCzE", "I型(3Z", "(zA+zB)zCzE", "型)", "=", "zA(zCzE-zBzD)", "iX的数值:", "ηB", "AE=", "zB", "iX", "AB=-", "0.98", "dB<", "zA", "iB", "dE", "zBzD", "AE", "iX", "EB=", "ψX", "1+", "(效率曲线按齿面摩擦因数μz=0.12和行", "zCzE", "BE", "1-iX", "星轮轴承摩擦因数μ=0.006作出)", "AB", "ηB", "AE=", "(1+ηX", "AGηX", "GBi2)(1-i1)", "(1+i2)(1-ηX", "GBηX", "GEi1)", "ηB", "EA=", "ηX", "AG(ηX", "GBηX", "GE-i1)(1+i2)", "AGηX", "GB(1-i1)(ηX", "ηX", "GE+i2)", "1-iX", "AB", "iB", "AE=", "zB", "zB", "1-iX", "i1=", ";i2=", "EB", "NGWN", "zG", "zA", "zB", "II型(3Z", "iX", "AB=-", "ηX", "AG、ηX", "GB、ηX", "GE为转化机", "型)", "zA", "构中各对齿轮的啮合效", "zB", "iX", "EB=", "率,按下式计算:", "zE", "± 1", "1", "zB<zE", "ηX=1-fμz", "(", ")", "z2", "z1", "式中z1、z2分别为小齿", "轮和大齿轮齿数;f=", "2.3;μz=0.1;“ +” 号用", "于外啮合,“-”号用于内", "啮合。忽略轴承效率。", "见参考文献[3]", "3", "传动比与效率", "3.1 传动比", "在行星齿轮传动中,由于行星轮的运动不是定轴线传动,不能用计算定轴传动比的方法来计算其传动比,而", "采用固定行星架的所谓转化机构法以及图解法、矢量法、力矩法等,其中最常用的是转化机构法。现简述如下。", "(1)传动比代号", "行星齿轮传动中,其传动比代号的含义如下:", "□", "固定件代号", "i", "□□", "从动件代号", "主动件代号"]}]
+}

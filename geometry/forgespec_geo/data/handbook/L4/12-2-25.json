@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-2-25「拉伸弹簧计算公式」的原样数据（第12篇  弹簧 / 第2章  圆柱螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-2-25 \"拉伸弹簧计算公式\" as printed (第12篇  弹簧 / 第2章  圆柱螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 544 页表 12-2-25，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 544, table 12-2-25, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-2-25",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "拉伸弹簧计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   544
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第2章  圆柱螺旋弹簧",
+  "section": "4.1 圆柱螺旋拉伸弹簧计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 544, "tables": [
+   {"header_rows": 16, "rows": [
+     [["项 目"], [], ["单位"], ["公 式 及 数 据"]],
+     [["主", "要", "计", "算", "公", "式"], ["材料直径d"], ["mm"], ["P KC", "d≥1.6 n", "τ", "p", "式中 τ ———许用切应力,根据I、II、III类载荷按表12-2-6选取", "p", "4C-1 0.615", "K= + 或按表12-2-20选取", "4C-4 C"]],
+     [[], ["有效圈数n"], ["圈"], ["Gd4F GDF", "n= n = n", "8(P -P )D3 8(P -P )C4", "n 0 n 0", "式中 P ———初拉力,可从表12-2-19中查得", "0"]],
+     [[], ["弹簧刚度P′"], ["N/mm"], ["P′= Gd4 = GD ;或者P′=P n-P 1", "8D3n 8C4n h"]],
+     [[], ["弹簧中径D"], ["mm"], ["根据结构要求估计,再取标准值"]],
+     [[], ["弹簧内径D", "1"], ["mm"], ["D =D-d", "1"]],
+     [[], ["弹簧外径D", "2"], ["mm"], ["D =D+d", "2"]],
+     [[], ["总圈数n", "1"], ["圈"], ["n =n,当n>20时圆整为整数", "1", "n<20时圆整为半圈"]],
+     [[], ["节距t"], ["mm"], ["t=d+δ,对密卷弹簧取δ=0"]],
+     [[], ["间距δ"], ["mm"], ["δ=t-d"]],
+     [[], ["自由长度H", "0"], ["mm"], ["LI型 H =(n+1)d+D", "0", "LII型 H =(n+1)d+2D", "0", "LIII型 H =(n+1.5)d+2D", "0"]],
+     [[], ["最小载荷下的长度H", "1"], ["mm"], ["8P C4n", "H =H +F ,F = 1 -F", "1 0 1 1 GD 0"]],
+     [[], ["最大载荷下的长度H", "n"], ["mm"], ["8P C4n", "H =H +F ,F = n -F", "n 0 n n GD 0"]],
+     [[], ["极限载荷下的长度H", "j"], ["mm"], ["8PC4n", "H =H +F,F = j -F", "j 0 j j GD 0"]],
+     [[], ["螺旋角α"], ["(°)"], ["t", "α=arctan", "πD"]],
+     [[], ["弹簧展开长度L"], ["mm"], ["L≈πDn +钩环展开长度", "1"]]],
+    "normalized": {"columns": ["项 目 / 主 要 计 算 公 式", "项 目 / 材料直径d / 有效圈数n / 弹簧刚度P′ / 弹簧中径D / 弹簧内径D 1 / 弹簧外径D 2 / 总圈数n 1 / 节距t / 间距δ / 自由长度H 0 / 最小载荷下的长度H 1 / 最大载荷下的长度H n / 极限载荷下的长度H j / 螺旋角α / 弹簧展开长度L", "单位 / mm / 圈 / N/mm / (°)", "公 式 及 数 据 / P KC d≥1.6 n τ p 式中 τ ———许用切应力,根据I、II、III类载荷按表12-2-6选取 p 4C-1 0.615 K= + 或按表12-2-20选取 4C-4 C / Gd4F GDF n= n = n 8(P -P )D3 8(P -P )C4 n 0 n 0 式中 P ———初拉力,可从表12-2-19中查得 0 / P′= Gd4 = GD ;或者P′=P n-P 1 8D3n 8C4n h / 根据结构要求估计,再取标准值 / D =D-d 1 / D =D+d 2 / n =n,当n>20时圆整为整数 1 n<20时圆整为半圈 / t=d+δ,对密卷弹簧取δ=0 / δ=t-d / LI型 H =(n+1)d+D 0 LII型 H =(n+1)d+2D 0 LIII型 H =(n+1.5)d+2D 0 / 8P C4n H =H +F ,F = 1 -F 1 0 1 1 GD 0 / 8P C4n H =H +F ,F = n -F n 0 n n GD 0 / 8PC4n H =H +F,F = j -F j 0 j j GD 0 / t α=arctan πD / L≈πDn +钩环展开长度 1"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

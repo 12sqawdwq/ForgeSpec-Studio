@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-16-6「橡胶扭转弹簧计算公式」的原样数据（第12篇  弹簧 / 第16章  橡胶弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-16-6 \"橡胶扭转弹簧计算公式\" as printed (第12篇  弹簧 / 第16章  橡胶弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 673–674 页表 12-16-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 673–674, table 12-16-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-16-6",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "橡胶扭转弹簧计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   673,
+   674
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第16章  橡胶弹簧",
+  "section": "4.4 橡胶扭转弹簧计算公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 673, "text": ["备  注", "扭转角φ/rad", "刚度T′/N·mm·rad-1", "形式及简图", "圆", "φ=32Th", "T′=Gπd4", "柱", "32h", "Gπd4", "形", "T———扭矩,N·mm", "圆", "32Th", "2-d4", "π(d4", "1)", "φ=", "T′=G", "环", "2-d4", "Gπ(d4", "1)", "32h", "形"]},
+  {"page": 674, "text": ["扭转角φ/rad", "备  注", "刚度T′/N·mm·rad-1", "形式及简图", "矩", "12Th", "T′=Gab(a2+b2)", "φ=", "G(a2+b2)", "12h", "形", "圆", "1+d1d2+d2", "d3", "1d3", "32Th(d2", "2)", "T′=3πG", "æ", "ö", "2", ") ×", "φ=", "(", "截", "ç", "÷", "32h", "1d3", "1+d1d2+d2", "3πGd3", "d2", "è", "ø", "T———扭矩,N·mm", "2", "2", "锥", "1", "-1", "衬", "1", "-1", "-1", "T", "(", ")", "T′=4πhG", "r2", "r2", "(", ")", "套", "r2", "r2", "1", "2", "φ=", "1", "2", "4πhG", "式", "4.5 橡胶弯曲弹簧计算公式"]}]
+}

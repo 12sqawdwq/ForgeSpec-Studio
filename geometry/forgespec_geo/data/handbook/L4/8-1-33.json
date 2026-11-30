@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-33「滑动轴承润滑脂选择」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-33 \"滑动轴承润滑脂选择\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 867 页表 8-1-33，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 867, table 8-1-33, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-33",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "滑动轴承润滑脂选择",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   867
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.8 滑动轴承润滑"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 867, "tables": [
+   {"header_rows": 2, "rows": [
+     [["平均压强/MPa"], ["圆周速度/m·s-1"], ["最高工作温度/°C"], ["选用润滑脂"]],
+     [["<1", "1~6.5", ">6.5", ">6.5", ">6.5", "1~6.5", ">6.5"], ["≤1", "0.5~5", "≤0.5", "0.5~5", "≤0.5", "≤1", "0.5"], ["75", "55", "75", "120", "110", "50~100", "60"], ["3号钙基脂", "2号钙基脂", "3号钙基脂", "2号钠基脂", "1号钙-钠基脂", "锂基脂", "2号压延机脂"]]],
+    "normalized": {"columns": ["平均压强/MPa / <1 1~6.5 >6.5 >6.5 >6.5 1~6.5 >6.5", "圆周速度/m·s-1 / ≤1 0.5~5 ≤0.5 0.5~5 ≤0.5 ≤1 0.5", "最高工作温度/°C / 75 55 75 120 110 50~100 60", "选用润滑脂 / 3号钙基脂 2号钙基脂 3号钙基脂 2号钠基脂 1号钙-钠基脂 锂基脂 2号压延机脂"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

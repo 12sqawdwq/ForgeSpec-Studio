@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-33「平底从动件凸轮基本尺寸」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-33 \"平底从动件凸轮基本尺寸\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1763 页表 4-2-33，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1763, table 4-2-33, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-33",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "平底从动件凸轮基本尺寸",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1763
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "3.7 平底从动件盘形凸轮工作轮廓的设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1763, "tables": [
+   {"header_rows": 4, "rows": [
+     [[], ["名 称"], ["公 式"], ["说 明"]],
+     [[], ["移动副长度", "b,从动件悬伸l"], ["b", "l≤", "4μ2"], ["供参考,μ 为从动件与导路之间以及凸轮之", "间摩擦因数的平均值"]],
+     [[], ["平底半径r"], ["r=│s′ (θ)│ +(2~", "max", "5)mm"], ["│s′(θ)│ 的计算公式见表4-2-23~表4-", "max", "2-25,取推程与回程两者中较大者"]],
+     [[], ["基圆半径R", "b"], ["R ≥R +ρ", "b b0 min"], ["R 从图4-2-43查得,ρ 自定", "b0 min"]]],
+    "normalized": {"columns": ["", "名 称 / 移动副长度 b,从动件悬伸l / 平底半径r / 基圆半径R b", "公 式 / b l≤ 4μ2 / r=│s′ (θ)│ +(2~ max 5)mm / R ≥R +ρ b b0 min", "说 明 / 供参考,μ 为从动件与导路之间以及凸轮之 间摩擦因数的平均值 / │s′(θ)│ 的计算公式见表4-2-23~表4- max 2-25,取推程与回程两者中较大者 / R 从图4-2-43查得,ρ 自定 b0 min"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

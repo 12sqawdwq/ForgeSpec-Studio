@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-80「6.2.1 V带的初张紧力(摘自GB/T13575.1—2008、GB/T13575.2—2008)」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-80 \"6.2.1 V带的初张紧力(摘自GB/T13575.1—2008、GB/T13575.2—2008)\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 895 页表 14-1-80，手册注明依据 GB/T 13575.1—2008、GB/T 13575.2—2008。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 895, table 14-1-80, citing GB/T 13575.1—2008, GB/T 13575.2—2008. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-80",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "6.2.1 V带的初张紧力(摘自GB/T13575.1—2008、GB/T13575.2—2008)",
+ "standards": [
+  "GB/T 13575.1—2008",
+  "GB/T 13575.2—2008"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   895
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "6.2 初张紧力的检测"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 895, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], [], ["普通V带及基准宽度制窄V带"], ["有效宽度制窄V带"], ["单位"], ["说 明"]],
+     [["挠度f"], [], ["1.6t", "f=", "100"], [], ["mm"], ["a———中心距,mm", "d ———小带轮外径,mm", "a1", "d ———大带轮外径,mm", "a2", "d ———小带轮有效直径,mm", "e1", "d ———大带轮有效直径,mm", "e2", "F ———单根V带的初张紧力,N", "0", "普通V带、基准宽度制窄V", "带和有效宽度制窄V带分别", "见表14-1-15中的公式", "ΔF ——— 初张紧力的增量,N,见", "0", "表14-1-81", "L ———带的有效长度,m", "e"]],
+     [["切边长t"], [], ["(d -d )2 (d -d )2", "t= a2- a2 a1 t= a2- e2 e1", "4 4", "或实测"], [], ["mm"], []],
+     [["载", "荷", "W", "d"], ["新安", "装的带", "运转", "后的带", "最小", "极限值"], ["1.5F +ΔF", "W = 0 0", "d 16", "1.3F +ΔF", "W = 0 0", "d 16", "F +ΔF", "W = 0 0", "dmin 16"], ["ΔF t", "1.5F + 0", "0 L", "W = e", "d 16", "ΔF t", "1.3F + 0", "0 L", "W = e", "d 16", "ΔF t", "F + 0", "0 L", "W = e", "d 16", "t", "联组带的载荷W 以 =1代", "d L", "e", "入式中"], ["N"], []]],
+    "normalized": {"columns": ["项 目 / 挠度f / 切边长t / 载 荷 W d", "项 目 / 挠度f / 切边长t / 新安 装的带 运转 后的带 最小 极限值", "普通V带及基准宽度制窄V带 / 1.6t f= 100 / (d -d )2 (d -d )2 t= a2- a2 a1 t= a2- e2 e1 4 4 或实测 / 1.5F +ΔF W = 0 0 d 16 1.3F +ΔF W = 0 0 d 16 F +ΔF W = 0 0 dmin 16", "有效宽度制窄V带 / 1.6t f= 100 / (d -d )2 (d -d )2 t= a2- a2 a1 t= a2- e2 e1 4 4 或实测 / ΔF t 1.5F + 0 0 L W = e d 16 ΔF t 1.3F + 0 0 L W = e d 16 ΔF t F + 0 0 L W = e d 16 t 联组带的载荷W 以 =1代 d L e 入式中", "单位 / mm / N", "说 明 / a———中心距,mm d ———小带轮外径,mm a1 d ———大带轮外径,mm a2 d ———小带轮有效直径,mm e1 d ———大带轮有效直径,mm e2 F ———单根V带的初张紧力,N 0 普通V带、基准宽度制窄V 带和有效宽度制窄V带分别 见表14-1-15中的公式 ΔF ——— 初张紧力的增量,N,见 0 表14-1-81 L ———带的有效长度,m e / mm"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

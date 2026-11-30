@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-77「聚氨酯同步带许用应力」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-77 \"聚氨酯同步带许用应力\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 893 页表 14-1-77，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 893, table 14-1-77, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-77",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "聚氨酯同步带许用应力",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   893
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "5.4 设计计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 893, "tables": [
+   {"header_rows": 3, "rows": [
+     [["小带轮转速n /r·min-1", "1"], ["≤100"], ["≤750"], ["≤1000"], ["≤3000"], ["≤10000"], ["≤20000"]],
+     [["许用压强p /N·mm-2", "p"], ["2~2.5"], ["1.5~2"], ["1.2~1.6"], ["1.0~1.4"], ["0.6~1.0"], ["0.4~0.6"]],
+     [["许用剪切应力τ /N·mm-2", "p"], ["0.5~0.8"], [], [], [], [], []]],
+    "normalized": {"columns": ["小带轮转速n /r·min-1 1 / 许用压强p /N·mm-2 p / 许用剪切应力τ /N·mm-2 p", "≤100 / 2~2.5 / 0.5~0.8", "≤750 / 1.5~2", "≤1000 / 1.2~1.6", "≤3000 / 1.0~1.4", "≤10000 / 0.6~1.0", "≤20000 / 0.4~0.6"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

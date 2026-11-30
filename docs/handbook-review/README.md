@@ -1,0 +1,122 @@
+# Review Brief: Mechanical CAD Standards Preparation
+
+## Scope
+
+This brief reviews a mechanical CAD standards preparation project organised across five layers:
+
+- **L1** — dimensions, tolerances, materials
+- **L2** — standard-part selection
+- **L3** — custom-part manufacturability
+- **L4** — connections and transmissions
+- **L5** — assembly schemes and checks
+
+The subject of this review is *candidate data extracted from source tables*. It is not yet a verified standards base. Automated classification of each table into L1–L5 is provisional and may be wrong. All statistics below describe extraction output, not standards conformance. The dataset is documented in [summary.json](summary.json); row-level tables are in [tables.csv](tables.csv); data quality defects are tracked in [issues.csv](issues.csv); citation candidates are in [standard-references.csv](standard-references.csv).
+
+Out of scope for this review: storage format choice and runtime integration design. These are explicitly deferred and no decision is made here. This call edits **summaries only**; it does not modify all source rows.
+
+## Five-Layer Responsibility Table
+
+| Layer | Subject | Responsibility in this project | Primary evidence |
+|---|---|---|---|
+| L1 | Dimensions, tolerances, materials | Cover size/limit tables, tolerance classes, material grades and conditions; drive the most volume and the most layout risk. | [tables.csv](tables.csv), [issues.csv](issues.csv) |
+| L2 | Standard-part selection | Map selection criteria (size, load class, series) to catalogue entries; lower volume, high semantic precision. | [tables.csv](tables.csv) |
+| L3 | Custom-part manufacturability | Capture process and feasibility rules specific to bespoke parts; thinnest row yield, needs rule extraction from prose. | [issues.csv](issues.csv) |
+| L4 | Connections / transmissions | Threaded, welded, keyed, geared connections; largest number of tables after L1, highest count with no normalised rows. | [tables.csv](tables.csv) |
+| L5 | Assembly schemes / checks | Assembly-level schemes and acceptance checks; smallest layer, so errors are proportionally cheapest to fix early. | [tables.csv](tables.csv) |
+
+## Exact Statistics
+
+### Detected tables and assigned layers
+
+- **6046** numbered tables detected in total.
+- **4003** tables assigned to L1–L5 (66.2% of detected); **2043** remain unassigned (33.8%).
+
+### Per-layer tables and normalised rows
+
+| Layer | Tables | Normalised rows |
+|---|---:|---:|
+| L1 | 2093 | 35,771 |
+| L2 | 343 | 4,938 |
+| L3 | 399 | 1,524 |
+| L4 | 1050 | 6,059 |
+| L5 | 118 | 351 |
+| **Total** | **4003** | **48,643** |
+
+### Per-layer issue counts (as extracted)
+
+| Issue | L1 | L2 | L3 | L4 | L5 |
+|---|---:|---:|---:|---:|---:|
+| no_normalized_rows | 496 | 130 | 180 | 546 | 58 |
+| unaligned_cells | 386 | 38 | 31 | 99 | 12 |
+| text_only_requires_layout_review | 292 | 52 | 121 | 233 | 27 |
+| unnamed_columns | 395 | 84 | 36 | 103 | 11 |
+| empty_segment | 13 | 4 | 12 | 13 | 1 |
+| extraction_note | 0 | 1 | 0 | 0 | 0 |
+
+These are counts of affected tables, not counts of cells or segments. Categories overlap. `no_normalized_rows` means at least one detected table block has no normalized rows; other blocks in the same file may contain rows. `unaligned_cells` means at least one row could not be split; `unnamed_columns` means at least one inferred column label is empty. `empty_segment` means at least one segment contains neither detected tables nor text. `extraction_note` preserves an extractor warning. Text-only files require source layout review.
+
+## Quality Issues
+
+1. **Unassigned tables may hide standards.** 2043 detected tables are not in L1–L5. The "other" and "vendor" assignment buckets can conceal standards-relevant material. Whole-book coverage cannot be claimed until these are reviewed.
+
+2. **Blocks without normalized rows.** 1410 files contain at least one detected table block without normalized rows. Another 725 files have no detected table blocks and retain text instead. Neither condition proves that the source lacks data. Header detection can incorrectly consume prose rules as headers.
+
+3. **Charts, figures and prose rules were not systematically extracted.** Tolerances, selection guidance and manufacturability rules often live in prose and diagrams, not tables. Coverage based on table extraction alone understates the standard.
+
+4. **Citation ≠ dependency.** A shared reference in [standard-references.csv](standard-references.csv) means two records cite the same source document; it does not mean the records are validated against it or that one depends on another. Citations must not be treated as a validated dependency graph.
+
+5. **Historical page-based counting was wrong.** An earlier method counted eight tables by page position. That count is unreliable; it must not be reused or cited as coverage evidence. Use table-level counts only.
+
+6. **No validity check exists.** Automated checks in the curated JSON datasets (six in total) confirm structure, not that a standard is current, superseded or withdrawn. Statutory or contractual status of any standard is unconfirmed.
+
+7. **Cells and columns need layout review.** 566 files have unaligned rows and 629 have unnamed columns. These are affected-file counts, not individual cell counts. Downstream consumers must not assume header meaning. The 43 empty-segment flags likewise count affected files.
+
+## Ordered Work Packages with Acceptance Criteria
+
+Work packages are ordered so that triage and trust diagnostics precede any consolidation.
+
+**WP1 — Triage unassigned tables.**
+Acceptance: every unassigned table is either moved into L1–L5, explicitly classified as out-of-scope, or flagged for manual review; no table left in a generic "other" bucket without a recorded decision.
+
+**WP2 — Define and apply issue-class definitions.**
+Acceptance: each issue class in [issues.csv](issues.csv) has a written definition, an owner and an example; counts reconcile with the current extraction.
+
+**WP3 — Review text-only and no-row tables.**
+Acceptance: each table with `no_normalized_rows` or `text_only_requires_layout_review` is examined and marked as (a) genuinely tabular and extractable, (b) prose/diagram to handle separately, or (c) out of scope; totals recorded per layer.
+
+**WP4 — Repair layout defects.**
+Acceptance: `unnamed_columns`, `unaligned_cells` and `empty_segment` instances are resolved or annotated with a layout note; repaired rows re-checked against the source table image/page.
+
+**WP5 — Extend capture to charts, figures and prose rules.**
+Acceptance: a documented procedure exists for non-tabular content; a sample per layer has been captured and reviewed; the known gap is stated in [summary.json](summary.json).
+
+**WP6 — Establish citation review.**
+Acceptance: every entry in [standard-references.csv](standard-references.csv) carries source, version, and review status; shared citations are labelled as shared citations only, not as validated dependencies.
+
+**WP7 — Define the record schema fields.**
+Acceptance: for every record category, the required fields are enumerated: version/source, units, applicability, input, output, rule conditions, exceptions, severity, evidence and review status, each marked required or "as applicable." No field values are populated in this step.
+
+**WP8 — Review records against source.**
+Acceptance: a sampled set of rows per layer is verified field-by-field against the source; discrepancies logged in [issues.csv](issues.csv); no record marked verified without recorded evidence.
+
+**WP9 — Produce coverage statement.**
+Acceptance: [summary.json](summary.json) states detected vs assigned vs reviewed counts per layer, names the unassigned and prose gaps, and makes no whole-book coverage claim.
+
+## Pre-Integration Checklist
+
+Before any integration work is proposed:
+
+- [ ] All 2043 unassigned tables triaged (WP1).
+- [ ] Issue-class definitions agreed and counts reconciled (WP2).
+- [ ] Text-only and no-row tables classified (WP3).
+- [ ] Layout repairs applied and re-checked (WP4).
+- [ ] Non-tabular content procedure agreed and gap stated (WP5).
+- [ ] Every citation in [standard-references.csv](standard-references.csv) carries version, source and review status (WP6).
+- [ ] Record schema fields defined per category (WP7).
+- [ ] Sampled rows verified against source with evidence recorded (WP8).
+- [ ] Coverage statement published, with the page-based historical count excluded and the eight-table error not repeated (WP9).
+- [ ] Storage/format and runtime integration decisions explicitly recorded as deferred — not decided in this review.
+
+## Limits of This Review
+
+This brief edits summary text only. It does not alter source rows in [tables.csv](tables.csv) or [issues.csv](issues.csv), does not verify any standard clause, and does not choose between JSON and a database. No values or standard clauses have been invented. Automated classification remains provisional, current standard validity is unestablished, and this project is **not** ready for production or engineering review.

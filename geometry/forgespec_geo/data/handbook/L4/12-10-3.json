@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-10-3「片弹簧计算公式」的原样数据（第12篇  弹簧 / 第10章  片弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-10-3 \"片弹簧计算公式\" as printed (第12篇  弹簧 / 第10章  片弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 611 页表 12-10-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 611, table 12-10-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-10-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "片弹簧计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   611
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第10章  片弹簧",
+  "section": "片弹簧计算公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 611, "text": ["(其值见表注)。"]}]
+}

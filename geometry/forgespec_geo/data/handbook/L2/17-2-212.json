@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-2-212「公称功率利用系数f3」的原样数据（第17篇  减速器、变速器 / 第2章  标准减速器及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-2-212 \"公称功率利用系数f3\" as printed (第17篇  减速器、变速器 / 第2章  标准减速器及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 438 页表 17-2-212，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 438, table 17-2-212, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-2-212",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "公称功率利用系数f3",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   438
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第2章  标准减速器及产品",
+  "section": "12.4 实际传动比及承载能力"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 438, "text": ["0.4", "0.5", "0.6", "0.7", "0.8~1", "功率利用系数", "1.25", "1.15", "1.1", "1.05", "1", "f3", "注:1.对TZL、TZS型及组合式减速器,功率利用率=P2/P1;P2为负载功率;P1为表17-2-202、表17-2-203、表17-2-", "204中的输入功率。", "2.对TZLD、TZSD型及组合式减速器,功率利用率=P2/(KP1);P2为负载功率;P1、K为表17-2-205、表17-2-206中的", "电动机功率和选用系数。", "12.5 减速器的选用", "(1)TZL、TZS型及组合式减速器的选用", "首先,按减速器机械强度许用公称输入功率P1选用。", "a.确定减速器的负载功率P2。", "b.确定工况系数KA、安全系数SA。", "c.求得计算功率P2c:", "P2c=P1KASA", "d.查表17-2-202或表17-2-203、表17-2-204,使得P2c≤P1。若减速器的实际输入转速与表17-2-202、表", "17-2-203或表17-2-204中的三挡(1500、1800、750)转速之某一转速相对误差不超过4%,可按该挡转速下的", "公称功率选用合适的减速器;如果转速相对误差超过4%,则应按实际转速折算减速器的公称功率选用。", "其次,校核热功率能否通过。", "a.确定系数f1、f2、f3。", "b.求得计算热功率P2t=P2f1f2f3。", "c.查表17-2-207,P2t≤Ph1,则热功率通过。若P2t>Ph1,则有两种选择:采用循环油润滑冷却,使P2t≤", "Ph1,这时f1应按表12-2-210重选;另选用较大规格减速器,重复以上程序,使P2t≤Ph1。"]}]
+}

@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-11「蜗杆传动力计算」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-11 \"蜗杆传动力计算\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1326 页表 15-4-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1326, table 15-4-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-11",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "蜗杆传动力计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1326
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "2.3 圆柱蜗杆传动的受力分析"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1326, "tables": [
+   {"header_rows": 6, "rows": [
+     [["项 目"], ["计 算 公 式"], ["单 位"], ["说 明"]],
+     [["蜗杆圆周力F", "t1", "蜗轮轴向力F", "x2"], ["2000T", "F =F = 1", "t1 x2 d", "1"], ["N"], ["T 的单位为N·m", "1", "d 的单位为mm", "1"]],
+     [["蜗杆轴向力F", "x1", "蜗轮圆周力F", "t2"], ["F =-F =F cotγ", "x1 t2 t1"], ["N"], []],
+     [["蜗杆径向力F", "r1", "蜗轮径向力F", "r2"], ["F =-F =F tanα", "r1 r2 x1"], ["N"], ["α=20°"]],
+     [["法向力F", "n", "(cosα ≈cosα)", "n"], ["F -F", "F = x1 ≈ t2", "n cosγ cosα cosγ cosα", "n"], ["N"], []],
+     [["蜗杆轴传递的转矩T", "1"], ["P P T", "T =9550 1=9550 2 = 2", "1 n iηn iη", "1 2"], ["N·m"], ["P 、 P 的单位为kW", "1 2", "n 、 n 的单位为r/min", "1 2", "T 的单位为N·m", "2"]]],
+    "normalized": {"columns": ["项 目 / 蜗杆圆周力F t1 蜗轮轴向力F x2 / 蜗杆轴向力F x1 蜗轮圆周力F t2 / 蜗杆径向力F r1 蜗轮径向力F r2 / 法向力F n (cosα ≈cosα) n / 蜗杆轴传递的转矩T 1", "计 算 公 式 / 2000T F =F = 1 t1 x2 d 1 / F =-F =F cotγ x1 t2 t1 / F =-F =F tanα r1 r2 x1 / F -F F = x1 ≈ t2 n cosγ cosα cosγ cosα n / P P T T =9550 1=9550 2 = 2 1 n iηn iη 1 2", "单 位 / N / N·m", "说 明 / T 的单位为N·m 1 d 的单位为mm 1 / N / α=20° / P 、 P 的单位为kW 1 2 n 、 n 的单位为r/min 1 2 T 的单位为N·m 2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

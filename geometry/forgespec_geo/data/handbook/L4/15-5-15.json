@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-15「NW型元件受力计算」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-15 \"NW型元件受力计算\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1430 页表 15-5-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1430, table 15-5-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-15",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "NW型元件受力计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1430
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": "5.1 受力分析"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1430, "tables": [
+   {"header_rows": 5, "rows": [
+     [["项 目"], ["太阳轮A"], ["行星轮C"], ["行星轮D"], ["行星架X"], ["内齿轮B"]],
+     [["切向力"], ["1000T", "F = A", "tCA C r", "s A"], ["F =F", "tAC tCA"], ["z", "F =F C", "tBD tCAz", "D"], ["F =R =", "tX x′C", "F +F", "tAC tBD"], ["F =F", "tDB tBD", "F =F", "rDB rBD", "R =F", "xB tDB", "R =F", "yB rDB", "∑R =0", "xB", "∑R =0", "yB", "T =T (iB -1)", "B A AX"]],
+     [["径向力"], ["tanα", "F =F n", "rCA tCAcosβ"], ["F =F", "rAC rCA"], ["tanα", "F =F n", "rBD tBDcosβ"], ["F =R =", "rX y′C", "F -F", "rBD rAC"], []],
+     [["单个行星轮作用", "在轴上或行星轮轴", "上的力"], ["R =F", "xA tCA", "R =F", "yA tCA"], ["对行星轮轴:"], [], ["R =F", "xX tX", "R =F", "yX tX"], []],
+     [["各行星轮作用在", "轴上的总力及转矩"], ["∑R =0", "x", "∑R =0", "y", "F r C", "T = tCA A s", "A 1000"], ["∑R =0", "xCD", "∑R =0", "yCD", "对O′轴转矩:T =0", "O′"], [], ["∑R =0", "xX", "∑R =0", "yX", "T =-TiB", "X AX"], []]],
+    "normalized": {"columns": ["项 目 / 切向力 / 径向力 / 单个行星轮作用 在轴上或行星轮轴 上的力 / 各行星轮作用在 轴上的总力及转矩", "太阳轮A / 1000T F = A tCA C r s A / tanα F =F n rCA tCAcosβ / R =F xA tCA R =F yA tCA / ∑R =0 x ∑R =0 y F r C T = tCA A s A 1000", "行星轮C / F =F tAC tCA / F =F rAC rCA / 对行星轮轴: / ∑R =0 xCD ∑R =0 yCD 对O′轴转矩:T =0 O′", "行星轮D / z F =F C tBD tCAz D / tanα F =F n rBD tBDcosβ / 对行星轮轴:", "行星架X / F =R = tX x′C F +F tAC tBD / F =R = rX y′C F -F rBD rAC / R =F xX tX R =F yX tX / ∑R =0 xX ∑R =0 yX T =-TiB X AX", "内齿轮B / F =F tDB tBD F =F rDB rBD R =F xB tDB R =F yB rDB ∑R =0 xB ∑R =0 yB T =T (iB -1) B A AX / F =R = rX y′C F -F rBD rAC / R =F xX tX R =F yX tX"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

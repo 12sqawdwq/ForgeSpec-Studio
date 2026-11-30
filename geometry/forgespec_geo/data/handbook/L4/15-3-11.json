@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-11「等高齿弧齿锥齿轮最少齿数」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-11 \"等高齿弧齿锥齿轮最少齿数\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1221 页表 15-3-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1221, table 15-3-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-11",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "等高齿弧齿锥齿轮最少齿数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1221
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": ") ,s2=πm-s1"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1221, "text": ["小 齿 轮 最 少 齿 数", "中点螺", "锥距", "齿形角", "传动比", "R/D0", "R", "旋角", "切齿方法", "α", "i", "i=1.0~1.5", "i=1.5~2.5", "i=2.5~3.5", "i=3.5~10", "/mm", "βm", "单面法", "20°", "10° ~35°", "1~10", "19", "16", "13", "10", "0.55~0.9", "50~810", "20°", "10° ~35°", "1~10", "23", "18", "14", "10", "0.67~1.0", "60~800", "简单双面法"]}]
+}

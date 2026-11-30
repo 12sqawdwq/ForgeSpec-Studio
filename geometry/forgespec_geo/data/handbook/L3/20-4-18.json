@@ -1,0 +1,88 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-18「顶部铰支单阶柱的柱顶支座反力计算公式」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-18 \"顶部铰支单阶柱的柱顶支座反力计算公式\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1227 页表 20-4-18，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1227, table 20-4-18, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-18",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "顶部铰支单阶柱的柱顶支座反力计算公式",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1227
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": "柱的位移与计算用表"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1227, "tables": [
+   {"header_rows": 1, "rows": [
+     [["序号"], ["变形或", "载荷图形"], ["柱顶支座反力"], ["序号"], ["变形或", "载荷图形"], ["柱顶支座反力"]],
+     [["1"], [], ["EI", "R =k", "B 0 H3"], ["8"], [], ["k", "R =- 0(1-λ)2(2+λ)T", "B 6"]],
+     [[], [], [], ["9"], [], ["k", "R =- 0(1-α)2(2+α)T", "B 6"]],
+     [["2"], [], ["EI", "R =-k", "B 0 H2"], [], [], []],
+     [[], [], [], ["10"], [], ["k", "R =- 0α[8-6α+α3+μ(8λ3-6λ2α", "B 24", "+α3)]qH"]],
+     [["3"], [], ["R =-k 0(1+μλ2) M", "B 2 H"], [], [], []],
+     [[], [], [], ["11"], [], ["k", "R =- 0λ[8-6λ+(1+3μ)λ3]qH", "B 24"]],
+     [["4"], [], ["R =-k 0[1-α2+μ(λ2-α2)] M", "B 2 H"], [], [], []],
+     [[], [], [], ["12"], [], ["k", "R =- 0(1-λ)3(3+λ)qH", "B 24"]],
+     [["5"], [], ["R =-k 0(1-λ2) M", "B 2 H"], [], [], []],
+     [[], [], [], ["13"], [], ["k", "R =- 0(1-α)3(3+α)qH", "B 24"]],
+     [["6"], [], ["R =-k 0(1-α2) M", "B 2 H"], [], [], []],
+     [[], [], [], ["14"], [], ["k", "R =- 0(1+μλ4)qH", "B 8"]],
+     [["7"], [], ["k", "R =- 0[(1-α)2(2+α)+", "B 6", "μ(λ-α)2(2λ+α)]T"], [], [], []],
+     [[], [], [], ["15"], [], ["k", "R =- 0 (1-α)3(4+α)qH", "B 120"]]],
+    "normalized": {"columns": ["序号", "变形或 载荷图形", "柱顶支座反力", "序号", "变形或 载荷图形", "柱顶支座反力"],
+     "rows": [
+      ["1", null, "EI", "8", null, "k"],
+      ["1", null, "R =k", "8", null, "R =- 0(1-λ)2(2+λ)T"],
+      ["1", null, "B 0 H3", "8", null, "B 6"],
+      [null, null, null, "9", null, "k"],
+      [null, null, null, "9", null, "R =- 0(1-α)2(2+α)T"],
+      [null, null, null, "9", null, "B 6"],
+      ["2", null, "EI", null, null, null],
+      ["2", null, "R =-k", null, null, null],
+      ["2", null, "B 0 H2", null, null, null],
+      [null, null, null, "10", null, "k"],
+      [null, null, null, "10", null, "R =- 0α[8-6α+α3+μ(8λ3-6λ2α"],
+      [null, null, null, "10", null, "B 24"],
+      [null, null, null, "10", null, "+α3)]qH"],
+      ["3", null, "R =-k 0(1+μλ2) M", null, null, null],
+      ["3", null, "B 2 H", null, null, null],
+      [null, null, null, "11", null, "k"],
+      [null, null, null, "11", null, "R =- 0λ[8-6λ+(1+3μ)λ3]qH"],
+      [null, null, null, "11", null, "B 24"],
+      ["4", null, "R =-k 0[1-α2+μ(λ2-α2)] M", null, null, null],
+      ["4", null, "B 2 H", null, null, null],
+      [null, null, null, "12", null, "k"],
+      [null, null, null, "12", null, "R =- 0(1-λ)3(3+λ)qH"],
+      [null, null, null, "12", null, "B 24"],
+      ["5", null, "R =-k 0(1-λ2) M", null, null, null],
+      ["5", null, "B 2 H", null, null, null],
+      [null, null, null, "13", null, "k"],
+      [null, null, null, "13", null, "R =- 0(1-α)3(3+α)qH"],
+      [null, null, null, "13", null, "B 24"],
+      ["6", null, "R =-k 0(1-α2) M", null, null, null],
+      ["6", null, "B 2 H", null, null, null],
+      [null, null, null, "14", null, "k"],
+      [null, null, null, "14", null, "R =- 0(1+μλ4)qH"],
+      [null, null, null, "14", null, "B 8"],
+      ["7", null, "k", null, null, null],
+      ["7", null, "R =- 0[(1-α)2(2+α)+", null, null, null],
+      ["7", null, "B 6", null, null, null],
+      ["7", null, "μ(λ-α)2(2λ+α)]T", null, null, null],
+      [null, null, null, "15", null, "k"],
+      [null, null, null, "15", null, "R =- 0 (1-α)3(4+α)qH"],
+      [null, null, null, "15", null, "B 120"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-150「6.2.1 气体动压径向轴承」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-150 \"6.2.1 气体动压径向轴承\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1008 页表 8-1-150，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1008, table 8-1-150, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-150",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.2.1 气体动压径向轴承",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1008
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": ") +"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1008, "tables": [
+   {"header_rows": 3, "rows": [
+     [["结构参数"], ["最大承载能力"], [], ["最大稳定性"], []],
+     [[], ["槽面转"], ["非槽面转"], ["槽面转"], ["非槽面转"]],
+     [["螺旋角β", "b", "槽宽系数b􀭰= g", "b +b", "g r", "L", "槽长系数􀭵L= g", "B", "Δ+c", "槽深系数δ􀭰=", "c", "槽数Z"], ["23° ~24° 27° ~28° 20° ~50° 21° ~32°", "0.35~0.45 0.40~0.50 0.60 0.47~0.53", "0.50~0.60 0.70~0.85 1.00 0.50~0.70", "2.6 2.6~2.8 3.0~4.0 2.2~2.5", "Z≥Λ /5"], [], [], []]],
+    "normalized": {"columns": ["结构参数 / 螺旋角β b 槽宽系数b􀭰= g b +b g r L 槽长系数􀭵L= g B Δ+c 槽深系数δ􀭰= c 槽数Z", "最大承载能力 / 槽面转 / 23° ~24° 27° ~28° 20° ~50° 21° ~32° 0.35~0.45 0.40~0.50 0.60 0.47~0.53 0.50~0.60 0.70~0.85 1.00 0.50~0.70 2.6 2.6~2.8 3.0~4.0 2.2~2.5 Z≥Λ /5", "最大承载能力 / 非槽面转", "最大稳定性 / 槽面转", "最大稳定性 / 非槽面转"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

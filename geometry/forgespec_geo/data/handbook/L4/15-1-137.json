@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-137「方式三齿廓修形量」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-137 \"方式三齿廓修形量\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1137 页表 15-1-137，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1137, table 15-1-137, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-137",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "方式三齿廓修形量",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1137
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "9.1 齿轮的弹性变形修形"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1137, "text": ["方式三的齿廓修形量", "Δ1u", "Δ1d", "Δ2u", "Δ2d", "齿轮类型", "7.5+0.05ωt", "15+0.05ωt", "7.5+0.05ωt", "0.05ωt", "直齿轮", "5+0.04ωt", "13+0.04ωt", "5+0.04ωt", "0.04ωt", "斜齿轮"]}]
+}

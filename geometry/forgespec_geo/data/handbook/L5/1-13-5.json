@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-13-5「双内啮合二齿差行星减速器技术特性」的原样数据（第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-13-5 \"双内啮合二齿差行星减速器技术特性\" as printed (第1篇   一般设计资料 / 第13章  机械设计的巧（新）例与错例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 829 页表 1-13-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 829, table 1-13-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-13-5",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "双内啮合二齿差行星减速器技术特性",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   829
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第13章  机械设计的巧（新）例与错例",
+  "section": "2.5 双内啮合二齿差行星减速器设计不当"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 829, "tables": [
+   {"header_rows": 6, "rows": [
+     [["1-13-5"], [], ["技术特性"], [], [], []],
+     [["名称"], ["数值"], [], [], ["名称"], ["数值"]],
+     [["传动比i"], ["34"], [], [], ["电机功率P", "H"], ["1.2kW"]],
+     [["模数m"], ["1.25"], [], [], ["电机转速n", "H"], ["5000r/min"]],
+     [["行星轮齿数z", "N"], ["68"], [], [], ["用途"], ["水稻耕耘机组"]],
+     [["内齿轮齿数z", "b"], ["70"], [], [], ["输出齿轮副"], ["m=3,z=30"]]],
+    "normalized": {"columns": ["1-13-5 / 名称 / 传动比i / 模数m / 行星轮齿数z N / 内齿轮齿数z b", "1-13-5 / 数值 / 34 / 1.25 / 68 / 70", "技术特性 / 数值 / 34 / 1.25 / 68", "技术特性 / 数值 / 34 / 1.25 / 68", "技术特性 / 名称 / 电机功率P H / 电机转速n H / 用途 / 输出齿轮副", "技术特性 / 数值 / 1.2kW / 5000r/min / 水稻耕耘机组 / m=3,z=30"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

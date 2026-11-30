@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-13-7「游丝计算示例」的原样数据（第12篇  弹簧 / 第13章  游丝）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-13-7 \"游丝计算示例\" as printed (第12篇  弹簧 / 第13章  游丝). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 648 页表 12-13-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 648, table 12-13-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-13-7",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "游丝计算示例",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   648
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第13章  游丝",
+  "section": "游丝计算示例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 648, "tables": [
+   {"header_rows": 8, "rows": [
+     [["项 目"], [], ["单 位"], ["公 式 及 数 据"]],
+     [["参", "数", "计", "算"], ["游丝圈数n"], ["圈"], ["由于游丝的转角较大,选取n=12"]],
+     [[], ["游丝宽厚比b/h"], [], ["考虑接触游丝对滞后和后效的要求较低,b/h值选取7.5"]],
+     [[], ["游丝长度L"], ["mm"], ["L=D 1+D 2πn=18+4", "×3.14×12=415", "2 2"]],
+     [[], ["游丝厚度h"], ["mm"], ["4 12LT 4 12×415×54×10-3", "h= min = =0.114", "( hb ) Eφ 7.5×133500× π", "min 2", "圆整后取 h=0.12"]],
+     [[], ["游丝螺距t"], ["mm"], ["t=Sh,但S=D 1-D 18-4", "2= =4.86", "2nh 2×12×0.12", "所以t=4.86×0.12=0.58"]],
+     [["验", "算"], ["L/h值"], [], ["转角为π/2时,", "L 415 1500", "= =3458> =500", "h 0.12 3", "t 0.58", "S= = =4.83>3", "h 0.12", "结论:游丝尺寸参数是合理的"]],
+     [[], ["S值"], [], []]],
+    "normalized": {"columns": ["项 目 / 参 数 计 算 / 验 算", "项 目 / 游丝圈数n / 游丝宽厚比b/h / 游丝长度L / 游丝厚度h / 游丝螺距t / L/h值 / S值", "单 位 / 圈 / 游丝宽厚比b/h / mm / L/h值", "公 式 及 数 据 / 由于游丝的转角较大,选取n=12 / 考虑接触游丝对滞后和后效的要求较低,b/h值选取7.5 / L=D 1+D 2πn=18+4 ×3.14×12=415 2 2 / 4 12LT 4 12×415×54×10-3 h= min = =0.114 ( hb ) Eφ 7.5×133500× π min 2 圆整后取 h=0.12 / t=Sh,但S=D 1-D 18-4 2= =4.86 2nh 2×12×0.12 所以t=4.86×0.12=0.58 / 转角为π/2时, L 415 1500 = =3458> =500 h 0.12 3 t 0.58 S= = =4.83>3 h 0.12 结论:游丝尺寸参数是合理的"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

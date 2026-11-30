@@ -1,0 +1,61 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-4-67「钎料的选择」的原样数据（第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-4-67 \"钎料的选择\" as printed (第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 422–423 页表 1-4-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 422–423, table 1-4-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-4-67",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "钎料的选择",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   422,
+   423
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第4章  焊接和铆接设计工艺性",
+  "section": "1.6 钎焊"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 422, "tables": [
+   {"header_rows": 9, "rows": [
+     [["接合的金", "属或合金"], ["铝及铝合金"], ["镍及镍合金"], ["碳 钢"], ["不锈钢"], ["铸 铁"], ["铜及铜合金"], ["高碳钢及", "工具钢"], ["耐热钢"]],
+     [["铝及铝合金"], ["Al,Zn"], [], [], [], [], [], [], []],
+     [["镍及镍合金"], ["不推荐"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], [], [], [], [], [], []],
+     [["碳钢"], ["Al-Si"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Cu,Ag,Pb", "Sn,Cu-Zn", "Cr-Ni"], [], [], [], [], []],
+     [["不锈钢"], ["不推荐"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], [], [], [], []],
+     [["铸铁"], ["不推荐"], ["Cu,Ag", "Cu-Zn"], ["Cu,Ag", "Cu-Zn", "Pb-Sn"], ["Cu,Ag", "Cu-Zn"], ["Cu,Ag", "Cu-Zn", "Pb-Sn"], [], [], []],
+     [["铜及铜合金"], ["不推荐"], ["Ag", "Cu-Zn"], ["Ag", "Cu-Zn", "Pb-Sn"], ["Ag", "Cu-Zn"], ["Ag", "Cu-Zn", "Pb-Sn"], ["Ag,Cu-P", "Cu-Zn", "Pb-Sn"], [], []],
+     [["高碳钢及", "工具钢"], ["不推荐"], ["Cu,Ag", "Cu-Zn"], ["Cu,Ag", "Cu-Zn"], ["Cu-Zn", "Cu,Ag"], ["Cu,Ag", "Cu-Zn"], ["Ag", "Cu-Zn"], ["Cu,Ag", "Cu-Zn"], []],
+     [["耐热钢"], ["不推荐"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Ag", "Cu-Zn"], ["Cu,Ag", "Cu-Zn"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"]]],
+    "normalized": {"columns": ["接合的金 属或合金 / 铝及铝合金 / 镍及镍合金 / 碳钢 / 不锈钢 / 铸铁 / 铜及铜合金 / 高碳钢及 工具钢 / 耐热钢", "铝及铝合金 / Al,Zn / 不推荐 / Al-Si", "镍及镍合金 / Al,Zn / Cu,Ag Cu-Zn Cr-Ni / Cu,Ag Cu-Zn / Ag Cu-Zn", "碳 钢 / Al,Zn / Cu,Ag Cu-Zn Cr-Ni / Cu,Ag,Pb Sn,Cu-Zn Cr-Ni / Cu,Ag Cu-Zn Pb-Sn / Ag Cu-Zn Pb-Sn / Cu,Ag Cu-Zn", "不锈钢 / Al,Zn / Cu,Ag Cu-Zn Cr-Ni / Cu,Ag,Pb Sn,Cu-Zn Cr-Ni / Cu,Ag Cu-Zn / Ag Cu-Zn / Cu-Zn Cu,Ag", "铸 铁 / Al,Zn / Cu,Ag Cu-Zn Cr-Ni / Cu,Ag,Pb Sn,Cu-Zn Cr-Ni / Cu,Ag Cu-Zn Pb-Sn / Ag Cu-Zn Pb-Sn / Cu,Ag Cu-Zn", "铜及铜合金 / Al,Zn / Cu,Ag Cu-Zn Cr-Ni / Cu,Ag,Pb Sn,Cu-Zn Cr-Ni / Cu,Ag Cu-Zn Pb-Sn / Ag,Cu-P Cu-Zn Pb-Sn / Ag Cu-Zn", "高碳钢及 工具钢 / Al,Zn / Cu,Ag Cu-Zn Cr-Ni / Cu,Ag,Pb Sn,Cu-Zn Cr-Ni / Cu,Ag Cu-Zn Pb-Sn / Ag,Cu-P Cu-Zn Pb-Sn / Cu,Ag Cu-Zn", "耐热钢 / Al,Zn / Cu,Ag Cu-Zn Cr-Ni / Cu,Ag,Pb Sn,Cu-Zn Cr-Ni / Cu,Ag Cu-Zn Pb-Sn / Ag,Cu-P Cu-Zn Pb-Sn / Cu,Ag Cu-Zn"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 423, "tables": [
+   {"header_rows": 10, "rows": [
+     [["钎接方法"], ["钎接的金属与合金"], [], [], [], [], [], [], []],
+     [[], ["铝及铝合金"], ["镍及镍合金"], ["碳 钢"], ["不锈钢"], ["铸铁"], ["铜及铜合金"], ["高碳钢及", "工具钢"], ["耐热钢"]],
+     [["烙铁"], ["Zn"], ["Pb-Sn"], ["Pb-Sn"], ["—"], ["Pb-Sn"], ["Pb-Sn"], ["—"], ["—"]],
+     [["气焊枪"], ["Al", "Zn"], ["Ag", "Cu-Zn"], ["Cu-Zn", "Ag,Zn-Pb"], ["Ag", "Cu-Zn"], ["Ag", "Cu-Zn", "Pb-Sn"], ["Cu-P", "Cu-Zn", "Ag,Pb-Sn"], ["Ag", "Cu-Zn"], ["Ag", "Cu-Zn"]],
+     [["电阻加热"], ["Al"], ["Ag", "Cu-Zn"], ["Cu-Zn", "Ag"], ["Ag"], ["—"], ["Cu-P", "Cu-Zn", "Ag"], ["Ag"], ["Ag"]],
+     [["感应加热"], ["Al"], ["Ag"], ["Cu-Zn", "Ag,Pb-Sn"], ["Ag"], ["Ag", "Cu-Zn"], ["Cu-P", "Cu-Zn", "Pb-Sn,Ag"], ["Ag", "Cu-Zn", "Pb-Sn"], ["Ag"]],
+     [["电弧加热"], ["Al"], ["Ag", "Cu-Zn"], ["Ag", "Cu-Zn"], ["Ag"], ["Ag", "Cu-Zn"], ["Cu-P", "Cu-Zn,Ag"], ["Ag", "Cu-Zn"], ["Ag"]],
+     [["熔融盐浴"], ["Al"], ["Ag"], ["Cu-Zn", "Ag"], ["Ag"], ["Ag", "Cu-Zn"], ["Ag,Cu-P", "Cu-Zn"], ["Ag", "Cu-Zn"], ["Ag"]],
+     [["浸渍熔", "化钎料"], ["—"], ["Ag(Zn)", "Cu-Zn"], ["Cu-Zn", "Ag(Zn)"], ["Cu-Zn", "Ag(Zn)"], ["Ag", "Cu-Zn"], ["Cu-P", "Ag(Zn)", "Ag(P)"], ["Cu-Zn", "Ag"], ["Cu-Zn", "Ag-(Zn)"]],
+     [["在炉中加热"], ["Al"], ["Ag,Cu", "Cr-Ni"], ["Cu,Ag", "Cu-Zn", "Cr-Ni"], ["Ag,Cu", "Cr-Ni"], ["Ag", "Cu-Zn"], ["Cu-P", "Ag", "Pb-Sn"], ["Ag,Cu", "Cu-Zn"], ["Cu,Ag", "Cr-Ni"]]],
+    "normalized": {"columns": ["钎接方法 / 烙铁 / 气焊枪 / 电阻加热 / 感应加热 / 电弧加热 / 熔融盐浴 / 浸渍熔 化钎料 / 在炉中加热", "钎接的金属与合金 / 铝及铝合金 / Zn / Al Zn / Al / —", "钎接的金属与合金 / 镍及镍合金 / Pb-Sn / Ag Cu-Zn / Ag / Ag(Zn) Cu-Zn / Ag,Cu Cr-Ni", "钎接的金属与合金 / 碳 钢 / Pb-Sn / Cu-Zn Ag,Zn-Pb / Cu-Zn Ag / Cu-Zn Ag,Pb-Sn / Ag Cu-Zn / Cu-Zn Ag(Zn) / Cu,Ag Cu-Zn Cr-Ni", "钎接的金属与合金 / 不锈钢 / — / Ag Cu-Zn / Ag / Cu-Zn Ag(Zn) / Ag,Cu Cr-Ni", "钎接的金属与合金 / 铸铁 / Pb-Sn / Ag Cu-Zn Pb-Sn / — / Ag Cu-Zn", "钎接的金属与合金 / 铜及铜合金 / Pb-Sn / Cu-P Cu-Zn Ag,Pb-Sn / Cu-P Cu-Zn Ag / Cu-P Cu-Zn Pb-Sn,Ag / Cu-P Cu-Zn,Ag / Ag,Cu-P Cu-Zn / Cu-P Ag(Zn) Ag(P) / Cu-P Ag Pb-Sn", "钎接的金属与合金 / 高碳钢及 工具钢 / — / Ag Cu-Zn / Ag / Ag Cu-Zn Pb-Sn / Cu-Zn Ag / Ag,Cu Cu-Zn", "钎接的金属与合金 / 耐热钢 / — / Ag Cu-Zn / Ag / Cu-Zn Ag-(Zn) / Cu,Ag Cr-Ni"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

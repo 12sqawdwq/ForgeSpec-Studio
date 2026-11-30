@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-21-2「压力弹簧管计算公式」的原样数据（第12篇  弹簧 / 第21章  压力弹簧管）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-21-2 \"压力弹簧管计算公式\" as printed (第12篇  弹簧 / 第21章  压力弹簧管). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 722 页表 12-21-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 722, table 12-21-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-21-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "压力弹簧管计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   722
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第21章  压力弹簧管",
+  "section": "压力弹簧管计算公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 722, "text": ["项  目", "公 式 及 数 据", "单位", "k3", "k3", "ΔR", "p=a3", ",ΔR=a3", "R× E", "× Rp", "h3×", "h3×", "曲率半径增量ΔR", "mm", "1+x2k1", "1+x2k1", "E", "k4", "R× a2", "T", "pa3=a", "h2×", "牵引力矩T", "N·mm", "1+x2k2", "σmax", "k5", "=a2", "h2×", "最大应力σmax", "MPa", "1+x2k1", "p", "2(1-cosγ)-2rsinγ+r2", "FR", "管端牵引力F", "N", "T=", "k0", "2", "λ1", "2", "2", "λ", "λ", "+2λ", "ΔR× l", "l", "管端位移量", "ΔR=", "2(1-cosγ)-2rsinγ+r2", "=", "Rrsinψ+", "mm", "r2", "(", ")", "(", ")", "(", ")", "λ、λ1", "ΔR", "R", "ΔR2", "ψ=3", "2π-γ-φ", "tanψ1=tanφ+ΔR", "λ × l", "r", "管端位移方向角", "R×", "(°)", "ψ、ψ1", "tanφ=rsinγ-sinγ", "cosψ", "1-cosγ-rsinγ", "R———弹簧管的曲率半径,mm", "E———弹性模量,MPa", "p———工作压力,MPa", "a———截面长半径,mm", "b———截面短半径,mm", "x———主参数,x=a2/(Rh)", "h———壁厚,mm", "k1、k2、k3、k4、k5———取决于截面形状和b", "a值的系数,列于图12-21-3及图12-21-4", "附 注", "γ———压力弹簧管的中心角,(°)", "λ———C形管端位移量,mm", "λ1———直尾管端位移量,mm", "ψ———位移方向与弹簧管圆弧切线方向的夹角,(°)", "φ———位移方向与连杆(与使用仪表连接的连杆,图中未示出)方向的夹角,(°)", "ψ1———直尾管末端位移方向与直尾杆轴线间夹角,(°)", "l———自由端直尾杆长度,mm", "k0———取决于r的系数"]}]
+}

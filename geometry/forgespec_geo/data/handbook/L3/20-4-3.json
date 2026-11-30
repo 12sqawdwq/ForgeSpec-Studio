@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-4-3「1.3.4 螺钉及外肋条数量对立柱连接处刚度的影响」的原样数据（第20篇  机架设计 / 第4章  柱和立架的设计与计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-4-3 \"1.3.4 螺钉及外肋条数量对立柱连接处刚度的影响\" as printed (第20篇  机架设计 / 第4章  柱和立架的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1208 页表 20-4-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1208, table 20-4-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-4-3",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "1.3.4 螺钉及外肋条数量对立柱连接处刚度的影响",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1208
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第4章  柱和立架的设计与计算",
+  "section": ") L。"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1208, "tables": [
+   {"header_rows": 1, "rows": [
+     [["简 图"], [], [], [], [], []],
+     [["相对抗弯刚度(x向)"], ["1"], ["1"], ["1.4"], ["1.37"], ["1.37"]],
+     [["相对抗弯刚度(y向)"], ["1"], ["1.1"], ["1.2"], ["1.3"], ["1.43"]],
+     [["相对抗扭刚度"], ["1"], ["1.25"], ["1.35"], ["1.42"], ["1.52"]]],
+    "normalized": {"columns": ["简 图", "", "", "", "", ""],
+     "rows": [
+      ["相对抗弯刚度(x向)", "1", "1", "1.4", "1.37", "1.37"],
+      ["相对抗弯刚度(y向)", "1", "1.1", "1.2", "1.3", "1.43"],
+      ["相对抗扭刚度", "1", "1.25", "1.35", "1.42", "1.52"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-11-17「4.2.7 板弹簧元件的强度验算」的原样数据（第12篇  弹簧 / 第11章  板弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-11-17 \"4.2.7 板弹簧元件的强度验算\" as printed (第12篇  弹簧 / 第11章  板弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 627 页表 12-11-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 627, table 12-11-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-11-17",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "4.2.7 板弹簧元件的强度验算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   627
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第11章  板弹簧",
+  "section": "] -1"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 627, "tables": [
+   {"header_rows": 4, "rows": [
+     [["验算项目"], ["公 式 及 数 据"], ["备 注"]],
+     [["叶片应力σ", "k"], ["满载负荷的实际应力σ", "k", "σ =σ +σ", "k 0k kc", "式中 σ =T /W", "kc kc k", "T =T I /∑I", "kc c k k", "T =qL", "c c"], ["σ ———叶片预应力,N/cm2", "0k", "σ ———由T 引起的叶片应力,N/cm2", "kc c", "T ———满载静负荷的最大弯矩,N·cm", "c", "L ———板弹簧有效长度之半,cm", "c", "T ———分配到各叶片上的弯矩,N·cm", "kc", "q———板弹簧每端满载静负荷,N", "F———叶片的截面积,cm2", "d———卷耳孔直径,cm", "W ———主片的断面模数,如卷耳由数片在一起时∑W,", "k", "cm3", "P ———水平作用力,N", "H", "P———板弹簧端部载荷,N", "d ———板弹簧销直径,cm", "1"]],
+     [["卷耳部分的强度"], ["P (d+h) P", "σ= H + H<35000N/cm2", "2W F", "k"], []],
+     [["板弹簧销及衬套的", "挤压应力σ"], ["P", "σ= <300~400N/cm2", "2bd", "1"], []]],
+    "normalized": {"columns": ["验算项目 / 叶片应力σ k / 卷耳部分的强度 / 板弹簧销及衬套的 挤压应力σ", "公 式 及 数 据 / 满载负荷的实际应力σ k σ =σ +σ k 0k kc 式中 σ =T /W kc kc k T =T I /∑I kc c k k T =qL c c / P (d+h) P σ= H + H<35000N/cm2 2W F k / P σ= <300~400N/cm2 2bd 1", "备 注 / σ ———叶片预应力,N/cm2 0k σ ———由T 引起的叶片应力,N/cm2 kc c T ———满载静负荷的最大弯矩,N·cm c L ———板弹簧有效长度之半,cm c T ———分配到各叶片上的弯矩,N·cm kc q———板弹簧每端满载静负荷,N F———叶片的截面积,cm2 d———卷耳孔直径,cm W ———主片的断面模数,如卷耳由数片在一起时∑W, k cm3 P ———水平作用力,N H P———板弹簧端部载荷,N d ———板弹簧销直径,cm 1 / P (d+h) P σ= H + H<35000N/cm2 2W F k"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

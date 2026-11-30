@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-54「5.2.1 润滑油的黏度及牌号的选择」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-54 \"5.2.1 润滑油的黏度及牌号的选择\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1095 页表 8-2-54，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1095, table 8-2-54, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-54",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "5.2.1 润滑油的黏度及牌号的选择",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1095
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "5.2 滚动轴承润滑油的选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1095, "tables": [
+   {"header_rows": 4, "rows": [
+     [["已知参数"], ["黏 度 及 牌 号"], ["说 明"]],
+     [["n、d、T、p"], ["查图8-2-17,可求得润滑油黏度及牌号"], ["n———主轴转速,r/min", "d———轴承内径,mm", "d ———轴承内外径平均值,mm", "m", "T———轴承工作温度,°C", "p———轴承所承受的载荷,Pa"]],
+     [["dn值及T"], ["查表8-2-55和图8-2-19求其润滑油黏度"], []],
+     [["dn值、p、T轴承结构及润滑方式"], ["查表8-2-56~表8-2-58,求其润滑油黏度及牌号"], []]],
+    "normalized": {"columns": ["已知参数 / n、d、T、p / dn值及T / dn值、p、T轴承结构及润滑方式", "黏 度 及 牌 号 / 查图8-2-17,可求得润滑油黏度及牌号 / 查表8-2-55和图8-2-19求其润滑油黏度 / 查表8-2-56~表8-2-58,求其润滑油黏度及牌号", "说 明 / n———主轴转速,r/min d———轴承内径,mm d ———轴承内外径平均值,mm m T———轴承工作温度,°C p———轴承所承受的载荷,Pa / 查表8-2-55和图8-2-19求其润滑油黏度"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

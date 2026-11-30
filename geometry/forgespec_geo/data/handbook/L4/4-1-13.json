@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-1-13「四杆机构速度加速度方程」的原样数据（第4篇  机构 / 第1章  机构分析的常用方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-1-13 \"四杆机构速度加速度方程\" as printed (第4篇  机构 / 第1章  机构分析的常用方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1673 页表 4-1-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1673, table 4-1-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-1-13",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "四杆机构速度加速度方程",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1673
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第1章  机构分析的常用方法",
+  "section": "或方向#"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1673, "text": ["几种常用四杆机构的速度和加速度矢量方程", "→", "→", "→", "→  +vCB", "→", "机构运动简图及速度、加速度矢量图", "=vB", "=vD", "+vCD", "vC", "方向:⊥CD ⊥AB  ⊥BC      ⊥CD", "速", "大小:?  ω1LAB ?(ω2LBC) 0", "?(ω3LCD)", "度", "、角", "vCB", "μvPvc", "μvbc", "ω2=", "μLCB(rad/s),ω3=", "=", "μlCD;用速度影像原理作图求得:", "速", "LCB", "度", "→ (m/s)", "→=μvPvcm", "vCm", "→ +at", "→ +an", "→ +at", "→= aD", "→ +at", "→", "→", "→+an", "=an", "aC", "B", "B", "CB", "CB", "CD", "CD", "加", "方向:  B→A⊥AB C→B ⊥CB", "C→D⊥CD", "速", "1LABε1LAB=0 ω2", "大小:  ω2", "2LBC?(ε2LCB)0", "3LCD?(ε3LCD)", "ω2", "度", "、角", "at", "at", "μac′′c′", "μac′′′c′", "CD", "CB", "=", "μlCB(rad/s2),ε3=", "=", "ε2=", "μlCD;", "加", "LCD", "LCB", "速", "→cm′(m/s2)", "→=μaPa", "度", "用加速度影像原理作图求得:aCm", "→", "→", "→ +vCB", "=vB", "vC", "方向:∥xx ⊥AB  ⊥BC", "大小: ? ω1LAB ?(ω2LCB)", "速", "μvbc", "度", "ω2=vCB/LCB=", "、角", "μlCB(rad/s)", "→ (m/s)", "速", "→=μvPvc", "由作图求得:vC", "度", "用速度影像原理作图求得:", "→ (m/s)", "→=μvPvc", "vE", "→  +at", "→  +an", "→  +at", "→", "→", "=an", "aC", "B", "B", "CB", "CB", "方向:∥xx B→A  ⊥AB  C→B  ⊥BC", "加", "1LAB ε1LAB=0", "2LBC", "?(ε2LCB)", "大小:?", "速", "ω2", "ω2", "度", "、角", "at", "μac′′c′", "CB", "ε2=", "=", "μlCB(rad/s2)", "LCB", "加", "→=μaPac′", "→(m/s2),用加速度影像原理作图求得:aE", "→=", "速", "作图求得:aC", "度", "→(m/s2)", "μaPae′", "→  +vB3/2", "→", "→", "→", "→ +vB3D", "=vB2", "=vD", "vB3", "方向:  ⊥AB  ∥BD    ⊥B3D", "速", "大小:  ω1LAB  ?   0  ?(ω3LB3D)", "度", "、角", "vB3D", "μvdb3", "速", "ω2=ω3=", "=", "(rad/s)", "LB3D", "μlDB3", "度", "→(m/s)", "→=μvPve", "用速度影像原理作图求得:vE", "→+ at", "→", "→+", "→+", "→  +ak", "→", "→=an", "=an", "aB2", "at", "ar", "B1", "B1", "B3", "B3", "B2/3", "B2/3", "方向:B→A", "⊥AB", "B→D", "⊥BD  ∥BD", "将vB2/3顺ω3转90°", "加", "速", "ε1LAB=0ω2", "大小:ω2", "3LBD?(ε2LBD) ?   2ω3vB2/3", "1LAB", "度", "、角", "at", "μab′b3′", "加", "B2D", "ε2=ε3=", "=", "μlB3D(rad/s)", "速", "LB3D", "度", "→=μaPae′", "→(m/s2)", "用加速度影像原理作图求得:aE"]}]
+}

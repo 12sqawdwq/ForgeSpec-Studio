@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-42「1.6.2 轴的弯曲刚度」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-42 \"1.6.2 轴的弯曲刚度\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 410 页表 7-1-42，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 410, table 7-1-42, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-42",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "1.6.2 轴的弯曲刚度",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   410
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.6 轴的刚度校核"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 410, "tables": [
+   {"header_rows": 8, "rows": [
+     [["轴的类型"], ["实 心 轴"], ["空 心 轴"], ["每米轴长许用扭转角φ", "p"], []],
+     [["等直径轴"], ["T", "每米长φ=7350", "d4"], ["T", "每米长φ=7350", "d4(1-α4)"], ["一般轴"], ["0.5° ~1°"]],
+     [[], [], [], ["精密传动轴"], ["0.25° ~0.5°"]],
+     [[], [], [], ["精度要求不高的传动轴"], ["≥1°"]],
+     [["阶梯轴"], ["φ=7350 ∑T il i", "l d4", "i"], ["φ=7350 ∑ T il i", "l d4(1-α4)", "i"], [], []],
+     [[], [], [], ["起重机传动轴"], ["15′~20′"]],
+     [[], [], [], ["重型机床走刀轴"], ["5′"]],
+     [["说 明"], ["T 轴所传递的转矩,N·m d 轴的直径,mm", "l 轴受转矩作用部分的长度,mm d 空心轴内径,mm", "1", "α 空心轴的内径d 1(或d 1i)与外径d(或d i)之比, l i,d i,d 第i段轴的长度、直径、空心轴内径,mm", "1i", "α=d 1 ( 或α=d 1i) T i 第i段轴所受转矩,N·m", "d d", "i"], [], [], []]],
+    "normalized": {"columns": ["轴的类型 / 等直径轴 / 阶梯轴 / 说 明", "实 心 轴 / T 每米长φ=7350 d4 / φ=7350 ∑T il i l d4 i / T 轴所传递的转矩,N·m d 轴的直径,mm l 轴受转矩作用部分的长度,mm d 空心轴内径,mm 1 α 空心轴的内径d 1(或d 1i)与外径d(或d i)之比, l i,d i,d 第i段轴的长度、直径、空心轴内径,mm 1i α=d 1 ( 或α=d 1i) T i 第i段轴所受转矩,N·m d d i", "空 心 轴 / T 每米长φ=7350 d4(1-α4) / φ=7350 ∑ T il i l d4(1-α4) i", "每米轴长许用扭转角φ p / 一般轴 / 精密传动轴 / 精度要求不高的传动轴 / φ=7350 ∑ T il i l d4(1-α4) i / 起重机传动轴 / 重型机床走刀轴", "每米轴长许用扭转角φ p / 0.5° ~1° / 0.25° ~0.5° / ≥1° / φ=7350 ∑ T il i l d4(1-α4) i / 15′~20′ / 5′"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

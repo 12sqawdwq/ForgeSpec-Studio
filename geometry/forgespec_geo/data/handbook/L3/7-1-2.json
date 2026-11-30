@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-2「轴表面淬火淬硬层深度」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-2 \"轴表面淬火淬硬层深度\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 387 页表 7-1-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 387, table 7-1-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-2",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "轴表面淬火淬硬层深度",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   387
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.3 轴的常用材料"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 387, "text": ["轴表面淬火处理的淬硬层深度", "淬硬层深度", "淬硬层深度", "备 注", "备 注", "性能要求", "工作条件", "性能要求", "工作条件", "/mm", "/mm", "载荷不大", "0.5~1.5", "中小型轴淬硬层深", "周期性弯", "度可按轴径的10%~", "耐 磨", "3.0~12", "抗疲劳", "载荷较大,或有冲", "20%计算(直径40mm", "曲或扭转", "2.0~6.5", "以上轴取上限)", "击载荷作用"]}]
+}

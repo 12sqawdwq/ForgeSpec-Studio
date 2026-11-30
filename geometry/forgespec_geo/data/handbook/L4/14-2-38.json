@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-2-38「链传动润滑油黏度」的原样数据（第14篇  带、 链传动 / 第2章  链传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-2-38 \"链传动润滑油黏度\" as printed (第14篇  带、 链传动 / 第2章  链传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 941 页表 14-2-38，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 941, table 14-2-38, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-2-38",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "链传动润滑油黏度",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   941
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第2章  链传动",
+  "section": "3.3 链传动的润滑"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 941, "tables": [
+   {"header_rows": 5, "rows": [
+     [["滚子链"], ["摘自GB/T", "18150—2006"], ["环境温度/°C"], [], ["≥-5", "≤+5"], [">+5", "≤+25"], [">+25", "≤+45"], [">+45", "≤+70"]],
+     [[], [], ["润滑油的黏度级别"], [], ["VG68", "(SAE20)"], ["VG100", "(SAE30)"], ["VG150", "(SAE40)"], ["VG220", "(SAE50)"]],
+     [["齿形链"], ["摘自GB/T", "10855—2003"], ["环境温度/°C"], [], ["-5~5"], ["5~40"], ["40~50"], ["50~60"]],
+     [[], [], ["润滑油", "的黏度", "级别"], ["p=4.76mm", "p=9.52mm"], ["VG32(SAE10)"], ["VG68(SAE20)"], ["VG100(SAE30)"], ["VG150(SAE40)"]],
+     [[], [], [], ["p≥12.7mm"], ["VG68(SAE20)"], ["VG100(SAE30)"], ["VG150(SAE40)"], ["VG220(SAE50)"]]],
+    "normalized": {"columns": ["滚子链 / 齿形链", "摘自GB/T 18150—2006 / 摘自GB/T 10855—2003", "环境温度/°C / 润滑油的黏度级别 / 润滑油 的黏度 级别", "环境温度/°C / 润滑油的黏度级别 / p=4.76mm p=9.52mm / p≥12.7mm", "≥-5 ≤+5 / VG68 (SAE20) / -5~5 / VG32(SAE10) / VG68(SAE20)", ">+5 ≤+25 / VG100 (SAE30) / 5~40 / VG68(SAE20) / VG100(SAE30)", ">+25 ≤+45 / VG150 (SAE40) / 40~50 / VG100(SAE30) / VG150(SAE40)", ">+45 ≤+70 / VG220 (SAE50) / 50~60 / VG150(SAE40) / VG220(SAE50)"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

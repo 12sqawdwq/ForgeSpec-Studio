@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-6-6「组合碟簧计算公式」的原样数据（第12篇  弹簧 / 第6章  碟形弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-6-6 \"组合碟簧计算公式\" as printed (第12篇  弹簧 / 第6章  碟形弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 587–588 页表 12-6-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 587–588, table 12-6-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-6-6",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "组合碟簧计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   587,
+   588
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第6章  碟形弹簧",
+  "section": "3.3 组合碟形弹簧的计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 587, "tables": [
+   {"header_rows": 3, "rows": [
+     [["组合形式"], ["简图及特性曲线"], ["计算公式"], ["说 明"]],
+     [["叠合组合(由n个同方", "向、同规格的一组碟", "簧组成)"], [], ["P =nP", "z", "f =f", "z", "H =H +(n-1)δ", "z 0"], ["P 、f 、H 为组合碟簧的", "z z z", "载荷、变形量和自由高度"]],
+     [["对合组合(由i个相向", "同规格的一组碟簧组成)"], [], ["P =P", "z", "f =if", "z", "H =iH", "z 0"], []]],
+    "normalized": {"columns": ["组合形式 / 叠合组合(由n个同方 向、同规格的一组碟 簧组成) / 对合组合(由i个相向 同规格的一组碟簧组成)", "简图及特性曲线 / 叠合组合(由n个同方 向、同规格的一组碟 簧组成)", "计算公式 / P =nP z f =f z H =H +(n-1)δ z 0 / P =P z f =if z H =iH z 0", "说 明 / P 、f 、H 为组合碟簧的 z z z 载荷、变形量和自由高度"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 588, "tables": [
+   {"header_rows": 4, "rows": [
+     [["组合形式"], ["简图及特性曲线"], ["计算公式"], ["说 明"]],
+     [["复合组合(由叠合与对", "合组成)"], [], ["P =nP", "z", "f =if", "z", "H =i[H +(n-1)t]", "z 0"], ["P、f、H 为单片碟簧的", "0", "载荷、变形量和高度", "f 、f 为碟簧2、3", "2(P1) 3(P1)", "在载荷为P 时的变形量", "1", "n为各叠合层碟簧数量", "i为对合碟簧数量", "t为厚度"]],
+     [["由不同厚度碟簧组成", "的组合弹簧"], [], ["以图示为例", "P =P", "z 1", "f =2[f +f +f ]", "z 1 2(P1) 3(P1)", "H =2(H +H +H )", "z 1 2 3"], []],
+     [["由尺寸相同但各组片", "数逐渐增加的碟簧组成", "的组合"], [], ["以图示为例", "P =P", "z", "f =6f", "z", "H =6(H +t)", "z 0"], []]],
+    "normalized": {"columns": ["组合形式 / 复合组合(由叠合与对 合组成) / 由不同厚度碟簧组成 的组合弹簧 / 由尺寸相同但各组片 数逐渐增加的碟簧组成 的组合", "简图及特性曲线 / 复合组合(由叠合与对 合组成) / 由不同厚度碟簧组成 的组合弹簧", "计算公式 / P =nP z f =if z H =i[H +(n-1)t] z 0 / 以图示为例 P =P z 1 f =2[f +f +f ] z 1 2(P1) 3(P1) H =2(H +H +H ) z 1 2 3 / 以图示为例 P =P z f =6f z H =6(H +t) z 0", "说 明 / P、f、H 为单片碟簧的 0 载荷、变形量和高度 f 、f 为碟簧2、3 2(P1) 3(P1) 在载荷为P 时的变形量 1 n为各叠合层碟簧数量 i为对合碟簧数量 t为厚度 / 以图示为例 P =P z 1 f =2[f +f +f ] z 1 2(P1) 3(P1) H =2(H +H +H ) z 1 2 3"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

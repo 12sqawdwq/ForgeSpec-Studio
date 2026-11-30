@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-9「止 推 轴 颈」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-9 \"止 推 轴 颈\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 392 页表 7-1-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 392, table 7-1-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-9",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "止 推 轴 颈",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   392
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": ") ,常与平键连接同时采用,以承受较大的交变、振"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 392, "tables": [
+   {"header_rows": 2, "rows": [
+     [["代号"], ["名 称"], ["说 明"], ["代号"], ["名 称"], ["说 明"]],
+     [["D", "0", "d", "d", "0", "d", "1", "d", "2"], ["轴直径", "轴直径", "止推轴颈直径", "空心轴颈内径", "轴环外径"], ["由计算确定", "由计算确定", "由计算确定,并按标准尺寸GB/", "T2822—2005圆整为标准直径", "d =(0.4~0.6)d", "1 0", "d =(1.2~1.6)d", "2"], ["b", "K", "l", "1", "n", "r"], ["轴环宽度", "轴环距离", "止推轴颈长度", "轴环数", "轴环根部圆角半径"], ["b=(0.1~0.15)d", "K=(2~3)b", "由计算和止推轴承结构确定", "n≥1, 由计算和止推轴承结构", "确定", "按GB/T6403.4—2008选取"]]],
+    "normalized": {"columns": ["代号 / D 0 d d 0 d 1 d 2", "名 称 / 轴直径 轴直径 止推轴颈直径 空心轴颈内径 轴环外径", "说 明 / 由计算确定 由计算确定 由计算确定,并按标准尺寸GB/ T2822—2005圆整为标准直径 d =(0.4~0.6)d 1 0 d =(1.2~1.6)d 2", "代号 / b K l 1 n r", "名 称 / 轴环宽度 轴环距离 止推轴颈长度 轴环数 轴环根部圆角半径", "说 明 / b=(0.1~0.15)d K=(2~3)b 由计算和止推轴承结构确定 n≥1, 由计算和止推轴承结构 确定 按GB/T6403.4—2008选取"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-15-19「铍青铜固溶处理和时效规范」的原样数据（第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-15-19 \"铍青铜固溶处理和时效规范\" as printed (第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 667 页表 12-15-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 667, table 12-15-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-15-19",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "铍青铜固溶处理和时效规范",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   667
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第15章  弹簧的特殊处理及热处理",
+  "section": "2.7 铜合金弹簧材料的热处理"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 667, "text": []}]
+}

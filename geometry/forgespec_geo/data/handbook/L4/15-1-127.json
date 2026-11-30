@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-127「弯曲强度尺寸系数Yx」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-127 \"弯曲强度尺寸系数Yx\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1125 页表 15-1-127，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1125, table 15-1-127, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-127",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "弯曲强度尺寸系数Yx",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1125
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": ") tanαn"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1125, "tables": [
+   {"header_rows": 6, "rows": [
+     [["持久寿命", "N ≥N", "L c"], ["材 料"], ["Y", "x"], ["备 注"]],
+     [[], ["结构钢、调质钢、球墨铸铁(珠光", "体、贝氏体)、珠光体可锻铸铁"], ["1.03-0.006m", "n"], ["当m <5时,取m =5", "n n", "当m >30时,取m =30", "n n"]],
+     [[], ["渗碳淬火钢和全齿廓感应或火焰", "淬火钢、渗氮钢或氮碳共渗钢"], ["1.05-0.01m", "n"], ["当m <5时,取m =5", "n n", "当m >25时,取m =25", "n n"]],
+     [[], ["灰铸铁、球墨铸铁(铁素体)"], ["1.075-0.015m", "n"], ["当m <5时,取m =5", "n n", "当m >25时,取m =25", "n n"]],
+     [["有限寿命(N <N <N )的尺寸系数", "0 L c"], [], ["N", "lg( L)", "N", "Y =Y + c ×(1-Y )", "x xc N xc", "lg( 0)", "N", "c"], ["Y ———持久寿命时的尺寸系数", "xc", "N 、 N 、 N 见 表 15-", "0 L c", "1-126"]],
+     [["静强度(N ≤N )的尺寸系数", "L 0"], [], ["Y =1.0", "x"], []]],
+    "normalized": {"columns": ["持久寿命 N ≥N L c / 有限寿命(N <N <N )的尺寸系数 0 L c / 静强度(N ≤N )的尺寸系数 L 0", "材 料 / 结构钢、调质钢、球墨铸铁(珠光 体、贝氏体)、珠光体可锻铸铁 / 渗碳淬火钢和全齿廓感应或火焰 淬火钢、渗氮钢或氮碳共渗钢 / 灰铸铁、球墨铸铁(铁素体) / 有限寿命(N <N <N )的尺寸系数 0 L c", "Y x / 1.03-0.006m n / 1.05-0.01m n / 1.075-0.015m n / N lg( L) N Y =Y + c ×(1-Y ) x xc N xc lg( 0) N c / Y =1.0 x", "备 注 / 当m <5时,取m =5 n n 当m >30时,取m =30 n n / 当m <5时,取m =5 n n 当m >25时,取m =25 n n / Y ———持久寿命时的尺寸系数 xc N 、 N 、 N 见 表 15- 0 L c 1-126"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-1-25「平面四杆机构平衡」的原样数据（第4篇  机构 / 第1章  机构分析的常用方法）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-1-25 \"平面四杆机构平衡\" as printed (第4篇  机构 / 第1章  机构分析的常用方法). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1693–1694 页表 4-1-25，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1693–1694, table 4-1-25, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-1-25",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "平面四杆机构平衡",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1693,
+   1694
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第1章  机构分析的常用方法",
+  "section": "] -2m2a1r2sinθ2[φ ̈ 1sin(φ1-φ2)-(φ"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1693, "text": ["平面四杆机构的平衡", "振", "动", "力", "完", "全", "lAB=lAB′", "平", "lBC=lB′C′", "合", "lAB=lAB′,lBC=lB′C′,", "衡", "lCD=lC′D′,lAD=lAD′", "理", "布", "置", "机", "振", "动", "构", "力", "部", "lBC=lB′C′", "分", "平", "lAB=lAB′,lBC=lB′C′,   lBC=lBC′,lCD=lC′D′,", "衡", "lCD=lC′D       lAD=lAD′", "lBC=lBC′", "加", "振", "动", "平", "力", "在r2端加me2使me2、m2、m3总质心在B点:", "衡", "完", "平衡质量大小及位置:", "me2=", "(m2u2+m3l2)2+(m2v2)2/r2", "全", "[l2u1m1+l1(l2-u2)m2]2+[l2v1m1+l1v2m2]2", "质", "me1=", "tanθe2=m2v2/(m2u2+m3l2)", "平", "l2re1", "衡", "加在r1端的平衡质量:", "量", "tanθe1=(l2v1m1+l1v2m2)/[l2u1m1+l1(l2-u2)m2]", "me1=", "[u1m1+(me2+m2+m3)l1]2+(r1m1)2/r1", "(l3u2m2+l2u3m3)2+(l3v2m2+l2v3m3)2", "me3=", "tanθe1=(v1m1)/[u1m1+(me2+m2+m3)l1]", "l2re3", "tanθe3=(l3v2m2+l2v3m3)/(l3u2m2+l2u3m3)", "li、mi分别为构件i的长度、质量;ui、vi、θi为质心Si在所属构件坐标系的坐标和方位角。质心S在转动副连线上时", "只需令各式中v=0"]},
+  {"page": 1694, "text": ["平衡质量", "l2-u2", "u1", "me1=", ") m2+", "m1", "[", "(", "l1", "l2", "l1", "u2", "+0.5", "m2+m3", "(", ") ]", "r1", "l2", "l1", "u2", "me1′=0.5", "m2+m3", "(", ")", "r1", "l2", "齿轮1,1′的齿数Z1=Z1′,两平衡质量", "与水平轴的夹角φ′ =φ,且分别位于轴", "上、下两侧。可将移动质量一阶惯性力", "振", "动", "完全平衡", "力", "平衡质量", "平", "l2-u1", "u1", "me1=", ") m2+", "m1", "[", "(", "衡", "l1", "l2", "l1", "+u2", "m2+m3]", "r1", "l2", "l2", "me1′=1", "u2", "1", "m2+m3", "(", ")", "4", "l2r1′", "l2", "齿轮1,1′的齿数Z1=2Z1′,me1、me1′与", "附", "水平轴的夹角φ′=2φ,分别位于轴上、下", "两侧。可平衡移动质量一、二阶惯性力,", "加", "但垂直方向有不平衡惯性力", "平", "平衡质量", "m2l1(l2-u2)+m1l2u1", "衡", "me1=", "l2r1", "m3l2u3+m2l3u2", "装", "me2=", "l2r3", "2=", "连杆BC结构满足物理摆条件", "k2", "置", "振", "u2(l2-u2)", "动", "分别设置与两连架杆按速比为ie反", "力", "向转动的转动惯量Jei", "、", "Jei=[mi(k2", "i+r2", "i+liri)+Ji]/ie", "i=1,", "振", "3;Ji为齿轮i的转动惯量", "动", "力", "偶", "的", "完", "平衡质量:me2=(m2u2+m3l2)/r2", "全", "me1=[(me2+m2", "平", "+m3)l1+m1u1]/r1", "衡", "设置与曲柄轴联轴齿轮成传动比为ie", "的反向转动的转动惯量配重Je1", "Je1=[m1(k2", "1+r2", "1+l1r1)+J1]/ie"]}]
+}

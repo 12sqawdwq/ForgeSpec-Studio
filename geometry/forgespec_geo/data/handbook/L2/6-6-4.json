@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-6-4「锚栓表面处理选择」的原样数据（第6篇  连接与紧固 / 第6章  锚固连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-6-4 \"锚栓表面处理选择\" as printed (第6篇  连接与紧固 / 第6章  锚固连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 347 页表 6-6-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 347, table 6-6-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-6-4",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "锚栓表面处理选择",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   347
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第6章  锚固连接",
+  "section": "锚栓的表面处理"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 347, "tables": [
+   {"header_rows": 4, "rows": [
+     [["适 用 环 境 条 件"], ["产 品 防 锈 措 施"]],
+     [["非特别潮湿的室内; 有足够的混凝土覆盖"], ["电镀锌5~10μm, 并钝化镀铬"]],
+     [["室内潮湿, 偶有凝结物; 有少许大气污染"], ["热镀锌, 镀层厚大于40μm"]],
+     [["极度潮湿, 甚至水蒸气凝结成水滴; 有明显腐蚀性大气污染"], ["采用奥氏体不锈钢"]]],
+    "normalized": {"columns": ["适 用 环 境 条 件 / 非特别潮湿的室内; 有足够的混凝土覆盖 / 室内潮湿, 偶有凝结物; 有少许大气污染 / 极度潮湿, 甚至水蒸气凝结成水滴; 有明显腐蚀性大气污染", "产 品 防 锈 措 施 / 电镀锌5~10μm, 并钝化镀铬 / 热镀锌, 镀层厚大于40μm / 采用奥氏体不锈钢"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

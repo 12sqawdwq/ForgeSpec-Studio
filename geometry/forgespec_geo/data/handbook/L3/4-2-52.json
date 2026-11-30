@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-52「4.2.5 弧面分度凸轮机构主要零件的材料、热处理与技术要求」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-52 \"4.2.5 弧面分度凸轮机构主要零件的材料、热处理与技术要求\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1783 页表 4-2-52，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1783, table 4-2-52, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-52",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "4.2.5 弧面分度凸轮机构主要零件的材料、热处理与技术要求",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1783
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "4.2 弧面(滚子齿式)分度凸轮机构"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1783, "tables": [
+   {"header_rows": 8, "rows": [
+     [["项 目"], ["技 术 要 求"]],
+     [["凸轮工作曲面(包括分度曲面和定位环面)的粗糙度"], ["Ra≤0.4~1.6μm"]],
+     [["凸轮端面粗糙度"], ["Ra≤0.8~1.6μm"]],
+     [["凸轮端面对内孔(基准)的垂直度"], ["0.005~0.01mm"]],
+     [["凸轮定位环面两侧夹角β 的公差"], ["-1′"]],
+     [["转盘上的滚子轴线间的相邻分度偏差", "累积分度偏差"], ["±10′′~±20′′", "} 按机构的分度精度要求选定", "±30′′"]],
+     [["滚子的表面粗糙度"], ["Ra≤0.4~0.8μm"]],
+     [["凸轮及转盘均应进行静平衡"], []]],
+    "normalized": {"columns": ["项 目 / 凸轮工作曲面(包括分度曲面和定位环面)的粗糙度 / 凸轮端面粗糙度 / 凸轮端面对内孔(基准)的垂直度 / 凸轮定位环面两侧夹角β 的公差 / 转盘上的滚子轴线间的相邻分度偏差 累积分度偏差 / 滚子的表面粗糙度 / 凸轮及转盘均应进行静平衡", "技 术 要 求 / Ra≤0.4~1.6μm / Ra≤0.8~1.6μm / 0.005~0.01mm / -1′ / ±10′′~±20′′ } 按机构的分度精度要求选定 ±30′′ / Ra≤0.4~0.8μm"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

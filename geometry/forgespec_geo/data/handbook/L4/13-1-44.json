@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 13-1-44「精度系数fa」的原样数据（第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 13-1-44 \"精度系数fa\" as printed (第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 777 页表 13-1-44，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 777, table 13-1-44, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "13-1-44",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "精度系数fa",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   777
+  ],
+  "part": "第13篇  螺旋传动、摩擦轮传动",
+  "chapter": "第1章  螺旋传动",
+  "section": ") 定位精度"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 777, "tables": [
+   {"header_rows": 1, "rows": [
+     [["精度等级"], ["1,2,3"], ["4,5"], ["7"], ["10"]],
+     [["f", "a"], ["1.0"], ["0.9"], ["0.8"], ["0.7"]]],
+    "normalized": {"columns": ["精度等级", "1,2,3", "4,5", "7", "10"],
+     "rows": [
+      ["f", "1.0", "0.9", "0.8", "0.7"],
+      ["a", "1.0", "0.9", "0.8", "0.7"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-1-40「2.1.12 轴承选用」的原样数据（第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-1-40 \"2.1.12 轴承选用\" as printed (第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 163 页表 17-1-40，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 163, table 17-1-40, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-1-40",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "2.1.12 轴承选用",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   163
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第1章  减速器设计一般资料及设计举例",
+  "section": "2.1 通用桥式起重机减速器设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 163, "tables": [
+   {"header_rows": 5, "rows": [
+     [["轴系序号"], ["轴承一"], ["轴承二"]],
+     [["1轴(高速轴)"], ["55000h"], ["46000h"]],
+     [["2轴"], ["35000h"], ["38000h"]],
+     [["3轴"], ["46000h"], ["39000h"]],
+     [["4轴(输出轴)"], ["64000h"], ["52000h"]]],
+    "normalized": {"columns": ["轴系序号 / 1轴(高速轴) / 2轴 / 3轴 / 4轴(输出轴)", "轴承一 / 55000h / 35000h / 46000h / 64000h", "轴承二 / 46000h / 38000h / 39000h / 52000h"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

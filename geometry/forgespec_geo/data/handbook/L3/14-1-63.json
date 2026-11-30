@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-63「带轮挡圈设置规则」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-63 \"带轮挡圈设置规则\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 858 页表 14-1-63，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 858, table 14-1-63, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-63",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "带轮挡圈设置规则",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   858
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "5.3 带轮"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 858, "text": ["挡圈的设置", "(1)一般推荐小带轮两侧均设挡圈,大带轮两侧不设,如图a", "(2)也可在大小带轮的不同侧面各装单侧挡圈,如图b", "(3)当a>8d1", "大小轮两侧均设挡圈", "两轴传动", "(4)带轮轴线垂直水平", "大小轮两侧均设挡圈,或至少主动", "轮两侧与从动轮下侧设挡圈,如图c", "面时", "(1)每隔一个轮两侧设挡圈,被隔的不设", "多轴传动", "(2)或每个轮的不同侧设挡圈"]}]
+}

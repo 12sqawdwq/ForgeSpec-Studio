@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-78「带传动张紧方法」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-78 \"带传动张紧方法\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 894 页表 14-1-78，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 894, table 14-1-78, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-78",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "带传动张紧方法",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   894
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "6.1 张紧方法及安装要求"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 894, "text": ["带传动的张紧方法", "定 期 张 紧", "自 动 张 紧", "张紧方法", "改", "变", "轴", "a用于水平或接近水平的传动", "间", "距", "b用于垂直或接近垂直的传动", "c是靠电机的自重或定子的反力矩张紧,多用于小功率传", "动。应使电机和带轮的转向有利于减轻配重或减小偏心距", "d、e常用于带传动的试验装置", "简", "图", "用于i大、a小的情况,", "及", "但带的寿命低", "应", "应使a1≥d1+d2,α2≤120°", "用于V带、同步带的固定中", "用", "a1———张紧轮与小带", "心距传动", "张", "轮的轴间距", "张紧轮安装在带的松边内", "紧", "周上,其轮缘应与带轮相同,", "节圆直径dp≥(0.8~1)d1", "轮", "d1———小带轮节圆直径", "新型橡胶弹簧张紧器", "见表14-2-34、表14-2-35", "改变带长 有接头的平带,定期将带截短,截去长度ΔL=0.01L(L—带长)", "同步带", "张紧轮", "配置"]}]
+}

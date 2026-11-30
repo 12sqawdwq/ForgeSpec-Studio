@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-7-2「开槽碟簧系数C值」的原样数据（第12篇  弹簧 / 第7章  开槽碟形弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-7-2 \"开槽碟簧系数C值\" as printed (第12篇  弹簧 / 第7章  开槽碟形弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 598 页表 12-7-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 598, table 12-7-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-7-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "开槽碟簧系数C值",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   598
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第7章  开槽碟形弹簧",
+  "section": "] f1+f2"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 598, "text": ["0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1.0", "b1/b2", "1.31", "1.25", "1.20", "1.16", "1.12", "1.08", "1.05", "1.03", "1.0", "C"]}]
+}

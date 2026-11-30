@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-24「联轴器附加弯矩公式」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-24 \"联轴器附加弯矩公式\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 402 页表 7-1-24，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 402, table 7-1-24, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-24",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "联轴器附加弯矩公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   402
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.5 轴的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 402, "tables": [
+   {"header_rows": 2, "rows": [
+     [["联轴器名称"], ["计算公式"], ["说 明"]],
+     [["齿式联轴器", "十字滑块联轴器", "NZ挠性爪型联轴器", "弹性圈柱销联轴器"], ["M′=K′T", "2000T", "F′=(0.2~0.4)", "r D", "2000T", "F′=(0.1~0.3)", "r D", "2000T", "F′=(0.2~0.35)", "r D", "0"], ["M′ ———附加弯矩,N·m", "T ———传递转矩,N·m", "K′ ———系数,按下述原则选取:", "用稀油或清洁的干油润滑K′=0.07", "用脏干油润滑K′=0.13", "不能保证及时润滑K′=0.3", "F ′———附加径向力,N", "r", "D ———联轴器外径,mm", "D ———柱销中心圆直径,mm", "0"]]],
+    "normalized": {"columns": ["联轴器名称 / 齿式联轴器 十字滑块联轴器 NZ挠性爪型联轴器 弹性圈柱销联轴器", "计算公式 / M′=K′T 2000T F′=(0.2~0.4) r D 2000T F′=(0.1~0.3) r D 2000T F′=(0.2~0.35) r D 0", "说 明 / M′ ———附加弯矩,N·m T ———传递转矩,N·m K′ ———系数,按下述原则选取: 用稀油或清洁的干油润滑K′=0.07 用脏干油润滑K′=0.13 不能保证及时润滑K′=0.3 F ′———附加径向力,N r D ———联轴器外径,mm D ———柱销中心圆直径,mm 0"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

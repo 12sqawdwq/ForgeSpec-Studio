@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-29「当量静载荷计算公式」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-29 \"当量静载荷计算公式\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1069 页表 8-2-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1069, table 8-2-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-29",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "当量静载荷计算公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1069
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "3.4 额定静载荷的计算(摘自GB/T4662—2012)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1069, "tables": [
+   {"header_rows": 5, "rows": [
+     [["轴 承 类 型"], [], ["计 算 公 式"], [], ["说 明"]],
+     [["向心轴承"], ["α=0的向心滚子轴承"], ["径向当量", "静载荷"], ["P =F", "0r r"], ["F 径向载荷", "r", "F 轴向载荷", "a", "X 径向静载荷系数", "0", "Y 轴向静载荷系数", "0", "(见轴承尺寸性能表)"]],
+     [[], ["向心球轴承和α 0的向", "心滚子轴承"], [], ["P =X F +Y F", "{ 0r 0 r 0 a", "P =F 取二式中的较大值", "0r r"], []],
+     [["推力轴承"], ["α=90°的推力轴承"], ["轴向当量", "静载荷"], ["P =F", "0a a"], []],
+     [[], ["α 90°的推力轴承"], [], ["P =2.3F tanα+F", "0a r a"], []]],
+    "normalized": {"columns": ["轴 承 类 型 / 向心轴承 / 推力轴承", "轴 承 类 型 / α=0的向心滚子轴承 / 向心球轴承和α 0的向 心滚子轴承 / α=90°的推力轴承 / α 90°的推力轴承", "计 算 公 式 / 径向当量 静载荷 / 向心球轴承和α 0的向 心滚子轴承 / 轴向当量 静载荷", "计 算 公 式 / P =F 0r r / P =X F +Y F { 0r 0 r 0 a P =F 取二式中的较大值 0r r / P =F 0a a / P =2.3F tanα+F 0a r a", "说 明 / F 径向载荷 r F 轴向载荷 a X 径向静载荷系数 0 Y 轴向静载荷系数 0 (见轴承尺寸性能表) / P =X F +Y F { 0r 0 r 0 a P =F 取二式中的较大值 0r r / P =F 0a a"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

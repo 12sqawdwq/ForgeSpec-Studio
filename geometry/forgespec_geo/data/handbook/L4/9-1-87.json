@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-87「滑轮组设计计算公式」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-87 \"滑轮组设计计算公式\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1465 页表 9-1-87，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1465, table 9-1-87, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-87",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "滑轮组设计计算公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1465
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "4.2 滑轮组设计计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1465, "tables": [
+   {"header_rows": 4, "rows": [
+     [["名称"], ["简 图"], ["挠性件自由端"], [], ["符号意义"]],
+     [[], [], ["牵引力"], ["牵引速度"], []],
+     [["省力滑轮组"], [], ["Q", "P=", "m"], ["v =mv", "s h"], ["P———挠性件自由端牵引力,N", "Q———起重量的重力,N", "m———滑轮组倍率,单联滑轮组m=n,双", "n", "联滑轮组 m=", "2", "n———悬挂物品挠性件分支数", "v ———挠性件自由端牵引速度,m/min", "s", "v ———动滑轮组的速度,m/min", "h"]],
+     [["增速滑轮组"], [], ["P=Qm"], ["v", "v = h", "s m"], []]],
+    "normalized": {"columns": ["名称 / 省力滑轮组 / 增速滑轮组", "简 图 / 省力滑轮组", "挠性件自由端 / 牵引力 / Q P= m / P=Qm", "挠性件自由端 / 牵引速度 / v =mv s h / v v = h s m", "符号意义 / 牵引速度 / P———挠性件自由端牵引力,N Q———起重量的重力,N m———滑轮组倍率,单联滑轮组m=n,双 n 联滑轮组 m= 2 n———悬挂物品挠性件分支数 v ———挠性件自由端牵引速度,m/min s v ———动滑轮组的速度,m/min h"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

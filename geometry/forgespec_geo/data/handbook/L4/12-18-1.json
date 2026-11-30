@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-18-1「空气弹簧垂直刚度计算」的原样数据（第12篇  弹簧 / 第18章  空气弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-18-1 \"空气弹簧垂直刚度计算\" as printed (第12篇  弹簧 / 第18章  空气弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 688 页表 12-18-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 688, table 12-18-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-18-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "空气弹簧垂直刚度计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   688
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第18章  空气弹簧",
+  "section": "3.1 空气弹簧垂直刚度计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 688, "text": ["公 式 及 数 据", "备  注", "类型及变形简图", "p———空气弹簧的内压", "P′=m(p+pa)A2", "囊", "V+apA", "力,MPa", "式", "pa———大气压力,MPa", "nR×cosθ+θsinθ", "式中 a=1", "弹", "sinθ-θcosθ", "簧", "P′=m(p+pa)A2", "自", "V+apA", "由", "膜", "式中,系数a可按下式计算或由图12-18-5求出", "V———空气弹簧有效容", "式", "R×sinθcosθ+θ(sin2θ-cos2φ)", "a=1", "弹", "积,mm3", "sinθ(sinθ-θcosθ)", "簧", "m———多变指数,等温过程中", "(如计算静刚度时)", "m=1,绝热过程中m=", "1.4,一般动态过程1<", "m<1.4", "n———空气弹簧的曲数(图中", "P′=m(p+pa)A2", "只画出一曲)", "V+apA", "约", "束", "P′———垂直刚度,N/mm", "式中,系数a可按下式计算或由图12-18-6求出", "膜", "a———形状系数", "sin(α+β)+(π+α+β)sinβ", "a=-1", "式", "R×", "1+cos(α+β)+1", "弹", "2(π+α+β)sin(α+β)", "簧", "图12-18-5 自由膜式空气弹簧的系数a", "图12-18-6 约束膜式空气弹簧的系数a"]}]
+}

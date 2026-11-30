@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-9-5「公制与G/R螺纹匹配」的原样数据（第23篇  气压传动 / 第9章  气动辅件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-9-5 \"公制与G/R螺纹匹配\" as printed (第23篇  气压传动 / 第9章  气动辅件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1702 页表 23-9-5，手册注明依据 ISO 228、ISO 7。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1702, table 23-9-5, citing ISO 228, ISO 7. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-9-5",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "公制与G/R螺纹匹配",
+ "standards": [
+  "ISO 228",
+  "ISO 7"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1702
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第9章  气动辅件",
+  "section": "2.2 公制螺纹、G螺纹与R螺纹的连接匹配"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1702, "tables": [
+   {"header_rows": 3, "rows": [
+     [["螺纹种类"], ["公制螺纹"], ["G螺纹"], ["R螺纹"]],
+     [["连接要求"], ["圆柱形公制螺纹和 G 螺纹相类", "似,通过嵌入O形圈,确保密封"], ["符合DINISO 228-1标准,螺纹较", "短,需要密封件密封,如密封件损坏", "可更换密封件,因此可重复使用"], ["符合DIN2999-1和ISO7/1标准,", "自密封螺纹,密封在螺纹上,不需要", "密封平面,无需密封件,安装尺寸更", "小,可重复利用达5次"]],
+     [["匹配要求"], ["公制阳螺纹(外螺纹)只能与公制", "阴螺纹(内螺纹)相配"], ["G阳螺纹(外螺纹)只能与G阴螺", "纹(内螺纹)相配"], ["R阳螺纹(外螺纹)可与G阴螺纹", "(内螺纹)或R阴螺纹(内螺纹)相配"]]],
+    "normalized": {"columns": ["螺纹种类 / 连接要求 / 匹配要求", "公制螺纹 / 圆柱形公制螺纹和 G 螺纹相类 似,通过嵌入O形圈,确保密封 / 公制阳螺纹(外螺纹)只能与公制 阴螺纹(内螺纹)相配", "G螺纹 / 符合DINISO 228-1标准,螺纹较 短,需要密封件密封,如密封件损坏 可更换密封件,因此可重复使用 / G阳螺纹(外螺纹)只能与G阴螺 纹(内螺纹)相配", "R螺纹 / 符合DIN2999-1和ISO7/1标准, 自密封螺纹,密封在螺纹上,不需要 密封平面,无需密封件,安装尺寸更 小,可重复利用达5次 / R阳螺纹(外螺纹)可与G阴螺纹 (内螺纹)或R阴螺纹(内螺纹)相配"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

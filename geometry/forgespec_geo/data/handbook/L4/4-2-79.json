@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-79「6.2.1 螺旋机构的特性指标」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-79 \"6.2.1 螺旋机构的特性指标\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1820 页表 4-2-79，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1820, table 4-2-79, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-79",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "6.2.1 螺旋机构的特性指标",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1820
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "6.2 螺旋机构"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1820, "tables": [
+   {"header_rows": 6, "rows": [
+     [["名 称"], [], ["公 式"], ["说 明"]],
+     [["速度比"], [], ["i =移动速度v/旋转角速度ω =直线位移s/角位移", "v", "φ=导程h/2π", "i =rtanα", "v"], ["r 螺纹中径", "α 螺旋升角", "ρ′ 当量摩擦角", "μ", "ρ′=arctanμ′=arctan", "cosβ", "μ———摩擦因数", "β 螺纹牙型半角", "μ′ 当量摩擦因数", "矩形螺纹μ′=μ", "μ", "三角形螺纹μ′= =1.155μ", "cos30°", "μ", "梯形螺纹μ′= =1.035μ", "cos15°", "μ", "锯齿形螺纹μ′= =1.001μ", "cos3°"]],
+     [["增力比"], ["正行程"], ["i =轴向载荷Q/驱动力矩M", "p", "1", "i =", "p rtan(α+ρ′)"], []],
+     [[], ["反行程"], ["i =阻力矩M/驱动力Q", "p", "i =rtan(α-ρ′)", "p"], []],
+     [["效率"], ["正行程"], ["克服轴向载荷Q,沿螺旋面上升", "tanα", "η =", "z tan(α+ρ′)"], []],
+     [[], ["反行程"], ["在轴向载荷作用下,沿螺旋面下降", "tan(α-ρ′)", "η =", "f tanα"], []]],
+    "normalized": {"columns": ["名 称 / 速度比 / 增力比 / 效率", "名 称 / 速度比 / 正行程 / 反行程", "公 式 / i =移动速度v/旋转角速度ω =直线位移s/角位移 v φ=导程h/2π i =rtanα v / i =轴向载荷Q/驱动力矩M p 1 i = p rtan(α+ρ′) / i =阻力矩M/驱动力Q p i =rtan(α-ρ′) p / 克服轴向载荷Q,沿螺旋面上升 tanα η = z tan(α+ρ′) / 在轴向载荷作用下,沿螺旋面下降 tan(α-ρ′) η = f tanα", "说 明 / r 螺纹中径 α 螺旋升角 ρ′ 当量摩擦角 μ ρ′=arctanμ′=arctan cosβ μ———摩擦因数 β 螺纹牙型半角 μ′ 当量摩擦因数 矩形螺纹μ′=μ μ 三角形螺纹μ′= =1.155μ cos30° μ 梯形螺纹μ′= =1.035μ cos15° μ 锯齿形螺纹μ′= =1.001μ cos3° / i =轴向载荷Q/驱动力矩M p 1 i = p rtan(α+ρ′) / i =阻力矩M/驱动力Q p i =rtan(α-ρ′) p / 克服轴向载荷Q,沿螺旋面上升 tanα η = z tan(α+ρ′)"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

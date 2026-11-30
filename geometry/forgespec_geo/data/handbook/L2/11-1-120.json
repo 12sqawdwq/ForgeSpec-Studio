@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-120「6.2.2 凝缩嘴尺寸的选择」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-120 \"6.2.2 凝缩嘴尺寸的选择\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 152 页表 11-1-120，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 152, table 11-1-120, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-120",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "6.2.2 凝缩嘴尺寸的选择",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   152
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "6.2 油雾润滑系统的设计和计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 152, "tables": [
+   {"header_rows": 4, "rows": [
+     [["名 称"], ["图 示"], ["结 构"], ["用 途"]],
+     [["油雾型"], [], ["具有较短的发射孔,使空气通过时产生最", "少涡流,因而能保持均匀的雾状"], ["适用于要求散热好的高速齿", "轮、链条、滚动轴承等的润滑"]],
+     [["喷淋型"], [], ["具有较长的小孔,能使空气有较小的涡流"], ["适用于中速零件的润滑"]],
+     [["凝结型"], [], ["应用挡板在油气流中增加涡流,使油雾互", "相冲撞,凝聚成为较大的油粒,更多地滴落", "和附着在摩擦表面"], ["适用于低速的滑动轴承和导", "轨上"]]],
+    "normalized": {"columns": ["名 称 / 油雾型 / 喷淋型 / 凝结型", "图 示 / 油雾型 / 喷淋型", "结 构 / 具有较短的发射孔,使空气通过时产生最 少涡流,因而能保持均匀的雾状 / 具有较长的小孔,能使空气有较小的涡流 / 应用挡板在油气流中增加涡流,使油雾互 相冲撞,凝聚成为较大的油粒,更多地滴落 和附着在摩擦表面", "用 途 / 适用于要求散热好的高速齿 轮、链条、滚动轴承等的润滑 / 适用于中速零件的润滑 / 适用于低速的滑动轴承和导 轨上"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

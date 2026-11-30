@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-3-13「冲裁件的结构要素(摘自JB/T4378.1—1999)」的原样数据（第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-3-13 \"冲裁件的结构要素(摘自JB/T4378.1—1999)\" as printed (第1篇   一般设计资料 / 第3章  锻造、冲压和拉深设计的工艺性及结构要素). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 267 页表 1-3-13，手册注明依据 JB/T 4378.1—1999。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 267, table 1-3-13, citing JB/T 4378.1—1999. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-3-13",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "冲裁件的结构要素(摘自JB/T4378.1—1999)",
+ "standards": [
+  "JB/T 4378.1—1999"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   267
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第3章  锻造、冲压和拉深设计的工艺性及结构要素",
+  "section": "2.2 冷冲压件的结构要素"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 267, "text": ["凸", "孔", "出", "边", "圆", "和", "距", "角", "凹", "和", "半", "入", "孔", "径", "尺", "间", "对一般钢材:B≥1.5t", "用模具一次冲制完成时,一般圆角半", "寸", "距", "孔边距A≥1.5t,Amin≥0.8mm", "对高碳钢、合金钢:B应增加30%~50%", "径R应大于或等于板厚t的一半,即R", "≥0.5t", "对黄铜、铝:B应减少20%~25%", "孔间距B≥1.5t,Bmin≥0.8mm", "t为板厚", "t为板厚", "冲", "材  料", "孔", "尺", "寸", "(优", "钢(σb>690MPa)", "d≥1.5t", "a≥1.35t", "a≥1.2t", "a≥1.1t", "先", "钢(σb>490~690MPa)", "d≥1.3t", "a≥1.2t", "a≥1.0t", "a≥0.9t", "选", "钢(σb≤490MPa)", "d≥1.0t", "a≥0.9t", "a≥0.8t", "a≥0.7t", "用", "圆", "黄铜、铜", "d≥0.9t", "a≥0.8t", "a≥0.7t", "a≥0.6t", "形", "铝、锌", "d≥0.8t", "a≥0.7t", "a≥0.6t", "a≥0.5t", ")", "胶纸板、胶布板", "d≥0.7t", "a≥0.6t", "a≥0.5t", "a≥0.4t", "d≥0.6t", "a≥0.5t", "a≥0.4t", "a≥0.3t", "纸板", "用条料冲制端头带圆弧的工件,其圆弧半", "端头圆弧", "径R应大于斜条宽度的一半,即R>B", "尺 寸", "2"]}]
+}

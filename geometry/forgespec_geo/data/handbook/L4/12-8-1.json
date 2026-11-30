@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-8-1「膜片碟簧参数选择」的原样数据（第12篇  弹簧 / 第8章  膜片碟簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-8-1 \"膜片碟簧参数选择\" as printed (第12篇  弹簧 / 第8章  膜片碟簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 602 页表 12-8-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 602, table 12-8-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-8-1",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "膜片碟簧参数选择",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   602
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第8章  膜片碟簧",
+  "section": "膜片碟簧参数的选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 602, "text": ["膜片碟簧有关参数的选择", "项 目", "数 据 及 说 明", "(1)飞轮安装螺栓的节圆直径", "确定", "根据这个尺寸的大小来决定离合器的结构尺寸,从而决定膜片碟簧可以外伸的最大直径", "(2)承受的载荷", "膜片碟", "(3)磨损量", "簧的最", "(4)必要的分离行程", "大外径", "根据许用应力的大小,由(2)、(3)、(4)三条确定的外径值如果在由(1)条确定的最大外径值范围内,则对于离合器", "D2", "来说,这个外径值是可行的", "膜片碟簧的特性曲线如下图所示,它随H和h的比值变化而改变。至H/h≥3.0时,波谷处的载荷为负值,这时膜片", "碟簧就失去了可恢复性", "对于H/h值,设计时最好选在1.7~2.0范围内", "选择", "H", "h值", "膜片碟簧特性曲线", "选择", "外径r2与内径r1的比值即r2/r1值,由于杠杆比而受限制,最好取r2/r1=1.3左右。当比值取得较小时,由于制造", "r2", "上的误差,膜片碟簧强度将有较大的离散性", "值", "r1", "膜片", "膜片碟簧一般采用优质弹簧钢,其许用应力应根据使用条件来确定", "碟簧许", "一般取最大压应力σcp=1450MPa", "用应力", "最大拉应力σtp=700MPa", "σcp"]}]
+}

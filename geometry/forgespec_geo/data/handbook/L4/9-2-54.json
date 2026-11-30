@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-54「3.4.4 齿槽形状」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-54 \"3.4.4 齿槽形状\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1562 页表 9-2-54，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1562, table 9-2-54, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-54",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "3.4.4 齿槽形状",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1562
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": ") -0.5d1"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1562, "tables": [
+   {"header_rows": 9, "rows": [
+     [["名称"], ["计算公式"], []],
+     [[], ["最小齿槽形状"], ["最大齿槽形状"]],
+     [["齿面圆弧半径r /mm", "e"], ["r =0.12d (z+2)", "emax 1"], ["r =0.008d (z2+180)", "emin 1"]],
+     [["齿沟圆弧半径r /mm", "i"], ["r =0.505d", "imin 1"], ["r =0.505d +0.069·3d", "imax 1 1"]],
+     [["齿沟角α /(°)"], ["α =140°-90° /z", "max"], ["α =120°-90° /z", "min"]],
+     [["齿宽b", "f"], ["b =0.95b :h14", "f 1", "(注:经用户与制造厂协商也可用b =0.93b :h14)", "f 1"], []],
+     [["齿边倒角宽b", "anom"], ["b =0.065p", "anom"], []],
+     [["最大齿侧凸缘直径"], ["180°", "d =pcot -1.05h -1.00-2r ,r ≈0.15h", "g z 2 a a 2"], []],
+     [["齿侧倒角半径r", "xnom"], ["r =0.5p", "xnom"], []]],
+    "normalized": {"columns": ["名称 / 齿面圆弧半径r /mm e / 齿沟圆弧半径r /mm i / 齿沟角α /(°) / 齿宽b f / 齿边倒角宽b anom / 最大齿侧凸缘直径 / 齿侧倒角半径r xnom", "计算公式 / 最小齿槽形状 / r =0.12d (z+2) emax 1 / r =0.505d imin 1 / α =140°-90° /z max / b =0.95b :h14 f 1 (注:经用户与制造厂协商也可用b =0.93b :h14) f 1 / b =0.065p anom / 180° d =pcot -1.05h -1.00-2r ,r ≈0.15h g z 2 a a 2 / r =0.5p xnom", "计算公式 / 最大齿槽形状 / r =0.008d (z2+180) emin 1 / r =0.505d +0.069·3d imax 1 1 / α =120°-90° /z min / b =0.95b :h14 f 1 (注:经用户与制造厂协商也可用b =0.93b :h14) f 1 / b =0.065p anom / 180° d =pcot -1.05h -1.00-2r ,r ≈0.15h g z 2 a a 2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

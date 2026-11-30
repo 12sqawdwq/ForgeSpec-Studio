@@ -1,0 +1,54 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-35「齿间载荷分配系数KHα」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-35 \"齿间载荷分配系数KHα\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1249 页表 15-3-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1249, table 15-3-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-35",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "齿间载荷分配系数KHα",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1249
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "6.2 接触强度校核计算(摘自GB/T10062.2—2003)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1249, "tables": [
+   {"header_rows": 1, "rows": [
+     [["K F /b", "A tm eH"], [], [], ["≥100N/mm"], [], [], [], [], [], [], ["<100N/mm"]],
+     [["精度级"], [], [], ["5以上"], ["6"], ["7"], ["8"], ["9"], ["10"], ["11以下"], ["所有"]],
+     [["硬齿面"], ["直 齿"], ["K", "Hα"], ["1"], [], ["1.1"], ["1.2"], ["1/Z2 ≥1.2", "ε"], [], [], []],
+     [[], [], ["K", "Fα"], [], [], [], [], ["1/Y ≥1.2", "ε"], [], [], []],
+     [[], ["曲齿、斜齿"], ["K =K", "Hα Fα"], ["1"], ["1.1"], ["1.2"], ["1.4"], ["ε /cos2β bm≥1.4", "α"], [], [], []],
+     [["软齿面"], ["直 齿"], ["K", "Hα"], ["1"], [], [], ["1.1"], ["1.2"], ["1/Z2 ≥1.2", "ε"], [], []],
+     [[], [], ["K", "Fα"], [], [], [], [], [], ["1/Y ≥1.2", "ε"], [], []],
+     [[], ["曲齿、斜齿"], ["K =K", "Hα Fα"], ["1"], [], ["1.1"], ["1.2"], ["1.4"], ["ε /cos2β bm≥1.4", "α"], [], []]],
+    "normalized": {"columns": ["K F /b A tm eH", "", "", "≥100N/mm", "", "", "", "", "", "", "<100N/mm"],
+     "rows": [
+      ["精度级", null, null, "5以上", "6", "7", "8", "9", "10", "11以下", "所有"],
+      ["硬齿面", "直 齿", "K", "1", null, "1.1", "1.2", "1/Z2 ≥1.2", null, null, null],
+      ["硬齿面", "直 齿", "Hα", "1", null, "1.1", "1.2", "ε", null, null, null],
+      [null, null, "K", null, null, null, null, "1/Y ≥1.2", null, null, null],
+      [null, null, "Fα", null, null, null, null, "ε", null, null, null],
+      [null, "曲齿、斜齿", "K =K", "1", "1.1", "1.2", "1.4", "ε /cos2β bm≥1.4", null, null, null],
+      [null, "曲齿、斜齿", "Hα Fα", "1", "1.1", "1.2", "1.4", "α", null, null, null],
+      ["软齿面", "直 齿", "K", "1", null, null, "1.1", "1.2", "1/Z2 ≥1.2", null, null],
+      ["软齿面", "直 齿", "Hα", "1", null, null, "1.1", "1.2", "ε", null, null],
+      [null, null, "K", null, null, null, null, null, "1/Y ≥1.2", null, null],
+      [null, null, "Fα", null, null, null, null, null, "ε", null, null],
+      [null, "曲齿、斜齿", "K =K", "1", null, "1.1", "1.2", "1.4", "ε /cos2β bm≥1.4", null, null],
+      [null, "曲齿、斜齿", "Hα Fα", "1", null, "1.1", "1.2", "1.4", "α", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

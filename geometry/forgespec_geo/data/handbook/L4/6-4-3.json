@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-4-3「过盈连接摩擦因数」的原样数据（第6篇  连接与紧固 / 第4章  过盈连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-4-3 \"过盈连接摩擦因数\" as printed (第6篇  连接与紧固 / 第4章  过盈连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 307 页表 6-4-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 307, table 6-4-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-4-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "过盈连接摩擦因数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   307
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第4章  过盈连接",
+  "section": "2.1 圆柱面过盈连接的计算(摘自GB/T5371—2004)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 307, "tables": [
+   {"header_rows": 4, "rows": [
+     [["材 料"], ["摩擦因数μ"], []],
+     [[], ["无润滑"], ["有润滑"]],
+     [["钢-钢", "钢-铸钢", "钢-结构钢", "钢-优质结构钢"], ["0.07~0.16", "0.11", "0.10", "0.11"], ["0.05~0.13", "0.08", "0.07", "0.08"]],
+     [["钢-青铜", "钢-铸铁", "铸铁-铸铁"], ["0.15~0.2", "0.12~0.15", "0.15~0.25"], ["0.03~0.06", "0.05~0.1", "0.05~0.1"]]],
+    "normalized": {"columns": ["材 料 / 钢-钢 钢-铸钢 钢-结构钢 钢-优质结构钢 / 钢-青铜 钢-铸铁 铸铁-铸铁", "摩擦因数μ / 无润滑 / 0.07~0.16 0.11 0.10 0.11 / 0.15~0.2 0.12~0.15 0.15~0.25", "摩擦因数μ / 有润滑 / 0.05~0.13 0.08 0.07 0.08 / 0.03~0.06 0.05~0.1 0.05~0.1"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

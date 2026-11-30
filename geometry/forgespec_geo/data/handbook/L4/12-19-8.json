@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-19-8「波纹膜片计算示例」的原样数据（第12篇  弹簧 / 第19章  膜片）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-19-8 \"波纹膜片计算示例\" as printed (第12篇  弹簧 / 第19章  膜片). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 700–701 页表 12-19-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 700–701, table 12-19-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-19-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "波纹膜片计算示例",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   700,
+   701
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第19章  膜片",
+  "section": "波纹膜片计算示例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 700, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["单位"], ["公 式 及 数 据"]],
+     [["确定波长l"], ["mm"], ["l=R-r 0=36.7-7", "=9.9", "n 3"]],
+     [["倾角θ", "0"], ["(°)"], ["H 1.02", "θ =arctan =arctan ≈6", "0 l 9.9"]],
+     [["求系数a及b"], [], ["H 1.02", "根据图12-19-7,当 = =8.16,θ =6°时 求出系数a=69;b=0.073", "h 0.125 0"]]],
+    "normalized": {"columns": ["项 目 / 确定波长l / 倾角θ 0 / 求系数a及b", "单位 / mm / (°)", "公 式 及 数 据 / l=R-r 0=36.7-7 =9.9 n 3 / H 1.02 θ =arctan =arctan ≈6 0 l 9.9 / H 1.02 根据图12-19-7,当 = =8.16,θ =6°时 求出系数a=69;b=0.073 h 0.125 0"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 701, "text": ["项  目", "公 式 及 数 据", "单位", "将系数a及b代入弹性特性方程,则得其特性曲线方程式", "弹性特性曲线方", "p=Eh", "R4(ah2w0+bw3", "0)=0.00977w0+0.000661w3", "程式", "0", "波纹膜盒的特性", "曲线", "特性曲线(考虑到膜盒的位移比一个膜片的大一倍)", "图12-19-7 系数a及b变化图", "例2 求均等正弦曲线形膜片的位移、有效面积、安全系数和膜片特性曲线的非线性度。材料为QBe2,弹性模量1.35×", "105N/mm2,屈服极限σs=960MPa,膜片承受正压力p=0.16MPa,膜片尺寸R=25mm,H=1mm,h=0.2mm,断面深度的不均", "匀系数采用α=1.2。"]}]
+}

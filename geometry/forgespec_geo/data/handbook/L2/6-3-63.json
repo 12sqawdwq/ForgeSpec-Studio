@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-63「渐开线花键齿侧配合」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-63 \"渐开线花键齿侧配合\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 299 页表 6-3-63，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 299, table 6-3-63, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-63",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "渐开线花键齿侧配合",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   299
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.4 圆柱直齿渐开线花键"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 299, "text": ["渐开线花键齿侧配合", "注:1.花键齿侧配合的性质取决于最小作用侧隙。本标准规定花键连接有6种齿侧配合类别,即H/k、H/js、H/h、H/f、", "H/e和H/d。对45°标准压力角的花键连接,应优先选用H/k、H/h和H/f。", "2.渐开线花键连接的齿侧配合采用基孔制,即仅用改变外花键作用齿厚上偏差的方法实现不同的配合。", "3.在渐开线花键连接中,键齿侧面既起驱动作用,又有自动定心作用,在结构设计时应考虑到这一特点。", "4.当内、外花键对其安装基准有同轴度误差时,将影响花键齿侧的最小作用间隙,因此应适当调整齿侧配合类别予以", "补偿。", "5.允许不同公差等级的内、外花键相互配合。", "6.齿距累积误差、齿形误差和齿向误差都会减小作用间隙或增大作用过盈。"]}]
+}

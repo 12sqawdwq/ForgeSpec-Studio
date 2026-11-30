@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-10-20「2.4.2 圆柱外齿轮齿顶倒圆后的齿廓参数计算」的原样数据（第15篇  齿轮传动 / 第10章  塑料齿轮）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-10-20 \"2.4.2 圆柱外齿轮齿顶倒圆后的齿廓参数计算\" as printed (第15篇  齿轮传动 / 第10章  塑料齿轮). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1584–1585 页表 15-10-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1584–1585, table 15-10-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-10-20",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "2.4.2 圆柱外齿轮齿顶倒圆后的齿廓参数计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1584,
+   1585
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第10章  塑料齿轮",
+  "section": ") ;"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1584, "text": ["基于一些设计方面的原因,要使齿轮直径略不同于由设定齿厚和基本齿条所确定的数值。例如,齿顶圆的直径稍许增大", "一些,可显著改进齿轮啮合的重合度,而又不引起配对齿轮齿根干涉。另一方面,由于齿顶倒圆会使有效齿顶圆直径有所", "变小,特别是少齿数的小齿轮,由基本齿条直接导出的齿顶圆直径,为了避免根切,可能会使得相应的齿顶宽太窄,甚至齿", "顶变尖。大齿轮齿顶宽度不存在上述问题,即使是齿顶修缘,也没有必要计算齿顶是否变尖", "同样也由于设计方面的理由,要使内齿轮的齿顶圆直径不同于基本齿条所确定的值。一个十分重要的原因是配对小齿", "轮的齿顶与内齿轮齿顶二者之间可能发生的干涉,特别是小齿轮和内齿轮二者的齿数差不够大时,就有可能出现这类现", "象。增大内齿轮齿顶圆直径,常足以消除这类干涉。对内齿轮的齿顶宽度也不需要计算", "计 算 公 式 及 说 明", "计算项目", "外齿轮", "直", "齿顶倒圆", "齿", "后的齿廓", "外", "参数如图所示", "齿", "轮", "齿", "顶", "齿", "廓", "saeR≈sae-2rTtan[0.5(90°-αae)]", "参", "数", "s", "式中 sae———齿轮齿顶宽度,sae=dae", "d+invα-invαae", ") ;", "(", "的", "(1)齿顶余齿宽度saeR", "计", "rT———齿顶圆角半径,由设计者根据需要确定;", "算", "db", "αae———齿顶圆渐开线压力角,αae=arccos", "(", ")", "dae", "daeE≈dae-2rT(1-sinαae)", "dae———齿顶圆直径,dae=d+2y+2haBR", "(2)有效齿顶圆直径daeE", "saeE≈saeR+2rTcosαae", "(3)有效齿顶宽度saeE"]},
+  {"page": 1585, "tables": [
+   {"header_rows": 3, "rows": [
+     [["斜齿", "外齿", "轮齿", "顶齿", "廓参", "数的", "计算"], ["(1)齿顶法向余齿宽s", "naeR"], ["s ≈s -2r tan[0.5(90°-α )]", "naeR nae T nae", "式中 s ———齿轮法向齿顶宽度,s =s cosβ ;", "nae nae tae ae", "r ———齿顶圆角半径,由设计者确定;", "T", "α ———齿顶圆渐开线法向压力角", "nae"], []],
+     [[], ["(2)有效齿顶圆直径d", "aeE"], ["d ≈d -2r (1-sinα )", "aeE ae T nae"], ["d ———齿顶圆直径", "ae"]],
+     [[], ["(3)有效法向齿顶宽度s", "naeE"], ["s ≈s +2r cosα", "naeE naeR T nae"], []]],
+    "normalized": {"columns": ["斜齿 外齿 轮齿 顶齿 廓参 数的 计算", "(1)齿顶法向余齿宽s naeR / (2)有效齿顶圆直径d aeE / (3)有效法向齿顶宽度s naeE", "s ≈s -2r tan[0.5(90°-α )] naeR nae T nae 式中 s ———齿轮法向齿顶宽度,s =s cosβ ; nae nae tae ae r ———齿顶圆角半径,由设计者确定; T α ———齿顶圆渐开线法向压力角 nae / d ≈d -2r (1-sinα ) aeE ae T nae / s ≈s +2r cosα naeE naeR T nae", "s ≈s -2r tan[0.5(90°-α )] naeR nae T nae 式中 s ———齿轮法向齿顶宽度,s =s cosβ ; nae nae tae ae r ———齿顶圆角半径,由设计者确定; T α ———齿顶圆渐开线法向压力角 nae / d ———齿顶圆直径 ae"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

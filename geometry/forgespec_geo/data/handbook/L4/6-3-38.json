@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-38「÷÷ +」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-38 \"÷÷ +\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 276 页表 6-3-38，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 276, table 6-3-38, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-38",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "÷÷ +",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   276
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.2 花键连接的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 276, "tables": [
+   {"header_rows": 3, "rows": [
+     [[], [], [], ["σ 值", "Hp1"], [], [], [], [], [], [], [], [], ["σ 值", "Hp2"]],
+     [["未经热 调质"], [], [], [], ["淬 火"], [], [], [], ["渗碳、渗氮"], [], [], ["未经热处理"], ["0.028×布氏硬度值"]],
+     [["处理 处理", "20HRC 28HRC"], ["40HRC"], [], [], ["45HRC"], [], [], ["50HRC"], [], [], ["淬火", "60HRC"], ["调质处理", "淬火"], ["0.032×布氏硬度值", "0.3×洛氏硬度值"]],
+     [["95 110"], ["135"], [], [], ["170"], [], [], ["185"], [], [], ["205"], ["渗碳、渗氮淬火"], ["0.4×洛氏硬度值"]],
+     [["表6-3-39"], [], [], [], [], [], [], [], [], [], ["K值"], [], []],
+     [["轻系列矩形花键"], [], [], [], [], ["0.5"], [], [], [], [], ["较少齿渐开线花键"], [], ["0.3"]],
+     [["中系列矩形花键"], [], [], [], [], ["0.45"], [], [], [], [], ["较多齿渐开线花键"], [], ["0.15"]]],
+    "normalized": {"columns": ["未经热 调质 / 处理 处理 20HRC 28HRC", "未经热 调质 / 40HRC", "未经热 调质", "σ 值 Hp1 / 未经热 调质", "σ 值 Hp1 / 淬 火 / 45HRC", "σ 值 Hp1 / 淬 火", "σ 值 Hp1 / 淬 火", "σ 值 Hp1 / 淬 火 / 50HRC", "σ 值 Hp1 / 渗碳、渗氮", "σ 值 Hp1 / 渗碳、渗氮", "σ 值 Hp1 / 渗碳、渗氮 / 淬火 60HRC", "σ 值 Hp1 / 未经热处理 / 调质处理 淬火", "σ 值 Hp2 / 0.028×布氏硬度值 / 0.032×布氏硬度值 0.3×洛氏硬度值"],
+     "rows": [
+      ["95 110", "135", null, null, "170", null, null, "185", null, null, "205", "渗碳、渗氮淬火", "0.4×洛氏硬度值"],
+      ["表6-3-39", null, null, null, null, null, null, null, null, null, "K值", null, null],
+      ["轻系列矩形花键", null, null, null, null, "0.5", null, null, null, null, "较少齿渐开线花键", null, "0.3"],
+      ["中系列矩形花键", null, null, null, null, "0.45", null, null, null, null, "较多齿渐开线花键", null, "0.15"]],
+     "unaligned": [
+      ]}}]}]
+}

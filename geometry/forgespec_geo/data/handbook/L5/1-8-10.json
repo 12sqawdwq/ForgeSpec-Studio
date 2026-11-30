@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-8-10「轴瓦内孔接触要求」的原样数据（第1篇   一般设计资料 / 第8章  装配工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-8-10 \"轴瓦内孔接触要求\" as printed (第1篇   一般设计资料 / 第8章  装配工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 711 页表 1-8-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 711, table 1-8-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-8-10",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "轴瓦内孔接触要求",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   711
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第8章  装配工艺性",
+  "section": "4.3 典型部件的装配"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 711, "tables": [
+   {"header_rows": 3, "rows": [
+     [["接触角α"], [], ["α 范围内接触点数(25mm×25mm范围)"], [], [], [], []],
+     [["稀油润滑", "120°"], ["油脂润滑", "90°"], ["轴转速", "/r·min-1"], ["轴瓦内径/mm"], [], [], []],
+     [[], [], [], ["≤180"], [">180~360"], [">360~500"], []],
+     [[], [], ["≤300"], ["4"], ["3"], ["2"], []],
+     [[], [], [">300~500"], ["5"], ["4"], ["3"], []],
+     [[], [], [">500~1000"], ["6"], ["5"], ["4"], []],
+     [[], [], [">1000"], ["8"], ["6"], ["5"], []]],
+    "normalized": {"columns": ["接触角α / 稀油润滑 120°", "接触角α / 油脂润滑 90°", "α 范围内接触点数(25mm×25mm范围) / 轴转速 /r·min-1", "α 范围内接触点数(25mm×25mm范围) / 轴瓦内径/mm / ≤180", "α 范围内接触点数(25mm×25mm范围) / 轴瓦内径/mm / >180~360", "α 范围内接触点数(25mm×25mm范围) / 轴瓦内径/mm / >360~500", "α 范围内接触点数(25mm×25mm范围) / 轴瓦内径/mm"],
+     "rows": [
+      [null, null, "≤300", "4", "3", "2", null],
+      [null, null, ">300~500", "5", "4", "3", null],
+      [null, null, ">500~1000", "6", "5", "4", null],
+      [null, null, ">1000", "8", "6", "5", null]],
+     "unaligned": [
+      ]}}]}]
+}

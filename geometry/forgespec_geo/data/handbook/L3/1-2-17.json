@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-2-17「孔 边 凸 台」的原样数据（第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-2-17 \"孔 边 凸 台\" as printed (第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 247 页表 1-2-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 247, table 1-2-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-2-17",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "孔 边 凸 台",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   247
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第2章  铸件设计的工艺性和铸件",
+  "section": ") a"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 247, "text": ["不用型芯所能铸出的凹腔尺寸", "造型", "方法H/d", "h/d", "内腔最小尺寸与零", "0.25~", "机器", "1", "0.3", "件的尺寸及造型方法", "造型", "等有关,大致比例是:", "B>A", "手工", "造型0.5", "0.2", "L≤3B"]}]
+}

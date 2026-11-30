@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-6-56「重载液压缸安装方式与产品」的原样数据（第21篇  液压传动 / 第6章  液压缸）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-6-56 \"重载液压缸安装方式与产品\" as printed (第21篇  液压传动 / 第6章  液压缸). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 360 页表 21-6-56，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 360, table 21-6-56, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-6-56",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "重载液压缸安装方式与产品",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   360
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第6章  液压缸",
+  "section": "7.4 重载液压缸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 360, "tables": [
+   {"header_rows": 7, "rows": [
+     [["型 号"], ["安 装 方 式 代 号"], [], [], [], [], []],
+     [[], ["A"], ["B"], ["C"], ["D"], ["E"], ["F"]],
+     [[], ["缸底衬套耳环"], ["缸底球铰耳环"], ["缸头法兰"], ["缸底法兰"], ["中间耳轴"], ["切向底座"]],
+     [["CD250"], ["○"], ["○"], ["○"], ["○"], ["○"], ["○"]],
+     [["CG250"], [], [], ["○"], [], ["○"], ["○"]],
+     [["CD350"], ["○"], ["○"], ["○"], ["○"], ["○"], ["○"]],
+     [["CG350"], [], [], ["○"], [], ["○"], ["○"]]],
+    "normalized": {"columns": ["型 号 / CD250 / CG250 / CD350 / CG350", "安 装 方 式 代 号 / A / 缸底衬套耳环 / ○ / CG250", "安 装 方 式 代 号 / B / 缸底球铰耳环 / ○ / CG250", "安 装 方 式 代 号 / C / 缸头法兰 / ○", "安 装 方 式 代 号 / D / 缸底法兰 / ○", "安 装 方 式 代 号 / E / 中间耳轴 / ○", "安 装 方 式 代 号 / F / 切向底座 / ○"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-5「闭环传递函数分析」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-5 \"闭环传递函数分析\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 938 页表 22-4-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 938, table 22-4-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-5",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "闭环传递函数分析",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   938
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": ") s2+s"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 938, "text": ["分    析", "说     明", "项目", "θc(s)", "φf(s)=", "TL(s)", "闭", "环", "Kce", "-", "Kv(nDm)2(1+s/ω1)", "传", "递", "=", "函", "2ζncs", "s2", "1+s", "数", "+", "+1", "(", ")", "(", ")", "ωb", "ωnc", "ω2", "nc", "2ζncs", "s2", "1+s", "(1)参见表22-4-2中方块图", "+", "+1", "(", ")", "(", ")", "ωb", "TL(s)", "Kv(nDm)2", "ωnc", "ω2", "(2)设ωi≫ωsv≫ωh,忽略ωi、ωsv的动态影响", "nc", "θc(s)=-", "×", "Kce", "s", "1+", "(3)由ωh=", "4βeD2", "m/JtVt", "(", ")", "2ζhωh", "Kce", "Kv(nDm)2", "2ζncs", "ζh=", "s2", "βeJt/Vt及Kce≫Bp", "≈-", "+", "+1", "(", ")", "Dm", "Kce", "ωnc", "ω2", "nc", "有ω1=4βeKce/Vt=2ζhωh", "闭", "环", "(4)因ωb略大于Kv(见表22-4-4)", "动", "态", "Kv略小于2ζhωh,即2ζhωh略大于Kv(见表22-4-3)", "位", "故ωb≈ω1=2ζhωh", "置", "刚", "度", "闭环", "(nDm)2/Kce为开环静态位置刚度", "TL(jω)", "(nDm)2", "静态", "=Kv", "-", "[", "]", "θc(jω)", "说明闭环静态位置刚度比开环增加了Kv倍", "Kce", "位置", "ω=0", "刚度", "1.1.5 电液位置伺服系统的分析及计算"]}]
+}

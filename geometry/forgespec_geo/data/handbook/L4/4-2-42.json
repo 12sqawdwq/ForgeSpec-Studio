@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-42「3.9.3 强度校核及许用应力」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-42 \"3.9.3 强度校核及许用应力\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1771 页表 4-2-42，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1771, table 4-2-42, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-42",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "3.9.3 强度校核及许用应力",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1771
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "3.9 凸轮及滚子结构、材料、强度、精度、表面粗糙度及工作图"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1771, "tables": [
+   {"header_rows": 10, "rows": [
+     [[], ["滚子从动件盘形凸轮"], [], ["平底从动件盘形凸轮"]],
+     [[], ["F", "σ =z ≤σ (N/mm2)", "H E bρ HP"], [], ["F", "σ =z ≤σ (N/mm2)", "H E 2bρ HP", "1"]],
+     [["式中 F"], ["凸轮与从动件在接触处的法向力,N"], ["σ", "HP"], ["接触许用应力"]],
+     [["b"], ["凸轮与从动件的接触宽度,mm"], ["σ =σ z 6N /N/S", "HP HO R O H"], []],
+     [["ρ"], ["综合曲率半径,"], ["σ 见表4-2-41", "HO"], []],
+     [["ρ ρ", "ρ= 1 2", "ρ ±ρ", "2 1", "两个外凸面接触用“+”,外凸与内凹接触时用“-”"], [], ["z =0.95~1,表面粗糙度值低时取大值", "R", "N 60nT", "n 凸轮转速,r/min"], []],
+     [["ρ", "1"], ["凸轮轮廓在接触处的曲率半径,mm"], ["T"], ["凸轮预期寿命,h"]],
+     [["ρ", "2"], ["从动件在接触处的曲率半径,mm"], ["N", "O"], ["对 HT 氮化处理的表面 N = 2× 106,其他材", "O"]],
+     [["z", "E"], ["综合弹性系数, N/mm2,"], [], ["料N =105", "O"]],
+     [[], ["2E E", "z =0.418 1 2", "E E +E", "1 2"], ["S", "H"], ["安全系数,S =1.1~1.2", "H"]]],
+    "normalized": {"columns": ["式中 F / b / ρ / ρ ρ ρ= 1 2 ρ ±ρ 2 1 两个外凸面接触用“+”,外凸与内凹接触时用“-” / ρ 1 / ρ 2 / z E", "滚子从动件盘形凸轮 / F σ =z ≤σ (N/mm2) H E bρ HP / 凸轮与从动件在接触处的法向力,N / 凸轮与从动件的接触宽度,mm / 综合曲率半径, / ρ ρ ρ= 1 2 ρ ±ρ 2 1 两个外凸面接触用“+”,外凸与内凹接触时用“-” / 凸轮轮廓在接触处的曲率半径,mm / 从动件在接触处的曲率半径,mm / 综合弹性系数, N/mm2, / 2E E z =0.418 1 2 E E +E 1 2", "滚子从动件盘形凸轮 / F σ =z ≤σ (N/mm2) H E bρ HP / σ HP / σ =σ z 6N /N/S HP HO R O H / σ 见表4-2-41 HO / z =0.95~1,表面粗糙度值低时取大值 R N 60nT n 凸轮转速,r/min / T / N O / 综合弹性系数, N/mm2, / S H", "平底从动件盘形凸轮 / F σ =z ≤σ (N/mm2) H E 2bρ HP 1 / 接触许用应力 / σ =σ z 6N /N/S HP HO R O H / σ 见表4-2-41 HO / z =0.95~1,表面粗糙度值低时取大值 R N 60nT n 凸轮转速,r/min / 凸轮预期寿命,h / 对 HT 氮化处理的表面 N = 2× 106,其他材 O / 料N =105 O / 安全系数,S =1.1~1.2 H"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

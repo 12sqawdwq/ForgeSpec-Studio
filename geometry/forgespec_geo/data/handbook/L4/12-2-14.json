@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-2-14「压缩弹簧端部与高度计算」的原样数据（第12篇  弹簧 / 第2章  圆柱螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-2-14 \"压缩弹簧端部与高度计算\" as printed (第12篇  弹簧 / 第2章  圆柱螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 524 页表 12-2-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 524, table 12-2-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-2-14",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "压缩弹簧端部与高度计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   524
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第2章  圆柱螺旋弹簧",
+  "section": "3.3 压缩弹簧端部形式与高度、总圈数等的公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 524, "tables": [
+   {"header_rows": 7, "rows": [
+     [["结 构 形 式"], [], ["总圈数n", "1"], ["自由高度H", "0"], ["压并高度H", "b"]],
+     [["端部不并紧", "不磨平"], [], ["n"], ["nt+d"], ["(n+1)d"]],
+     [["端部不并紧", "磨平1/4圈"], [], ["1", "n+", "2"], ["nt"], ["(n+1)d"]],
+     [["端部并紧不", "磨平,支承圈为", "1圈"], [], ["n+2"], ["nt+3d"], ["(n+3)d"]],
+     [["端部不并紧", "磨平,支承圈为", "3/4圈"], [], ["n+1.5"], ["nt+d"], ["(n+1)d"]],
+     [["端部并紧磨", "平, 支 承 圈", "为1圈"], [], ["n+2"], ["nt+1.5d"], ["(n+1.5)d"]],
+     [["端部并紧磨", "平,支承圈为", "11⁄􀄡圈"], [], ["n+2.5"], ["nt+2d"], ["(n+2)d"]]],
+    "normalized": {"columns": ["结 构 形 式 / 端部不并紧 不磨平 / 端部不并紧 磨平1/4圈 / 端部并紧不 磨平,支承圈为 1圈 / 端部不并紧 磨平,支承圈为 3/4圈 / 端部并紧磨 平, 支 承 圈 为1圈 / 端部并紧磨 平,支承圈为 11⁄􀄡圈", "结 构 形 式 / 端部不并紧 不磨平 / 端部不并紧 磨平1/4圈 / 端部并紧不 磨平,支承圈为 1圈 / 端部不并紧 磨平,支承圈为 3/4圈 / 端部并紧磨 平, 支 承 圈 为1圈", "总圈数n 1 / n / 1 n+ 2 / n+2 / n+1.5 / n+2.5", "自由高度H 0 / nt+d / nt / nt+3d / nt+1.5d / nt+2d", "压并高度H b / (n+1)d / (n+3)d / (n+1.5)d / (n+2)d"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

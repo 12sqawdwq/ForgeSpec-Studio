@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-5-13「轮毂夹紧强度计算公式」的原样数据（第6篇  连接与紧固 / 第5章  胀紧连接和型面连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-5-13 \"轮毂夹紧强度计算公式\" as printed (第6篇  连接与紧固 / 第5章  胀紧连接和型面连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 338 页表 6-5-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 338, table 6-5-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-5-13",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轮毂夹紧强度计算公式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   338
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第5章  胀紧连接和型面连接",
+  "section": ") (mm)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 338, "tables": [
+   {"header_rows": 8, "rows": [
+     [["序号"], ["计算内容"], ["计 算 公 式"], ["说 明"]],
+     [["1"], ["轮毂不产生塑性变形所", "允许的最大压强"], ["在轮毂上夹紧(图6-5-2a)", "R (D -d )2-D2", "p′ = eH× a 1", "fmax C (D -d )2+D2", "a 1", "在轴端面上夹紧(图6-5-2b)", "(D2-D2)", "R", "p′ = eH× a", "fmax C (D2+D2)", "a"], ["R ———轮 毂 的 屈 服 极", "eH", "限,MPa;", "d ———螺栓直径,mm;", "1", "C———系数,见表6-5-8"]],
+     [["2"], ["与p′ 相应的压强p", "fmax fmax"], ["D", "p = p′", "fmax d fmax"], []],
+     [["3"], ["胀套可传递的载荷"], ["当p =100MPa时,胀套可传递的转矩为M", "f t", "Mp", "当压强为p 时,胀套可传递的转矩为M = t fmax", "fmax tmax 100"], ["M 值查表6-5-1", "t"]],
+     [["4"], ["求载荷系数并求出传递", "给定载荷所需的胀套数n"], ["M", "m≥", "M", "tmax", "由m值求出n"], ["m值查表6-5-6"]],
+     [["5"], ["传递给定载荷所需的有", "效夹紧力"], ["p =100MPa时,胀套有效夹紧力为P", "f y", "P p", "当压强为p 时,胀套有效夹紧力为P′= y fmax", "fmax y 100"], ["P 值查表6-5-11", "y"]],
+     [["6"], ["总夹紧力"], ["P =P +P′", "A 0 y"], ["P 值查表6-5-11", "0"]],
+     [["7"], ["螺栓数量"], ["P", "Z= A", "P", "V"], ["P 值查表6-5-10", "V", "Z值应取整数"]]],
+    "normalized": {"columns": ["序号 / 1 / 2 / 3 / 4 / 5 / 6 / 7", "计算内容 / 轮毂不产生塑性变形所 允许的最大压强 / 与p′ 相应的压强p fmax fmax / 胀套可传递的载荷 / 求载荷系数并求出传递 给定载荷所需的胀套数n / 传递给定载荷所需的有 效夹紧力 / 总夹紧力 / 螺栓数量", "计 算 公 式 / 在轮毂上夹紧(图6-5-2a) R (D -d )2-D2 p′ = eH× a 1 fmax C (D -d )2+D2 a 1 在轴端面上夹紧(图6-5-2b) (D2-D2) R p′ = eH× a fmax C (D2+D2) a / D p = p′ fmax d fmax / 当p =100MPa时,胀套可传递的转矩为M f t Mp 当压强为p 时,胀套可传递的转矩为M = t fmax fmax tmax 100 / M m≥ M tmax 由m值求出n / p =100MPa时,胀套有效夹紧力为P f y P p 当压强为p 时,胀套有效夹紧力为P′= y fmax fmax y 100 / P =P +P′ A 0 y / P Z= A P V", "说 明 / R ———轮 毂 的 屈 服 极 eH 限,MPa; d ———螺栓直径,mm; 1 C———系数,见表6-5-8 / D p = p′ fmax d fmax / M 值查表6-5-1 t / m值查表6-5-6 / P 值查表6-5-11 y / P 值查表6-5-11 0 / P 值查表6-5-10 V Z值应取整数"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

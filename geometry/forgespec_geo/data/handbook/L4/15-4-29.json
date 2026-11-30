@@ -1,0 +1,56 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-29「制造精度系数KF」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-29 \"制造精度系数KF\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1343 页表 15-4-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1343, table 15-4-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-29",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "制造精度系数KF",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1343
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "3.5 环面蜗杆传动承载能力计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1343, "tables": [
+   {"header_rows": 0, "rows": [
+     [["精度等级"], ["6"], ["7"], ["8"]],
+     [["K", "F"], ["1"], ["0.9"], ["0.8"]],
+     [["表15-4-30"], ["材料搭配系数K", "MP"], [], []],
+     [["蜗杆硬度"], ["蜗轮材料"], ["适用齿面滑动速度/m·s-1"], ["K", "MP"]],
+     [[], ["ZCuSn10P1ZCuSn5Pb5Zn5"], ["<30"], ["1.0"]],
+     [["≥53HRC,=32~38HRC"], ["ZCuAl10Fe3"], ["<8"], ["0.8"]],
+     [[], ["HT150"], ["<3"], ["0.4"]],
+     [[], ["ZCuSn10P1ZCuSn5Pb5Zn5"], ["<10"], ["0.85"]],
+     [["≤280HB"], ["ZCuAl10Fe3"], ["<4"], ["0.75"]],
+     [[], ["HT150"], ["<2"], ["0.3"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ["精度等级", "6", "7", "8"],
+      ["K", "1", "0.9", "0.8"],
+      ["F", "1", "0.9", "0.8"],
+      ["表15-4-30", "材料搭配系数K", null, null],
+      ["表15-4-30", "MP", null, null],
+      ["蜗杆硬度", "蜗轮材料", "适用齿面滑动速度/m·s-1", "K"],
+      ["蜗杆硬度", "蜗轮材料", "适用齿面滑动速度/m·s-1", "MP"],
+      [null, "ZCuSn10P1ZCuSn5Pb5Zn5", "<30", "1.0"],
+      ["≥53HRC,=32~38HRC", "ZCuAl10Fe3", "<8", "0.8"],
+      [null, "HT150", "<3", "0.4"],
+      [null, "ZCuSn10P1ZCuSn5Pb5Zn5", "<10", "0.85"],
+      ["≤280HB", "ZCuAl10Fe3", "<4", "0.75"],
+      [null, "HT150", "<2", "0.3"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,68 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-3-14「精度等级选用推荐」的原样数据（第8篇  轴承 / 第3章  直线运动滚动功能部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-3-14 \"精度等级选用推荐\" as printed (第8篇  轴承 / 第3章  直线运动滚动功能部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1349 页表 8-3-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1349, table 8-3-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-3-14",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "精度等级选用推荐",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1349
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第3章  直线运动滚动功能部件",
+  "section": "4.3 滚动直线导轨副的精度(摘自JB/T7175.4—2006)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1349, "tables": [
+   {"header_rows": 1, "rows": [
+     [["机床及机械类型"], [], ["坐 标"], ["精 度 等 级"], [], [], []],
+     [[], [], [], ["2"], ["3"], ["4"], ["5"]],
+     [["数控机械"], ["车 床"], ["x"], ["􀳫"], ["􀳫"], ["􀳫"], []],
+     [[], [], ["z"], [], ["􀳫"], ["􀳫"], ["􀳫"]],
+     [[], ["铣床、加工中心"], ["x、y"], ["􀳫"], ["􀳫"], ["􀳫"], []],
+     [[], [], ["z"], [], ["􀳫"], ["􀳫"], ["􀳫"]],
+     [[], ["坐标镗床、坐标磨床"], ["x、y"], ["􀳫"], ["􀳫"], [], []],
+     [[], [], ["z"], [], ["􀳫"], ["􀳫"], []],
+     [[], ["磨 床"], ["x、y"], ["􀳫"], ["􀳫"], [], []],
+     [[], [], ["z"], ["􀳫"], [], ["􀳫"], []],
+     [[], ["电加工机床"], ["x、y"], ["􀳫"], ["􀳫"], [], []],
+     [[], [], ["z"], [], [], ["􀳫"], ["􀳫"]],
+     [[], ["精密冲裁机"], ["x、z"], [], [], ["􀳫"], ["􀳫"]],
+     [[], ["绘图机"], ["x、y"], [], ["􀳫"], ["􀳫"], []],
+     [[], ["精密十字工作台"], ["x、y"], [], ["􀳫"], [], []],
+     [["普通机床"], [], ["x、y"], [], ["􀳫"], [], []],
+     [[], [], ["z"], [], ["􀳫"], ["􀳫"], []],
+     [["通用机械"], [], [], [], [], ["􀳫"], ["􀳫"]]],
+    "normalized": {"columns": ["机床及机械类型", "", "坐 标", "精 度 等 级", "", "", ""],
+     "rows": [
+      [null, null, null, "2", "3", "4", "5"],
+      ["数控机械", "车 床", "x", "􀳫", "􀳫", "􀳫", null],
+      [null, null, "z", null, "􀳫", "􀳫", "􀳫"],
+      [null, "铣床、加工中心", "x、y", "􀳫", "􀳫", "􀳫", null],
+      [null, null, "z", null, "􀳫", "􀳫", "􀳫"],
+      [null, "坐标镗床、坐标磨床", "x、y", "􀳫", "􀳫", null, null],
+      [null, null, "z", null, "􀳫", "􀳫", null],
+      [null, "磨 床", "x、y", "􀳫", "􀳫", null, null],
+      [null, null, "z", "􀳫", null, "􀳫", null],
+      [null, "电加工机床", "x、y", "􀳫", "􀳫", null, null],
+      [null, null, "z", null, null, "􀳫", "􀳫"],
+      [null, "精密冲裁机", "x、z", null, null, "􀳫", "􀳫"],
+      [null, "绘图机", "x、y", null, "􀳫", "􀳫", null],
+      [null, "精密十字工作台", "x、y", null, "􀳫", null, null],
+      ["普通机床", null, "x、y", null, "􀳫", null, null],
+      [null, null, "z", null, "􀳫", "􀳫", null],
+      ["通用机械", null, null, null, null, "􀳫", "􀳫"]],
+     "unaligned": [
+      ]}}]}]
+}

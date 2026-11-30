@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-23「平面包络蜗杆修缘长度」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-23 \"平面包络蜗杆修缘长度\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1338 页表 15-4-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1338, table 15-4-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-23",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "平面包络蜗杆修缘长度",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1338
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "} -"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1338, "tables": [
+   {"header_rows": 0, "rows": [
+     [["蜗杆包围蜗轮齿数z′"], ["3、 3.5"], ["4"], ["5"], ["6"], ["7"], ["8"]],
+     [["啮入口修缘长度Δ", "ψr"], ["p/2"], ["p/2"], ["2p/3"], ["2p/3"], ["p"], ["p"]],
+     [["啮出口修缘长度Δ", "ψc"], ["p/3"], ["p/2"], ["p/2"], ["2p/3"], ["3p/4"], ["p"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
+     "rows": [
+      ["蜗杆包围蜗轮齿数z′", "3、 3.5", "4", "5", "6", "7", "8"],
+      ["啮入口修缘长度Δ", "p/2", "p/2", "2p/3", "2p/3", "p", "p"],
+      ["ψr", "p/2", "p/2", "2p/3", "2p/3", "p", "p"],
+      ["啮出口修缘长度Δ", "p/3", "p/2", "p/2", "2p/3", "3p/4", "p"],
+      ["ψc", "p/3", "p/2", "p/2", "2p/3", "3p/4", "p"]],
+     "unaligned": [
+      ]}}]}]
+}

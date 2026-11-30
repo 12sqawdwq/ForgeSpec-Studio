@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-18-3「空气弹簧计算示例」的原样数据（第12篇  弹簧 / 第18章  空气弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-18-3 \"空气弹簧计算示例\" as printed (第12篇  弹簧 / 第18章  空气弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 691 页表 12-18-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 691, table 12-18-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-18-3",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "空气弹簧计算示例",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   691
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第18章  空气弹簧",
+  "section": "空气弹簧计算示例"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 691, "text": ["项  目", "公 式 及 数 据", "单位", "直筒约束膜式KZ2型转向架", "mm", "500", "空气弹簧有效直径D", "2.8×107", "空气弹簧的内容积V1", "mm3", "已", "6.2×107", "附加空气室的容积V2", "mm3", "知", "MPa", "0.5", "空气弹簧的内压力p", "条", "MPa", "0.098", "大气压力pa", "(°)", "0", "件", "角度α", "(°)", "0", "角度β", "1.33", "m", "sin(α+β)+(π+α+β)sinβ", "a=-1", "R×", "=0", "1+cos(α+β)+1", "形状系数a", "2(π+α+β)sin(α+β)", "P′=m(p+pa)A2", "V+apA", "计", "=3.14×5002", "式中 A=πD2", "=1.963×105mm2", "4", "4", "算", "V=V1+V2=2.8×107+6.2×107", "项", "=9.0×107mm3", "N/mm", "垂直刚度P′", "目", "P′=m(p+pa)A2", "V+apA", "=1.33×(0.5+0.098)×(1.963×105)2", "+0", "9×107", "=340.5", "5", "德国CONTI空气弹簧系列"]}]
+}

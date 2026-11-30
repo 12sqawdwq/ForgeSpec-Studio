@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-54「2.3.4 曲轴的疲劳强度校核」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-54 \"2.3.4 曲轴的疲劳强度校核\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 426 页表 7-1-54，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 426, table 7-1-54, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-54",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "2.3.4 曲轴的疲劳强度校核",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   426
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "2.3 曲轴的强度计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 426, "text": ["曲轴的疲劳强度校核", "SσSτ", "S=", "≥Sp", "S2", "σ+S2", "τ", "只考虑弯矩作用时的安全系数", "只考虑扭矩作用时安全系数", "公式", "σ-1", "τ-1", "Sσ =", "Sτ =", "Kσ", "Kτ", "σa+ψσσm", "τa+ψττm", "βεσ", "βετ", "Sp———按疲劳强度计算的许用安全系数,推荐Sp=1.5~3.0", "σ-1———对称循环应力下,材料弯曲疲劳极限,MPa,见表7-1-1,铸铁见表7-1-55", "τ-1———对称循环应力下,材料扭转疲劳极限,MPa,见表7-1-1,铸铁见表7-1-55", "Kσ,Kτ———弯曲和扭转时的有效应力集中系数,见下节2.3.5", "β———表面质量系数,一般用表7-1-37;轴表面强化处理后用表7-1-39", "说明", "有腐蚀情况时用表7-1-36或表7-1-38", "εσ,ετ———分别为弯曲和扭转时尺寸影响系数,见表7-1-35,球墨铸铁的尺寸影响系数可取表中相应尺寸的", "0.9倍", "ψσ,ψτ———材料应力循环不对称性的敏感系数,见表7-1-34", "σa,σm,τa,τm———弯曲和扭转时的名义应力幅和名义平均应力,MPa,见2.3.5节"]}]
+}

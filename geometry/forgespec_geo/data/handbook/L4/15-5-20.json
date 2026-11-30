@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-20「应力循环次数计算」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-20 \"应力循环次数计算\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1434 页表 15-5-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1434, table 15-5-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-20",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "应力循环次数计算",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1434
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": "5.5 应力循环次数"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1434, "tables": [
+   {"header_rows": 5, "rows": [
+     [["项 目"], ["计 算 公 式"], ["说 明"]],
+     [["太阳轮A"], ["N =60(n -n )C t", "A A X s"], ["t为齿轮同侧齿面总工作时间(h),", "n 、n 、n 、n 、n 分别代表太阳轮A,内", "A B E C X", "齿轮B、E、行星轮C和行星架X的转速", "(r/min)"]],
+     [["内齿轮B"], ["N =60(n -n )C t", "B B X s"], []],
+     [["内齿轮E"], ["N =60(n -n )C t", "E E X s"], []],
+     [["行星轮C、D"], ["N =N =60(n -n )t", "C D C X"], []]],
+    "normalized": {"columns": ["项 目 / 太阳轮A / 内齿轮B / 内齿轮E / 行星轮C、D", "计 算 公 式 / N =60(n -n )C t A A X s / N =60(n -n )C t B B X s / N =60(n -n )C t E E X s / N =N =60(n -n )t C D C X", "说 明 / t为齿轮同侧齿面总工作时间(h), n 、n 、n 、n 、n 分别代表太阳轮A,内 A B E C X 齿轮B、E、行星轮C和行星架X的转速 (r/min) / N =60(n -n )C t B B X s / N =60(n -n )C t E E X s"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

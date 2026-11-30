@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-37「动力元件参数选择」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-37 \"动力元件参数选择\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 917–918 页表 22-3-37，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 917–918, table 22-3-37, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-37",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "动力元件参数选择",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   917,
+   918
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": "2.4 动力元件的参数选择与计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 917, "text": ["项  目", "说     明", "供油压力ps较高时,执行元件尺寸较小,伺服阀规格和液压源装置容量均可减小。压力较", "供油压力ps的选择", "高时,油中空气的混入量减小,βe值较高,有利于提高液压谐振频率", "但压力过高,泄漏增大,噪声增大,要求有较好的维护水平", "按拖动要求确定执行元件尺寸:", "由pLAp=mtapm+Bpvpm+FL+Fc确定Ap", "式中 apm———活塞的最大加速度,m/s2", "vpm———活塞的最大速度,m/s", "尽量取pL≤(2/3)ps,以达到最大功率传输,并有足够的流量输出以保证良好的控制能力。", "当负载很大时可取pL≤(5/6)ps", "执行元件参数的确定", "按动态要求确定执行元件尺寸:", "4βeA2", "即按ωh=", "p/mtvt确定Ap", "按拖动要求设计时,必须按动态要求校验,反之亦然", "当行程大、vt大,ωh值达不到要求时,可采用液压马达加滚珠丝杠来驱动", "当外负载或摩擦负载较大时,为了减少负载的误差,应取较大的Ap", "为了减小伺服阀规格和液压源流量,应取较大的pL(ps)和较小的Ap值"]},
+  {"page": 918, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["说 明"]],
+     [["机械减速箱传动比的确定"], ["最佳传动比是具有满意的ω 值的最小传动比", "h"]],
+     [["控制阀流量的确定"], ["对于存在最大功率点的负载情况,根据最大功率点的负载速度v 来确定控制阀的负载流", "pm", "量Q =A v ,并取阀的空载流量Q = 3Q", "L p pm 0 L", "对于离散的负载工况点,应按最大负载力F 来确定A ,而按最大运动速度v 确定阀的", "max p max", "负载流量Q ,即A =F /p ,Q =A v ,这时已不存在所谓的最大功率传输条件,p 可在更", "L p m L L p max L", "大范围内选取"]]],
+    "normalized": {"columns": ["项 目 / 机械减速箱传动比的确定 / 控制阀流量的确定", "说 明 / 最佳传动比是具有满意的ω 值的最小传动比 h / 对于存在最大功率点的负载情况,根据最大功率点的负载速度v 来确定控制阀的负载流 pm 量Q =A v ,并取阀的空载流量Q = 3Q L p pm 0 L 对于离散的负载工况点,应按最大负载力F 来确定A ,而按最大运动速度v 确定阀的 max p max 负载流量Q ,即A =F /p ,Q =A v ,这时已不存在所谓的最大功率传输条件,p 可在更 L p m L L p max L 大范围内选取"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

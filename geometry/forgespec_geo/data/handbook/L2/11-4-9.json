@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-4-9「11- 267」的原样数据（第11篇  润滑与密封 / 第4章  密封）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-4-9 \"11- 267\" as printed (第11篇  润滑与密封 / 第4章  密封). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 291 页表 11-4-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 291, table 11-4-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-4-9",
+ "layer": "L2",
+ "tier": "raw",
+ "title": "11- 267",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   291
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第4章  密封",
+  "section": "4.3 软填料密封计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 291, "tables": [
+   {"header_rows": 1, "rows": [
+     [["时 间"], ["轴 径 /mm"], [], [], []],
+     [[], ["25"], ["40"], ["50"], ["60"]],
+     [["启动30min内"], ["24"], ["30"], ["58"], ["60"]],
+     [["正常运行"], ["8"], ["10"], ["16"], ["20"]]],
+    "normalized": {"columns": ["时 间", "轴 径 /mm", "", "", ""],
+     "rows": [
+      [null, "25", "40", "50", "60"],
+      ["启动30min内", "24", "30", "58", "60"],
+      ["正常运行", "8", "10", "16", "20"]],
+     "unaligned": [
+      ]}}]}]
+}

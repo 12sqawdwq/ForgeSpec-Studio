@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-26「温度因数fT」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-26 \"温度因数fT\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1067 页表 8-2-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1067, table 8-2-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-26",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "温度因数fT",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1067
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "3.3 按额定动载荷选择轴承(摘自GB/T6391—2010)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1067, "text": ["工作温度/°C", "<120", "125", "150", "175", "200", "225", "250", "300", "1.0", "0.95", "0.9", "0.85", "0.80", "0.75", "0.70", "0.6", "fT"]}]
+}

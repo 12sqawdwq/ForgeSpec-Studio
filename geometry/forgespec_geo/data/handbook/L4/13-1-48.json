@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 13-1-48「各类机械预期工作寿命Lh」的原样数据（第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 13-1-48 \"各类机械预期工作寿命Lh\" as printed (第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 778 页表 13-1-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 778, table 13-1-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "13-1-48",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "各类机械预期工作寿命Lh",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   778
+  ],
+  "part": "第13篇  螺旋传动、摩擦轮传动",
+  "chapter": "第1章  螺旋传动",
+  "section": ") 定位精度"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 778, "text": ["5000~10000", "20000", "普通机械", "精密机床", "10000~20000", "15000", "普通机床", "测试机械", "20000", "1000", "数控机床", "航空机械"]}]
+}

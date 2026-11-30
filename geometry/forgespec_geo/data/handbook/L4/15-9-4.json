@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-9-4「轮齿疲劳强度校核公式」的原样数据（第15篇  齿轮传动 / 第9章  点线啮合圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-9-4 \"轮齿疲劳强度校核公式\" as printed (第15篇  齿轮传动 / 第9章  点线啮合圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1557 页表 15-9-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1557, table 15-9-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-9-4",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "轮齿疲劳强度校核公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1557
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第9章  点线啮合圆柱齿轮传动",
+  "section": "4.1 轮齿疲劳强度校核计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1557, "tables": [
+   {"header_rows": 5, "rows": [
+     [["项目"], ["齿面接触疲劳强度"], ["齿根弯曲疲劳强度"]],
+     [["强度条件"], ["σ ≤σ 或S ≥S", "H HP H Hmin"], ["σ ≤σ 或S ≥S", "H HP F Fmin"]],
+     [["计算应力/MPa"], ["2KT", "σ =Z Z Z Z 1", "H E ε β C bd cosαt", "1"], ["2K T", "σ = 1 1 Y Y Y Y", "F bd m K Fa sa ε β", "1 n F"]],
+     [["许用应力/MPa"], ["σ", "σ = HlimZ Z Z", "HP S NT X J", "Hmin"], ["σ", "σ = FlimY Y Y", "FP S ST N X", "Fmin"]],
+     [["安全系数"], ["σ", "S = HlimZ Z Z", "H σ NT X J", "H"], ["σ", "S = FlimY Y Y", "F σ ST N X", "F"]]],
+    "normalized": {"columns": ["项目 / 强度条件 / 计算应力/MPa / 许用应力/MPa / 安全系数", "齿面接触疲劳强度 / σ ≤σ 或S ≥S H HP H Hmin / 2KT σ =Z Z Z Z 1 H E ε β C bd cosαt 1 / σ σ = HlimZ Z Z HP S NT X J Hmin / σ S = HlimZ Z Z H σ NT X J H", "齿根弯曲疲劳强度 / σ ≤σ 或S ≥S H HP F Fmin / 2K T σ = 1 1 Y Y Y Y F bd m K Fa sa ε β 1 n F / σ σ = FlimY Y Y FP S ST N X Fmin / σ S = FlimY Y Y F σ ST N X F"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-2-18「凸  座」的原样数据（第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-2-18 \"凸  座\" as printed (第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 247 页表 1-2-18，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 247, table 1-2-18, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-2-18",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "凸  座",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   247
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第2章  铸件设计的工艺性和铸件",
+  "section": ") a"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 247, "text": ["凸座与壁距离很近时最好使其连接起来,c的", "c1=1.5c", "最小尺寸如下:", "凸", "h1=(0.75~1)c", "h", "座", "r1=0.25c,r2=c1", "<10", "10~18", "18~30", "30~50", ">50", "/mm", "尺", "α=30° ~45°", "c最小", "寸", "20", "25", "30", "40", "50", "a、b随螺栓大小而定", "/mm", "铸造公差(摘自GB/T6414—1999)", "4", "mm"]}]
+}

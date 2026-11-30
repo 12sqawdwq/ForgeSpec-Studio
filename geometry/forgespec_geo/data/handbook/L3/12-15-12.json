@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-15-12「2.5.2 常用弹簧钢的等温淬火工艺」的原样数据（第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-15-12 \"2.5.2 常用弹簧钢的等温淬火工艺\" as printed (第12篇  弹簧 / 第15章  弹簧的特殊处理及热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 664 页表 12-15-12，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 664, table 12-15-12, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-15-12",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "2.5.2 常用弹簧钢的等温淬火工艺",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   664
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第15章  弹簧的特殊处理及热处理",
+  "section": "2.5 等温淬火"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 664, "tables": [
+   {"header_rows": 4, "rows": [
+     [["材料牌号"], ["淬火温度/°C"], ["等温温度/°C"], ["等温停留时间/min"], ["处理后硬度/HRC"]],
+     [["60Si2MnA"], ["870±10"], ["280~320"], ["30"], ["48~52"]],
+     [["65Si2MnWA"], ["870±10"], ["280~320"], ["30"], ["48~52"]],
+     [["50CrVA"], ["850±10"], ["300~320"], ["30"], ["48~52"]]],
+    "normalized": {"columns": ["材料牌号 / 60Si2MnA / 65Si2MnWA / 50CrVA", "淬火温度/°C / 870±10 / 850±10", "等温温度/°C / 280~320 / 300~320", "等温停留时间/min / 30", "处理后硬度/HRC / 48~52"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

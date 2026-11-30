@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-4-20「配合与表面粗糙度关系」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第4章  表面结构）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-4-20 \"配合与表面粗糙度关系\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第4章  表面结构). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1117 页表 2-4-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1117, table 2-4-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-4-20",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "配合与表面粗糙度关系",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1117
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第4章  表面结构",
+  "section": "4.3 表面粗糙度参数值的选择"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1117, "tables": [
+   {"header_rows": 2, "rows": [
+     [["间隙或过盈/μm"], ["表面粗糙度Ra/μm"], []],
+     [[], ["轴"], ["孔"]],
+     [["≤2.5"], ["0.025"], ["0.05"]],
+     [[">2.5~4"], ["0.05"], ["0.10"]],
+     [[">4~6.5"], [], ["0.20"]],
+     [[">6.5~10"], ["0.10"], ["0.40"]],
+     [[">10~16"], ["0.20"], []],
+     [[">16~25"], [], []],
+     [[">25~40"], ["0.40"], ["0.80"]]],
+    "normalized": {"columns": ["间隙或过盈/μm", "表面粗糙度Ra/μm / 轴", "表面粗糙度Ra/μm / 孔"],
+     "rows": [
+      ["≤2.5", "0.025", "0.05"],
+      [">2.5~4", "0.05", "0.10"],
+      [">4~6.5", null, "0.20"],
+      [">6.5~10", "0.10", "0.40"],
+      [">10~16", "0.20", null],
+      [">16~25", null, null],
+      [">25~40", "0.40", "0.80"]],
+     "unaligned": [
+      ]}}]}]
+}

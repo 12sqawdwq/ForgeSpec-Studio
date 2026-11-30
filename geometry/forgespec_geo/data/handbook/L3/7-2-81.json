@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-81「偶合器叶轮叶片厚度」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-81 \"偶合器叶轮叶片厚度\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 566 页表 7-2-81，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 566, table 7-2-81, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-81",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "偶合器叶轮叶片厚度",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   566
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "4.5 流道选型设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 566, "tables": [
+   {"header_rows": 5, "rows": [
+     [["有效直径D", "/mm"], ["叶 轮 制 造 工 艺"], ["叶片厚度δ", "/mm"], ["说 明"]],
+     [["250~500"], ["钢板冲压轮壁,铆接或焊接薄钢板叶片"], ["1~1.5"], ["适于大量生产"]],
+     [["250~450", "450~1000"], ["铝合金铸造叶轮"], ["2~3.5", "4~8"], ["金属模取低值", "砂模取高值"]],
+     [["450~700"], ["铸造合金钢", "铸钢轮壁,焊接钢板叶片"], ["5~6", "3~5"], []],
+     [["800~2000"], ["铸钢轮壁,焊接钢板叶片"], ["4~6"], []]],
+    "normalized": {"columns": ["有效直径D /mm / 250~500 / 250~450 450~1000 / 450~700 / 800~2000", "叶 轮 制 造 工 艺 / 钢板冲压轮壁,铆接或焊接薄钢板叶片 / 铝合金铸造叶轮 / 铸造合金钢 铸钢轮壁,焊接钢板叶片 / 铸钢轮壁,焊接钢板叶片", "叶片厚度δ /mm / 1~1.5 / 2~3.5 4~8 / 5~6 3~5 / 4~6", "说 明 / 适于大量生产 / 金属模取低值 砂模取高值 / 5~6 3~5"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

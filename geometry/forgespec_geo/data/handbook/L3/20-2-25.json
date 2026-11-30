@@ -1,0 +1,73 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-2-25「20- 59」的原样数据（第20篇  机架设计 / 第2章  机架设计的一般规定）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-2-25 \"20- 59\" as printed (第20篇  机架设计 / 第2章  机架设计的一般规定). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1171–1172 页表 20-2-25，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1171–1172, table 20-2-25, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-2-25",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "20- 59",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1171,
+   1172
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第2章  机架设计的一般规定",
+  "section": "技术要求"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1171, "text": ["焊接实腹钢梁外形尺寸的允许偏差", "项  目", "图  例", "允许偏差", "检验方法", "0", "端部有凸缘", "-5.0", "梁长度", "支座板", "±1/2500", "l", "其他形式", "用钢尺检查", "±10.0", "h≤2000", "±2.0", "端部高度", "h>2000", "±3.0", "h", "±l/5000", "设计要求起拱", "10.0", "拱度", "设计未要求起拱", "用拉线和", "-5.0", "钢尺检查", "l/2000,且", "侧弯矢高", "不应大于10.0", "h/250,且", "用拉线吊线", "扭曲", "不应大于10.0", "和钢尺检查", "t≤14", "5.0", "用1m直尺", "腹板局部", "平面度f", "和塞尺检查", "t>14", "4.0", "b/100,", "用直角尺和", "翼缘板对腹板的垂直度", "且不应大于3.0", "钢尺检查", "用200nm、1m", "吊车梁上翼缘与", "1.0", "直尺和塞尺检查", "轨道接触面平面度", "5.0", "箱型截面对角线l1与l2之差", "用钢尺检查"]},
+  {"page": 1172, "tables": [
+   {"header_rows": 1, "rows": [
+     [["项 目"], [], [], [], [], ["允许偏差 检验方法"], [], [], [], [], ["图 例"], [], []],
+     [["连接处", "箱型截面两腹", "板至翼缘板"], [], [], [], [], [], ["1.0", "用钢尺检查"], [], [], [], [], [], []],
+     [["中心线距离a", "其他处"], [], [], [], [], [], ["1.5"], [], [], [], [], [], []],
+     [["梁端板的平面度"], [], [], [], [], ["h/500, 用直角尺和"], [], [], [], [], [], [], []],
+     [["(只允许凹进)"], [], [], [], ["且不应大于2.0 钢尺检查"], [], [], [], [], [], [], [], []],
+     [["梁端板与腹板的"], [], [], [], [], ["h/500, 用直角尺和"], [], [], [], [], [], [], []],
+     [["垂直度"], [], [], [], ["且不应大于2.0 钢尺检查"], [], [], [], [], [], [], [], []],
+     [["表20-2-26"], [], [], [], [], [], [], ["钢桁架外形尺寸的允许偏差"], [], [], [], [], ["mm"]],
+     [["项 目"], [], [], [], [], [], [], ["允许偏差"], ["检验方法"], [], [], ["图 例"], []],
+     [[], [], [], [], [], [], [], ["+3.0"], [], [], [], [], []],
+     [["桁架最外端两个孔或"], [], [], ["l≤24m"], [], [], [], ["-7.0"], [], [], [], [], []],
+     [["两端支承面最外侧距离"], [], [], [], [], [], [], ["+5.0"], [], [], [], [], []],
+     [[], [], [], ["l>24m"], [], [], [], ["-10.0"], [], [], [], [], []],
+     [["桁架跨中高度"], [], [], [], [], [], [], ["±10.0"], ["用钢尺检查"], [], [], [], []],
+     [[], [], ["设计要求起拱"], [], [], [], [], ["±l/5000"], [], [], [], [], []],
+     [["桁架跨中拱度"], [], ["设计未要求起拱"], [], [], [], [], ["10.0", "-5.0"], [], [], [], [], []],
+     [["相邻节间弦杆弯曲(受压除外)"], [], [], [], [], [], [], ["L/1000"], [], [], [], [], []],
+     [["支承面到第一个安装孔距离a"], [], [], [], [], [], [], ["±1.0"], ["用钢尺检查"], [], [], [], []],
+     [["檩条连接支座间距a"], [], [], [], [], [], [], ["±5.0"], [], [], [], [], []]],
+    "normalized": {"columns": ["项 目", "", "", "", "", "允许偏差 检验方法", "", "", "", "", "图 例", "", ""],
+     "rows": [
+      ["中心线距离a", null, null, null, null, null, "1.5", null, null, null, null, null, null],
+      ["其他处", null, null, null, null, null, "1.5", null, null, null, null, null, null],
+      ["梁端板的平面度", null, null, null, null, "h/500, 用直角尺和", null, null, null, null, null, null, null],
+      ["(只允许凹进)", null, null, null, "且不应大于2.0 钢尺检查", null, null, null, null, null, null, null, null],
+      ["梁端板与腹板的", null, null, null, null, "h/500, 用直角尺和", null, null, null, null, null, null, null],
+      ["垂直度", null, null, null, "且不应大于2.0 钢尺检查", null, null, null, null, null, null, null, null],
+      ["表20-2-26", null, null, null, null, null, null, "钢桁架外形尺寸的允许偏差", null, null, null, null, "mm"],
+      ["项 目", null, null, null, null, null, null, "允许偏差", "检验方法", null, null, "图 例", null],
+      [null, null, null, null, null, null, null, "+3.0", null, null, null, null, null],
+      ["桁架最外端两个孔或", null, null, "l≤24m", null, null, null, "-7.0", null, null, null, null, null],
+      ["两端支承面最外侧距离", null, null, null, null, null, null, "+5.0", null, null, null, null, null],
+      [null, null, null, "l>24m", null, null, null, "-10.0", null, null, null, null, null],
+      ["桁架跨中高度", null, null, null, null, null, null, "±10.0", "用钢尺检查", null, null, null, null],
+      [null, null, "设计要求起拱", null, null, null, null, "±l/5000", null, null, null, null, null],
+      ["桁架跨中拱度", null, "设计未要求起拱", null, null, null, null, "10.0", null, null, null, null, null],
+      ["桁架跨中拱度", null, "设计未要求起拱", null, null, null, null, "-5.0", null, null, null, null, null],
+      ["相邻节间弦杆弯曲(受压除外)", null, null, null, null, null, null, "L/1000", null, null, null, null, null],
+      ["支承面到第一个安装孔距离a", null, null, null, null, null, null, "±1.0", "用钢尺检查", null, null, null, null],
+      ["檩条连接支座间距a", null, null, null, null, null, null, "±5.0", null, null, null, null, null]],
+     "unaligned": [
+      {"row": 1, "cells": [["连接处", "箱型截面两腹", "板至翼缘板"], [], [], [], [], [], ["1.0", "用钢尺检查"], [], [], [], [], [], []]}]}}]}]
+}

@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-13-2「游丝计算公式」的原样数据（第12篇  弹簧 / 第13章  游丝）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-13-2 \"游丝计算公式\" as printed (第12篇  弹簧 / 第13章  游丝). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 645 页表 12-13-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 645, table 12-13-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-13-2",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "游丝计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   645
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第13章  游丝",
+  "section": "游丝的计算公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 645, "tables": [
+   {"header_rows": 8, "rows": [
+     [["项 目"], ["单 位"], ["公 式 及 数 据"], ["备 注"]],
+     [["扭矩T"], ["N·mm"], ["E( b ) h4", "h", "T= φ", "12L", "πEbh3", "T =", "90° 24L"], ["T ———φ=90°时的扭矩,N·mm", "90°", "φ———在扭矩 T 作用下游丝末端角位", "移,rad"]],
+     [["最大弯曲应力σ", "w"], ["MPa"], ["6M", "σ = ≤σ", "w bh2 p"], ["D ———游丝外径,mm", "1", "D ———游丝内径,mm", "2", "σ ———许用弯曲应力,MPa", "p", "σ", "σ = b", "p S", "σ", "式中 σ ———抗拉强度,MPa", "b", "S ———安全系数,其值如下表:", "σ", "载荷性质 S", "σ", "静载荷 2~2.5", "变载荷 3~4"]],
+     [["游丝长度L"], ["mm"], ["π(D2-D2)", "L= 1 2", "4t", "(D +D )", "L= 1 2 nπ", "2"], []],
+     [["游丝厚度h"], ["mm"], ["4 12LM", "h=", "( b ) Eφ", "h"], []],
+     [["游丝宽度b"], ["mm"], ["b", "b根据表12-13-3中 值确定;", "h", "6T", "或 b=", "σ h2", "w"], []],
+     [["游丝螺距t"], [], ["t=Sh"], []],
+     [["螺距系数S"], [], ["D -D", "S= 1 2", "2nh"], []]],
+    "normalized": {"columns": ["项 目 / 扭矩T / 最大弯曲应力σ w / 游丝长度L / 游丝厚度h / 游丝宽度b / 游丝螺距t / 螺距系数S", "单 位 / N·mm / MPa / mm / 游丝螺距t", "公 式 及 数 据 / E( b ) h4 h T= φ 12L πEbh3 T = 90° 24L / 6M σ = ≤σ w bh2 p / π(D2-D2) L= 1 2 4t (D +D ) L= 1 2 nπ 2 / 4 12LM h= ( b ) Eφ h / b b根据表12-13-3中 值确定; h 6T 或 b= σ h2 w / t=Sh / D -D S= 1 2 2nh", "备 注 / T ———φ=90°时的扭矩,N·mm 90° φ———在扭矩 T 作用下游丝末端角位 移,rad / D ———游丝外径,mm 1 D ———游丝内径,mm 2 σ ———许用弯曲应力,MPa p σ σ = b p S σ 式中 σ ———抗拉强度,MPa b S ———安全系数,其值如下表: σ 载荷性质 S σ 静载荷 2~2.5 变载荷 3~4 / π(D2-D2) L= 1 2 4t (D +D ) L= 1 2 nπ 2 / 4 12LM h= ( b ) Eφ h / b b根据表12-13-3中 值确定; h 6T 或 b= σ h2 w / t=Sh"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

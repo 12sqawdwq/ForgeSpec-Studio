@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-4-4「横向过盈连接摩擦因数」的原样数据（第6篇  连接与紧固 / 第4章  过盈连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-4-4 \"横向过盈连接摩擦因数\" as printed (第6篇  连接与紧固 / 第4章  过盈连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 307 页表 6-4-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 307, table 6-4-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-4-4",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "横向过盈连接摩擦因数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   307
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第4章  过盈连接",
+  "section": "2.1 圆柱面过盈连接的计算(摘自GB/T5371—2004)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 307, "tables": [
+   {"header_rows": 2, "rows": [
+     [["材 料"], ["结合方式、 润滑"], ["摩擦因数μ"]],
+     [["钢-钢"], ["油压扩径, 压力油为矿物油"], ["0.125"]],
+     [[], ["油压扩径, 压力油为甘油, 结合面排油干净"], ["0.18"]],
+     [[], ["在电炉中加热包容件至300°C"], ["0.14"]],
+     [[], ["在电炉中加热包容件至300°C以后, 结合面脱脂"], ["0.2"]],
+     [["钢-铸铁"], ["油压扩径, 压力油为矿物油"], ["0.1"]],
+     [["钢-铝镁合金"], ["无润滑"], ["0.10~0.15"]]],
+    "normalized": {"columns": ["材 料 / 钢-钢", "结合方式、 润滑 / 油压扩径, 压力油为矿物油", "摩擦因数μ / 0.125"],
+     "rows": [
+      [null, "油压扩径, 压力油为甘油, 结合面排油干净", "0.18"],
+      [null, "在电炉中加热包容件至300°C", "0.14"],
+      [null, "在电炉中加热包容件至300°C以后, 结合面脱脂", "0.2"],
+      ["钢-铸铁", "油压扩径, 压力油为矿物油", "0.1"],
+      ["钢-铝镁合金", "无润滑", "0.10~0.15"]],
+     "unaligned": [
+      ]}}]}]
+}

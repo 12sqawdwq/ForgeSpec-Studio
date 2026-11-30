@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-4-8「等效线性化近似解法」的原样数据（第19篇  机械振动的控制及利用 / 第4章  非线性振动与随机振动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-4-8 \"等效线性化近似解法\" as printed (第19篇  机械振动的控制及利用 / 第4章  非线性振动与随机振动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 938–939 页表 19-4-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 938–939, table 19-4-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-4-8",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "等效线性化近似解法",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   938,
+   939
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第4章  非线性振动与随机振动",
+  "section": "1.6 等效线性化近似解法"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 938, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["数学表达式"], ["说 明"]],
+     [["非线性运动微分方程"], ["m ̈x+f(x,̇x)=F sinωt", "0", "f(x,̇x)为阻尼力和弹性恢复力的非线性函数"], ["非线性函数可推广成为f(x,̇x, ̈x,t)更一般", "函数"]],
+     [["等效线性运动微分方程"], ["m ̈x+C ėx+K ex=F 0sinωt"], ["C 、K 分别为等效线性阻力系数和刚度", "e e"]]],
+    "normalized": {"columns": ["项 目 / 非线性运动微分方程 / 等效线性运动微分方程", "数学表达式 / m ̈x+f(x,̇x)=F sinωt 0 f(x,̇x)为阻尼力和弹性恢复力的非线性函数 / m ̈x+C ėx+K ex=F 0sinωt", "说 明 / 非线性函数可推广成为f(x,̇x, ̈x,t)更一般 函数 / C 、K 分别为等效线性阻力系数和刚度 e e"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 939, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["数学表达式"], ["说 明"]],
+     [["等效线性方程的稳态解"], ["x=Asin(ωt-φ)=Asinφ", "式中", "F F cosφ", "A= 0 = 0", "(K e-mω2)2+C2 eω2 K e-mω2", "C ω", "φ=arctan e", "K -mω2", "e"], ["这里的振幅A、相位差角φ 的表达式和第3", "章给出的公式是等价的"]],
+     [["将f(x,̇x)非线性项展成傅", "里叶级数"], ["f(x,̇x)≈a cosφ+b sinφ", "1 1", "式中", "1 ∫2π", "a = f(Asinφ,Aωcosφ)cosφdφ", "1 π", "0", "1 ∫2π", "b = f(Asinφ,Aωcosφ)sinφdφ", "1 π", "0"], []],
+     [["将展开的f(x,̇x)代入非线", "性方程并同等效线性方程比较", "得出等效线性参数"], [], []]],
+    "normalized": {"columns": ["项 目 / 等效线性方程的稳态解 / 将f(x,̇x)非线性项展成傅 里叶级数 / 将展开的f(x,̇x)代入非线 性方程并同等效线性方程比较 得出等效线性参数", "数学表达式 / x=Asin(ωt-φ)=Asinφ 式中 F F cosφ A= 0 = 0 (K e-mω2)2+C2 eω2 K e-mω2 C ω φ=arctan e K -mω2 e / f(x,̇x)≈a cosφ+b sinφ 1 1 式中 1 ∫2π a = f(Asinφ,Aωcosφ)cosφdφ 1 π 0 1 ∫2π b = f(Asinφ,Aωcosφ)sinφdφ 1 π 0", "说 明 / 这里的振幅A、相位差角φ 的表达式和第3 章给出的公式是等价的 / f(x,̇x)≈a cosφ+b sinφ 1 1 式中 1 ∫2π a = f(Asinφ,Aωcosφ)cosφdφ 1 π 0 1 ∫2π b = f(Asinφ,Aωcosφ)sinφdφ 1 π 0"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

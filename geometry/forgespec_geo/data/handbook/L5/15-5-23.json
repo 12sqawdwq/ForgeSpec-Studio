@@ -1,0 +1,55 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-23「均载浮动量要求」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-23 \"均载浮动量要求\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1440–1441 页表 15-5-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1440–1441, table 15-5-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-23",
+ "layer": "L5",
+ "tier": "raw",
+ "title": "均载浮动量要求",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1440,
+   1441
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": "6.1 均载机构"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1440, "tables": [
+   {"header_rows": 2, "rows": [
+     [["名称"], ["零件制造误差"], ["浮动太阳轮所需浮动量"], ["浮动内齿轮所需浮动量"], ["浮动行星架所需浮动量"]],
+     [["零件", "制造误", "差对浮", "动量的", "要求"], ["行星架上", "行星轮轴孔", "中心的径向", "(中心距)误", "差f", "a"], ["2 sinδ", "E = f", "Ta 3 acosδ′"], ["2 sinβ", "E = f", "Na 3 acosβ′"], ["E ≈0", "Xa"]],
+     [[], ["行星架", "上行星轮", "轴孔中心", "的切向误", "差e", "t"], ["2", "E = e(cosα +cosα )", "Tt 3 t w n"], ["2", "E = e(cosα +cosα )", "Nt 3 t w n"], ["α -α", "cos w n", "2", "E =e", "Xt t α -α α -α", "sin( 30°+ w n) +cos w n", "2 2"]],
+     [[], ["太阳轮", "偏 心 误", "差e", "A"], ["E =e", "TA A"], ["E =e", "NA A"], ["e", "E = A", "XA", "sin2δ", "(cosα +cosα )2", "w n cos2δ′"]],
+     [[], ["行星轮", "偏 心 误", "差e", "C"], ["4", "E = e (cosα +cosα )", "TC 3 C w n"], ["4", "E = e (cosα +cosα )", "NC 3 C w n"], ["e", "E = C", "XC", "sin2δ", "(cosα +cosα )2+", "w n cos2δ′"]],
+     [[], ["内齿轮", "偏 心 误", "差e", "B"], ["E =e", "TB B"], ["E =e", "NB B"], ["e", "E = B", "XB", "sin2β", "(cosα +cosα )2+", "w n cos2β′"]],
+     [[], ["行星架", "偏 心 误", "差e", "X"], ["E =", "TX", "sin2δ", "e (cosα +cosα )2+", "X w n cos2δ′"], ["E =", "NX", "sin2β", "e (cosα +cosα )2+", "X w n cos2β′"], ["E =e", "XX X"]]],
+    "normalized": {"columns": ["名称 / 零件 制造误 差对浮 动量的 要求", "零件制造误差 / 行星架上 行星轮轴孔 中心的径向 (中心距)误 差f a", "浮动太阳轮所需浮动量 / 2 sinδ E = f Ta 3 acosδ′", "浮动内齿轮所需浮动量 / 2 sinβ E = f Na 3 acosβ′", "浮动行星架所需浮动量 / E ≈0 Xa"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 2, "cells": [[], ["行星架", "上行星轮", "轴孔中心", "的切向误", "差e", "t"], ["2", "E = e(cosα +cosα )", "Tt 3 t w n"], ["2", "E = e(cosα +cosα )", "Nt 3 t w n"], ["α -α", "cos w n", "2", "E =e", "Xt t α -α α -α", "sin( 30°+ w n) +cos w n", "2 2"]]},
+      {"row": 3, "cells": [[], ["太阳轮", "偏 心 误", "差e", "A"], ["E =e", "TA A"], ["E =e", "NA A"], ["e", "E = A", "XA", "sin2δ", "(cosα +cosα )2", "w n cos2δ′"]]},
+      {"row": 4, "cells": [[], ["行星轮", "偏 心 误", "差e", "C"], ["4", "E = e (cosα +cosα )", "TC 3 C w n"], ["4", "E = e (cosα +cosα )", "NC 3 C w n"], ["e", "E = C", "XC", "sin2δ", "(cosα +cosα )2+", "w n cos2δ′"]]},
+      {"row": 5, "cells": [[], ["内齿轮", "偏 心 误", "差e", "B"], ["E =e", "TB B"], ["E =e", "NB B"], ["e", "E = B", "XB", "sin2β", "(cosα +cosα )2+", "w n cos2β′"]]},
+      {"row": 6, "cells": [[], ["行星架", "偏 心 误", "差e", "X"], ["E =", "TX", "sin2δ", "e (cosα +cosα )2+", "X w n cos2δ′"], ["E =", "NX", "sin2β", "e (cosα +cosα )2+", "X w n cos2β′"], ["E =e", "XX X"]]}]}}]},
+  {"page": 1441, "tables": [
+   {"header_rows": 1, "rows": [
+     [["名称"], ["零件制造误差"], ["浮动太阳轮所需浮动量"], ["浮动内齿轮所需浮动量"], ["浮动行星架所需浮动量"]],
+     [["合理", "装配对", "浮动量", "的要求"], ["平方和", "浮动量"], ["16", "E2=e2+e2+ e2(cosα +cosα )2+", "T A B 9 C w n", "sin2δ", "e2 X[(cosα w+cosα n)2+ cos2δ′] +", "4", "e2(cosα +cosα )2+", "9 t w n", "4 sin2δ", "f2", "9 acos2δ′"], ["16", "E2=e2+e2+ e2(cosα +cosα )2+", "N A B 9 C w n", "sin2β", "e2 X[(cosα w+cosα n)2+ cos2β′] +", "4", "e2(cosα +cosα )2+", "9 t w n", "4 sin2δ", "f2", "9 acos2δ′"], ["16", "e2+ e2(cosα +cosα )2", "A 9 C w n", "E2= +", "X sin2δ", "(cosα +cosα )2+", "w n cos2δ′", "e2", "B e2+", "sin2β X", "(cosα +cosα )2+", "w n cos2β′", "1", "cos2 (α -α)", "2 w n", "e2", "t α -α α -α 2", "[ sin( 30°+w n) +cos w n]", "2 2"]]],
+    "normalized": {"columns": ["名称", "零件制造误差", "浮动太阳轮所需浮动量", "浮动内齿轮所需浮动量", "浮动行星架所需浮动量"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [["合理", "装配对", "浮动量", "的要求"], ["平方和", "浮动量"], ["16", "E2=e2+e2+ e2(cosα +cosα )2+", "T A B 9 C w n", "sin2δ", "e2 X[(cosα w+cosα n)2+ cos2δ′] +", "4", "e2(cosα +cosα )2+", "9 t w n", "4 sin2δ", "f2", "9 acos2δ′"], ["16", "E2=e2+e2+ e2(cosα +cosα )2+", "N A B 9 C w n", "sin2β", "e2 X[(cosα w+cosα n)2+ cos2β′] +", "4", "e2(cosα +cosα )2+", "9 t w n", "4 sin2δ", "f2", "9 acos2δ′"], ["16", "e2+ e2(cosα +cosα )2", "A 9 C w n", "E2= +", "X sin2δ", "(cosα +cosα )2+", "w n cos2δ′", "e2", "B e2+", "sin2β X", "(cosα +cosα )2+", "w n cos2β′", "1", "cos2 (α -α)", "2 w n", "e2", "t α -α α -α 2", "[ sin( 30°+w n) +cos w n]", "2 2"]]}]}}]}]
+}

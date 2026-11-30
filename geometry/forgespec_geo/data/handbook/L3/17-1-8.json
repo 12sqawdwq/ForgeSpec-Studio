@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-1-8「铸件交接处尺寸」的原样数据（第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-1-8 \"铸件交接处尺寸\" as printed (第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 128 页表 17-1-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 128, table 17-1-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-1-8",
+ "layer": "L3",
+ "tier": "raw",
+ "title": "铸件交接处尺寸",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   128
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第1章  减速器设计一般资料及设计举例",
+  "section": "1.4 减速器的结构尺寸"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 128, "text": ["铸件交接处尺寸", "10~15", "15~20", "20~25", "25~30", "30~35", "壁厚δ", "3", "4", "5", "6", "7", "X", "15", "20", "25", "30", "35", "Y", "5", "5", "5", "8", "≥8", "R", "注:表中所列过渡处的尺寸适用于h≈(2~3)δ。当h>3δ 时,应加大表中数值;当h<2δ 时,过渡处的尺寸由设计者自行", "考虑。", "mm"]}]
+}

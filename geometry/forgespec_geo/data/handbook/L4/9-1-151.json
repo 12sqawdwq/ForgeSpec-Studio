@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-151「7.3.1 棘轮齿的强度计算」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-151 \"7.3.1 棘轮齿的强度计算\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1514 页表 9-1-151，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1514, table 9-1-151, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-151",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "7.3.1 棘轮齿的强度计算",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1514
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "7.3 棘轮逆止器"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1514, "tables": [
+   {"header_rows": 2, "rows": [
+     [["机械类型"], ["齿条式顶重机"], ["蜗轮蜗杆滑车"], ["棘轮停止器"], ["带棘轮的制动器"]],
+     [["齿数z"], ["6~8"], ["6~8"], ["12~20"], ["16~25"]]],
+    "normalized": {"columns": ["机械类型 / 齿数z", "齿条式顶重机 / 6~8", "蜗轮蜗杆滑车 / 6~8", "棘轮停止器 / 12~20", "带棘轮的制动器 / 16~25"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-74「最少齿数zmin」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-74 \"最少齿数zmin\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1283 页表 15-3-74，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1283, table 15-3-74, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-74",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "最少齿数zmin",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1283
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "9.6 小型化设计及实例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1283, "tables": [
+   {"header_rows": 5, "rows": [
+     [["传动类别"], [], ["换向-小变速"], [], [], [], ["中减速"], [], ["高减速"], ["超高减速"]],
+     [[], [], [], [], [], [], ["减速"], ["大减速"], [], []],
+     [["齿数比u"], [], ["1~1.1"], [">1.1~1.2"], [">1.2~1.4"], [">1.4~1.5"], [">1.5~4"], [">4~6"], [">6~10"], [">10~13"]],
+     [["z", "min"], ["零传动"], ["17"], ["16"], ["15"], ["14"], ["13~9"], ["8~6"], ["6~5"], ["—"]],
+     [[], ["正传动"], ["12"], ["11"], [], [], ["10~8"], ["7~6"], ["5"], ["4~3"]]],
+    "normalized": {"columns": ["传动类别 / 齿数比u / z min", "传动类别 / 齿数比u / 零传动 / 正传动", "换向-小变速 / 1~1.1 / 17 / 12", "换向-小变速 / >1.1~1.2 / 16 / 11", "换向-小变速 / >1.2~1.4 / 15", "换向-小变速 / >1.4~1.5 / 14", "中减速 / 减速 / >1.5~4 / 13~9 / 10~8", "中减速 / 大减速 / >4~6 / 8~6 / 7~6", "高减速 / 大减速 / >6~10 / 6~5 / 5", "超高减速 / 大减速 / >10~13 / — / 4~3"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

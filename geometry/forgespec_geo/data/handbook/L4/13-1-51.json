@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 13-1-51「滚珠丝杠尺寸参数与特性关系」的原样数据（第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 13-1-51 \"滚珠丝杠尺寸参数与特性关系\" as printed (第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 782 页表 13-1-51，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 782, table 13-1-51, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "13-1-51",
+ "layer": "L4",
+ "tier": "raw",
+ "title": "滚珠丝杠尺寸参数与特性关系",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   782
+  ],
+  "part": "第13篇  螺旋传动、摩擦轮传动",
+  "chapter": "第1章  螺旋传动",
+  "section": ") =0.98μm"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 782, "tables": [
+   {"header_rows": 4, "rows": [
+     [["主要尺寸参数"], [], ["刚 度"], ["位移精度"], ["惯 量"], ["驱动转矩"], ["寿 命"]],
+     [["丝杠直径"], ["增大", "减小"], ["增大", "减小"], ["—", "—"], ["增 大", "减 小"], ["增大", "减小"], ["—", "—"]],
+     [["导程"], ["增大", "减小"], ["增大", "减小"], ["降低", "增高"], ["减小(转速降低)", "增大(转速增高)"], ["增大", "减小"], ["增高", "降低"]],
+     [["预紧力"], ["增大", "减小"], ["增大", "减小"], ["增高", "降低"], ["—", "—"], ["增大", "减小"], ["降低", "增高"]]],
+    "normalized": {"columns": ["主要尺寸参数 / 丝杠直径 / 导程 / 预紧力", "主要尺寸参数 / 增大 减小", "刚 度 / 增大 减小", "位移精度 / — — / 降低 增高 / 增高 降低", "惯 量 / 增 大 减 小 / 减小(转速降低) 增大(转速增高) / — —", "驱动转矩 / 增大 减小", "寿 命 / — — / 增高 降低 / 降低 增高"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}
