@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-2-3「振动频谱表示法」的原样数据（第19篇  机械振动的控制及利用 / 第2章  机械振动的基础资料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-2-3 \"振动频谱表示法\" as printed (第19篇  机械振动的控制及利用 / 第2章  机械振动的基础资料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 886 页表 19-2-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 886, table 19-2-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-2-3",
+ "layer": "other",
+ "tier": "raw",
+ "title": "振动频谱表示法",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   886
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第2章  机械振动的基础资料",
+  "section": "1.3 振动频谱表示法"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 886, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项 目"], ["周 期 性 振 动"], ["非 周 期 性 振 动"]],
+     [["振动时间函数", "f(t)的傅里叶变换"], ["∞", "f(t) = a +∑(a cosnω t +b sinnω t)", "0 n 0 n 0", "n=1", "∞", "= c +∑c cos(nω t +φ )", "0 n 0 n", "n=1", "∞", "= ∑D neinω0t", "n=-∞"], ["1 ∫∞", "f(t) = F(ω)eiωtdω", "2π -∞", "∫∞", "= F(f)ei2πftdf", "-∞"]],
+     [["振动的频谱表", "达式"], ["傅里叶系数:(ω 0=2 Tπ =2πf 0) ,T—振动周期", "1 ∫T", "a =c = f(t)dt", "0 0 T 0", "2 ∫T", "a = f(t)cosnω tdt", "n T 0 0", "2 ∫T", "b = f(t)sinnω tdt", "n T 0 0", "幅值谱:c (ω)= a2+b2", "n n n", "相位谱:φ (ω)=arctan(-b /a )", "n n n", "T1 ∫T", "复谱:D n(ω 0)= 0f(t)e-inω0tdt", "T1 ∫T", "D n(f 0)= 0f(t)e-i2πnf0tdt"], ["∫∞", "F(ω)= f(t)e-iωtdt", "-∞", "∫∞", "F(f)= f(t)e-i2πftdt", "-∞"]],
+     [["图例"], [], []]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["项 目"], ["周 期 性 振 动"], ["非 周 期 性 振 动"]]},
+      {"row": 1, "cells": [["振动时间函数", "f(t)的傅里叶变换"], ["∞", "f(t) = a +∑(a cosnω t +b sinnω t)", "0 n 0 n 0", "n=1", "∞", "= c +∑c cos(nω t +φ )", "0 n 0 n", "n=1", "∞", "= ∑D neinω0t", "n=-∞"], ["1 ∫∞", "f(t) = F(ω)eiωtdω", "2π -∞", "∫∞", "= F(f)ei2πftdf", "-∞"]]},
+      {"row": 2, "cells": [["振动的频谱表", "达式"], ["傅里叶系数:(ω 0=2 Tπ =2πf 0) ,T—振动周期", "1 ∫T", "a =c = f(t)dt", "0 0 T 0", "2 ∫T", "a = f(t)cosnω tdt", "n T 0 0", "2 ∫T", "b = f(t)sinnω tdt", "n T 0 0", "幅值谱:c (ω)= a2+b2", "n n n", "相位谱:φ (ω)=arctan(-b /a )", "n n n", "T1 ∫T", "复谱:D n(ω 0)= 0f(t)e-inω0tdt", "T1 ∫T", "D n(f 0)= 0f(t)e-i2πnf0tdt"], ["∫∞", "F(ω)= f(t)e-iωtdt", "-∞", "∫∞", "F(f)= f(t)e-i2πftdt", "-∞"]]},
+      {"row": 3, "cells": [["图例"], [], []]}]}}]}]
+}

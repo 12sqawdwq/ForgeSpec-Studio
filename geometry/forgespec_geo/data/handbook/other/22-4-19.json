@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-19「2.1.2 泵控机液伺服系统」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-19 \"2.1.2 泵控机液伺服系统\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 955 页表 22-4-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 955, table 22-4-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-19",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.1.2 泵控机液伺服系统",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   955
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": "2.1 机液伺服系统的类型及应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 955, "text": ["原 理 图", "说    明", "系统由泵控马达(1、2、3、9)、阀控机液伺服机构(6、7、", "8、11)和负载-位移信号发生器(4、5、10)组成", "恒功率调节过程如下:负载压力p1经螺旋阻尼管10", "滤波后作用于发讯缸4的活塞上。稳态时,发讯缸活塞", "杆对楔块5作用力的Y轴分量与调节套内刚度为K2的", "弹簧力相平衡,滑阀油口关闭,变量缸活塞不动,变量泵", "处于某偏角,马达处于相应的转速下。p1增大时,楔块", "上移、阀芯向上、变量缸活塞下移、泵偏角减小、马达速度", "自动调低,从而实现了恒功率控制;由于连杆的反馈作", "用,活塞下降时,滑阀开口回零,变量活塞和偏角处于新", "的平衡位置。p1减少时,马达速度自动调高至新的平衡", "1—变量泵;2—液压马达;3—单向阀;4—发讯缸;5—楔块;", "状态,保持恒功率", "6—滑阀;7—连杆;8—变量缸;9—链轮;10—螺旋阻尼管;", "11—回油阻尼管"]}]
+}

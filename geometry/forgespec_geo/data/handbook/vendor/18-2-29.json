@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-29「外 形 尺 寸」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-29 \"外 形 尺 寸\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 787–788 页表 18-2-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 787–788, table 18-2-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-29",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "外 形 尺 寸",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   787,
+   788
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "3.4 E2系列接近开关"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 787, "text": ["E2E2-X8MD□/E2E2-X5MC□型", "E2E2-X3D□/E2E2-X2C□型", "E2E2-X5MY□", "E2E2-X2Y□", "E2E2-X14MD□/E2E2-X10MC□型", "E2E2-X5Y□型", "E2E2-X10MY□型", "E2E2-X7D□/E2E2-X5C□型", "E2E2-X10D□/E2E2-X10C□型", "E2E2-X20MD□/E2E2-X18MC□型", "E2E2-X10Y□型", "E2E2-X18MY□型"]},
+  {"page": 788, "text": ["安装孔加工尺寸", "M12", "M18", "M30", "接近开关外径", "+0.5", "+0.5", "+0.5", "F尺寸/mm", "φ12.5", "φ18.5", "φ30.5", "0", "0", "0", "备注:(1)各机种都附有2个锁紧螺母及一个", "齿状垫片", "(2)缆线部及铣切部有激光记号的型式", "3.5 超声波接近开关", "超声波接近开关属非接探测,可在6cm~10m范围精确测量至毫米级。工作环境不受灰尘影响,可用于液面", "定位、限位和堆垛探测控制。", "欧姆龙E4C超声波传感器", "\u001a\u0018", "ڔᓤ   ߛ", "\u0015\u0017", "\u0019\u0018", "\u0014\u0013", "φ", "\u0014\u0014", "ፒመာ ) *", "\u0017\u001a", "φ", "\u0014\u001b\u0011\u0018", "\u0014", "\u001b", "φ", "φ", "*", "\u0017", "h", "M\u0014\u001b   1", "∗E4C-TS50R、E4C-LS35", "PVC绝缘圆形导线φ6、3芯(导体断面积:0.3mm2、绝缘直径:φ1.18mm)标准2m", "E4C-TS50S", "PVC绝缘圆形导线φ6、2芯(导体断面积:0.3mm2、绝缘直径:φ1.18mm)标准2m"]}]
+}

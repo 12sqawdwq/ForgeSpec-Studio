@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-79「2.1.8 DYBL和DYBQ型比例节流阀」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-79 \"2.1.8 DYBL和DYBQ型比例节流阀\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1170 页表 22-6-79，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1170, table 22-6-79, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-79",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.1.8 DYBL和DYBQ型比例节流阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1170
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.1 国内比例阀主要产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1170, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["公称通", "径/mm"], ["额定", "流量", "/L·min-1"], [], [], ["压力", "等级", "/MPa"], ["最低工", "作压差", "/MPa"], ["线性", "度/%"], ["滞环", "/%"], ["重复", "精度", "/%"], ["频宽", "/Hz"], ["质量", "/kg"], ["生产厂"]],
+     [["DYBQ-※16"], ["16"], ["63 30 15"], [], [], [], ["1.0"], [], [], [], ["10"], ["6.6"], []],
+     [[], [], [], [], [], ["H:31.5"], [], [], [], [], [], [], ["宁波"]],
+     [["DYBQ-※25", "DYBQ-※32", "DYBL-※16"], ["25", "32", "16"], ["200/100", "400/150", "150/70"], [], [], ["G:25", "F:20", "E:16"], ["1.2", "1.0"], ["4"], ["3"], ["1"], ["8"], ["12.5", "20.3", "6"], ["电液比", "例阀厂、", "上海液", "压件二"]],
+     [[], [], [], [], [], ["D:10"], [], [], [], [], [], [], ["厂"]],
+     [["DYBL-※32"], ["32"], ["200/100"], [], [], [], ["1.2"], [], [], [], [], ["7.5"], []]],
+    "normalized": {"columns": ["型 号", "公称通 径/mm", "额定 流量 /L·min-1", "", "", "压力 等级 /MPa", "最低工 作压差 /MPa", "线性 度/%", "滞环 /%", "重复 精度 /%", "频宽 /Hz", "质量 /kg", "生产厂"],
+     "rows": [
+      ["DYBQ-※16", "16", "63 30 15", null, null, null, "1.0", null, null, null, "10", "6.6", null],
+      [null, null, null, null, null, "H:31.5", null, null, null, null, null, null, "宁波"],
+      [null, null, null, null, null, "D:10", null, null, null, null, null, null, "厂"],
+      ["DYBL-※32", "32", "200/100", null, null, null, "1.2", null, null, null, null, "7.5", null]],
+     "unaligned": [
+      {"row": 3, "cells": [["DYBQ-※25", "DYBQ-※32", "DYBL-※16"], ["25", "32", "16"], ["200/100", "400/150", "150/70"], [], [], ["G:25", "F:20", "E:16"], ["1.2", "1.0"], ["4"], ["3"], ["1"], ["8"], ["12.5", "20.3", "6"], ["电液比", "例阀厂、", "上海液", "压件二"]]}]}}]}]
+}

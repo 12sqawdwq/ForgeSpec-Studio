@@ -1,0 +1,63 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-76「检验项目新旧标准对比」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-76 \"检验项目新旧标准对比\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1076 页表 15-1-76，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1076, table 15-1-76, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-76",
+ "layer": "other",
+ "tier": "raw",
+ "title": "检验项目新旧标准对比",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1076
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "6.11 ISO/DIS1328-1:2011"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1076, "tables": [
+   {"header_rows": 15, "rows": [
+     [["新标准"], [], ["旧标准"], []],
+     [["符号"], ["检验项目"], ["符号"], ["检验项目"]],
+     [["F", "p"], ["Cumulativepitchdeviation(indexdeviation),total"], ["F", "p"], ["Totalcumulativepitchdeviation"]],
+     [["f", "p"], ["Singlepitchdeviation"], ["f", "pt"], ["Singlepitchdeviation"]],
+     [["F", "α"], ["Profiledeviation,total"], ["F", "α"], ["Totalprofiledeviation"]],
+     [["f", "fα"], ["Profileformdeviation"], ["f", "fα"], ["Profileformdeviation"]],
+     [["f", "Hα"], ["Profileslopedeviation"], ["f", "Hα"], ["Profileslopedeviation"]],
+     [["F", "β"], ["Helixdeviation,total"], ["F", "β"], ["Totalhelixdeviation"]],
+     [["f", "fβ"], ["Helixformdeviation"], ["f", "fβ"], ["Helixformdeviation"]],
+     [["f", "Hβ"], ["Helixslopedeviation"], ["f", "Hβ"], ["Helixslopedeviation"]],
+     [["F", "r"], ["Runout"], ["F", "r"], ["Runont(原1328-2部分内容)"]],
+     [["F", "pk"], ["Sectorpitchdeviation"], ["F", "pk"], ["Cumulativepitchdeviation"]],
+     [["f", "u"], ["Adjacentpitchdifference"], ["/"], ["无对应项"]],
+     [["Composite:", "F", "is", "f", "is", "c", "p"], ["Singleflankcompositedeviation,total", "Singleflankcompositedeviation,tooth-to-tooth", "Contactpattern(seeISO/TR10064-4)"], ["F′", "i", "f′", "i", "c", "p"], ["Totaltangentialcompositedeviation", "tooth-to-toothtangentialcompositedeviation", "Contactpattern(seeISO/TR10064-4)"]],
+     [["Size:", "s"], ["Tooththickness"], ["Size:", "s"], ["Tooththickness"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["新标准"], [], ["旧标准"], []]},
+      {"row": 1, "cells": [["符号"], ["检验项目"], ["符号"], ["检验项目"]]},
+      {"row": 2, "cells": [["F", "p"], ["Cumulativepitchdeviation(indexdeviation),total"], ["F", "p"], ["Totalcumulativepitchdeviation"]]},
+      {"row": 3, "cells": [["f", "p"], ["Singlepitchdeviation"], ["f", "pt"], ["Singlepitchdeviation"]]},
+      {"row": 4, "cells": [["F", "α"], ["Profiledeviation,total"], ["F", "α"], ["Totalprofiledeviation"]]},
+      {"row": 5, "cells": [["f", "fα"], ["Profileformdeviation"], ["f", "fα"], ["Profileformdeviation"]]},
+      {"row": 6, "cells": [["f", "Hα"], ["Profileslopedeviation"], ["f", "Hα"], ["Profileslopedeviation"]]},
+      {"row": 7, "cells": [["F", "β"], ["Helixdeviation,total"], ["F", "β"], ["Totalhelixdeviation"]]},
+      {"row": 8, "cells": [["f", "fβ"], ["Helixformdeviation"], ["f", "fβ"], ["Helixformdeviation"]]},
+      {"row": 9, "cells": [["f", "Hβ"], ["Helixslopedeviation"], ["f", "Hβ"], ["Helixslopedeviation"]]},
+      {"row": 10, "cells": [["F", "r"], ["Runout"], ["F", "r"], ["Runont(原1328-2部分内容)"]]},
+      {"row": 11, "cells": [["F", "pk"], ["Sectorpitchdeviation"], ["F", "pk"], ["Cumulativepitchdeviation"]]},
+      {"row": 12, "cells": [["f", "u"], ["Adjacentpitchdifference"], ["/"], ["无对应项"]]},
+      {"row": 13, "cells": [["Composite:", "F", "is", "f", "is", "c", "p"], ["Singleflankcompositedeviation,total", "Singleflankcompositedeviation,tooth-to-tooth", "Contactpattern(seeISO/TR10064-4)"], ["F′", "i", "f′", "i", "c", "p"], ["Totaltangentialcompositedeviation", "tooth-to-toothtangentialcompositedeviation", "Contactpattern(seeISO/TR10064-4)"]]},
+      {"row": 14, "cells": [["Size:", "s"], ["Tooththickness"], ["Size:", "s"], ["Tooththickness"]]}]}}]}]
+}

@@ -1,0 +1,53 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-41「RHZ型微型稀油润滑装置外形结构及尺寸(建议配置JQ型节流分配器)」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-41 \"RHZ型微型稀油润滑装置外形结构及尺寸(建议配置JQ型节流分配器)\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 71 页表 11-1-41，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 71, table 11-1-41, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-41",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "RHZ型微型稀油润滑装置外形结构及尺寸(建议配置JQ型节流分配器)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   71
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "4.2 稀油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 71, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型 号"], ["工作压力", "/MPa"], ["流量", "/mL·min-1"], ["油箱容积", "/L"], ["电动机特性"], [], [], [], ["质量/kg"]],
+     [[], [], [], [], ["型号"], ["功率/W"], ["电压/V"], ["转速/r·min-1"], []],
+     [["RHZ-350-3"], ["0.6", "1.6", "2.5"], ["350"], ["3"], ["YS-5624"], ["90"], ["380"], ["1400"], ["8"]],
+     [["RHZ-350-3A"], [], [], [], [], [], [], [], ["6"]],
+     [["RHZ-350-6"], [], [], ["6"], [], [], [], [], ["12"]],
+     [["RHZ-350-15"], [], [], ["15"], [], [], [], [], ["16"]],
+     [["RHZ-500-6"], [], ["500"], ["6"], [], [], [], [], ["12"]],
+     [["RHZ-500-15"], [], [], ["15"], [], [], [], [], ["16"]],
+     [["RHZ-1000-6"], [], ["1000"], ["6"], ["YS-5634"], ["120"], [], [], ["12"]],
+     [["RHZ-1000-15"], [], [], ["15"], [], [], [], [], ["16"]]],
+    "normalized": {"columns": ["型 号", "工作压力 /MPa", "流量 /mL·min-1", "油箱容积 /L", "电动机特性 / 型号", "电动机特性 / 功率/W", "电动机特性 / 电压/V", "电动机特性 / 转速/r·min-1", "质量/kg"],
+     "rows": [
+      ["RHZ-350-3", "0.6", "350", "3", "YS-5624", "90", "380", "1400", "8"],
+      ["RHZ-350-3", "1.6", "350", "3", "YS-5624", "90", "380", "1400", "8"],
+      ["RHZ-350-3", "2.5", "350", "3", "YS-5624", "90", "380", "1400", "8"],
+      ["RHZ-350-3A", null, null, null, null, null, null, null, "6"],
+      ["RHZ-350-6", null, null, "6", null, null, null, null, "12"],
+      ["RHZ-350-15", null, null, "15", null, null, null, null, "16"],
+      ["RHZ-500-6", null, "500", "6", null, null, null, null, "12"],
+      ["RHZ-500-15", null, null, "15", null, null, null, null, "16"],
+      ["RHZ-1000-6", null, "1000", "6", "YS-5634", "120", null, null, "12"],
+      ["RHZ-1000-15", null, null, "15", null, null, null, null, "16"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,51 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-48「TWYDC-02位移传感器」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-48 \"TWYDC-02位移传感器\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 810 页表 18-2-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 810, table 18-2-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-48",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "TWYDC-02位移传感器",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   810
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "5.3 传感器产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 810, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["10L"], ["5D"], ["75L"], ["35D"], ["..."], ["150L"], [], ["75D"], ["300L"], ["150D"], ["500L"], ["250D"], ["900L"], ["450D"]],
+     [["线性行程/mm"], ["10"], ["±5"], ["75"], ["±35"], ["..."], ["150"], [], ["±75"], ["300"], ["±150"], ["500"], ["±250"], ["900"], ["±450"]],
+     [["总长(A)/mm"], ["100"], [], ["148"], [], ["..."], ["223"], [], [], ["375"], [], ["579"], [], ["985±2"], []],
+     [["机械行程(B)/mm"], ["15"], [], ["83"], [], ["..."], ["160"], [], [], ["312"], [], ["579"], [], ["922±2"], []],
+     [["综合精度/%FS"], [], [], ["0.05,0.1,0.2"], [], [], [], ["工作温度/°C"], [], [], [], ["-30~100"], [], [], []],
+     [["重复性/mm"], [], [], ["0.01"], [], [], [], ["振动/Hz"], [], [], [], ["5~2000"], [], [], []],
+     [["输出信号"], [], [], ["4~20mA,0~5V,", "0~10V,0~±5V"], [], [], [], ["冲击/g"], [], [], [], ["50"], [], [], []],
+     [[], [], [], [], [], [], [], ["位移速度/m·s-1"], [], [], [], ["≤10"], [], [], []],
+     [["电源电压/V"], [], [], ["DC9,12,15,24"], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型 号", "10L", "5D", "75L", "35D", "...", "150L", "", "75D", "300L", "150D", "500L", "250D", "900L", "450D"],
+     "rows": [
+      ["线性行程/mm", "10", "±5", "75", "±35", "...", "150", null, "±75", "300", "±150", "500", "±250", "900", "±450"],
+      ["总长(A)/mm", "100", null, "148", null, "...", "223", null, null, "375", null, "579", null, "985±2", null],
+      ["机械行程(B)/mm", "15", null, "83", null, "...", "160", null, null, "312", null, "579", null, "922±2", null],
+      ["综合精度/%FS", null, null, "0.05,0.1,0.2", null, null, null, "工作温度/°C", null, null, null, "-30~100", null, null, null],
+      ["重复性/mm", null, null, "0.01", null, null, null, "振动/Hz", null, null, null, "5~2000", null, null, null],
+      ["输出信号", null, null, "4~20mA,0~5V,", null, null, null, "冲击/g", null, null, null, "50", null, null, null],
+      ["输出信号", null, null, "0~10V,0~±5V", null, null, null, "冲击/g", null, null, null, "50", null, null, null],
+      [null, null, null, null, null, null, null, "位移速度/m·s-1", null, null, null, "≤10", null, null, null],
+      ["电源电压/V", null, null, "DC9,12,15,24", null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

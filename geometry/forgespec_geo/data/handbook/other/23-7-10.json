@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-7-10「真空减压阀工作原理」的原样数据（第23篇  气压传动 / 第7章  真空元件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-7-10 \"真空减压阀工作原理\" as printed (第23篇  气压传动 / 第7章  真空元件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1650 页表 23-7-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1650, table 23-7-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-7-10",
+ "layer": "other",
+ "tier": "raw",
+ "title": "真空减压阀工作原理",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1650
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第7章  真空元件",
+  "section": "4.1 真空减压阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1650, "text": ["结构图、图形符号", "工 作 原 理", "真空减压阀是用来调节真空度的压力调节阀", "真空减压阀的工作原理见左图,真空口接真空泵,输出", "口接负载用的真空罐。当真空泵工作后,真空口压力降", "低。顺时针旋转手轮,设定弹簧被拉伸,膜片上移,带动", "给气阀芯抬起,则给气口打开,输出口与真空口接通。输", "出真空压力通过反馈孔作用于膜片下腔。当膜片处于力", "平衡时,输出真空压力便达到一定值,且吸入一定流量。", "当输出真空压力上升时,膜片上移。阀的开度加大,则吸", "入流量增大。当输出压力接近大气压力时,吸入流量达", "最大值。反之,当吸入流量逐渐减小至零时,输出口真空", "压力逐渐下降,直至膜片下移,给气口被关闭,真空压力", "达最低值。手轮全松,复位弹簧推动给气阀,封住给气", "1—膜片;2—给气阀;3—手轮;4—设定弹簧;", "口,则输出口与大气相通", "5—复位弹簧;6—反馈孔;7—给气口"]}]
+}

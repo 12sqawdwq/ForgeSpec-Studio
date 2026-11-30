@@ -6,6 +6,8 @@ The tables below preserve the first editorial snapshot. For current counts use [
 
 The normalizer now retains every row of an all-text block in `unaligned` when its header boundary is unknown, instead of treating the entire block as column names. This intentionally increases review flags. Candidate normalized rows now total 49,052; no new model call was made. The remaining 2043 vendor/other candidates and prose/figure coverage remain unfinished.
 
+Second repair pass: caption detection now requires the 8.8 pt caption size (table numbers cited inside cells print at 7.8 pt) and rejects running-text references such as "表2-2-46给出了…". When the inventory page holds only a reference, the extractor searches the next six pages and then accepts a unique caption anywhere in the volume. All 6046 tables, including the vendor and other candidates under `vendor/` and `other/`, were re-extracted; 6041 succeeded and 5 are listed as `extraction_failed` in [issues.csv](issues.csv) because their caption is missing or ambiguous. Their previously saved files were removed because they came from wrong pages. [relocations.csv](relocations.csv) lists the 31 L1–L5 tables whose start page changed and the 30 whose row count changed. [unassigned.csv](unassigned.csv) marks 529 vendor/other candidates as `priority` (they cite a standard or look like standard data) for layer review.
+
 ## Scope
 
 This brief reviews a mechanical CAD standards preparation project organised across five layers:

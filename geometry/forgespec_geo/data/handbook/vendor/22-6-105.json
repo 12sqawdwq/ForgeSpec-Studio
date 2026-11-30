@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-105「2.2.10 BOSCH不带位移传感器比例方向阀」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-105 \"2.2.10 BOSCH不带位移传感器比例方向阀\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1194 页表 22-6-105，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1194, table 22-6-105, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-105",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.10 BOSCH不带位移传感器比例方向阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1194
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1194, "text": ["结", "构", "图", "NG6", "NG10", "型号", "7.5、18或35(Δp=0.8MPa)", "40、80、80∶45(Δp=0.8MPa)", "公称流量/L·min-1", "P,A,B口", "31.5", "最高工作压力/MPa", "T口", "25", "25(L口:0.2)", "符合DIN51524~535液压油,使用其他液压油时,先向厂家咨询", "工作介质", "20~100(推荐),最大范围10~800", "黏度范围/mm2·s-1", "-20~80", "油液温度/°C", "NAS1638-8或ISO4406-17/14,通过采用βx=75过滤器达到x=10", "介质清洁度", "技", "暂载率/%", "100", "术", "电磁铁电流/A", "最大2.5", "最大2.5", "性", "能", "线圈阻抗R20/Ω", "3.0", "5.8", "功率/W", "最大25", "最大50", "2M45-2.5A,2M2.5-RGC2,2CH./2.5A,25P", "配套放大器", "滞环/%", "≤4", "≤6", "分辨率/%", "≤3", "≤4", "响应时间/ms", "70", "100", "(100%指令信号)", "质量/kg", "2.6", "7.7", "特", "性", "曲", "线"]}]
+}

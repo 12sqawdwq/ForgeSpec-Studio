@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-143「WM阀安装底板尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-143 \"WM阀安装底板尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 561 页表 21-7-143，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 561, table 21-7-143, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-143",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WM阀安装底板尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   561
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.18 WM型行程(滚轮)换向阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 561, "text": ["安装底板尺寸", "G341/01", "G342/01", "G502/01", "注:1—阀安装面;2—安装连接板的切口轮廓;3—阀固定螺钉,M5×50,紧固转矩9N·m(必须单独订货)。", "4", "叠", "加", "阀", "叠加阀可以缩小安装空间,减少由配管、漏油和管道振动等引起的故障,能简便地改变回路、更换元件,维", "修很方便,是近年来使用较广泛的液压元件。应用示例见图21-7-58。", "4.1 叠加阀型谱(一)", "本节介绍榆次油研液压有限公司生产的系列叠加阀型谱,详见表21-7-144~表21-7-146。"]}]
+}

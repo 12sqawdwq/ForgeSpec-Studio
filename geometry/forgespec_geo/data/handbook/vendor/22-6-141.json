@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-141「2.2.32 力士乐(REXROTH)VT-VSPA2-1,1X系列电子放大器」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-141 \"2.2.32 力士乐(REXROTH)VT-VSPA2-1,1X系列电子放大器\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1238–1239 页表 22-6-141，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1238–1239, table 22-6-141, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-141",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.32 力士乐(REXROTH)VT-VSPA2-1,1X系列电子放大器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1238,
+   1239
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1238, "text": ["型", "号", "意", "义", "(1)可用于不带位移反馈的直控式比例方向阀的控制(4WRA,通径:6,10,2X系列以上)", "(2)4个可通过电位计调节的给定值输入口", "(3)4个给定值的LED-显示", "(4)带差动输入口,可切换成电流输入", "特", "(5)互锁输入口,带LED-显示", "(6)LED-显示“预备状态”", "点", "(7)阶跃发生器", "(8)斜坡发生器,带有一个或五个斜坡时间调节", "(9)两个电流脉宽调制输出端", "(10)电源部分带有错极保护", "24VDC(22~35VDC)", "斜坡时间(调节范围)t", "30ms~约1s或5s", "工作电压UB", "技", "Imax=2.5A;R20=2", "<2A", "电磁铁电流,电阻", "电流消耗I", "术", "<50V·A", "50(1±25%)mA", "功率消耗Ps", "起始电流I", "参", "3.15A", "对于NG6阀", "300(1±10%)Hz", "保险Is", "数", "脉冲频率f", "电流实际值IA,IB", "0~2500mA±50mA;R=1k", "对于NG10阀", "180(1±10%)Hz", "接", "线", "图"]},
+  {"page": 1239, "text": ["接", "线", "图", "特", "性", "曲", "线", "2.2.33 力士乐(REXROTH)VT5005~5008,1X系列电子放大器"]}]
+}

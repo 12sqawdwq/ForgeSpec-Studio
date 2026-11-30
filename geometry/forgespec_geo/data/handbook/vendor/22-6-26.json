@@ -1,0 +1,32 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-26「D661-D665特性曲线」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-26 \"D661-D665特性曲线\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1110–1112 页表 22-6-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1110–1112, table 22-6-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-26",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "D661-D665特性曲线",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1110,
+   1111,
+   1112
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "1.2 国外主要电液伺服阀产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1110, "text": ["典型特性曲线:额定供油压力(包含先导级)21MPa,油液黏度32mm2·s-1,油液温度40°C", "D661", "典型特性曲线:额定供油压力(包含先导级)21MPa,油液黏度32mm2·s-1,油液温度40°C", "D662"]},
+  {"page": 1111, "text": ["典型特性曲线:额定供油压力(包含先导级)21MPa,油液黏度32mm2·s-1,油液温度40°C", "D663", "典型特性曲线:额定供油压力(包含先导级)21MPa,油液黏度32mm2·s-1,油液温度40°C", "D664"]},
+  {"page": 1112, "text": ["典型特性曲线:额定供油压力(包含先导级)21MPa,油液黏度32mm2·s-1,油液温度40°C", "D665", "1.2.12 伺服射流管电反馈高响应二级伺服阀MOOGD661GC系列"]}]
+}

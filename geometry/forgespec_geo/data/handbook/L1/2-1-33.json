@@ -4,8 +4,8 @@
   "en": "Handbook table 2-1-33 \"轴承特征简化与规定画法\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 936 页表 2-1-33，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 936, table 2-1-33, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 936–939 页表 2-1-33，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 936–939, table 2-1-33, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "2-1-33",
  "layer": "L1",
@@ -15,7 +15,10 @@
  "source": {
   "volume": 1,
   "pages": [
-   936
+   936,
+   937,
+   938,
+   939
   ],
   "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
   "chapter": "第1章  机械制图",
@@ -49,5 +52,8 @@
       {"row": 6, "cells": [[], [], ["GB/T281—2013"], ["GB/T288—2013"]]},
       {"row": 7, "cells": [[], [], ["GB/T292—2007"], ["GB/T297—2015"]]},
       {"row": 8, "cells": [[], [], ["GB/T294—2015", "(三点接触)"], []]},
-      {"row": 9, "cells": [[], [], ["GB/T294—1994", "(四点接触)"], []]}]}}]}]
+      {"row": 9, "cells": [[], [], ["GB/T294—1994", "(四点接触)"], []]}]}}]},
+  {"page": 937, "text": ["规 定 画 法", "特征简化画法", "球 轴 承", "滚 子 轴 承", "GB/T296—2015", "球", "和", "滚", "子", "轴", "GB/T299—2008", "承", "GB/T5801—2006", "JB/T3588—2007      GB/T290—1998", "滚", "针", "轴", "GB/T5801—2006      GB/T5801—2006", "承", "GB/T6445—2007"]},
+  {"page": 938, "text": ["规 定 画 法", "特征简化画法", "JB/T3123—2007", "滚", "JB/T3123—2007", "针", "和", "球", "或", "滚", "子", "JB/T3122—2007", "组", "合", "GB/T16643—2015", "球 轴 承", "滚 子 轴 承", "GB/T301—1995", "推", "力", "轴", "承", "GB/T301—1995"]},
+  {"page": 939, "text": ["规 定 画 法", "特征简化画法", "球 轴 承", "滚 子 轴 承", "JB/T6362—2007", "推", "力", "GB/T301—1995", "轴", "承", "GB/T301—1995", "GB/T5859—2008", "滚", "投", "动", "影", "轴", "面", "在垂直于滚动轴承轴线上的投影面的视图上,无论滚动体的形状(球、柱、针等)及尺", "承", "的", "轴", "特", "寸如何,均可按本图的方法绘制", "线", "征", "垂", "画", "直", "法", "于", "应", "用", "实", "例"]}]
 }

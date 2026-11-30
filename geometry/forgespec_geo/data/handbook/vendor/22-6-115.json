@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-115「2.2.19 BOSCH单通道放大器(不带位移控制,带缓冲)」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-115 \"2.2.19 BOSCH单通道放大器(不带位移控制,带缓冲)\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1206 页表 22-6-115，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1206, table 22-6-115, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-115",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.19 BOSCH单通道放大器(不带位移控制,带缓冲)",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1206
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1206, "text": ["面", "板", "1M45-2.5A", "1M45-0.8A", "型号", "应用对象", "所有不带位移控制的比例阀", "不带位移控制的比例压力阀", "质量/kg", "0.2", "电磁铁可达 65ft(20m),18AWG", "电缆长度及截面尺寸", "连线可达 130ft(40m),14AWG", "技", "阀响应时间(100%信号变化)/ms", "50", "术", "阀滞环/%", "<4", "性", "缓冲时间/s", "0.05~5", "能", "零位[UIN≤0.3(0.5)VDC]", "调整", "增益UIN=10V缓冲时间", "输入输出短路保护", "特点", "PWM输出级,快速充放电,高响应", "原", "理", "图"]}]
+}

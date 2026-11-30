@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-149「工具钢钢号对照」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-149 \"工具钢钢号对照\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1369 页表 3-1-149，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1369, table 3-1-149, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-149",
+ "layer": "other",
+ "tier": "raw",
+ "title": "工具钢钢号对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1369
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "4.3 各国(地区)工具钢钢号对照"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1369, "text": ["T8Mn", "T10A", "T12A", "T13A", "中国", "T7A", "T8A", "T10", "T11", "T12", "T13", "GB", "T7", "T8", "T9", "序号", "10", "11", "12", "13", "1", "2", "3", "4", "5", "6", "7", "8", "9"]}]
+}

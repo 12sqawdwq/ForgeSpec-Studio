@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-7「LXZ1系列行程开关外形及安装尺寸」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-7 \"LXZ1系列行程开关外形及安装尺寸\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 762 页表 18-2-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 762, table 18-2-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-7",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "LXZ1系列行程开关外形及安装尺寸",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   762
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "2.3 LXZ1系列精密组合行程开关"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 762, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], [], ["LXZ1-02L"], ["LXZ1-03L"], ["LXZ1-04L"], ["LXZ1-05L"], ["LX1-06L"], ["LX1-08L"]],
+     [["外形及安装", "尺寸/mm"], ["A"], ["1"], ["2"], ["3"], ["4"], ["5"], ["6"]],
+     [[], ["L"], ["68"], ["80"], ["92"], ["104"], ["116"], ["140"]]],
+    "normalized": {"columns": ["型 号", "", "LXZ1-02L", "LXZ1-03L", "LXZ1-04L", "LXZ1-05L", "LX1-06L", "LX1-08L"],
+     "rows": [
+      ["外形及安装", "A", "1", "2", "3", "4", "5", "6"],
+      ["尺寸/mm", "A", "1", "2", "3", "4", "5", "6"],
+      [null, "L", "68", "80", "92", "104", "116", "140"]],
+     "unaligned": [
+      ]}}]}]
+}

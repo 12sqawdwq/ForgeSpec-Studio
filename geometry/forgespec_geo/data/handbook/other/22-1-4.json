@@ -1,0 +1,48 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-1-4「典型环节及传递函数」的原样数据（第22篇  液压控制 / 第1章  控制理论基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-1-4 \"典型环节及传递函数\" as printed (第22篇  液压控制 / 第1章  控制理论基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 838 页表 22-1-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 838, table 22-1-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-1-4",
+ "layer": "other",
+ "tier": "raw",
+ "title": "典型环节及传递函数",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   838
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第1章  控制理论基础",
+  "section": "2.5 机、电、液系统中的典型环节"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 838, "tables": [
+   {"header_rows": 1, "rows": [
+     [["名称及传递函数"], ["机 械 例"], ["液 压 例"], ["电 例"]],
+     [["比例环节", "G(s)=K"], ["1", "K=", "i"], ["1", "K=", "A"], ["1", "K=", "R"]],
+     [["积分环节", "K", "G(s)=", "s"], ["K=πD"], ["1", "K=", "A"], ["1", "K=", "C"]],
+     [["微分环节", "G(s)=Ks"], [], ["V", "K=", "β", "e"], ["K=K", "t"]],
+     [["惯性环节", "K", "G(s)=", "Ts+1"], ["1 m", "K= T=", "B B"], ["A B", "K= T=", "G G"], ["K=1 T=RC"]],
+     [["一阶微分环节", "G(s)=K(Ts+1)"], ["—"], ["V", "K=C T=", "ep β C", "e ep"], ["K=1 T=RC"]],
+     [["振荡环节", "K", "G(s)=", "s2 2ζ", "+ s+1", "ω2 ω"], ["1 G β", "K= ω= ζ =", "G m mG"], ["1 4β eA2", "K= ω=", "A Vm", "B V", "ζ =", "4A β m", "e"], ["1 RC", "K=1 ω= ζ =", "LC 2 LC"]],
+     [["延迟环节", "G(s)=Ke-τs"], ["L", "K=1 τ =", "v"], ["1 V", "K= τ =", "A Q"], []]],
+    "normalized": {"columns": ["名称及传递函数", "机 械 例", "液 压 例", "电 例"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [["比例环节", "G(s)=K"], ["1", "K=", "i"], ["1", "K=", "A"], ["1", "K=", "R"]]},
+      {"row": 2, "cells": [["积分环节", "K", "G(s)=", "s"], ["K=πD"], ["1", "K=", "A"], ["1", "K=", "C"]]},
+      {"row": 3, "cells": [["微分环节", "G(s)=Ks"], [], ["V", "K=", "β", "e"], ["K=K", "t"]]},
+      {"row": 4, "cells": [["惯性环节", "K", "G(s)=", "Ts+1"], ["1 m", "K= T=", "B B"], ["A B", "K= T=", "G G"], ["K=1 T=RC"]]},
+      {"row": 5, "cells": [["一阶微分环节", "G(s)=K(Ts+1)"], ["—"], ["V", "K=C T=", "ep β C", "e ep"], ["K=1 T=RC"]]},
+      {"row": 6, "cells": [["振荡环节", "K", "G(s)=", "s2 2ζ", "+ s+1", "ω2 ω"], ["1 G β", "K= ω= ζ =", "G m mG"], ["1 4β eA2", "K= ω=", "A Vm", "B V", "ζ =", "4A β m", "e"], ["1 RC", "K=1 ω= ζ =", "LC 2 LC"]]},
+      {"row": 7, "cells": [["延迟环节", "G(s)=Ke-τs"], ["L", "K=1 τ =", "v"], ["1 V", "K= τ =", "A Q"], []]}]}}]}]
+}

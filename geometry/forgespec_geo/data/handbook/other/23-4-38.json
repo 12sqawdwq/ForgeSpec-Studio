@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-38「2.4.5 标准气缸在螺纹滚压机供料上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-38 \"2.4.5 标准气缸在螺纹滚压机供料上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1442 页表 23-4-38，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1442, table 23-4-38, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-38",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.4.5 标准气缸在螺纹滚压机供料上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1442
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.4 气动产品在送料(包括储存、蓄料)等工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1442, "text": ["1—可调升降块;2—滚子传送机料架;", "3—工件(未加工);4—硬质支撑臂;", "5—气缸;6—固定的导向块;", "应用", "7—螺纹滚压工具;8—供料可移动部件", "原理", "滚压螺纹是一种很有效的无切削成形操作,整个加工过程通过自动化实现。图中显示了一个可行的方法,工件以很有", "序的方式从一供料系统传到机器的滚子传送机料架中,供料的可移动部件经过精巧设计,操作驱动一次,输送一个工件,", "当工件逐步地往下运动时,每一步都进行自定向,当工件到达支撑臂上的时候,已完全水平。通过螺纹机的螺纹方向进", "给,加工完毕的工件自动进入到成品收集箱中。这个装置的原理,也适合于带轴肩的或带头部的工件", "适用", "标准气缸;接近开关;双耳环;安装脚架;单向流量阀;安装附件;管接头", "组件", "2.4.6 带后耳轴的标准气缸在涂胶机供料上的应用"]}]
+}

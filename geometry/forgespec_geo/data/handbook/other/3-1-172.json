@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-172「镍基铸铁焊条型号近似对照」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-172 \"镍基铸铁焊条型号近似对照\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1386 页表 3-1-172，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1386, table 3-1-172, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-172",
+ "layer": "other",
+ "tier": "raw",
+ "title": "镍基铸铁焊条型号近似对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1386
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "4.7 各国(地区)钢铁焊接材料型号与牌号对照"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1386, "tables": [
+   {"header_rows": 5, "rows": [
+     [["序号"], ["中国", "GB"], ["德 国", "DIN"], ["法 国", "NF"], ["国际标准化组织", "ISO"], ["日 本", "JIS"], ["俄罗斯", "ГОСТ"], ["瑞 典", "ESAB"], ["美 国"], [], ["韩国", "KS"]],
+     [[], [], [], [], [], [], [], [], ["AWS"], ["UNS"], []],
+     [["1"], ["EZNi"], ["Ni(ENiG3)"], ["Ni(ENiG)"], ["Ni(ENi/G25)"], ["DFCNi"], ["ОЗЧ-3"], ["OKSelectrade92.26"], ["ENi-C1"], ["W82001"], ["DFCNi"]],
+     [["2"], ["EZNiFe"], ["NiFe", "(ENiFeG3)"], ["NiFe", "(ENiFeG)"], ["NiFe", "(ENiFe/G25)"], ["DFCNiFe"], ["ОЗЖН-1"], ["OKSelectrade92.58"], ["ENiFe-C1"], ["W82002"], ["DFCNiFe"]],
+     [["3"], ["EZNiCu"], ["NiCu", "(ENiCuG3)"], ["NiCu-2", "(ENiCu-2G)"], ["NiCu-2", "(ENiCu-2/G36)"], ["DFCNiCu"], ["МНЧ-2"], ["OKSelectrade92.86"], ["ENiCu-B"], ["W84002"], ["DFCNiCu"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["序号"], ["中国", "GB"], ["德 国", "DIN"], ["法 国", "NF"], ["国际标准化组织", "ISO"], ["日 本", "JIS"], ["俄罗斯", "ГОСТ"], ["瑞 典", "ESAB"], ["美 国"], [], ["韩国", "KS"]]},
+      {"row": 1, "cells": [[], [], [], [], [], [], [], [], ["AWS"], ["UNS"], []]},
+      {"row": 2, "cells": [["1"], ["EZNi"], ["Ni(ENiG3)"], ["Ni(ENiG)"], ["Ni(ENi/G25)"], ["DFCNi"], ["ОЗЧ-3"], ["OKSelectrade92.26"], ["ENi-C1"], ["W82001"], ["DFCNi"]]},
+      {"row": 3, "cells": [["2"], ["EZNiFe"], ["NiFe", "(ENiFeG3)"], ["NiFe", "(ENiFeG)"], ["NiFe", "(ENiFe/G25)"], ["DFCNiFe"], ["ОЗЖН-1"], ["OKSelectrade92.58"], ["ENiFe-C1"], ["W82002"], ["DFCNiFe"]]},
+      {"row": 4, "cells": [["3"], ["EZNiCu"], ["NiCu", "(ENiCuG3)"], ["NiCu-2", "(ENiCu-2G)"], ["NiCu-2", "(ENiCu-2/G36)"], ["DFCNiCu"], ["МНЧ-2"], ["OKSelectrade92.86"], ["ENiCu-B"], ["W84002"], ["DFCNiCu"]]}]}}]}]
+}

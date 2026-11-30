@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-73「非奇异矩阵、正交矩阵、伴随矩阵」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-73 \"非奇异矩阵、正交矩阵、伴随矩阵\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 120 页表 1-1-73，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 120, table 1-1-73, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-73",
+ "layer": "other",
+ "tier": "raw",
+ "title": "非奇异矩阵、正交矩阵、伴随矩阵",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   120
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "∫am1(t)dt ∫am2(t)dt ... ∫amn(t)dt"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 120, "tables": [
+   {"header_rows": 4, "rows": [
+     [["名称"], ["定 义"], ["性 质"]],
+     [["非奇异矩阵"], ["设方阵A=(a ) ,若|A|≠0,则A是非奇异矩阵(若|A|=0,则", "ij n×n", "A是奇异矩阵)"], ["(1)若数k≠0,则kA为非奇异矩阵", "(2)若A,B为同阶非奇异矩阵,则AB与", "BA为非奇异矩阵", "(3)非奇异矩阵转置AT仍为非奇异矩阵"]],
+     [["正交矩阵"], ["设方阵A=(a ) ,若", "ij n×n", "ATA=AAT=I", "其中I为n阶单位阵,则A为n阶正交矩阵"], ["(1)|A|=±1", "(2)A为非奇异矩阵"]],
+     [["伴随矩阵"], ["由方阵A的每一个元素a 的代数余子式A 替换对应元素a 所形", "ij ij ij", "成的矩阵经过转置而得到的方阵叫做A的伴随矩阵,记为A∗或", "adjA。 即", "é êA 11 A 12 ... A 1nù ú T", "A A ... A", "A∗ = ê 21 22 2nú", ".....................", "êê úú", "ëA A ... A û", "n1 n2 nn", "é êA 11 A 21 ... A n1ù ú", "A A ... A", "= ê 12 22 n2ú", ".....................", "êê úú", "ëA A ... A û", "1n 2n nn"], ["(1)AA∗=|A|I=A∗A", "(2)(AB)∗=B∗A∗", "(3)|A∗|=|A|n-1"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["名称"], ["定 义"], ["性 质"]]},
+      {"row": 1, "cells": [["非奇异矩阵"], ["设方阵A=(a ) ,若|A|≠0,则A是非奇异矩阵(若|A|=0,则", "ij n×n", "A是奇异矩阵)"], ["(1)若数k≠0,则kA为非奇异矩阵", "(2)若A,B为同阶非奇异矩阵,则AB与", "BA为非奇异矩阵", "(3)非奇异矩阵转置AT仍为非奇异矩阵"]]},
+      {"row": 2, "cells": [["正交矩阵"], ["设方阵A=(a ) ,若", "ij n×n", "ATA=AAT=I", "其中I为n阶单位阵,则A为n阶正交矩阵"], ["(1)|A|=±1", "(2)A为非奇异矩阵"]]},
+      {"row": 3, "cells": [["伴随矩阵"], ["由方阵A的每一个元素a 的代数余子式A 替换对应元素a 所形", "ij ij ij", "成的矩阵经过转置而得到的方阵叫做A的伴随矩阵,记为A∗或", "adjA。 即", "é êA 11 A 12 ... A 1nù ú T", "A A ... A", "A∗ = ê 21 22 2nú", ".....................", "êê úú", "ëA A ... A û", "n1 n2 nn", "é êA 11 A 21 ... A n1ù ú", "A A ... A", "= ê 12 22 n2ú", ".....................", "êê úú", "ëA A ... A û", "1n 2n nn"], ["(1)AA∗=|A|I=A∗A", "(2)(AB)∗=B∗A∗", "(3)|A∗|=|A|n-1"]]}]}}]}]
+}

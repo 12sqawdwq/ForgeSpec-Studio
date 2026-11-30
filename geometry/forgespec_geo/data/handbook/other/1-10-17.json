@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-10-17「操纵力推荐值」的原样数据（第1篇   一般设计资料 / 第10章  人机工程学有关功能参数）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-10-17 \"操纵力推荐值\" as printed (第1篇   一般设计资料 / 第10章  人机工程学有关功能参数). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 752 页表 1-10-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 752, table 1-10-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-10-17",
+ "layer": "other",
+ "tier": "raw",
+ "title": "操纵力推荐值",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   752
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第10章  人机工程学有关功能参数",
+  "section": "4.2 操纵机构的功能参数及其选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 752, "text": ["操纵力推荐值", "操 纵 器 形 式", "操纵方式", "按 钮", "手轮、驾驶盘", "踏 板", "操纵杆", "5", "10", "10", "用手指", "10", "用手掌", "60(150)", "40(150)", "用手臂", "90(200)", "60(250)", "用双手", "用 脚", "120(200)", "注:1.括号内的数值适用于不常用的操纵器。", "2.用双手操纵管道阀门的手动操纵杆和操纵轮,用力不得超过450N。"]}]
+}

@@ -1,0 +1,60 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-9-27「性能参数与外形尺寸」的原样数据（第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-9-27 \"性能参数与外形尺寸\" as printed (第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 823 页表 21-9-27，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 823, table 21-9-27, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-9-27",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "性能参数与外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   823
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第9章  液压传动系统的安装、使用和维护",
+  "section": "3.2 液压元件故障诊断及排除"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 823, "tables": [
+   {"header_rows": 4, "rows": [
+     [["型号"], ["TL65"], [], [], [], [], [], ["TL95"], [], [], [], [], ["TL125"], [], [], [], [], [], [], [], [], ["TL180"], [], [], [], [], [], [], ["TL225"], [], [], []],
+     [["移动速度/m·min-1"], ["≤40"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["噪声声压级/dB(A)"], ["≤68(最大移动速度时)"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["寿命/万次"], ["≥100(往复)"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["节距 t"], ["65"], [], [], [], [], [], ["95"], [], [], [], [], ["125"], [], [], [], [], [], [], [], [], ["180"], [], [], [], [], [], [], ["225"], [], [], []],
+     [["弯曲半径 R"], ["75"], ["90"], ["115"], ["125"], ["145"], ["185"], ["115"], ["145"], ["200"], ["250"], ["300"], ["200"], ["250"], ["300"], ["350"], ["470"], ["500"], ["575"], ["700"], ["750"], ["250"], ["300"], ["350"], ["450"], ["490"], ["600"], ["650"], ["350"], ["450"], ["600"], ["750"]],
+     [["拖链最小宽度 B", "min"], ["70"], [], [], [], [], [], ["120"], [], [], [], [], ["120"], [], [], [], [], [], [], [], [], ["200"], [], [], [], [], [], [], ["250"], [], [], []],
+     [["拖链最大宽度 B", "max"], ["350"], [], [], [], [], [], ["450"], [], [], [], [], ["550"], [], [], [], [], [], [], [], [], ["650"], [], [], [], [], [], [], ["1000"], [], [], []],
+     [["拖链长度 L"], ["由用户按需要自定"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["支撑板最大孔径D", "1"], ["30"], [], [], [], [], [], ["50"], [], [], [], [], ["75"], [], [], [], [], [], [], [], [], ["110"], [], [], [], [], [], [], ["150"], [], [], []],
+     [["矩形孔 D", "max"], ["26"], [], [], [], [], [], ["46"], [], [], [], [], ["72"], [], [], [], [], [], [], [], [], ["—"], [], [], [], [], [], [], ["—"], [], [], []],
+     [["链板高 h", "g"], ["44"], [], [], [], [], [], ["70"], [], [], [], [], ["96"], [], [], [], [], [], [], [], [], ["144"], [], [], [], [], [], [], ["200"], [], [], []],
+     [["h"], ["22"], [], [], [], [], [], ["35"], [], [], [], [], ["48"], [], [], [], [], [], [], [], [], ["72"], [], [], [], [], [], [], ["100"], [], [], []]],
+    "normalized": {"columns": ["型号 / 移动速度/m·min-1 / 噪声声压级/dB(A) / 寿命/万次", "TL65 / ≤40 / ≤68(最大移动速度时) / ≥100(往复)", "TL65 / ≤40 / ≤68(最大移动速度时)", "TL65 / ≤40 / ≤68(最大移动速度时)", "TL65 / ≤40 / ≤68(最大移动速度时)", "TL65 / ≤40 / ≤68(最大移动速度时)", "TL65 / ≤40 / ≤68(最大移动速度时)", "TL95 / ≤40 / ≤68(最大移动速度时)", "TL95 / ≤40 / ≤68(最大移动速度时)", "TL95 / ≤40 / ≤68(最大移动速度时)", "TL95 / ≤40 / ≤68(最大移动速度时)", "TL95 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL125 / ≤40 / ≤68(最大移动速度时)", "TL180 / ≤40 / ≤68(最大移动速度时)", "TL180 / ≤40 / ≤68(最大移动速度时)", "TL180 / ≤40 / ≤68(最大移动速度时)", "TL180 / ≤40 / ≤68(最大移动速度时)", "TL180 / ≤40 / ≤68(最大移动速度时)", "TL180 / ≤40 / ≤68(最大移动速度时)", "TL180 / ≤40 / ≤68(最大移动速度时)", "TL225 / ≤40 / ≤68(最大移动速度时)", "TL225 / ≤40 / ≤68(最大移动速度时)", "TL225 / ≤40 / ≤68(最大移动速度时)", "TL225 / ≤40 / ≤68(最大移动速度时)"],
+     "rows": [
+      ["节距 t", "65", null, null, null, null, null, "95", null, null, null, null, "125", null, null, null, null, null, null, null, null, "180", null, null, null, null, null, null, "225", null, null, null],
+      ["弯曲半径 R", "75", "90", "115", "125", "145", "185", "115", "145", "200", "250", "300", "200", "250", "300", "350", "470", "500", "575", "700", "750", "250", "300", "350", "450", "490", "600", "650", "350", "450", "600", "750"],
+      ["拖链最小宽度 B", "70", null, null, null, null, null, "120", null, null, null, null, "120", null, null, null, null, null, null, null, null, "200", null, null, null, null, null, null, "250", null, null, null],
+      ["min", "70", null, null, null, null, null, "120", null, null, null, null, "120", null, null, null, null, null, null, null, null, "200", null, null, null, null, null, null, "250", null, null, null],
+      ["拖链最大宽度 B", "350", null, null, null, null, null, "450", null, null, null, null, "550", null, null, null, null, null, null, null, null, "650", null, null, null, null, null, null, "1000", null, null, null],
+      ["max", "350", null, null, null, null, null, "450", null, null, null, null, "550", null, null, null, null, null, null, null, null, "650", null, null, null, null, null, null, "1000", null, null, null],
+      ["拖链长度 L", "由用户按需要自定", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["支撑板最大孔径D", "30", null, null, null, null, null, "50", null, null, null, null, "75", null, null, null, null, null, null, null, null, "110", null, null, null, null, null, null, "150", null, null, null],
+      ["1", "30", null, null, null, null, null, "50", null, null, null, null, "75", null, null, null, null, null, null, null, null, "110", null, null, null, null, null, null, "150", null, null, null],
+      ["矩形孔 D", "26", null, null, null, null, null, "46", null, null, null, null, "72", null, null, null, null, null, null, null, null, "—", null, null, null, null, null, null, "—", null, null, null],
+      ["max", "26", null, null, null, null, null, "46", null, null, null, null, "72", null, null, null, null, null, null, null, null, "—", null, null, null, null, null, null, "—", null, null, null],
+      ["链板高 h", "44", null, null, null, null, null, "70", null, null, null, null, "96", null, null, null, null, null, null, null, null, "144", null, null, null, null, null, null, "200", null, null, null],
+      ["g", "44", null, null, null, null, null, "70", null, null, null, null, "96", null, null, null, null, null, null, null, null, "144", null, null, null, null, null, null, "200", null, null, null],
+      ["h", "22", null, null, null, null, null, "35", null, null, null, null, "48", null, null, null, null, null, null, null, null, "72", null, null, null, null, null, null, "100", null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

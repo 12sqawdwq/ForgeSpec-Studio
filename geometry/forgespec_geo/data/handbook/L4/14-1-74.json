@@ -4,8 +4,8 @@
   "en": "Handbook table 14-1-74 \"圆弧齿带齿数系数\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 862 页表 14-1-74，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 862, table 14-1-74, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 893 页表 14-1-74，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 893, table 14-1-74, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "14-1-74",
  "layer": "L4",
@@ -15,14 +15,28 @@
  "source": {
   "volume": 3,
   "pages": [
-   862
+   893
   ],
   "part": "第14篇  带、 链传动",
   "chapter": "第1章  带传动",
   "section": "5.4 设计计算"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 862, "text": ["3M", "5M", "8M", "14M", "20M", "6", "9", "20", "40", "115", "≥6", "5", "4", "3", "2", "1.00", "0.80", "0.60", "0.40", "0.20", "14-1-75", "(mm·m),见表14-1-75"]}]
+  {"page": 893, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["MXL"], ["XXL"], ["XL"], ["L"], ["H"], ["XH"], ["XXH"]],
+     [["基准宽度b /mm", "s0"], ["6.4"], [], ["9.5"], ["25.4"], ["76.2"], ["101.6"], ["127.0"]],
+     [["许用工作拉力T /N", "a"], ["27"], ["31"], ["50.17"], ["244.46"], ["2100.85"], ["4048.90"], ["6398.03"]],
+     [["带的质量m/kg·m-1"], ["0.007"], ["0.01"], ["0.022"], ["0.095"], ["0.448"], ["1.484"], ["2.473"]]],
+    "normalized": {"columns": ["型号", "MXL", "XXL", "XL", "L", "H", "XH", "XXH"],
+     "rows": [
+      ["基准宽度b /mm", "6.4", null, "9.5", "25.4", "76.2", "101.6", "127.0"],
+      ["s0", "6.4", null, "9.5", "25.4", "76.2", "101.6", "127.0"],
+      ["许用工作拉力T /N", "27", "31", "50.17", "244.46", "2100.85", "4048.90", "6398.03"],
+      ["a", "27", "31", "50.17", "244.46", "2100.85", "4048.90", "6398.03"],
+      ["带的质量m/kg·m-1", "0.007", "0.01", "0.022", "0.095", "0.448", "1.484", "2.473"]],
+     "unaligned": [
+      ]}}]}]
 }

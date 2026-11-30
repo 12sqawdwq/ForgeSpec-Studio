@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-50「ZB系列泵外形尺寸」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-50 \"ZB系列泵外形尺寸\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 207–208 页表 21-5-50，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 207–208, table 21-5-50, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-50",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "ZB系列泵外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   207,
+   208
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "3.3 柱塞泵(马达)产品及选用指南"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 207, "text": ["型", "型"]},
+  {"page": 208, "text": ["型", "3.3.3 Z※B型斜轴式轴向柱塞泵", "型号意义:", "1", "Z※B", "7", "40", "变量方式:", "柱塞直径", "1— 手动随动", "5— 恒功率控制", "(流量和功率可调)", "7— 液压随动恒功率控制", "柱塞数", "名称:ZDB— 定量轴向柱塞泵", "(可作马达用)", "ZKB— 带壳体单向变量", "轴向柱塞泵", "ZXB— 带壳体双向变量", "图21-5-4 Z※B型斜轴式轴向柱塞泵结构", "轴向柱塞泵"]}]
+}

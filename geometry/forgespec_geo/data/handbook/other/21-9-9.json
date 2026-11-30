@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-9-9「液压介质更换周期」的原样数据（第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-9-9 \"液压介质更换周期\" as printed (第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 814 页表 21-9-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 814, table 21-9-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-9-9",
+ "layer": "other",
+ "tier": "raw",
+ "title": "液压介质更换周期",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   814
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第9章  液压传动系统的安装、使用和维护",
+  "section": "2.1 液压系统的日常检查和定期检查"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 814, "tables": [
+   {"header_rows": 2, "rows": [
+     [["介质种类"], ["普通液压油"], ["专用液压油"], ["全损耗系统用油"], ["汽轮机油"], ["水包油乳化液"], ["油包水乳化液"], ["磷酸酯液压液"]],
+     [["更换周期/月"], ["12~18"], [">12"], ["6"], ["12"], ["2~3"], ["12~18"], [">12"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["介质种类"], ["普通液压油"], ["专用液压油"], ["全损耗系统用油"], ["汽轮机油"], ["水包油乳化液"], ["油包水乳化液"], ["磷酸酯液压液"]]},
+      {"row": 1, "cells": [["更换周期/月"], ["12~18"], [">12"], ["6"], ["12"], ["2~3"], ["12~18"], [">12"]]}]}}]}]
+}

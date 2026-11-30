@@ -1,0 +1,56 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-4-4「2.1.2 基本术语和表面结构参数的新旧标准对照」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第4章  表面结构）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-4-4 \"2.1.2 基本术语和表面结构参数的新旧标准对照\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第4章  表面结构). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1094 页表 2-4-4，手册注明依据 GB/T 3505—1983、GB/T 3505—2009。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1094, table 2-4-4, citing GB/T 3505—1983, GB/T 3505—2009. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-4-4",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.1.2 基本术语和表面结构参数的新旧标准对照",
+ "standards": [
+  "GB/T 3505—1983",
+  "GB/T 3505—2009"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1094
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第4章  表面结构",
+  "section": "2.1 表面结构参数"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1094, "tables": [
+   {"header_rows": 10, "rows": [
+     [["基 本 术 语"], ["GB/T3505—1983"], ["GB/T3505—2009"]],
+     [["取样长度"], ["l"], ["lp、lw、lr"]],
+     [["评定长度"], ["l", "n"], ["ln"]],
+     [["纵坐标值"], ["y"], ["Z(x)"]],
+     [["局部斜率"], ["—"], ["dZ", "dX"]],
+     [["轮廓峰高"], ["y", "p"], ["Zp"]],
+     [["轮廓谷深"], ["y", "v"], ["Zv"]],
+     [["轮廓单元的高度"], ["—"], ["Zt"]],
+     [["轮廓单元的宽度"], ["—"], ["Xs"]],
+     [["在水平截面高度c位置上轮廓的实体材料长度"], ["η", "p"], ["Ml(c)"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["基 本 术 语"], ["GB/T3505—1983"], ["GB/T3505—2009"]]},
+      {"row": 1, "cells": [["取样长度"], ["l"], ["lp、lw、lr"]]},
+      {"row": 2, "cells": [["评定长度"], ["l", "n"], ["ln"]]},
+      {"row": 3, "cells": [["纵坐标值"], ["y"], ["Z(x)"]]},
+      {"row": 4, "cells": [["局部斜率"], ["—"], ["dZ", "dX"]]},
+      {"row": 5, "cells": [["轮廓峰高"], ["y", "p"], ["Zp"]]},
+      {"row": 6, "cells": [["轮廓谷深"], ["y", "v"], ["Zv"]]},
+      {"row": 7, "cells": [["轮廓单元的高度"], ["—"], ["Zt"]]},
+      {"row": 8, "cells": [["轮廓单元的宽度"], ["—"], ["Xs"]]},
+      {"row": 9, "cells": [["在水平截面高度c位置上轮廓的实体材料长度"], ["η", "p"], ["Ml(c)"]]}]}}]}]
+}

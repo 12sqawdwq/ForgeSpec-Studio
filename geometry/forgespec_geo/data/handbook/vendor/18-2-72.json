@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-72「外形尺寸及主要参数」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-72 \"外形尺寸及主要参数\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 827 页表 18-2-72，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 827, table 18-2-72, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-72",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "外形尺寸及主要参数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   827
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "6.5 JGY型管状电加热元件"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 827, "text": ["外形尺寸/mm", "型  号", "电压/V", "功率/kW", "质量/kg", "L1(浸入油中)", "L", "单支长", "引出棒规格", "JGY2-220/1", "1", "330", "250", "630", "1.5", "JGY2-220/2", "2", "530", "450", "1030", "1.9", "JGY2-220/3", "3", "730", "650", "1430", "2.4", "M5×100", "JGY2-220/4", "220", "4", "930", "850", "1830", "2.8", "JGY3-220/5", "5", "700", "620", "1370", "2.5", "JGY3-220/6", "6", "810", "730", "1590", "2.7", "JGY3-220/8", "8", "1010", "930", "1990", "3.1", "此为水加热元件,适用于敞开式和封闭式的水槽中及循环水系统内加热水用。JGS1型管子材料为10钢,元", "件表面涂耐热银粉漆。JGS2,3型为紫铜。", "外形尺寸及主要参数"]}]
+}

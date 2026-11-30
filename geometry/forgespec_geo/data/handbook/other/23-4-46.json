@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-46「气爪在铸件去毛边进料的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-46 \"气爪在铸件去毛边进料的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1444 页表 23-4-46，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1444, table 23-4-46, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-46",
+ "layer": "other",
+ "tier": "raw",
+ "title": "气爪在铸件去毛边进料的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1444
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.5 气动产品在冲压工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1444, "text": ["图中展示的是为铸件去毛边提供", "1—冲床;2—去毛边冲压上模;", "进料。操作设备利用气爪将铸件从", "3—带孔板;4—气爪;", "传送机上取出,90° 旋转摆动后,定", "5—带毛边的铸件;", "位于料板孔和去毛边冲压上模之", "间。在去完毛边以后,工件在重力", "6—出料斜槽;7—传送带;", "应用", "作用下,输送至出料箱中。摆动臂", "8—挡块;9—配重;", "原理", "上装有配重块以防止超载而导致导", "10—摆动气缸;", "轨的磨损。在末端位置上装有可调", "液压缓冲器。该工序也可以通过其", "11—升降滑块气缸(导杆止动气缸);", "他的气动驱动结构来实现,如采用", "12—安装托架", "直线轴的多轴控制装置", "摆动气缸和适配连接板;平行气爪;接近开关;单气控阀或阀岛;导杆止动气缸或小型滑块气缸;安装附件;", "适用", "管接头", "组件"]}]
+}

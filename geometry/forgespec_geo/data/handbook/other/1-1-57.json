@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-57「导数与函数性质关系」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-57 \"导数与函数性质关系\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 99 页表 1-1-57，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 99, table 1-1-57, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-57",
+ "layer": "other",
+ "tier": "raw",
+ "title": "导数与函数性质关系",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   99
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": ") =γ,"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 99, "tables": [
+   {"header_rows": 5, "rows": [
+     [["函数", "y=f(x)"], ["f′(x)>0"], ["f′(x)<0"], ["f′(x )=0", "0"], []],
+     [[], [], [], ["f′′(x )>0", "0"], ["f′′(x )<0", "0"]],
+     [["特 点"], ["单调增加"], ["单调减少"], ["f(x )是极小值", "0"], ["f(x )是极大值", "0"]],
+     [["函 数", "y=f(x)"], ["f′(x )=0", "0", "f′′(x )=0", "0"], ["f′′(x)>0"], ["f′′(x)<0"], ["f′′(x )=0", "0"]],
+     [["特 点"], ["当x渐增地经过x 时,若", "0", "f′ (x)由正变负(由负变", "正),则f(x )是极大值(极", "0", "小值)。 若f′(x)不变符号,", "则在x 点无极值", "0"], ["向上凸"], ["向下凹"], ["当x渐增地经过x 时,若", "0", "f′′(x)变符号,则f(x)在x", "0", "有拐点,若f′′(x)不变符号,", "则f(x)在x 无拐点", "0"]]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["函数", "y=f(x)"], ["f′(x)>0"], ["f′(x)<0"], ["f′(x )=0", "0"], []]},
+      {"row": 1, "cells": [[], [], [], ["f′′(x )>0", "0"], ["f′′(x )<0", "0"]]},
+      {"row": 2, "cells": [["特 点"], ["单调增加"], ["单调减少"], ["f(x )是极小值", "0"], ["f(x )是极大值", "0"]]},
+      {"row": 3, "cells": [["函 数", "y=f(x)"], ["f′(x )=0", "0", "f′′(x )=0", "0"], ["f′′(x)>0"], ["f′′(x)<0"], ["f′′(x )=0", "0"]]},
+      {"row": 4, "cells": [["特 点"], ["当x渐增地经过x 时,若", "0", "f′ (x)由正变负(由负变", "正),则f(x )是极大值(极", "0", "小值)。 若f′(x)不变符号,", "则在x 点无极值", "0"], ["向上凸"], ["向下凹"], ["当x渐增地经过x 时,若", "0", "f′′(x)变符号,则f(x)在x", "0", "有拐点,若f′′(x)不变符号,", "则f(x)在x 无拐点", "0"]]}]}}]}]
+}

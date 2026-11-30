@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-54「1.3.17 MOOGD791和D792型电反馈三级阀外形及安装尺寸」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-54 \"1.3.17 MOOGD791和D792型电反馈三级阀外形及安装尺寸\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1142 页表 22-6-54，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1142, table 22-6-54, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-54",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "1.3.17 MOOGD791和D792型电反馈三级阀外形及安装尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1142
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "1.3 电液伺服阀的外形及安装尺寸"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1142, "text": ["F1", "F2", "F3", "F4", "P", "A", "B", "T", "G", "X", "Y", "坐标", "尺寸φ16φ16φ16φ16", "φ8", "φ6", "φ6", "M10M10M10M10", "36.511.161.936.511.136.536.5", "0", "73", "73", "0", "X", "17.442.842.868.223.7-2.688.2", "0", "0", "85.685.6", "Y", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "P", "A", "B", "T", "G", "坐标", "尺寸φ28", "φ28", "φ28", "φ28", "φ8", "M16M16M16M16M16M16M16M16", "55.4", "15.8", "95.0", "55.4", "55.4", "0", "110.8110.8", "0", "31.5", "79.3", "79.3", "31.5", "X", "30.1", "58.7", "58.7", "87.3", "0", "0", "0", "117.4117.4", "0", "0", "117.4117.4", "Y"]}]
+}

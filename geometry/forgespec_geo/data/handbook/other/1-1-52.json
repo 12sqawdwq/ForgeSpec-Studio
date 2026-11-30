@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-52「坐标系及坐标变换」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-52 \"坐标系及坐标变换\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 92–93 页表 1-1-52，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 92–93, table 1-1-52, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-52",
+ "layer": "other",
+ "tier": "raw",
+ "title": "坐标系及坐标变换",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   92,
+   93
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": ") (|x|<∞)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 92, "text": ["图  示", "坐标系", "直角坐标", "极坐标", "P(x,y)", "P(ρ,θ)", "点的坐", "x—横坐标 y—纵坐标", "ρ—极径 θ—极角", "标表示", "平", "标", "面", "与", "直", "极", "角", "坐", "ρ=", "x2+y2", "x=ρcosθ", "坐", "标", "tanθ=y", "互换公式", "y=ρsinθ", "x", "平  移", "旋  转", "变换名称", "一般变换", "图 示", "平", "面", "直", "角", "坐", "标", "的", "变", "换", "x=x′+a", "x=x′cosα-y′sinα", "x=x′cosα-y′sinα+a", "{", "{", "{", "y=x′sinα+y′cosα+b", "y=y′+b", "y=x′sinα+y′cosα", "变换公式", "x′=(x-a)cosα+(y-b)sinα", "x′=x-a", "x′=xcosα+ysinα", "{", "{", "{", "y′=-(x-a)sinα+(y-b)cosα", "y′=y-b", "y′=-xsinα+ycosα"]},
+  {"page": 93, "text": ["球 坐 标", "坐标系", "直角坐标", "圆柱坐标", "P(r,φ,θ)", "点的坐", "P(x,y,z)", "P(ρ,θ,z)", "φ—纬角,θ—经角", "标表示", "图 示", "空", "间", "坐", "标", "的", "互", "换", "公", "x=rsinφcosθ", "式", "圆柱坐标与球坐标互换", "直角坐标与圆柱坐标互换", "ρ=rsinφ", "y=rsinφsinθ", "x=ρcosθ", "{", "直角坐标与球坐标互换", "z=rcosφ", "z=rcosφ", "y=ρsinθ", "{", "{", "θ=θ", "z=z", "r=", "x2+y2+z2", "ì", "ï", "互换公式", "ρ2+z2", "r=", "ρ=", "x2+y2", "z", "ì", "ì", "ïï", "φ=arccos", "ïï", "ïï", "z", "x2+y2+z2", "tanθ=y", "í", "φ=arccos", "í", "í", "ï", "ρ2+z2", "x", "tanθ=y", "ïï", "ïï", "ï", "z=z", "θ=θ", "x", "î", "î", "î", "常 用 曲 线"]}]
+}

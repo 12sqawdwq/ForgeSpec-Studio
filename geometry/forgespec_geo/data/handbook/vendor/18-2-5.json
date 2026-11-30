@@ -1,0 +1,54 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-5「LX19系列行程开关主要技术数据」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-5 \"LX19系列行程开关主要技术数据\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 759 页表 18-2-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 759, table 18-2-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-5",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "LX19系列行程开关主要技术数据",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   759
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "2.2 LX19系列行程开关"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 759, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型 号"], ["触头数量"], [], ["额定电压/V"], [], ["额定工作电流/A"], [], ["约定发热", "电流/A"], ["触头接触", "时间/s"], ["动作力", "/N"], ["动作行程/mm", "(或角度)"]],
+     [[], ["常开"], ["常闭"], ["交流"], ["直流"], ["交流"], ["直流"], [], [], [], []],
+     [["LX19K(-B)"], ["1"], ["1"], ["380"], ["220"], ["0.8"], ["0.1"], ["5"], ["0.04"], ["<9.8"], ["1.5~3.5", "1.5~3.5", "≤30°", "≤60°"]],
+     [["LX19-001(B)"], [], [], [], [], [], [], [], [], ["<14.7"], []],
+     [["LX19-111(B)"], [], [], [], [], [], [], [], [], ["<19.6"], []],
+     [["LX19-121(B)"], [], [], [], [], [], [], [], [], [], []],
+     [["LX19-131(B)"], [], [], [], [], [], [], [], [], [], []],
+     [["LX19-212(B)"], [], [], [], [], [], [], [], [], [], []],
+     [["LX19-222(B)"], [], [], [], [], [], [], [], [], [], []],
+     [["LX19-232(B)"], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型 号", "触头数量 / 常开", "触头数量 / 常闭", "额定电压/V / 交流", "额定电压/V / 直流", "额定工作电流/A / 交流", "额定工作电流/A / 直流", "约定发热 电流/A", "触头接触 时间/s", "动作力 /N", "动作行程/mm (或角度)"],
+     "rows": [
+      ["LX19K(-B)", "1", "1", "380", "220", "0.8", "0.1", "5", "0.04", "<9.8", "1.5~3.5"],
+      ["LX19K(-B)", "1", "1", "380", "220", "0.8", "0.1", "5", "0.04", "<9.8", "1.5~3.5"],
+      ["LX19K(-B)", "1", "1", "380", "220", "0.8", "0.1", "5", "0.04", "<9.8", "≤30°"],
+      ["LX19K(-B)", "1", "1", "380", "220", "0.8", "0.1", "5", "0.04", "<9.8", "≤60°"],
+      ["LX19-001(B)", null, null, null, null, null, null, null, null, "<14.7", null],
+      ["LX19-111(B)", null, null, null, null, null, null, null, null, "<19.6", null],
+      ["LX19-121(B)", null, null, null, null, null, null, null, null, null, null],
+      ["LX19-131(B)", null, null, null, null, null, null, null, null, null, null],
+      ["LX19-212(B)", null, null, null, null, null, null, null, null, null, null],
+      ["LX19-222(B)", null, null, null, null, null, null, null, null, null, null],
+      ["LX19-232(B)", null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-52「2.7.1 紧凑型气缸/倍力气缸在金属板材弯曲成形上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-52 \"2.7.1 紧凑型气缸/倍力气缸在金属板材弯曲成形上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1447 页表 23-4-52，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1447, table 23-4-52, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-52",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.7.1 紧凑型气缸/倍力气缸在金属板材弯曲成形上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1447
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.7 气动产品在专用设备工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1447, "text": ["如图所示,I~IV为弯曲工序,带2个或4个导", "向柱的模架和直线导向件都是标准件", "在无需复杂的冲压机或液压冲压机的情况下,", "应用气缸在几个方向动作及标准的商业化模架,", "小的弯曲工作也能生产出来,而且也有很好的性", "能。左图显示了一个弯曲加工的工序。只有在垂", "应用", "直动作已经完成的情况下,横向弯曲爪才能动作,", "原理", "因此顺序控制器需要由接近开关来保证位置检", "测,完成加工的工件必须从弯曲加工滑枕中取走。", "在全自动操作的情况下,新的加工工件的放入与", "已完成工件的取走是同步的。如果单气缸的力不", "够,可使用倍力气缸", "气动弯曲工具", "紧凑型气缸或倍力气缸;自对中连接件(用于气缸活塞杆连接);标准气缸;接近开关;单气控阀;安装", "适用", "组件", "附件", "2.7.2 抽吸率升降可调整的合金焊接机上应用"]}]
+}

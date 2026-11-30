@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-2-69「减速器低速轴(蜗轮轴)轴伸许用径向载荷FR」的原样数据（第17篇  减速器、变速器 / 第2章  标准减速器及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-2-69 \"减速器低速轴(蜗轮轴)轴伸许用径向载荷FR\" as printed (第17篇  减速器、变速器 / 第2章  标准减速器及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 235 页表 17-2-69，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 235, table 17-2-69, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-2-69",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "减速器低速轴(蜗轮轴)轴伸许用径向载荷FR",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   235
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第2章  标准减速器及产品",
+  "section": "5.3 承载能力"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 235, "tables": [
+   {"header_rows": 0, "rows": [
+     [["中心距a/mm"], ["100"], ["125"], ["160"], ["200"], ["250"], ["315"], ["400"], ["500"]],
+     [["载荷F /N", "R"], ["7000"], ["13000"], ["20000"], ["24000"], ["40000"], ["49000"], ["70000"], ["100000"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["中心距a/mm", "100", "125", "160", "200", "250", "315", "400", "500"],
+      ["载荷F /N", "7000", "13000", "20000", "24000", "40000", "49000", "70000", "100000"],
+      ["R", "7000", "13000", "20000", "24000", "40000", "49000", "70000", "100000"]],
+     "unaligned": [
+      ]}}]}]
+}

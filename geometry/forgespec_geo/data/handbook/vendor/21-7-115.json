@@ -1,0 +1,80 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-115「2FRM与Z4S型流向配对」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-115 \"2FRM与Z4S型流向配对\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 528 页表 21-7-115，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 528, table 21-7-115, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-115",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2FRM与Z4S型流向配对",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   528
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.12 2FRM型调速阀及Z4S型流向调整板"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 528, "tables": [
+   {"header_rows": 8, "rows": [
+     [[], [], ["调 速 阀"], [], [], [], [], [], ["流 向 调 整 板"], [], [], []],
+     [[], [], [], [], ["流动方向"], [], [], [], [], [], [], []],
+     [["2FRM5型"], [], ["注: 字母L原标准为Q"], [], ["(A"], ["B)"], ["Z4S5型"], [], [], [], [], []],
+     [["2FRM10型"], [], [], [], [], [], ["Z4S10型"], [], [], [], [], []],
+     [["2FRM16型"], [], [], [], [], [], ["Z4S16型"], [], [], [], [], []],
+     [[], [], [], ["外形尺寸"], [], [], [], [], [], [], [], []],
+     [["表21-"], ["7-116"], [], ["调速阀尺寸"], [], [], [], [], [], [], ["mm"], []],
+     [[], [], ["2FRM5型"], [], [], ["2FRM10、2FRM16型"], [], [], [], ["通径"], ["10"], ["16"]],
+     [[], [], [], [], [], [], [], [], [], ["B", "1"], ["101.5"], ["123.5"]],
+     [[], [], [], [], [], [], [], [], [], ["B", "2"], ["35.5"], ["41.5"]],
+     [[], [], [], [], [], [], [], [], [], ["B", "3"], ["9.5"], ["11.0"]],
+     [[], [], [], [], [], [], [], [], [], ["B", "4"], ["68"], ["81.5"]],
+     [[], [], [], [], [], [], [], [], [], ["D", "1"], ["9"], ["11"]],
+     [[], [], [], [], [], [], [], [], [], ["D", "2"], ["15"], ["18"]],
+     [[], [], [], [], [], [], [], [], [], ["H", "1"], ["125"], ["147"]],
+     [[], [], [], [], [], [], [], [], [], ["H", "2"], ["95"], ["117"]],
+     [[], [], [], [], [], [], [], [], [], ["H", "3"], ["26"], ["34"]],
+     [[], [], [], [], [], [], [], [], [], ["H", "4"], ["51"], ["72"]],
+     [[], [], [], [], [], [], [], [], [], ["H", "5"], ["60"], ["82"]],
+     [[], [], ["1—带锁调节手柄;2—标牌;3—减压阀行程调节器;"], [], [], [], [], [], [], ["L", "1"], ["95"], ["123.5"]],
+     [[], [], [], ["4—进油口A;5—出油口B"], [], [], [], [], [], ["T", "1"], ["13"], ["12"]]],
+    "normalized": {"columns": ["2FRM5型 / 2FRM10型 / 2FRM16型 / 表21-", "2FRM5型 / 2FRM10型 / 2FRM16型 / 7-116", "调 速 阀 / 注: 字母L原标准为Q / 2FRM10型 / 2FRM16型 / 7-116 / 2FRM5型", "调 速 阀 / 注: 字母L原标准为Q / 2FRM10型 / 2FRM16型 / 外形尺寸 / 调速阀尺寸", "调 速 阀 / 流动方向 / (A / 2FRM10型 / 2FRM16型 / 外形尺寸 / 调速阀尺寸", "调 速 阀 / 流动方向 / B) / 2FRM10型 / 2FRM16型 / 外形尺寸 / 调速阀尺寸 / 2FRM10、2FRM16型", "调 速 阀 / 流动方向 / Z4S5型 / Z4S10型 / Z4S16型 / 外形尺寸 / 调速阀尺寸", "调 速 阀 / 流动方向 / Z4S5型 / Z4S10型 / Z4S16型 / 外形尺寸 / 调速阀尺寸", "流 向 调 整 板 / 流动方向 / Z4S5型 / Z4S10型 / Z4S16型 / 外形尺寸 / 调速阀尺寸", "流 向 调 整 板 / 流动方向 / Z4S5型 / Z4S10型 / Z4S16型 / 外形尺寸 / 调速阀尺寸 / 通径", "流 向 调 整 板 / 流动方向 / Z4S5型 / Z4S10型 / Z4S16型 / 外形尺寸 / mm / 10", "流 向 调 整 板 / 流动方向 / Z4S5型 / Z4S10型 / Z4S16型 / 外形尺寸 / mm / 16"],
+     "rows": [
+      [null, null, null, null, null, null, null, null, null, "B", "101.5", "123.5"],
+      [null, null, null, null, null, null, null, null, null, "1", "101.5", "123.5"],
+      [null, null, null, null, null, null, null, null, null, "B", "35.5", "41.5"],
+      [null, null, null, null, null, null, null, null, null, "2", "35.5", "41.5"],
+      [null, null, null, null, null, null, null, null, null, "B", "9.5", "11.0"],
+      [null, null, null, null, null, null, null, null, null, "3", "9.5", "11.0"],
+      [null, null, null, null, null, null, null, null, null, "B", "68", "81.5"],
+      [null, null, null, null, null, null, null, null, null, "4", "68", "81.5"],
+      [null, null, null, null, null, null, null, null, null, "D", "9", "11"],
+      [null, null, null, null, null, null, null, null, null, "1", "9", "11"],
+      [null, null, null, null, null, null, null, null, null, "D", "15", "18"],
+      [null, null, null, null, null, null, null, null, null, "2", "15", "18"],
+      [null, null, null, null, null, null, null, null, null, "H", "125", "147"],
+      [null, null, null, null, null, null, null, null, null, "1", "125", "147"],
+      [null, null, null, null, null, null, null, null, null, "H", "95", "117"],
+      [null, null, null, null, null, null, null, null, null, "2", "95", "117"],
+      [null, null, null, null, null, null, null, null, null, "H", "26", "34"],
+      [null, null, null, null, null, null, null, null, null, "3", "26", "34"],
+      [null, null, null, null, null, null, null, null, null, "H", "51", "72"],
+      [null, null, null, null, null, null, null, null, null, "4", "51", "72"],
+      [null, null, null, null, null, null, null, null, null, "H", "60", "82"],
+      [null, null, null, null, null, null, null, null, null, "5", "60", "82"],
+      [null, null, "1—带锁调节手柄;2—标牌;3—减压阀行程调节器;", null, null, null, null, null, null, "L", "95", "123.5"],
+      [null, null, "1—带锁调节手柄;2—标牌;3—减压阀行程调节器;", null, null, null, null, null, null, "1", "95", "123.5"],
+      [null, null, null, "4—进油口A;5—出油口B", null, null, null, null, null, "T", "13", "12"],
+      [null, null, null, "4—进油口A;5—出油口B", null, null, null, null, null, "1", "13", "12"]],
+     "unaligned": [
+      ]}}]}]
+}

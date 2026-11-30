@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-131「WEH型三位阀详细及简化符号」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-131 \"WEH型三位阀详细及简化符号\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 544 页表 21-7-131，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 544, table 21-7-131, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-131",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WEH型三位阀详细及简化符号",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   544
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.16 WEH电液换向阀及WH液控换向阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 544, "text": ["三位阀的详细符号和简化符号", "阀芯压力对中阀", "弹簧对中阀", "仅规格16,25(型号4W.H25.50B/...)和32", "型号4WEH.../...", "型号4WEH...H.../...", "X=", "外部:", "Y=", "外部", "型号4WEH.../...E...", "型号4WEH...H.../...E...", "X=", "内部:", "Y=", "外部", "型号4WEH... /...ET...", "X=", "内部:", "Y=", "内部", "型号4WEH... /...T...", "X=", "外部:", "Y=", "内部"]}]
+}

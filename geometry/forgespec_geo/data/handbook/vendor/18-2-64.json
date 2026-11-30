@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-64「JWY音叉物位开关技术指标」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-64 \"JWY音叉物位开关技术指标\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 821 页表 18-2-64，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 821, table 18-2-64, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-64",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "JWY音叉物位开关技术指标",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   821
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "5.3 传感器产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 821, "text": ["项  目", "指  标", "项  目", "指  标", "-25~60", "环境温度/°C", "容器压力/MPa", "1.0", "-20~200", "不锈钢", "介质温度/°C", "叉体材料", "220VAC50Hz;24VDC", "振荡频率/Hz", "200", "供电电压", "功率/W", "2", "音叉振幅/mm", "0.5", "(1)两组开关,触点电容", "220VAC0.5A", "阻尼延时/s", "2", "输出信号", "NPT", "(2)电流信号0mA或10mA", "\u0014", "\u0014\u0017\u0015", "\u0014", "\u0014\u0013\u0017", "可调(便于测量状态和密", "\u0015", "音叉自由", "不大于7", "振幅", "度物料)", "延时/s", "介质为非黏性物料,不应", "\u0016\u0017", "物料粒度/mm", "≤10", "(b) ߛ", "备注", "含有对叉体起腐蚀作用的", "(a) ᅪተ", "物质", "注:厂商名称为北京昆仑海岸传感器技术中心,http://www.klha.cn。"]}]
+}

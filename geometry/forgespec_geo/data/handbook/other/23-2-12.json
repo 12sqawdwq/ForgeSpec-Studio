@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-2-12「2.4.2 泄漏造成的经济损失」的原样数据（第23篇  气压传动 / 第2章  压缩空气站、管道网路及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-2-12 \"2.4.2 泄漏造成的经济损失\" as printed (第23篇  气压传动 / 第2章  压缩空气站、管道网路及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1313 页表 23-2-12，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1313, table 23-2-12, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-2-12",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.4.2 泄漏造成的经济损失",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1313
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第2章  压缩空气站、管道网路及产品",
+  "section": "2.4 泄漏的计算及检测"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1313, "tables": [
+   {"header_rows": 1, "rows": [
+     [["漏孔直径/mm"], ["6bar时的空气损耗/L·s-1"], ["每小时功率耗电/kW"], ["每年电费损失(每年以6000h计算)/元"]],
+     [["1"], ["1.3"], ["0.3"], ["1143"]],
+     [["3"], ["11.1"], ["3.1"], ["11811"]],
+     [["5"], ["31.0"], ["8.3"], ["31623"]],
+     [["10"], ["123.8"], ["33"], ["125730"]]],
+    "normalized": {"columns": ["漏孔直径/mm", "6bar时的空气损耗/L·s-1", "每小时功率耗电/kW", "每年电费损失(每年以6000h计算)/元"],
+     "rows": [
+      ["1", "1.3", "0.3", "1143"],
+      ["3", "11.1", "3.1", "11811"],
+      ["5", "31.0", "8.3", "31623"],
+      ["10", "123.8", "33", "125730"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-174「LBS型溢流插装阀阀盖型式」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-174 \"LBS型溢流插装阀阀盖型式\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 598 页表 21-7-174，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 598, table 21-7-174, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-174",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "LBS型溢流插装阀阀盖型式",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   598
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "5.4 LD、LDS、LB、LBS型插装阀及组件"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 598, "tables": [
+   {"header_rows": 2, "rows": [
+     [["阀盖型式"], ["标 准"], [], ["Z 泄油控制", "1"], ["Z 泄油控制", "2"]],
+     [["图形符号"], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["阀盖型式"], ["标 准"], [], ["Z 泄油控制", "1"], ["Z 泄油控制", "2"]]},
+      {"row": 1, "cells": [["图形符号"], [], [], [], []]}]}}]}]
+}

@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-171「LDS/LBS型插装阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-171 \"LDS/LBS型插装阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 597 页表 21-7-171，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 597, table 21-7-171, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-171",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "LDS/LBS型插装阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   597
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "5.4 LD、LDS、LB、LBS型插装阀及组件"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 597, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["额定流量", "/L·min-1"], ["最高使用压力", "/MPa"], ["开启压力/MPa"], ["主阀面积比"], ["质量/kg"]],
+     [["LDS-25"], ["350"], ["31.5"], ["无标记:无弹簧", "5∶ 0.5(A B)[1(B A)]", "20∶ 2(A B)[4(B A)]"], ["2∶ 1(环状面积)", "50%"], ["4.4"]],
+     [["LDS-32"], ["500"], [], [], [], ["6.7"]],
+     [["LDS-40"], ["850"], [], [], [], ["10.5"]],
+     [["LDS-50"], ["1400"], [], [], [], ["18.6"]],
+     [["LDS-63"], ["2100"], [], [], [], ["33.6"]]],
+    "normalized": {"columns": ["型 号", "额定流量 /L·min-1", "最高使用压力 /MPa", "开启压力/MPa", "主阀面积比", "质量/kg"],
+     "rows": [
+      ["LDS-32", "500", null, null, null, "6.7"],
+      ["LDS-40", "850", null, null, null, "10.5"],
+      ["LDS-50", "1400", null, null, null, "18.6"],
+      ["LDS-63", "2100", null, null, null, "33.6"]],
+     "unaligned": [
+      {"row": 1, "cells": [["LDS-25"], ["350"], ["31.5"], ["无标记:无弹簧", "5∶ 0.5(A B)[1(B A)]", "20∶ 2(A B)[4(B A)]"], ["2∶ 1(环状面积)", "50%"], ["4.4"]]}]}}]}]
+}

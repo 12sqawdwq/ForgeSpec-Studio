@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-4-44「DZ2600-1350带式制动器」的原样数据（第7篇  轴及其连接 / 第4章  制动器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-4-44 \"DZ2600-1350带式制动器\" as printed (第7篇  轴及其连接 / 第4章  制动器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 792 页表 7-4-44，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 792, table 7-4-44, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-4-44",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DZ2600-1350带式制动器",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   792
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第4章  制动器",
+  "section": "4.2 短行程带式制动器"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 792, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["直径", "D"], [], ["制动力矩", "/kN·m"], ["退距"], [], ["制动带宽度", "b"], [], [], ["制动轮最", "小宽度"], [], ["油压/MPa"], [], ["油缸", "最大工作油量/mL"], [], ["质量", "/kg"], []],
+     [["DZ2600-1350"], ["2600"], [], ["1350"], ["2"], [], [], ["260"], [], ["300"], [], [], ["9/10"], ["2020"], [], ["1800"], []],
+     [["尺寸"], [], [], [], [], [], [], [], [], [], [], [], [], [], ["/mm"], [], []],
+     [["型号"], ["G G", "1 2"], [], ["G G", "3 4"], ["H"], [], ["F", "1"], ["F h", "2 1"], [], ["h K", "2 1"], [], ["K", "2"], ["K", "3"], ["K i i n", "4 1 2 1"], ["n", "2"], ["d", "1"], ["d", "2"]],
+     [["DZ2600-1350"], ["220 830"], [], ["1545 2120"], ["3145"], [], ["240"], ["380 1600"], [], ["300 685"], [], ["160"], ["1375"], ["330 180 300 30"], ["38"], ["20"], ["34"]]],
+    "normalized": {"columns": ["型号", "直径 D", "", "制动力矩 /kN·m", "退距", "", "制动带宽度 b", "", "", "制动轮最 小宽度", "", "油压/MPa", "", "油缸 最大工作油量/mL", "", "质量 /kg", ""],
+     "rows": [
+      ["DZ2600-1350", "2600", null, "1350", "2", null, null, "260", null, "300", null, null, "9/10", "2020", null, "1800", null],
+      ["尺寸", null, null, null, null, null, null, null, null, null, null, null, null, null, "/mm", null, null],
+      ["型号", "G G", null, "G G", "H", null, "F", "F h", null, "h K", null, "K", "K", "K i i n", "n", "d", "d"],
+      ["型号", "1 2", null, "3 4", "H", null, "1", "2 1", null, "2 1", null, "2", "3", "4 1 2 1", "2", "1", "2"],
+      ["DZ2600-1350", "220 830", null, "1545 2120", "3145", null, "240", "380 1600", null, "300 685", null, "160", "1375", "330 180 300 30", "38", "20", "34"]],
+     "unaligned": [
+      ]}}]}]
+}

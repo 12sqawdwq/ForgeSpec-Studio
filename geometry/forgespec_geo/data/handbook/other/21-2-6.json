@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-2-6「可靠性设计概念」的原样数据（第21篇  液压传动 / 第2章  液压系统设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-2-6 \"可靠性设计概念\" as printed (第21篇  液压传动 / 第2章  液压系统设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 53 页表 21-2-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 53, table 21-2-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-2-6",
+ "layer": "other",
+ "tier": "raw",
+ "title": "可靠性设计概念",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   53
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第2章  液压系统设计",
+  "section": "1.6 可靠性设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 53, "tables": [
+   {"header_rows": 4, "rows": [
+     [["概念名称"], ["定 义"], ["表 达 式"]],
+     [["可靠性"], ["指产品、系统在规定条件下和规定时间内完成规定功能", "的能力"], ["—"]],
+     [["可靠度"], ["指产品在规定的条件下和规定的时间内,完成规定功能", "的概率。 它是时间的函数,记作R(t)"], ["设N个产品从t=0时刻开始工作,到时刻t失效的总个", "数为n(t),当N足够大时,可靠度表达式为", "N-n(t)", "R(t)=", "N"]],
+     [["失效率"], ["指产品工作到t时刻后的单位时间内发生失效的概率,", "记作λ(t)"], ["设有N个产品,从t=0时刻开始工作,到时刻t时的失效", "数为n(t),即t时刻的残存产品数为N-n(t),若在(t,t+", "Δt)间隔内,有Δn(t)个产品失效,在时刻t的失效率为", "n(t+Δt)-n(t)", "λ(t)=", "[N-n(t)]Δt", "Δn(t)", "=", "[N-n(t)]Δt"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["概念名称"], ["定 义"], ["表 达 式"]]},
+      {"row": 1, "cells": [["可靠性"], ["指产品、系统在规定条件下和规定时间内完成规定功能", "的能力"], ["—"]]},
+      {"row": 2, "cells": [["可靠度"], ["指产品在规定的条件下和规定的时间内,完成规定功能", "的概率。 它是时间的函数,记作R(t)"], ["设N个产品从t=0时刻开始工作,到时刻t失效的总个", "数为n(t),当N足够大时,可靠度表达式为", "N-n(t)", "R(t)=", "N"]]},
+      {"row": 3, "cells": [["失效率"], ["指产品工作到t时刻后的单位时间内发生失效的概率,", "记作λ(t)"], ["设有N个产品,从t=0时刻开始工作,到时刻t时的失效", "数为n(t),即t时刻的残存产品数为N-n(t),若在(t,t+", "Δt)间隔内,有Δn(t)个产品失效,在时刻t的失效率为", "n(t+Δt)-n(t)", "λ(t)=", "[N-n(t)]Δt", "Δn(t)", "=", "[N-n(t)]Δt"]]}]}}]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-128「WE型电磁换向阀外形尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-128 \"WE型电磁换向阀外形尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 539–540 页表 21-7-128，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 539–540, table 21-7-128, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-128",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WE型电磁换向阀外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   539,
+   540
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.15 WE型电磁换向阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 539, "text": ["外形尺寸", "通径5:三位阀", "通径5:二位阀", "通", "径", "6", "1—用1个电磁铁的二位阀;2—电磁铁a;3—电磁铁b;", "4—灰色插头;5—黑色插头;6—标牌;7—连接面;", "8—故障检查按钮;9—用2个电磁铁的二位阀和三位阀"]},
+  {"page": 540, "text": ["通", "径", "10", "1—用1个电磁铁的二位阀;2—电磁铁a;3—电磁铁b;4—标牌;5—连接面;6—故障检查按钮;7—用2个电", "磁铁的二位阀和三位阀;8—O形圈12×2;9—附加连接孔T腔可与ZDRD...型减压阀相连接"]}]
+}

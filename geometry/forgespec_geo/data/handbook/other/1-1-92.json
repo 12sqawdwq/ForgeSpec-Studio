@@ -1,0 +1,53 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-92「截面力学特性的计算公式」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-92 \"截面力学特性的计算公式\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 146 页表 1-1-92，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 146, table 1-1-92, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-92",
+ "layer": "other",
+ "tier": "raw",
+ "title": "截面力学特性的计算公式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   146
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "5.1 运动学、动力学基本公式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 146, "tables": [
+   {"header_rows": 8, "rows": [
+     [["特性名称"], [], ["计算公式"], ["图 形"], ["符号意义"]],
+     [["静矩"], [], ["∫", "S = ydA = Ay", "x 0", "A", "∫", "S = xdA = Ax", "y 0", "A"], [], ["A———图形的全面积", "y ,x ———重心与 x、y 轴", "0 0", "的距离"]],
+     [["惯性矩"], [], ["I = ∫ y2dA = i2A", "x x", "A", "I = ∫ x2dA = i2A", "y y", "A"], [], ["i ,i ———分别称为截面对", "y x", "于y轴和x轴的", "惯性半径(回转", "半径)"]],
+     [["极惯性矩"], [], ["I = ∫ ρ2dA", "p", "A", "= ∫ (x2 +y2)dA = I +I", "x y", "A"], [], []],
+     [["惯性积"], [], ["∫", "I = xydA", "xy", "A"], [], []],
+     [["平行轴惯性矩间的关系"], [], ["I = I +a2A", "x1 x", "I = I +b2A", "y1 y"], [], []],
+     [["平行轴惯性积间的关系"], [], ["I = I +abA", "x1y1 xy"], [], ["如果x、y轴包括图形的", "对称轴,则 I =0,所以", "xy", "I =abA", "x1y1"]],
+     [["两轴(通过任一", "点O)旋转α 角(以", "逆 时 针 方 向 为", "正)后"], ["惯性矩", "的关系"], ["I =I cos2α+I sin2α-", "x1 x y", "I sin2α", "xy", "I =I cos2α+I sin2α+", "y1 y x", "I sin2α", "xy"], [], []],
+     [[], ["惯性积", "的关系"], ["1", "I = (I -I )sin2α+", "x1y1 2 x y", "I cos2α", "xy"], [], []],
+     [["主形心轴的方位角α", "0"], [], ["2I", "tan2α = xy", "0 I -I", "y x"], [], ["通过截面形心并且有一", "定方位角α 的两个互相", "0", "垂直的轴x 和y 称为主", "0 0", "形心轴。 此时,截面对主", "形心轴x 和y 的主形心", "0 0", "惯性矩,一个为最大,另一", "个为最小,而且惯性积必", "等于零"]],
+     [["主形心惯性矩"], [], ["I =I cos2α +I sin2α -", "x0 x 0 y 0", "I sin2α", "xy 0", "I =I sin2α +I cos2α +", "y0 x 0 y 0", "I sin2α", "xy 0"], [], []]],
+    "normalized": {"columns": ["特性名称 / 静矩 / 惯性矩 / 极惯性矩 / 惯性积 / 平行轴惯性矩间的关系 / 平行轴惯性积间的关系 / 两轴(通过任一 点O)旋转α 角(以 逆 时 针 方 向 为 正)后", "特性名称 / 静矩 / 惯性矩 / 极惯性矩 / 惯性积 / 平行轴惯性矩间的关系 / 平行轴惯性积间的关系 / 惯性矩 的关系", "计算公式 / ∫ S = ydA = Ay x 0 A ∫ S = xdA = Ax y 0 A / I = ∫ y2dA = i2A x x A I = ∫ x2dA = i2A y y A / I = ∫ ρ2dA p A = ∫ (x2 +y2)dA = I +I x y A / ∫ I = xydA xy A / I = I +a2A x1 x I = I +b2A y1 y / I = I +abA x1y1 xy / I =I cos2α+I sin2α- x1 x y I sin2α xy I =I cos2α+I sin2α+ y1 y x I sin2α xy", "图 形 / ∫ S = ydA = Ay x 0 A ∫ S = xdA = Ax y 0 A / I = ∫ y2dA = i2A x x A I = ∫ x2dA = i2A y y A / I = ∫ ρ2dA p A = ∫ (x2 +y2)dA = I +I x y A / ∫ I = xydA xy A / I = I +a2A x1 x I = I +b2A y1 y / I = I +abA x1y1 xy", "符号意义 / A———图形的全面积 y ,x ———重心与 x、y 轴 0 0 的距离 / i ,i ———分别称为截面对 y x 于y轴和x轴的 惯性半径(回转 半径) / I = ∫ ρ2dA p A = ∫ (x2 +y2)dA = I +I x y A / ∫ I = xydA xy A / I = I +a2A x1 x I = I +b2A y1 y / 如果x、y轴包括图形的 对称轴,则 I =0,所以 xy I =abA x1y1"],
+     "rows": [
+      ["主形心惯性矩", null, "I =I cos2α +I sin2α -", null, null],
+      ["主形心惯性矩", null, "x0 x 0 y 0", null, null],
+      ["主形心惯性矩", null, "I sin2α", null, null],
+      ["主形心惯性矩", null, "xy 0", null, null],
+      ["主形心惯性矩", null, "I =I sin2α +I cos2α +", null, null],
+      ["主形心惯性矩", null, "y0 x 0 y 0", null, null],
+      ["主形心惯性矩", null, "I sin2α", null, null],
+      ["主形心惯性矩", null, "xy 0", null, null]],
+     "unaligned": [
+      {"row": 8, "cells": [[], ["惯性积", "的关系"], ["1", "I = (I -I )sin2α+", "x1y1 2 x y", "I cos2α", "xy"], [], []]},
+      {"row": 9, "cells": [["主形心轴的方位角α", "0"], [], ["2I", "tan2α = xy", "0 I -I", "y x"], [], ["通过截面形心并且有一", "定方位角α 的两个互相", "0", "垂直的轴x 和y 称为主", "0 0", "形心轴。 此时,截面对主", "形心轴x 和y 的主形心", "0 0", "惯性矩,一个为最大,另一", "个为最小,而且惯性积必", "等于零"]]}]}}]}]
+}

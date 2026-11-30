@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-187「6.3.3 3FJLK-L10-50H型可调分流集流阀」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-187 \"6.3.3 3FJLK-L10-50H型可调分流集流阀\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 609 页表 21-7-187，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 609, table 21-7-187, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-187",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "6.3.3 3FJLK-L10-50H型可调分流集流阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   609
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "6.3 分流集流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 609, "tables": [
+   {"header_rows": 4, "rows": [
+     [["型 号"], ["额定", "流量"], ["公称", "压力"], ["同步", "精度"], ["主油路 分油路"]],
+     [[], ["/L·min-1"], ["/MPa"], ["/%"], ["连接螺纹"]],
+     [["3FJLK-L10-50H"], ["10~50"], ["21"], ["1"], ["M22×1.5 M18×1.5"]],
+     [["备注"], ["生产厂:四平市广成液压科技有限公司"], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["型 号"], ["额定", "流量"], ["公称", "压力"], ["同步", "精度"], ["主油路 分油路"]]},
+      {"row": 1, "cells": [[], ["/L·min-1"], ["/MPa"], ["/%"], ["连接螺纹"]]},
+      {"row": 2, "cells": [["3FJLK-L10-50H"], ["10~50"], ["21"], ["1"], ["M22×1.5 M18×1.5"]]},
+      {"row": 3, "cells": [["备注"], ["生产厂:四平市广成液压科技有限公司"], [], [], []]}]}}]}]
+}

@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-11「外形尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-11 \"外形尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 433 页表 21-7-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 433, table 21-7-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-11",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   433
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.3 电磁溢流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 433, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["C"], ["D"], ["E"], ["F"], ["H"], ["J"], ["K"], ["L"], ["N"], ["P"], ["Q"], ["S"], ["T"], ["U"], ["V"], ["X"]],
+     [["BST-03"], ["75"], ["40"], ["52"], ["78"], ["145"], ["65"], ["45"], ["90"], ["240.8"], ["68.5"], ["154"], ["36"], ["107"], ["69"], ["62"], ["3/8"]],
+     [["BST-06"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["3/4"]],
+     [["BST-10"], ["85"], ["50"], ["80"], ["96"], ["151"], ["80"], ["60"], ["120"], ["273.3"], ["89"], ["166"], ["49"], ["119"], ["81"], ["74"], ["11⁄􀄡"]]],
+    "normalized": {"columns": ["型号", "C", "D", "E", "F", "H", "J", "K", "L", "N", "P", "Q", "S", "T", "U", "V", "X"],
+     "rows": [
+      ["BST-03", "75", "40", "52", "78", "145", "65", "45", "90", "240.8", "68.5", "154", "36", "107", "69", "62", "3/8"],
+      ["BST-06", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "3/4"],
+      ["BST-10", "85", "50", "80", "96", "151", "80", "60", "120", "273.3", "89", "166", "49", "119", "81", "74", "11⁄􀄡"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,60 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-48「三角函数基本公式」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-48 \"三角函数基本公式\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 88–89 页表 1-1-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 88–89, table 1-1-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-48",
+ "layer": "other",
+ "tier": "raw",
+ "title": "三角函数基本公式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   88,
+   89
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": ") (|x|<∞)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 88, "tables": [
+   {"header_rows": 6, "rows": [
+     [["名 称"], ["公 式"], ["名 称"], ["公 式"]],
+     [["一个角的诸函", "数的基本关系"], ["sin2α+cos2α=1", "sec2α-tan2α=1", "csc2α-cot2α=1", "sinαcscα=1", "cosαsecα=1", "tanαcotα=1", "sinα", "=tanα", "cosα", "cosα", "=cotα", "sinα"], ["倍角公式"], ["sin2α=2sinαcosα", "cos2α =cos2α-sin2α", "=1-2sin2α=2cos2α-1", "sin3α=3sinα-4sin3α", "cos3α=4cos3α-3cosα", "sin4α=8cos3αsinα-4cosαsinα", "cos4α=8cos4α-8cos2α+1", "2tanα", "tan2α=", "1-tan2α", "cot2α-1", "cot2α=", "2cotα", "3tanα-tan3α", "tan3α=", "1-3tan2α"]],
+     [["一函数以同一", "角的其他函数表", "示式"], ["tanα", "sinα =± 1-cos2α =±", "1+tan2α", "1", "=±", "1+cot2α", "1", "cosα =± 1-sin2α =±", "1+tan2α", "cotα", "=±", "1+cot2α", "sinα 1-cos2α", "tanα =± =±", "1-sin2α cosα", "1", "=", "cotα", "1-sin2α cosα", "cotα =± =±", "sinα 1-cos2α", "1", "=", "tanα"], [], []],
+     [[], [], ["积化和差公式"], ["2sinαcosβ =sin(α+β)+sin(α-β)", "2cosαsinβ =sin(α+β)-sin(α-β)", "2cosαcosβ =cos(α+β)+cos(α-β)", "2sinαsinβ=-cos(α+β)+cos(α-β)", "tanα+tanβ tanα-tanβ", "tanαtanβ= =-", "cotα+cotβ cotα-cotβ", "cotα+cotβ cotα-cotβ", "cotαcotβ = =-", "tanα+tanβ tanα-tanβ"]],
+     [[], [], ["和差化积公式"], ["α+β α-β", "sinα+sinβ =2sin cos", "2 2", "α+β α-β", "sinα-sinβ =2cos sin", "2 2", "α+β α-β", "cosα+cosβ=2cos cos", "2 2", "α+β α-β", "cosα-cosβ=-2sin sin", "2 2", "sin(α±β)", "tanα±tanβ =", "cosαcosβ", "sin(α±β)", "cotα±cotβ =±", "sinαsinβ"]],
+     [["和差公式"], ["sin(α±β)=sinαcosβ±cosαsinβ", "cos(α±β)=cosαcosβ∓sinαsinβ", "tan(α±β)=(tanα±tanβ)/(1∓tanαtanβ)", "cot(α±β)=(cotαcotβ∓1)/(cotβ±cotα)"], [], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["名 称"], ["公 式"], ["名 称"], ["公 式"]]},
+      {"row": 1, "cells": [["一个角的诸函", "数的基本关系"], ["sin2α+cos2α=1", "sec2α-tan2α=1", "csc2α-cot2α=1", "sinαcscα=1", "cosαsecα=1", "tanαcotα=1", "sinα", "=tanα", "cosα", "cosα", "=cotα", "sinα"], ["倍角公式"], ["sin2α=2sinαcosα", "cos2α =cos2α-sin2α", "=1-2sin2α=2cos2α-1", "sin3α=3sinα-4sin3α", "cos3α=4cos3α-3cosα", "sin4α=8cos3αsinα-4cosαsinα", "cos4α=8cos4α-8cos2α+1", "2tanα", "tan2α=", "1-tan2α", "cot2α-1", "cot2α=", "2cotα", "3tanα-tan3α", "tan3α=", "1-3tan2α"]]},
+      {"row": 2, "cells": [["一函数以同一", "角的其他函数表", "示式"], ["tanα", "sinα =± 1-cos2α =±", "1+tan2α", "1", "=±", "1+cot2α", "1", "cosα =± 1-sin2α =±", "1+tan2α", "cotα", "=±", "1+cot2α", "sinα 1-cos2α", "tanα =± =±", "1-sin2α cosα", "1", "=", "cotα", "1-sin2α cosα", "cotα =± =±", "sinα 1-cos2α", "1", "=", "tanα"], [], []]},
+      {"row": 3, "cells": [[], [], ["积化和差公式"], ["2sinαcosβ =sin(α+β)+sin(α-β)", "2cosαsinβ =sin(α+β)-sin(α-β)", "2cosαcosβ =cos(α+β)+cos(α-β)", "2sinαsinβ=-cos(α+β)+cos(α-β)", "tanα+tanβ tanα-tanβ", "tanαtanβ= =-", "cotα+cotβ cotα-cotβ", "cotα+cotβ cotα-cotβ", "cotαcotβ = =-", "tanα+tanβ tanα-tanβ"]]},
+      {"row": 4, "cells": [[], [], ["和差化积公式"], ["α+β α-β", "sinα+sinβ =2sin cos", "2 2", "α+β α-β", "sinα-sinβ =2cos sin", "2 2", "α+β α-β", "cosα+cosβ=2cos cos", "2 2", "α+β α-β", "cosα-cosβ=-2sin sin", "2 2", "sin(α±β)", "tanα±tanβ =", "cosαcosβ", "sin(α±β)", "cotα±cotβ =±", "sinαsinβ"]]},
+      {"row": 5, "cells": [["和差公式"], ["sin(α±β)=sinαcosβ±cosαsinβ", "cos(α±β)=cosαcosβ∓sinαsinβ", "tan(α±β)=(tanα±tanβ)/(1∓tanαtanβ)", "cot(α±β)=(cotαcotβ∓1)/(cotβ±cotα)"], [], []]}]}}]},
+  {"page": 89, "tables": [
+   {"header_rows": 4, "rows": [
+     [["名 称"], ["公 式"], ["名 称"], ["公 式"]],
+     [["和差化积公式"], ["sinα±cosα = 2sin(α±45°)", "=± 2cos(α∓45°)", "sin2α-sin2β =cos2β-cos2α", "=sin(α+β)sin(α-β)", "cos2α-sin2β =cos2β-sin2α", "=cos(α+β)cos(α-β)"], ["函数的乘方"], ["1", "sin2α= (1-cos2α)", "2", "1", "sin3α= (3sinα-sin3α)", "4", "1", "cos2α= (1+cos2α)", "2", "1", "cos3α= (cos3α+3cosα)", "4"]],
+     [["半角公式"], ["α 1-cosα", "sin =±", "2 2", "α 1+cosα", "cos =±", "2 2", "α 1-cosα 1-cosα", "tan =± =", "2 1+cosα sinα", "sinα", "=", "1+cosα"], [], []],
+     [["其他常用公式"], ["α α α α", "sinα=2tan 1+tan2 =2sin cos", "2 2 2 2", "α α α α α", "cosα= 1-tan2 1+tan2 =cos2 -sin2 =2cos2 -1", "2 2 2 2 2", "α α", "tanα=2tan 1-tan2", "2 2", "π", "(1+tanα)/(1-tanα)=tan +α", "4", "π", "(1-tanα)/(1+tanα)=tan -α", "4", "a b", "设a>0,b>0,且A、B为正锐角,设A=arctan ,B=arctan ,则", "b a", "acosα+bsinα= a2+b2sin(A+α)= a2+b2cos(B-α)", "acosα-bsinα= a2+b2sin(A-α)= a2+b2cos(B+α)"], [], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["名 称"], ["公 式"], ["名 称"], ["公 式"]]},
+      {"row": 1, "cells": [["和差化积公式"], ["sinα±cosα = 2sin(α±45°)", "=± 2cos(α∓45°)", "sin2α-sin2β =cos2β-cos2α", "=sin(α+β)sin(α-β)", "cos2α-sin2β =cos2β-sin2α", "=cos(α+β)cos(α-β)"], ["函数的乘方"], ["1", "sin2α= (1-cos2α)", "2", "1", "sin3α= (3sinα-sin3α)", "4", "1", "cos2α= (1+cos2α)", "2", "1", "cos3α= (cos3α+3cosα)", "4"]]},
+      {"row": 2, "cells": [["半角公式"], ["α 1-cosα", "sin =±", "2 2", "α 1+cosα", "cos =±", "2 2", "α 1-cosα 1-cosα", "tan =± =", "2 1+cosα sinα", "sinα", "=", "1+cosα"], [], []]},
+      {"row": 3, "cells": [["其他常用公式"], ["α α α α", "sinα=2tan 1+tan2 =2sin cos", "2 2 2 2", "α α α α α", "cosα= 1-tan2 1+tan2 =cos2 -sin2 =2cos2 -1", "2 2 2 2 2", "α α", "tanα=2tan 1-tan2", "2 2", "π", "(1+tanα)/(1-tanα)=tan +α", "4", "π", "(1-tanα)/(1+tanα)=tan -α", "4", "a b", "设a>0,b>0,且A、B为正锐角,设A=arctan ,B=arctan ,则", "b a", "acosα+bsinα= a2+b2sin(A+α)= a2+b2cos(B-α)", "acosα-bsinα= a2+b2sin(A-α)= a2+b2cos(B+α)"], [], []]}]}}]}]
+}

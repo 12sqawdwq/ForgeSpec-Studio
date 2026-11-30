@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-67「棘齿摩擦面类型」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-67 \"棘齿摩擦面类型\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1801 页表 4-2-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1801, table 4-2-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-67",
+ "layer": "other",
+ "tier": "raw",
+ "title": "棘齿摩擦面类型",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1801
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "5.1 棘轮机构"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1801, "text": ["棘齿摩擦面的类型", "简 图 及 特 点", "类型", "齿", "啮", "不对称梯形齿,", "对称形矩形齿,", "直线形三角形", "圆弧形三角形齿", "式", "齿,径向锐角", "非径向锐角", "用于双向驱动", "最常用,已标准化", "用于小载荷", "的棘轮", "棘轮为圆形,楔块为对", "数螺旋线形,极坐标方", "程为", "r=r0eθ tanα", "摩", "当θ 较小时,对数螺旋", "擦", "线可用圆弧代替", "圆弧-直线", "式", "自锁条件:α<ρ(ρ 为摩", "h=(R-r)cosα-r", "擦角)。钢-钢:α≤6°", "自锁条件:α<2ρ(ρ 为", "圆弧-对数螺旋线", "摩擦角),一般α<7°", "取α=2.5° ~8.5°", "5.1.2 设计要点"]}]
+}

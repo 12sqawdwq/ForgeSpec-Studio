@@ -1,0 +1,46 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-120「蓄能器与控制阀组连接接头外形尺寸」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-120 \"蓄能器与控制阀组连接接头外形尺寸\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 724 页表 21-8-120，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 724, table 21-8-120, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-120",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "蓄能器与控制阀组连接接头外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   724
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "2.5 蓄能器的产品及附件"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 724, "tables": [
+   {"header_rows": 1, "rows": [
+     [["D", "0"], ["D", "M"], ["D", "1"], ["D", "2"], ["B 0", "-0.05"], ["S"], ["A ±0.2", "1"], ["□A", "2"], ["H", "1"], ["H", "2"], ["H", "3"], ["示图"]],
+     [["10"], ["M27×2"], ["36"], ["30"], ["2.4"], ["36"], ["—"], ["—"], ["45"], ["—"], ["16"], ["b"]],
+     [[], ["M42×2"], ["60"], [], [], ["60"], [], [], ["57"], [], ["23"], []],
+     [["20"], [], [], ["28"], [], ["—"], ["68.6"], ["90"], ["63"], ["40"], [], ["a"]],
+     [[], ["M60×2"], ["77"], [], [], [], [], [], ["75"], ["47"], ["30"], []],
+     [["32"], [], ["80"], ["40"], [], [], ["74.2"], ["95"], [], [], [], []],
+     [[], ["M72×2"], ["85"], [], [], [], [], [], ["80"], ["52"], ["35"], []]],
+    "normalized": {"columns": ["D 0", "D M", "D 1", "D 2", "B 0 -0.05", "S", "A ±0.2 1", "□A 2", "H 1", "H 2", "H 3", "示图"],
+     "rows": [
+      ["10", "M27×2", "36", "30", "2.4", "36", "—", "—", "45", "—", "16", "b"],
+      [null, "M42×2", "60", null, null, "60", null, null, "57", null, "23", null],
+      ["20", null, null, "28", null, "—", "68.6", "90", "63", "40", null, "a"],
+      [null, "M60×2", "77", null, null, null, null, null, "75", "47", "30", null],
+      ["32", null, "80", "40", null, null, "74.2", "95", null, null, null, null],
+      [null, "M72×2", "85", null, null, null, null, null, "80", "52", "35", null]],
+     "unaligned": [
+      ]}}]}]
+}

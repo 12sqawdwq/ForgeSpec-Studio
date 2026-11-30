@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-9-26「液控单向阀故障排除」的原样数据（第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-9-26 \"液控单向阀故障排除\" as printed (第21篇  液压传动 / 第9章  液压传动系统的安装、使用和维护). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 822 页表 21-9-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 822, table 21-9-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-9-26",
+ "layer": "other",
+ "tier": "raw",
+ "title": "液控单向阀故障排除",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   822
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第9章  液压传动系统的安装、使用和维护",
+  "section": "3.2 液压元件故障诊断及排除"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 822, "tables": [
+   {"header_rows": 3, "rows": [
+     [["故障现象"], ["故 障 分 析"], ["排 除 方 法"]],
+     [["油液不逆流"], ["(1)控制压力过低", "(2)控制油管道接头漏油严重", "(3)单向阀卡死"], ["(1)提高控制压力使之达到要求值", "(2)紧固接头,消除漏油", "(3)清洗"]],
+     [["逆方向不密", "封,有泄漏"], ["(1)单向阀在全开位置上卡死", "(2)单向阀锥面与阀座锥面接触不均匀"], ["(1)修配,清洗", "(2)检修或更换"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["故障现象"], ["故 障 分 析"], ["排 除 方 法"]]},
+      {"row": 1, "cells": [["油液不逆流"], ["(1)控制压力过低", "(2)控制油管道接头漏油严重", "(3)单向阀卡死"], ["(1)提高控制压力使之达到要求值", "(2)紧固接头,消除漏油", "(3)清洗"]]},
+      {"row": 2, "cells": [["逆方向不密", "封,有泄漏"], ["(1)单向阀在全开位置上卡死", "(2)单向阀锥面与阀座锥面接触不均匀"], ["(1)修配,清洗", "(2)检修或更换"]]}]}}]}]
+}

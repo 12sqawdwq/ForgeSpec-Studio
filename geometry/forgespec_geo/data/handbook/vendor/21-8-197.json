@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-197「SRY型油用管状电加热器性能」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-197 \"SRY型油用管状电加热器性能\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 784 页表 21-8-197，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 784, table 21-8-197, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-197",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "SRY型油用管状电加热器性能",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   784
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "5.5 油箱及其附件的产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 784, "tables": [
+   {"header_rows": 1, "rows": [
+     [["电加热器的安装", "1—电加热器; 2—套管"], ["型 号"], ["功率", "/kW"], ["电压", "/V"], ["浸入油中", "长度A", "/mm"], ["生产厂"]],
+     [[], ["SRY2-220/1", "SRY2-220/2", "SRY2-220/3", "SRY2-220/4", "SRY4-220/5", "SRY4-220/6", "SRY4-220/8"], ["1", "2", "3", "4", "5", "6", "8"], ["220"], ["225", "425", "625", "840", "615", "725", "825"], ["上海电热电气厂、", "北京电热电气厂"]]],
+    "normalized": {"columns": ["电加热器的安装 1—电加热器; 2—套管", "型 号", "功率 /kW", "电压 /V", "浸入油中 长度A /mm", "生产厂"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [[], ["SRY2-220/1", "SRY2-220/2", "SRY2-220/3", "SRY2-220/4", "SRY4-220/5", "SRY4-220/6", "SRY4-220/8"], ["1", "2", "3", "4", "5", "6", "8"], ["220"], ["225", "425", "625", "840", "615", "725", "825"], ["上海电热电气厂、", "北京电热电气厂"]]}]}}]}]
+}

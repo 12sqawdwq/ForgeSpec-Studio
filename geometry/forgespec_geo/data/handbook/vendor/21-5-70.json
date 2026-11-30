@@ -1,0 +1,70 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-70「4.1.2 CM5系列齿轮马达」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-70 \"4.1.2 CM5系列齿轮马达\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 245 页表 21-5-70，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 245, table 21-5-70, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-70",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "4.1.2 CM5系列齿轮马达",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   245
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "4.1 齿轮液压马达"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 245, "tables": [
+   {"header_rows": 2, "rows": [
+     [["项", "目"], ["型 号"], [], ["理论排量", "/mL·r-1"], ["额定压力/MPa"], [], ["公称转速", "/r·min-1"], [], ["最低转速", "/r·min-1"], [], ["理论转矩(额定", "压力)/N·m"], [], [], ["质量/kg"], [], [], [], [], []],
+     [[], [], [], [], ["单旋向"], ["双旋向"], ["单旋向"], ["双旋向"], ["单旋向"], ["双旋向"], ["单旋向"], ["双旋向"], [], ["带前轴承"], [], [], ["不带前轴承"], [], []],
+     [["技", "术", "参", "数"], ["GM5-5", "GM5-6", "GM5-8", "GM5-10", "GM5-12", "GM5-16", "GM5-20", "GM5-25"], [], ["5.2", "6.4", "8.1", "10.0", "12.6", "15.9", "19.9", "25.0"], ["20", "25", "25", "25", "25", "25", "20", "16"], ["20", "21", "21", "21", "21", "21", "20", "16"], ["4000", "4000", "4000", "4000", "3600", "3300", "3100", "2800"], ["4000", "4000", "4000", "4000", "3600", "3300", "3100", "3000"], ["900", "1000", "1000", "900", "900", "900", "750", "600"], ["800", "700", "650", "600", "550", "500", "500", "500"], ["17", "25", "32", "40", "50", "63", "63", "64"], ["17", "21", "27", "33", "42", "53", "63", "64"], [], ["2.6", "2.7", "2.8", "2.9", "3.0", "3.1", "3.2", "3.4"], [], [], ["1.9", "2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.7"], [], []],
+     [["外", "形", "尺", "寸"], ["带", "前", "轴", "承"], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-5"], ["GM5-6"], [], [], ["GM5-8"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["A", "B"], [], ["112.0", "87.0"], ["114.0", "89.0"], [], [], ["116.5", "91.5"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-10"], ["GM5-12"], [], [], ["GM5-16"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["A", "B"], [], ["119.5", "94.5"], ["123.5", "98.5"], [], [], ["128.5", "103.5"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-20"], [], [], ["GM5-25"], []],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["A", "B"], [], ["134.5", "109.5"], [], [], ["142.5", "117.5"], []],
+     [[], ["不", "带", "前", "轴", "承"], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-5"], ["GM5-6"], [], [], ["GM5-8"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["A", "B"], [], ["84.0", "59.0"], ["86.0", "61.0"], [], [], ["88.5", "63.5"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-10"], ["GM5-12"], [], [], ["GM5-16"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["A", "B"], [], ["91.5", "66.5"], ["95.5", "70.5"], [], [], ["100.5", "75.5"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-20"], [], [], ["GM5-25"], []],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["A", "B"], [], ["106.5", "81.5"], [], [], ["114.5", "89.5"], []]],
+    "normalized": {"columns": ["项 目", "型 号", "型 号", "理论排量 /mL·r-1", "额定压力/MPa / 单旋向", "额定压力/MPa / 双旋向", "公称转速 /r·min-1 / 单旋向", "公称转速 /r·min-1 / 双旋向", "最低转速 /r·min-1 / 单旋向", "最低转速 /r·min-1 / 双旋向", "理论转矩(额定 压力)/N·m / 单旋向", "理论转矩(额定 压力)/N·m / 双旋向", "理论转矩(额定 压力)/N·m", "质量/kg / 带前轴承", "质量/kg", "质量/kg", "质量/kg / 不带前轴承", "质量/kg", "质量/kg"],
+     "rows": [
+      [null, null, null, null, null, null, null, null, null, null, null, null, "A", null, "112.0", "114.0", null, null, "116.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "B", null, "87.0", "89.0", null, null, "91.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "型", null, "GM5-10", "GM5-12", null, null, "GM5-16"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "号", null, "GM5-10", "GM5-12", null, null, "GM5-16"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "A", null, "119.5", "123.5", null, null, "128.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "B", null, "94.5", "98.5", null, null, "103.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "型", null, "GM5-20", null, null, "GM5-25", null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "号", null, "GM5-20", null, null, "GM5-25", null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "A", null, "134.5", null, null, "142.5", null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "B", null, "109.5", null, null, "117.5", null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "A", null, "84.0", "86.0", null, null, "88.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "B", null, "59.0", "61.0", null, null, "63.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "型", null, "GM5-10", "GM5-12", null, null, "GM5-16"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "号", null, "GM5-10", "GM5-12", null, null, "GM5-16"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "A", null, "91.5", "95.5", null, null, "100.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "B", null, "66.5", "70.5", null, null, "75.5"],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "型", null, "GM5-20", null, null, "GM5-25", null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "号", null, "GM5-20", null, null, "GM5-25", null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "A", null, "106.5", null, null, "114.5", null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "B", null, "81.5", null, null, "89.5", null]],
+     "unaligned": [
+      {"row": 2, "cells": [["技", "术", "参", "数"], ["GM5-5", "GM5-6", "GM5-8", "GM5-10", "GM5-12", "GM5-16", "GM5-20", "GM5-25"], [], ["5.2", "6.4", "8.1", "10.0", "12.6", "15.9", "19.9", "25.0"], ["20", "25", "25", "25", "25", "25", "20", "16"], ["20", "21", "21", "21", "21", "21", "20", "16"], ["4000", "4000", "4000", "4000", "3600", "3300", "3100", "2800"], ["4000", "4000", "4000", "4000", "3600", "3300", "3100", "3000"], ["900", "1000", "1000", "900", "900", "900", "750", "600"], ["800", "700", "650", "600", "550", "500", "500", "500"], ["17", "25", "32", "40", "50", "63", "63", "64"], ["17", "21", "27", "33", "42", "53", "63", "64"], [], ["2.6", "2.7", "2.8", "2.9", "3.0", "3.1", "3.2", "3.4"], [], [], ["1.9", "2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.7"], [], []]},
+      {"row": 3, "cells": [["外", "形", "尺", "寸"], ["带", "前", "轴", "承"], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-5"], ["GM5-6"], [], [], ["GM5-8"]]},
+      {"row": 9, "cells": [[], ["不", "带", "前", "轴", "承"], [], [], [], [], [], [], [], [], [], [], ["型", "号"], [], ["GM5-5"], ["GM5-6"], [], [], ["GM5-8"]]}]}}]}]
+}

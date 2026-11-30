@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-28「叶片泵性能参数与外形尺寸」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-28 \"叶片泵性能参数与外形尺寸\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 181 页表 21-5-28，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 181, table 21-5-28, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-28",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "叶片泵性能参数与外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   181
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "3.2 叶片泵产品及选用指南"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 181, "text": ["主要性能参数与外形尺寸", "质量/kg", "转速/r·min-1", "油口尺寸", "理论排量", "输出流量", "额定压力", "驱动功率", "型 号", "/MPa", "/kW", "/mL·r-1", "/L·min-1", "额定", "最低", "最高", "脚架安装", "法兰安装", "进口", "出口", "YB-A6B-Y2", "6.5", "4.0", "1.0", "800", "主", "YB-A9B-Y2", "要", "9.1", "6.9", "1.3", "2000", "性", "YB-A14B-Y2", "能", "14.5", "11.9", "2.1", "参", "7", "1000", "8", "6.4", "Z1", "Z3/4", "YB-A16B-Y2", "数", "16.3", "13.7", "2.4", "600", "1800", "YB-A26B-Y2", "22.5", "3.8", "26.1", "YB-A36B-Y2", "30.9", "5.2", "1500", "35.9", "法兰安装式", "外", "形", "尺", "寸", "脚架安装式", "注:输出流量、驱动功率均为额定工况下保证值。", "(3)YB1型中、低压单级叶片泵", "型号意义:", "Y", "B1", "-", "叶片泵", "排量(mL/r)", "(双联泵:后泵排量/前泵排量)", "结构代号"]}]
+}

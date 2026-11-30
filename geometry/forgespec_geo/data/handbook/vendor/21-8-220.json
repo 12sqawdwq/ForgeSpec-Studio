@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-220「板式换向阀(φ6mm通径)」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-220 \"板式换向阀(φ6mm通径)\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 800 页表 21-8-220，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 800, table 21-8-220, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-220",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "板式换向阀(φ6mm通径)",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   800
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "6.4 UP液压动力包"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 800, "tables": [
+   {"header_rows": 6, "rows": [
+     [["滑", "阀", "机", "能"], [], ["二位四通换向阀符号及标记"], ["三位四通换向阀符号及标记"]],
+     [[], [], [], []],
+     [["定", "位", "方", "式"], ["弹", "簧", "复", "位"], ["无标记"], ["无标记"]],
+     [[], ["钢", "球", "定", "位"], ["Q"], ["Q"]],
+     [["操", "纵", "方", "式"], ["电", "磁", "换", "向"], ["A、B、C、D之一"], ["A、B、C、D之一"]],
+     [[], ["手", "动", "换", "向"], ["S"], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["滑", "阀", "机", "能"], [], ["二位四通换向阀符号及标记"], ["三位四通换向阀符号及标记"]]},
+      {"row": 1, "cells": [[], [], [], []]},
+      {"row": 2, "cells": [["定", "位", "方", "式"], ["弹", "簧", "复", "位"], ["无标记"], ["无标记"]]},
+      {"row": 3, "cells": [[], ["钢", "球", "定", "位"], ["Q"], ["Q"]]},
+      {"row": 4, "cells": [["操", "纵", "方", "式"], ["电", "磁", "换", "向"], ["A、B、C、D之一"], ["A、B、C、D之一"]]},
+      {"row": 5, "cells": [[], ["手", "动", "换", "向"], ["S"], []]}]}}]}]
+}

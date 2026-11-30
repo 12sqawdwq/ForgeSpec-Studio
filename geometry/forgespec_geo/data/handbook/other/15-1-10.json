@@ -1,0 +1,58 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-10「齿廓变位系数符号」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-10 \"齿廓变位系数符号\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 965–966 页表 15-1-10，手册注明依据 GB/T 3374.1—2010、GB/T 3374—1992、ISO 1122。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 965–966, table 15-1-10, citing GB/T 3374.1—2010, GB/T 3374—1992, ISO 1122. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-10",
+ "layer": "other",
+ "tier": "raw",
+ "title": "齿廓变位系数符号",
+ "standards": [
+  "GB/T 3374.1—2010",
+  "GB/T 3374—1992",
+  "ISO 1122"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   965,
+   966
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "3.1 齿轮变位的定义"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 965, "tables": [
+   {"header_rows": 2, "rows": [
+     [["标准代号"], ["外齿"], ["内齿"], ["齿廓变位系数符号规定摘录"]],
+     [["ISO1122-1:1998"], ["相同"], ["相同"], ["2.1.8.6 profileshiftdistancemeasuredalongacommonnormal", "betweenthereferencecylinderofthegearandthedatumplaneofthe basic rack,when the", "rackandthegeararesuperposedsothattheflanksofatoothofonearetangenttothoseof", "theother.", "NOTES", "1 Byconvention,theprofileshiftispositivewhenthedatumplaneisexternaltothecyl-", "inderandnegativewhenitcutsit.", "2 Thisdefinition isvalid forboth externaland internalgears. Forinternalgears,tooth", "profilesareconsideredtobethoseofthetoothspaces."]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["标准代号"], ["外齿"], ["内齿"], ["齿廓变位系数符号规定摘录"]]},
+      {"row": 1, "cells": [["ISO1122-1:1998"], ["相同"], ["相同"], ["2.1.8.6 profileshiftdistancemeasuredalongacommonnormal", "betweenthereferencecylinderofthegearandthedatumplaneofthe basic rack,when the", "rackandthegeararesuperposedsothattheflanksofatoothofonearetangenttothoseof", "theother.", "NOTES", "1 Byconvention,theprofileshiftispositivewhenthedatumplaneisexternaltothecyl-", "inderandnegativewhenitcutsit.", "2 Thisdefinition isvalid forboth externaland internalgears. Forinternalgears,tooth", "profilesareconsideredtobethoseofthetoothspaces."]]}]}}]},
+  {"page": 966, "tables": [
+   {"header_rows": 5, "rows": [
+     [["标准代号"], ["外"], ["齿 内齿"], ["齿廓变位系数符号规定摘录"]],
+     [["ISO1122-1:1998", "/Cor.1:1999技术勘误1"], ["相"], ["同 相反"], ["Page40,definition2.1.8.6", "Replacenotes1and2withthefollowing:", "NOTES", "1 Forexternalgears, the profile shift is positive if the datum line of the basic rack is", "shiftedawayfromtheaxisofthegear.", "Forinternalgears,theprofileshiftispositiveifthedatumlineofthebasicrackisshifted", "towardstheaxisofthegear.", "Consequently,thenominaltooththicknessincreasesinbothcases.", "2 Forinternalgears,toothprofilesareconsideredasbeingthoseofthetoothspaces."]],
+     [["ISO21771:2007"], ["相"], ["同 相反"], ["4.2.9Profileshift,profileshiftcoefficientandsignofprofileshift", "Positiveprofileshiftincreasesthetooththicknessonthereferencecylinder."]],
+     [["DIN3960-1987"], ["相"], ["同 相反"], ["3.5.4Anaddendummodificationis", "positive:ifthedatumlineisdisplacedfromthereferencecircletowardsthetipcircle;as", "a result,thetooththicknessinthereferencecircleisgreaterthanforzeroaddendummodifi-", "cation.", "negative:ifthedatumlineisdisplacedfromthereferencecircletowardstherootcircle;", "asaresult,thetooth thickness in the reference circle is smaller than with zero addendum", "modification."]],
+     [["AGMA913-A98"], ["相"], ["同 相同"], ["3.6Profileshift", "Profileshift,y,canbeeitherplusorminusdependingon whether the profile shift is to", "theoutsideortotheinsideofthereferencediameter."]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["标准代号"], ["外"], ["齿 内齿"], ["齿廓变位系数符号规定摘录"]]},
+      {"row": 1, "cells": [["ISO1122-1:1998", "/Cor.1:1999技术勘误1"], ["相"], ["同 相反"], ["Page40,definition2.1.8.6", "Replacenotes1and2withthefollowing:", "NOTES", "1 Forexternalgears, the profile shift is positive if the datum line of the basic rack is", "shiftedawayfromtheaxisofthegear.", "Forinternalgears,theprofileshiftispositiveifthedatumlineofthebasicrackisshifted", "towardstheaxisofthegear.", "Consequently,thenominaltooththicknessincreasesinbothcases.", "2 Forinternalgears,toothprofilesareconsideredasbeingthoseofthetoothspaces."]]},
+      {"row": 2, "cells": [["ISO21771:2007"], ["相"], ["同 相反"], ["4.2.9Profileshift,profileshiftcoefficientandsignofprofileshift", "Positiveprofileshiftincreasesthetooththicknessonthereferencecylinder."]]},
+      {"row": 3, "cells": [["DIN3960-1987"], ["相"], ["同 相反"], ["3.5.4Anaddendummodificationis", "positive:ifthedatumlineisdisplacedfromthereferencecircletowardsthetipcircle;as", "a result,thetooththicknessinthereferencecircleisgreaterthanforzeroaddendummodifi-", "cation.", "negative:ifthedatumlineisdisplacedfromthereferencecircletowardstherootcircle;", "asaresult,thetooth thickness in the reference circle is smaller than with zero addendum", "modification."]]},
+      {"row": 4, "cells": [["AGMA913-A98"], ["相"], ["同 相同"], ["3.6Profileshift", "Profileshift,y,canbeeitherplusorminusdependingon whether the profile shift is to", "theoutsideortotheinsideofthereferencediameter."]]}]}}]}]
+}

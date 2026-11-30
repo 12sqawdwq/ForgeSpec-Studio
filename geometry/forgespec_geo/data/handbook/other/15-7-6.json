@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-7-6「齿轮齿形轨迹作图法」的原样数据（第15篇  齿轮传动 / 第7章  销齿传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-7-6 \"齿轮齿形轨迹作图法\" as printed (第15篇  齿轮传动 / 第7章  销齿传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1525–1526 页表 15-7-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1525–1526, table 15-7-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-7-6",
+ "layer": "other",
+ "tier": "raw",
+ "title": "齿轮齿形轨迹作图法",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1525,
+   1526
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第7章  销齿传动",
+  "section": "齿轮齿形的绘制"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1525, "text": ["齿轮齿形的轨迹作图法", "图    例", "作  图  步  骤", "(1)作出两轮节圆并外切(或内切)于P点", "(2)以任意一适当弧长,分别在两轮节圆圆", "周上截取若干等分点1,2,3,4,...,n和1′,2′,", "3′,4′,...,N′", "(3)以P点为圆心,1-1′之距离为半径作一", "弧,再以1为圆心,P1′为半径作另一弧,使两", "弧交得1′′点。同理,作出2′′,3′′,4′′,...,n′′,并", "将它们圆滑地连接起来,即得到齿轮的点齿", "啮合理论齿廓曲线Pq"]},
+  {"page": 1526, "text": ["图    例", "作  图  步  骤", "(4)在Pq曲线上取一系列的", "点,并分别以各点作为圆心,以", "dp/2为半径,画出一圆族,再作该", "圆的内包络线mn,此即其某齿齿", "顶的一侧齿廓曲线", "(5)以齿轮轮心为圆心,以da1/2", "为半径作出齿顶圆", "(6)以点n为圆心,以ρf为半", "径画一弧,又以齿轮轮心为圆心,", "以(d1/2-c)为半径画另一弧,两", "弧交于O点,再以O点为圆心,以", "ρf为半径,作出齿根圆弧(ρf的数", "据见表15-7-1)", "(7)以R(其数据见表15-7-1)", "为半径,作出齿顶与齿根之间的", "过渡圆弧", "(8)以上所画出的为某齿之一", "侧齿廓,依对称关系则可画出另", "一侧齿廓"]}]
+}

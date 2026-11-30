@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-1-36「轴疲劳强度设计说明」的原样数据（第7篇  轴及其连接 / 第1章  轴、曲轴和软轴）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-1-36 \"轴疲劳强度设计说明\" as printed (第7篇  轴及其连接 / 第1章  轴、曲轴和软轴). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 408 页表 7-1-36，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 408, table 7-1-36, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-1-36",
+ "layer": "other",
+ "tier": "raw",
+ "title": "轴疲劳强度设计说明",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   408
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第1章  轴、曲轴和软轴",
+  "section": "1.5 轴的强度计算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 408, "tables": [
+   {"header_rows": 2, "rows": [
+     [["材 料"], ["表面处理方法"], ["表层厚度/μm"], ["腐蚀介质"], ["试验应力循环数N及转速", "n/r·min-1"], ["β"]],
+     [["碳钢", "(0.3%~0.5%C)"], ["电镀铬或镍"], ["5~15", "15~30"], ["3%NaCl溶液"], ["N=107", "n=1500"], ["0.25~0.45", "0.8~0.95"]],
+     [[], ["喷铝"], ["50"], [], ["N=2×107,n=2200"], ["0.8"]],
+     [[], ["滚子滚压"], ["—"], ["淡 水"], ["N=107,n=1500"], ["1"]],
+     [["渗氮钢", "(σ =700~1200N/mm2)", "b"], ["渗氮"], ["—"], [], ["N=107~108"], ["1.2~1.4"]]],
+    "normalized": {"columns": ["材 料 / 碳钢 (0.3%~0.5%C)", "表面处理方法 / 电镀铬或镍", "表层厚度/μm / 5~15 15~30", "腐蚀介质 / 3%NaCl溶液", "试验应力循环数N及转速 n/r·min-1 / N=107 n=1500", "β / 0.25~0.45 0.8~0.95"],
+     "rows": [
+      [null, "喷铝", "50", null, "N=2×107,n=2200", "0.8"],
+      [null, "滚子滚压", "—", "淡 水", "N=107,n=1500", "1"],
+      ["渗氮钢", "渗氮", "—", null, "N=107~108", "1.2~1.4"],
+      ["(σ =700~1200N/mm2)", "渗氮", "—", null, "N=107~108", "1.2~1.4"],
+      ["b", "渗氮", "—", null, "N=107~108", "1.2~1.4"]],
+     "unaligned": [
+      ]}}]}]
+}

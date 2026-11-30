@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-7-12「噪声级与危害」的原样数据（第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-7-12 \"噪声级与危害\" as printed (第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 2008 页表 5-7-12，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 2008, table 5-7-12, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-7-12",
+ "layer": "other",
+ "tier": "raw",
+ "title": "噪声级与危害",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   2008
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第7章  避免或减少对人损害的结构设计准则",
+  "section": "2.1 噪声的限制值"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 2008, "tables": [
+   {"header_rows": 1, "rows": [
+     [["噪声级", "/dB(A)"], ["国际统计", "ISO/%"], ["美国统计", "/%"]],
+     [["80", "85", "90", "95", "100"], ["0", "10", "21", "29", "41"], ["0", "8", "18", "28", "40"]]],
+    "normalized": {"columns": ["噪声级 /dB(A)", "国际统计 ISO/%", "美国统计 /%"],
+     "rows": [
+      ["80", "0", "0"],
+      ["85", "10", "8"],
+      ["90", "21", "18"],
+      ["95", "29", "28"],
+      ["100", "41", "40"]],
+     "unaligned": [
+      ]}}]}]
+}

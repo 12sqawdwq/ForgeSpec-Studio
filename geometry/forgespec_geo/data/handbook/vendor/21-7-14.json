@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-14「电磁溢流阀型号编制」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-14 \"电磁溢流阀型号编制\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 434 页表 21-7-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 434, table 21-7-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-14",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "电磁溢流阀型号编制",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   434
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.3 电磁溢流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 434, "tables": [
+   {"header_rows": 0, "rows": [
+     [["带 缓 冲 阀"], [], [], [], ["03", "DIN插座式电磁铁(可选择)BSG-06-※-※-※-N", "10"], [], [], [], []],
+     [[], [], [], [], [], [], [], [], []],
+     [["型号"], ["d"], ["e"], ["f"], ["名称"], ["线圈符号"], ["h"], ["i"], ["j"]],
+     [["A-BSG-03", "A-BSG-06", "A-BSG-10"], ["257.3", "281.3", "315.3"], ["163", "180.5", "188"], ["115", "132.5", "140"], ["交流电磁铁", "直流电磁铁", "交直流变换型电磁铁"], ["A※", "D※", "R※"], ["53", "64", "57.2"], ["65", "76", "79"], ["39", "39", "53"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["带 缓 冲 阀", null, null, null, "03", null, null, null, null],
+      ["带 缓 冲 阀", null, null, null, "DIN插座式电磁铁(可选择)BSG-06-※-※-※-N", null, null, null, null],
+      ["带 缓 冲 阀", null, null, null, "10", null, null, null, null],
+      ["型号", "d", "e", "f", "名称", "线圈符号", "h", "i", "j"],
+      ["A-BSG-03", "257.3", "163", "115", "交流电磁铁", "A※", "53", "65", "39"],
+      ["A-BSG-06", "281.3", "180.5", "132.5", "直流电磁铁", "D※", "64", "76", "39"],
+      ["A-BSG-10", "315.3", "188", "140", "交直流变换型电磁铁", "R※", "57.2", "79", "53"]],
+     "unaligned": [
+      {"row": 1, "cells": [[], [], [], [], [], [], [], [], []]}]}}]}]
+}

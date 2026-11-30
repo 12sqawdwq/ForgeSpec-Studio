@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-79「DBZ-63型润滑泵参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-79 \"DBZ-63型润滑泵参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 108 页表 11-1-79，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 108, table 11-1-79, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-79",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DBZ-63型润滑泵参数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   108
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 108, "text": ["DBZ-63", "型 号", "DB-63", "公称压力/MPa", "10", "润滑脂锥入度", "(25°C,150g)", "265~385", "/(10mm)-1", "给油能力", "65", "/mL·min-1", "储油器容积/L", "8", "8", "柱塞直径", "/mm", "4", "柱塞行程", "柱塞个数", "4", "A06324", "电", "型号", "功率/kW", "0.25", "动", "1400", "转速/r·min-1", "机", "质量/kgDBZ-63", "52", "DB-63", "23", "注:1.电动机安装结构型式为B5型。", "2.润滑脂锥入度按GB/T7631.8—1990《润滑剂和有关产品(L类)的分类", "第8部分:X组(润滑脂)》的规定标记,", "单线干油泵,DB-63干油泵 JB/T2306—1999;单线干油泵装置,DBZ-63 JB/T2306—1999。", "3.生产厂有启东市南方润滑液压设备有限公司,南通市南方润滑液压设备有限公司,四川川润液压润滑设备有限公司,南", "通市博南润滑液压设备有限公司。"]}]
+}

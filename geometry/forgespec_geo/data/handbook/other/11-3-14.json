@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-3-14「条件黏度换算经验公式」的原样数据（第11篇  润滑与密封 / 第3章  润滑剂）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-3-14 \"条件黏度换算经验公式\" as printed (第11篇  润滑与密封 / 第3章  润滑剂). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 206 页表 11-3-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 206, table 11-3-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-3-14",
+ "layer": "other",
+ "tier": "raw",
+ "title": "条件黏度换算经验公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   206
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第3章  润滑剂",
+  "section": "2.1 润滑油的主要质量指标"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 206, "tables": [
+   {"header_rows": 6, "rows": [
+     [["黏度名称"], ["符号"], ["换算成运动黏度(mm2/s)的公式"]],
+     [["恩氏黏度/°E"], ["E", "t"], ["8.64", "ν =8.0E = (E =1.35~3.2°E)", "t t E t", "t", "4.0", "ν =7.6E- (E>3.2°E)", "t t E t", "t"]],
+     [["赛氏(通用)黏度/s"], ["SU", "t"], ["ν =0.226SU-195/SU(SU =32~100s)", "t t t t", "ν =0.220SU-135/SU(SU>100s)", "t t t t"]],
+     [["赛氏重油黏度/s"], ["SF", "t"], ["ν =2.24SF-184/SF(SF =25~40s)", "t t t t", "ν =2.16SF-60/SF(SF>40s)", "t t t t"]],
+     [["雷氏1号黏度/s"], ["R", "t"], ["ν =0.260R-179/R(R =34~100s)", "t t t t", "ν =0.247R-50/R(R>100s)", "t t t t"]],
+     [["雷氏2号黏度/s"], ["RA", "t"], ["ν =2.46RA-100/RA(RA =32~90s)", "t t t t", "ν =2.45RA (RA>90s)", "t t t"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["黏度名称"], ["符号"], ["换算成运动黏度(mm2/s)的公式"]]},
+      {"row": 1, "cells": [["恩氏黏度/°E"], ["E", "t"], ["8.64", "ν =8.0E = (E =1.35~3.2°E)", "t t E t", "t", "4.0", "ν =7.6E- (E>3.2°E)", "t t E t", "t"]]},
+      {"row": 2, "cells": [["赛氏(通用)黏度/s"], ["SU", "t"], ["ν =0.226SU-195/SU(SU =32~100s)", "t t t t", "ν =0.220SU-135/SU(SU>100s)", "t t t t"]]},
+      {"row": 3, "cells": [["赛氏重油黏度/s"], ["SF", "t"], ["ν =2.24SF-184/SF(SF =25~40s)", "t t t t", "ν =2.16SF-60/SF(SF>40s)", "t t t t"]]},
+      {"row": 4, "cells": [["雷氏1号黏度/s"], ["R", "t"], ["ν =0.260R-179/R(R =34~100s)", "t t t t", "ν =0.247R-50/R(R>100s)", "t t t t"]]},
+      {"row": 5, "cells": [["雷氏2号黏度/s"], ["RA", "t"], ["ν =2.46RA-100/RA(RA =32~90s)", "t t t t", "ν =2.45RA (RA>90s)", "t t t"]]}]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-3-67「液压离合器型式与应用」的原样数据（第7篇  轴及其连接 / 第3章  离合器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-3-67 \"液压离合器型式与应用\" as printed (第7篇  轴及其连接 / 第3章  离合器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 676 页表 7-3-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 676, table 7-3-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-3-67",
+ "layer": "other",
+ "tier": "raw",
+ "title": "液压离合器型式与应用",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   676
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第3章  离合器",
+  "section": "7.1 液压离合器的特点、型式与应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 676, "text": ["型式", "活塞式多盘液压离合器", "柱塞式多盘液压离合器", "简图", "1—弹簧;2—离合器片;3,4—柱塞;5—制动器片;", "6—箱体;7—轴", "利用柱塞代替活塞,一般用于中小型离合器,如机床用离合器。图中左侧", "活塞推力大,动作灵敏,但加工精度要求", "特点", "为离合器,右侧为制动器。接合时由A处进油,推动12个柱塞3压紧离合", "高。常用于机床、工程机械、军事车辆、船", "与应", "器片2,分离时柱塞3卸压,由弹簧1复位,多个柱塞工作,加压均匀,但结构", "用", "舶等", "复杂。由B处进油推动另外6个柱塞4,压紧制动器片5,使轴7受到制动", "7.2 液压离合器的计算", "传递转矩可按表7-3-2及表7-3-20中的公式计算,其余按表7-3-68中公式计算。"]}]
+}

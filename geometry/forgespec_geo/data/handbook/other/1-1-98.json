@@ -1,0 +1,68 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-98「开口薄壁杆约束扭转」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-98 \"开口薄壁杆约束扭转\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 161–162 页表 1-1-98，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 161–162, table 1-1-98, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-98",
+ "layer": "other",
+ "tier": "raw",
+ "title": "开口薄壁杆约束扭转",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   161,
+   162
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": ") sinφ]"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 161, "tables": [
+   {"header_rows": 8, "rows": [
+     [["支承及载荷情况"], ["B(z)"], ["M (z)", "ω"]],
+     [["B(0)", "B(l)", "z", "l"], ["shk(l -z)", "B(0)", "shkl", "shkz", "+B(l)", "shkl"], ["chk(1 -z)", "-B(0)k", "shkl", "chkz", "+B(l)k", "shkl"]],
+     [["z", "B", "a", "z", "l"], ["z≤a", "chk(l -a)", "B chkz", "chkl", "z≥a", "shk(l -z)", "-Bk shka", "chkl"], ["z≤a", "chk(l -a)", "Bk shkz", "shkl", "z≥a", "chk(l -z)", "Bk shka", "chkl"]],
+     [["B(l)", "z", "l"], ["chkz", "B(l)", "chkl"], ["shkz", "B(l)k", "chkl"]],
+     [["m", "z", "l"], ["é chk( l -z) ù", "ê ú", "m 2", "ê1 - ú", "k2 kl", "ê ch ú", "ë 2 û"], ["shk( l -z)", "m 2", "k kl", "ch", "2"]],
+     [["T", "z", "l 0 2 l 0 2", "l"], ["T shkz", "2k kl", "ch", "2"], ["T chkz", "2 kl", "ch", "2"]],
+     [["T", "z", "l"], ["T shk(1 -z)", "-", "k chkl"], ["chk(l -z)", "T", "chkl"]],
+     [["m", "z", "l"], ["m", "- [klshk(l -z)", "k2chkl", "-chkl +chkz]"], ["m", "- [shkz -klchk", "kchkl", "(l -z)]"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["支承及载荷情况"], ["B(z)"], ["M (z)", "ω"]]},
+      {"row": 1, "cells": [["B(0)", "B(l)", "z", "l"], ["shk(l -z)", "B(0)", "shkl", "shkz", "+B(l)", "shkl"], ["chk(1 -z)", "-B(0)k", "shkl", "chkz", "+B(l)k", "shkl"]]},
+      {"row": 2, "cells": [["z", "B", "a", "z", "l"], ["z≤a", "chk(l -a)", "B chkz", "chkl", "z≥a", "shk(l -z)", "-Bk shka", "chkl"], ["z≤a", "chk(l -a)", "Bk shkz", "shkl", "z≥a", "chk(l -z)", "Bk shka", "chkl"]]},
+      {"row": 3, "cells": [["B(l)", "z", "l"], ["chkz", "B(l)", "chkl"], ["shkz", "B(l)k", "chkl"]]},
+      {"row": 4, "cells": [["m", "z", "l"], ["é chk( l -z) ù", "ê ú", "m 2", "ê1 - ú", "k2 kl", "ê ch ú", "ë 2 û"], ["shk( l -z)", "m 2", "k kl", "ch", "2"]]},
+      {"row": 5, "cells": [["T", "z", "l 0 2 l 0 2", "l"], ["T shkz", "2k kl", "ch", "2"], ["T chkz", "2 kl", "ch", "2"]]},
+      {"row": 6, "cells": [["T", "z", "l"], ["T shk(1 -z)", "-", "k chkl"], ["chk(l -z)", "T", "chkl"]]},
+      {"row": 7, "cells": [["m", "z", "l"], ["m", "- [klshk(l -z)", "k2chkl", "-chkl +chkz]"], ["m", "- [shkz -klchk", "kchkl", "(l -z)]"]]}]}}]},
+  {"page": 162, "tables": [
+   {"header_rows": 6, "rows": [
+     [["支承及载荷情况"], ["B(z)"], ["M (z)", "ω"]],
+     [["z", "T", "a", "z", "l"], ["z≤a", "T", "- {[shkl -shk(l -a)]", "kchkl", "chkz -chklshkz}", "z≥a", "T", "shk(l -z)(chka -1)", "kchkl"], ["z≤a", "T", "{chkl·chkz -[shkl", "chkl", "-shk(1 -a)]shkz}", "z≥a", "T", "- chk(l -z)(chka -1)", "chkl"]],
+     [["z", "T", "l 0 2 l 0 2", "l"], ["chkz -chk( l -z)", "T 2", "2k kl", "sh", "2"], ["shkz +shk( l -z)", "T 2", "2 kl", "sh", "2"]],
+     [["m", "z", "l"], ["é klchk( 1 -z) ù", "ê ú", "m 2", "ê1 - ú", "k2 kl", "ê 2sh ú", "ë 2 û"], ["shk( l -z)", "ml 2", "2 kl", "sh", "2"]],
+     [["m", "z", "l"], ["é", "m ê", "1 -chk(l -z) +shk(l", "k2 ê", "ë", "k2l2ù", "1 +klshkl -chkl - ú", "2", "-z) ú", "klchkl -shkl û"], ["é", "m ê", "shk(l -z) -chk(l -z)", "k ê", "ë", "k2l2ù", "1 +klshkl -chkl - ú", "2", "× ú", "klchkl -shkl û"]],
+     [["T", "z", "l 0 2", "z", "l"], ["l", "z≤", "2", "T 1", "k klchkl -shkl", "× (klch kl -sh kl - kl ) shkz", "2 2 2", "l", "z≥", "2", "T [ shkz", "k klchkl -shkl", "× (klch kl -sh kl - kl )", "2 2 2", "-shk(z - l ) ]", "2"], ["l", "z≤", "2", "T", "shkl -klchkl", "(klch kl -sh kl - kl ) chkz", "2 2 2", "l", "z≥", "2", "T[ chkz", "shkl -klchkl", "× (klch kl -sh kl - kl )", "2 2 2", "+chk(z - l ) ]", "2"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["支承及载荷情况"], ["B(z)"], ["M (z)", "ω"]]},
+      {"row": 1, "cells": [["z", "T", "a", "z", "l"], ["z≤a", "T", "- {[shkl -shk(l -a)]", "kchkl", "chkz -chklshkz}", "z≥a", "T", "shk(l -z)(chka -1)", "kchkl"], ["z≤a", "T", "{chkl·chkz -[shkl", "chkl", "-shk(1 -a)]shkz}", "z≥a", "T", "- chk(l -z)(chka -1)", "chkl"]]},
+      {"row": 2, "cells": [["z", "T", "l 0 2 l 0 2", "l"], ["chkz -chk( l -z)", "T 2", "2k kl", "sh", "2"], ["shkz +shk( l -z)", "T 2", "2 kl", "sh", "2"]]},
+      {"row": 3, "cells": [["m", "z", "l"], ["é klchk( 1 -z) ù", "ê ú", "m 2", "ê1 - ú", "k2 kl", "ê 2sh ú", "ë 2 û"], ["shk( l -z)", "ml 2", "2 kl", "sh", "2"]]},
+      {"row": 4, "cells": [["m", "z", "l"], ["é", "m ê", "1 -chk(l -z) +shk(l", "k2 ê", "ë", "k2l2ù", "1 +klshkl -chkl - ú", "2", "-z) ú", "klchkl -shkl û"], ["é", "m ê", "shk(l -z) -chk(l -z)", "k ê", "ë", "k2l2ù", "1 +klshkl -chkl - ú", "2", "× ú", "klchkl -shkl û"]]},
+      {"row": 5, "cells": [["T", "z", "l 0 2", "z", "l"], ["l", "z≤", "2", "T 1", "k klchkl -shkl", "× (klch kl -sh kl - kl ) shkz", "2 2 2", "l", "z≥", "2", "T [ shkz", "k klchkl -shkl", "× (klch kl -sh kl - kl )", "2 2 2", "-shk(z - l ) ]", "2"], ["l", "z≤", "2", "T", "shkl -klchkl", "(klch kl -sh kl - kl ) chkz", "2 2 2", "l", "z≥", "2", "T[ chkz", "shkl -klchkl", "× (klch kl -sh kl - kl )", "2 2 2", "+chk(z - l ) ]", "2"]]}]}}]}]
+}

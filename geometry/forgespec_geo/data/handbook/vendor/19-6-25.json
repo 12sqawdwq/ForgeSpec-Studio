@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-6-25「ZFB系列防闭塞装置外形尺寸」的原样数据（第19篇  机械振动的控制及利用 / 第6章  机械振动的利用）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-6-25 \"ZFB系列防闭塞装置外形尺寸\" as printed (第19篇  机械振动的控制及利用 / 第6章  机械振动的利用). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1058 页表 19-6-25，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1058, table 19-6-25, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-6-25",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "ZFB系列防闭塞装置外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1058
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第6章  机械振动的利用",
+  "section": "9.2 仓壁振动器"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1058, "text": ["H", "φ", "\u0017\u0003\u0003\u0003d", "h", "C", "D", "A", "B", "L", "型号", "ZFB-3", "ZFB-4", "ZFB-5", "ZFB-6", "ZFB-9", "ZFB-12", "ZFB-20", "ZFB-30", "尺寸", "240", "240", "280", "280", "420", "520", "520", "523", "L", "180", "180", "190", "190", "310", "320", "320", "363", "A", "190", "190", "200", "200", "250", "360", "360", "410", "B", "215", "215", "225", "225", "240", "290", "290", "360", "H", "140", "140", "150", "150", "250", "260", "260", "303", "C", "150", "150", "160", "160", "200", "300", "300", "390", "D", "10", "10", "14", "14", "20", "22", "34", "34", "φ", "仓壁振动器的安装位置见图19-6-51", "图19-6-51 仓壁振动器的安装位置图", "9.3 橡胶——金属螺旋复合弹簧", "复合弹簧是由金属螺旋弹簧与橡胶(或其他高分子材料)经热塑处理后复合而成的一种筒状弹性体。还可"]}]
+}

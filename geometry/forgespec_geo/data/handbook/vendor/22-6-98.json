@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-98「2.2.3 BOSCHNG6带集成放大器比例溢流阀」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-98 \"2.2.3 BOSCHNG6带集成放大器比例溢流阀\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1187 页表 22-6-98，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1187, table 22-6-98, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-98",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.3 BOSCHNG6带集成放大器比例溢流阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1187
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1187, "text": ["结", "构", "外", "形", "及", "性", "能", "曲", "线", "安装类型", "板式,连接尺寸符合NG6(ISO4401)", "安装位置", "任意", "-20~50", "-20~80", "环境温度/°C", "油液温度/°C", "符合DIN51524-535液压油,使用其他", "20~100(推荐)", "工作介质", "黏度范围/mm2·s-1", "油液时,先向厂家咨询", "10~800(最大)", "通过采用βx=75过滤器达到x=10,允许污染等级NAS1638-8,ISO4406-17/14", "清洁度", "技", "工作压力范围/MPa", "额定流量", "0.3~8.0,0.4~18,0.5~25,", "1.0(最大1.5)", "0.8~31.5", "(当Q=1L·min-1)", "/L·min-1", "术", "最高工作压力/MPa", "P口:31.5   T口:≤0.2(静态25)", "性", "滞环", "≤0.2%", "分辨率", "≤0.1%", "制造公差", "≤±5%", "能", "响应100%指令信号", "30ms", "<1%,当ΔT=72°F(22°C)", "温漂", "响应10%指令信号", "10ms", "暂载率", "100%", "防护等级", "IP65DIN40050和IEC14434/5", "电源:端子A:", "额定24VDC", "7芯插头Pg11", "连接", "B:OV", "最小21VDC/最大40VDC,最大波纹2VDC", "2.2.4 BOSCHNG10比例溢流阀和比例减压阀(带位移控制)"]}]
+}

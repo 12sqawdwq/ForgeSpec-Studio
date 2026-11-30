@@ -1,0 +1,65 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-130「WEH型三位阀机能符号」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-130 \"WEH型三位阀机能符号\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 543 页表 21-7-130，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 543, table 21-7-130, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-130",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WEH型三位阀机能符号",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   543
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.16 WEH电液换向阀及WH液控换向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 543, "tables": [
+   {"header_rows": 16, "rows": [
+     [["弹簧对中式型号"], ["滑阀机能"], ["机能符号"], ["过渡机能符号"]],
+     [["4WEH ...E.../..."], ["E"], [], []],
+     [["4WEH ...F.../..."], ["F"], [], []],
+     [["4WEH ...G.../..."], ["G"], [], []],
+     [["4WEH ...H... /..."], ["H"], [], []],
+     [["4WEH ...J.../..."], ["J"], [], []],
+     [["4WEH ...L.../..."], ["L"], [], []],
+     [["4WEH ...M... /..."], ["M"], [], []],
+     [["4WEH ...P.../..."], ["P"], [], []],
+     [["5WEH ...Q.../..."], ["Q"], [], []],
+     [["4WEH ...R.../..."], ["R"], [], []],
+     [["4WEH ...S.../..."], ["S"], [], []],
+     [["4WEH ...T.../..."], ["T"], [], []],
+     [["4WEH ...U.../..."], ["U"], [], []],
+     [["4WEH ...V.../..."], ["V"], [], []],
+     [["4WEH ...W.../..."], ["W"], [], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["弹簧对中式型号"], ["滑阀机能"], ["机能符号"], ["过渡机能符号"]]},
+      {"row": 1, "cells": [["4WEH ...E.../..."], ["E"], [], []]},
+      {"row": 2, "cells": [["4WEH ...F.../..."], ["F"], [], []]},
+      {"row": 3, "cells": [["4WEH ...G.../..."], ["G"], [], []]},
+      {"row": 4, "cells": [["4WEH ...H... /..."], ["H"], [], []]},
+      {"row": 5, "cells": [["4WEH ...J.../..."], ["J"], [], []]},
+      {"row": 6, "cells": [["4WEH ...L.../..."], ["L"], [], []]},
+      {"row": 7, "cells": [["4WEH ...M... /..."], ["M"], [], []]},
+      {"row": 8, "cells": [["4WEH ...P.../..."], ["P"], [], []]},
+      {"row": 9, "cells": [["5WEH ...Q.../..."], ["Q"], [], []]},
+      {"row": 10, "cells": [["4WEH ...R.../..."], ["R"], [], []]},
+      {"row": 11, "cells": [["4WEH ...S.../..."], ["S"], [], []]},
+      {"row": 12, "cells": [["4WEH ...T.../..."], ["T"], [], []]},
+      {"row": 13, "cells": [["4WEH ...U.../..."], ["U"], [], []]},
+      {"row": 14, "cells": [["4WEH ...V.../..."], ["V"], [], []]},
+      {"row": 15, "cells": [["4WEH ...W.../..."], ["W"], [], []]}]}}]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-17「1.4.2 流量恢复系数与压力恢复系数」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-17 \"1.4.2 流量恢复系数与压力恢复系数\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 899 页表 22-3-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 899, table 22-3-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-17",
+ "layer": "other",
+ "tier": "raw",
+ "title": "1.4.2 流量恢复系数与压力恢复系数",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   899
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": "1.4 射流管阀和射流偏转板阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 899, "tables": [
+   {"header_rows": 4, "rows": [
+     [[], ["流 量 恢 复 系 数"], ["压力恢复系数"], ["总 效 率"]],
+     [[], ["η =Q /Q", "Q 0 s"], ["η =p /p", "p Lm s"], []],
+     [["定义"], ["Q ———流过接收孔的最大空载流量", "0"], ["p ———接收孔内的最大负载压力", "Lm"], ["η=η η", "Q p"]],
+     [[], ["Q ———供油流量", "s"], ["p ———供油压力", "s"], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [[], ["流 量 恢 复 系 数"], ["压力恢复系数"], ["总 效 率"]]},
+      {"row": 1, "cells": [[], ["η =Q /Q", "Q 0 s"], ["η =p /p", "p Lm s"], []]},
+      {"row": 2, "cells": [["定义"], ["Q ———流过接收孔的最大空载流量", "0"], ["p ———接收孔内的最大负载压力", "Lm"], ["η=η η", "Q p"]]},
+      {"row": 3, "cells": [[], ["Q ———供油流量", "s"], ["p ———供油压力", "s"], []]}]}}]}]
+}

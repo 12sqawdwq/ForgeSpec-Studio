@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-66「5.1.1 常用形式」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-66 \"5.1.1 常用形式\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1800 页表 4-2-66，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1800, table 4-2-66, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-66",
+ "layer": "other",
+ "tier": "raw",
+ "title": "5.1.1 常用形式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1800
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "5.1 棘轮机构"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1800, "text": ["棘轮机构的常用形式", "齿  啮  式", "摩  擦  式", "类", "外 接", "内 接", "外 接", "内 接", "别", "单动式     双动式", "简", "图", "1.靠摩擦力传动,运动不准确", "1.靠啮合传动,运动可靠", "2.棘轮转角可无级调节", "2.棘轮转角只能有级调节", "特", "3.噪声较小", "3.噪声较大", "点", "4.承载能力受工作面接触强度限制", "4.承载能力受棘齿的弯曲与挤压强度的限制", "5.为增大摩擦力,可将棘轮截面做成梯形槽"]}]
+}

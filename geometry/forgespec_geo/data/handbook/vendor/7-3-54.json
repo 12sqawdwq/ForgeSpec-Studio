@@ -1,0 +1,76 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-3-54「电磁离合器性能参数」的原样数据（第7篇  轴及其连接 / 第3章  离合器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-3-54 \"电磁离合器性能参数\" as printed (第7篇  轴及其连接 / 第3章  离合器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 665 页表 7-3-54，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 665, table 7-3-54, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-3-54",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "电磁离合器性能参数",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   665
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第3章  离合器",
+  "section": "5.4 电磁离合器及电磁离合制动器产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 665, "tables": [
+   {"header_rows": 2, "rows": [
+     [["规格"], ["额定动转矩/N·m"], [], [], [], [], [], [], ["静转矩/N·m"], [], [], [], [], [], [], ["额定电压", "(DC)/V"], [], [], [], [], [], [], ["线圈消耗功率(20°C)/W"], [], [], [], [], [], [], [], [], [], ["允许最高转速", "/r·min-1"], [], [], [], [], []],
+     [[], ["离合器"], [], ["制动器"], [], [], [], [], ["离合器"], [], [], [], ["制动器"], [], [], [], [], [], [], [], [], [], ["离合器"], [], [], [], [], ["制动器"], [], [], [], [], [], [], [], [], [], []],
+     [["DLZ5-5"], ["5.5"], [], [], [], [], [], [], ["7.5"], [], [], [], [], [], [], ["24"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["8000"], [], [], [], [], []],
+     [["DLZ5-1"], ["10"], [], ["10"], [], [], [], [], ["11"], [], [], [], ["11"], [], [], [], [], [], [], [], [], [], ["16"], [], [], [], [], ["16"], [], [], [], [], ["4000"], [], [], [], [], []],
+     [["DLZ5-10"], ["11"], [], [], [], [], [], [], ["15"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["6000"], [], [], [], [], []],
+     [["DLZ5-20"], ["22"], [], [], [], [], [], [], ["30"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["5000"], [], [], [], [], []],
+     [["DLZ5-8"], ["80"], [], ["80"], [], [], [], [], ["90"], [], [], [], ["90"], [], [], [], [], [], [], [], [], [], ["36"], [], [], [], [], ["38"], [], [], [], [], ["3000"], [], [], [], [], []],
+     [["DLZ5-40"], ["45"], [], [], [], [], [], [], ["60"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["4000"], [], [], [], [], []],
+     [["DLZ5-80"], ["90"], [], [], [], [], [], [], ["120"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["3000"], [], [], [], [], []],
+     [["DLZ5-25"], ["250"], [], ["250"], [], [], [], [], ["275"], [], [], [], ["275"], [], [], [], [], [], [], [], [], [], ["50"], [], [], [], [], ["49"], [], [], [], [], ["2000"], [], [], [], [], []],
+     [["规格"], ["A", "1"], ["A", "2"], [], [], ["B", "1"], [], ["B", "2"], [], [], ["C"], [], ["D", "1"], [], ["E"], [], [], ["F"], [], ["G"], [], ["K"], [], [], ["L"], ["M"], [], [], ["N"], ["V", "1"], [], [], [], [], [], ["V", "2"], [], []],
+     [[], ["mm"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["DLZ5-1"], ["65"], ["90"], [], [], ["90"], [], ["105"], [], [], ["65"], [], ["100"], [], ["27.5"], [], [], ["58"], [], ["10"], [], ["126"], [], [], ["217"], ["57"], [], [], ["37"], ["M4深8"], [], [], [], [], [], ["3×M4深6"], [], []],
+     [["DLZ5-8"], ["135"], ["160"], [], [], ["175"], [], ["185"], [], [], ["112"], [], ["190"], [], ["42"], [], [], ["97"], [], ["15"], [], ["221"], [], [], ["399"], ["113"], [], [], ["62"], ["M6深11"], [], [], [], [], [], ["6×M5深8"], [], []],
+     [["DLZ5-25"], ["180"], ["225"], [], [], ["225"], [], ["255"], [], [], ["160"], [], ["280"], [], ["45"], [], [], ["126"], [], ["20"], [], ["315"], [], [], ["611"], ["179"], [], [], ["100"], ["M10深17"], [], [], [], [], [], ["6×M6深12"], [], []],
+     [["规格"], ["X", "1"], [], [], ["X", "2"], [], ["Z", "1"], [], [], ["Z", "2"], [], ["φ", "1"], [], ["φ", "2"], [], [], ["Q", "1"], [], ["Q", "2"], [], ["Q", "3"], [], [], ["h", "1"], [], [], ["h", "2"], [], [], [], ["e", "1"], [], [], ["e", "2"], [], [], ["δ"], []],
+     [[], ["mm"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["DLZ5-1"], ["3×120°"], [], [], ["60°"], [], ["13.5"], [], [], ["6.5"], [], ["14"], [], ["45"], [], [], ["30"], [], ["25"], [], ["78.5"], [], [], ["11 0", "-0.1"], [], [], ["42 0", "-0.1"], [], [], [], [], ["5"], [], [], ["5"], [], [], ["0.2"]],
+     [["DLZ5-8"], ["6×60°"], [], [], ["30°"], [], ["24"], [], [], ["11"], [], ["28"], [], ["75"], [], [], ["60"], [], ["50"], [], ["149"], [], [], ["24 0", "-0.2"], [], [], ["71 0", "-0.1"], [], [], [], [], ["8"], [], [], ["8"], [], [], ["0.3"]],
+     [["DLZ5-25"], ["6×60°"], [], [], ["30°"], [], ["28"], [], [], ["14"], [], ["42"], [], ["110"], [], [], ["110"], [], ["65"], [], ["231"], [], [], ["37 0", "-0.2"], [], [], ["104 0", "-0.2"], [], [], [], [], ["12"], [], [], ["16"], [], [], ["0.5"]]],
+    "normalized": {"columns": ["规格", "额定动转矩/N·m / 离合器", "额定动转矩/N·m", "额定动转矩/N·m / 制动器", "额定动转矩/N·m", "额定动转矩/N·m", "额定动转矩/N·m", "额定动转矩/N·m", "静转矩/N·m / 离合器", "静转矩/N·m", "静转矩/N·m", "静转矩/N·m", "静转矩/N·m / 制动器", "静转矩/N·m", "静转矩/N·m", "额定电压 (DC)/V", "额定电压 (DC)/V", "额定电压 (DC)/V", "额定电压 (DC)/V", "额定电压 (DC)/V", "额定电压 (DC)/V", "额定电压 (DC)/V", "线圈消耗功率(20°C)/W / 离合器", "线圈消耗功率(20°C)/W", "线圈消耗功率(20°C)/W", "线圈消耗功率(20°C)/W", "线圈消耗功率(20°C)/W", "线圈消耗功率(20°C)/W / 制动器", "线圈消耗功率(20°C)/W", "线圈消耗功率(20°C)/W", "线圈消耗功率(20°C)/W", "线圈消耗功率(20°C)/W", "允许最高转速 /r·min-1", "允许最高转速 /r·min-1", "允许最高转速 /r·min-1", "允许最高转速 /r·min-1", "允许最高转速 /r·min-1", "允许最高转速 /r·min-1"],
+     "rows": [
+      ["DLZ5-5", "5.5", null, null, null, null, null, null, "7.5", null, null, null, null, null, null, "24", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "8000", null, null, null, null, null],
+      ["DLZ5-1", "10", null, "10", null, null, null, null, "11", null, null, null, "11", null, null, null, null, null, null, null, null, null, "16", null, null, null, null, "16", null, null, null, null, "4000", null, null, null, null, null],
+      ["DLZ5-10", "11", null, null, null, null, null, null, "15", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "6000", null, null, null, null, null],
+      ["DLZ5-20", "22", null, null, null, null, null, null, "30", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "5000", null, null, null, null, null],
+      ["DLZ5-8", "80", null, "80", null, null, null, null, "90", null, null, null, "90", null, null, null, null, null, null, null, null, null, "36", null, null, null, null, "38", null, null, null, null, "3000", null, null, null, null, null],
+      ["DLZ5-40", "45", null, null, null, null, null, null, "60", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "4000", null, null, null, null, null],
+      ["DLZ5-80", "90", null, null, null, null, null, null, "120", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "3000", null, null, null, null, null],
+      ["DLZ5-25", "250", null, "250", null, null, null, null, "275", null, null, null, "275", null, null, null, null, null, null, null, null, null, "50", null, null, null, null, "49", null, null, null, null, "2000", null, null, null, null, null],
+      ["规格", "A", "A", null, null, "B", null, "B", null, null, "C", null, "D", null, "E", null, null, "F", null, "G", null, "K", null, null, "L", "M", null, null, "N", "V", null, null, null, null, null, "V", null, null],
+      ["规格", "1", "2", null, null, "1", null, "2", null, null, "C", null, "1", null, "E", null, null, "F", null, "G", null, "K", null, null, "L", "M", null, null, "N", "1", null, null, null, null, null, "2", null, null],
+      [null, "mm", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["DLZ5-1", "65", "90", null, null, "90", null, "105", null, null, "65", null, "100", null, "27.5", null, null, "58", null, "10", null, "126", null, null, "217", "57", null, null, "37", "M4深8", null, null, null, null, null, "3×M4深6", null, null],
+      ["DLZ5-8", "135", "160", null, null, "175", null, "185", null, null, "112", null, "190", null, "42", null, null, "97", null, "15", null, "221", null, null, "399", "113", null, null, "62", "M6深11", null, null, null, null, null, "6×M5深8", null, null],
+      ["DLZ5-25", "180", "225", null, null, "225", null, "255", null, null, "160", null, "280", null, "45", null, null, "126", null, "20", null, "315", null, null, "611", "179", null, null, "100", "M10深17", null, null, null, null, null, "6×M6深12", null, null],
+      ["规格", "X", null, null, "X", null, "Z", null, null, "Z", null, "φ", null, "φ", null, null, "Q", null, "Q", null, "Q", null, null, "h", null, null, "h", null, null, null, "e", null, null, "e", null, null, "δ", null],
+      ["规格", "1", null, null, "2", null, "1", null, null, "2", null, "1", null, "2", null, null, "1", null, "2", null, "3", null, null, "1", null, null, "2", null, null, null, "1", null, null, "2", null, null, "δ", null],
+      [null, "mm", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["DLZ5-1", "3×120°", null, null, "60°", null, "13.5", null, null, "6.5", null, "14", null, "45", null, null, "30", null, "25", null, "78.5", null, null, "11 0", null, null, "42 0", null, null, null, null, "5", null, null, "5", null, null, "0.2"],
+      ["DLZ5-1", "3×120°", null, null, "60°", null, "13.5", null, null, "6.5", null, "14", null, "45", null, null, "30", null, "25", null, "78.5", null, null, "-0.1", null, null, "-0.1", null, null, null, null, "5", null, null, "5", null, null, "0.2"],
+      ["DLZ5-8", "6×60°", null, null, "30°", null, "24", null, null, "11", null, "28", null, "75", null, null, "60", null, "50", null, "149", null, null, "24 0", null, null, "71 0", null, null, null, null, "8", null, null, "8", null, null, "0.3"],
+      ["DLZ5-8", "6×60°", null, null, "30°", null, "24", null, null, "11", null, "28", null, "75", null, null, "60", null, "50", null, "149", null, null, "-0.2", null, null, "-0.1", null, null, null, null, "8", null, null, "8", null, null, "0.3"],
+      ["DLZ5-25", "6×60°", null, null, "30°", null, "28", null, null, "14", null, "42", null, "110", null, null, "110", null, "65", null, "231", null, null, "37 0", null, null, "104 0", null, null, null, null, "12", null, null, "16", null, null, "0.5"],
+      ["DLZ5-25", "6×60°", null, null, "30°", null, "28", null, null, "14", null, "42", null, "110", null, null, "110", null, "65", null, "231", null, null, "-0.2", null, null, "-0.2", null, null, null, null, "12", null, null, "16", null, null, "0.5"]],
+     "unaligned": [
+      ]}}]}]
+}

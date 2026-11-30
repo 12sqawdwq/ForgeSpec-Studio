@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-101「橡胶轴承型式」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-101 \"橡胶轴承型式\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 932–933 页表 8-1-101，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 932–933, table 8-1-101, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-101",
+ "layer": "other",
+ "tier": "raw",
+ "title": "橡胶轴承型式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   932,
+   933
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.15 橡胶轴承"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 932, "text": ["橡胶轴承的型式", "型    式", "结构说明及应用示例", "多", "边", "形", "导", "水", "沟", "橡胶轴承压入轴承座后,内孔", "泵橡胶轴承和轴套", "+0.15", "φ30.5应磨成φ30.5", "+0.10"]},
+  {"page": 933, "text": ["型    式", "结构说明及应用示例", "半", "圆", "形", "导", "水", "沟", "导水沟槽数目一般为4~8条", "(成双数),其型式除水轮泵暂仍", "水田圆盘橡胶轴承", "用半圆式外,其余建议用多边式", "CHB水润滑橡胶轴承系列", "型号说明:", "CHB1210- d", "- n", "宽度系数(n=1.5时为标准长,可省略)", "内径", "mm"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-133「DXR型链条自动润滑装置」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-133 \"DXR型链条自动润滑装置\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 166 页表 11-1-133，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 166, table 11-1-133, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-133",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DXR型链条自动润滑装置",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   166
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "7.3 专用油气润滑装置"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 166, "text": ["原", "理", "图", "DXR型自动润滑装置工作原理图", "1—油箱;2—气动泵;3—电磁空气阀;4—红外线光电开关;5—电控箱", "适用速度范围", "润滑油量", "空气压力", "油箱容积", "质量", "型号", "润滑点数", "电气参数", "/MPa", "/L", "/kg", "/m·min-1", "/mL·点-1", "基", "本", "DXR-12", "0.17", "2", "8", "8", "AC,220V,", "参", "DXR-13", "0~18", "0.4~0.7", "0.12", "3", "8", "8", "数", "50Hz", "DXR-14", "0.17", "4", "25", "25", "链条自动润滑装置适用于对悬挂式、地面式输送系统的各个运动接点(链条、销轴、滚轮、轨道等)自动、定量进行润滑。", "应", "润滑装置由油箱、气动泵等组成,参见上图。当光电开关发出信号时,电磁气阀通电,气动泵工作,混合的油-空气喷向润滑", "用", "点。系统工作时,光电开关不断发出信号,使每个润滑点均可得到润滑", "7.3.3 行车轨道润滑装置(摘自JB/ZQ4736—2006)"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-5-3「电液比例技术优势特点」的原样数据（第22篇  液压控制 / 第5章  电液比例系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-5-3 \"电液比例技术优势特点\" as printed (第22篇  液压控制 / 第5章  电液比例系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1002 页表 22-5-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1002, table 22-5-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-5-3",
+ "layer": "other",
+ "tier": "raw",
+ "title": "电液比例技术优势特点",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1002
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第5章  电液比例系统的设计计算",
+  "section": "1.1 电液比例系统的组成、原理、分类及特点"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1002, "text": ["电液比例系统的技术优势与基本特点", "电气或电子技术在信号的检测、放大、处理和传输等方面比其他方式具有明显的优势,特别是现代微", "电子集成技术和计算机科学的进展,使得这种优势更显突出。因此,工程控制系统的指令及信号处理单", "电液控制的技术优势", "元和检测反馈单元几乎无一例外地采用了电子器件。而在功率转换放大单元和执行部件方面,液压元", "件则有更多的优越性。电液控制技术集合了电控与液压的交叉技术优势", "可明显地简化液压系统,实现复杂程序控制;引进微电子技术的优势,利用电信号便于远距", "电液比例控制系统的基本", "离控制,以及实现计算机或总线检测与控制;电液控制的快速性,是传统开关阀控制无法达到", "特点", "的;利用反馈,提高控制精度或实现特定的控制目标;便于机电一体化的实现"]}]
+}

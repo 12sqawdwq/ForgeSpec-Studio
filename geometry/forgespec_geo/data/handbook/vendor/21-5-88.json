@@ -1,0 +1,75 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-88「4.3.2 A6VG变量马达」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-88 \"4.3.2 A6VG变量马达\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 265 页表 21-5-88，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 265, table 21-5-88, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-88",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "4.3.2 A6VG变量马达",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   265
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "4.3 柱塞液压马达"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 265, "tables": [
+   {"header_rows": 0, "rows": [
+     [["规 格"], [], ["107"], ["125"]],
+     [["HD液控变量"], [], ["•"], ["•"]],
+     [["HA高压自动变量"], [], ["•"], ["•"]],
+     [["MA手动变量"], [], ["•"], ["•"]],
+     [["排量/mL·r-1"], ["V", "gmax"], ["107"], ["125"]],
+     [[], ["V", "gmin"], ["21.8"], ["21.8"]],
+     [["最大允许流量Q /L·min-1", "gmax"], [], ["342"], ["400"]],
+     [["最高转速(在Q 下)n /r·min-1", "max max"], ["在V", "gmax"], ["3200"], ["3200"]],
+     [[], ["在V <V", "g gmax"], ["4200"], ["4200"]],
+     [["转矩常数M /N·m·MPa-1", "x"], ["在V", "gmax"], ["1.7"], ["1.7"]],
+     [[], ["在V", "gmin"], ["0.35"], ["0.34"]],
+     [["最大转矩(在Δp=35MPa)M /N·m", "max"], ["在V", "gmax"], ["594"], ["696"]],
+     [[], ["在V", "gmin"], ["171"], ["201"]],
+     [["最大输出功率(在35MPa和Q 下)/kW", "max"], [], ["187"], ["199"]],
+     [["惯性矩/kg·m2"], [], ["0.0127"], ["0.0127"]],
+     [["质量/kg"], [], ["46.5"], ["46.5"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ["规 格", null, "107", "125"],
+      ["HD液控变量", null, "•", "•"],
+      ["HA高压自动变量", null, "•", "•"],
+      ["MA手动变量", null, "•", "•"],
+      ["排量/mL·r-1", "V", "107", "125"],
+      ["排量/mL·r-1", "gmax", "107", "125"],
+      [null, "V", "21.8", "21.8"],
+      [null, "gmin", "21.8", "21.8"],
+      ["最大允许流量Q /L·min-1", null, "342", "400"],
+      ["gmax", null, "342", "400"],
+      ["最高转速(在Q 下)n /r·min-1", "在V", "3200", "3200"],
+      ["max max", "gmax", "3200", "3200"],
+      [null, "在V <V", "4200", "4200"],
+      [null, "g gmax", "4200", "4200"],
+      ["转矩常数M /N·m·MPa-1", "在V", "1.7", "1.7"],
+      ["x", "gmax", "1.7", "1.7"],
+      [null, "在V", "0.35", "0.34"],
+      [null, "gmin", "0.35", "0.34"],
+      ["最大转矩(在Δp=35MPa)M /N·m", "在V", "594", "696"],
+      ["max", "gmax", "594", "696"],
+      [null, "在V", "171", "201"],
+      [null, "gmin", "171", "201"],
+      ["最大输出功率(在35MPa和Q 下)/kW", null, "187", "199"],
+      ["max", null, "187", "199"],
+      ["惯性矩/kg·m2", null, "0.0127", "0.0127"],
+      ["质量/kg", null, "46.5", "46.5"]],
+     "unaligned": [
+      ]}}]}]
+}

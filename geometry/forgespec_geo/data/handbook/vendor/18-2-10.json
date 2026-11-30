@@ -1,0 +1,47 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-10「WL型双回路行程开关型式及额定值」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-10 \"WL型双回路行程开关型式及额定值\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 766 页表 18-2-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 766, table 18-2-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-10",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WL型双回路行程开关型式及额定值",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   766
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "2.5 WL型双回路行程开关"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 766, "tables": [
+   {"header_rows": 7, "rows": [
+     [["型 式"], ["使用类别及额定值"], ["热电流"], ["显示灯"]],
+     [["WL□-□型"], ["AC-152A/250V", "DC-122A/48V"], ["10A"], ["—"]],
+     [["WL01□-□型"], ["AC-140.1A/125V", "DC-120.1A/48V"], ["0.5A"], ["—"]],
+     [["WL□-□LE型"], ["AC-152A/250V"], ["10A"], ["氖灯"]],
+     [["WL01□-□LE型"], ["AC-140.1A/125V"], ["0.5A"], ["氖灯"]],
+     [["WL□-□LD型"], ["AC-152A/115V", "DC-122A/48V"], ["10A"], ["LED"]],
+     [["WL01□-□LD型"], ["AC-140.1A/115V", "DC-120.1A/48V"], ["0.5A"], ["LED"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["型 式"], ["使用类别及额定值"], ["热电流"], ["显示灯"]]},
+      {"row": 1, "cells": [["WL□-□型"], ["AC-152A/250V", "DC-122A/48V"], ["10A"], ["—"]]},
+      {"row": 2, "cells": [["WL01□-□型"], ["AC-140.1A/125V", "DC-120.1A/48V"], ["0.5A"], ["—"]]},
+      {"row": 3, "cells": [["WL□-□LE型"], ["AC-152A/250V"], ["10A"], ["氖灯"]]},
+      {"row": 4, "cells": [["WL01□-□LE型"], ["AC-140.1A/125V"], ["0.5A"], ["氖灯"]]},
+      {"row": 5, "cells": [["WL□-□LD型"], ["AC-152A/115V", "DC-122A/48V"], ["10A"], ["LED"]]},
+      {"row": 6, "cells": [["WL01□-□LD型"], ["AC-140.1A/115V", "DC-120.1A/48V"], ["0.5A"], ["LED"]]}]}}]}]
+}

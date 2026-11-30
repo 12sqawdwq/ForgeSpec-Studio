@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-1-13「辊型计算参数值」的原样数据（第5篇  机械产品结构设计 / 第1章  机械结构设计概念）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-1-13 \"辊型计算参数值\" as printed (第5篇  机械产品结构设计 / 第1章  机械结构设计概念). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1934 页表 5-1-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1934, table 5-1-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-1-13",
+ "layer": "other",
+ "tier": "raw",
+ "title": "辊型计算参数值",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1934
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第1章  机械结构设计概念",
+  "section": "4.4 采用优化设计方法寻求最优方案"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1934, "tables": [
+   {"header_rows": 1, "rows": [
+     [[], ["δ /mm", "0"], ["l /mm", "y"], ["β"], ["z", "δ \u0013", "y", "ly"]],
+     [["支承辊"], ["0.98"], ["130"], ["4"], []],
+     [["中间辊"], ["0.55"], ["240"], ["4"], []]],
+    "normalized": {"columns": ["", "δ /mm 0", "l /mm y", "β", "z δ \u0013 y ly"],
+     "rows": [
+      ["支承辊", "0.98", "130", "4", null],
+      ["中间辊", "0.55", "240", "4", null]],
+     "unaligned": [
+      ]}}]}]
+}

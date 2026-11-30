@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-10-24「倾斜通道尺寸」的原样数据（第1篇   一般设计资料 / 第10章  人机工程学有关功能参数）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-10-24 \"倾斜通道尺寸\" as printed (第1篇   一般设计资料 / 第10章  人机工程学有关功能参数). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 758 页表 1-10-24，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 758, table 1-10-24, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-10-24",
+ "layer": "other",
+ "tier": "raw",
+ "title": "倾斜通道尺寸",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   758
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第10章  人机工程学有关功能参数",
+  "section": "8.3 倾斜通道"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 758, "text": ["倾 斜 通 道", "抓  梯", "宽度(立柱间的距离)为40~45cm,蹬的最佳直径3cm,", "蹬的最佳距离30cm,最大高度9m,>3m应设安全带", "斜  梯", "阶  梯", "坡  道", "最佳宽度为110cm(最小为75cm),最", "最小宽度为120cm,台阶间的最佳阶", "佳斜度5.5°(对车站入口为12°)", "高和阶距的比例为17/29,推荐13/37、", "对于单通道最小宽度为60cm", "14/34、15/33、16/31、18/27、19/25"]}]
+}

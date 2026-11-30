@@ -1,0 +1,46 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-67「拉氏变换简表」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-67 \"拉氏变换简表\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 109–110 页表 1-1-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 109–110, table 1-1-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-67",
+ "layer": "other",
+ "tier": "raw",
+ "title": "拉氏变换简表",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   109,
+   110
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "∫Q(x)e∫P(x)dxdx+C"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 109, "tables": [
+   {"header_rows": 1, "rows": [
+     [["F(s)=L[f(t)]"], ["f(t)"], ["F(s)=L[f(t)]"], ["f(t)"]],
+     [["1", "1", "s", "1", "s2", "1", "sn", "1", "s+a", "1", "(s+a)2", "s", "(s+a)2", "1", "(s+a)3", "s", "(s+a)3", "1", "(s+a)n", "sn", "(s+a)n+1", "1", "s(s+a)", "1", "(a≠b)", "(s+a)(s+b)", "s", "(a≠b)", "(s+a)(s+b)", "1", "s(s+a)(s+b)", "(a≠b)"], ["单位脉冲 δ(t)", "0 t<0", "单位阶跃u(t)={", "1 t≥0", "0 t<0", "单位斜坡r(t)={", "t t≥0", "tn-1", "(n=1,2,3,...)", "(n-1)!", "e-at", "te-at", "(1-at)e-at", "1", "t2e-at", "2", "a", "t1- t e-at", "2", "1", "tn-1e-at", "(n-1)!", "(n=1,2,3,...)", "n n! (-at)k", "e-at∑", "(n-k)! (k!)2", "k=0", "(n=1,2,3,...)", "1", "(1-e-at)", "a", "1", "(e-at-e-bt)", "b-a", "1", "(be-bt-ae-at)", "b-a", "1 1", "1+ (be-at-ae-bt)", "ab a-b"], ["1", "(s+a)(s+b)(s+c)", "(a,b,c不等)", "s", "(s+a)(s+b)(s+c)", "(a,b,c不等)", "s2", "(s+a)(s+b)(s+c)", "(a,b,c不等)", "1", "(a≠b)", "(s+a)(s+b)2", "s", "(a≠b)", "(s+a)(s+b)2", "1", "(s+a)2+b2", "s+a", "(s+a)2+b2", "s", "(s+a)2+b2", "s+a", "(s+a)2-b2", "b", "(s+a)2-b2", "s", "s2+a2", "1", "s2+a2", "scosb-asinb", "s2+a2", "ssinb-acosb", "s2+a2"], ["e-at e-bt", "+ +", "(b-a)(c-a) (a-b)(c-b)", "e-ct", "(a-c)(b-c)", "ae-at be-bt", "+ +", "(c-a)(a-b) (a-b)(b-c)", "ce-ct", "(b-c)(c-a)", "a2e-at b2e-bt", "+ +", "(c-a)(b-a) (a-b)(c-b)", "c2e-ct", "(b-c)(a-c)", "e-at-e-bt[1-(a-b)t]", "(a-b)2", "[a-b(a-b)t]e-bt-ae-at", "(a-b)2", "e-at", "sinbt", "b", "e-atcosbt", "a", "cosbt- sinbt e-at", "b", "e-atcoshbt", "e-atsinhbt", "cosat", "1", "sinat", "a", "cos(at+b)", "sin(at+b)"]]],
+    "normalized": {"columns": ["F(s)=L[f(t)]", "f(t)", "F(s)=L[f(t)]", "f(t)"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [["1", "1", "s", "1", "s2", "1", "sn", "1", "s+a", "1", "(s+a)2", "s", "(s+a)2", "1", "(s+a)3", "s", "(s+a)3", "1", "(s+a)n", "sn", "(s+a)n+1", "1", "s(s+a)", "1", "(a≠b)", "(s+a)(s+b)", "s", "(a≠b)", "(s+a)(s+b)", "1", "s(s+a)(s+b)", "(a≠b)"], ["单位脉冲 δ(t)", "0 t<0", "单位阶跃u(t)={", "1 t≥0", "0 t<0", "单位斜坡r(t)={", "t t≥0", "tn-1", "(n=1,2,3,...)", "(n-1)!", "e-at", "te-at", "(1-at)e-at", "1", "t2e-at", "2", "a", "t1- t e-at", "2", "1", "tn-1e-at", "(n-1)!", "(n=1,2,3,...)", "n n! (-at)k", "e-at∑", "(n-k)! (k!)2", "k=0", "(n=1,2,3,...)", "1", "(1-e-at)", "a", "1", "(e-at-e-bt)", "b-a", "1", "(be-bt-ae-at)", "b-a", "1 1", "1+ (be-at-ae-bt)", "ab a-b"], ["1", "(s+a)(s+b)(s+c)", "(a,b,c不等)", "s", "(s+a)(s+b)(s+c)", "(a,b,c不等)", "s2", "(s+a)(s+b)(s+c)", "(a,b,c不等)", "1", "(a≠b)", "(s+a)(s+b)2", "s", "(a≠b)", "(s+a)(s+b)2", "1", "(s+a)2+b2", "s+a", "(s+a)2+b2", "s", "(s+a)2+b2", "s+a", "(s+a)2-b2", "b", "(s+a)2-b2", "s", "s2+a2", "1", "s2+a2", "scosb-asinb", "s2+a2", "ssinb-acosb", "s2+a2"], ["e-at e-bt", "+ +", "(b-a)(c-a) (a-b)(c-b)", "e-ct", "(a-c)(b-c)", "ae-at be-bt", "+ +", "(c-a)(a-b) (a-b)(b-c)", "ce-ct", "(b-c)(c-a)", "a2e-at b2e-bt", "+ +", "(c-a)(b-a) (a-b)(c-b)", "c2e-ct", "(b-c)(a-c)", "e-at-e-bt[1-(a-b)t]", "(a-b)2", "[a-b(a-b)t]e-bt-ae-at", "(a-b)2", "e-at", "sinbt", "b", "e-atcosbt", "a", "cosbt- sinbt e-at", "b", "e-atcoshbt", "e-atsinhbt", "cosat", "1", "sinat", "a", "cos(at+b)", "sin(at+b)"]]}]}}]},
+  {"page": 110, "tables": [
+   {"header_rows": 1, "rows": [
+     [["F(s)=L[f(t)]"], ["f(t)"], ["F(s)=L[f(t)]"], ["f(t)"]],
+     [["s", "s2-a2", "1", "s2-a2", "1", "s(s2+a2)", "1", "s2(s2+a2)", "1", "(s2+a2)2", "s", "(s2+a2)2", "s2", "(s2+a2)2", "s2-a2", "(s2+a2)2", "1", "s(s2+a2)2", "1", "s4-a4", "s", "s4-a4", "s2", "s4-a4", "s3", "s4-a4", "b2-a2", "(s2+a2)(s2+b2)", "(b2-a2)s", "(s2+a2)(s2+b2)"], ["coshat", "1", "sinhat", "a", "1", "(1-cosat)", "a2", "1", "(at-sinat)", "a3", "1", "(sinat-atcosat)", "2a3", "1", "tsinat", "2a", "1", "(sinat+atcosat)", "2a", "tcosat", "1 1", "(1-cosat)- tsinat", "a4 2a3", "1", "(sinhat-sinat)", "2a3", "1", "(coshat-cosat)", "2a2", "1", "(sinhat+sinat)", "2a", "1", "(coshat+cosat)", "2", "1 1", "sinat- sinbt", "a b", "cosat-cosbt"], ["1", "s2+2abs+b2", "s", "s2+2abs+b2", "b2", "s(s2+2abs+b2)", "b2", "(1+Ts)(s2+b2)", "b2", "(1+Ts)(s2+2abs+b2)", "1", "s-", "2", "3", "s-", "2"], ["1", "e-abtsinb 1-a2t", "b 1-a2", "-1", "e-abtsin(b 1-a2t-φ)", "1-a2", "1-a2", "φ=arctan", "a", "1", "1- e-abtsin(b 1-a2t+φ)", "1-a2", "1-a2", "φ=arctan", "a", "Tb t", "e- T+", "1+T2b2", "1", "sin(bt-φ)", "1+T2b2", "φ=arctanTb", "t", "Tb2e-", "T", "+", "1-2abT+T2b2", "be-abtsin(b 1-a2t-φ)", "(1-a2)(1-2abT-T2b2)", "Tb 1-a2", "φ=arctan", "1-ab2T", "1", "πt", "t", "2", "π"]]],
+    "normalized": {"columns": ["F(s)=L[f(t)]", "f(t)", "F(s)=L[f(t)]", "f(t)"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [["s", "s2-a2", "1", "s2-a2", "1", "s(s2+a2)", "1", "s2(s2+a2)", "1", "(s2+a2)2", "s", "(s2+a2)2", "s2", "(s2+a2)2", "s2-a2", "(s2+a2)2", "1", "s(s2+a2)2", "1", "s4-a4", "s", "s4-a4", "s2", "s4-a4", "s3", "s4-a4", "b2-a2", "(s2+a2)(s2+b2)", "(b2-a2)s", "(s2+a2)(s2+b2)"], ["coshat", "1", "sinhat", "a", "1", "(1-cosat)", "a2", "1", "(at-sinat)", "a3", "1", "(sinat-atcosat)", "2a3", "1", "tsinat", "2a", "1", "(sinat+atcosat)", "2a", "tcosat", "1 1", "(1-cosat)- tsinat", "a4 2a3", "1", "(sinhat-sinat)", "2a3", "1", "(coshat-cosat)", "2a2", "1", "(sinhat+sinat)", "2a", "1", "(coshat+cosat)", "2", "1 1", "sinat- sinbt", "a b", "cosat-cosbt"], ["1", "s2+2abs+b2", "s", "s2+2abs+b2", "b2", "s(s2+2abs+b2)", "b2", "(1+Ts)(s2+b2)", "b2", "(1+Ts)(s2+2abs+b2)", "1", "s-", "2", "3", "s-", "2"], ["1", "e-abtsinb 1-a2t", "b 1-a2", "-1", "e-abtsin(b 1-a2t-φ)", "1-a2", "1-a2", "φ=arctan", "a", "1", "1- e-abtsin(b 1-a2t+φ)", "1-a2", "1-a2", "φ=arctan", "a", "Tb t", "e- T+", "1+T2b2", "1", "sin(bt-φ)", "1+T2b2", "φ=arctanTb", "t", "Tb2e-", "T", "+", "1-2abT+T2b2", "be-abtsin(b 1-a2t-φ)", "(1-a2)(1-2abT-T2b2)", "Tb 1-a2", "φ=arctan", "1-ab2T", "1", "πt", "t", "2", "π"]]}]}}]}]
+}

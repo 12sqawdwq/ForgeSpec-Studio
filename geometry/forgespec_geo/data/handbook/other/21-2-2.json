@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-2-2「液压系统型式」的原样数据（第21篇  液压传动 / 第2章  液压系统设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-2-2 \"液压系统型式\" as printed (第21篇  液压传动 / 第2章  液压系统设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 51 页表 21-2-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 51, table 21-2-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-2-2",
+ "layer": "other",
+ "tier": "raw",
+ "title": "液压系统型式",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   51
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第2章  液压系统设计",
+  "section": "1.1 液压系统的组成和型式"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 51, "tables": [
+   {"header_rows": 3, "rows": [
+     [["型 式"], ["开 式"], ["闭 式"]],
+     [["图 示"], [], []],
+     [["特 点"], ["泵从油箱吸油输入管路,油完成工作后排回油箱,优", "点是结构简单,散热、澄清条件好,应用较普遍。 缺点是", "油箱体积较大,空气与油接触的机会多,容易渗入"], ["泵的吸、排油口直接与液压执行元件的进、出油口相连,", "形成一个闭合循环。 为了补偿泄漏损失,通常需要一个辅", "助补偿油泵和油箱。 这种系统的优点是油箱的体积很小,", "结构紧凑,空气进入油液的机会少。 缺点是系统结构复杂,", "散热条件较差,并要求有较高的过滤精度,故应用较少"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["型 式"], ["开 式"], ["闭 式"]]},
+      {"row": 1, "cells": [["图 示"], [], []]},
+      {"row": 2, "cells": [["特 点"], ["泵从油箱吸油输入管路,油完成工作后排回油箱,优", "点是结构简单,散热、澄清条件好,应用较普遍。 缺点是", "油箱体积较大,空气与油接触的机会多,容易渗入"], ["泵的吸、排油口直接与液压执行元件的进、出油口相连,", "形成一个闭合循环。 为了补偿泄漏损失,通常需要一个辅", "助补偿油泵和油箱。 这种系统的优点是油箱的体积很小,", "结构紧凑,空气进入油液的机会少。 缺点是系统结构复杂,", "散热条件较差,并要求有较高的过滤精度,故应用较少"]]}]}}]}]
+}

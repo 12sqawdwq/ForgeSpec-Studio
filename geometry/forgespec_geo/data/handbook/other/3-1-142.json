@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-142「易切削结构钢钢号对照」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-142 \"易切削结构钢钢号对照\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1359–1360 页表 3-1-142，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1359–1360, table 3-1-142, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-142",
+ "layer": "other",
+ "tier": "raw",
+ "title": "易切削结构钢钢号对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1359,
+   1360
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "4.1 各国(地区)结构用钢钢号对照"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1359, "text": ["Y40Mn", "Y12Pb", "Y15Pb", "中国", "Y12", "Y15", "Y20", "Y30", "Y35", "GB", "序号", "10", "11", "12", "13", "14", "1", "2", "3", "4", "5", "6", "7", "8", "9"]},
+  {"page": 1360, "text": ["KS", "G10250", "G10440", "G10260", "G10300", "G10340", "G10400", "G10450", "G15180", "G41300", "G41350", "G41400", "G10300", "G10340", "G10400", "G51150", "G51200", "G51400", "UNS", "美  国", "ASTM/AISI", "A320ML7M", "A320ML7B", "1025", "1044", "1026", "1030", "1034", "1040", "1045", "1518", "4130", "4135", "4140", "1030", "1034", "1040", "5115", "5120", "5140", "英国", "9/0", "2/1", "2/2", "1/1", "1/2", "1/3", "3/2", "162", "BS", "30ХМА", "俄罗斯", "ГОСТ", "15Х", "20Х", "40Х", "40Г", "45Г", "25", "45", "30", "35", "40", "SWRCHB620", "SWRCH27K", "SWRCH33K", "SWRCH38K", "SWRCH43K", "SWRCH48K", "SWRCH25K", "SWRCH45K", "SWRCH25K", "SWRCH30K", "SWRCH35K", "SWRCH40K", "SWRCH45K", "SWRCH30K", "SWRCH35K", "SWRCH40K", "日本", "JIS", "34CrMo4E", "42CrMo4E", "国际标准", "CE20BG2", "CE28E4", "CE35E4", "CE40E4", "CE45E4", "CE45E4", "CE28E4", "CE35E4", "CE40E4", "20Cr4E", "41Cr4E", "化组织", "(C31)", "(C32)", "(B10)", "(C16)", "(E2)", "(C6)", "(C2)", "(C3)", "ISO", "20MB5", "30CD4", "34CD4", "42CD4", "XC45", "XC25", "XC32", "XC38", "XC40", "FR28", "FR32", "FR36", "FR38", "38C4", "42C4", "1C25", "1C30", "1C35", "1C40", "1C45", "法国", "NF", "1.1172", "1.1192", "1.7218", "1.7220", "1.7225", "1.7015", "1.7035", "W-Nr.", "德  国", "≈25CrMo4", "34CrMo4", "42CrMo4", "(C35C)", "(C45C)", "15Cr2", "41Cr4", "Cq35", "Cq45", "DIN", "SWRCH27K", "SWRCH33K", "SWRCH38K", "SWRCH41K", "SWRCH48K", "SWRCH25K", "SWRCH30K", "SWRCH35K", "SWRCH40K", "SWRCH45K", "中国台湾", "CNS", "ML30CrMo", "ML35CrMo", "ML42CrMo", "ML15MnB", "ML25Mn", "ML30Mn", "ML35Mn", "ML40Mn", "ML45Mn", "ML15Cr", "ML20Cr", "ML40Cr", "ML25", "ML30", "ML35", "ML40", "ML45", "中国", "GB", "序号", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "5", "6", "7", "8", "9"]}]
+}

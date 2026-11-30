@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-1-142「滑  块」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第1章  常用电机）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-1-142 \"滑  块\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第1章  常用电机). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 752 页表 18-1-142，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 752, table 18-1-142, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-1-142",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "滑  块",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   752
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第1章  常用电机",
+  "section": "4.13 电动机滑轨"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 752, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["d"], ["b"], ["b", "1"], ["h"], ["h", "1"], ["L"], ["r"]],
+     [["C-3", "C-4", "C-5", "C-6", "C-7", "C-8、C-9"], ["M10", "M10", "M12", "M12", "M16", "M20"], ["22", "28", "38", "40", "60", "66"], ["14", "16", "22", "22", "26", "32"], ["12", "15", "20", "22", "24", "30"], ["8", "8", "14", "15", "15", "20"], ["30", "38", "44", "52", "68", "76"], ["2", "2", "4", "4", "5", "5"]]],
+    "normalized": {"columns": ["型 号", "d", "b", "b 1", "h", "h 1", "L", "r"],
+     "rows": [
+      ["C-3", "M10", "22", "14", "12", "8", "30", "2"],
+      ["C-4", "M10", "28", "16", "15", "8", "38", "2"],
+      ["C-5", "M12", "38", "22", "20", "14", "44", "4"],
+      ["C-6", "M12", "40", "22", "22", "15", "52", "4"],
+      ["C-7", "M16", "60", "26", "24", "15", "68", "5"],
+      ["C-8、C-9", "M20", "66", "32", "30", "20", "76", "5"]],
+     "unaligned": [
+      ]}}]}]
+}

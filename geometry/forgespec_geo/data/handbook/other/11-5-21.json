@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-5-21「密封圈尺寸标识代码」的原样数据（第11篇  润滑与密封 / 第5章  密封件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-5-21 \"密封圈尺寸标识代码\" as printed (第11篇  润滑与密封 / 第5章  密封件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 420 页表 11-5-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 420, table 11-5-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-5-21",
+ "layer": "other",
+ "tier": "raw",
+ "title": "密封圈尺寸标识代码",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   420
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第5章  密封件",
+  "section": "7.3 密封圈尺寸标识代码及标注说明"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 420, "tables": [
+   {"header_rows": 1, "rows": [
+     [["d", "1"], ["D"], ["尺寸代码"]],
+     [["6", "70", "400"], ["16", "90", "440"], ["006016", "070090", "400440"]]],
+    "normalized": {"columns": ["d 1", "D", "尺寸代码"],
+     "rows": [
+      ["6", "16", "006016"],
+      ["70", "90", "070090"],
+      ["400", "440", "400440"]],
+     "unaligned": [
+      ]}}]}]
+}

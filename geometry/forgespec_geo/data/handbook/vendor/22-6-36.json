@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-36「4WS2EM16与4WSE2ED16性能尺寸」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-36 \"4WS2EM16与4WSE2ED16性能尺寸\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1124 页表 22-6-36，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1124, table 22-6-36, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-36",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "4WS2EM16与4WSE2ED16性能尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1124
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "1.2 国外主要电液伺服阀产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1124, "text": ["元件尺寸    图中虚线4WSE2ED16的尺寸", "4WS2EM16结构原理图", "(阀芯端部采用小控制面积改善动态性能)", "频率响应特性(315bar压力,无流量行程)", "工作压力p和输入幅值的频率关系", "注:压力单位1bar=0.1MPa。"]}]
+}

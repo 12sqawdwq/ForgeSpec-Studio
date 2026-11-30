@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-63「积分应用举例(二)」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-63 \"积分应用举例(二)\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 106 页表 1-1-63，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 106, table 1-1-63, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-63",
+ "layer": "other",
+ "tier": "raw",
+ "title": "积分应用举例(二)",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   106
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "∫xneaxdx="
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 106, "tables": [
+   {"header_rows": 5, "rows": [
+     [["名 称"], [], ["公 式 和 说 明"], ["图 示"]],
+     [["函数在区间上的平", "均值y􀭰"], [], ["∫b", "曲边梯形 ABCD 的面积", "1 ∫b a", "y􀭰= f(x)dx", "b -a a f(x)dx", "等于矩形面积y􀭰(b-a)"], []],
+     [["几", "何", "元", "素", "的", "重", "心", "G"], ["平面曲线段AB", "的重心"], ["∫b ∫b", "x 1 +y′2dx y 1 +y′2dx", "M M", "x􀭰= y= a y􀭰= x= a", "s ∫b s ∫b", "1 +y′2dx 1 +y′2dx", "a a", "G(x􀭰,y􀭰) AB的重心;s AB的弧长;M ,M AB的静矩", "x y"], []],
+     [[], ["平面图形D的", "重心"], ["∫∫ ∫∫", "xdxdy ydxdy", "M M", "x􀭰= y= D y􀭰= x= D", "A ∫∫ A ∫∫", "dxdy dxdy", "D D", "G(x􀭰,y􀭰) D的重心;A D的面积;M ,M D的静矩", "x y"], []],
+     [[], ["立体Ω 的重心"], ["∫∫∫ ∫∫∫ ∫∫∫", "xdxdydz ydxdydz zdxdydz", "M M M", "x􀭰= yz= Ω y􀭰= zx= Ω z􀭰= xy= Ω", "V ∫∫∫ V ∫∫∫ V ∫∫∫", "dxdydz dxdydz dxdydz", "Ω Ω Ω", "G(x􀭰,y􀭰,z􀭰) Ω 的重心;V Ω 的体积;M ,M ,M Ω 的静矩", "yz zx xy"], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["名 称"], [], ["公 式 和 说 明"], ["图 示"]]},
+      {"row": 1, "cells": [["函数在区间上的平", "均值y􀭰"], [], ["∫b", "曲边梯形 ABCD 的面积", "1 ∫b a", "y􀭰= f(x)dx", "b -a a f(x)dx", "等于矩形面积y􀭰(b-a)"], []]},
+      {"row": 2, "cells": [["几", "何", "元", "素", "的", "重", "心", "G"], ["平面曲线段AB", "的重心"], ["∫b ∫b", "x 1 +y′2dx y 1 +y′2dx", "M M", "x􀭰= y= a y􀭰= x= a", "s ∫b s ∫b", "1 +y′2dx 1 +y′2dx", "a a", "G(x􀭰,y􀭰) AB的重心;s AB的弧长;M ,M AB的静矩", "x y"], []]},
+      {"row": 3, "cells": [[], ["平面图形D的", "重心"], ["∫∫ ∫∫", "xdxdy ydxdy", "M M", "x􀭰= y= D y􀭰= x= D", "A ∫∫ A ∫∫", "dxdy dxdy", "D D", "G(x􀭰,y􀭰) D的重心;A D的面积;M ,M D的静矩", "x y"], []]},
+      {"row": 4, "cells": [[], ["立体Ω 的重心"], ["∫∫∫ ∫∫∫ ∫∫∫", "xdxdydz ydxdydz zdxdydz", "M M M", "x􀭰= yz= Ω y􀭰= zx= Ω z􀭰= xy= Ω", "V ∫∫∫ V ∫∫∫ V ∫∫∫", "dxdydz dxdydz dxdydz", "Ω Ω Ω", "G(x􀭰,y􀭰,z􀭰) Ω 的重心;V Ω 的体积;M ,M ,M Ω 的静矩", "yz zx xy"], []]}]}}]}]
+}

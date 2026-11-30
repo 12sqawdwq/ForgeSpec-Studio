@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-86「DA/DAW卸荷溢流阀底板型号」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-86 \"DA/DAW卸荷溢流阀底板型号\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 503 页表 21-7-86，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 503, table 21-7-86, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-86",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DA/DAW卸荷溢流阀底板型号",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   503
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.4 DA/DAW型先导式卸荷溢流阀、电磁卸荷溢流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 503, "tables": [
+   {"header_rows": 1, "rows": [
+     [[], ["通径/mm"], []],
+     [["10"], ["25"], ["32"]],
+     [["G467/1"], ["G469/1"], ["G471/1"]],
+     [["G468/1"], ["G470/1"], ["G472/1"]]],
+    "normalized": {"columns": ["", "通径/mm", ""],
+     "rows": [
+      ["10", "25", "32"],
+      ["G467/1", "G469/1", "G471/1"],
+      ["G468/1", "G470/1", "G472/1"]],
+     "unaligned": [
+      ]}}]}]
+}

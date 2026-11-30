@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-11-6「FESTO三角架电子轴参数」的原样数据（第23篇  气压传动 / 第11章  模块化电/气混合驱动技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-11-6 \"FESTO三角架电子轴参数\" as printed (第23篇  气压传动 / 第11章  模块化电/气混合驱动技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1748 页表 23-11-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1748, table 23-11-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-11-6",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "FESTO三角架电子轴参数",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1748
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第11章  模块化电/气混合驱动技术",
+  "section": "2.5 三角架电子轴系统(三维系统)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1748, "text": ["三角架电子轴EXPT技术参数", "_", "110m/s2", "࿳ስ", "SBOX  Q", "最大加速度", "7m/s", "最大速度", "±0.1mm", "重复精度", "ߙተ", "DGE", "±0.5mm", "绝对精度", "(<0.5m/s)±0.3mm", "路径精度", "ད ໭", "1kg", "动态响应下的最大有效负载", "5kg", "最大有效载荷", "备注:包括前部头部单元(旋转驱动器/抓手/或真空吸", "盘方案)", "技", "༄ ݝᓙན Ꮔ", "术", "\u0014\u0019\u0013", "参", "Gᨬ)\u0003  \u0003ߚJ ᳝", "\u0014\u0017\u0013", "数", "\u0014\u0015\u0013", "\u0014\u0013\u0013", "0", "有效负载/kg", "采摘率/(次/分钟)", "周速时间/ms", "\u001b\u0013", "0", "150", "400", "0", "\u0019\u0013", "1", "116", "520", "\u0017\u0013", "2", "96", "630", "\u0015\u0013", "3", "85", "710", "\u0013", "\u0013", "\u0014", "\u0015", "\u0016", "\u0017", "\u0018", "4", "78", "770", "0", "ᬜBE\u0003kg", "5", "72", "830", "备注:采摘率指12个来回的循环时间,抓取及等候时间除外", "组", "成", "规", "格"]}]
+}

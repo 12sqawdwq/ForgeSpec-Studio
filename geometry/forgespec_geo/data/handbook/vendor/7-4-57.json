@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-4-57「制动器宽度与连接方式」的原样数据（第7篇  轴及其连接 / 第4章  制动器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-4-57 \"制动器宽度与连接方式\" as printed (第7篇  轴及其连接 / 第4章  制动器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 808 页表 7-4-57，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 808, table 7-4-57, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-4-57",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "制动器宽度与连接方式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   808
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第4章  制动器",
+  "section": "5.1 盘式制动器的结构及应用"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 808, "tables": [
+   {"header_rows": 2, "rows": [
+     [["连接方式"], [], [], [], [], [], [], [], []],
+     [[], [], ["HZT-40"], ["HZT-63"], ["HZT-80"], ["HZT-100"], ["HZT-160"], ["HZT-200"], ["HZT-250"]],
+     [["胀套连接"], ["648"], ["648"], ["798"], ["798"], ["798"], ["920"], ["920"], ["1070"]],
+     [["键连接"], ["600"], ["600"], ["678"], ["678"], ["678"], ["830"], ["830"], ["990"]]],
+    "normalized": {"columns": ["连接方式", "连接方式", "连接方式 / HZT-40", "连接方式 / HZT-63", "连接方式 / HZT-80", "连接方式 / HZT-100", "连接方式 / HZT-160", "连接方式 / HZT-200", "连接方式 / HZT-250"],
+     "rows": [
+      ["胀套连接", "648", "648", "798", "798", "798", "920", "920", "1070"],
+      ["键连接", "600", "600", "678", "678", "678", "830", "830", "990"]],
+     "unaligned": [
+      ]}}]}]
+}

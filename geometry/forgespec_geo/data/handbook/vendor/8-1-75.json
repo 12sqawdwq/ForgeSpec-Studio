@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-75「3.11.1 自润滑镶嵌轴承」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-75 \"3.11.1 自润滑镶嵌轴承\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 910 页表 8-1-75，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 910, table 8-1-75, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-75",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "3.11.1 自润滑镶嵌轴承",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   910
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.11 自润滑轴承"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 910, "text": ["ZRHQ", "ZRHH", "ZRHT", "(基体ZCuSn5Pb5Zn5)", "(基体ZCuZn25Al6Fe3Mn3)", "(基体HT200)", "种  类", "不加油", "定期供脂", "不加油", "定期供脂", "不加油", "定期供脂", "允许极限载荷/MPa", "15", "15", "25", "25", "5", "8", "25", "150", "15", "50", "15", "96", "允许速度/m·min-1", "60", "100", "100", "150", "40", "80", "允许pv值/MPa·m·min-1", "工作温度/°C", "400", "250", "300", "0.08~0.25", "0.08~0.20", "0.08~0.25", "0.08~0.20", "0.08~0.25", "0.06~0.20", "摩擦因数μ", "低载、价廉", "适用范围", "中载低速", "通用", "注:1.订货时说明基体种类。结构型式分WQZ、WQZD、WQPA型和WQPB型。", "2.生产厂为武汉油缸厂自润滑分厂。"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-85「QRB型润滑泵基本参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-85 \"QRB型润滑泵基本参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 115 页表 11-1-85，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 115, table 11-1-85, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-85",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "QRB型润滑泵基本参数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   115
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 115, "text": ["参 数", "QRB-K10Z", "QRB-K5Z", "QRB-K5Y", "出油压力/MPa", "16", "进气压力/MPa", "0.63", "出油量(可调)", "0~6", "/mL·次-1", "储油器容积/L", "10", "5", "M10×1-6H", "进气口螺纹", "M14×1.5-6H", "出油口螺纹", "油位监控装置", "有", "无", "最大电源", "220", "—", "—", "电压/V", "最大允许", "500", "—", "—", "QRB-K10Z型气动润滑泵", "电流/mA", "润滑介质", "润滑脂", "润滑油", "质量/kg", "39.10", "13.26", "12.81", "(1)适用于锥入度(25°C,150g)为250~350/10mm的润滑", "脂或黏度值46~150mm2/s的润滑油", "(2)标记示例:", "a.供油压力16MPa,储油器容积5L,使用介质为润滑脂的", "气动润滑泵,标记为", "QRB-K5Z 润滑泵 JB/ZQ4548—1997", "b.供油压力16MPa,储油器容积5L,使用介质为润滑油的", "气动润滑泵,标记为", "QRB-K5Y 润滑泵 JB/ZQ4548—1997", "(3)生产厂有江苏江海润液设备有限公司,启东润滑设备有", "QRB-K5Z型", "限公司,启东中冶润滑设备有限公司", "QRB-K5Y型气动润滑泵", "GSZ型干油喷射润滑装置基本参数(摘自JB/ZQ4539—1997)"]}]
+}

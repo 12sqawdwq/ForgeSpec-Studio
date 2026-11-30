@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-28「BUC型卸荷溢流阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-28 \"BUC型卸荷溢流阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 444 页表 21-7-28，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 444, table 21-7-28, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-28",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "BUC型卸荷溢流阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   444
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.8 BUC型卸荷溢流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 444, "tables": [
+   {"header_rows": 2, "rows": [
+     [["通径/mm"], ["25"], ["30"], ["介质黏度/m2·s-1"], ["(15~400)×10-6"], []],
+     [["最大流量/L·min-1"], ["125"], ["250"], ["介质温度/°C"], ["-15~70"], []],
+     [["最大工作压力/MPa"], ["21"], [], ["质量/kg"], ["12"], ["21.5"]],
+     [["介质"], ["矿物液压油、高水基液压液、磷酸酯液压液"], [], [], [], []]],
+    "normalized": {"columns": ["通径/mm / 最大流量/L·min-1", "25 / 125", "30 / 250", "介质黏度/m2·s-1 / 介质温度/°C", "(15~400)×10-6 / -15~70", "(15~400)×10-6"],
+     "rows": [
+      ["最大工作压力/MPa", "21", null, "质量/kg", "12", "21.5"],
+      ["介质", "矿物液压油、高水基液压液、磷酸酯液压液", null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

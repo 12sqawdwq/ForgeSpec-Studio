@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-119「BOSCH比例阀放大器原理图」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-119 \"BOSCH比例阀放大器原理图\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1209–1210 页表 22-6-119，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1209–1210, table 22-6-119, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-119",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "BOSCH比例阀放大器原理图",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1209,
+   1210
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1209, "text": ["原", "理", "图"]},
+  {"page": 1210, "text": ["面", "板", "2.2.22 BOSCH带电压控制式缓冲的比例阀放大器"]}]
+}

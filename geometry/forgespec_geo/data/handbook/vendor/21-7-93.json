@@ -1,0 +1,51 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-93「DZ/DP直动顺序阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-93 \"DZ/DP直动顺序阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 509 页表 21-7-93，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 509, table 21-7-93, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-93",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DZ/DP直动顺序阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   509
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.6 DZ※DP型直动式顺序阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 509, "tables": [
+   {"header_rows": 0, "rows": [
+     [["通径/mm"], ["5"], ["6"], ["10"]],
+     [["输入压力,油口P、B(X)/MPa"], ["≤21.0/不带单向阀≤31.5"], ["≤31.5"], ["≤31.5"]],
+     [["输出压力,油口A/MPa"], ["≤31.5"], ["≤21.0"], ["≤21.0"]],
+     [["背压,油口(Y)/MPa"], ["≤6.0"], ["≤16.0"], ["≤16.0"]],
+     [["液压油"], ["矿物油(DIN51524):磷酸酯液"], [], []],
+     [["油温范围/°C"], ["-20~70"], ["-20~80"], ["-20~80"]],
+     [["黏度范围/mm2·s-1"], ["2.8~380"], ["100~380"], ["10~380"]],
+     [["过滤精度"], ["NAS1638九级"], [], []],
+     [["最大流量/L·min-1"], ["15"], ["60"], ["80"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ["通径/mm", "5", "6", "10"],
+      ["输入压力,油口P、B(X)/MPa", "≤21.0/不带单向阀≤31.5", "≤31.5", "≤31.5"],
+      ["输出压力,油口A/MPa", "≤31.5", "≤21.0", "≤21.0"],
+      ["背压,油口(Y)/MPa", "≤6.0", "≤16.0", "≤16.0"],
+      ["液压油", "矿物油(DIN51524):磷酸酯液", null, null],
+      ["油温范围/°C", "-20~70", "-20~80", "-20~80"],
+      ["黏度范围/mm2·s-1", "2.8~380", "100~380", "10~380"],
+      ["过滤精度", "NAS1638九级", null, null],
+      ["最大流量/L·min-1", "15", "60", "80"]],
+     "unaligned": [
+      ]}}]}]
+}

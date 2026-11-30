@@ -1,0 +1,57 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-13-10「不含铜及聚四氟乙烯产品」的原样数据（第23篇  气压传动 / 第13章  气动相关技术标准及资料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-13-10 \"不含铜及聚四氟乙烯产品\" as printed (第23篇  气压传动 / 第13章  气动相关技术标准及资料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1834–1835 页表 23-13-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1834–1835, table 23-13-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-13-10",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "不含铜及聚四氟乙烯产品",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1834,
+   1835
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第13章  气动相关技术标准及资料",
+  "section": "用于电子显像管及喷漆行业的不含铜及聚四氟乙烯的产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1834, "text": ["在电子显像管行业和汽车喷漆车间中,严禁使用含铜、特氟龙(聚四氟乙烯)及硅的气动产品。因为含铜的材质", "会影响显像管颜色的反射,使显像管屏幕出现黑点。含特氟龙及卤素的材料会缩短阴极管的寿命。含硅的物质", "减少玻璃的静摩擦力,使得显像管的涂层不牢,寿命不长", "不含铜", "气动中“不含铜及聚四氟乙烯”元件的标准如下:", "及聚四氟", "Festo公司与Philips公司联合制定了“不含铜及聚四氟乙烯”元件的标准,如Festo940076-2标准(针对铜含量", "乙烯概述", "的产品的标准);940076-3标准(针对特氟龙含量的产品的标准);以及不含油漆湿润缺陷的物质942010标准。这", "里所说的不含铜,并不是指完全不含铜,而是说该材料的离子不应该处于自由状态,避免生产中受到影响(对于铝", "质气缸而言,当它运行了500万公里之后,它的表面离子处于自由活动的状态,表面的涂层已经磨损)", "不含铜及聚四氟乙烯的气动元件", "种  类", "措  施", "运动的、动态受压的零部件,如轴承和密封件", "零部件表面必须不含铜", "很少被驱动的零部件,如带螺纹的插口和调节螺钉", "对于不", "例:如果是由CuZn制成的,则表面要镀镍或镀锌。", "含铜及聚", "铝可以进行阳极氧化处理或钢进行镀锌", "气流通过的零部件", "四氟乙烯", "元件的措施", "可能和外部有接触的零部件或看得到的零部件", "如果不进行表面处理,则最多含铜量不能超", "静态元件,如轴承盖、密封件", "过5.5%", "注:含氟、氯、溴、碘的复合物,如PTFE,既不能以复合物的形式,也不能作为填料来使用,在正常使用中会释放", "出这些物质,含氟的橡胶不能用"]},
+  {"page": 1835, "tables": [
+   {"header_rows": 11, "rows": [
+     [[], [], ["商 标"], ["供应商/生产商"], ["商 标"], ["供应商/生产商"]],
+     [[], [], ["Beacon2"], ["Esso"], ["G-RapidPlus"], ["DowCorning"]],
+     [["不 含", "PWIS的气", "动产品"], [], ["MobiltemoSHC100", "MolykoteBR2+", "F2"], ["MobilOil", "DowCorning", "Fuchs"], ["EnergreaseHTG22)", "MolykoteDX", "Molub-Alloy823FM-2"], ["BP", "DowCorning", "Tribol"]],
+     [[], [], ["Centoplex2EP"], ["K10ber"], ["StaburagsNBU12"], ["K1über"]],
+     [[], [], ["GLG11UniGetrFett"], ["ChemieTechnik"], ["Urelbyn2"], ["Rainer"]],
+     [[], [], ["SyncogelSSC-3-001"], ["Synco(USA)"], ["RetinaxA"], ["Shell"]],
+     [[], [], ["MolykoteA"], ["DowCorning"], ["IsoflexNB5051"], ["K1über"]],
+     [[], [], ["LongtermW2"], ["BeiDowCorning"], ["CostracAK301"], ["K1über"]],
+     [[], [], ["CastrolImperviaT"], ["Castrol"], ["IsoflexNBU15"], ["K1über"]],
+     [[], [], ["Tri-Flon"], ["Festo-Holland"], ["PAS2144"], ["Faigle"]],
+     [[], [], ["Limolard"], ["Festo-Ungam"], ["SynthesoGLEP1"], ["K1über"]]],
+    "normalized": {"columns": ["", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [[], [], ["商 标"], ["供应商/生产商"], ["商 标"], ["供应商/生产商"]]},
+      {"row": 1, "cells": [[], [], ["Beacon2"], ["Esso"], ["G-RapidPlus"], ["DowCorning"]]},
+      {"row": 2, "cells": [["不 含", "PWIS的气", "动产品"], [], ["MobiltemoSHC100", "MolykoteBR2+", "F2"], ["MobilOil", "DowCorning", "Fuchs"], ["EnergreaseHTG22)", "MolykoteDX", "Molub-Alloy823FM-2"], ["BP", "DowCorning", "Tribol"]]},
+      {"row": 3, "cells": [[], [], ["Centoplex2EP"], ["K10ber"], ["StaburagsNBU12"], ["K1über"]]},
+      {"row": 4, "cells": [[], [], ["GLG11UniGetrFett"], ["ChemieTechnik"], ["Urelbyn2"], ["Rainer"]]},
+      {"row": 5, "cells": [[], [], ["SyncogelSSC-3-001"], ["Synco(USA)"], ["RetinaxA"], ["Shell"]]},
+      {"row": 6, "cells": [[], [], ["MolykoteA"], ["DowCorning"], ["IsoflexNB5051"], ["K1über"]]},
+      {"row": 7, "cells": [[], [], ["LongtermW2"], ["BeiDowCorning"], ["CostracAK301"], ["K1über"]]},
+      {"row": 8, "cells": [[], [], ["CastrolImperviaT"], ["Castrol"], ["IsoflexNBU15"], ["K1über"]]},
+      {"row": 9, "cells": [[], [], ["Tri-Flon"], ["Festo-Holland"], ["PAS2144"], ["Faigle"]]},
+      {"row": 10, "cells": [[], [], ["Limolard"], ["Festo-Ungam"], ["SynthesoGLEP1"], ["K1über"]]}]}}]}]
+}

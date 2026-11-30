@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-57「2.8.2 气动肌肉在机械提升设备上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-57 \"2.8.2 气动肌肉在机械提升设备上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1449 页表 23-4-57，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1449, table 23-4-57, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-57",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.8.2 气动肌肉在机械提升设备上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1449
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.8 气动肌肉的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1449, "text": ["1—驱动下臂气缸;2—耦合齿轮单元;", "3—驱动上臂气缸;4—底座(360°转盘);", "5—钢索、链、带;6—气动肌肉", "应用", "原理", "机械提升单元", "在每个工厂车间中,都需要提升工件、托板、材料或装置,有许多现成的商业设备可选用。然而,在许多特殊场合中,客", "户往往需要自制一些提升设备,例如气缸被接在平行四边形臂上从而形成类似于起重机的设备。通过采用气动肌肉,也", "很容易实现,如图b所示的例子中,通过滑轮放大机构,使有效行程比气动肌肉产生的行程大一倍,气动肌肉的行程大约", "为肌肉长度的20%,如果两个肌肉被平行放置,那么上举力也将翻倍。上面所示的各种设备都装在旋转台上,这样就允", "许进行360°的操作。对于行程较大的场合,这种类型的提升机构就不能显示其优势。然而,在许多应用中,小行程就足", "够了。上述两种系统都能被设计成安装在天花板上", "适用", "标准气缸;双耳环;安装脚架;单气控阀;接近开关;气动肌肉;安装附件;管接头", "组件"]}]
+}

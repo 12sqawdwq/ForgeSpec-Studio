@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-3-49「5.4.3 电磁离合制动器产品」的原样数据（第7篇  轴及其连接 / 第3章  离合器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-3-49 \"5.4.3 电磁离合制动器产品\" as printed (第7篇  轴及其连接 / 第3章  离合器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 662 页表 7-3-49，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 662, table 7-3-49, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-3-49",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "5.4.3 电磁离合制动器产品",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   662
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第3章  离合器",
+  "section": "5.4 电磁离合器及电磁离合制动器产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 662, "tables": [
+   {"header_rows": 2, "rows": [
+     [["规格"], ["额定静转矩/N·m"], [], ["额定电压", "(DC)/V"], ["线圈消耗功率(20°C)", "/W"], ["允许最高转速", "/r·min-1"]],
+     [[], ["离合器"], ["制动器"], [], [], []],
+     [["25"], ["250"], ["80"], ["24"], ["81"], ["2500"]],
+     [["40"], ["400"], ["120"], [], ["115"], ["2500"]],
+     [["50"], ["500"], ["90"], [], ["137"], ["1500"]],
+     [["80"], ["800"], ["120"], [], ["131"], ["1500"]]],
+    "normalized": {"columns": ["规格", "额定静转矩/N·m / 离合器", "额定静转矩/N·m / 制动器", "额定电压 (DC)/V", "线圈消耗功率(20°C) /W", "允许最高转速 /r·min-1"],
+     "rows": [
+      ["25", "250", "80", "24", "81", "2500"],
+      ["40", "400", "120", null, "115", "2500"],
+      ["50", "500", "90", null, "137", "1500"],
+      ["80", "800", "120", null, "131", "1500"]],
+     "unaligned": [
+      ]}}]}]
+}

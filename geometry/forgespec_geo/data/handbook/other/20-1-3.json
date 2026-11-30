@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 20-1-3「机架结构力学模型分类」的原样数据（第20篇  机架设计 / 第1章  机架结构概论）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 20-1-3 \"机架结构力学模型分类\" as printed (第20篇  机架设计 / 第1章  机架结构概论). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1119 页表 20-1-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1119, table 20-1-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "20-1-3",
+ "layer": "other",
+ "tier": "raw",
+ "title": "机架结构力学模型分类",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   1119
+  ],
+  "part": "第20篇  机架设计",
+  "chapter": "第1章  机架结构概论",
+  "section": "1.3 按力学模型分类"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1119, "tables": [
+   {"header_rows": 3, "rows": [
+     [["结构类型"], ["杆 系 结 构"], ["板 壳 结 构"], ["实 体 结 构"]],
+     [["几何特征"], ["结构由杆件组成,而杆件(直杆或曲杆)", "长度远大于其他两个方向的尺寸"], ["结构由薄壁构件组成,而薄壁构件(薄板", "或薄壳)厚度远小于其他两个方向的尺寸"], ["结构三个方向的尺寸", "是同一数量级的"]],
+     [["机架举例"], ["网架式机架,多数框架式和梁柱式机架"], ["多数板块式和箱壳式机架"], ["少数板块式、框架式和", "箱壳式机架"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["结构类型"], ["杆 系 结 构"], ["板 壳 结 构"], ["实 体 结 构"]]},
+      {"row": 1, "cells": [["几何特征"], ["结构由杆件组成,而杆件(直杆或曲杆)", "长度远大于其他两个方向的尺寸"], ["结构由薄壁构件组成,而薄壁构件(薄板", "或薄壳)厚度远小于其他两个方向的尺寸"], ["结构三个方向的尺寸", "是同一数量级的"]]},
+      {"row": 2, "cells": [["机架举例"], ["网架式机架,多数框架式和梁柱式机架"], ["多数板块式和箱壳式机架"], ["少数板块式、框架式和", "箱壳式机架"]]}]}}]}]
+}

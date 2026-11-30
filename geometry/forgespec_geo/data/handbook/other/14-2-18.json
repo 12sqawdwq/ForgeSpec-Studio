@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-2-18「齿形链分类」的原样数据（第14篇  带、 链传动 / 第2章  链传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-2-18 \"齿形链分类\" as printed (第14篇  带、 链传动 / 第2章  链传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 914 页表 14-2-18，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 914, table 14-2-18, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-2-18",
+ "layer": "other",
+ "tier": "raw",
+ "title": "齿形链分类",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   914
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第2章  链传动",
+  "section": "2.1 齿形链的分类"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 914, "tables": [
+   {"header_rows": 3, "rows": [
+     [["导向型式"], ["简 图"], ["结 构"], ["特 点"]],
+     [["外", "导", "式"], [], ["导片安装在链条的两侧"], ["用于节距小、链宽窄的链条"]],
+     [["内", "导", "式"], [], ["1", "导片安装在链宽的 处,", "2", "链轮开导槽"], ["对销轴端部连接所受的横向冲", "击有缓冲作用,并可使各链节接", "近等强度", "一般用于链宽b>25~30mm"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["导向型式"], ["简 图"], ["结 构"], ["特 点"]]},
+      {"row": 1, "cells": [["外", "导", "式"], [], ["导片安装在链条的两侧"], ["用于节距小、链宽窄的链条"]]},
+      {"row": 2, "cells": [["内", "导", "式"], [], ["1", "导片安装在链宽的 处,", "2", "链轮开导槽"], ["对销轴端部连接所受的横向冲", "击有缓冲作用,并可使各链节接", "近等强度", "一般用于链宽b>25~30mm"]]}]}}]}]
+}

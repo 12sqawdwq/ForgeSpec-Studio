@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-145「2.2.36 力士乐(REXROTH)VT2000,5X系列电子放大器」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-145 \"2.2.36 力士乐(REXROTH)VT2000,5X系列电子放大器\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1243–1244 页表 22-6-145，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1243–1244, table 22-6-145, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-145",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.36 力士乐(REXROTH)VT2000,5X系列电子放大器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1243,
+   1244
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1243, "text": ["型", "号", "意", "义", "(1)可用于直控式或先导式的,不带位移反馈的比例压力阀的控制", "(2)带差动输入口,可切换成电流输入", "(3)附加给定值输入口0~9V", "特", "(4)斜坡发生器,可对上升及下降斜坡时间单独进行调节", "(5)脉宽调制输出端", "点", "(6)电源部分带有错极保护", "(7)电磁铁电缆短路保护", "24VDC(22~35VDC)", "斜坡时间(调节范围)t", "30ms~约1s或5s", "工作电压UB", "Imax=800mA,R20=19.5", "<1A", "电磁铁电流,电阻", "电流消耗I", "技", "术", "<25V·A", "0~300mA", "功率消耗PS", "起始电流I", "参", "100Hz或200Hz;±10%", "2.5A", "保险IS", "数", "脉冲频率f", "电流实际值IA,IB", "0~800mV,0~800mA±10mA", "取决于开关“S2”状态", "方", "框", "图", "/", "接", "线", "图"]},
+  {"page": 1244, "text": ["特", "性", "I1—起始电流调节范围(0~约300mA)利用线路板上的Zw", "曲", "(R130)来调", "线", "及", "I2—最大给定值调节范围,利用面板上的“Gw”来调节", "外", "A—出厂时的特性曲线", "形", "尺", "寸", "2.2.37 力士乐(REXROTH)VT5001至VT5004和VT5010,2X系列VT5003,4X系列电子放大器"]}]
+}

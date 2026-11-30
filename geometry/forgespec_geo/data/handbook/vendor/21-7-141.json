@@ -1,0 +1,63 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-141「WM型行程换向阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-141 \"WM型行程换向阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 559–560 页表 21-7-141，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 559–560, table 21-7-141, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-141",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WM型行程换向阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   559,
+   560
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.18 WM型行程(滚轮)换向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 559, "tables": [
+   {"header_rows": 6, "rows": [
+     [["工作压力/MPa"], ["油口A,B,P"], ["至31.5"]],
+     [[], ["油口T"], ["至6"]],
+     [["流量/L·min-1"], [], ["至60"]],
+     [["介质"], ["名称"], ["矿物质液压油或磷酸酯液压油"]],
+     [[], ["温度/°C"], ["-30~70"]],
+     [[], ["黏度/mm2·s-1"], ["2.8~380"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["工作压力/MPa"], ["油口A,B,P"], ["至31.5"]]},
+      {"row": 1, "cells": [[], ["油口T"], ["至6"]]},
+      {"row": 2, "cells": [["流量/L·min-1"], [], ["至60"]]},
+      {"row": 3, "cells": [["介质"], ["名称"], ["矿物质液压油或磷酸酯液压油"]]},
+      {"row": 4, "cells": [[], ["温度/°C"], ["-30~70"]]},
+      {"row": 5, "cells": [[], ["黏度/mm2·s-1"], ["2.8~380"]]}]}}]},
+  {"page": 560, "tables": [
+   {"header_rows": 1, "rows": [
+     [["滚轮/推杆上的操作力"], [], ["油口A,B,P的压力/MPa"], [], []],
+     [[], [], ["10"], ["20"], ["31.5"]],
+     [[], ["无回油压力/N"], ["约100"], ["约112"], ["约121"]],
+     [[], ["有回油压力/N"], ["约184"], ["约196"], ["约205"]],
+     [[], ["当p=6MPa(max)时/N"], ["=回油压力×1.4"], [], []],
+     [["质量/kg"], [], ["阀约1.4,底板G341约0.7,G342约1.2,G502约1.9"], [], []]],
+    "normalized": {"columns": ["滚轮/推杆上的操作力", "", "油口A,B,P的压力/MPa", "", ""],
+     "rows": [
+      [null, null, "10", "20", "31.5"],
+      [null, "无回油压力/N", "约100", "约112", "约121"],
+      [null, "有回油压力/N", "约184", "约196", "约205"],
+      [null, "当p=6MPa(max)时/N", "=回油压力×1.4", null, null],
+      ["质量/kg", null, "阀约1.4,底板G341约0.7,G342约1.2,G502约1.9", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

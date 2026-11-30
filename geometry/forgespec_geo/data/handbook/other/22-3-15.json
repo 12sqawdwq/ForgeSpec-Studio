@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-15「1.3.5 喷嘴挡板阀用作先导级时的实际结构」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-15 \"1.3.5 喷嘴挡板阀用作先导级时的实际结构\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 897 页表 22-3-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 897, table 22-3-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-15",
+ "layer": "other",
+ "tier": "raw",
+ "title": "1.3.5 喷嘴挡板阀用作先导级时的实际结构",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   897
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": "1.3 喷嘴挡板阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 897, "text": ["原 理 图", "说  明", "Q\u0014", "Q\u0015", "喷嘴挡板阀作为先导级使用,尤其在高压如21MPa以", "ps", "ps", "上时,为防止发生啸叫和进、回油压力零飘过大,一般都", "在喷嘴挡板阀的溢流腔加有回油节流孔,其溢流压力一", "般在(8%~18%)ps之间,静态性能与无回油节流孔时稍", "pc", "pc", "R", "有不同。设计时应加以考虑"]}]
+}

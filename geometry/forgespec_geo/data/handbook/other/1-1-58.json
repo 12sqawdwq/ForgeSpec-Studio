@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-58「微积分的应用」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-58 \"微积分的应用\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 102 页表 1-1-58，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 102, table 1-1-58, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-58",
+ "layer": "other",
+ "tier": "raw",
+ "title": "微积分的应用",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   102
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "∫xneaxdx="
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 102, "tables": [
+   {"header_rows": 5, "rows": [
+     [["曲线方程"], ["曲线上点M(x,y)处的"], [], ["说 明"]],
+     [[], ["切 线 方 程"], ["法 线 方 程"], []],
+     [["y=f(x)"], ["Y-y=f′(x)(X-x)"], ["1", "Y-y=- (X-x)", "f′(x)"], ["(1)X,Y为切线或法线的流动坐标", "(2)诸导数均在给定点M(x,y)上计算", "dx", "(3)·x(t)=", "dt", "dy", "·y(t)=", "dt"]],
+     [["F(x,y)=0"], ["F′(X-x)+F′(Y-y)=0", "x y"], ["F′(X-x)-F′(Y-y)=0", "y x"], []],
+     [["x=x(t)", "y=y(t)"], ["X-x Y-y", "=", "·x(t) ·y(t)"], ["(X-x)·x(t)+(Y-y)·", "y(t)=0"], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["曲线方程"], ["曲线上点M(x,y)处的"], [], ["说 明"]]},
+      {"row": 1, "cells": [[], ["切 线 方 程"], ["法 线 方 程"], []]},
+      {"row": 2, "cells": [["y=f(x)"], ["Y-y=f′(x)(X-x)"], ["1", "Y-y=- (X-x)", "f′(x)"], ["(1)X,Y为切线或法线的流动坐标", "(2)诸导数均在给定点M(x,y)上计算", "dx", "(3)·x(t)=", "dt", "dy", "·y(t)=", "dt"]]},
+      {"row": 3, "cells": [["F(x,y)=0"], ["F′(X-x)+F′(Y-y)=0", "x y"], ["F′(X-x)-F′(Y-y)=0", "y x"], []]},
+      {"row": 4, "cells": [["x=x(t)", "y=y(t)"], ["X-x Y-y", "=", "·x(t) ·y(t)"], ["(X-x)·x(t)+(Y-y)·", "y(t)=0"], []]}]}}]}]
+}

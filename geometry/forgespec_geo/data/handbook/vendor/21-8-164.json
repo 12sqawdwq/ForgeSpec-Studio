@@ -1,0 +1,104 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-164「过滤器技术规格」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-164 \"过滤器技术规格\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 758–759 页表 21-8-164，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 758–759, table 21-8-164, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-164",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "过滤器技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   758,
+   759
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "4.5 过滤器产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 758, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型 号"], ["通径", "/mm"], ["公称", "流量", "/L·min-1"], ["过滤", "精度", "/μm"], ["公称", "压力"], ["允许最大", "压力损失"], ["旁通阀", "开启压力"], ["发信号装置", "发信号压力"], ["滤芯型号"], ["生产厂"]],
+     [[], [], [], [], ["/MPa"], [], [], [], [], []],
+     [["CHL-25×※LC"], ["15"], ["25"], ["3", "5", "10", "20", "30", "40"], ["1.6"], ["0.35"], ["≥0.37"], ["0.35"], ["H-CX25×※"], ["远东液压", "配件厂"]],
+     [["CHL-40×※LC"], ["20"], ["40"], [], [], [], [], [], ["H-CX40×※"], []],
+     [["CHL-63×※LC"], ["25"], ["63"], [], [], [], [], [], ["H-CX63×※"], []],
+     [["CHL-100×※LC"], ["32"], ["100"], [], [], [], [], [], ["H-CX100×※"], []],
+     [["CHL-160×※LC"], ["40"], ["160"], [], [], [], [], [], ["H-CX160×※"], []]],
+    "normalized": {"columns": ["型 号", "通径 /mm", "公称 流量 /L·min-1", "过滤 精度 /μm", "公称 压力 / /MPa", "允许最大 压力损失", "旁通阀 开启压力", "发信号装置 发信号压力", "滤芯型号", "生产厂"],
+     "rows": [
+      ["CHL-40×※LC", "20", "40", null, null, null, null, null, "H-CX40×※", null],
+      ["CHL-63×※LC", "25", "63", null, null, null, null, null, "H-CX63×※", null],
+      ["CHL-100×※LC", "32", "100", null, null, null, null, null, "H-CX100×※", null],
+      ["CHL-160×※LC", "40", "160", null, null, null, null, null, "H-CX160×※", null]],
+     "unaligned": [
+      {"row": 2, "cells": [["CHL-25×※LC"], ["15"], ["25"], ["3", "5", "10", "20", "30", "40"], ["1.6"], ["0.35"], ["≥0.37"], ["0.35"], ["H-CX25×※"], ["远东液压", "配件厂"]]}]}}]},
+  {"page": 759, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型 号"], ["通径", "/mm"], ["公称", "流量", "/L·min-1"], ["过滤", "精度", "/μm"], ["公称", "压力"], ["允许最", "大压力", "损失"], ["旁通阀", "开启", "压力"], ["发信号装", "置发信号", "压力"], ["滤芯型号"], ["生产厂"]],
+     [[], [], [], [], ["/MPa"], [], [], [], [], []],
+     [["CHL-250×※FC"], ["50"], ["250"], ["3", "5", "10", "20", "30", "40"], ["1.6"], ["0.35"], ["≥0.37"], ["0.35"], ["H-CX250×※"], ["远东液压", "配件厂"]],
+     [["CHL-400×※FC"], ["65"], ["400"], [], [], ["0.27"], ["≥0.27"], ["0.27"], ["H-CX400×※"], []],
+     [["CHL-630×※FC"], ["80"], ["630"], [], [], [], [], [], ["H-CX630×※"], []],
+     [["CHL-800×※FC"], ["90"], ["800"], [], [], [], [], [], ["H-CX800×※"], []],
+     [["CHL-1000×※FC"], ["100"], ["1000"], [], ["1.2"], [], [], [], ["H-CX1000×※"], []],
+     [["CHL-1250×※FC"], ["110"], ["1250"], [], [], [], [], [], ["H-CX1250×※"], []],
+     [["CHL-1600×※FC"], ["125"], ["1600"], [], [], [], [], [], ["H-CX1600×※"], []],
+     [["C", "RFB-25×※", "Y"], [], ["25"], ["1", "3", "5", "10", "20", "30"], ["1.6"], ["0.35"], ["0.4"], ["0.35"], ["FBX-25×※"], ["黎明液压", "机电厂"]],
+     [["C", "RFB-40×※", "Y"], [], ["40"], [], [], [], [], [], ["FBX-40×※"], []],
+     [["C", "RFB-63×※", "Y"], [], ["63"], [], [], [], [], [], ["FBX-63×※"], []],
+     [["C", "RFB-100×※", "Y"], [], ["100"], [], [], [], [], [], ["FBX-100×※"], []],
+     [["C", "RFB-160×※", "Y"], [], ["160"], [], [], [], [], [], ["FBX-160×※"], []],
+     [["C", "RFB-250×※", "Y"], [], ["250"], [], [], [], [], [], ["FBX-250×※"], []],
+     [["C", "RFB-400×※", "Y"], [], ["400"], [], [], [], [], [], ["FBX-400×※"], []],
+     [["C", "RFB-630×※", "Y"], [], ["630"], [], [], [], [], [], ["FBX-630×※"], []],
+     [["C", "RFB-800×※", "Y"], [], ["800"], [], [], [], [], [], ["FBX-800×※"], []],
+     [["C", "RFB-1000×※", "Y"], [], ["1000"], [], [], [], [], [], ["FBX-1000×※"], []]],
+    "normalized": {"columns": ["型 号", "通径 /mm", "公称 流量 /L·min-1", "过滤 精度 /μm", "公称 压力 / /MPa", "允许最 大压力 损失", "旁通阀 开启 压力", "发信号装 置发信号 压力", "滤芯型号", "生产厂"],
+     "rows": [
+      ["CHL-400×※FC", "65", "400", null, null, "0.27", "≥0.27", "0.27", "H-CX400×※", null],
+      ["CHL-630×※FC", "80", "630", null, null, null, null, null, "H-CX630×※", null],
+      ["CHL-800×※FC", "90", "800", null, null, null, null, null, "H-CX800×※", null],
+      ["CHL-1000×※FC", "100", "1000", null, "1.2", null, null, null, "H-CX1000×※", null],
+      ["CHL-1250×※FC", "110", "1250", null, null, null, null, null, "H-CX1250×※", null],
+      ["CHL-1600×※FC", "125", "1600", null, null, null, null, null, "H-CX1600×※", null],
+      ["C", null, "40", null, null, null, null, null, "FBX-40×※", null],
+      ["RFB-40×※", null, "40", null, null, null, null, null, "FBX-40×※", null],
+      ["Y", null, "40", null, null, null, null, null, "FBX-40×※", null],
+      ["C", null, "63", null, null, null, null, null, "FBX-63×※", null],
+      ["RFB-63×※", null, "63", null, null, null, null, null, "FBX-63×※", null],
+      ["Y", null, "63", null, null, null, null, null, "FBX-63×※", null],
+      ["C", null, "100", null, null, null, null, null, "FBX-100×※", null],
+      ["RFB-100×※", null, "100", null, null, null, null, null, "FBX-100×※", null],
+      ["Y", null, "100", null, null, null, null, null, "FBX-100×※", null],
+      ["C", null, "160", null, null, null, null, null, "FBX-160×※", null],
+      ["RFB-160×※", null, "160", null, null, null, null, null, "FBX-160×※", null],
+      ["Y", null, "160", null, null, null, null, null, "FBX-160×※", null],
+      ["C", null, "250", null, null, null, null, null, "FBX-250×※", null],
+      ["RFB-250×※", null, "250", null, null, null, null, null, "FBX-250×※", null],
+      ["Y", null, "250", null, null, null, null, null, "FBX-250×※", null],
+      ["C", null, "400", null, null, null, null, null, "FBX-400×※", null],
+      ["RFB-400×※", null, "400", null, null, null, null, null, "FBX-400×※", null],
+      ["Y", null, "400", null, null, null, null, null, "FBX-400×※", null],
+      ["C", null, "630", null, null, null, null, null, "FBX-630×※", null],
+      ["RFB-630×※", null, "630", null, null, null, null, null, "FBX-630×※", null],
+      ["Y", null, "630", null, null, null, null, null, "FBX-630×※", null],
+      ["C", null, "800", null, null, null, null, null, "FBX-800×※", null],
+      ["RFB-800×※", null, "800", null, null, null, null, null, "FBX-800×※", null],
+      ["Y", null, "800", null, null, null, null, null, "FBX-800×※", null],
+      ["C", null, "1000", null, null, null, null, null, "FBX-1000×※", null],
+      ["RFB-1000×※", null, "1000", null, null, null, null, null, "FBX-1000×※", null],
+      ["Y", null, "1000", null, null, null, null, null, "FBX-1000×※", null]],
+     "unaligned": [
+      {"row": 2, "cells": [["CHL-250×※FC"], ["50"], ["250"], ["3", "5", "10", "20", "30", "40"], ["1.6"], ["0.35"], ["≥0.37"], ["0.35"], ["H-CX250×※"], ["远东液压", "配件厂"]]},
+      {"row": 9, "cells": [["C", "RFB-25×※", "Y"], [], ["25"], ["1", "3", "5", "10", "20", "30"], ["1.6"], ["0.35"], ["0.4"], ["0.35"], ["FBX-25×※"], ["黎明液压", "机电厂"]]}]}}]}]
+}

@@ -1,0 +1,53 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-68「4.1.1 CM系列齿轮马达」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-68 \"4.1.1 CM系列齿轮马达\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 243 页表 21-5-68，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 243, table 21-5-68, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-68",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "4.1.1 CM系列齿轮马达",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   243
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "4.1 齿轮液压马达"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 243, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型 号"], ["排量", "/mL·r-1"], ["压力/MPa"], [], ["转速/r·min-1"], [], ["转矩(10MPa", "时)/N·m"], ["型 号"], ["排量", "/mL·r-1"], ["压力/MPa"], [], ["转速/r·min-1"], [], ["转矩(10MPa", "时)/N·m"]],
+     [[], [], ["额定"], ["最高"], ["额定"], ["最高"], [], [], [], ["额定"], ["最高"], ["额定"], ["最高"], []],
+     [["CM-C10C"], ["10.9"], ["10"], ["14"], ["1800"], ["2400"], ["17.4"], ["CM-E105C"], ["105.5"], ["10"], ["14"], ["1900"], ["2400"], ["167.5"]],
+     [["CM-C18C"], ["18.2"], [], [], [], [], ["29"], ["CM-E140C"], ["141.6"], [], [], [], [], ["225"]],
+     [["CM-C25C"], ["25.5"], [], [], [], [], ["40.5"], ["CM-E175C"], ["177.7"], [], [], [], [], ["282.2"]],
+     [["CM-C32C"], ["32.8"], [], [], [], [], ["52.1"], ["CM-E210C"], ["213.8"], [], [], [], [], ["339"]],
+     [["CM-D32C"], ["33.6"], [], [], [], [], ["53.5"], ["CM-F10C"], ["11.3"], ["14"], ["17.5"], [], [], ["17.9"]],
+     [["CM-D45C"], ["46.1"], [], [], [], [], ["73.4"], ["CM-F18C"], ["18.3"], [], [], [], [], ["29.2"]],
+     [["CM-D57C"], ["58.4"], [], [], [], [], ["92.9"], ["CM-F25C"], ["25.4"], [], [], [], [], ["40.4"]],
+     [["CM-D70C"], ["70.8"], [], [], [], [], ["112.7"], ["CM-F32C"], ["32.4"], [], [], [], [], ["51.6"]],
+     [["CM-E70C"], ["69.4"], [], [], [], [], ["110.2"], ["CM-F40C"], ["39.5"], [], [], [], [], ["63"]]],
+    "normalized": {"columns": ["型 号", "排量 /mL·r-1", "压力/MPa / 额定", "压力/MPa / 最高", "转速/r·min-1 / 额定", "转速/r·min-1 / 最高", "转矩(10MPa 时)/N·m", "型 号", "排量 /mL·r-1", "压力/MPa / 额定", "压力/MPa / 最高", "转速/r·min-1 / 额定", "转速/r·min-1 / 最高", "转矩(10MPa 时)/N·m"],
+     "rows": [
+      ["CM-C10C", "10.9", "10", "14", "1800", "2400", "17.4", "CM-E105C", "105.5", "10", "14", "1900", "2400", "167.5"],
+      ["CM-C18C", "18.2", null, null, null, null, "29", "CM-E140C", "141.6", null, null, null, null, "225"],
+      ["CM-C25C", "25.5", null, null, null, null, "40.5", "CM-E175C", "177.7", null, null, null, null, "282.2"],
+      ["CM-C32C", "32.8", null, null, null, null, "52.1", "CM-E210C", "213.8", null, null, null, null, "339"],
+      ["CM-D32C", "33.6", null, null, null, null, "53.5", "CM-F10C", "11.3", "14", "17.5", null, null, "17.9"],
+      ["CM-D45C", "46.1", null, null, null, null, "73.4", "CM-F18C", "18.3", null, null, null, null, "29.2"],
+      ["CM-D57C", "58.4", null, null, null, null, "92.9", "CM-F25C", "25.4", null, null, null, null, "40.4"],
+      ["CM-D70C", "70.8", null, null, null, null, "112.7", "CM-F32C", "32.4", null, null, null, null, "51.6"],
+      ["CM-E70C", "69.4", null, null, null, null, "110.2", "CM-F40C", "39.5", null, null, null, null, "63"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -4,6 +4,10 @@ Every table of the Machinery Design Handbook (6th ed.) that `tools/handbook/inve
 
 《机械设计手册》第六版中每张归入某一层的表，按印刷原样保存，一表一个 JSON 文件，文件名就是表号。全程不经过模型：`raw.py` 读 PDF 文字层，`normalize.py` 拆行。
 
+Tables the inventory did not place in L1–L5 are kept as well, so no candidate standard is dropped: `vendor/` holds manufacturer catalogue tables and `other/` holds explanatory or unclassified tables. Both still need a layer decision; `docs/handbook-review/unassigned.csv` marks the ones that cite a standard or look like standard data as `priority`.
+
+未归入 L1–L5 的表同样保存，避免漏掉可能的标准：`vendor/` 为厂家样本表，`other/` 为说明性或未分类表，二者都待重新判定层级；`docs/handbook-review/unassigned.csv` 中引用标准或疑似标准数据的标为 `priority`。
+
 These files are tier 1. The system does not read them; it reads only `../library/`, where a table gets named columns, units and checks (tier 2, `tools/handbook/specs.py`).
 
 这里是第一级原始数据，系统不直接读取。系统只读 `../library/`（第二级：列名、单位、校验都确定后的表）。

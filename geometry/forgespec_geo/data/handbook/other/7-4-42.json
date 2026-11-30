@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-4-42「4.2.1 短行程带式制动器结构」的原样数据（第7篇  轴及其连接 / 第4章  制动器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-4-42 \"4.2.1 短行程带式制动器结构\" as printed (第7篇  轴及其连接 / 第4章  制动器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 791 页表 7-4-42，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 791, table 7-4-42, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-4-42",
+ "layer": "other",
+ "tier": "raw",
+ "title": "4.2.1 短行程带式制动器结构",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   791
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第4章  制动器",
+  "section": "4.2 短行程带式制动器"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 791, "text": ["项  目", "计 算 公 式", "说  明", "力 图", "以上下曲杆的平衡条件求出S1、S2", "ac+cb2-c2", "Gxd", "弹簧力,N", "Pn", "S1=Pn", "-", "垂直力S1,S2(不计", "b1b2", "b1", "a,b1,b2,c,d", "长度尺寸,m,", "自重)/N", "c", "见图", "S2=Pn", "Gx", "b2", "电磁铁衔铁的", "重力,N", "b2-c", "N=Pn", "铰链中的垂直力/N", "b2", "S1", "S2", "带两端张力F1、F2/N", "F1=", "cosβ F2=", "cosβ", "上、下带的制动圆周力", "eμα-1", "Fs=F1", "eμα  Fx=F2(eμα-1)", "在一般结构中,带的两半的包角", "Fs、Fx/N", "α 互相相等,角β 亦相等", "2=D(eμα-1)", "Pn", "η", "制动器杠杆传动效率,取", "T=(Fs+Fx)D", "d", "(ac+cb2-c2+cb1eμα)-Gx", "总制动力矩T/N·m", "[", "]", "2ηeμαcosβ", "η=0.9~0.95", "b1b2", "b1", "产生制动力矩所必需", "2Teμαcosβ", "b1b2", "d", "+Gx", "Pn=", "[", "]", "D(eμα-1)", "的弹簧力Pn/N", "(ac+cb2-c2+cb1eμα)η", "b1", "T=Pna", "电磁铁的转矩T/N·m", "短行程带式制动器的性能(参考)"]}]
+}

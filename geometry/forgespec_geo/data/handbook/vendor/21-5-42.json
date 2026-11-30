@@ -1,0 +1,62 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-42「3.2.5 YB※型变量叶片泵」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-42 \"3.2.5 YB※型变量叶片泵\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 192–193 页表 21-5-42，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 192–193, table 21-5-42, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-42",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "3.2.5 YB※型变量叶片泵",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   192,
+   193
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "3.2 叶片泵产品及选用指南"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 192, "tables": [
+   {"header_rows": 3, "rows": [
+     [["型 号"], ["最大排量", "/mL·r-1"], ["压力调节范围", "/MPa"], ["转 速/r·min-1"], [], [], ["驱动功率", "/kW"], ["质 量/kg", "安装方式", "F D D", "1", "7 — —"], []],
+     [[], [], [], ["额 定"], ["最 低"], ["最 高"], [], [], []],
+     [[], [], [], [], [], [], [], ["F"], ["D"]],
+     [["YBX-A※L"], ["16"], ["0.7~1.8"], ["1500"], ["600"], ["2000"], ["0.9"], ["7"], ["—"]],
+     [["YBX-A※M"], [], ["1.4~3.5"], [], [], [], ["1.8"], [], []],
+     [["YBX-A※N"], [], ["2.0~7.0"], [], [], [], ["3.5"], [], []],
+     [["YBX-A※D"], [], ["4.0~10.0"], [], [], [], ["4.9"], [], []]],
+    "normalized": {"columns": ["型 号", "最大排量 /mL·r-1", "压力调节范围 /MPa", "转 速/r·min-1 / 额 定", "转 速/r·min-1 / 最 低", "转 速/r·min-1 / 最 高", "驱动功率 /kW / 最 高", "质 量/kg 安装方式 F D D 1 7 — — / 最 高 / F", "质 量/kg 安装方式 F D D 1 7 — — / 最 高 / D"],
+     "rows": [
+      ["YBX-A※L", "16", "0.7~1.8", "1500", "600", "2000", "0.9", "7", "—"],
+      ["YBX-A※M", null, "1.4~3.5", null, null, null, "1.8", null, null],
+      ["YBX-A※N", null, "2.0~7.0", null, null, null, "3.5", null, null],
+      ["YBX-A※D", null, "4.0~10.0", null, null, null, "4.9", null, null]],
+     "unaligned": [
+      ]}}]},
+  {"page": 193, "tables": [
+   {"header_rows": 3, "rows": [
+     [["型 号"], ["最大排量", "/mL·r-1"], ["压力调节范围", "/MPa"], ["转 速/r·min-1"], [], [], ["驱动功率", "/kW"], ["质 量/kg"], [], []],
+     [[], [], [], ["额 定"], ["最 低"], ["最 高"], [], ["安装方式"], [], []],
+     [[], [], [], [], [], [], [], ["F"], ["D"], ["D", "1"]],
+     [["YBX-B※L"], ["30"], ["0.7~1.8"], ["1500"], ["600"], ["1800"], ["1.7"], ["—"], ["30"], ["32"]],
+     [["YBX-B※M"], [], ["1.4~3.5"], [], [], [], ["3.2"], [], [], []],
+     [["YBX-B※N"], ["25"], ["2.0~7.0"], [], [], [], ["5.4"], [], [], []],
+     [["YBX-B※D"], [], ["4.0~10.0"], [], [], [], ["7.7"], [], [], []]],
+    "normalized": {"columns": ["型 号", "最大排量 /mL·r-1", "压力调节范围 /MPa", "转 速/r·min-1 / 额 定", "转 速/r·min-1 / 最 低", "转 速/r·min-1 / 最 高", "驱动功率 /kW / 最 高", "质 量/kg / 安装方式 / F", "质 量/kg / 安装方式 / D", "质 量/kg / 安装方式 / D 1"],
+     "rows": [
+      ["YBX-B※L", "30", "0.7~1.8", "1500", "600", "1800", "1.7", "—", "30", "32"],
+      ["YBX-B※M", null, "1.4~3.5", null, null, null, "3.2", null, null, null],
+      ["YBX-B※N", "25", "2.0~7.0", null, null, null, "5.4", null, null, null],
+      ["YBX-B※D", null, "4.0~10.0", null, null, null, "7.7", null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,46 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-23「H型压力控制阀安装底板尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-23 \"H型压力控制阀安装底板尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 439 页表 21-7-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 439, table 21-7-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-23",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "H型压力控制阀安装底板尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   439
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.5 H型压力控制阀和HC型压力控制阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 439, "tables": [
+   {"header_rows": 1, "rows": [
+     [["底板型号"], ["连接口"], ["A"], ["B"], ["C"], ["D"], ["E"], ["F"], ["G"]],
+     [["HGM-03-20"], ["R 􀄖􀄥", "c"], ["61"], ["21"], ["40.9"], ["—"], ["35"], ["9.6"], ["32"]],
+     [["HGM-03X-20"], ["R 1⁄􀄟", "c"], [], [], [], [], [], [], []],
+     [["HGM-03-P-20"], ["R 􀄖􀄥", "c"], ["69.5"], ["12.5"], ["53.5"], ["28.5"], ["35"], ["11.5"], ["36"]],
+     [["HGM-03X-P-20"], ["R 1⁄􀄟", "c"], ["67.5"], ["14.5"], [], [], ["41"], [], []]],
+    "normalized": {"columns": ["底板型号", "连接口", "A", "B", "C", "D", "E", "F", "G"],
+     "rows": [
+      ["HGM-03-20", "R 􀄖􀄥", "61", "21", "40.9", "—", "35", "9.6", "32"],
+      ["HGM-03-20", "c", "61", "21", "40.9", "—", "35", "9.6", "32"],
+      ["HGM-03X-20", "R 1⁄􀄟", null, null, null, null, null, null, null],
+      ["HGM-03X-20", "c", null, null, null, null, null, null, null],
+      ["HGM-03-P-20", "R 􀄖􀄥", "69.5", "12.5", "53.5", "28.5", "35", "11.5", "36"],
+      ["HGM-03-P-20", "c", "69.5", "12.5", "53.5", "28.5", "35", "11.5", "36"],
+      ["HGM-03X-P-20", "R 1⁄􀄟", "67.5", "14.5", null, null, "41", null, null],
+      ["HGM-03X-P-20", "c", "67.5", "14.5", null, null, "41", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

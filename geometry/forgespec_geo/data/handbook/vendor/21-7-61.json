@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-61「DC型凸轮换向阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-61 \"DC型凸轮换向阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 484 页表 21-7-61，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 484, table 21-7-61, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-61",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DC型凸轮换向阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   484
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.21 DC型凸轮操作换向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 484, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["最大流量/L·min-1"], ["最高使用压力/MPa"], ["允许背压/MPa"], ["质量/kg"]],
+     [["DCT", "-01-2B∗-40", "DCG"], ["30"], ["21"], ["7"], ["1.1"]],
+     [["DCT", "-03-2B∗-50", "DCG"], ["100"], ["25"], ["10"], ["4.5 (管式)", "3.8 (板式)"]]],
+    "normalized": {"columns": ["型 号", "最大流量/L·min-1", "最高使用压力/MPa", "允许背压/MPa", "质量/kg"],
+     "rows": [
+      ["DCT", "30", "21", "7", "1.1"],
+      ["-01-2B∗-40", "30", "21", "7", "1.1"],
+      ["DCG", "30", "21", "7", "1.1"]],
+     "unaligned": [
+      {"row": 2, "cells": [["DCT", "-03-2B∗-50", "DCG"], ["100"], ["25"], ["10"], ["4.5 (管式)", "3.8 (板式)"]]}]}}]}]
+}

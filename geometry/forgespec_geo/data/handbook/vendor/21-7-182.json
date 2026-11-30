@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-182「6.2.2 MS2型六点压力表开关」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-182 \"6.2.2 MS2型六点压力表开关\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 605 页表 21-7-182，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 605, table 21-7-182, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-182",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "6.2.2 MS2型六点压力表开关",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   605
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "6.2 压力表开关"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 605, "tables": [
+   {"header_rows": 4, "rows": [
+     [["最高允许工作压力/MPa"], ["31.5最高允许工作压力与内装压力表的刻度值一致。 该", "压力与压力表实际极限刻度间的区域用红色表示"], [], ["回油口最高允许背压/MPa"], ["1"]],
+     [["内装压力表指示精度"], ["20°C时, 内装压力表的指示精度为红色刻度值的1.6%, 温度每上升10°C, 就产生+3%红色刻度", "指示误差, 温度每下降10°C, 就产生-3%的红色刻度指示误差"], [], [], []],
+     [["介质"], ["矿物油"], ["介质黏度/m2·s-1"], ["(23.8~380)×10-6"], []],
+     [["介质温度/°C"], ["-20~70"], ["质量/kg"], ["1.7"], []]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["最高允许工作压力/MPa"], ["31.5最高允许工作压力与内装压力表的刻度值一致。 该", "压力与压力表实际极限刻度间的区域用红色表示"], [], ["回油口最高允许背压/MPa"], ["1"]]},
+      {"row": 1, "cells": [["内装压力表指示精度"], ["20°C时, 内装压力表的指示精度为红色刻度值的1.6%, 温度每上升10°C, 就产生+3%红色刻度", "指示误差, 温度每下降10°C, 就产生-3%的红色刻度指示误差"], [], [], []]},
+      {"row": 2, "cells": [["介质"], ["矿物油"], ["介质黏度/m2·s-1"], ["(23.8~380)×10-6"], []]},
+      {"row": 3, "cells": [["介质温度/°C"], ["-20~70"], ["质量/kg"], ["1.7"], []]}]}}]}]
+}

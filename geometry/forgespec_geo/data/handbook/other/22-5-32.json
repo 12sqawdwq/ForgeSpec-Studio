@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-5-32「电液变量泵原理与特点」的原样数据（第22篇  液压控制 / 第5章  电液比例系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-5-32 \"电液变量泵原理与特点\" as printed (第22篇  液压控制 / 第5章  电液比例系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1062–1063 页表 22-5-32，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1062–1063, table 22-5-32, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-5-32",
+ "layer": "other",
+ "tier": "raw",
+ "title": "电液变量泵原理与特点",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1062,
+   1063
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第5章  电液比例系统的设计计算",
+  "section": "10.2 基本电液变量泵的原理与特点"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1062, "text": ["原  理  图", "特  点", "变量泵类型", "将一般变量调节阀", "(如压力阀、节流阀)", "换成电液比例压力阀、", "变排量泵", "电液比例节流阀,并配", "上相应的电控器(参", "见表22-5-17中8)"]},
+  {"page": 1063, "text": ["原  理  图", "特  点", "变量泵类型", "恒压泵", "将一般变量调节阀", "恒流泵", "(如压力阀、节流阀)", "换成电液比例压力阀、", "电液比例节流阀,并配", "上相应的电控器(参", "见表22-5-17中8)", "压力流量复合", "控制泵"]}]
+}

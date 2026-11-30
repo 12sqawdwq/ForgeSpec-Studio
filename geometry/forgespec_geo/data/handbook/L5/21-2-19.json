@@ -4,8 +4,8 @@
   "en": "Handbook table 21-2-19 \"液压缸载荷计算\" as printed (第21篇  液压传动 / 第2章  液压系统设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 64 页表 21-2-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 64, table 21-2-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 64–65 页表 21-2-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 64–65, table 21-2-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "21-2-19",
  "layer": "L5",
@@ -15,7 +15,8 @@
  "source": {
   "volume": 5,
   "pages": [
-   64
+   64,
+   65
   ],
   "part": "第21篇  液压传动",
   "chapter": "第2章  液压系统设计",
@@ -49,5 +50,19 @@
       {"row": 6, "cells": [[], ["前移行程载荷F", "10"], ["F =0.14F =0.14×87=12.2", "10 TY"], ["kN"], ["系数0.14为统计资料值"]]},
       {"row": 7, "cells": [[], ["后移行程载荷F", "11"], ["F =F =12.2", "11 10"], ["kN"], []]},
       {"row": 8, "cells": [["注射缸"], ["最大注射载荷F", "5"], ["π", "F = d2p", "5 4 L Zmax", "π", "= 0.0652×116.4×103=386", "4"], ["kN"], ["d ———注射螺杆直径", "L", "p ———最大注射压力,见表 21-", "Zmax", "2-17"]]},
-      {"row": 9, "cells": [[], ["最大保压载荷F", "6"], ["π π", "F = d2p = d2×0.84p", "6 4 L Bmax 4 L Zmax", "=0.84×386=324"], ["kN"], ["p ———最 大 保 压 压 力, 见", "Bmax", "表21-2-17"]]}]}}]}]
+      {"row": 9, "cells": [[], ["最大保压载荷F", "6"], ["π π", "F = d2p = d2×0.84p", "6 4 L Bmax 4 L Zmax", "=0.84×386=324"], ["kN"], ["p ———最 大 保 压 压 力, 见", "Bmax", "表21-2-17"]]}]}}]},
+  {"page": 65, "tables": [
+   {"header_rows": 4, "rows": [
+     [["元件名称"], ["载荷名称"], ["载荷计算式"], ["单位"], ["说 明"]],
+     [["顶出缸"], ["顶出载荷"], ["F =F =35", "7 D"], ["kN"], ["F ———顶出力,见表21-2-17", "D"]],
+     [[], ["回程载荷"], ["F =0.1F =0.1×35=3.5", "8 D"], ["kN"], ["系数0.1为统计资料值"]],
+     [["液压马达"], ["最大工作扭矩"], ["τ =1100", "max"], ["N·m"], ["见表21-2-17"]]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["元件名称"], ["载荷名称"], ["载荷计算式"], ["单位"], ["说 明"]]},
+      {"row": 1, "cells": [["顶出缸"], ["顶出载荷"], ["F =F =35", "7 D"], ["kN"], ["F ———顶出力,见表21-2-17", "D"]]},
+      {"row": 2, "cells": [[], ["回程载荷"], ["F =0.1F =0.1×35=3.5", "8 D"], ["kN"], ["系数0.1为统计资料值"]]},
+      {"row": 3, "cells": [["液压马达"], ["最大工作扭矩"], ["τ =1100", "max"], ["N·m"], ["见表21-2-17"]]}]}}]}]
 }

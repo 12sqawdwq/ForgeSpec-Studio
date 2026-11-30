@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-1-8「4.1.2 稳定性准则」的原样数据（第22篇  液压控制 / 第1章  控制理论基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-1-8 \"4.1.2 稳定性准则\" as printed (第22篇  液压控制 / 第1章  控制理论基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 845 页表 22-1-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 845, table 22-1-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-1-8",
+ "layer": "other",
+ "tier": "raw",
+ "title": "4.1.2 稳定性准则",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   845
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第1章  控制理论基础",
+  "section": "4.1 稳定性分析"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 845, "tables": [
+   {"header_rows": 5, "rows": [
+     [["阶次"], ["系统闭环传递函数"], ["稳定的充要条件"]],
+     [["1"], ["M(s)", "Φ(s)=", "a s+a", "1 0"], ["a >0,a >0", "1 0"]],
+     [["2"], ["M(s)", "Φ(s)=", "a s2+a s+a", "2 1 0"], ["a >0,a >0,a >0", "2 1 0"]],
+     [["3"], ["M(s)", "Φ(s)=", "a s3+a s2+a s+a", "3 2 1 0"], ["a >0,a >0,a >0,a >0,a a >a a", "3 2 1 0 2 1 3 0"]],
+     [["4"], ["M(s)", "Φ(s)=", "a s4+a s3+a s2+a s+a", "4 3 2 1 0"], ["a >0,a >0,a >0,a >0,a >0,a a -a a >0,a a a -a a2-a2a >0", "4 3 2 1 0 3 2 4 1 3 2 1 4 1 3 0"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["阶次"], ["系统闭环传递函数"], ["稳定的充要条件"]]},
+      {"row": 1, "cells": [["1"], ["M(s)", "Φ(s)=", "a s+a", "1 0"], ["a >0,a >0", "1 0"]]},
+      {"row": 2, "cells": [["2"], ["M(s)", "Φ(s)=", "a s2+a s+a", "2 1 0"], ["a >0,a >0,a >0", "2 1 0"]]},
+      {"row": 3, "cells": [["3"], ["M(s)", "Φ(s)=", "a s3+a s2+a s+a", "3 2 1 0"], ["a >0,a >0,a >0,a >0,a a >a a", "3 2 1 0 2 1 3 0"]]},
+      {"row": 4, "cells": [["4"], ["M(s)", "Φ(s)=", "a s4+a s3+a s2+a s+a", "4 3 2 1 0"], ["a >0,a >0,a >0,a >0,a >0,a a -a a >0,a a a -a a2-a2a >0", "4 3 2 1 0 3 2 4 1 3 2 1 4 1 3 0"]]}]}}]}]
+}

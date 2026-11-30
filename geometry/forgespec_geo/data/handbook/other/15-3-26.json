@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-26「初算公式符号说明」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-26 \"初算公式符号说明\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1243 页表 15-3-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1243, table 15-3-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-26",
+ "layer": "other",
+ "tier": "raw",
+ "title": "初算公式符号说明",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1243
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "6.1 主要尺寸的初步确定"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1243, "tables": [
+   {"header_rows": 3, "rows": [
+     [["变位类型"], ["零传动x +x =0", "1 2"], ["正传动x +x >0", "1 2"], [], ["负传动x +x <0", "1 2"], []],
+     [["适用范围"], ["格里森", "奥利康", "克林根堡", "埃尼姆斯"], ["节点区双", "齿对啮合", "δ >0.15", "2"], ["大啮合角", "传动"], ["双齿对", "传动", "ε ≥2.4", "γ"], ["三齿对", "传动", "ε >3", "γ"]],
+     [["Z 值", "b"], ["1"], ["0.85~0.9"], ["0.93~0.97"], ["0.85~0.9"], ["0.8"]]],
+    "normalized": {"columns": ["", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["变位类型"], ["零传动x +x =0", "1 2"], ["正传动x +x >0", "1 2"], [], ["负传动x +x <0", "1 2"], []]},
+      {"row": 1, "cells": [["适用范围"], ["格里森", "奥利康", "克林根堡", "埃尼姆斯"], ["节点区双", "齿对啮合", "δ >0.15", "2"], ["大啮合角", "传动"], ["双齿对", "传动", "ε ≥2.4", "γ"], ["三齿对", "传动", "ε >3", "γ"]]},
+      {"row": 2, "cells": [["Z 值", "b"], ["1"], ["0.85~0.9"], ["0.93~0.97"], ["0.85~0.9"], ["0.8"]]}]}}]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-8「3.1.1 CB型齿轮泵」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-8 \"3.1.1 CB型齿轮泵\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 154 页表 21-5-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 154, table 21-5-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-8",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "3.1.1 CB型齿轮泵",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   154
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "3.1 齿轮泵"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 154, "text": ["技术参数", "压力/MPa", "转速/r·min-1", "排量", "容积效率", "驱动功率", "质量", "型 号", "/%", "/kW", "/kg", "/mL·r-1", "额定", "最高", "额定", "最高", "CB-32", "32.5", "8.7", "6.4", "CB-50(48)", "48.7", "10", "12.5", "1450", "1650", "≥90", "13.1(11.5)", "7", "CB-100(98)", "99.45", "27.1", "18.3", "mm"]}]
+}

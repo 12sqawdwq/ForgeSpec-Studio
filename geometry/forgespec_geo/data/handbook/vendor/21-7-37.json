@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-37「FB型溢流节流阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-37 \"FB型溢流节流阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 452 页表 21-7-37，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 452, table 21-7-37, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-37",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "FB型溢流节流阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   452
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.11 FB型溢流节流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 452, "tables": [
+   {"header_rows": 2, "rows": [
+     [["项 目"], ["型 号"], [], [], ["项 目"], ["型 号"], [], []],
+     [[], ["FBG-03-", "125-10"], ["FBG-06-", "250-10"], ["FBG-10-", "500-10"], [], ["FBG-03-", "125-10"], ["FBG-06-", "250-10"], ["FBG-10-", "500-10"]],
+     [["最高使用压力/MPa", "额定流量/L·min-1", "流量调整范围/L·min-1", "调压范围/MPa"], ["25", "125", "1~125", "1~25"], ["25", "200", "3~250", "1.2~25"], ["25", "500", "5~500", "1.4~25"], ["进出口最小压差/MPa", "先导溢流流量/L·min-1", "最大回油背压/MPa", "质量/kg"], ["6", "1.5", "0.5", "13.3"], ["7", "2.4", "0.5", "27.3"], ["9", "3.5", "0.5", "57.3"]]],
+    "normalized": {"columns": ["项 目", "型 号 / FBG-03- 125-10", "型 号 / FBG-06- 250-10", "型 号 / FBG-10- 500-10", "项 目", "型 号 / FBG-03- 125-10", "型 号 / FBG-06- 250-10", "型 号 / FBG-10- 500-10"],
+     "rows": [
+      ["最高使用压力/MPa", "25", "25", "25", "进出口最小压差/MPa", "6", "7", "9"],
+      ["额定流量/L·min-1", "125", "200", "500", "先导溢流流量/L·min-1", "1.5", "2.4", "3.5"],
+      ["流量调整范围/L·min-1", "1~125", "3~250", "5~500", "最大回油背压/MPa", "0.5", "0.5", "0.5"],
+      ["调压范围/MPa", "1~25", "1.2~25", "1.4~25", "质量/kg", "13.3", "27.3", "57.3"]],
+     "unaligned": [
+      ]}}]}]
+}

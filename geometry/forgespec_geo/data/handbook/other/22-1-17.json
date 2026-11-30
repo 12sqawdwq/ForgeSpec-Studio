@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-1-17「运算器符号及输入输出」的原样数据（第22篇  液压控制 / 第1章  控制理论基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-1-17 \"运算器符号及输入输出\" as printed (第22篇  液压控制 / 第1章  控制理论基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 869 页表 22-1-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 869, table 22-1-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-1-17",
+ "layer": "other",
+ "tier": "raw",
+ "title": "运算器符号及输入输出",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   869
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第1章  控制理论基础",
+  "section": ") +1"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 869, "text": ["运算器图示符号", "名 称", "符   号", "说   明", "输出输入的关系", "完成对输入信号乘一系数n的运算,并变", "y=-nx", "换正负号。一般n是整数1~20。n=1时,", "系数器", "只完成正负号变换", "完成输入信号乘以数后的加法运算", "y=-(4x1+2x2+x3+x4)", "x1、x2、x3、x4是输入信号,4、2、1、1表示", "加法器", "对应的应乘的系数", "完成输入信号乘以一定系数后的积", "y=-3∫xdt+C", "分运算", "积分器", "C是初始条件值加入端", "3是应乘的系数", "完成各输入信号乘以一定系数后相加,再", "y=-∫(4x1+2x2+x3+x4)dt+C", "积分加法器", "进行积分的运算", "C是初始条件值加入端", "y=0.7x", "完成小于1的非整数系数设定运算", "系数电位计", "y=x1x2", "完成输入信号相乘运算", "乘法器", "y=f(x)", "完成非线性函数的运算", "函数发生器"]}]
+}

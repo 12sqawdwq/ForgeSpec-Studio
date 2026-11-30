@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-62「DC型凸轮换向阀凸轮位置」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-62 \"DC型凸轮换向阀凸轮位置\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 484 页表 21-7-62，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 484, table 21-7-62, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-62",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DC型凸轮换向阀凸轮位置",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   484
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.21 DC型凸轮操作换向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 484, "tables": [
+   {"header_rows": 8, "rows": [
+     [["型 号"], ["液压符号"], ["凸滚轮位置与液流方向"]],
+     [[], [], ["从偏置位置起滚轮的行程/mm", "偏置位置 切换完了位置"]],
+     [["DCT", "-01-2B2", "DCG"], [], []],
+     [["DCT", "-01-2B3", "DCG"], [], []],
+     [["DCT", "-01-2B8", "DCG"], [], []],
+     [["DCT", "-03-2B2", "DCG"], [], []],
+     [["DCT", "-03-2B3", "DCG"], [], []],
+     [["DCT", "-03-2B8", "DCG"], [], []]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["型 号"], ["液压符号"], ["凸滚轮位置与液流方向"]]},
+      {"row": 1, "cells": [[], [], ["从偏置位置起滚轮的行程/mm", "偏置位置 切换完了位置"]]},
+      {"row": 2, "cells": [["DCT", "-01-2B2", "DCG"], [], []]},
+      {"row": 3, "cells": [["DCT", "-01-2B3", "DCG"], [], []]},
+      {"row": 4, "cells": [["DCT", "-01-2B8", "DCG"], [], []]},
+      {"row": 5, "cells": [["DCT", "-03-2B2", "DCG"], [], []]},
+      {"row": 6, "cells": [["DCT", "-03-2B3", "DCG"], [], []]},
+      {"row": 7, "cells": [["DCT", "-03-2B8", "DCG"], [], []]}]}}]}]
+}

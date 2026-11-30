@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-19「1.4.4 射流偏转板阀的特点及应用」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-19 \"1.4.4 射流偏转板阀的特点及应用\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 900 页表 22-3-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 900, table 22-3-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-19",
+ "layer": "other",
+ "tier": "raw",
+ "title": "1.4.4 射流偏转板阀的特点及应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   900
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": "1.4 射流管阀和射流偏转板阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 900, "text": ["组成及控制原理", "特点及应用", "射流偏转板阀主要由射流片", "射流偏转板阀的喷口和接受口端部为矩形口,面", "和偏转板所构成。射流片被", "积和射流管阀相当。所以它具有射流管阀的优点,", "上、下压片密封,其上开有一个", "即抗污染能力好,高可靠性,失效对中。同时由于", "高压喷口和两个接受口。偏转", "压力恢复系数和流量恢复系数都很高,因此效率", "板上端和力矩马达衔铁固定,", "高,作为前置放大级使用时,使得二级阀的分辨率", "下端开有一个V形槽且插入射", "很小且可使功率级阀芯最大行程比喷挡阀大近一", "流片喷口和接受口之间,将喷", "倍。由于偏转板惯量小,所以动态响应可以和喷挡", "口的高速射流导向接受口。当", "阀相当", "偏转板移动时,二接受口产生", "其缺点是零位泄漏量较大,零位功率损耗较大", "压差,从而驱动负载或二级阀", "目前用作单级伺服阀和两级伺服阀的前置级", "的功率级阀芯", "射流偏转板阀的静态特性"]}]
+}

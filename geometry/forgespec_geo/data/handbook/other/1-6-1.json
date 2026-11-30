@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-6-1「铁碳合金平衡图特性点线」的原样数据（第1篇   一般设计资料 / 第6章  热处理）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-6-1 \"铁碳合金平衡图特性点线\" as printed (第1篇   一般设计资料 / 第6章  热处理). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 480 页表 1-6-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 480, table 1-6-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-6-1",
+ "layer": "other",
+ "tier": "raw",
+ "title": "铁碳合金平衡图特性点线",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   480
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第6章  热处理",
+  "section": "1.1 铁-碳合金平衡图及钢的结构组织"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 480, "tables": [
+   {"header_rows": 2, "rows": [
+     [["符号"], ["说 明"], ["符号"], ["说 明"]],
+     [["A", "E", "G", "C", "S", "ABCD", "AHJECF"], ["纯铁的凝固点", "碳在γ-Fe中的最大溶解度", "γ-Fe→α-Fe转变点", "共晶点", "共析点", "液相线,液体开始结晶", "固相线,液体结晶终止"], ["ES", "ECF", "GS", "PSK"], ["A 线,渗碳体开始从奥氏体中析出", "cm", "共晶线,开始从液体结晶出奥氏体和渗碳体的共晶混合物", "A 线,自奥氏体开始析出铁素体,即γ-Fe→α-Fe的开", "3", "始线", "共析线或称A 线,自奥氏体开始析出铁素体和渗碳体", "1", "的共析混合物"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["符号"], ["说 明"], ["符号"], ["说 明"]]},
+      {"row": 1, "cells": [["A", "E", "G", "C", "S", "ABCD", "AHJECF"], ["纯铁的凝固点", "碳在γ-Fe中的最大溶解度", "γ-Fe→α-Fe转变点", "共晶点", "共析点", "液相线,液体开始结晶", "固相线,液体结晶终止"], ["ES", "ECF", "GS", "PSK"], ["A 线,渗碳体开始从奥氏体中析出", "cm", "共晶线,开始从液体结晶出奥氏体和渗碳体的共晶混合物", "A 线,自奥氏体开始析出铁素体,即γ-Fe→α-Fe的开", "3", "始线", "共析线或称A 线,自奥氏体开始析出铁素体和渗碳体", "1", "的共析混合物"]]}]}}]}]
+}

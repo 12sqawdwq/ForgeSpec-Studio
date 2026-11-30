@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-108「37°扩口软管接头符号标记」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-108 \"37°扩口软管接头符号标记\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 140 页表 11-1-108，手册注明依据 GB/T 9065.5—2010。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 140, table 11-1-108, citing GB/T 9065.5—2010. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-108",
+ "layer": "other",
+ "tier": "raw",
+ "title": "37°扩口软管接头符号标记",
+ "standards": [
+  "GB/T 9065.5—2010"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   140
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.4 干油集中润滑系统的管路附件"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 140, "text": ["(摘自GB/T9065.5—2010)", "符  号", "连接端类型", "SW", "回转", "形  状", "符  号", "S", "直通", "字", "母", "45°弯曲", "E45", "符", "90°弯曲-短", "ES", "号", "90°弯曲-中", "EM", "90°弯曲-长", "EL", "若管接头为外螺纹形式,应在代号中用文字注明", "扩", "\u0014", "口", "\u0015", "端", "接", "\u0017", "\u0016", "头", "\u0018", "的", "典", "型", "1—软管接头", "示", "例", "2—螺母", "3—直通螺柱端接头体(ISO8434-2)", "4—油口(ISO6149-1)", "5—O形密封圈", "示例:用于外径12mm硬管和内径12.5mm软管的45°内螺纹回转弯头,标识如下:", "_", "_", "ᄿ", "0", "GB  T \u001c\u0013\u0019\u0018\u0011\u0018   SWE\u0017\u0018   \u0014\u0015\u0003\u0003\u0014\u0015\u0011\u0018", "h", "ྟ", "标", "记", "e", "\u0016\u001a!", "示", "例", "ቯ ተᓨ ᔊ   ( \u0018\u0003\u0015)", "ܪᓰܠ", "߂", "24°锥密封液压内螺纹回转软管接头尺寸(摘自GB/T9065.2—2010)"]}]
+}

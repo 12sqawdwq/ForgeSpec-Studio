@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-84「常用旋转体的转动惯量」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-84 \"常用旋转体的转动惯量\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 136 页表 1-1-84，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 136, table 1-1-84, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-84",
+ "layer": "other",
+ "tier": "raw",
+ "title": "常用旋转体的转动惯量",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   136
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "5.1 运动学、动力学基本公式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 136, "text": ["KmD2", "e", "J=", "计算通式:", "(kg·m2)", "4", "式中 m———旋转体质量,kg", "K———系数,见本表", "De———旋转体的飞轮计算直径,m", "e=D2", "K=0.3 D2", "e=D2", "K=0.4 D2", "e=D2", "K=0.55 D2", "e=r2", "K=4 D2", "e=r2", "K=1.33 D2", "e=D2", "K=0.45 D2", "e=D2", "K=0.7 D2", "K=2 D2", "e=r2", "K=0.33", "K=0.5 D2", "e=D2", "1+D2", "ex=b2+c2", "2", "D2", "K=0.6 D2", "e=D2", "K=1.33 D2", "e=r2", "1+r1r2+r2", "2", "ey=c2+a2", "D2", "ez=b2+a2", "D2", "1-r3", "r3", "e=D2", "K=0.5 D2", "2", "K=1.33 D2", "e=", "K=0.6 D2", "e=D2", "r1-r2", "K=0.166 D2", "e=4b2+c2", "注:表中部分零件只给出主要尺寸,计算出的转动惯量是近似的。"]}]
+}

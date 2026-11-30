@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-117「蓄能器附件规格」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-117 \"蓄能器附件规格\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 721 页表 21-8-117，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 721, table 21-8-117, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-117",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "蓄能器附件规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   721
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "2.5 蓄能器的产品及附件"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 721, "tables": [
+   {"header_rows": 3, "rows": [
+     [["型 号"], ["公称压力", "/MPa"], ["配用压力表"], [], ["与蓄能器", "连接尺寸d"], ["胶管规格", "内径×钢丝层"], ["生 产 厂"]],
+     [[], [], ["刻度范围/MPa"], ["精度等级"], [], [], []],
+     [["CQJ-16", "CQJ-25", "CQJ-40"], ["10", "20", "31.5"], ["0~16", "0~25", "0~40"], ["1.5"], ["M14×1.5"], ["φ8×1", "φ8×2", "φ8×3"], ["奉化液压件二厂", "奉化新华液压件厂", "贺德克公司"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["型 号"], ["公称压力", "/MPa"], ["配用压力表"], [], ["与蓄能器", "连接尺寸d"], ["胶管规格", "内径×钢丝层"], ["生 产 厂"]]},
+      {"row": 1, "cells": [[], [], ["刻度范围/MPa"], ["精度等级"], [], [], []]},
+      {"row": 2, "cells": [["CQJ-16", "CQJ-25", "CQJ-40"], ["10", "20", "31.5"], ["0~16", "0~25", "0~40"], ["1.5"], ["M14×1.5"], ["φ8×1", "φ8×2", "φ8×3"], ["奉化液压件二厂", "奉化新华液压件厂", "贺德克公司"]]}]}}]}]
+}

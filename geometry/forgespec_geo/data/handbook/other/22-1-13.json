@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-1-13「综合性能指标确定校正装置」的原样数据（第22篇  液压控制 / 第1章  控制理论基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-1-13 \"综合性能指标确定校正装置\" as printed (第22篇  液压控制 / 第1章  控制理论基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 861 页表 22-1-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 861, table 22-1-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-1-13",
+ "layer": "other",
+ "tier": "raw",
+ "title": "综合性能指标确定校正装置",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   861
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第1章  控制理论基础",
+  "section": "5.3 用综合性能指标确定校正装置"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 861, "tables": [
+   {"header_rows": 1, "rows": [
+     [["n"], ["σ /%", "p"], ["ω t", "n s"], ["a", "0 a =ω2", "sn+a sn-1+...+a s+a 0 n", "n-1 1 0"]],
+     [["1", "2", "3", "4", "5", "6"], ["4.6", "2", "1.9", "2.1", "5"], ["6.0", "7.6", "5.4", "6.6", "7.8"], ["s+ω", "n", "s2+1.41ω s+ω2", "n n", "s3+1.75ω s2+2.15ω2s+ω3", "n n n", "s4+2.1ω s3+3.4ω2s2+2.7ω3s+ω4", "n n n n", "s5+2.8ω s4+5.0ω2s3+5.5ω3s2+3.4ω4s+ω5", "n n n n n", "s6+3.2ω s5+6.6ω2s4+8.6ω3s3+7.45ω4s2+3.95ω5s+ω6", "n n n n n n"]]],
+    "normalized": {"columns": ["n", "σ /% p", "ω t n s", "a 0 a =ω2 sn+a sn-1+...+a s+a 0 n n-1 1 0"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [["1", "2", "3", "4", "5", "6"], ["4.6", "2", "1.9", "2.1", "5"], ["6.0", "7.6", "5.4", "6.6", "7.8"], ["s+ω", "n", "s2+1.41ω s+ω2", "n n", "s3+1.75ω s2+2.15ω2s+ω3", "n n n", "s4+2.1ω s3+3.4ω2s2+2.7ω3s+ω4", "n n n n", "s5+2.8ω s4+5.0ω2s3+5.5ω3s2+3.4ω4s+ω5", "n n n n n", "s6+3.2ω s5+6.6ω2s4+8.6ω3s3+7.45ω4s2+3.95ω5s+ω6", "n n n n n n"]]}]}}]}]
+}

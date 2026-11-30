@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-154「TJ系列插装阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-154 \"TJ系列插装阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 577 页表 21-7-154，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 577, table 21-7-154, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-154",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "TJ系列插装阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   577
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "5.2 TJ系列二通插装阀及组件"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 577, "tables": [
+   {"header_rows": 0, "rows": [
+     [["公称通径/mm"], [], [], ["16"], ["25"], ["32"], ["40"], ["50"], ["63"], ["80"], ["100"], ["125"], ["160"]],
+     [["流量", "/L·min-1"], [], ["Δp<0.5MPa", "Δp<0.1MPa"], ["160", "80"], ["400", "200"], ["600", "300"], ["1000", "500"], ["1500", "750"], ["2000", "1000"], ["4000", "2000"], ["7000", "3500"], ["10000", "5000"], ["16000", "8000"]],
+     [["最高工作压力/MPa"], [], [], ["31.5"], [], [], [], [], [], [], [], [], []],
+     [["介质"], ["名称"], [], ["矿物油,水-乙二醇等"], [], [], [], [], [], [], [], [], []],
+     [[], ["温度/°C"], [], ["-20~70"], [], [], [], [], [], [], [], [], []],
+     [[], ["黏度范围/mm2·s-1"], [], ["5~380,推荐13~54"], [], [], [], [], [], [], [], [], []],
+     [["过滤精度/μm"], [], [], ["25"], [], [], [], [], [], [], [], [], []],
+     [["生产厂"], [], [], ["上海海岳液压机电公司"], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["公称通径/mm", null, null, "16", "25", "32", "40", "50", "63", "80", "100", "125", "160"],
+      ["流量", null, "Δp<0.5MPa", "160", "400", "600", "1000", "1500", "2000", "4000", "7000", "10000", "16000"],
+      ["/L·min-1", null, "Δp<0.1MPa", "80", "200", "300", "500", "750", "1000", "2000", "3500", "5000", "8000"],
+      ["最高工作压力/MPa", null, null, "31.5", null, null, null, null, null, null, null, null, null],
+      ["介质", "名称", null, "矿物油,水-乙二醇等", null, null, null, null, null, null, null, null, null],
+      [null, "温度/°C", null, "-20~70", null, null, null, null, null, null, null, null, null],
+      [null, "黏度范围/mm2·s-1", null, "5~380,推荐13~54", null, null, null, null, null, null, null, null, null],
+      ["过滤精度/μm", null, null, "25", null, null, null, null, null, null, null, null, null],
+      ["生产厂", null, null, "上海海岳液压机电公司", null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

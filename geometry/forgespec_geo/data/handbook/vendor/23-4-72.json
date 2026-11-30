@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-72「模块化驱动运动简图及说明」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-72 \"模块化驱动运动简图及说明\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1456 页表 23-4-72，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1456, table 23-4-72, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-72",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "模块化驱动运动简图及说明",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1456
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "3.1 模块化驱动"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1456, "text": ["模块化驱动运动简图及说明", "简  图", "说   明", "双活塞气缸的最大行程为100mm,它前端法兰板能承受最大径向力(对于滑动", "轴承:行程50mm为108N,行程100mm为102N;对于循环滚珠轴承:行程50mm", "为35N,行程100mm为27N)。另外,双活塞气缸前端法兰板能承受最大转矩(对", "于滑动轴承:行程100mm为28N·m;对于循环滚珠轴承,行程100mm为0.85", "N·m)", "双缸滑台驱动器的最大行程为100mm,滑台能承受最大径向力(对于滑动轴", "承:行程50mm为280N,行程100mm为180N;对于循环滚珠轴承:行程50mm为", "92N,行程100mm为55N)。另外,双缸滑台驱动器上滑台能承受最大转矩(对于", "滑动轴承:行程100mm为7.2N·m;对于循环滚珠轴承:行程100mm为1.5", "N·m)", "组合型直线驱动为活塞杆带动前端法兰板运动,最大行程为500mm,最大推力", "为1178N。组合型滑台驱动(圆形气缸为驱动)为活塞杆带动滑台运动,最大行", "程为500mm,最大推力为1148N", "组合型直线驱动与组合型滑台驱动所组合的二维运动", "组合型直线驱动与组合型长行程滑台驱动组成的三维运动如图d所示。组合", "型长行程滑台内置磁耦合无杆气缸,磁耦合无杆气缸带动滑台运动,因此行程较", "长,最大行程为1500mm,最大推力为754N", "注:1.图a与图b参考FESTO公司产品,其中双活塞气缸(FESTO产品为双活塞气缸DPZ),双缸滑台驱动器(FESTO产", "品为滑块驱单元、双活塞SPZ)。", "2.图c和图d参考FESTO公司产品:其中组合型直线驱动与组合型直线驱动所组合的二维运动(FESTO产品为直线驱动单", "元SLE);组合型直线驱动与组合型长行程滑台驱动的二维运动(FESTO产品为直线驱动单元SLE、带导向滑块SLM)。"]}]
+}

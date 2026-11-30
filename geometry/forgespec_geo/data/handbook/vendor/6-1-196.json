@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-196「4.1.4 唐氏螺纹连接副在吊车梁压轨器上的应用」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-196 \"4.1.4 唐氏螺纹连接副在吊车梁压轨器上的应用\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 208 页表 6-1-196，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 208, table 6-1-196, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-196",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "4.1.4 唐氏螺纹连接副在吊车梁压轨器上的应用",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   208
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "4.1 唐氏螺纹连接副"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 208, "text": ["适用轨道型号", "适用吊车梁类型", "TG38~TG60;QU70~QU120", "普通钢吊车梁", "TG24~TG60;QU70~QU120", "较窄翼缘的钢吊车梁", "TG38~TG60;QU70~QU120", "大吨位及水平轮吊车梁", "TG38~TG60;QU70~QU120", "水平轮吊车梁"]}]
+}

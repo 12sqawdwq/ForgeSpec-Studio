@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-129「WE型电磁换向阀安装底板尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-129 \"WE型电磁换向阀安装底板尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 540–541 页表 21-7-129，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 540–541, table 21-7-129, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-129",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WE型电磁换向阀安装底板尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   540,
+   541
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.15 WE型电磁换向阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 540, "text": ["安装底板尺寸", "G115/1", "G96/1", "通", "径", "5", "G341/01", "(G1/4)", "通", "径", "6"]},
+  {"page": 541, "text": ["1—阀的连接面;", "2—固定连接板的", "切口轮廓;", "3—阀的固定用螺", "孔;", "G342/01", "4—阀固定螺钉4×", "(G3/8)", "M5× 50,GB/T", "70.1,转矩9N·m", "通", "径", "6", "G502/01", "(G1/2)", "1—阀的连接面;", "2—固定连接板的", "加工轮廓;", "3—阀的安装螺孔", "G66/01,", "G67/01", "通", "径", "10", "G534/01", "质量/kg", "转矩/N·m", "D1", "D2", "T1", "型号", "阀的固定螺钉", "G66/01", "G3/8", "28", "12", "4×M6×50,GB/T70.1", "约2.3", "15", "G67/01", "G1/2", "34", "14", "4×M6×50,GB/T70.1", "G534/01", "约2.5", "G3/4", "42", "16", "15"]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-148「气体动压润滑轴承分类」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-148 \"气体动压润滑轴承分类\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1003–1004 页表 8-1-148，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1003–1004, table 8-1-148, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-148",
+ "layer": "other",
+ "tier": "raw",
+ "title": "气体动压润滑轴承分类",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1003,
+   1004
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "6.1 特点、分类与应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1003, "text": ["气体动压润滑轴承", "径 向 轴 承", "推 力 轴 承", "球型及锥型轴承", "圆", "筒", "型", "结", "构", "类", "型", "阶", "梯", "型"]},
+  {"page": 1004, "text": ["径 向 轴 承", "推 力 轴 承", "球型及锥型轴承", "螺", "旋", "槽", "型", "结", "人", "构", "字", "槽", "类", "型", "型", "摆", "动", "瓦", "型", "(1)硬质合金", "(5)钢:表面渗氮、镀硬铬", "轴", "(2)粉末冶金材料", "(6)铝:表面磁质阳极化", "承", "(3)烧结碳化硼、碳硅硼", "(7)钢:表面喷涂氧化铝、碳化钛、碳化钨等硬质材料", "材", "(4)高速工具钢,淬火", "料", "(1)惯导陀螺马达轴承", "应", "(2)小型低温涡轮膨胀机轴承", "用", "(3)计算机磁头支承轴承", "举", "(4)电视录像机电机轴承", "例"]}]
+}

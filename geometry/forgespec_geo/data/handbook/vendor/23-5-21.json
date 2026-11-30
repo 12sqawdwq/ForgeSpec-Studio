@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-5-21「CPV阀岛电连接方式」的原样数据（第23篇  气压传动 / 第5章  方向控制阀、流体阀、流量控制阀及阀岛）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-5-21 \"CPV阀岛电连接方式\" as printed (第23篇  气压传动 / 第5章  方向控制阀、流体阀、流量控制阀及阀岛). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1564 页表 23-5-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1564, table 23-5-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-5-21",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "CPV阀岛电连接方式",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1564
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第5章  方向控制阀、流体阀、流量控制阀及阀岛",
+  "section": "5.6 Festo阀岛及CPV阀岛"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1564, "text": ["1—预安装连接插座,用于每个先导电磁线圈;", "2—说明标签(用于每个连接插座);", "带", "3—黄色LED,用于每个先导电磁线圈(对应每个连接插座)的信", "独", "立", "号状态显示;", "插", "4—接地端;", "座", "的", "5—舌簧片,用于先导电磁线圈14;", "6—舌簧片,用于先导电磁线圈12", "1—接地端;", "带", "多", "2—舌簧片,用于先导电磁线圈12;", "针", "3—说明标签;", "接", "口", "4—Sub-D多针插头(9针,用于带4个阀片的阀岛;25针,用于", "(", "带6个或8个阀片的阀岛);", ")的", "5—黄色LED,用于先导电磁线圈的信号状态显示", "1—现场总线接口(9针sub-D插座);", "带", "2—开关设置模块(可以拆卸);", "直", "3—电子部件的工作电源接口/CP阀的负载电源接口(4针M12", "接", "安", "插头);", "装", "4—总线状态以及电源LED(显示红色或绿色);", "接", "口", "5—CP扩展接口;", "的", "6—CP阀线圈的切换状态显示(黄色LED)", "带", "(附", "加", "连", "电", "接", "源", "系", "和", "统", "电", "的", "输", "入", ")的", "5.7 CPV直接安装型阀岛使用设定"]}]
+}

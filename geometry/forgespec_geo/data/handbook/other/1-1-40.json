@@ -1,0 +1,62 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-40「滑轮孔径和轮毂长度」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-40 \"滑轮孔径和轮毂长度\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 70 页表 1-1-40，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 70, table 1-1-40, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-40",
+ "layer": "other",
+ "tier": "raw",
+ "title": "滑轮孔径和轮毂长度",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   70
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "3.2 优先数的应用示例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 70, "tables": [
+   {"header_rows": 1, "rows": [
+     [["钢丝绳", "直径d", "r"], ["轴、 孔", "径d"], ["轮 毂 长 度 l"], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["40"], ["50"], ["63"], ["80"], ["100"], ["125"], ["160"], ["200"], ["250"], ["315"], ["400"]],
+     [["10"], ["31.5"], [], [], [], ["×"], [], [], [], [], [], [], []],
+     [[], ["35.5"], [], [], ["×"], [], [], [], [], [], [], [], []],
+     [[], ["40"], [], [], ["×"], [], [], [], [], [], [], [], []],
+     [[], ["45"], [], ["×"], [], [], [], [], [], [], [], [], []],
+     [[], ["50"], [], ["×"], [], [], [], [], [], [], [], [], []],
+     [[], ["56"], ["×"], [], [], [], [], [], [], [], [], [], []],
+     [[], ["63"], ["×"], [], [], [], [], [], [], [], [], [], []],
+     [[], ["71"], ["×"], [], [], [], [], [], [], [], [], [], []],
+     [["11.2"], ["35.5"], [], [], [], ["×"], [], [], [], [], [], [], []],
+     [[], ["40"], [], [], [], ["×"], [], [], [], [], [], [], []],
+     [[], ["45"], [], [], ["×"], [], [], [], [], [], [], [], []],
+     [[], ["50"], [], [], ["×"], [], [], [], [], [], [], [], []],
+     [[], ["56"], [], ["×"], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["钢丝绳 直径d r", "轴、 孔 径d", "轮 毂 长 度 l", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      [null, null, "40", "50", "63", "80", "100", "125", "160", "200", "250", "315", "400"],
+      ["10", "31.5", null, null, null, "×", null, null, null, null, null, null, null],
+      [null, "35.5", null, null, "×", null, null, null, null, null, null, null, null],
+      [null, "40", null, null, "×", null, null, null, null, null, null, null, null],
+      [null, "45", null, "×", null, null, null, null, null, null, null, null, null],
+      [null, "50", null, "×", null, null, null, null, null, null, null, null, null],
+      [null, "56", "×", null, null, null, null, null, null, null, null, null, null],
+      [null, "63", "×", null, null, null, null, null, null, null, null, null, null],
+      [null, "71", "×", null, null, null, null, null, null, null, null, null, null],
+      ["11.2", "35.5", null, null, null, "×", null, null, null, null, null, null, null],
+      [null, "40", null, null, null, "×", null, null, null, null, null, null, null],
+      [null, "45", null, null, "×", null, null, null, null, null, null, null, null],
+      [null, "50", null, null, "×", null, null, null, null, null, null, null, null],
+      [null, "56", null, "×", null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

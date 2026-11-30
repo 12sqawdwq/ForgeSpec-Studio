@@ -1,0 +1,57 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-121「SV/SL型液控单向阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-121 \"SV/SL型液控单向阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 533 页表 21-7-121，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 533, table 21-7-121, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-121",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "SV/SL型液控单向阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   533
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.14 SV/SL型液控单向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 533, "tables": [
+   {"header_rows": 1, "rows": [
+     [["阀型式"], ["SV10"], ["SL10"], [], ["SV15&20"], [], ["SL15&20"], [], ["SV25&30"], [], ["SL25&30"]],
+     [["X口控制容积/cm3"], ["2.2"], [], [], ["8.7"], [], [], [], ["17.5"], [], []],
+     [["Y口控制容积/cm3"], ["—"], ["1.9"], [], ["—"], [], ["7.7"], [], ["—"], [], ["15.8"]],
+     [["液流方向"], ["A至B自由流通,B至A自由流通(先导控制时)"], [], [], [], [], [], [], [], [], []],
+     [["工作压力/MPa"], ["约31.5"], [], [], [], [], [], [], [], [], []],
+     [["控制压力/MPa"], ["0.5~31.5"], [], [], [], [], [], [], [], [], []],
+     [["液压油"], ["矿物油", "磷酸酯液"], [], [], [], [], [], [], [], [], []],
+     [["油温范围/°C"], ["-30~70"], [], [], [], [], [], [], [], [], []],
+     [["黏度范围/mm2·s-1"], ["2.8~380"], [], [], [], [], [], [], [], [], []],
+     [["质量/kg"], ["SV/SL10"], [], ["SV15&20"], [], ["SL15&20"], [], ["SV/SL25"], [], ["SV/SL30"], []],
+     [[], ["2.5"], [], ["4.0"], [], ["4.5"], [], ["8.0"], [], [], []],
+     [["生产厂"], ["北京华德液压集团液压阀分公司、上海立新液压有限公司、海门市液压件厂有限公司"], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["阀型式", "SV10", "SL10", "", "SV15&20", "", "SL15&20", "", "SV25&30", "", "SL25&30"],
+     "rows": [
+      ["X口控制容积/cm3", "2.2", null, null, "8.7", null, null, null, "17.5", null, null],
+      ["Y口控制容积/cm3", "—", "1.9", null, "—", null, "7.7", null, "—", null, "15.8"],
+      ["液流方向", "A至B自由流通,B至A自由流通(先导控制时)", null, null, null, null, null, null, null, null, null],
+      ["工作压力/MPa", "约31.5", null, null, null, null, null, null, null, null, null],
+      ["控制压力/MPa", "0.5~31.5", null, null, null, null, null, null, null, null, null],
+      ["液压油", "矿物油", null, null, null, null, null, null, null, null, null],
+      ["液压油", "磷酸酯液", null, null, null, null, null, null, null, null, null],
+      ["油温范围/°C", "-30~70", null, null, null, null, null, null, null, null, null],
+      ["黏度范围/mm2·s-1", "2.8~380", null, null, null, null, null, null, null, null, null],
+      ["质量/kg", "SV/SL10", null, "SV15&20", null, "SL15&20", null, "SV/SL25", null, "SV/SL30", null],
+      [null, "2.5", null, "4.0", null, "4.5", null, "8.0", null, null, null],
+      ["生产厂", "北京华德液压集团液压阀分公司、上海立新液压有限公司、海门市液压件厂有限公司", null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

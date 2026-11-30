@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-50「2.6.4 倍力气缸在薄壁管切割机上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-50 \"2.6.4 倍力气缸在薄壁管切割机上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1446 页表 23-4-50，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1446, table 23-4-50, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-50",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.6.4 倍力气缸在薄壁管切割机上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1446
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.6 气动产品在钻孔/切刻工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1446, "text": ["1—切割轮轴承;2—切割轮;", "3—倍力气缸;4—管子;", "5—切割轮杠杆;6—导向;", "7—空心轴驱动;8—可调挡块;", "应用", "9—加工后的管子;10—传送带;", "原理", "11—楔形件", "薄壁管子可以通过切割轮切割而减少浪费,工作原理为通过3个切割轮沿管壁向管子中心切割,可实现无碎屑切割。", "三个切割轮中的两个是装在通过边缘驱动的杠杆上的,它们的动作是由气缸的主运动得到的,这三个切割轮通过纯机械", "方式被连在一起。供料速度是通过排气节流来控制的,管子进给是由夹头处被推向阻挡块处,切割完之后,管子被输出", "到一个滚子传送带上。本装置所需的动力由一个合适的气缸提供,如图所示,采用了一个倍力气缸", "适用", "倍力气缸;单向节流阀;接近开关;单气控阀;安装附件;管接头", "组件", "2.6.5 无杆气缸在薄膜流水线上高速切割工艺的应用"]}]
+}

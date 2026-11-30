@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-75「外形尺寸及主要参数」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-75 \"外形尺寸及主要参数\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 828 页表 18-2-75，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 828, table 18-2-75, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-75",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "外形尺寸及主要参数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   828
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "6.7 JGX1,2,3型及JGJ1,2,3型管状电加热元件"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 828, "text": ["外形尺寸/mm", "型  号", "电压/V", "功率/kW", "质量/kg", "H1(有效)", "总  长", "H", "引出棒规格", "JGX1", "4", "JGJ1-380/2", "2", "800", "550", "2315", "JGX1", "M6×635", "JGJ1-380/3", "3", "1080", "830", "2875", "4.9", "JGX1", "JGJ1-380/4", "4", "1380", "1130", "3475", "6", "380", "JGX1", "JGJ1-380/5", "5", "1800", "1450", "4315", "7.5", "JGX1", "M6×735", "JGJ1-380/6", "6", "2100", "1750", "4915", "8.7", "JGX1", "JGJ1-380/7", "7", "2500", "2150", "5715", "9.7"]}]
+}

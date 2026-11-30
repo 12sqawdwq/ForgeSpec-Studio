@@ -1,0 +1,57 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-210「常用基本回路」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-210 \"常用基本回路\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 793 页表 21-8-210，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 793, table 21-8-210, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-210",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "常用基本回路",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   793
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "6.3 UZ系列微型液压站"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 793, "tables": [
+   {"header_rows": 0, "rows": [
+     [["油", "箱"], ["容积/L"], ["12"], ["20"], [], ["35"], [], ["50"], [], ["60"], [], ["75"], [], ["100"], [], ["150"], [], ["225"], [], ["300"]],
+     [[], ["L"], ["310"], ["400"], [], ["470"], [], ["500"], [], ["550"], [], ["550"], [], ["700"], [], ["750"], [], ["900"], [], ["900"]],
+     [[], ["B"], ["310"], ["310"], [], ["310"], [], ["400"], [], ["400"], [], ["400"], [], ["400"], [], ["500"], [], ["600"], [], ["700"]],
+     [[], ["H"], ["275"], ["325"], [], ["400"], [], ["420"], [], ["445"], [], ["530"], [], ["530"], [], ["620"], [], ["650"], [], ["700"]],
+     [[], ["S", "1"], ["2"], [], [], [], [], [], [], [], [], [], [], ["3"], [], [], [], ["4"], [], []],
+     [[], ["S"], ["6"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["8"], [], []],
+     [["电", "动", "机"], ["功率/kW"], ["1.1"], [], ["1.5"], [], ["2.2"], [], ["3"], [], ["4"], [], ["5.5"], [], ["7.5"], [], ["11"], [], ["15"], []],
+     [[], ["转速/r·min-1"], ["1400"], [], [], [], ["1420"], [], [], [], ["1440"], [], ["1450"], [], [], [], ["1470"], [], [], []],
+     [[], ["φ"], ["195"], [], [], [], ["220"], [], [], [], ["240"], [], ["275"], [], [], [], ["335"], [], [], []],
+     [[], ["A"], ["280"], [], ["305"], [], ["370"], [], [], [], ["380"], [], ["475"], [], ["515"], [], ["605"], [], ["650"], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["油", "容积/L", "12", "20", null, "35", null, "50", null, "60", null, "75", null, "100", null, "150", null, "225", null, "300"],
+      ["箱", "容积/L", "12", "20", null, "35", null, "50", null, "60", null, "75", null, "100", null, "150", null, "225", null, "300"],
+      [null, "L", "310", "400", null, "470", null, "500", null, "550", null, "550", null, "700", null, "750", null, "900", null, "900"],
+      [null, "B", "310", "310", null, "310", null, "400", null, "400", null, "400", null, "400", null, "500", null, "600", null, "700"],
+      [null, "H", "275", "325", null, "400", null, "420", null, "445", null, "530", null, "530", null, "620", null, "650", null, "700"],
+      [null, "S", "2", null, null, null, null, null, null, null, null, null, null, "3", null, null, null, "4", null, null],
+      [null, "1", "2", null, null, null, null, null, null, null, null, null, null, "3", null, null, null, "4", null, null],
+      [null, "S", "6", null, null, null, null, null, null, null, null, null, null, null, null, null, null, "8", null, null],
+      ["电", "功率/kW", "1.1", null, "1.5", null, "2.2", null, "3", null, "4", null, "5.5", null, "7.5", null, "11", null, "15", null],
+      ["动", "功率/kW", "1.1", null, "1.5", null, "2.2", null, "3", null, "4", null, "5.5", null, "7.5", null, "11", null, "15", null],
+      ["机", "功率/kW", "1.1", null, "1.5", null, "2.2", null, "3", null, "4", null, "5.5", null, "7.5", null, "11", null, "15", null],
+      [null, "转速/r·min-1", "1400", null, null, null, "1420", null, null, null, "1440", null, "1450", null, null, null, "1470", null, null, null],
+      [null, "φ", "195", null, null, null, "220", null, null, null, "240", null, "275", null, null, null, "335", null, null, null],
+      [null, "A", "280", null, "305", null, "370", null, null, null, "380", null, "475", null, "515", null, "605", null, "650", null]],
+     "unaligned": [
+      ]}}]}]
+}

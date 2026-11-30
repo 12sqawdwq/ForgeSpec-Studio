@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-14「润滑油泵性能参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-14 \"润滑油泵性能参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 41 页表 11-1-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 41, table 11-1-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-14",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "润滑油泵性能参数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   41
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "4.2 稀油集中润滑系统的主要设备"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 41, "text": ["公称排量", "公称转速", "额定压力", "自吸性", "容积效率", "噪声", "洁净度", "适用", "/MPa", "/kPa", "/%", "/dB(A)", "/mg", "标记方法:", "/mL·r-1", "/r·min-1", "范围", "DBB", "□", "-□", "□", "□", "油口螺纹代号(细牙螺纹", "≤4", "0.4", "≥12", "≥80", "≤62", "为M,锥螺纹为NPT)", "≤80", "排量,mL/r", "以精", "6~12", "0.6", "≥16", "≥85", "≤65", "额定压力,MPa(1MPa", "制矿物", "以下为A)", "1000", "油为介", "结构代号:1,2...", "质的润", "16~32", "0.8", "≤72", "滑泵", "产品名称代号", "≥20", "≥90", "≤100", "(定流向摆线转子润滑泵)", "40~63", "1.0", "≤75", "注:洁净度是指每台液压泵内部污染物许可残留量,可按JB/T7858《液压元件清洁度评定方法及液压元件清洁度指标》。"]}]
+}

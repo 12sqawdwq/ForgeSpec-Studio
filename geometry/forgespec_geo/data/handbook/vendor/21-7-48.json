@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-48「针阀外形及面板安装尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-48 \"针阀外形及面板安装尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 465 页表 21-7-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 465, table 21-7-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-48",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "针阀外形及面板安装尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   465
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.16 针阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 465, "tables": [
+   {"header_rows": 3, "rows": [
+     [["针阀"], ["GCT-02-32型"], ["GCTR-02-32型"]],
+     [["面板安", "装尺寸"], [], []],
+     [["接头"], ["此接头将压力表直接装在针阀上使用", "接头装有压力阻尼器,以减小有害的冲击,保护压力表", "针阀不附带接头,请参照下表订购", "接头型号 压力表接口 D B C L 质量/kg", "AG-02S G1⁄􀄡 24 14 32 0.075", "AG-03S G􀄖􀄥 24 16 35 0.075", "AG-04S G1⁄􀄟 27 18 37 0.08"], []]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["针阀"], ["GCT-02-32型"], ["GCTR-02-32型"]]},
+      {"row": 1, "cells": [["面板安", "装尺寸"], [], []]},
+      {"row": 2, "cells": [["接头"], ["此接头将压力表直接装在针阀上使用", "接头装有压力阻尼器,以减小有害的冲击,保护压力表", "针阀不附带接头,请参照下表订购", "接头型号 压力表接口 D B C L 质量/kg", "AG-02S G1⁄􀄡 24 14 32 0.075", "AG-03S G􀄖􀄥 24 16 35 0.075", "AG-04S G1⁄􀄟 27 18 37 0.08"], []]}]}}]}]
+}

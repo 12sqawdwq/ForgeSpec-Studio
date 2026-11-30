@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-157「TF(LXZ)型吸油过滤器」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-157 \"TF(LXZ)型吸油过滤器\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 753 页表 21-8-157，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 753, table 21-8-157, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-157",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "TF(LXZ)型吸油过滤器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   753
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "4.5 过滤器产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 753, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["L", "1"], ["L", "2"], ["L", "3"], ["H"], ["M"], ["D"], ["A"], ["B"], ["C", "1"], ["C", "2"], ["C", "3"], ["4×d"]],
+     [["TF-25×※L-S"], ["93"], ["78"], ["36"], ["25"], ["M22×1.5"], ["φ62"], ["80"], ["60"], ["45"], ["42"], ["28"], ["φ9"]],
+     [["TF-40×※L-S"], ["110"], [], [], [], ["M27×2"], [], [], [], [], [], [], []],
+     [["TF-63×※L-S"], ["138"], ["98"], ["40"], ["33"], ["M33×2"], ["φ75"], ["90"], ["70.7"], ["54"], ["47"], [], []],
+     [["TF-100×※L-S"], ["188"], [], [], [], ["M42×2"], [], [], [], [], [], [], []],
+     [["TF-160×※L-S"], ["200"], ["119"], ["53"], ["42"], ["M48×2"], ["φ91"], ["105"], ["81.3"], ["62"], ["53.5"], [], ["φ11"]]],
+    "normalized": {"columns": ["型 号", "L 1", "L 2", "L 3", "H", "M", "D", "A", "B", "C 1", "C 2", "C 3", "4×d"],
+     "rows": [
+      ["TF-25×※L-S", "93", "78", "36", "25", "M22×1.5", "φ62", "80", "60", "45", "42", "28", "φ9"],
+      ["TF-40×※L-S", "110", null, null, null, "M27×2", null, null, null, null, null, null, null],
+      ["TF-63×※L-S", "138", "98", "40", "33", "M33×2", "φ75", "90", "70.7", "54", "47", null, null],
+      ["TF-100×※L-S", "188", null, null, null, "M42×2", null, null, null, null, null, null, null],
+      ["TF-160×※L-S", "200", "119", "53", "42", "M48×2", "φ91", "105", "81.3", "62", "53.5", null, "φ11"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,56 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-64「常微分方程」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-64 \"常微分方程\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 106–107 页表 1-1-64，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 106–107, table 1-1-64, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-64",
+ "layer": "other",
+ "tier": "raw",
+ "title": "常微分方程",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   106,
+   107
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "∫∫∫"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 106, "tables": [
+   {"header_rows": 3, "rows": [
+     [["方 程 类 型"], ["求解方法及通解"]],
+     [["1. 变量(可)分离方程", "M(x)M(y)dx+N(x)N(y)dy=0", "1 2 1 2"], ["用M(y)N(x)同除方程的两边,再分别积分", "2 1", "通解:", "M(x) N(y)", "∫ 1 dx+∫ 2 dy=C,C为任意常数(下同)", "N(x) M(y)", "1 2"]],
+     [["2. 齐次方程", "dy y", "=f", "dx x"], ["y dy du", "令 u= ,即y=ux, =u+x 化原方程为变量分离型", "x dx dx", "xdu=[f(u)-u]dx", "通解:", "∫ du", "=lnx+C", "f(u)-u", "y", "其中 u=", "x"]]],
+    "normalized": {"columns": ["", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["方 程 类 型"], ["求解方法及通解"]]},
+      {"row": 1, "cells": [["1. 变量(可)分离方程", "M(x)M(y)dx+N(x)N(y)dy=0", "1 2 1 2"], ["用M(y)N(x)同除方程的两边,再分别积分", "2 1", "通解:", "M(x) N(y)", "∫ 1 dx+∫ 2 dy=C,C为任意常数(下同)", "N(x) M(y)", "1 2"]]},
+      {"row": 2, "cells": [["2. 齐次方程", "dy y", "=f", "dx x"], ["y dy du", "令 u= ,即y=ux, =u+x 化原方程为变量分离型", "x dx dx", "xdu=[f(u)-u]dx", "通解:", "∫ du", "=lnx+C", "f(u)-u", "y", "其中 u=", "x"]]}]}}]},
+  {"page": 107, "tables": [
+   {"header_rows": 5, "rows": [
+     [["方 程 类 型"], ["求解方法及通解"]],
+     [["3. 可化为齐次的方程", "dy =f a 1x+b 1y+c 1", "dx a x+b y+c", "2 2 2"], ["a b", "(1)若Δ = 1 1 ≠0则令", "a b", "2 2", "x=X+h,y=Y+k", "a h+b k+c =0", "1 1 1 } 求解h,k", "a h+b k+c =0", "2 2 2", "通过以上变化,方程便化为齐次方程", "(2)若Δ =0", "做未知函数变换", "令 u=a x+b y,化原方程为分离变量方程", "1 1"]],
+     [["4. 线性方程", "dy", "+P(x)y=Q(x)", "dx", "Q(x)=0,称为齐次", "Q(x)≠0,称为非齐次"], ["依型1,求其对应齐次方程", "y=e-∫P(x)dx ∫ Q(x)e∫P(x)dxdx+C", "y′+P(x)y=0的通解", "y=Ce-∫P(x)dx", "再利用常数变易法,令y=C(x)e-∫P(x)dx,代入非齐次方程,求得", "C(x)= ∫ Q(x)e∫P(x)dxdx+C"]],
+     [["5. 伯努利方程", "dy", "+P(x)y=Q(x)yn", "dx", "(n≠0􀆯1)"], ["利用变换,令z=y1-n,化原方程为线性方程", "通解:", "y1-ne(1-n)∫p(x)dx=(1-n)∫ Q(x)e(1-n)∫p(x)dxdx+C"]],
+     [["6. 全微分方程", "P(x,y)dx+Q(x,y)dy=0", "∂P 􀆟Q", "且满足 =", "􀆟y 􀆟x"], ["如方程左边恰好是U=U(x,y)的全微分,则", "dU=Pdx+Qdy=0", "通解:", "∫x ∫y", "U(x,y)= P(x,y)dx+ Q(x ,y)dy=C", "0", "x0 y0", "(x ,y 可适当选取)", "0 0"]]],
+    "normalized": {"columns": ["", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["方 程 类 型"], ["求解方法及通解"]]},
+      {"row": 1, "cells": [["3. 可化为齐次的方程", "dy =f a 1x+b 1y+c 1", "dx a x+b y+c", "2 2 2"], ["a b", "(1)若Δ = 1 1 ≠0则令", "a b", "2 2", "x=X+h,y=Y+k", "a h+b k+c =0", "1 1 1 } 求解h,k", "a h+b k+c =0", "2 2 2", "通过以上变化,方程便化为齐次方程", "(2)若Δ =0", "做未知函数变换", "令 u=a x+b y,化原方程为分离变量方程", "1 1"]]},
+      {"row": 2, "cells": [["4. 线性方程", "dy", "+P(x)y=Q(x)", "dx", "Q(x)=0,称为齐次", "Q(x)≠0,称为非齐次"], ["依型1,求其对应齐次方程", "y=e-∫P(x)dx ∫ Q(x)e∫P(x)dxdx+C", "y′+P(x)y=0的通解", "y=Ce-∫P(x)dx", "再利用常数变易法,令y=C(x)e-∫P(x)dx,代入非齐次方程,求得", "C(x)= ∫ Q(x)e∫P(x)dxdx+C"]]},
+      {"row": 3, "cells": [["5. 伯努利方程", "dy", "+P(x)y=Q(x)yn", "dx", "(n≠0􀆯1)"], ["利用变换,令z=y1-n,化原方程为线性方程", "通解:", "y1-ne(1-n)∫p(x)dx=(1-n)∫ Q(x)e(1-n)∫p(x)dxdx+C"]]},
+      {"row": 4, "cells": [["6. 全微分方程", "P(x,y)dx+Q(x,y)dy=0", "∂P 􀆟Q", "且满足 =", "􀆟y 􀆟x"], ["如方程左边恰好是U=U(x,y)的全微分,则", "dU=Pdx+Qdy=0", "通解:", "∫x ∫y", "U(x,y)= P(x,y)dx+ Q(x ,y)dy=C", "0", "x0 y0", "(x ,y 可适当选取)", "0 0"]]}]}}]}]
+}

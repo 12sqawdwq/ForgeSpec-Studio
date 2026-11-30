@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-21「2.2.1 动力元件的静态特性」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-21 \"2.2.1 动力元件的静态特性\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 901 页表 22-3-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 901, table 22-3-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-21",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.2.1 动力元件的静态特性",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   901
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": "2.2 液压动力元件的静态特性及其负载匹配"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 901, "text": ["静 态 特 性", "说  明", "类型", "输出特性:vp=f(FL,xv)", "阀控", "速度特性:vp=f(xv)|FL=const", "缸", "阀控", "动力", "vp———输出速度,m/s", "·", "m=f(TL,xv)", "输出特性:θ", "元件", "阀控", "·", "m———输出转速,rad/s", "θ", "·", "m=f(xv)|TL=const", "速度特性:θ", "马达", "FL———外负载力,N", "TL———外负载力矩,N·m", "输出特性:vp=f(FL,φ)", "xv———阀的位移,m", "泵控", "速度特性:vp=f(φ)|FL=const", "缸", "φ———泵的偏角,rad", "泵控", "动力", "·", "m=f(TL,φ)", "输出特性:θ", "元件", "泵控", "·", "m=f(φ)|TL=const", "速度特性:θ", "马达"]}]
+}

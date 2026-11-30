@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-5-23「密封圈技术文件(厂家)」的原样数据（第11篇  润滑与密封 / 第5章  密封件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-5-23 \"密封圈技术文件(厂家)\" as printed (第11篇  润滑与密封 / 第5章  密封件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 421–422 页表 11-5-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 421–422, table 11-5-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-5-23",
+ "layer": "other",
+ "tier": "raw",
+ "title": "密封圈技术文件(厂家)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   421,
+   422
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第5章  密封件",
+  "section": "7.4 密封圈的技术文件"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 421, "text": ["生产厂家信息", "生产厂家:                      零件号:", "更改号:                       日期:", "密封圈技术要求:", "类型:", "公称轴径(d1):", "外径(D):最大", "mm,最小", "mm", "密封圈宽度(b):最大", "mm,最小", "mm", "内骨架直径(A):最大", "mm,最小", "mm", "密封唇的描述(不适用可删除)", "普通型                流体动力型", "单向旋转", "双向旋转"]},
+  {"page": 422, "text": ["密封唇材料:", "骨架材料:", "外骨架材料:", "内骨架材料:", "外骨架厚度:", "内骨架厚度:", "密封垫材料(如有的话):", "外部橡胶包覆材料(如有的话):", "弹簧材料(如有的话):", "其他信息:", "试验方法:", "8", "单向密封橡胶密封圈(摘自GB/T10708.1—2000)", "8.1 单向密封橡胶密封圈结构型式及使用条件"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-113「MSA型调速阀外形尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-113 \"MSA型调速阀外形尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 526 页表 21-7-113，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 526, table 21-7-113, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-113",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "MSA型调速阀外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   526
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.11 MSA型调速阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 526, "text": ["外形尺寸", "通  径", "30", "G138/1", "G139/1", "底板型号", "调", "速", "板", "56", "61", "D1", "G11⁄", "􀄡", "G11⁄", "􀄟", "D2", "21", "23", "T1", "安", "4×M12×110", "装", "阀安装螺钉", "GB/T70.1—2000", "底", "板", "转矩/N·m", "75", "注:生产厂为北京华德液压集团液压阀分公司、上海立新液压有限公司。", "3.12 2FRM型调速阀及Z4S型流向调整板", "2FRM型调速阀是二通流量控制阀,由减压阀和节流阀串联组成。由于减压阀对节流阀进行了压力补偿,所", "以调速阀的流量不受负载变化的影响,保持稳定。同时节流窗口设计成薄刃状,流量受温度变化很小。调速阀与", "单向阀并联时,油流能反向回流。", "若要求通过调速阀两个方向(A", "B、B", "A)都有稳定的流量,可以选择Z4S型整流板装在调速阀下。"]}]
+}

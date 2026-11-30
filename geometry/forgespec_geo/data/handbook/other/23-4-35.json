@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-35「2.4.2 止动气缸对前一站储存站的缓冲蓄料应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-35 \"2.4.2 止动气缸对前一站储存站的缓冲蓄料应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1440 页表 23-4-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1440, table 23-4-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-35",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.4.2 止动气缸对前一站储存站的缓冲蓄料应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1440
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.4 气动产品在送料(包括储存、蓄料)等工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1440, "text": ["1—料架;2—工件托架;3—支架;", "4—制动气缸;5—升降台;6—传送带;", "7—气缸", "应用", "原理", "现代化生产线上的工作站一般都是比较宽松地连在一起,因为这样比固定的连接能产出更多的产品。原因在于当一个", "工作站出现故障的情况下,其他的工作站一般能继续工作,至少在一定的时间内是可以的。为了达到这一点,必须在工作", "站之间装上物料堆放缓冲器。在正常情况下,工件托架是一直往前走的,然而,如果下一个工作站出现故障,工件托架就被", "从传送线上取下,缓冲起来,当缓冲器被填满以后,上位工件站必须停止工作,上图说明了这种功能的设计方法。为了保证", "缓冲器的堆料和出料操作顺利进行,上位的工件托架必须被暂时停住。气缸在上举、锁定和阻挡工件托架上可以起到很好", "的作用。缓冲存储的设计是不复杂的", "适用", "组件 制动气缸;接近开关;单气控阀;紧凑型气缸或防扭转紧凑型气缸;单向流量阀;安装附件;管接头"]}]
+}

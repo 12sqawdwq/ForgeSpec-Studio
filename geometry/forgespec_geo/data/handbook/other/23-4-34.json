@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-34「2.4.1 多位气缸对多通道工件输入槽的分配送料应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-34 \"2.4.1 多位气缸对多通道工件输入槽的分配送料应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1440 页表 23-4-34，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1440, table 23-4-34, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-34",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.4.1 多位气缸对多通道工件输入槽的分配送料应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1440
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.4 气动产品在送料(包括储存、蓄料)等工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1440, "text": ["1—锯齿导向料架;2—工件;3—供料滑块;", "4—供料通道;5—多位气缸中间连接组件;", "6—多位气缸;7—轮鼓料架;8—挡块;", "9—供料设备;10—装有料架的旋转分度盘", "应用", "原理", "缓冲存储在物流中是非常有用的,它可以缓解机器或工作站间步调的不匹配性。为了增加缓冲量,可平行地安装多个料", "架,如图a和图b所示。进料高度由传感器检测(未显示),料架由多位气缸或气动旋转分度盘驱动。工件在通过每一个锯", "齿形通道时,都被重新校直,这时允许空的料架进料而不会导致工件过度堆积。在图b所示的方法中,在轮鼓的周边上安", "装了4个料架", "适用", "组件 单气控阀;单向流量阀;双耳环;旋转分度盘;安装附件;管接头", "2.4.2 止动气缸对前一站储存站的缓冲蓄料应用"]}]
+}

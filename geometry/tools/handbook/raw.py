@@ -27,7 +27,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 GEO = HERE.parents[1]
 CSV = HERE / "inventory.csv"
-CAP = re.compile(r"^表\s*(\d+-\d+-\d+)")
+CAP = re.compile(r"^表\s*(\d+-\d+-\d+)(.*)$")
+REF_START = set("。.,，;；:：、~～或及中为见给摘与和")
+REF_PUNCT = set(",，。;；")
+CAPTION_MIN_SIZE = 8.3  # captions print at 8.8 pt; table numbers cited inside cells at 7.8 pt
+CAPTION_SEARCH = 6  # pages after the inventory page searched when it recorded a cross-reference
 NUM = re.compile(r"^[+\-±]?\d+(?:\.\d+)?$")
 MAX_PAGES = 40  # longest continuation accepted; longer runs are cut and reported
 
@@ -38,25 +42,39 @@ def norm(s: str | None) -> str:
     return s.replace("⁃", "-").replace("−", "-")
 
 
-def lines(page) -> list[tuple[float, float, str]]:
-    """(y, x, text) of every text line, top to bottom."""
+def lines(page) -> list[tuple[float, float, str, float]]:
+    """(y, x, text, largest font size) of every text line, top to bottom."""
     out = []
     for b in page.get_text("dict")["blocks"]:
         for l in b.get("lines", []):
             t = norm("".join(s["text"] for s in l["spans"])).strip()
             if t:
-                out.append((l["bbox"][1], l["bbox"][0], t))
+                out.append((l["bbox"][1], l["bbox"][0], t, max(s["size"] for s in l["spans"])))
     return sorted(out)
+
+
+def caption(t: str) -> str | None:
+    """Table number of a caption line. Running text that cites a table ("表2-2-46给出了…",
+    "表1-1-109。", "表13-1-33~表13-1-39…") is not a caption; a title may follow the number."""
+    m = CAP.match(t)
+    if not m:
+        return None
+    rest = m[2]
+    if not rest or rest[0].isspace():
+        return m[1]
+    if rest[0] in REF_START or REF_PUNCT & set(rest):
+        return None
+    return m[1]
 
 
 def markers(ls) -> list[tuple[float, float, str]]:
     """Captions (table number) and 续表 marks on a page, top to bottom."""
     out = []
-    for y, x, t in ls:
-        m = CAP.fullmatch(t)
-        if m:
-            out.append((y, x, m[1]))
-        elif t.startswith("续表"):
+    for y, x, t, size in ls:
+        k = caption(t) if size >= CAPTION_MIN_SIZE else None
+        if k:
+            out.append((y, x, k))
+        if t.startswith("续表"):
             out.append((y, x, "续表"))
     return out
 
@@ -101,7 +119,7 @@ def segment(page, y0: float, y1: float, x0: float, x1: float, ls) -> dict:
     tabs = [t for t in page_tables(page) if y0 - 5 <= t.bbox[1] < y1 and x0 <= t.bbox[0] < x1]
     if tabs:
         return {"page": page.number + 1, "tables": [{"header_rows": header_rows(r := cells(t)), "rows": r} for t in tabs]}
-    return {"page": page.number + 1, "text": [t for y, x, t in ls if y0 + 3 < y < y1 and x0 <= x < x1]}
+    return {"page": page.number + 1, "text": [t for y, x, t, _ in ls if y0 + 3 < y < y1 and x0 <= x < x1]}
 
 
 def extract(job: tuple[str, int, list[dict]]) -> list[tuple[dict, dict]]:
@@ -111,10 +129,23 @@ def extract(job: tuple[str, int, list[dict]]) -> list[tuple[dict, dict]]:
     doc = fitz.open(Path(pdf_dir) / f"v{vol}.pdf")
     out = []
     for r in rows:
-        p = int(r["page"])
-        ls = lines(doc[p - 1])
-        mk = markers(ls)
-        at = next(((y, x) for y, x, k in mk if k == r["table"]), None)
+        at = None
+        for p in range(int(r["page"]), min(int(r["page"]) + CAPTION_SEARCH, len(doc)) + 1):
+            ls = lines(doc[p - 1])
+            mk = markers(ls)
+            at = next(((y, x) for y, x, k in mk if k == r["table"]), None)
+            if at:
+                break
+        if at is None:
+            # The inventory page can be a far-away cross-reference: accept a caption elsewhere
+            # in the volume only when it is the single one with this number.
+            hits = [q for q in range(1, len(doc) + 1)
+                    if any(k == r["table"] for _, _, k in markers(lines(doc[q - 1])))]
+            if len(hits) == 1:
+                p = hits[0]
+                ls = lines(doc[p - 1])
+                mk = markers(ls)
+                at = next((y, x) for y, x, k in mk if k == r["table"])
         if at is None:
             out.append((r, {"error": "caption not found on its page"}))
             continue
@@ -135,7 +166,7 @@ def extract(job: tuple[str, int, list[dict]]) -> list[tuple[dict, dict]]:
             y1, x0, x1 = band(mk, mk[0][0], mk[0][1])
             ended = y1 < 1e9
             segs.append(segment(doc[q - 1], mk[0][0], y1, -1e9 if x1 == 1e9 else x0, x1, ls))
-        out.append((r, {"segments": segs, "note": note}))
+        out.append((r, {"segments": segs, "note": note, "page": segs[0]["page"]}))
     return out
 
 
@@ -243,7 +274,7 @@ def main() -> None:
     jobs = [(a.pdf_dir, v, rs[i::2]) for v, rs in by_vol.items() for i in range(2)]
     outdir = GEO / "forgespec_geo" / "data" / "handbook" / a.layer
     outdir.mkdir(parents=True, exist_ok=True)
-    status = {}
+    status, pages = {}, {}
     with Pool(4) as pool:
         for done in pool.imap_unordered(extract, jobs):
             for r, got in done:
@@ -253,9 +284,11 @@ def main() -> None:
                 b = body(r, got)
                 (outdir / f"{r['table']}.json").write_text(dump(b), encoding="utf-8")
                 status[r["table"]] = b["status"]
+                pages[r["table"]] = str(got["page"])
     fields = list(rows[0]) + ([] if "raw" in rows[0] else ["raw"])
     for r in rows:
         r["raw"] = status.get(r["table"], r.get("raw", ""))
+        r["page"] = pages.get(r["table"], r["page"])
     with CSV.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fields)
         w.writeheader()

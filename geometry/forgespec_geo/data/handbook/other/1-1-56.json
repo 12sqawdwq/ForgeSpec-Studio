@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-56「常用高阶导数公式」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-56 \"常用高阶导数公式\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 99 页表 1-1-56，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 99, table 1-1-56, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-56",
+ "layer": "other",
+ "tier": "raw",
+ "title": "常用高阶导数公式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   99
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": ") =γ,"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 99, "text": ["常用高阶导数公式", "函  数", "n阶导数表达式", "y=xm", "y(n)=(m)(m-1)(m-2)...(m-n+1)xm-n m为正整数时,n>m,y(n)=0", "y=ax", "y(n)=(lna)nax,a=e时,(ex)(n)=ex", "y(n)=(-1)n-1(n-1)!", "y=lnx", "xn", "x+nπ", "y=sinx", "y(n)=sin", "2", "x+nπ", "y=cosx", "y(n)=cos", "2", "y(n)=u(n)v+nu(n-1)v′+n(n-1)", "y=u(x)v(x)", "u(n-2)v′′+...+uv(n)", "2!"]}]
+}

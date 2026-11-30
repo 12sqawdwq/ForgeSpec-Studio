@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-185「分流集流阀安装底板」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-185 \"分流集流阀安装底板\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 608 页表 21-7-185，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 608, table 21-7-185, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-185",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "分流集流阀安装底板",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   608
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "6.3 分流集流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 608, "tables": [
+   {"header_rows": 6, "rows": [
+     [["阀型号"], ["底板型号"], ["生产厂"]],
+     [[], [], ["上海液压"]],
+     [["FL-B※H-S"], [], ["件二厂"]],
+     [["FDL-B※H-S"], ["FLA-B10-S"], ["四平市广"]],
+     [["FJL-B※H-S"], [], ["成液压科技"]],
+     [[], [], ["有限公司"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["阀型号"], ["底板型号"], ["生产厂"]]},
+      {"row": 1, "cells": [[], [], ["上海液压"]]},
+      {"row": 2, "cells": [["FL-B※H-S"], [], ["件二厂"]]},
+      {"row": 3, "cells": [["FDL-B※H-S"], ["FLA-B10-S"], ["四平市广"]]},
+      {"row": 4, "cells": [["FJL-B※H-S"], [], ["成液压科技"]]},
+      {"row": 5, "cells": [[], [], ["有限公司"]]}]}}]}]
+}

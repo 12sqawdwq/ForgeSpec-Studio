@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-70「矩阵与数运算比较」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-70 \"矩阵与数运算比较\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 118 页表 1-1-70，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 118, table 1-1-70, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-70",
+ "layer": "other",
+ "tier": "raw",
+ "title": "矩阵与数运算比较",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   118
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": "∫am1(t)dt ∫am2(t)dt ... ∫amn(t)dt"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 118, "tables": [
+   {"header_rows": 3, "rows": [
+     [["比较"], ["数 的 运 算"], ["矩 阵 的 运 算"]],
+     [["相", "同", "点"], ["a+b=b+a", "(a+b)+c=a+(b+c)", "k(a+b)=ka+kb", "(k +k )a=k a+k a", "1 2 1 2", "a+0=a", "a(bc)=(ab)c", "(a+b)c=ac+bc"], ["A+B=B+A 加法交换律", "(A+B)+C=A+(B+C) 加法结合律", "k(A+B)=kA+kB 加法分配律", "(k +k )A=k A+k A", "1 2 1 2", "A+0=A", "A(BC)=(AB)C 乘法结合律", "(A+B)C=AC+BC 乘法分配律"]],
+     [["不", "同", "点"], ["ab=ba", "ab=0 a,b至少有一个为0", "(ab)2=a2b2", "(a+b)2=a2+2ab+b2", "a2-b2=(a+b)(a-b)"], ["一般地 AB≠BA 不满足交换律", "AB=0 可能A,B均不为0", "一般地 (AB)2≠A2B2", "一般地 (A+B)2≠A2+2AB+B2", "一般地 A2-B2≠(A+B)(A-B)"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["比较"], ["数 的 运 算"], ["矩 阵 的 运 算"]]},
+      {"row": 1, "cells": [["相", "同", "点"], ["a+b=b+a", "(a+b)+c=a+(b+c)", "k(a+b)=ka+kb", "(k +k )a=k a+k a", "1 2 1 2", "a+0=a", "a(bc)=(ab)c", "(a+b)c=ac+bc"], ["A+B=B+A 加法交换律", "(A+B)+C=A+(B+C) 加法结合律", "k(A+B)=kA+kB 加法分配律", "(k +k )A=k A+k A", "1 2 1 2", "A+0=A", "A(BC)=(AB)C 乘法结合律", "(A+B)C=AC+BC 乘法分配律"]]},
+      {"row": 2, "cells": [["不", "同", "点"], ["ab=ba", "ab=0 a,b至少有一个为0", "(ab)2=a2b2", "(a+b)2=a2+2ab+b2", "a2-b2=(a+b)(a-b)"], ["一般地 AB≠BA 不满足交换律", "AB=0 可能A,B均不为0", "一般地 (AB)2≠A2B2", "一般地 (A+B)2≠A2+2AB+B2", "一般地 A2-B2≠(A+B)(A-B)"]]}]}}]}]
+}

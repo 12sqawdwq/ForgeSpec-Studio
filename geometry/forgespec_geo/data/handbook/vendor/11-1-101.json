@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-101「电动加油泵基本参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-101 \"电动加油泵基本参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 128 页表 11-1-101，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 128, table 11-1-101, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-101",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "电动加油泵基本参数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   128
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 128, "tables": [
+   {"header_rows": 8, "rows": [
+     [["公称压力 额定加油量 储油器容积 电动机功率 质量"]],
+     [["/MPa /L·min-1 /L /kW /kg"]],
+     [["4(H) 1.6 200 0.37 90"]],
+     [["(1)适用于锥入度(25°C,150g)不低于220/10mm润滑脂或黏度不"]],
+     [["小于68mm2/s的润滑油"]],
+     [["(2)生产厂有江苏江海润液设备有限公司,启东市南方润滑液压设"]],
+     [["备有限公司,南通市南方润滑液压设备有限公司,启东中冶润滑设备"]],
+     [["有限公司,南通市博南润滑液压设备有限公司"]]],
+    "normalized": {"columns": [""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["公称压力 额定加油量 储油器容积 电动机功率 质量"]]},
+      {"row": 1, "cells": [["/MPa /L·min-1 /L /kW /kg"]]},
+      {"row": 2, "cells": [["4(H) 1.6 200 0.37 90"]]},
+      {"row": 3, "cells": [["(1)适用于锥入度(25°C,150g)不低于220/10mm润滑脂或黏度不"]]},
+      {"row": 4, "cells": [["小于68mm2/s的润滑油"]]},
+      {"row": 5, "cells": [["(2)生产厂有江苏江海润液设备有限公司,启东市南方润滑液压设"]]},
+      {"row": 6, "cells": [["备有限公司,南通市南方润滑液压设备有限公司,启东中冶润滑设备"]]},
+      {"row": 7, "cells": [["有限公司,南通市博南润滑液压设备有限公司"]]}]}}]}]
+}

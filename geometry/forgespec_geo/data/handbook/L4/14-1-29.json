@@ -4,8 +4,8 @@
   "en": "Handbook table 14-1-29 \"多楔带传动设计计算\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 830 页表 14-1-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 830, table 14-1-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 830–831 页表 14-1-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 830–831, table 14-1-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "14-1-29",
  "layer": "L4",
@@ -15,7 +15,8 @@
  "source": {
   "volume": 3,
   "pages": [
-   830
+   830,
+   831
   ],
   "part": "第14篇  带、 链传动",
   "chapter": "第1章  带传动",
@@ -55,5 +56,23 @@
       {"row": 9, "cells": [["实际中心距a"], ["mm"], ["L -L", "a=a + e e0", "0 2"], ["为了安装方便以及补偿带的张紧", "力,中 心 距 内、 外 侧 调 整 量, 见", "表14-1-31"]]},
       {"row": 10, "cells": [["小带轮包角α", "1"], ["(°)"], ["d -d", "α =180°- e2 e1×57.3°", "1 a"], ["一般α ≥120°,如α 较小,应增大", "1 1", "a或采用张紧轮"]]},
       {"row": 11, "cells": [["带每楔所传递的基本额定", "功率P", "1"], ["kW"], ["根据带型、d 和 n 由表 14-1-32~表", "e1 1", "14-1-34选取"], ["特定条件:i=1,α =α =180°", "1 2", "特定有效长度,平稳载荷"]]},
-      {"row": 12, "cells": [["i≠1时,带每楔所传递的基", "本额定功率增量ΔP", "1"], ["kW"], ["根据带型、n 和 i 由表 14-1-32 ~ 表", "1", "14-1-34选取"], []]}]}}]}]
+      {"row": 12, "cells": [["i≠1时,带每楔所传递的基", "本额定功率增量ΔP", "1"], ["kW"], ["根据带型、n 和 i 由表 14-1-32 ~ 表", "1", "14-1-34选取"], []]}]}}]},
+  {"page": 831, "tables": [
+   {"header_rows": 6, "rows": [
+     [["计算项目"], ["单位"], ["公 式 及 数 据"], ["说 明"]],
+     [["带的楔数z"], [], ["P", "z= d", "(P +ΔP )K K", "1 1 α L", "z按表14-1-24取整数"], ["K ———包角修正系数,见表14-1-35", "α", "K ———带长修正系数,见表14-1-36", "L"]],
+     [["有效圆周力F", "t"], ["N"], ["P", "F = d103", "t v"], []],
+     [["带的紧边拉力F", "1"], ["N"], ["K", "F =F ( r )", "1 t K -1", "r"], ["K ———带与带轮的楔合系数,见表14-1-37", "r"]],
+     [["带的松边拉力F", "2"], ["N"], ["F =F -F", "2 1 t"], []],
+     [["作用在轴上的力F", "r"], ["N"], ["α", "F =(F +F )sin 1", "r 1 2 2"], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["计算项目"], ["单位"], ["公 式 及 数 据"], ["说 明"]]},
+      {"row": 1, "cells": [["带的楔数z"], [], ["P", "z= d", "(P +ΔP )K K", "1 1 α L", "z按表14-1-24取整数"], ["K ———包角修正系数,见表14-1-35", "α", "K ———带长修正系数,见表14-1-36", "L"]]},
+      {"row": 2, "cells": [["有效圆周力F", "t"], ["N"], ["P", "F = d103", "t v"], []]},
+      {"row": 3, "cells": [["带的紧边拉力F", "1"], ["N"], ["K", "F =F ( r )", "1 t K -1", "r"], ["K ———带与带轮的楔合系数,见表14-1-37", "r"]]},
+      {"row": 4, "cells": [["带的松边拉力F", "2"], ["N"], ["F =F -F", "2 1 t"], []]},
+      {"row": 5, "cells": [["作用在轴上的力F", "r"], ["N"], ["α", "F =(F +F )sin 1", "r 1 2 2"], []]}]}}]}]
 }

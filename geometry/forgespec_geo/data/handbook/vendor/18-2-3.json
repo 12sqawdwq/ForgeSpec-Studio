@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-3「MZ1、MQZ5系列直流牵引电磁铁参数」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-3 \"MZ1、MQZ5系列直流牵引电磁铁参数\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 754 页表 18-2-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 754, table 18-2-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-3",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "MZ1、MQZ5系列直流牵引电磁铁参数",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   754
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "1.2 直流牵引电磁铁"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 754, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["MQZ5-15/20C"], ["MZ1-30/25C", "MQZ5-30/25C"], ["型 号"], ["MQZ5-15/20C"], ["MZ1-30/25C", "MQZ5-30/25C"]],
+     [["起始吸引力/N"], ["15"], ["30"], ["消耗功率/W"], ["40"], ["50"]],
+     [["额定行程/mm"], ["20"], ["25"], ["机械寿命/次"], ["6×106"], ["6×106"]],
+     [["额定电压/V"], ["DC6~220"], ["DC12~220"], [], [], []]],
+    "normalized": {"columns": ["型 号", "MQZ5-15/20C", "MZ1-30/25C MQZ5-30/25C", "型 号", "MQZ5-15/20C", "MZ1-30/25C MQZ5-30/25C"],
+     "rows": [
+      ["起始吸引力/N", "15", "30", "消耗功率/W", "40", "50"],
+      ["额定行程/mm", "20", "25", "机械寿命/次", "6×106", "6×106"],
+      ["额定电压/V", "DC6~220", "DC12~220", null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

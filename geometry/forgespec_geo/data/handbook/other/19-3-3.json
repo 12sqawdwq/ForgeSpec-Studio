@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-3-3「非简谐受迫振动模型」的原样数据（第19篇  机械振动的控制及利用 / 第3章  线性振动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-3-3 \"非简谐受迫振动模型\" as printed (第19篇  机械振动的控制及利用 / 第3章  线性振动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 912–913 页表 19-3-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 912–913, table 19-3-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-3-3",
+ "layer": "other",
+ "tier": "raw",
+ "title": "非简谐受迫振动模型",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   912,
+   913
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第3章  线性振动",
+  "section": "2.2 非简谐受迫振动的模型参数及响应"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 912, "text": ["序", "项 目", "周期激励作用", "非周期激励作用", "号", "m ̈x+Cx", "·+Kx=Q(t)    Q(t)———任意激励", "̈x+2ζωnx", "·+ω2", "nx=q(t)", "q(t)=Q(t)/m", "力学模型及", "1", "n=K", "m  ζ =α", "2α=C", "运动微分方程", "m  ω2", "ωn", "∞", "Q(t)=a0+∑", "(aicosiωt+bisiniωt)", "非简谐激励", "i=1", "2", "T∫", "1", "T", "的分解", "0Q(t)dt", "a0=", "Q0", "m(1-τ /t0)", "τ≤t0", "T∫", "q(τ)=", "2", "{", "T", "0Q(t)cosiωtdt", "ai=", "0", "τ>t0", "T∫", "2", "将q(τ)分解为n个在(τ,τ+dτ)区间上值为τ 时刻", "T", "0Q(t)siniωtdt", "bi=", "q(τ)值的脉冲", "T———激励的周期,s", "根据动量定理将τ 时刻作用系统的冲量q(τ)dτ 转", "a0", "x0=", "换为初始速度:", "K", "· =q(τ)dτ", "dx", "xi=Bisin(iωt+αi-ψi)", "t时刻系统对τ 时刻冲量q(τ)dτ 的响应为以dx", "·", "a2", "i+b2", "为初始速度自由振动响应:", "局部激励作", "i", "式中 Bi=", "3", "dx=e-α(t-τ)q(τ)dτ", "(1-i2Z2)2+(2ζiZ)2", "K", "用下的响应", "sinωn(t-τ)", "ωn", "bi", "2ζiZ", "αi=arctan", "ψi=arctan", "1-i2Z2", "ai", "Z=1", "Tωn"]},
+  {"page": 913, "text": ["序", "项 目", "周期激励作用", "非周期激励作用", "号", "当t=0、x0=x", "0=0时的杜哈梅积分", "·", "∞", "x(t)=x0+∑", "xi", "ωd∫", "局部激励响", "x(t)=e-αt", "T", "i=1", "4", "0eατq(τ)sinωn(t-τ)dτ", "a0", "∞", "应叠加合成", "K+∑", "Bisin(iωt+αi-ψi)", "=", "i=1", "当0<t<t0(C=α=0)时,", "m ̈x+Cx", "·+(K1+K2)x=Q(t)", "ωnm∫", "Q0", "K2A", "K2A", "2( sinωt+1", "T", "x(t)=", "0(1-τ /t0)sinωn(t-τ)dτ", "2-", "Q(t)=", "2sin2ωt+", "Q0", "1", "=", "K(1-cosωnt)-", "3sin3ωt+... )", "Q0", "t-1", "4π2∫", "K2Aω2", "K2A", "2π/ω", "sinωnt", "(", ")", "a0=", "tdt=", "ωn", "Kt0", "2", "0", "当t=t0时,", "2π2∫", "K2Aω2", "2π/ω", "ai=", "tcosiωtdt=0", "ωnm∫", "Q0", "T", "0(1-τ /t0)sinωn(t-τ)dτ", "x(t)=", "0", "2π2∫", "-K2A", "系统对图示", "K2Aω2", "2π/ω", "bi=", "tsiniωtdt=", "Q0", "5", "iπ", "激励响应实例", "=", "K(1-cosωnt)-", "0", "K2A", "1", "2-1", "计算", "π ×", "x(t)=", "Q0", "K1+K2[", "t0-1", "sinωnt", "(", ")", "Kt0", "ωn", "1", "∞", "∑", "(1-i2Z2)2+(2ζiZ)2×", "当t>t0时,", "i", "i=1", "ωnm∫", "Q0", "T", "x(t)=", "0(1-τ /t0)sinωn(t-τ)dτ", "sin(iωt-ψ1)]", "Q0", "ψi=arctan[2ζiZ/(1-i2Z2)]", "=", "[sinωnt-sinωn(t-t0)]-", "Kωnt0", "Q0", "Kcosωnt", "2.3 无阻尼系统对常见冲击激励的响应"]}]
+}

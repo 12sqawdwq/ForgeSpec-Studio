@@ -1,57 +1,80 @@
 {
   "L1": {
-    "tables": 2093,
-    "normalized_rows": 35870,
+    "tables": 2092,
+    "normalized_rows": 36032,
     "issues": {
-      "no_normalized_rows": 498,
-      "unnamed_columns": 799,
-      "unaligned_cells": 775,
-      "text_only_requires_layout_review": 285,
-      "empty_segment": 4
+      "no_normalized_rows": 506,
+      "unnamed_columns": 808,
+      "unaligned_cells": 785,
+      "text_only_requires_layout_review": 267,
+      "empty_segment": 4,
+      "extraction_failed": 1
     }
   },
   "L2": {
     "tables": 343,
-    "normalized_rows": 4938,
+    "normalized_rows": 5032,
     "issues": {
-      "no_normalized_rows": 133,
-      "unnamed_columns": 215,
-      "unaligned_cells": 167,
-      "text_only_requires_layout_review": 49,
-      "extraction_note": 1,
-      "empty_segment": 1
+      "no_normalized_rows": 135,
+      "unnamed_columns": 218,
+      "unaligned_cells": 169,
+      "text_only_requires_layout_review": 45,
+      "extraction_note": 1
     }
   },
   "L3": {
     "tables": 399,
-    "normalized_rows": 1538,
+    "normalized_rows": 1547,
     "issues": {
       "no_normalized_rows": 189,
       "unnamed_columns": 214,
       "unaligned_cells": 205,
-      "text_only_requires_layout_review": 110
+      "text_only_requires_layout_review": 109
     }
   },
   "L4": {
-    "tables": 1050,
-    "normalized_rows": 6355,
+    "tables": 1048,
+    "normalized_rows": 7453,
     "issues": {
-      "no_normalized_rows": 553,
-      "unnamed_columns": 619,
-      "unaligned_cells": 609,
-      "text_only_requires_layout_review": 222,
-      "empty_segment": 1
+      "no_normalized_rows": 562,
+      "unnamed_columns": 628,
+      "unaligned_cells": 623,
+      "text_only_requires_layout_review": 198,
+      "extraction_failed": 2
     }
   },
   "L5": {
     "tables": 118,
-    "normalized_rows": 351,
+    "normalized_rows": 357,
     "issues": {
       "no_normalized_rows": 58,
       "unnamed_columns": 64,
-      "unaligned_cells": 62,
-      "text_only_requires_layout_review": 27,
-      "empty_segment": 1
+      "unaligned_cells": 63,
+      "text_only_requires_layout_review": 26
+    }
+  },
+  "vendor": {
+    "tables": 1202,
+    "normalized_rows": 18733,
+    "issues": {
+      "text_only_requires_layout_review": 221,
+      "no_normalized_rows": 186,
+      "unnamed_columns": 390,
+      "unaligned_cells": 370,
+      "empty_segment": 5,
+      "extraction_failed": 1
+    }
+  },
+  "other": {
+    "tables": 839,
+    "normalized_rows": 2245,
+    "issues": {
+      "no_normalized_rows": 507,
+      "unnamed_columns": 519,
+      "unaligned_cells": 538,
+      "text_only_requires_layout_review": 232,
+      "empty_segment": 1,
+      "extraction_failed": 1
     }
   }
 }

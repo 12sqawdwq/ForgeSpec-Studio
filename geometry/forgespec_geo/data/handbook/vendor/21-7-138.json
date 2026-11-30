@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-138「WMM型手动换向阀技术参数」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-138 \"WMM型手动换向阀技术参数\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 555 页表 21-7-138，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 555, table 21-7-138, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-138",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "WMM型手动换向阀技术参数",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   555
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.17 WMM型手动换向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 555, "tables": [
+   {"header_rows": 0, "rows": [
+     [["通径/mm"], [], ["6"], ["10"], ["16"], ["介质温度/°C"], [], ["-30~70"], [], []],
+     [["最高工作", "压力/MPa"], ["油口A、B、P"], ["31.5"], ["31.5"], ["35"], ["介质黏度/m2·s-1"], [], ["(2.8~380)×10-6"], [], []],
+     [[], ["油口T"], ["16"], ["15"], ["25"], ["操纵力/N"], ["带定位装置"], ["约16~23"], ["无回油压力 约20"], []],
+     [["流量/L·min-1"], [], ["60"], ["100"], ["300"], [], ["带复位弹簧"], ["约20~27"], ["有回油压力(16MPa) 约30"], []],
+     [["介质"], [], ["HLP-矿物液压油,磷酸酯液"], [], [], ["质量/kg"], [], ["1.4"], ["4"], ["8"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["通径/mm", null, "6", "10", "16", "介质温度/°C", null, "-30~70", null, null],
+      ["最高工作", "油口A、B、P", "31.5", "31.5", "35", "介质黏度/m2·s-1", null, "(2.8~380)×10-6", null, null],
+      ["压力/MPa", "油口A、B、P", "31.5", "31.5", "35", "介质黏度/m2·s-1", null, "(2.8~380)×10-6", null, null],
+      [null, "油口T", "16", "15", "25", "操纵力/N", "带定位装置", "约16~23", "无回油压力 约20", null],
+      ["流量/L·min-1", null, "60", "100", "300", null, "带复位弹簧", "约20~27", "有回油压力(16MPa) 约30", null],
+      ["介质", null, "HLP-矿物液压油,磷酸酯液", null, null, "质量/kg", null, "1.4", "4", "8"]],
+     "unaligned": [
+      ]}}]}]
+}

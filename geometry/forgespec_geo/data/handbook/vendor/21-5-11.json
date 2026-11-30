@@ -1,0 +1,89 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-11「CB-F型齿轮泵外形尺寸」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-11 \"CB-F型齿轮泵外形尺寸\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 155–156 页表 21-5-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 155–156, table 21-5-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-11",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "CB-F型齿轮泵外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   155,
+   156
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "3.1 齿轮泵"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 155, "text": ["外形尺寸"]},
+  {"page": 156, "tables": [
+   {"header_rows": 0, "rows": [
+     [["模数"], ["1.75"]],
+     [["齿数"], ["13"]],
+     [["分度圆压力角"], ["30°"]],
+     [["公差等级"], ["5h"]],
+     [["配件号"], ["CB-F -05", "D"]]],
+    "normalized": {"columns": ["", ""],
+     "rows": [
+      ["模数", "1.75"],
+      ["齿数", "13"],
+      ["分度圆压力角", "30°"],
+      ["公差等级", "5h"],
+      ["配件号", "CB-F -05"],
+      ["配件号", "D"]],
+     "unaligned": [
+      ]}},
+   {"header_rows": 2, "rows": [
+     [["型 号"], ["A"], ["B"], ["C", "1"], ["C", "2"], ["螺纹连接"], [], [], [], [], ["法兰连接"], [], [], [], []],
+     [[], [], [], [], [], ["B", "1"], ["B", "2"], ["B", "3"], ["C", "3"], ["φ", "1"], ["B", "1"], ["B", "2"], ["B", "3"], ["C", "3"], ["φ", "1"]],
+     [["CB-F 10", "C"], ["97"], ["168"], ["155"], ["130"], ["46"], ["—"], ["6.5"], ["110"], ["85-0.036", "-0.090"], ["50"], ["35"], ["7"], ["120"], ["100h7"]],
+     [["CB-F 16", "C"], ["101"], ["172"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 20", "C"], ["104"], ["175"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 25", "C"], ["107"], ["178"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 31.5", "C"], ["112"], ["183"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 40", "C"], ["118"], ["189"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 10", "D"], ["96.4"], ["171.2"], [], [], ["50"], ["25"], ["7"], ["110"], ["100h7"], ["50"], ["25"], ["7"], ["120"], ["100h7"]],
+     [["CB-F 16", "D"], ["100.4"], ["175.2"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 20", "D"], ["103.5"], ["178.3"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 25", "D"], ["107"], ["181.8"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 31.5", "D"], ["112"], ["186.8"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["CB-F 40", "D"], ["118"], ["192.8"], [], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型 号", "A", "B", "C 1", "C 2", "螺纹连接 / B 1", "螺纹连接 / B 2", "螺纹连接 / B 3", "螺纹连接 / C 3", "螺纹连接 / φ 1", "法兰连接 / B 1", "法兰连接 / B 2", "法兰连接 / B 3", "法兰连接 / C 3", "法兰连接 / φ 1"],
+     "rows": [
+      ["CB-F 10", "97", "168", "155", "130", "46", "—", "6.5", "110", "85-0.036", "50", "35", "7", "120", "100h7"],
+      ["C", "97", "168", "155", "130", "46", "—", "6.5", "110", "-0.090", "50", "35", "7", "120", "100h7"],
+      ["CB-F 16", "101", "172", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", "101", "172", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 20", "104", "175", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", "104", "175", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 25", "107", "178", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", "107", "178", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 31.5", "112", "183", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", "112", "183", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 40", "118", "189", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", "118", "189", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 10", "96.4", "171.2", null, null, "50", "25", "7", "110", "100h7", "50", "25", "7", "120", "100h7"],
+      ["D", "96.4", "171.2", null, null, "50", "25", "7", "110", "100h7", "50", "25", "7", "120", "100h7"],
+      ["CB-F 16", "100.4", "175.2", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D", "100.4", "175.2", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 20", "103.5", "178.3", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D", "103.5", "178.3", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 25", "107", "181.8", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D", "107", "181.8", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 31.5", "112", "186.8", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D", "112", "186.8", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["CB-F 40", "118", "192.8", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D", "118", "192.8", null, null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-51「DSG电磁换向阀阀机能」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-51 \"DSG电磁换向阀阀机能\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 466–467 页表 21-7-51，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 466–467, table 21-7-51, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-51",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DSG电磁换向阀阀机能",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   466,
+   467
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.17 DSG-01/03电磁换向阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 466, "text": ["阀机能", "3C2", "3C3", "3C4", "3C40", "3C60", "3C9"]},
+  {"page": 467, "text": ["3C10", "3C12", "2D2", "2B2", "2B3", "2B8", "mm"]}]
+}

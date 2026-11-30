@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-221「叠加阀(φ6mm通径)」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-221 \"叠加阀(φ6mm通径)\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 801 页表 21-8-221，手册注明依据 ISO 4406。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 801, table 21-8-221, citing ISO 4406. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-221",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "叠加阀(φ6mm通径)",
+ "standards": [
+  "ISO 4406"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   801
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "6.4 UP液压动力包"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 801, "text": ["工作介质及工作条件:工作介质,建议采用黏度为(2.5~4)×10-5m2/s的抗磨液压油、透平油、机油等矿", "物油。油液清洁度应达到NAS1638—9级或ISO4406—19/15级以上。工作介质温度应控制在15~60°C范围内。", "如用户需要使用特殊工作介质和较高、较低的工作温度时应在订货时说明。", "(3)外形尺寸"]}]
+}

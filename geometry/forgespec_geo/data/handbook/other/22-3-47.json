@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-3-47「3.5.3 试验回路及测试装置」的原样数据（第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-3-47 \"3.5.3 试验回路及测试装置\" as printed (第22篇  液压控制 / 第3章  液压控制元件、液压动力元件、伺服阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 932 页表 22-3-47，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 932, table 22-3-47, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-3-47",
+ "layer": "other",
+ "tier": "raw",
+ "title": "3.5.3 试验回路及测试装置",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   932
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第3章  液压控制元件、液压动力元件、伺服阀",
+  "section": "3.5 伺服阀的试验"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 932, "text": ["线圈阻抗和线圈电感测试", "相角:β,(°)", "ev", "阻抗:Z=R", ") ,Ω", "(", "eR", "eL", "视在电感:L=R", "2πf×", ",H", "eR", "静态特性试验回路及测试", "动态特性试验回路及测试", "3.5.4 试验内容及方法"]}]
+}

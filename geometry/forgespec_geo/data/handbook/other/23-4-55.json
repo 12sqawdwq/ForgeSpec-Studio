@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-55「2.7.4 普通气缸配置滑轮的平衡吊应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-55 \"2.7.4 普通气缸配置滑轮的平衡吊应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1448 页表 23-4-55，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1448, table 23-4-55, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-55",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.7.4 普通气缸配置滑轮的平衡吊应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1448
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.7 气动产品在专用设备工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1448, "text": ["1—滚轴臂;2—滚子;3—提升单元;", "4—钢索、链条、带或金属带;", "5—机械夹具或气动手爪;", "6—气动控制回路;7—气源处理单元", "应用", "原理", "平衡吊", "平衡吊是手工操作的提升设备,可克服工件的重力而悬挂移动,这避免了剧烈体力劳动,由于平衡吊的动作不是预先", "编好程序的,这就需要由气动产生的平衡力,通常由气缸产生。气缸活塞杆伸出前端与滚轴臂固定,气缸活塞杆伸出运", "动,则钢索将工件吊起。也可以采用气动肌肉,其重量更轻,提升力更大。图中的气动回路是为单负载设计的,也可以用", "于多负载的设计。为了使能够适应工件重量的变化(在安全工作范围内),必须在负载和提升设备之间安装重量检测装", "置,所检测的重量用于控制气动的平衡力。平衡吊在最近几年使用得非常普遍", "适用", "标准气缸;单气控阀;接近开关;单向流量阀;减压阀;单向阀;“或”门;安装附件;管接头", "组件"]}]
+}

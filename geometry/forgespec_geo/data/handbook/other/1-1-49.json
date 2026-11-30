@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-49「任意三角形常用公式」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-49 \"任意三角形常用公式\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 89–90 页表 1-1-49，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 89–90, table 1-1-49, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-49",
+ "layer": "other",
+ "tier": "raw",
+ "title": "任意三角形常用公式",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   89,
+   90
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": ") (|x|<∞)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 89, "text": ["任意三角形常用公式", "a,b,c———边", "∠A,∠B,∠C———边的对角", "R———外接圆半径", "r———内切圆半径", "p———三角形三边之和之半"]},
+  {"page": 90, "text": ["a", "b", "c", "(p-b)(p-c)", "sinA=", "sinB=", "sinC=2R", "sinA", "正弦定理", "2=", "半角公式", "bc", "a2=b2+c2-2bccosA", "余弦定理", "(p-a)(p-c)", "sinB", "tanA+B", "tanC", "2=", "ac", "a+b", "2", "2", "a-b=", "=", "正切定理", "tanA-B", "tanA-B", "2", "2", "(p-a)(p-b)", "sinC", "2=", "S=1", "ab", "2absinC", "面积", "=2R2sinAsinBsinC=rp", "p(p-a)", "cosA", "2=", "=", "p(p-a)(p-b)(p-c)", "bc", "p(p-b)", "ha=bsinC=csinB", "cosB", "a边上的高", "2=", "ac", "ma=1", "b2+c2+2bccosA", "a边上的中线", "2", "p(p-c)", "cosC", "2=", "2bccosA", "ab", "2", "A角的二等分线", "la=", "b+c", "tanA", "p-a;tanB", "2=r", "2=r", "p-b", "a", "b", "2sinC=abc", "c", "R=", "2sinA=", "2sinB=", "外接圆半径", "4S", "tanC", "2=r", "p-c", "(p-a)(p-b)(p-c)", "r=", "内切圆半径", "p", "=ptanA", "2tanB", "2tanC", "2=S", "p", "p=a+b+c", "(", ")", "2"]}]
+}

@@ -1,0 +1,60 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-156「L系列插装阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-156 \"L系列插装阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 580–581 页表 21-7-156，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 580–581, table 21-7-156, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-156",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "L系列插装阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   580,
+   581
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "5.3 L系列二通插装阀及组件"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 580, "tables": [
+   {"header_rows": 0, "rows": [
+     [["公称通径/mm"], [], ["16"], ["25"], ["32"], ["40"], ["50"], ["63"], ["80"], ["100"], ["125"], ["160"]],
+     [["流量/L·min-1", "(Δp=0.5MPa)"], ["不带阻尼凸头"], ["160"], ["420"], ["620"], ["1200"], ["1750"], ["2300"], ["4500"], ["7500"], ["11600"], ["18000"]],
+     [[], ["带阻尼凸头"], ["120"], ["330"], ["530"], ["900"], ["1400"], ["1950"], ["3200"], ["5500"], ["8000"], ["12800"]],
+     [["工作压力(max)/MPa", "在油口A,B,X,Z ,Z", "1 2"], [], ["42.0 (不带安装的换向阀)"], [], [], [], [], [], [], [], [], []],
+     [[], [], ["31.5/42.0安装换向滑阀/换向座阀的p", "max"], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["公称通径/mm", null, "16", "25", "32", "40", "50", "63", "80", "100", "125", "160"],
+      ["流量/L·min-1", "不带阻尼凸头", "160", "420", "620", "1200", "1750", "2300", "4500", "7500", "11600", "18000"],
+      ["(Δp=0.5MPa)", "不带阻尼凸头", "160", "420", "620", "1200", "1750", "2300", "4500", "7500", "11600", "18000"],
+      [null, "带阻尼凸头", "120", "330", "530", "900", "1400", "1950", "3200", "5500", "8000", "12800"],
+      ["工作压力(max)/MPa", null, "42.0 (不带安装的换向阀)", null, null, null, null, null, null, null, null, null],
+      ["在油口A,B,X,Z ,Z", null, "42.0 (不带安装的换向阀)", null, null, null, null, null, null, null, null, null],
+      ["1 2", null, "42.0 (不带安装的换向阀)", null, null, null, null, null, null, null, null, null],
+      [null, null, "31.5/42.0安装换向滑阀/换向座阀的p", null, null, null, null, null, null, null, null, null],
+      [null, null, "max", null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]},
+  {"page": 581, "tables": [
+   {"header_rows": 4, "rows": [
+     [["在油口Y工作压力/MPa"], ["与所安装阀的回油压力相同"]],
+     [["工作介质"], ["矿物油、磷酸酯液"]],
+     [["油温范围/°C"], ["-30~80"]],
+     [["黏度范围/m2·s-1"], ["(2.8~380)×10-6"]],
+     [["过滤精度/μm"], ["25"]]],
+    "normalized": {"columns": ["在油口Y工作压力/MPa / 工作介质 / 油温范围/°C / 黏度范围/m2·s-1", "与所安装阀的回油压力相同 / 矿物油、磷酸酯液 / -30~80 / (2.8~380)×10-6"],
+     "rows": [
+      ["过滤精度/μm", "25"]],
+     "unaligned": [
+      ]}}]}]
+}

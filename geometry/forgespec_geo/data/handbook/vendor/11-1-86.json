@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-86「GSZ型喷射装置参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-86 \"GSZ型喷射装置参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 115 页表 11-1-86，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 115, table 11-1-86, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-86",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "GSZ型喷射装置参数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   115
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 115, "text": ["参 数", "GSZ-2GSZ-3GSZ-4GSZ-5", "喷射嘴数量/个", "2", "3", "4", "5", "空气压力/MPa", "0.45~0.6", "给油器每循", "1.5~5", "环给油量/mL", "喷射带(长×", "200×", "320×", "450×", "580×", "宽)/mm×mm", "65", "65", "65", "65", "L/mm", "520", "560", "600", "730", "l/mm", "240", "260", "280", "345", "质量/kg", "49", "52", "55", "60", "(1)适用于介质为锥入度(25°C,150g)", "不小于300/10mm的润滑脂", "(2)标记示例:空气压力为0.45~", "0.6MPa,喷射嘴为3个的干油喷射润滑装", "置,标记为", "GSZ-3 喷射装置 JB/ZQ4539—1997", "注:生产厂有江苏江海润液设备有限公司,启东中冶润滑设备有限公司。"]}]
+}

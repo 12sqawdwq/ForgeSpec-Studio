@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-21「H(C)G型顺序阀外形尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-21 \"H(C)G型顺序阀外形尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 438–439 页表 21-7-21，手册注明依据 ISO 5781。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 438–439, table 21-7-21, citing ISO 5781. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-21",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "H(C)G型顺序阀外形尺寸",
+ "standards": [
+  "ISO 5781"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   438,
+   439
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.5 H型压力控制阀和HC型压力控制阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 438, "text": ["H(C)G-03、063型(外部先导,外部泄油)", "H(C)G-103型(外部先导,外部泄油)", "安装面H(C)G-03与ISO5781-AG-06-2-A一致", "安装面与ISO5781-AJ-10-2-A一致", "安装面H(C)G-06与ISO5781-AH-08-2-A一致"]},
+  {"page": 439, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["A"], ["B"], ["C"], ["D"], ["E"], [], ["F"], ["G"], ["H"], ["型号"], ["A"], ["B"]],
+     [["H(C)G-03"], ["60"], ["67(90)"], ["35"], ["39(59)"], ["89"], [], ["191"], ["163"], ["49.6"], ["HG-10"], ["92"], ["39"]],
+     [["H(C)G-06"], ["73"], ["79(103)"], ["40"], ["39(69)"], ["102"], [], ["221"], ["188"], ["51"], ["HCG-10"], ["132"], ["79"]],
+     [["表21-7-22"], [], [], [], ["安装底板型号"], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型 号", "A", "B", "C", "D", "E", "", "F", "G", "H", "型号", "A", "B"],
+     "rows": [
+      ["H(C)G-03", "60", "67(90)", "35", "39(59)", "89", null, "191", "163", "49.6", "HG-10", "92", "39"],
+      ["H(C)G-06", "73", "79(103)", "40", "39(69)", "102", null, "221", "188", "51", "HCG-10", "132", "79"],
+      ["表21-7-22", null, null, null, "安装底板型号", null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

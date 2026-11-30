@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-22「伺服油源类型特点」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-22 \"伺服油源类型特点\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 958 页表 22-4-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 958, table 22-4-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-22",
+ "layer": "other",
+ "tier": "raw",
+ "title": "伺服油源类型特点",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   958
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": "3.2 液压伺服油源的类型、特点及应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 958, "text": ["组   成", "特 点 及 应 用", "类型", "特点:", "(1)简单、成本低", "(2)压力稳定性较好,压力稳定性主要取决于溢流阀的动态", "特性", "定量泵-", "(3)效率低", "溢流阀油源", "(4)温升大,需用较大功率的冷却器", "应用:一般用于低压、小功率伺服油源。对于伺服阀动态响", "应快的系统,拟在接近伺服阀入口处加设蓄能器,以减小ps波", "动,提高压力稳定性", "特点:", "(1)恒压变量泵结构复杂、成本较高", "(2)压力稳定性主要取决于泵的变量机构的动态响应,变量", "恒压变量", "泵的动态响应比溢流阀低,因此采用恒压泵时一般须配用蓄", "泵-蓄能器", "能器", "(3)恒压泵供油流量自动随负载流量而变化,因而效率高", "油源", "(4)温升较小,冷却器功率可较小", "应用:一般用于高压、大功率伺服油源。大流量时,可采用恒", "压泵并联、多蓄能器并联供油", "3.3 液压伺服油源的参数选择"]}]
+}

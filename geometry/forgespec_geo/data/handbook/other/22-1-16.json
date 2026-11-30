@@ -1,0 +1,79 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-1-16「7.1.1 模拟仿真和数字仿真」的原样数据（第22篇  液压控制 / 第1章  控制理论基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-1-16 \"7.1.1 模拟仿真和数字仿真\" as printed (第22篇  液压控制 / 第1章  控制理论基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 869 页表 22-1-16，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 869, table 22-1-16, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-1-16",
+ "layer": "other",
+ "tier": "raw",
+ "title": "7.1.1 模拟仿真和数字仿真",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   869
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第1章  控制理论基础",
+  "section": "7.1 系统仿真的基本概念"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 869, "tables": [
+   {"header_rows": 4, "rows": [
+     [["表22-1"], ["-16"], [], [], [], [], [], [], [], ["各类运算器原理"], [], [], [], [], []],
+     [[], [], ["一般电路组成的运算器"], [], [], [], [], [], [], [], [], ["用直流放大器组成的运算器"], [], [], []],
+     [[], [], [], [], [], ["y=ax", "固定位置a"], [], [], [], [], [], ["Kx", "y= ≈-", "R", "(1-K)( 1) +1", "R", "0"], ["("], ["R", "0", "R", "1"], [") x"]],
+     [[], [], [], ["n", "y = ∑", "i=1"], [], ["x", "i", "R", "i"], ["×"], ["R", "0", "n 1", "R ∑ +1", "0 R", "i=1 1"], [], [], [], ["x", "y≈-R ∑ i", "0 R", "i"], [], [], []],
+     [[], [], [], [], [], ["y="], ["1", "x", "RCs+1"], [], [], [], [], ["1", "y≈- x", "RCs"], [], [], []],
+     [[], [], [], [], [], ["RCs", "y= x", "RCs+1"], [], [], [], [], [], ["y≈-RCsx"], [], [], []],
+     [["表22-1-17"], [], [], [], [], [], [], [], [], ["运算器图示符号"], [], [], [], [], []],
+     [["名 称"], [], ["符 号"], [], [], [], [], [], [], ["输出输入的关系"], [], ["说 明"], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["完成对输入信号乘一系数n的运算,并变"], [], [], []],
+     [["系数器"], [], [], [], [], [], [], [], [], ["y=-nx"], [], ["换正负号。 一般n是整数1~20。 n=1时,"], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["只完成正负号变换"], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["完成输入信号乘以数后的加法运算"], [], [], []],
+     [["加法器"], [], [], [], [], [], [], [], ["y=-(4x +2x +x +x )", "1 2 3 4"], [], [], ["x 、x 、x 、x 是输入信号,4、2、1、1表示", "1 2 3 4"], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["对应的应乘的系数"], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["完成输入信号乘以一定系数后的积"], [], [], []],
+     [["积分器"], [], [], [], [], [], [], [], [], ["∫", "y=-3 xdt+C"], [], ["分运算", "C是初始条件值加入端"], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["3是应乘的系数"], [], [], []],
+     [["积分加法器"], [], [], [], [], [], [], ["∫", "y=- (4x +2x +x +x )dt+C", "1 2 3 4"], [], [], [], ["完成各输入信号乘以一定系数后相加,再", "进行积分的运算"], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["C是初始条件值加入端"], [], [], []],
+     [["系数电位计"], [], [], [], [], [], [], [], [], ["y=0.7x"], [], ["完成小于1的非整数系数设定运算"], [], [], []],
+     [["乘法器"], [], [], [], [], [], [], [], [], ["y=x x", "1 2"], [], ["完成输入信号相乘运算"], [], [], []],
+     [["函数发生器"], [], [], [], [], [], [], [], [], ["y=f(x)"], [], ["完成非线性函数的运算"], [], [], []]],
+    "normalized": {"columns": ["表22-1", "-16", "-16 / 一般电路组成的运算器", "-16 / 一般电路组成的运算器 / n y = ∑ i=1", "-16 / 一般电路组成的运算器", "-16 / 一般电路组成的运算器 / y=ax 固定位置a / x i R i", "-16 / 一般电路组成的运算器 / y=ax 固定位置a / ×", "-16 / 一般电路组成的运算器 / y=ax 固定位置a / R 0 n 1 R ∑ +1 0 R i=1 1", "-16 / 一般电路组成的运算器 / y=ax 固定位置a", "各类运算器原理 / 一般电路组成的运算器 / y=ax 固定位置a", "各类运算器原理 / 一般电路组成的运算器 / y=ax 固定位置a", "各类运算器原理 / 用直流放大器组成的运算器 / Kx y= ≈- R (1-K)( 1) +1 R 0 / x y≈-R ∑ i 0 R i", "各类运算器原理 / 用直流放大器组成的运算器 / (", "各类运算器原理 / 用直流放大器组成的运算器 / R 0 R 1", "各类运算器原理 / 用直流放大器组成的运算器 / ) x"],
+     "rows": [
+      [null, null, null, null, null, "y=", "1", null, null, null, null, "1", null, null, null],
+      [null, null, null, null, null, "y=", "x", null, null, null, null, "y≈- x", null, null, null],
+      [null, null, null, null, null, "y=", "RCs+1", null, null, null, null, "RCs", null, null, null],
+      [null, null, null, null, null, "RCs", null, null, null, null, null, "y≈-RCsx", null, null, null],
+      [null, null, null, null, null, "y= x", null, null, null, null, null, "y≈-RCsx", null, null, null],
+      [null, null, null, null, null, "RCs+1", null, null, null, null, null, "y≈-RCsx", null, null, null],
+      ["表22-1-17", null, null, null, null, null, null, null, null, "运算器图示符号", null, null, null, null, null],
+      ["名 称", null, "符 号", null, null, null, null, null, null, "输出输入的关系", null, "说 明", null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "完成对输入信号乘一系数n的运算,并变", null, null, null],
+      ["系数器", null, null, null, null, null, null, null, null, "y=-nx", null, "换正负号。 一般n是整数1~20。 n=1时,", null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "只完成正负号变换", null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "完成输入信号乘以数后的加法运算", null, null, null],
+      ["加法器", null, null, null, null, null, null, null, "y=-(4x +2x +x +x )", null, null, "x 、x 、x 、x 是输入信号,4、2、1、1表示", null, null, null],
+      ["加法器", null, null, null, null, null, null, null, "1 2 3 4", null, null, "1 2 3 4", null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "对应的应乘的系数", null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "完成输入信号乘以一定系数后的积", null, null, null],
+      ["积分器", null, null, null, null, null, null, null, null, "∫", null, "分运算", null, null, null],
+      ["积分器", null, null, null, null, null, null, null, null, "y=-3 xdt+C", null, "C是初始条件值加入端", null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "3是应乘的系数", null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "C是初始条件值加入端", null, null, null],
+      ["系数电位计", null, null, null, null, null, null, null, null, "y=0.7x", null, "完成小于1的非整数系数设定运算", null, null, null],
+      ["乘法器", null, null, null, null, null, null, null, null, "y=x x", null, "完成输入信号相乘运算", null, null, null],
+      ["乘法器", null, null, null, null, null, null, null, null, "1 2", null, "完成输入信号相乘运算", null, null, null],
+      ["函数发生器", null, null, null, null, null, null, null, null, "y=f(x)", null, "完成非线性函数的运算", null, null, null]],
+     "unaligned": [
+      {"row": 17, "cells": [["积分加法器"], [], [], [], [], [], [], ["∫", "y=- (4x +2x +x +x )dt+C", "1 2 3 4"], [], [], [], ["完成各输入信号乘以一定系数后相加,再", "进行积分的运算"], [], [], []]}]}}]}]
+}

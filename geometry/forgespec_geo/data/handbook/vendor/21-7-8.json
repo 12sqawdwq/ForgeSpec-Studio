@@ -1,0 +1,71 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-8「S-BG型溢流阀外形尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-8 \"S-BG型溢流阀外形尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 431 页表 21-7-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 431, table 21-7-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-8",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "S-BG型溢流阀外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   431
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.2 B型先导溢流阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 431, "tables": [
+   {"header_rows": 1, "rows": [
+     [["03", "型号: S-BG- -※-※-40、 S-BG-10-※-40", "06"], [], ["型 号"], ["A"], ["B"], ["C"], ["D"]],
+     [["手轮右向", "03", "S-BG- -※-R-40", "06", "R 1⁄􀄡", "c", "其余尺寸请参照手轮左向图"], [], ["S-BG-03", "S-BG-06", "S-BG-10"], ["76", "98", "120"], ["53.8", "70", "82.6"], ["11.1", "14", "18.7"], ["26.9", "35", "41.3"]],
+     [[], [], ["型号"], ["E"], ["F"], ["G"], ["H"]],
+     [[], [], ["S-BG-03", "S-BG-06", "S-BG-10"], ["53.8", "66.7", "88.9"], ["73.6", "58.8", "46.1"], ["26.9", "33.7", "44.9"], ["163.5", "163.5", "180"]],
+     [[], [], ["型 号"], ["J"], ["K"], ["N"], ["P"]],
+     [[], [], ["S-BG-03", "S-BG-06", "S-BG-10"], ["13.5", "17.5", "21.5"], ["21", "26", "32"], ["50", "50", "65"], ["130", "130", "167"]],
+     [[], [], ["型 号"], ["Q"], ["S"], ["T"], ["U"]],
+     [[], [], ["S-BG-03", "S-BG-06", "S-BG-10"], ["103", "103", "135"], ["21.5", "26", "33.5"], ["106", "122", "155"], ["26.1", "19.3", "21.1"]],
+     [[], ["手轮右向", "03", "S-BG- -※-R-40", "06"], [], [], [], [], []],
+     [[], [], ["型 号"], ["V"], ["X"], [], []],
+     [[], [], ["S-BG-03", "S-BG-06", "S-BG-10"], ["13", "13", "18"], ["36.1", "21.3", "—"], [], []],
+     [[], ["其余尺寸请参照手轮左向图"], [], [], [], [], []],
+     [[], [], ["安装面符合下面的ISO标准", "S-BG-03: ISO6264-AR-06-2-A", "S-BG-06: ISO6264-AS-08-2-A", "S-BG-10: ISO6264-AT-10-2-A"], [], [], [], []]],
+    "normalized": {"columns": ["03 型号: S-BG- -※-※-40、 S-BG-10-※-40 06", "", "型 号", "A", "B", "C", "D"],
+     "rows": [
+      [null, null, "型号", "E", "F", "G", "H"],
+      [null, null, "S-BG-03", "53.8", "73.6", "26.9", "163.5"],
+      [null, null, "S-BG-06", "66.7", "58.8", "33.7", "163.5"],
+      [null, null, "S-BG-10", "88.9", "46.1", "44.9", "180"],
+      [null, null, "型 号", "J", "K", "N", "P"],
+      [null, null, "S-BG-03", "13.5", "21", "50", "130"],
+      [null, null, "S-BG-06", "17.5", "26", "50", "130"],
+      [null, null, "S-BG-10", "21.5", "32", "65", "167"],
+      [null, null, "型 号", "Q", "S", "T", "U"],
+      [null, null, "S-BG-03", "103", "21.5", "106", "26.1"],
+      [null, null, "S-BG-06", "103", "26", "122", "19.3"],
+      [null, null, "S-BG-10", "135", "33.5", "155", "21.1"],
+      [null, "手轮右向", null, null, null, null, null],
+      [null, "03", null, null, null, null, null],
+      [null, "S-BG- -※-R-40", null, null, null, null, null],
+      [null, "06", null, null, null, null, null],
+      [null, null, "型 号", "V", "X", null, null],
+      [null, null, "S-BG-03", "13", "36.1", null, null],
+      [null, null, "S-BG-06", "13", "21.3", null, null],
+      [null, null, "S-BG-10", "18", "—", null, null],
+      [null, "其余尺寸请参照手轮左向图", null, null, null, null, null],
+      [null, null, "安装面符合下面的ISO标准", null, null, null, null],
+      [null, null, "S-BG-03: ISO6264-AR-06-2-A", null, null, null, null],
+      [null, null, "S-BG-06: ISO6264-AS-08-2-A", null, null, null, null],
+      [null, null, "S-BG-10: ISO6264-AT-10-2-A", null, null, null, null]],
+     "unaligned": [
+      {"row": 1, "cells": [["手轮右向", "03", "S-BG- -※-R-40", "06", "R 1⁄􀄡", "c", "其余尺寸请参照手轮左向图"], [], ["S-BG-03", "S-BG-06", "S-BG-10"], ["76", "98", "120"], ["53.8", "70", "82.6"], ["11.1", "14", "18.7"], ["26.9", "35", "41.3"]]}]}}]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-47「UCF型行程流量控制阀外形尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-47 \"UCF型行程流量控制阀外形尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 463–464 页表 21-7-47，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 463–464, table 21-7-47, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-47",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "UCF型行程流量控制阀外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   463,
+   464
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.15 UCF型行程流量控制阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 463, "text": ["外形尺寸", "UCF1G-", "01", "型", "UCF1G-", "03", "型", "UCF2G-", "03", "型"]},
+  {"page": 464, "text": ["UCF1G-", "04", "型", "UCF2G-", "04", "型", "最大孔径“X” /mm", "型  号", "UCF1G-01", "UCF1G-03", "UCF2G-03", "UCF1G-04", "UCF2G-04", "A口φ18", "A、B口", "φ11.5", "φ11.5", "φ11.5", "φ15.5", "B口φ15.5", "阀安装面加工精度:平面度0.013mm,粗", "φ3.5", "φ4", "φ4", "φ8.5", "φ8.5", "糙度0.0016mm", "泄油口", "注:生产厂为榆次油研液压公司。", "2.16 针阀", "针阀可作为压力表管路或小流量管路的截止阀使用,还可以用作节流阀。", "型号意义:"]}]
+}

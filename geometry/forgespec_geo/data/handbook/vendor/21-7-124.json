@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-124「SV/SL型液控单向阀底板尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-124 \"SV/SL型液控单向阀底板尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 535 页表 21-7-124，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 535, table 21-7-124, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-124",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "SV/SL型液控单向阀底板尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   535
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.14 SV/SL型液控单向阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 535, "text": ["安装底板尺寸", "通", "径", "10", "通", "径", "20", "通", "径", "30", "型 号", "转矩/N·m", "质量/kg", "D1", "D2", "T1", "通径", "安装螺钉", "G460/1", "28", "G􀄖", "􀄥", "13", "4×M10×60GB/T70.1—2000", "10", "69", "1.7", "G461/1", "34", "G1⁄", "􀄟", "15", "G412/1", "42", "G􀄖", "􀄡", "17", "4×M10×80GB/T70.1—2000", "20", "69", "3.3", "G413/1", "47", "G1", "20", "G414/1", "56", "G11⁄", "􀄡", "21", "6×M10×90GB/T70.1—2000", "30", "69", "5.0", "G415/1", "61", "G11⁄", "􀄟", "23"]}]
+}

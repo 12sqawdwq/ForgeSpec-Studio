@@ -4,8 +4,8 @@
   "en": "Handbook table 15-6-13 \"少齿差传动效率参考值\" as printed (第15篇  齿轮传动 / 第6章  渐开线少齿差行星齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1468 页表 15-6-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1468, table 15-6-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1491 页表 15-6-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1491, table 15-6-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "15-6-13",
  "layer": "L4",
@@ -15,14 +15,29 @@
  "source": {
   "volume": 3,
   "pages": [
-   1468
+   1491
   ],
   "part": "第15篇  齿轮传动",
   "chapter": "第6章  渐开线少齿差行星齿轮传动",
   "section": "1.3 效率"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 1468, "text": ["上述效率计算忽略了许多不易计算的因素,且摩擦因数也难以取得确切,故只能作为设计阶段的参考数值,", "而以实测值为评价依据。", "传动比(绝对值)增大、传递功率减小、转速增高时,效率降低。国内目前产品的效率实测数值,当传动", "比在100以内时,η≈0.7~0.93,个别的达0.95以上。", "1.4 传递功率与输出转矩", "渐开线齿轮的模数可以很小,故可传递微小功率。国内已有m=0.2mm的少齿差传动装置。目前国内产品传", "递功率多为0.37~18.5kW。", "我国生产的三环减速器,其标准SH型单级传动最大中心距1070mm,最小传动比17,最大功率610kW,输", "出转矩469kN·m。其公称中心距为1180mm,传动比为15750的超大型传动最大输出转矩达900kN·m。", "1.5 精密传动的空程误差(回差)", "国内已成功地将少齿差传动用于精密机械传动,其空程误差视制造精度与装配精度而定。国内的产品能达到", "3′~1.8′。"]}]
+  {"page": 1491, "tables": [
+   {"header_rows": 5, "rows": [
+     [["类 型"], ["传输机构"], ["输出构件"], ["η", "b"], ["说 明"]],
+     [["Z-X-V", "(K-H-V)"], ["销孔式"], [], ["μ d r 2 2r", "1- b n ( b1) + b1sinα′+1", "mz cosα r r", "d w w"], ["μ ———滚动轴承摩擦因数,单列向心球轴承", "b", "或短圆柱滚子轴承μ =0.002", "b", "d ———滚动轴承内径,mm", "n", "π", "r = R", "w 4 w", "z ———双联行星轮输入侧齿数", "1", "z ———双联行星轮输出侧齿数", "3"]],
+     [[], ["浮动盘式"], [], ["μ d", "1- b n", "mz cosα", "d"], []],
+     [["2Z-X", "(2K-H)"], [], ["内齿轮"], ["μ d z +z", "1- b n × 1 3", "mz cosα |z -z |", "d 1 3"], []],
+     [[], [], ["外齿轮"], ["μ d", "1- b n", "mz cosα", "d"], []]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["类 型"], ["传输机构"], ["输出构件"], ["η", "b"], ["说 明"]]},
+      {"row": 1, "cells": [["Z-X-V", "(K-H-V)"], ["销孔式"], [], ["μ d r 2 2r", "1- b n ( b1) + b1sinα′+1", "mz cosα r r", "d w w"], ["μ ———滚动轴承摩擦因数,单列向心球轴承", "b", "或短圆柱滚子轴承μ =0.002", "b", "d ———滚动轴承内径,mm", "n", "π", "r = R", "w 4 w", "z ———双联行星轮输入侧齿数", "1", "z ———双联行星轮输出侧齿数", "3"]]},
+      {"row": 2, "cells": [[], ["浮动盘式"], [], ["μ d", "1- b n", "mz cosα", "d"], []]},
+      {"row": 3, "cells": [["2Z-X", "(2K-H)"], [], ["内齿轮"], ["μ d z +z", "1- b n × 1 3", "mz cosα |z -z |", "d 1 3"], []]},
+      {"row": 4, "cells": [[], [], ["外齿轮"], ["μ d", "1- b n", "mz cosα", "d"], []]}]}}]}]
 }

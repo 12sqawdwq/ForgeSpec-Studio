@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-144「弹簧钢和轴承钢钢号对照」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-144 \"弹簧钢和轴承钢钢号对照\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1361–1362 页表 3-1-144，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1361–1362, table 3-1-144, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-144",
+ "layer": "other",
+ "tier": "raw",
+ "title": "弹簧钢和轴承钢钢号对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1361,
+   1362
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "4.1 各国(地区)结构用钢钢号对照"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1361, "text": ["65Mn", "中国", "GB", "65", "70", "85", "序号", "10", "11", "12", "13", "14", "15", "16", "1", "2", "3", "4", "5", "6", "7", "8", "9"]},
+  {"page": 1362, "text": ["欧洲标准", "X8CrNiS18-9", "X10CrNi18-8", "X5CrNi18-10", "X12CrMnNi", "17-7-5", "EN", "UNS", "美  国", "A5348620H", "A5344320H", "A5344118H", "A5349310H", "STS303Se", "ASTM/AISI", "A756440C", "STS303", "STS304", "STS201", "STS202", "STS301", "STS302", "韩国", "KS", "S30300", "S30400", "S20100", "S20200", "S30100", "S30200", "S30323", "UNS", "832H13", "805A20", "英国", "美国", "BS", "ASTM", "303Se", "304H", "201", "303", "304", "202", "301", "302", "STORA577", "SKF152", "SKF577", "瑞典", "303S21", "304S15", "284S16", "301S21", "302S25", "303S41", "SKF", "英国", "BS", "瑞典", "2332", "2333", "SS", "(20ХНМ)", "20Х2Н4А", "20ХН2М", "俄罗斯", "95Х18", "ГОСТ", "12Х17Г9АН4", "12Х18Н10Е", "08Х18Н10", "12X18H9", "俄罗斯", "ГОСТ", "不锈钢钢号近似对照", "SNCM220", "SNCM420", "SUS440C", "SUS440C", "日本", "SUS303Se", "JIS", "SUS303", "SUS304", "SUS201", "SUS202", "SUS301", "SUS302", "日本", "JIS", "国际标准", "X12CrMnNi17-7-5", "化组织", "X8CrNiS18-9", "X10CrNi18-8", "X5CrNi18-10", "国际标准化", "ISO", "12", "14", "21", "组织ISO", "4.2 各国(地区)不锈钢和耐热钢钢号对照", "Z100CD17", "20NCD2", "20NCD7", "法国", "NF", "1.4305Z10CNF18.09", "Z10CN18.09", "Z12CN17.07", "Z12CN18.07", "Z6CN18.09", "法国", "NF", "1.6523", "1.3543", "1.7321", "W-Nr.", "1.4310", "1.4300", "1.4301", "W-Nr.", "德  国", "X102CrMo17", "21NiCrMo2", "X10CrNiS18-9", "20MoCr4", "德国", "X12CrNi17-7", "X12CrNi18-8", "X5CrNi18-10", "DIN", "DIN", "SKF为轴承钢国际名牌产品。", "中国台湾", "SNCM220", "SNCM420", "中国台湾", "440C", "440C", "CNS", "303Se", "CNS", "201", "202", "301", "302", "303", "304", "1Cr17Mn6Ni5N", "1Cr18Mn8Ni5N", "G20CrNi2Mo", "G10CrNi3Mo", "Y1Cr18Ni9Se", "G20CrNiMo", "G20Cr2Ni4", "(0Cr18Ni9)", "Y1Cr18Ni9"]}]
+}

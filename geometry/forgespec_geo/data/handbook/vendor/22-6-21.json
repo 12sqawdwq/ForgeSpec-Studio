@@ -1,0 +1,85 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-21「1.2.9 电反馈三级伺服阀MOOGD791和D792系列」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-21 \"1.2.9 电反馈三级伺服阀MOOGD791和D792系列\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1105 页表 22-6-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1105, table 22-6-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-21",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "1.2.9 电反馈三级伺服阀MOOGD791和D792系列",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1105
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "1.2 国外主要电液伺服阀产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1105, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], [], ["D791"], [], [], ["D792"], [], ["型 号"], [], [], [], [], ["D791"], [], [], ["D792"], []],
+     [["液", "压", "特", "性"], ["额定流量(± 10%)", "Q /L · min-1, Δp", "n n", "=7MPa"], ["100"], ["160"], ["250"], ["400", "630"], ["800", "1000"], ["静", "态", "特", "性", "及", "参", "数"], ["零位静", "耗流量", "/L·min-1"], [], ["总耗"], [], ["5"], ["7"], ["10"], ["10", "14"], ["14", "14"]],
+     [[], [], [], [], [], [], [], [], [], [], ["先导级"], [], ["4~11"], [], [], ["6~16"], []],
+     [[], ["额 定 供 油 压", "力/MPa"], ["21"], [], [], [], [], [], ["主阀芯行程/mm"], [], [], [], ["1.4"], ["1.2"], ["2.0"], ["1.8", "1.9"], ["2.9", "4.0"]],
+     [[], ["供 油 压 力 范", "围/MPa"], ["31.5max"], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], ["主阀芯驱动面", "积/cm2"], [], [], [], ["2.85"], [], [], ["3.8", "7.14"], ["7.14", "7.14"]],
+     [["电", "气", "特", "性"], ["额定电流/额定电", "压/(mA/V)"], ["0~±10/0~±10"], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], ["动", "态", "特", "性"], ["频率响应", "/Hz"], [], [], ["S阀"], ["130"], [], ["75"], ["200", "150"], ["180", "120"]],
+     [[], ["线圈电阻/kΩ"], ["1/10"], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["HR阀"], ["180"], [], ["240"], [], []],
+     [[], ["颤振电流/%"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["颤振频率/Hz"], [], [], [], [], [], [], [], [], [], ["S阀"], ["80"], [], ["65"], ["180", "90"], ["120", "85"]],
+     [["静", "态", "特", "性", "及", "参", "数"], ["滞环/%"], ["<0.5"], [], [], [], [], [], [], [], [], ["HR阀"], ["220"], [], ["140"], [], []],
+     [[], ["分辨率/%"], ["<0.2"], [], [], [], [], [], ["阶跃响应(0 ~", "100%输入)/ms"], [], [], [], ["4~11"], [], [], ["6~12"], []],
+     [[], ["零偏/%"], ["可调"], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["温 度 零 漂 ( 每", "38°C)/%"], ["<2"], [], [], [], [], ["其", "他"], ["工作介质"], [], [], [], ["符合DIN51524矿物质液压油"], [], [], [], []],
+     [[], [], [], [], [], [], [], [], ["环境温度/°C"], [], [], [], ["-20~60"], [], [], [], []],
+     [[], ["非线性度/%"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], ["油液温度/°C"], [], [], [], ["-20~80"], [], [], [], []],
+     [[], ["不对称度/%"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["重叠量"], ["按要求"], [], [], [], [], [], ["质量/kg"], [], [], [], ["13"], [], [], ["17"], []]],
+    "normalized": {"columns": ["型 号", "", "D791", "", "", "D792", "", "型 号", "", "", "", "", "D791", "", "", "D792", ""],
+     "rows": [
+      [null, null, null, null, null, null, null, null, null, null, "先导级", null, "4~11", null, null, "6~16", null],
+      [null, "额 定 供 油 压", "21", null, null, null, null, null, "主阀芯行程/mm", null, null, null, "1.4", "1.2", "2.0", "1.8", "2.9"],
+      [null, "力/MPa", "21", null, null, null, null, null, "主阀芯行程/mm", null, null, null, "1.4", "1.2", "2.0", "1.9", "4.0"],
+      [null, "供 油 压 力 范", "31.5max", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "围/MPa", "31.5max", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, "主阀芯驱动面", null, null, null, "2.85", null, null, "3.8", "7.14"],
+      [null, null, null, null, null, null, null, null, "积/cm2", null, null, null, "2.85", null, null, "7.14", "7.14"],
+      [null, "线圈电阻/kΩ", "1/10", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "HR阀", "180", null, "240", null, null],
+      [null, "颤振电流/%", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "颤振频率/Hz", null, null, null, null, null, null, null, null, null, "S阀", "80", null, "65", "180", "120"],
+      [null, "颤振频率/Hz", null, null, null, null, null, null, null, null, null, "S阀", "80", null, "65", "90", "85"],
+      ["静", "滞环/%", "<0.5", null, null, null, null, null, null, null, null, "HR阀", "220", null, "140", null, null],
+      ["态", "滞环/%", "<0.5", null, null, null, null, null, null, null, null, "HR阀", "220", null, "140", null, null],
+      ["特", "滞环/%", "<0.5", null, null, null, null, null, null, null, null, "HR阀", "220", null, "140", null, null],
+      ["性", "滞环/%", "<0.5", null, null, null, null, null, null, null, null, "HR阀", "220", null, "140", null, null],
+      ["及", "滞环/%", "<0.5", null, null, null, null, null, null, null, null, "HR阀", "220", null, "140", null, null],
+      ["参", "滞环/%", "<0.5", null, null, null, null, null, null, null, null, "HR阀", "220", null, "140", null, null],
+      ["数", "滞环/%", "<0.5", null, null, null, null, null, null, null, null, "HR阀", "220", null, "140", null, null],
+      [null, "分辨率/%", "<0.2", null, null, null, null, null, "阶跃响应(0 ~", null, null, null, "4~11", null, null, "6~12", null],
+      [null, "分辨率/%", "<0.2", null, null, null, null, null, "100%输入)/ms", null, null, null, "4~11", null, null, "6~12", null],
+      [null, "零偏/%", "可调", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "温 度 零 漂 ( 每", "<2", null, null, null, null, "其", "工作介质", null, null, null, "符合DIN51524矿物质液压油", null, null, null, null],
+      [null, "38°C)/%", "<2", null, null, null, null, "他", "工作介质", null, null, null, "符合DIN51524矿物质液压油", null, null, null, null],
+      [null, null, null, null, null, null, null, null, "环境温度/°C", null, null, null, "-20~60", null, null, null, null],
+      [null, "非线性度/%", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, "油液温度/°C", null, null, null, "-20~80", null, null, null, null],
+      [null, "不对称度/%", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "重叠量", "按要求", null, null, null, null, null, "质量/kg", null, null, null, "13", null, null, "17", null]],
+     "unaligned": [
+      {"row": 1, "cells": [["液", "压", "特", "性"], ["额定流量(± 10%)", "Q /L · min-1, Δp", "n n", "=7MPa"], ["100"], ["160"], ["250"], ["400", "630"], ["800", "1000"], ["静", "态", "特", "性", "及", "参", "数"], ["零位静", "耗流量", "/L·min-1"], [], ["总耗"], [], ["5"], ["7"], ["10"], ["10", "14"], ["14", "14"]]},
+      {"row": 6, "cells": [["电", "气", "特", "性"], ["额定电流/额定电", "压/(mA/V)"], ["0~±10/0~±10"], [], [], [], [], [], [], [], [], [], [], [], [], [], []]},
+      {"row": 7, "cells": [[], [], [], [], [], [], [], ["动", "态", "特", "性"], ["频率响应", "/Hz"], [], [], ["S阀"], ["130"], [], ["75"], ["200", "150"], ["180", "120"]]}]}}]}]
+}

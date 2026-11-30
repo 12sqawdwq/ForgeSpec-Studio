@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-33「力士乐伺服阀订货明细」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-33 \"力士乐伺服阀订货明细\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1121 页表 22-6-33，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1121, table 22-6-33, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-33",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "力士乐伺服阀订货明细",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1121
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "1.2 国外主要电液伺服阀产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1121, "text": ["博世力士乐电液伺服阀订货明细及结构原理图", "氟橡胶密封适用于符合DIN51524的液压油(HL,HLP)。"]}]
+}

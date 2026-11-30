@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-10-9「运输工具坐位及驾驶室尺寸」的原样数据（第1篇   一般设计资料 / 第10章  人机工程学有关功能参数）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-10-9 \"运输工具坐位及驾驶室尺寸\" as printed (第1篇   一般设计资料 / 第10章  人机工程学有关功能参数). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 748 页表 1-10-9，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 748, table 1-10-9, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-10-9",
+ "layer": "other",
+ "tier": "raw",
+ "title": "运输工具坐位及驾驶室尺寸",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   748
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第10章  人机工程学有关功能参数",
+  "section": "3.3 运输工具的坐位及驾驶室尺寸"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 748, "text": ["运输工具内的坐位", "轻便小汽车的驾驶室", "本尺寸以", "1—英国航空", "身高169~", "公司飞机的", "180者为基础", "坐位;", "坐位在水", "2—瑞典高速", "平面上可调", "火车的坐位;", "约± 10,在垂", "3—英国铁路", "直面上可调", "货车上的坐位", "±4", "载重汽车的驾驶室", "火车头的驾驶室", "本尺寸以身高175±5者最佳。坐位水平可调±10,垂直", "可调±5,坐位最小宽度48", "3.4 站着工作时手工操作的有关尺寸", "cm"]}]
+}

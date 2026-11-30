@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-56「2.8.1 气动肌肉作为专用夹具的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-56 \"2.8.1 气动肌肉作为专用夹具的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1449 页表 23-4-56，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1449, table 23-4-56, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-56",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.8.1 气动肌肉作为专用夹具的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1449
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.8 气动肌肉的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1449, "text": ["1—夹具法兰;2—压缩空气供给;", "3—基座;4—气动肌肉;", "5—连接柱;6—张紧柱;", "7—导向套筒;8—橡胶体(厚壁管);", "9—工件;10—复回弹簧;", "11—夹具手指;12—基座;", "应用", "13—定位销;14—夹具爪", "原理", "气动专用夹具", "对于大体积物体的夹紧经常需要特殊的解决办法,这要求夹紧行程也必须很大。气动肌肉的采用为这种夹紧提供了", "新的办法。在图a中,这些肌肉通过张紧柱使橡胶体变形,这样就产生了预期的夹紧效果。图中显示的夹具结构简单,", "具有模型化的手指效果,而且比采用气缸或液压缸的夹具要轻。抓住物被轻轻地夹住,这样能防止损坏工件表面,如油", "漆、抛光或印刷面", "在图b中,当气动肌肉张紧时,肌肉的张力转化为夹具指头的运动。气动肌肉的使用寿命至少在1000万次以上,更突", "出的优点是:比气缸能耗要低,同时不受灰尘、水和沙子的影响", "适用", "气动肌肉;单气控阀;管接头;安装附件", "组件", "2.8.2 气动肌肉在机械提升设备上的应用"]}]
+}

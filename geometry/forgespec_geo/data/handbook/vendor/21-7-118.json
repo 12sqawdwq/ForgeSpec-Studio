@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-118「2FRM型调速阀安装底板尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-118 \"2FRM型调速阀安装底板尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 529 页表 21-7-118，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 529, table 21-7-118, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-118",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2FRM型调速阀安装底板尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   529
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.12 2FRM型调速阀及Z4S型流向调整板"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 529, "text": ["安装底板尺寸", "5", "10", "16", "通径", "底", "通", "板", "径", "型", "5", "号", "D1", "1—安装面", "2—底面", "3—安装孔", "2532344247", "56", "D2", "4—对通径", "通", "5、10,在", "1214151719", "21", "T1", "径", "10", "φ20范围", "内不得有", "1720", "T2", "孔;对通", "径16,在", "φ30范围", "4×M", "4×M", "4×M", "阀", "5×50", "8×50", "10×80", "安", "内不得", "GB", "GB", "GB", "装", "70.1—", "70.1—", "70.1—", "有孔", "螺", "2000", "2000", "2000", "5—与阀连接", "钉", "的切口", "通", "轮廓", "径", "16", "转矩", "6", "35", "70", "/N·m", "质量", "0.9", "2.3", "4", "/kg"]}]
+}

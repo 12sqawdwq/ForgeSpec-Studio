@@ -1,0 +1,66 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-5-41「轴向(端部)密封(TB1-IIIA)」的原样数据（第11篇  润滑与密封 / 第5章  密封件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-5-41 \"轴向(端部)密封(TB1-IIIA)\" as printed (第11篇  润滑与密封 / 第5章  密封件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 451 页表 11-5-41，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 451, table 11-5-41, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-5-41",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "轴向(端部)密封(TB1-IIIA)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   451
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第5章  密封件",
+  "section": "13.3 直角滑环式组合密封尺寸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 451, "tables": [
+   {"header_rows": 2, "rows": [
+     [[], [], [], [], [], [], [], [], ["往复轴用密封(TB1-IA)"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["d(f8)"], [], ["D(H9)"], [], [], ["b+0.2", "0"], [], ["b", "1"], ["δ ≥", "1"], [], [], ["d", "2"], ["r", "1"], [], ["r", "2"], [], ["S"], [], [], ["Z"], [], ["Z", "1"]],
+     [["8~17"], [], ["d+5"], [], [], ["4.2"], [], ["3.8"], ["2"], [], ["2.65"], [], ["0.2~0.4"], [], [], [], ["0.3"], [], [], ["2"], [], ["1.5"]],
+     [["18~39", "40~108"], [], ["d+6.6", "d+9.6"], [], [], ["5.2", "7.8"], [], ["1.7", "7.0"], ["3", "4"], [], ["3.55", "5.30"], [], ["0.4~0.8"], ["0.1~0.3"], [], [], ["0.3", "0.4"], [], [], ["3", "5"], [], ["2.0"]],
+     [["109~900"], [], ["d+12.5"], [], [], ["9.8"], [], ["8.8"], ["5"], [], ["7.00"], [], ["0.8~1.2"], [], [], [], ["0.4"], [], [], ["7"], [], ["3.0"]],
+     [[], [], [], [], [], [], [], [], ["往复孔用密封(TB1-IIA)"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["D(H9)"], [], ["d(f8)"], [], [], ["b+0.2", "0"], [], [], ["b", "1"], [], ["d", "2"], [], ["r", "1"], [], ["r", "2"], [], [], ["S"], [], [], [], ["Z"]],
+     [["13~23"], [], ["D-5.3"], [], [], ["4.2"], [], [], ["3.8"], [], ["2.65"], [], [], [], [], [], [], [], [], [], [], ["2"]],
+     [["24~49", "50~121"], [], ["D-6.8", "D-10.0"], [], [], ["5.2", "7.6"], [], [], ["4.7", "7.0"], [], ["3.55", "5.30"], [], ["0.4~0.6"], [], ["0.1~0.3"], [], [], ["0.3~0.4"], [], [], [], ["3", "5"]],
+     [["122~900"], [], ["D-13.0"], [], [], ["9.6"], [], [], ["8.8"], [], ["7.00"], [], [], [], [], [], [], ["0.4~0.6"], [], [], [], ["7"]],
+     [[], [], [], [], [], [], [], [], ["轴向(端部)密封(TB1-IIIA)"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["D(H11)"], [], [], [], [], ["d", "2"], [], [], ["b+0.25", "0"], [], [], [], ["h+0.1", "0"], [], [], ["r", "1"], [], [], [], [], ["r", "2"], []],
+     [["15~26"], [], [], [], [], ["2.65"], [], [], ["4.5"], [], [], [], ["2.4"], [], ["0.2~0.4"], [], [], [], [], [], [], []],
+     [["27~50", "51~128"], [], [], [], [], ["3.55", "5.30"], [], [], ["5.6", "7.9"], [], [], [], ["3.2", "4.8"], [], ["0.4~0.8"], [], [], [], [], [], ["0.1~0.3"], []],
+     [["129~690"], [], [], [], [], ["7.00"], [], [], ["10.5"], [], [], [], ["6.3"], [], ["0.8~1.2"], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["d(f8)", "", "D(H9)", "", "", "b+0.2 0", "", "b 1", "往复轴用密封(TB1-IA) / δ ≥ 1", "往复轴用密封(TB1-IA)", "往复轴用密封(TB1-IA)", "往复轴用密封(TB1-IA) / d 2", "往复轴用密封(TB1-IA) / r 1", "往复轴用密封(TB1-IA)", "往复轴用密封(TB1-IA) / r 2", "往复轴用密封(TB1-IA)", "往复轴用密封(TB1-IA) / S", "往复轴用密封(TB1-IA)", "往复轴用密封(TB1-IA)", "往复轴用密封(TB1-IA) / Z", "往复轴用密封(TB1-IA)", "往复轴用密封(TB1-IA) / Z 1"],
+     "rows": [
+      ["8~17", null, "d+5", null, null, "4.2", null, "3.8", "2", null, "2.65", null, "0.2~0.4", null, null, null, "0.3", null, null, "2", null, "1.5"],
+      ["18~39", null, "d+6.6", null, null, "5.2", null, "1.7", "3", null, "3.55", null, "0.4~0.8", "0.1~0.3", null, null, "0.3", null, null, "3", null, "2.0"],
+      ["40~108", null, "d+9.6", null, null, "7.8", null, "7.0", "4", null, "5.30", null, "0.4~0.8", "0.1~0.3", null, null, "0.4", null, null, "5", null, "2.0"],
+      ["109~900", null, "d+12.5", null, null, "9.8", null, "8.8", "5", null, "7.00", null, "0.8~1.2", null, null, null, "0.4", null, null, "7", null, "3.0"],
+      [null, null, null, null, null, null, null, null, "往复孔用密封(TB1-IIA)", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D(H9)", null, "d(f8)", null, null, "b+0.2", null, null, "b", null, "d", null, "r", null, "r", null, null, "S", null, null, null, "Z"],
+      ["D(H9)", null, "d(f8)", null, null, "0", null, null, "1", null, "2", null, "1", null, "2", null, null, "S", null, null, null, "Z"],
+      ["13~23", null, "D-5.3", null, null, "4.2", null, null, "3.8", null, "2.65", null, null, null, null, null, null, null, null, null, null, "2"],
+      ["24~49", null, "D-6.8", null, null, "5.2", null, null, "4.7", null, "3.55", null, "0.4~0.6", null, "0.1~0.3", null, null, "0.3~0.4", null, null, null, "3"],
+      ["50~121", null, "D-10.0", null, null, "7.6", null, null, "7.0", null, "5.30", null, "0.4~0.6", null, "0.1~0.3", null, null, "0.3~0.4", null, null, null, "5"],
+      ["122~900", null, "D-13.0", null, null, "9.6", null, null, "8.8", null, "7.00", null, null, null, null, null, null, "0.4~0.6", null, null, null, "7"],
+      [null, null, null, null, null, null, null, null, "轴向(端部)密封(TB1-IIIA)", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D(H11)", null, null, null, null, "d", null, null, "b+0.25", null, null, null, "h+0.1", null, null, "r", null, null, null, null, "r", null],
+      ["D(H11)", null, null, null, null, "2", null, null, "0", null, null, null, "0", null, null, "1", null, null, null, null, "2", null],
+      ["15~26", null, null, null, null, "2.65", null, null, "4.5", null, null, null, "2.4", null, "0.2~0.4", null, null, null, null, null, null, null],
+      ["27~50", null, null, null, null, "3.55", null, null, "5.6", null, null, null, "3.2", null, "0.4~0.8", null, null, null, null, null, "0.1~0.3", null],
+      ["51~128", null, null, null, null, "5.30", null, null, "7.9", null, null, null, "4.8", null, "0.4~0.8", null, null, null, null, null, "0.1~0.3", null],
+      ["129~690", null, null, null, null, "7.00", null, null, "10.5", null, null, null, "6.3", null, "0.8~1.2", null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

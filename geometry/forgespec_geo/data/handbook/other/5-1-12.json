@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-1-12「传动装置经济评价」的原样数据（第5篇  机械产品结构设计 / 第1章  机械结构设计概念）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-1-12 \"传动装置经济评价\" as printed (第5篇  机械产品结构设计 / 第1章  机械结构设计概念). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1932 页表 5-1-12，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1932, table 5-1-12, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-1-12",
+ "layer": "other",
+ "tier": "raw",
+ "title": "传动装置经济评价",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1932
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第1章  机械结构设计概念",
+  "section": "4.2 机械产品的技术经济评价"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1932, "tables": [
+   {"header_rows": 1, "rows": [
+     [["方案1"], ["方案3"]],
+     [["允许制造费用[H] 120"], ["120"]],
+     [["理想制造费用H =0.7H 84", "i"], ["84"]],
+     [["实际制造费用H 170"], ["112"]],
+     [["经济评价值y=H i =0.7[H] 0.404", "H H"], ["0.75"]]],
+    "normalized": {"columns": ["方案1", "方案3"],
+     "rows": [
+      ["允许制造费用[H] 120", "120"],
+      ["理想制造费用H =0.7H 84", "84"],
+      ["i", "84"],
+      ["实际制造费用H 170", "112"],
+      ["经济评价值y=H i =0.7[H] 0.404", "0.75"],
+      ["H H", "0.75"]],
+     "unaligned": [
+      ]}}]}]
+}

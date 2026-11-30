@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-6-103「多级液压缸柱塞直径」的原样数据（第21篇  液压传动 / 第6章  液压缸）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-6-103 \"多级液压缸柱塞直径\" as printed (第21篇  液压传动 / 第6章  液压缸). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 400 页表 21-6-103，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 400, table 21-6-103, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-6-103",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "多级液压缸柱塞直径",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   400
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第6章  液压缸",
+  "section": "7.6 多级液压缸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 400, "tables": [
+   {"header_rows": 0, "rows": [
+     [["柱塞直径φ/mm"], ["28"], ["45"], ["60"], ["75"], ["95"], ["120"], ["150"]],
+     [["1MPa压力时推力/kN"], ["0.615"], ["1.59"], ["2.827"], ["4.418"], ["7.088"], ["11.31"], ["17.67"]],
+     [["16MPa压力时推力/kN"], ["9.85"], ["25.45"], ["45.24"], ["70.69"], ["113.4"], ["181"], ["282.7"]],
+     [["21MPa压力时推力/kN"], ["12.93"], ["33.4"], ["59.38"], ["92.78"], ["148.8"], ["237.5"], ["371.1"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", ""],
+     "rows": [
+      ["柱塞直径φ/mm", "28", "45", "60", "75", "95", "120", "150"],
+      ["1MPa压力时推力/kN", "0.615", "1.59", "2.827", "4.418", "7.088", "11.31", "17.67"],
+      ["16MPa压力时推力/kN", "9.85", "25.45", "45.24", "70.69", "113.4", "181", "282.7"],
+      ["21MPa压力时推力/kN", "12.93", "33.4", "59.38", "92.78", "148.8", "237.5", "371.1"]],
+     "unaligned": [
+      ]}}]}]
+}

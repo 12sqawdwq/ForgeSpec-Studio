@@ -1,0 +1,58 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-93「2.1.22 ERB型比例溢流减压阀」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-93 \"2.1.22 ERB型比例溢流减压阀\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1183 页表 22-6-93，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1183, table 22-6-93, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-93",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.1.22 ERB型比例溢流减压阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1183
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.1 国内比例阀主要产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1183, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["ERBG-06-※-50"], ["ERBG-10-※-50"]],
+     [["最高工作压力/MPa"], ["25"], ["25"]],
+     [["最大流量/L·min-1"], ["100"], ["250"]],
+     [["最大溢流流量/L·min-1"], ["35"], ["15"]],
+     [["二次压力调整范围/MPa"], ["B:0.8~7 C:1.2~14 H:1.5~21"], []],
+     [[], ["ERBG-06-B:800"], ["ERBG-10-B:800"]],
+     [["额定电流/mA"], ["ERBG-06-C:800"], ["ERBG-10-C:800"]],
+     [[], ["ERBG-06-H:950"], ["ERBG-10-H:950"]],
+     [["线圈电阻/Ω"], ["10"], ["10"]],
+     [["重复精度/%"], ["1"], ["1"]],
+     [["滞环/%"], ["<3"], ["<3"]],
+     [["质量/kg"], ["12"], ["13.5"]],
+     [["生产厂"], ["榆次油研液压公司"], []]],
+    "normalized": {"columns": ["型 号", "ERBG-06-※-50", "ERBG-10-※-50"],
+     "rows": [
+      ["最高工作压力/MPa", "25", "25"],
+      ["最大流量/L·min-1", "100", "250"],
+      ["最大溢流流量/L·min-1", "35", "15"],
+      ["二次压力调整范围/MPa", "B:0.8~7 C:1.2~14 H:1.5~21", null],
+      [null, "ERBG-06-B:800", "ERBG-10-B:800"],
+      ["额定电流/mA", "ERBG-06-C:800", "ERBG-10-C:800"],
+      [null, "ERBG-06-H:950", "ERBG-10-H:950"],
+      ["线圈电阻/Ω", "10", "10"],
+      ["重复精度/%", "1", "1"],
+      ["滞环/%", "<3", "<3"],
+      ["质量/kg", "12", "13.5"],
+      ["生产厂", "榆次油研液压公司", null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,71 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-114「2FRM型调速阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-114 \"2FRM型调速阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 527 页表 21-7-114，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 527, table 21-7-114, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-114",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2FRM型调速阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   527
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.12 2FRM型调速阀及Z4S型流向调整板"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 527, "tables": [
+   {"header_rows": 1, "rows": [
+     [["调", "速", "阀"], ["项 目"], [], [], [], [], ["通 径"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], ["5"], [], [], [], [], [], [], ["10"], [], [], [], ["16"], [], []],
+     [[], ["最大流量/L·min-1", "压差(B A回流)/MPa"], [], [], [], [], ["0.2", "0.05"], ["0.6", "0.05"], ["1.2", "0.06"], ["3.0", "0.09"], ["6.0", "0.18"], ["10.0", "0.36"], ["15.0", "0.67"], ["10", "0.2"], ["16", "0.25"], ["25", "0.35"], ["50", "0.6"], ["60", "0.28"], ["100", "0.43"], ["160", "0.73"]],
+     [[], ["流量稳定范围", "(Q )/%", "最大"], ["温度影响(-20~70°C)"], [], [], [], ["±5"], ["±3"], ["±2"], [], [], [], [], ["±2"], [], [], [], [], [], []],
+     [[], [], ["压力影响"], ["5 Δp至21MPa", "通径", "10、16 Δp至31.5MPa"], [], [], ["±2"], [], [], [], [], ["±4"], [], ["±2"], [], [], [], [], [], []],
+     [[], ["工作压力(A口)/MPa"], [], [], [], [], ["21"], [], [], [], [], [], [], ["31.5"], [], [], [], [], [], []],
+     [[], ["最低压力损失/MPa"], [], [], [], [], ["0.3~0.5"], [], [], [], [], ["0.6~0.8"], [], ["0.3~1.2"], [], [], [], ["0.5~1.2"], [], []],
+     [[], ["过滤精度/μm"], [], [], [], [], ["25(Q<5L/min) 10(Q<0.5L/min)"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["质量/kg"], [], [], [], [], ["1.6"], [], [], [], [], [], [], ["5.6"], [], [], [], ["11.3"], [], []],
+     [["流", "向", "调", "整", "板"], ["流量/L·min-1"], [], [], [], [], ["15"], [], [], [], [], [], [], ["50"], [], [], [], ["160"], [], []],
+     [[], ["工作压力/MPa"], [], [], [], [], ["21"], [], [], [], [], [], [], ["31.5"], [], [], [], [], [], []],
+     [[], ["开启压力/MPa"], [], [], [], [], ["0.1"], [], [], [], [], [], [], ["0.15"], [], [], [], [], [], []],
+     [[], ["质量/kg"], [], [], [], [], ["0.6"], [], [], [], [], [], [], ["3.2"], [], [], [], ["9.3"], [], []],
+     [["介质"], [], [], [], [], [], ["矿物质液压油、磷酸酯液压油"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["介质温度/°C"], [], [], [], ["-20~70"], [], ["介质黏度/m2·s-1"], [], [], [], [], [], [], ["(2.8~380)×10-6"], [], [], [], [], [], []]],
+    "normalized": {"columns": ["调 速 阀", "项 目", "", "", "", "", "通 径", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      [null, null, null, null, null, null, "5", null, null, null, null, null, null, "10", null, null, null, "16", null, null],
+      [null, "最大流量/L·min-1", null, null, null, null, "0.2", "0.6", "1.2", "3.0", "6.0", "10.0", "15.0", "10", "16", "25", "50", "60", "100", "160"],
+      [null, "压差(B A回流)/MPa", null, null, null, null, "0.05", "0.05", "0.06", "0.09", "0.18", "0.36", "0.67", "0.2", "0.25", "0.35", "0.6", "0.28", "0.43", "0.73"],
+      [null, "流量稳定范围", "温度影响(-20~70°C)", null, null, null, "±5", "±3", "±2", null, null, null, null, "±2", null, null, null, null, null, null],
+      [null, "(Q )/%", "温度影响(-20~70°C)", null, null, null, "±5", "±3", "±2", null, null, null, null, "±2", null, null, null, null, null, null],
+      [null, "最大", "温度影响(-20~70°C)", null, null, null, "±5", "±3", "±2", null, null, null, null, "±2", null, null, null, null, null, null],
+      [null, null, "压力影响", "5 Δp至21MPa", null, null, "±2", null, null, null, null, "±4", null, "±2", null, null, null, null, null, null],
+      [null, null, "压力影响", "通径", null, null, "±2", null, null, null, null, "±4", null, "±2", null, null, null, null, null, null],
+      [null, null, "压力影响", "10、16 Δp至31.5MPa", null, null, "±2", null, null, null, null, "±4", null, "±2", null, null, null, null, null, null],
+      [null, "工作压力(A口)/MPa", null, null, null, null, "21", null, null, null, null, null, null, "31.5", null, null, null, null, null, null],
+      [null, "最低压力损失/MPa", null, null, null, null, "0.3~0.5", null, null, null, null, "0.6~0.8", null, "0.3~1.2", null, null, null, "0.5~1.2", null, null],
+      [null, "过滤精度/μm", null, null, null, null, "25(Q<5L/min) 10(Q<0.5L/min)", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "质量/kg", null, null, null, null, "1.6", null, null, null, null, null, null, "5.6", null, null, null, "11.3", null, null],
+      ["流", "流量/L·min-1", null, null, null, null, "15", null, null, null, null, null, null, "50", null, null, null, "160", null, null],
+      ["向", "流量/L·min-1", null, null, null, null, "15", null, null, null, null, null, null, "50", null, null, null, "160", null, null],
+      ["调", "流量/L·min-1", null, null, null, null, "15", null, null, null, null, null, null, "50", null, null, null, "160", null, null],
+      ["整", "流量/L·min-1", null, null, null, null, "15", null, null, null, null, null, null, "50", null, null, null, "160", null, null],
+      ["板", "流量/L·min-1", null, null, null, null, "15", null, null, null, null, null, null, "50", null, null, null, "160", null, null],
+      [null, "工作压力/MPa", null, null, null, null, "21", null, null, null, null, null, null, "31.5", null, null, null, null, null, null],
+      [null, "开启压力/MPa", null, null, null, null, "0.1", null, null, null, null, null, null, "0.15", null, null, null, null, null, null],
+      [null, "质量/kg", null, null, null, null, "0.6", null, null, null, null, null, null, "3.2", null, null, null, "9.3", null, null],
+      ["介质", null, null, null, null, null, "矿物质液压油、磷酸酯液压油", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["介质温度/°C", null, null, null, "-20~70", null, "介质黏度/m2·s-1", null, null, null, null, null, null, "(2.8~380)×10-6", null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

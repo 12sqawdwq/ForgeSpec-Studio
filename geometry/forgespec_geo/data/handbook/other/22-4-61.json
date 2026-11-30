@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-61「8.2.2 运行及设置」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-61 \"8.2.2 运行及设置\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 995–1000 页表 22-4-61，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 995–1000, table 22-4-61, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-61",
+ "layer": "other",
+ "tier": "raw",
+ "title": "8.2.2 运行及设置",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   995,
+   996,
+   997,
+   998,
+   999,
+   1000
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": "8.2 液压控制系统位置自动控制(APC)仿真实例"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 995, "text": ["内  容", "说  明", "项目", "从Simulink元件库浏览", "窗口的“ Sources” 子元件库", "中点击“ SineWave” 成员", "块,并拖到模型窗口", "把“ Commonly", "Used", "检测:", "Blocks”", "子元件库中", "加入信", "“Scope”成员块拖到模型窗", "号类型", "口,并连接。构成一个正弦", "和输出", "波输入,示波器显示输出的", "显示", "仿真图", "类别", "MATLAB提供的输入波", "形还有Pulse", "Generator,", "Step,...", "双击“ SineWave” 成员", "块,可编辑相关参数", "用复制“Scope”成员块的", "方法,在信号“ SineWave”", "成员块后设置一“ Scope1”", "观测点。“ Scope1” 将显示", "输入波形", "设置观", "用编辑成员块的方法为", "测点", "K1,Ku,Kh,Kf赋值或者在", "MATLAB命令窗口直接输", "入K1=90,Ku=15,Kh=", "0.88,和Kf=156.25等设", "定值", "双击“ Scope1”,“ Scope”", "将弹出Scope1和Scope两", "个对话框,单击模型窗口工", "具栏“", "” 图标开始进行", "直接查", "仿真,其过程和结果在", "看仿真", "Scope1和Scope窗口分别", "过程", "显示。单击Scope窗口中", "“", "” 图标,按输出图形", "自动调整显示比例。该结", "果可以打印输出"]},
+  {"page": 996, "text": ["内  容", "说  明", "项目", "选择菜单“ Tools\\Control", "Design\\LinearAnalysis...”", "Control", "and", "将", "弹", "出", "EstimationToolsManager窗", "用线性", "口,点击该窗口下方的Lin-", "定常系", "earizeModel按钮。若已建", "统LTI", "的模型中含有未给定值的", "Viewer", "参数,将弹出一Simulink", "仿真", "ControlDesign提示对话框,", "告诉哪些参数未定义,关闭", "这两个窗口,返回到APC", "模型窗口", "去除APC模型窗口中", "“ SineWave”、“ Scope1”、", "“ Scope”", "成员块,", "从", "加入输", "Simulink\\Commonly", "Used", "入输", "Blocks库中分别把输入和", "出点", "输出成员块In1和Out1拖", "入模型窗口,并连接如左", "图示", "用编辑成员块的方法修", "改K1,Ku,Kh,Kf等参数", "选择菜单Tools\\Control", "Design\\LinearAnalysis...,", "弹出Contro1andEstimation", "ToolsManager窗口,点击该", "运行", "窗口下方的LinearizeModel", "按钮,运行后的结果,显示", "在线性定常系统可视化仿", "真环境的LTIViewer:Lin-", "earizationQuickPlot窗口中"]},
+  {"page": 997, "text": ["内  容", "说  明", "项目", "不关闭LTIViewer:Lin-", "earizationQuickPlot窗口,", "激活APC模型窗口。双击", "要改变参数的成员块,修改", "参数后,返回Contro1and", "EstimationToolsManager窗", "口,点击该窗口下方的Lin-", "改变传", "earizeModel按钮,点击LTI", "递函数", "Viewer:LinearizationQuick", "的参数", "Plot窗口,结果便以不同颜", "色绘出响应曲线。如果在", "修改参数前关闭了LTI", "Viewer:LinearizationQuick", "Plot窗口。这时仅能绘出", "修改参数后的曲线", "LTIViewer:Linearization", "QuickPlot窗口能方便直", "观、准确地根据不同的要求", "绘制相应的曲线,即阶跃响", "应曲线(缺省曲线类型)、", "变换响", "脉冲响应曲线、Bode图(开", "应曲线", "环、闭环)、Nyquist图和", "类别", "Nichols图等。在绘图区单", "击鼠标右键,将弹出一快捷", "菜单,选择其中的“ Plot", "Type\\Bode”,进行曲线类型", "变换", "在LTIViewer:Linearization", "QuickPlot窗口的绘图区", "域,单击右键,将弹出一快", "捷菜单。选择快捷菜单中", "的“Characteristics” 的子项,", "将对已绘出的曲线标记特", "征值:如过渡过程时间", "获取性", "(RiseTime)、进入稳态时", "能指标", "间(SettlingTime)、峰值点", "(Peak)、增益裕量(Gain", "Margin)、相角裕量(Phase", "Margin)等,鼠标点击并按", "住标记点,将显示该点特", "征值"]},
+  {"page": 998, "text": ["内  容", "说  明", "项目", "在LTIViewer:Linearization", "QuickPlot窗口绘图区内单", "击右键,选择弹出快捷菜单", "设置坐", "的Properties... 项,单击弹", "标有关", "出窗口的各标签,可修改坐", "参数值", "标轴范围、名称,以及设置", "稳差百分数、上升时间和坐", "标单位等", "例如,从该窗口的Limits", "标签,修改X-limits时间,", "改变横", "其值由0~0.08s更改为", "坐标值", "0~0.10s", "在LTIViewer:Linearization", "QuickPlot窗口中,选择菜", "单“File\\Print...”。LTIVie-", "wer:LinearizationQuickPlot", "曲线图", "窗口中曲线图形立刻从打", "形输出", "印机输出", "选择菜单“ File\\Printto", "阶跃", "Figure...”,曲线图形输出", "响应", "到Figure窗口中,在该窗口", "可以对曲线图形进行注释、", "打印设置或存为通用图片", "Figure窗口", "格式文档"]},
+  {"page": 999, "text": ["内  容", "说  明", "项目", "选取LTIViewer:Linear-", "izationQuickPlot窗口菜单", "修改标", "Edit\\LineStyles...,弹出", "记点", "LineStyles对话框,可设置", "式样", "曲线的线型、标记点形状", "绘图区单击鼠标右键,选", "择“ PlotType\\Bode”,变换", "曲线响应类型为波德图", "选取LTIViewer:Linear-", "izationQuickPlot窗口绘图", "曲线图", "区,单击鼠标右键,单击弹", "形输出", "出的快捷菜单的Properties...", "频率", "项,点击弹出窗口的Limits", "响应", "标签,可修改图形显示的横", "纵坐标值", "单击Units标签,可修改", "坐标单位,如左图示,坐标", "单位从弧度/秒改为赫兹", "对包含着二阶因子的传", "递函数,其建模的方法与", "对单个", "APC系统略有不同,因", "高分子", "MATLAB的TransferFcn不", "阶次的", "能处理分子阶次高于分母", "处理", "的多项式,要先对上述的函", "数进行组合"]},
+  {"page": 1000, "text": ["内  容", "说  明", "项目", "整理", "后的", "MATLAB", "模型", "利用Simulink6.5提供的", "PhysicalNetworks\\Simhy-", "draulic子元件库,建立如左", "图示的液压原理图,建模过", "程同上,各成员块参数修改", "机、电、", "方法如前。该系统中,包含", "液综合", "了控制过程的各物理量,如", "仿真", "工作介质类型、泵的流量、", "分析", "阀的开口量,负载的质量、", "阻尼和惯性及恒定负荷的", "作用等,并对输入控制信号", "和输出力及位移设置监控", "和比较", "仿真过程中显示的输入", "信号和输出响应曲线,跟随", "运行", "误差和输出力"]}]
+}

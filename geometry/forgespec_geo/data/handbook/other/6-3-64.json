@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-64「3.4.6 渐开线花键的参数标注」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-64 \"3.4.6 渐开线花键的参数标注\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 301 页表 6-3-64，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 301, table 6-3-64, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-64",
+ "layer": "other",
+ "tier": "raw",
+ "title": "3.4.6 渐开线花键的参数标注",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   301
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.4 圆柱直齿渐开线花键"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 301, "tables": [
+   {"header_rows": 2, "rows": [
+     [["项 目"], ["代号"], ["数 值"], ["项 目"], ["代号"], ["数 值"]],
+     [["齿数", "模数", "压力角", "公差等级和配合类别", "大径", "渐开线终止圆直径最小值"], ["z", "m", "α", "D", "5H", "D", "ei", "D", "Fimin"], ["24", "2.5", "30°", "5HGB/T3478.1—1995", "φ63.75+0.30", "0", "φ63"], ["小径", "齿根圆弧最小曲率半径", "作用齿槽宽最小值", "实际齿槽宽最大值", "量棒直径", "棒间距最大值"], ["D", "ii", "R", "imin", "E", "Vmin", "E", "max", "D", "Ri", "M", "Rimax"], ["φ57.74+0.30", "0", "R0.5", "3.927", "4.002", "4.75", "52.467"]]],
+    "normalized": {"columns": ["", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["项 目"], ["代号"], ["数 值"], ["项 目"], ["代号"], ["数 值"]]},
+      {"row": 1, "cells": [["齿数", "模数", "压力角", "公差等级和配合类别", "大径", "渐开线终止圆直径最小值"], ["z", "m", "α", "D", "5H", "D", "ei", "D", "Fimin"], ["24", "2.5", "30°", "5HGB/T3478.1—1995", "φ63.75+0.30", "0", "φ63"], ["小径", "齿根圆弧最小曲率半径", "作用齿槽宽最小值", "实际齿槽宽最大值", "量棒直径", "棒间距最大值"], ["D", "ii", "R", "imin", "E", "Vmin", "E", "max", "D", "Ri", "M", "Rimax"], ["φ57.74+0.30", "0", "R0.5", "3.927", "4.002", "4.75", "52.467"]]}]}}]}]
+}

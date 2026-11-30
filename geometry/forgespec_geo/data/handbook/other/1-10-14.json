@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-10-14「人的体力与握压力」的原样数据（第1篇   一般设计资料 / 第10章  人机工程学有关功能参数）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-10-14 \"人的体力与握压力\" as printed (第1篇   一般设计资料 / 第10章  人机工程学有关功能参数). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 751 页表 1-10-14，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 751, table 1-10-14, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-10-14",
+ "layer": "other",
+ "tier": "raw",
+ "title": "人的体力与握压力",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   751
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第10章  人机工程学有关功能参数",
+  "section": "4.1 操作种类和人力关系"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 751, "text": ["人的体力", "操纵把手在操作者前高", "手的握压力(N):", "前臂弯曲时静力(N)的大", "70~90cm的地方,手在各个方", "男性手掌的平均握压力", "男性,", "女性", "概值", "向上的最大力(N)", "为400(最大为500);女性", "女性体力比男性低30%~40%", "为300;手指捏压力为100", "注:设计时需根据各地区具体情况进行修正。"]}]
+}

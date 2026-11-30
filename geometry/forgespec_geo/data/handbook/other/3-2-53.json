@@ -1,0 +1,57 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-2-53「轴承合金牌号近似对照」的原样数据（第3篇  常用机械工程材料 / 第2章  有色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-2-53 \"轴承合金牌号近似对照\" as printed (第3篇  常用机械工程材料 / 第2章  有色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1506 页表 3-2-53，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1506, table 3-2-53, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-2-53",
+ "layer": "other",
+ "tier": "raw",
+ "title": "轴承合金牌号近似对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1506
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第2章  有色金属材料",
+  "section": "各国有色金属材料牌号近似对照"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1506, "tables": [
+   {"header_rows": 12, "rows": [
+     [["类别"], ["中 国"], ["俄罗斯"], ["美国"], ["英国"], ["德国"], ["日本"]],
+     [[], ["GB"], ["ГОСТ"], ["ASTM"], ["BS"], ["DIN"], ["JIS"]],
+     [["锡", "基", "轴", "承", "合", "金"], ["ZChSnSb12-4-10(ZChSn1)"], [], ["锡系No3"], [], [], ["WJ4"]],
+     [[], ["ZChSnSb11-6(ZChSn2)"], ["Б83"], [], ["BS3332/3"], [], ["WJ3"]],
+     [[], ["ZChSnSb8-4(ZChSn3)"], ["Б89"], ["锡系No2,锡系No11"], ["BS3332/1"], ["LgSn89"], ["WJ2"]],
+     [[], ["ZChSnSb4-4(ZChSn4)"], ["Б91"], ["锡系No1"], ["1号"], [], ["WJ1"]],
+     [[], ["ZChSnSb12-3-10"], [], [], ["BS3332/4"], [], []],
+     [["铅", "锑", "轴", "承", "合", "金"], ["ZChPbSb16-16-2(ZChPb1)"], ["Б16"], [], [], [], []],
+     [[], ["ZChPbSb15-5-3(ZChPb2)"], ["Б6"], [], [], [], []],
+     [[], ["ZChPbSb15-10(ZChPb3)"], ["Б7"], ["铅系No7,铅系No15"], ["7号3332/7"], ["WM10LgPbSn10"], ["WJ7"]],
+     [[], ["ZChPbSb15-5(ZChPb4)"], ["Б5"], [], ["6号3332/7"], ["WM5"], []],
+     [[], ["ZChPbSb10-6(ZChPb5)"], [], ["铅系No13"], ["13号"], [], ["W19"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["类别"], ["中 国"], ["俄罗斯"], ["美国"], ["英国"], ["德国"], ["日本"]]},
+      {"row": 1, "cells": [[], ["GB"], ["ГОСТ"], ["ASTM"], ["BS"], ["DIN"], ["JIS"]]},
+      {"row": 2, "cells": [["锡", "基", "轴", "承", "合", "金"], ["ZChSnSb12-4-10(ZChSn1)"], [], ["锡系No3"], [], [], ["WJ4"]]},
+      {"row": 3, "cells": [[], ["ZChSnSb11-6(ZChSn2)"], ["Б83"], [], ["BS3332/3"], [], ["WJ3"]]},
+      {"row": 4, "cells": [[], ["ZChSnSb8-4(ZChSn3)"], ["Б89"], ["锡系No2,锡系No11"], ["BS3332/1"], ["LgSn89"], ["WJ2"]]},
+      {"row": 5, "cells": [[], ["ZChSnSb4-4(ZChSn4)"], ["Б91"], ["锡系No1"], ["1号"], [], ["WJ1"]]},
+      {"row": 6, "cells": [[], ["ZChSnSb12-3-10"], [], [], ["BS3332/4"], [], []]},
+      {"row": 7, "cells": [["铅", "锑", "轴", "承", "合", "金"], ["ZChPbSb16-16-2(ZChPb1)"], ["Б16"], [], [], [], []]},
+      {"row": 8, "cells": [[], ["ZChPbSb15-5-3(ZChPb2)"], ["Б6"], [], [], [], []]},
+      {"row": 9, "cells": [[], ["ZChPbSb15-10(ZChPb3)"], ["Б7"], ["铅系No7,铅系No15"], ["7号3332/7"], ["WM10LgPbSn10"], ["WJ7"]]},
+      {"row": 10, "cells": [[], ["ZChPbSb15-5(ZChPb4)"], ["Б5"], [], ["6号3332/7"], ["WM5"], []]},
+      {"row": 11, "cells": [[], ["ZChPbSb10-6(ZChPb5)"], [], ["铅系No13"], ["13号"], [], ["W19"]]}]}}]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-73「CP型液控单向阀安装面」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-73 \"CP型液控单向阀安装面\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 489 页表 21-7-73，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 489, table 21-7-73, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-73",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "CP型液控单向阀安装面",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   489
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "2.23 CP型液控单向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 489, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["A"], ["B"], ["C"], ["D"], ["E"], ["F"], ["G"], ["H"], ["安装面符合下列ISO标准"]],
+     [["CP※G-03", "CP※G-06"], ["90", "102"], ["66.7", "79.4"], ["11.7", "11.3"], ["150.5", "171.5"], ["42.9", "60.3"], ["66", "67.5"], ["62", "74"], ["30", "35"], ["ISO5781-AG-06-2-A", "ISO5781-AH-08-2-A"]]],
+    "normalized": {"columns": ["型 号", "A", "B", "C", "D", "E", "F", "G", "H", "安装面符合下列ISO标准"],
+     "rows": [
+      ["CP※G-03", "90", "66.7", "11.7", "150.5", "42.9", "66", "62", "30", "ISO5781-AG-06-2-A"],
+      ["CP※G-06", "102", "79.4", "11.3", "171.5", "60.3", "67.5", "74", "35", "ISO5781-AH-08-2-A"]],
+     "unaligned": [
+      ]}}]}]
+}

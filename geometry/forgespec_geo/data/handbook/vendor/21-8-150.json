@@ -1,0 +1,69 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-150「SU烧结式过滤器」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-150 \"SU烧结式过滤器\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 748 页表 21-8-150，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 748, table 21-8-150, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-150",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "SU烧结式过滤器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   748
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "4.5 过滤器产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 748, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号 (a)"], [], [], [], [], [], ["流量", "/L·min-1"], [], [], [], ["工作", "压力", "/MPa"], ["过滤精度", "/μm"], [], [], [], ["管径"], [], ["外形尺寸/mm"], [], [], [], [], [], [], [], [], []],
+     [["1"], ["2"], [], ["3"], [], [], ["1"], ["2"], ["3"], [], [], ["1"], ["2"], ["3"], [], [], [], ["A"], ["B"], [], ["C"], ["D"], ["E"], [], ["F"], [], ["H"]],
+     [["4"], ["5"], [], ["6"], [], [], ["4"], ["5"], ["6"], [], [], ["4"], ["5"], ["6"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["SU -B10×36", "1"], ["SU -B10×24", "1"], [], ["SU -B10×16", "1"], [], [], ["10"], [], [], [], ["2.5"], ["36"], ["24"], ["16"], [], ["1⁄􀄡′′"], [], ["76"], ["44"], [], ["92"], ["φ64"], ["φ22"], [], ["φ54"], [], ["100"]],
+     [["SU -B10×14", "1"], ["SU -B6×10", "1"], [], ["SU -B4×8", "1"], [], [], ["10"], ["6"], ["4"], [], [], ["14"], ["10"], ["8"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["SU -F40×36", "2"], ["SU -F40×24", "2"], [], ["SU -F40×16", "2"], [], [], ["40"], [], [], [], ["20"], ["36"], ["24"], ["16"], [], ["1⁄􀄟′′"], [], ["106"], ["65"], [], ["170"], ["φ90"], ["φ34"], [], ["φ76"], [], ["180"]],
+     [["SU -F40×14", "2"], ["SU -F32×10", "2"], [], ["SU -F16×8", "2"], [], [], ["40"], ["32"], ["16"], [], [], ["14"], ["10"], ["8"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["SU -F125×36", "3"], ["SU -F125×24", "3"], [], ["SU -F125×16", "3"], [], [], ["125"], [], [], [], ["20"], ["36"], ["24"], ["16"], [], ["M33×2"], [], ["156"], ["90"], [], ["292"], ["φ124"], ["φ50"], [], ["φ114"], [], ["306"]],
+     [["SU -F125×14", "3"], ["SU -F125×10", "3"], [], [], [], [], [], [], [], [], [], ["14"], ["10"], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["SU -F80×8", "3"], ["SU -F50×6", "3"], [], [], [], [], ["80"], ["50"], [], [], ["20"], ["8"], ["6"], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["型号(b)"], ["额定流量", "/L·min-1"], ["额定压力", "/MPa"], [], ["原始压力", "损失/MPa"], ["过滤精度", "/μm"], [], [], [], ["外形尺寸/mm"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], ["L"], [], ["L", "1"], [], [], ["D"], [], ["D", "1"], [], [], ["h"], [], ["d"], [], ["d", "1"], [], ["d", "2"], []],
+     [["SU-5×100"], ["5"], ["2.5"], [], ["0.06"], ["100"], [], [], [], ["75"], [], ["54"], [], [], ["φ65"], [], ["φ55"], [], [], ["84"], [], ["Z1⁄􀄡"], [], [], [], ["φ7"], []],
+     [["SU-12×100"], ["12"], [], [], [], [], [], [], [], ["106"], [], ["84"], [], [], ["φ95"], [], ["φ74"], [], [], ["114"], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型 号 (a)", "", "", "", "", "", "流量 /L·min-1", "", "", "", "工作 压力 /MPa", "过滤精度 /μm", "", "", "", "管径", "", "外形尺寸/mm", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["1", "2", null, "3", null, null, "1", "2", "3", null, null, "1", "2", "3", null, null, null, "A", "B", null, "C", "D", "E", null, "F", null, "H"],
+      ["4", "5", null, "6", null, null, "4", "5", "6", null, null, "4", "5", "6", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["SU -B10×36", "SU -B10×24", null, "SU -B10×16", null, null, "10", null, null, null, "2.5", "36", "24", "16", null, "1⁄􀄡′′", null, "76", "44", null, "92", "φ64", "φ22", null, "φ54", null, "100"],
+      ["1", "1", null, "1", null, null, "10", null, null, null, "2.5", "36", "24", "16", null, "1⁄􀄡′′", null, "76", "44", null, "92", "φ64", "φ22", null, "φ54", null, "100"],
+      ["SU -B10×14", "SU -B6×10", null, "SU -B4×8", null, null, "10", "6", "4", null, null, "14", "10", "8", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["1", "1", null, "1", null, null, "10", "6", "4", null, null, "14", "10", "8", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["SU -F40×36", "SU -F40×24", null, "SU -F40×16", null, null, "40", null, null, null, "20", "36", "24", "16", null, "1⁄􀄟′′", null, "106", "65", null, "170", "φ90", "φ34", null, "φ76", null, "180"],
+      ["2", "2", null, "2", null, null, "40", null, null, null, "20", "36", "24", "16", null, "1⁄􀄟′′", null, "106", "65", null, "170", "φ90", "φ34", null, "φ76", null, "180"],
+      ["SU -F40×14", "SU -F32×10", null, "SU -F16×8", null, null, "40", "32", "16", null, null, "14", "10", "8", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["2", "2", null, "2", null, null, "40", "32", "16", null, null, "14", "10", "8", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["SU -F125×36", "SU -F125×24", null, "SU -F125×16", null, null, "125", null, null, null, "20", "36", "24", "16", null, "M33×2", null, "156", "90", null, "292", "φ124", "φ50", null, "φ114", null, "306"],
+      ["3", "3", null, "3", null, null, "125", null, null, null, "20", "36", "24", "16", null, "M33×2", null, "156", "90", null, "292", "φ124", "φ50", null, "φ114", null, "306"],
+      ["SU -F125×14", "SU -F125×10", null, null, null, null, null, null, null, null, null, "14", "10", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["3", "3", null, null, null, null, null, null, null, null, null, "14", "10", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["SU -F80×8", "SU -F50×6", null, null, null, null, "80", "50", null, null, "20", "8", "6", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["3", "3", null, null, null, null, "80", "50", null, null, "20", "8", "6", null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["型号(b)", "额定流量", "额定压力", null, "原始压力", "过滤精度", null, null, null, "外形尺寸/mm", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["型号(b)", "/L·min-1", "/MPa", null, "损失/MPa", "/μm", null, null, null, "外形尺寸/mm", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, "L", null, "L", null, null, "D", null, "D", null, null, "h", null, "d", null, "d", null, "d", null],
+      [null, null, null, null, null, null, null, null, null, "L", null, "1", null, null, "D", null, "1", null, null, "h", null, "d", null, "1", null, "2", null],
+      ["SU-5×100", "5", "2.5", null, "0.06", "100", null, null, null, "75", null, "54", null, null, "φ65", null, "φ55", null, null, "84", null, "Z1⁄􀄡", null, null, null, "φ7", null],
+      ["SU-12×100", "12", null, null, null, null, null, null, null, "106", null, "84", null, null, "φ95", null, "φ74", null, null, "114", null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,84 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-59「极限偏差或公差相关关系式」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-59 \"极限偏差或公差相关关系式\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1369–1370 页表 15-4-59，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1369–1370, table 15-4-59, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-59",
+ "layer": "other",
+ "tier": "raw",
+ "title": "极限偏差或公差相关关系式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1369,
+   1370
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": ")   GB/T10089—1988"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1369, "tables": [
+   {"header_rows": 1, "rows": [
+     [["代号"], ["精 度 等 级"], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["1"], ["2"], ["3"], ["4"], ["5"], ["6"], ["7"], ["8"], ["9"], ["10"], ["11"], ["12"]],
+     [["f", "a"], ["1", "IT4", "2"], ["1", "IT5", "2"], ["1", "IT6", "2"], ["1", "IT7", "2"], ["1", "IT8", "2"], [], ["1", "IT9", "2"], [], ["1", "IT10", "2"], [], ["1", "IT11", "2"], []],
+     [["f", "x"], ["0.8f", "a"], [], [], [], [], [], [], [], [], [], [], []],
+     [["j", "nmin"], ["h(0),g(IT5),f(IT6),e(IT7),d(IT8),c(IT9),b(IT10),a(IT11)"], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["代号", "精 度 等 级", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      [null, "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+      ["f", "0.8f", null, null, null, null, null, null, null, null, null, null, null],
+      ["x", "a", null, null, null, null, null, null, null, null, null, null, null],
+      ["j", "h(0),g(IT5),f(IT6),e(IT7),d(IT8),c(IT9),b(IT10),a(IT11)", null, null, null, null, null, null, null, null, null, null, null],
+      ["nmin", "h(0),g(IT5),f(IT6),e(IT7),d(IT8),c(IT9),b(IT10),a(IT11)", null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      {"row": 2, "cells": [["f", "a"], ["1", "IT4", "2"], ["1", "IT5", "2"], ["1", "IT6", "2"], ["1", "IT7", "2"], ["1", "IT8", "2"], [], ["1", "IT9", "2"], [], ["1", "IT10", "2"], [], ["1", "IT11", "2"], []]}]}}]},
+  {"page": 1370, "tables": [
+   {"header_rows": 0, "rows": [
+     [["代号"], [], ["1"], ["2"], [], [], [], ["3"], [], ["4"], [], [], ["5"], ["精 度 等 级", "6 7 8"], ["9"], [], [], ["10"], [], ["11"], [], ["12"]],
+     [["j", "nmax"], [], [], [], [], [], [], [], [], ["1", "(|E |+T +T cosγ′)cosα +2sinα F2+f2", "ss1 s1 s2 n n 4 r a"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["j", "t"], [], [], [], [], [], [], [], [], [], [], [], [], ["≈j /(cosγ′cosα )", "n n"], [], [], [], [], [], [], [], []],
+     [["E", "ss1"], [], [], [], [], [], [], [], [], [], [], [], [], ["-(j /cosα +E )", "nmin n sΔ"], [], [], [], [], [], [], [], []],
+     [["E", "sΔ"], [], [], [], [], [], [], [], [], [], [], [], [], ["f2+10f2", "a px"], [], [], [], [], [], [], [], []],
+     [["T", "s2"], [], [], [], [], [], [], [], [], [], [], [], [], ["1.3F +25", "r"], [], [], [], [], [], [], [], []],
+     [["注:"], ["γ′—"], ["蜗杆节圆柱"], ["导程角"], ["; α"], ["n"], ["—"], ["蜗杆"], ["法"], ["向齿"], ["形"], ["角"], ["; IT—"], ["标准公差, 见GB/T1800.3"], ["—199"], ["8。"], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], [], ["齿 坯 公 差"], [], [], [], [], [], [], [], [], []],
+     [["蜗杆、 蜗轮在加工、 检验、 安装时的径向、 轴向基准面应尽可能一致, 并应在相应的零件工作图上标注。"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["表"], ["15-"], ["4-60"], [], [], [], [], [], ["蜗杆、 蜗轮齿坯尺寸和形状公差"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["精 度 等 级"], [], [], ["1"], [], [], ["2"], [], [], ["3"], [], ["4"], ["5 6 7"], ["8"], ["9"], [], ["10"], [], ["11"], [], ["12"]],
+     [["孔"], [], ["尺寸公差", "形状公差"], [], ["IT4", "IT1"], [], [], ["IT4", "IT2"], [], [], [], ["IT4", "IT3"], [], ["IT5 IT6 IT7", "IT4 IT5 IT6"], [], [], ["IT8", "IT7"], [], [], ["IT8", "—"], [], []],
+     [["轴"], [], ["尺寸公差", "形状公差"], [], ["IT4", "IT1"], [], [], ["IT4", "IT2"], [], [], [], ["IT4", "IT3"], [], ["IT5 IT6", "IT4 IT5"], [], [], ["IT7", "IT6"], [], [], ["IT8", "—"], [], []],
+     [[], ["齿顶圆直径公差"], [], [], [], [], ["IT6"], [], [], [], [], [], ["IT7"], ["IT8"], [], [], ["IT9"], [], [], ["IT11"], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["代号", null, "1", "2", null, null, null, "3", null, "4", null, null, "5", "精 度 等 级", "9", null, null, "10", null, "11", null, "12"],
+      ["代号", null, "1", "2", null, null, null, "3", null, "4", null, null, "5", "6 7 8", "9", null, null, "10", null, "11", null, "12"],
+      ["j", null, null, null, null, null, null, null, null, null, null, null, null, "≈j /(cosγ′cosα )", null, null, null, null, null, null, null, null],
+      ["t", null, null, null, null, null, null, null, null, null, null, null, null, "n n", null, null, null, null, null, null, null, null],
+      ["E", null, null, null, null, null, null, null, null, null, null, null, null, "-(j /cosα +E )", null, null, null, null, null, null, null, null],
+      ["ss1", null, null, null, null, null, null, null, null, null, null, null, null, "nmin n sΔ", null, null, null, null, null, null, null, null],
+      ["E", null, null, null, null, null, null, null, null, null, null, null, null, "f2+10f2", null, null, null, null, null, null, null, null],
+      ["sΔ", null, null, null, null, null, null, null, null, null, null, null, null, "a px", null, null, null, null, null, null, null, null],
+      ["T", null, null, null, null, null, null, null, null, null, null, null, null, "1.3F +25", null, null, null, null, null, null, null, null],
+      ["s2", null, null, null, null, null, null, null, null, null, null, null, null, "r", null, null, null, null, null, null, null, null],
+      ["注:", "γ′—", "蜗杆节圆柱", "导程角", "; α", "n", "—", "蜗杆", "法", "向齿", "形", "角", "; IT—", "标准公差, 见GB/T1800.3", "—199", "8。", null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, "齿 坯 公 差", null, null, null, null, null, null, null, null, null],
+      ["蜗杆、 蜗轮在加工、 检验、 安装时的径向、 轴向基准面应尽可能一致, 并应在相应的零件工作图上标注。", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["表", "15-", "4-60", null, null, null, null, null, "蜗杆、 蜗轮齿坯尺寸和形状公差", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "精 度 等 级", null, null, "1", null, null, "2", null, null, "3", null, "4", "5 6 7", "8", "9", null, "10", null, "11", null, "12"],
+      ["孔", null, "尺寸公差", null, "IT4", null, null, "IT4", null, null, null, "IT4", null, "IT5 IT6 IT7", null, null, "IT8", null, null, "IT8", null, null],
+      ["孔", null, "形状公差", null, "IT1", null, null, "IT2", null, null, null, "IT3", null, "IT4 IT5 IT6", null, null, "IT7", null, null, "—", null, null],
+      ["轴", null, "尺寸公差", null, "IT4", null, null, "IT4", null, null, null, "IT4", null, "IT5 IT6", null, null, "IT7", null, null, "IT8", null, null],
+      ["轴", null, "形状公差", null, "IT1", null, null, "IT2", null, null, null, "IT3", null, "IT4 IT5", null, null, "IT6", null, null, "—", null, null],
+      [null, "齿顶圆直径公差", null, null, null, null, "IT6", null, null, null, null, null, "IT7", "IT8", null, null, "IT9", null, null, "IT11", null, null]],
+     "unaligned": [
+      {"row": 1, "cells": [["j", "nmax"], [], [], [], [], [], [], [], [], ["1", "(|E |+T +T cosγ′)cosα +2sinα F2+f2", "ss1 s1 s2 n n 4 r a"], [], [], [], [], [], [], [], [], [], [], [], []]}]}}]}]
+}

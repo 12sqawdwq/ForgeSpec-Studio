@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-40「2.4.7 标准气缸在圆杆供料装置上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-40 \"2.4.7 标准气缸在圆杆供料装置上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1442 页表 23-4-40，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1442, table 23-4-40, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-40",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.4.7 标准气缸在圆杆供料装置上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1442
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.4 气动产品在送料(包括储存、蓄料)等工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1442, "text": ["1—料架;2—工件;3—气缸;", "4—带推压头的活塞杆;", "5—斜槽;6—杠杆", "应用", "原理", "装配机械和加工机械中,经常需要对圆杆或管子进行供料,而且最好是用自动化实现的。图中所示为一堆料架供料装", "置,每次操作一次取一件工件。料架宽度可以调整以适应不同长度的工件。料架出口处装有一个振动器(摇杆),以防止", "工件的堵塞,否则,由于摩擦力和重力的作用,工件间会出现“桥”接现象,从而阻止进一步的前进。这种供料设备可用于", "无芯磨床的供料。堆料架也可通过铲料斗(图b)进行供料,铲子从料架中上下一次输出一个工件", "标准气缸;安装脚架;接近开关;单气控阀;单向流量阀;紧凑型气缸;旋转法兰;双耳环;安装附", "适用", "件;管接头", "组件"]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-128「7.2.2 AHQ型双线油气混合器」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-128 \"7.2.2 AHQ型双线油气混合器\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 162 页表 11-1-128，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 162, table 11-1-128, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-128",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "7.2.2 AHQ型双线油气混合器",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   162
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "7.2 油气混合器及油气分配器"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 162, "tables": [
+   {"header_rows": 4, "rows": [
+     [["组成、功能"], ["外 形 图"], ["型号"], ["AHQ(NFQ)"]],
+     [["AHQ型双线油气混", "合器由一个或多个双", "线分配器和一个混合", "块组成,油在分配器中", "定量分配后通过不间", "断压缩空气进入润", "滑点"], [], ["公称压力/MPa"], ["3"]],
+     [[], [], ["开启压力/MPa"], ["0.8~0.9"]],
+     [[], [], ["空气压力/MPa"], ["0.3~0.5"]],
+     [[], [], ["空气耗量/L·min-1"], ["20"]],
+     [[], [], ["出油口数目"], ["2,4,6,8"]]],
+    "normalized": {"columns": ["组成、功能 / AHQ型双线油气混 合器由一个或多个双 线分配器和一个混合 块组成,油在分配器中 定量分配后通过不间 断压缩空气进入润 滑点", "外 形 图 / AHQ型双线油气混 合器由一个或多个双 线分配器和一个混合 块组成,油在分配器中 定量分配后通过不间 断压缩空气进入润 滑点", "型号 / 公称压力/MPa / 开启压力/MPa / 空气压力/MPa", "AHQ(NFQ) / 3 / 0.8~0.9 / 0.3~0.5"],
+     "rows": [
+      [null, null, "空气耗量/L·min-1", "20"],
+      [null, null, "出油口数目", "2,4,6,8"]],
+     "unaligned": [
+      ]}}]}]
+}

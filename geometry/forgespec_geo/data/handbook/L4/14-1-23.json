@@ -4,8 +4,8 @@
   "en": "Handbook table 14-1-23 \"V带初拉力计算\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 813 页表 14-1-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 813, table 14-1-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 828 页表 14-1-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 828, table 14-1-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "14-1-23",
  "layer": "L4",
@@ -15,14 +15,22 @@
  "source": {
   "volume": 3,
   "pages": [
-   813
+   828
   ],
   "part": "第14篇  带、 链传动",
   "chapter": "第1章  带传动",
   "section": "13575.2—2008、GB/T15531—2008)"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 813, "text": ["常张紧力的1.5倍"]}]
+  {"page": 828, "tables": [
+   {"header_rows": 1, "rows": [
+     [["普通V带"], ["型号"], ["每米长度质量", "/kg·m-1"], ["基准宽", "度制窄", "V带"], ["型号"], ["每米长度质量", "/kg·m-1"], ["有效宽", "度制窄", "V带"], ["型号"], ["每米长度质量", "/kg·m-1"]],
+     [[], ["Y", "Z", "A", "B", "C", "D", "E"], ["0.02", "0.06", "0.10", "0.17", "0.30", "0.62", "0.90"], [], ["SPZ", "SPA", "SPB", "SPC"], ["0.07", "0.12", "0.20", "0.37"], [], ["9N", "15N", "25N", "9J", "15J", "25J"], ["0.08", "0.20", "0.57", "0.122", "0.252", "0.693"]]],
+    "normalized": {"columns": ["普通V带", "型号", "每米长度质量 /kg·m-1", "基准宽 度制窄 V带", "型号", "每米长度质量 /kg·m-1", "有效宽 度制窄 V带", "型号", "每米长度质量 /kg·m-1"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [[], ["Y", "Z", "A", "B", "C", "D", "E"], ["0.02", "0.06", "0.10", "0.17", "0.30", "0.62", "0.90"], [], ["SPZ", "SPA", "SPB", "SPC"], ["0.07", "0.12", "0.20", "0.37"], [], ["9N", "15N", "25N", "9J", "15J", "25J"], ["0.08", "0.20", "0.57", "0.122", "0.252", "0.693"]]}]}}]}]
 }

@@ -1,0 +1,66 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-37「Class法兰类型及代号」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-37 \"Class法兰类型及代号\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1637–1638 页表 10-2-37，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1637–1638, table 10-2-37, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-37",
+ "layer": "other",
+ "tier": "raw",
+ "title": "Class法兰类型及代号",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1637,
+   1638
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "8.1 钢制管法兰类型(摘自GB/T9112—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1637, "tables": [
+   {"header_rows": 5, "rows": [
+     [["表10-2-37"], [], ["Class标记法兰的类型及代号"], [], []],
+     [["法兰类型"], ["整体法兰"], [], ["带颈螺纹法兰"], ["对焊法兰"]],
+     [["法兰类型代号"], ["IF"], [], ["Th"], ["WN"]],
+     [["法兰标准编号"], ["GB/T9113"], [], ["GB/T9114"], ["GB/T9115"]],
+     [["法兰简图"], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["表10-2-37"], [], ["Class标记法兰的类型及代号"], [], []]},
+      {"row": 1, "cells": [["法兰类型"], ["整体法兰"], [], ["带颈螺纹法兰"], ["对焊法兰"]]},
+      {"row": 2, "cells": [["法兰类型代号"], ["IF"], [], ["Th"], ["WN"]]},
+      {"row": 3, "cells": [["法兰标准编号"], ["GB/T9113"], [], ["GB/T9114"], ["GB/T9115"]]},
+      {"row": 4, "cells": [["法兰简图"], [], [], [], []]}]}}]},
+  {"page": 1638, "tables": [
+   {"header_rows": 8, "rows": [
+     [["法兰类型"], ["带颈平焊法兰"], ["带颈承插焊法兰"], ["对焊环带颈松套法兰"]],
+     [["法兰类型代号"], ["SO"], ["SW"], ["HL/W"]],
+     [["法兰标准编号"], ["GB/T9116"], ["GB/T9117"], ["GB/T9118"]],
+     [["法兰简图"], [], [], []],
+     [["法兰类型"], ["法兰盖"], [], []],
+     [["法兰类型代号"], ["BL"], [], []],
+     [["法兰标准编号"], ["GB/T9123"], [], []],
+     [["法兰简图"], [], [], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["法兰类型"], ["带颈平焊法兰"], ["带颈承插焊法兰"], ["对焊环带颈松套法兰"]]},
+      {"row": 1, "cells": [["法兰类型代号"], ["SO"], ["SW"], ["HL/W"]]},
+      {"row": 2, "cells": [["法兰标准编号"], ["GB/T9116"], ["GB/T9117"], ["GB/T9118"]]},
+      {"row": 3, "cells": [["法兰简图"], [], [], []]},
+      {"row": 4, "cells": [["法兰类型"], ["法兰盖"], [], []]},
+      {"row": 5, "cells": [["法兰类型代号"], ["BL"], [], []]},
+      {"row": 6, "cells": [["法兰标准编号"], ["GB/T9123"], [], []]},
+      {"row": 7, "cells": [["法兰简图"], [], [], []]}]}}]}]
+}

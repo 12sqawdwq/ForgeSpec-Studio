@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-33「2.3.4 摆动夹紧气缸对工件的夹紧工艺的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-33 \"2.3.4 摆动夹紧气缸对工件的夹紧工艺的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1439 页表 23-4-33，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1439, table 23-4-33, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-33",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.3.4 摆动夹紧气缸对工件的夹紧工艺的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1439
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.3 夹紧工艺应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1439, "text": ["1—工件;2—设备体;3—夹具臂;", "4—杠杆夹具;5—中心销", "应用", "原理", "多夹紧设备具有节省辅助加工时间的优点,可大大提高生产率。因此,多夹紧设备常被用在大批量生产的操作中。在上", "图中,摆动夹紧气缸被平行布置,这种装置由于采用了经过细长化设计的特殊夹具而实现,减少了夹紧设备的机械复杂性。", "夹具臂打开时呈90°,通过夹具气缸上面的工件很容易被送入,而在其他类型的设备中通常不是这样。夹具的打开角度", "大,也能很好地保护工件免受加工碎屑的破坏。由于夹紧臂能很好地从工件那里分开,这种装置也可适合于自动化供料,", "只要装上一个可抓放处理装置即可", "适用", "摆动夹紧气缸;接近开关;单气控阀;安装附件;管接头", "组件"]}]
+}

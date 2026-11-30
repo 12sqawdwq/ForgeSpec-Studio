@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-100「FD型平衡阀技术规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-100 \"FD型平衡阀技术规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 517 页表 21-7-100，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 517, table 21-7-100, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-100",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "FD型平衡阀技术规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   517
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.8 FD型平衡阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 517, "tables": [
+   {"header_rows": 0, "rows": [
+     [["通径/mm"], ["12"], ["16"], ["25"], ["32"], ["二次溢流阀调节压力/MPa", "介质", "介质黏度/m2·s-1", "介质温度/°C"], ["40", "矿物质液压油", "(2.8~380)×10-6", "-20~70"]],
+     [["流量/L·min-1"], ["80"], ["200"], ["320"], ["560"], [], []],
+     [["工作压力(A、X口)/MPa", "工作压力(B口)/MPa", "先导压力(X口)/MPa", "开启压力(A B)/MPa"], ["31.5", "42", "最小2~3.5;最大31.5", "0.2"], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
+     "rows": [
+      ["通径/mm", "12", "16", "25", "32", "二次溢流阀调节压力/MPa", "40"],
+      ["通径/mm", "12", "16", "25", "32", "介质", "矿物质液压油"],
+      ["通径/mm", "12", "16", "25", "32", "介质黏度/m2·s-1", "(2.8~380)×10-6"],
+      ["通径/mm", "12", "16", "25", "32", "介质温度/°C", "-20~70"],
+      ["流量/L·min-1", "80", "200", "320", "560", null, null],
+      ["工作压力(A、X口)/MPa", "31.5", null, null, null, null, null],
+      ["工作压力(B口)/MPa", "42", null, null, null, null, null],
+      ["先导压力(X口)/MPa", "最小2~3.5;最大31.5", null, null, null, null, null],
+      ["开启压力(A B)/MPa", "0.2", null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

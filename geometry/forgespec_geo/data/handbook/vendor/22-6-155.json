@@ -1,0 +1,51 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-155「3.2.5 JBS系列伺服液压缸」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-155 \"3.2.5 JBS系列伺服液压缸\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1254 页表 22-6-155，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1254, table 22-6-155, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-155",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "3.2.5 JBS系列伺服液压缸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1254
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "3.2 国外生产的伺服液压缸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1254, "tables": [
+   {"header_rows": 0, "rows": [
+     [["缸径D/mm"], ["200"], ["250"], ["320"], ["380"], ["450"], ["500"], ["560"], ["630"], ["700"], ["780"], ["840"]],
+     [["公称推力/kN"], ["502"], ["785"], ["1286"], ["1814"], ["2543"], ["3140"], ["3939"], ["4985"], ["6154"], ["7642"], ["8862"]],
+     [["行程范围/mm"], ["≤300"], [], [], [], [], [], [], [], [], [], []],
+     [["缸速/m·s-1"], ["≤15"], [], [], [], [], [], [], [], [], [], []],
+     [["位移精度/mm"], ["0.002"], [], [], [], [], [], [], [], [], [], []],
+     [["压力范围/MPa"], ["≤21"], [], [], [], [], [], [], [], [], [], []],
+     [["油液清洁度等级"], ["ISO4406:<14/11"], [], [], [], [], [], [], [], [], [], []],
+     [["油液运动黏度范围/mm2·s-1"], ["15~100"], [], [], [], [], [], [], [], [], [], []],
+     [["使用环境温度/°C"], ["-20~+60"], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["缸径D/mm", "200", "250", "320", "380", "450", "500", "560", "630", "700", "780", "840"],
+      ["公称推力/kN", "502", "785", "1286", "1814", "2543", "3140", "3939", "4985", "6154", "7642", "8862"],
+      ["行程范围/mm", "≤300", null, null, null, null, null, null, null, null, null, null],
+      ["缸速/m·s-1", "≤15", null, null, null, null, null, null, null, null, null, null],
+      ["位移精度/mm", "0.002", null, null, null, null, null, null, null, null, null, null],
+      ["压力范围/MPa", "≤21", null, null, null, null, null, null, null, null, null, null],
+      ["油液清洁度等级", "ISO4406:<14/11", null, null, null, null, null, null, null, null, null, null],
+      ["油液运动黏度范围/mm2·s-1", "15~100", null, null, null, null, null, null, null, null, null, null],
+      ["使用环境温度/°C", "-20~+60", null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

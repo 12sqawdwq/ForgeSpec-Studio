@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-45「2.4.12 平行气爪的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-45 \"2.4.12 平行气爪的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1444 页表 23-4-45，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1444, table 23-4-45, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-45",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.4.12 平行气爪的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1444
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.4 气动产品在送料(包括储存、蓄料)等工艺上的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1444, "text": ["气动手爪夹具有机械刚性好、结构相对简单等特点,它们", "被广泛应用于许多行业应用领域中。由于工件的特殊形", "状,往往需要对基本手爪机构进行扩展延伸,使手爪能夹得", "更紧、更可靠。例如,对于长臂工件,最好采用带V形爪的", "应用", "平行气爪夹具结构(圆形工件),如图b所示。图a所示的", "原理", "是用于抓取管状工件的特殊手指。在操作过程当中,这两", "者都提供了很好的防意外转矩力的保护,并消除了在夹具", "中的定位误差。当然,如果需要长时间的运行,必须详细观", "察夹具的负载曲线。如果有必要,可选择一个更大的气爪", "1—平行气爪;2—特殊手指;3—V形手指;4—保持架;", "5—被夹物(管子);6—支撑爪;7—阶梯轴", "适用", "组件 平行气爪;单气控阀;接近开关;连接适配器(气爪过渡连接板);管接头;安装附件", "2.5 气动产品在冲压工艺上的应用", "双齿轮齿条摆动气缸/导杆止动气缸在铸件去毛刺冲压工艺上的应用如表23-4-46所示。"]}]
+}

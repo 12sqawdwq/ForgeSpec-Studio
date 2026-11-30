@@ -1,0 +1,70 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-116「2.2.20 BOSCH双通道双工放大器」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-116 \"2.2.20 BOSCH双通道双工放大器\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1207–1208 页表 22-6-116，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1207–1208, table 22-6-116, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-116",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.20 BOSCH双通道双工放大器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1207,
+   1208
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1207, "tables": [
+   {"header_rows": 3, "rows": [
+     [["技", "术", "性", "能"], ["型号"], ["2M45-2.5A"], []],
+     [[], ["应用对象"], ["所有不带位移控制的比例阀"], []],
+     [[], ["电磁铁"], ["2.5A/25W"], []],
+     [[], ["质量/kg"], ["0.25"], []],
+     [[], ["电缆长度及截面尺寸"], ["电磁铁可达:65ft,18AWG"], []],
+     [[], [], ["连线可达:130ft,14AWG"], []],
+     [[], ["单通道单向工作输入信号", "U =0~+10V", "IN"], ["通道1"], ["通道2"]],
+     [[], [], ["b26和/或z24"], []],
+     [[], ["双通道双向工作输入信号", "U =0~±10V", "IN"], [], []],
+     [[], ["双向工作时的输出"], [], []],
+     [[], ["缓冲时间/s"], [], []],
+     [[], ["缓冲切断"], ["通道1"], ["通道2"]],
+     [[], [], ["b20"], ["b22"]],
+     [[], [], ["V=6...40,来自b32的10V"], []],
+     [[], ["特点"], ["输入输出短路保护,PWM输出级"], []],
+     [["原", "理", "图"], [], [], []]],
+    "normalized": {"columns": ["技 术 性 能", "型号 / 应用对象 / 电磁铁", "2M45-2.5A / 所有不带位移控制的比例阀 / 2.5A/25W", "2M45-2.5A / 所有不带位移控制的比例阀"],
+     "rows": [
+      [null, "质量/kg", "0.25", null],
+      [null, "电缆长度及截面尺寸", "电磁铁可达:65ft,18AWG", null],
+      [null, null, "连线可达:130ft,14AWG", null],
+      [null, "单通道单向工作输入信号", "通道1", "通道2"],
+      [null, "U =0~+10V", "通道1", "通道2"],
+      [null, "IN", "通道1", "通道2"],
+      [null, null, "b26和/或z24", null],
+      [null, "双通道双向工作输入信号", null, null],
+      [null, "U =0~±10V", null, null],
+      [null, "IN", null, null],
+      [null, "双向工作时的输出", null, null],
+      [null, "缓冲时间/s", null, null],
+      [null, "缓冲切断", "通道1", "通道2"],
+      [null, null, "b20", "b22"],
+      [null, null, "V=6...40,来自b32的10V", null],
+      [null, "特点", "输入输出短路保护,PWM输出级", null],
+      ["原", null, null, null],
+      ["理", null, null, null],
+      ["图", null, null, null]],
+     "unaligned": [
+      ]}}]},
+  {"page": 1208, "text": ["面", "板", "2.2.21 BOSCH不带缓冲的比例阀放大器"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-59「2.9.1 止动气缸在输送线上的应用」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-59 \"2.9.1 止动气缸在输送线上的应用\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1450 页表 23-4-59，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1450, table 23-4-59, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-59",
+ "layer": "other",
+ "tier": "raw",
+ "title": "2.9.1 止动气缸在输送线上的应用",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1450
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "2.9 真空/比例伺服/测量工艺的应用"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1450, "text": ["1—气缸;2—带传感感测功能的二位三通阀;", "3—驱动带;4—支撑滚子;", "5—止动气缸;6—输送工件", "应用", "原理", "储运输送", "储运机主要用于对堆积物料的传送,对于滚子传送机而言,还应具有驱动传送和等待排列(装有物料的工件)两种机", "能。当气缸压紧驱动带3并使它紧贴支撑滚轴4时,工件被不断输送。反之,气缸没有压紧驱动带3,并使它与支撑滚轴", "4脱开时,工件就失去输送动力源而被停止输送。传送带装有止动气缸和若干带传感感测功能的二位三通阀(DCV1和", "DCV2...),一旦带传感感测功能的二位三通阀得到工件到达信号,立即切换二位三通阀使其排气,使气缸1退回,气缸没", "有压紧驱动带3,并使它与支撑滚子4脱开时,工件就失去输送动力源而被停止输送,同时发信号给控制止动气缸电磁阀", "使其伸出挡住工件(见图b)", "适用", "止动气缸;带传感感测功能的二位三通阀;安装附件;管接头;“与”门;接近开关", "组件"]}]
+}

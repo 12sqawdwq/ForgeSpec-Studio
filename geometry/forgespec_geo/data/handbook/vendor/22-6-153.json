@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-153「3.2.3 M085系列伺服液压缸」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-153 \"3.2.3 M085系列伺服液压缸\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1250 页表 22-6-153，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1250, table 22-6-153, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-153",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "3.2.3 M085系列伺服液压缸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1250
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "3.2 国外生产的伺服液压缸"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1250, "text": ["型", "号", "意", "义", "外", "形", "尺", "寸", "法 兰", "耳 轴", "型  号", "A", "B", "C", "D", "F", "G", "H", "I", "J", "R", "E", "TOUO", "φFB", "UM", "TM", "UW", "φTD", "M10×15", "M085-50-36-∗∗∗132110M24∗2∗4546", "90", "60", "27", "32", "65", "90117145", "14", "144", "94", "90", "32", "M10×15", "M085-63-36-∗∗∗140125M24∗2∗4546", "90", "70", "35", "32", "65", "90117145", "14", "144", "94", "90", "32", "M12×18", "M085-80-36-∗∗∗140145M24∗2∗4558106", "80", "35", "40", "83115149180", "18", "164", "110", "115", "40"]}]
+}

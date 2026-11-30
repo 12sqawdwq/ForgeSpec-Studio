@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-2-5「液压伺服系统基本特性」的原样数据（第22篇  液压控制 / 第2章  液压控制概述）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-2-5 \"液压伺服系统基本特性\" as printed (第22篇  液压控制 / 第2章  液压控制概述). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 885 页表 22-2-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 885, table 22-2-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-2-5",
+ "layer": "other",
+ "tier": "raw",
+ "title": "液压伺服系统基本特性",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   885
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第2章  液压控制概述",
+  "section": "液压伺服系统的基本特性"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 885, "text": ["系统", "液压位置伺服系统", "液压速度伺服系统", "名称", "位移xp", "速度vp", "输出量", "方块图", "uf(s)", "uf(s)", "Kvx", "Kvv", "开环", "W(s)=", "ug(s)=", "W(s)=", "ug(s)=", "2ζhs", "2ζhs", "s2", "s2", "传递函", "+", "+1", "+", "+1", "s", "(", ")", "数", "ωh", "ωh", "ω2", "ω2", "h", "h", "开环", "Kvv=KiKsvKfv/Ap", "Kvx=KiKsvKfx/Ap", "增益", "系统", "I型系统", "O型系统", "类型", "R", "阶跃输入ug(t)=R时,e(∞)=0", "阶跃输入ug(t)=R时,e(∞)=", "1+Kvv", "稳态", "斜坡输入ug(t)=Rt时,e(∞)=R/Kvx", "斜坡输入ug(t)=Rt时,e(∞)=∞", "误差", "负载扰动引起的稳态位置误差eL(∞)=(Kc/A2", "pKvx)FL", "负载扰动时,eL(∞)=Kc/[A2", "p(1+Kvx)]FL", "系统稳定性易保证,简单的稳态性判据:Kvx≤2ζhωh", "仅当开环增益很小时,才有可能稳定。为使系统能稳", "稳定性", "通常ζhmin=0.1~0.2", "定地工作,务必加PI调节器进行系统校正", "加PI校正后,ω′c=K′vv=KpKvv", "动态", "交轴频率ωc=Kvx", "Kp为PI调节器的比例增益", "响应估", "系统频宽ωb:ωc<ωb<ωh", "计", "系统频宽ωb:ω′c<ωb<ωh", "6", "液压伺服系统的优点、难点及应用"]}]
+}

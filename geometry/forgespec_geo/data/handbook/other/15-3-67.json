@@ -1,0 +1,46 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-67「一般设计步骤」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-67 \"一般设计步骤\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1276 页表 15-3-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1276, table 15-3-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-67",
+ "layer": "other",
+ "tier": "raw",
+ "title": "一般设计步骤",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1276
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "9.1 设计方法简述"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1276, "tables": [
+   {"header_rows": 1, "rows": [
+     [["有关章节"], ["新产品设计"], ["老产品改进设计"], ["引进产品国产化设计"]],
+     [["9.2"], ["锥齿轮传动品质的分析"], [], []],
+     [["1.8"], ["选型"], ["测绘"], []],
+     [["6.1"], ["初步设计"], ["改进设计"], ["国产化设计"]],
+     [["3"], ["几何计算"], [], []],
+     [["5"], ["强度校核"], [], []],
+     [["8"], ["绘图"], [], []]],
+    "normalized": {"columns": ["有关章节", "新产品设计", "老产品改进设计", "引进产品国产化设计"],
+     "rows": [
+      ["9.2", "锥齿轮传动品质的分析", null, null],
+      ["1.8", "选型", "测绘", null],
+      ["6.1", "初步设计", "改进设计", "国产化设计"],
+      ["3", "几何计算", null, null],
+      ["5", "强度校核", null, null],
+      ["8", "绘图", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

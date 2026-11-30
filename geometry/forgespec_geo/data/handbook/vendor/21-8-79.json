@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-79「UXD系列单介质旋转接头」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-79 \"UXD系列单介质旋转接头\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 689 页表 21-8-79，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 689, table 21-8-79, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-79",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "UXD系列单介质旋转接头",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   689
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "1.2 管接头"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 689, "tables": [
+   {"header_rows": 5, "rows": [
+     [["工作压力/MPa"], [], ["真空~-40"], ["工作介质"], ["油、水、气等各种介质"]],
+     [["通路"], ["数量"], ["1~50"], ["工作温度/°C"], ["-20~200"]],
+     [[], ["直径/mm"], ["≤2000"], [], []],
+     [["工作方式"], [], ["连续旋转、断续旋转、摆动", "旋转等(转子可正、反向旋转)"], ["接口方式"], ["公英制螺纹、法兰、焊接等按客", "户要求"]],
+     [["转子线速度/m·s-1"], [], ["≤2"], [], []]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["工作压力/MPa"], [], ["真空~-40"], ["工作介质"], ["油、水、气等各种介质"]]},
+      {"row": 1, "cells": [["通路"], ["数量"], ["1~50"], ["工作温度/°C"], ["-20~200"]]},
+      {"row": 2, "cells": [[], ["直径/mm"], ["≤2000"], [], []]},
+      {"row": 3, "cells": [["工作方式"], [], ["连续旋转、断续旋转、摆动", "旋转等(转子可正、反向旋转)"], ["接口方式"], ["公英制螺纹、法兰、焊接等按客", "户要求"]]},
+      {"row": 4, "cells": [["转子线速度/m·s-1"], [], ["≤2"], [], []]}]}}]}]
+}

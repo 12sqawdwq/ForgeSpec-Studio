@@ -1,0 +1,51 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-73「BMS系列摆线马达外形尺寸」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-73 \"BMS系列摆线马达外形尺寸\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 247 页表 21-5-73，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 247, table 21-5-73, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-73",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "BMS系列摆线马达外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   247
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "4.1 齿轮液压马达"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 247, "tables": [
+   {"header_rows": 2, "rows": [
+     [["外形尺寸"], [], [], ["mm"], []],
+     [[], ["型号"], ["L"], ["L", "1"], ["L", "2"]],
+     [[], ["BMS80"], ["167"], ["16"], ["123.2"]],
+     [[], ["BMS100"], ["171"], ["20"], ["127.2"]],
+     [[], ["BMS125"], ["176"], ["25"], ["132.2"]],
+     [[], ["BMS160"], ["182"], ["31.5"], ["138.7"]],
+     [[], ["BMS200"], ["191"], ["40"], ["147.2"]],
+     [[], ["BMS250"], ["201"], ["50"], ["157.2"]],
+     [[], ["BMS315"], ["213"], ["62"], ["169.2"]],
+     [[], ["BMS375"], ["225"], ["74"], ["181.2"]]],
+    "normalized": {"columns": ["外形尺寸", "外形尺寸 / 型号", "外形尺寸 / L", "mm / L 1", "mm / L 2"],
+     "rows": [
+      [null, "BMS80", "167", "16", "123.2"],
+      [null, "BMS100", "171", "20", "127.2"],
+      [null, "BMS125", "176", "25", "132.2"],
+      [null, "BMS160", "182", "31.5", "138.7"],
+      [null, "BMS200", "191", "40", "147.2"],
+      [null, "BMS250", "201", "50", "157.2"],
+      [null, "BMS315", "213", "62", "169.2"],
+      [null, "BMS375", "225", "74", "181.2"]],
+     "unaligned": [
+      ]}}]}]
+}

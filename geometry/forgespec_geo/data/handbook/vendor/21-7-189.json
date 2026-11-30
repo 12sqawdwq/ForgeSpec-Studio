@@ -1,0 +1,52 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-189「ZFS型多路换向阀规格」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-189 \"ZFS型多路换向阀规格\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 610 页表 21-7-189，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 610, table 21-7-189, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-189",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "ZFS型多路换向阀规格",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   610
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "6.4 ZFS型多路换向阀"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 610, "tables": [
+   {"header_rows": 1, "rows": [
+     [["公称通径", "/mm"], [], [], ["最大", "流量", "/L·min-1"], [], ["工作", "压力", "/MPa"], [], ["型 号"], [], [], ["估计总重/kg"], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], ["2", "连"], ["3", "连"], [], ["4", "连"], [], ["5", "连"]],
+     [["10(3/8′′)", "20(3/4′′)", "25(1′′)"], [], [], ["30", "75", "130"], [], ["14.0", "14.0", "10.5"], [], ["ZFS-L10", "ZFS-L20", "ZFS-L25"], [], [], ["10.5", "24", "42"], ["13.5", "31.0", "53.0"], [], ["16.5", "38", "64"], [], ["19.5", "45", "75"]],
+     [["ZFS", "滑", "阀", "机", "能"], ["O型", "全闭口"], [], [], [], [], [], [], ["A型", "A口", "升降用"], [], [], [], [], [], [], []],
+     [[], ["Y型", "油缸", "浮动"], [], [], [], [], [], [], ["B型", "B口", "升降用"], [], [], [], [], [], [], []],
+     [["连数N"], [], ["L", "0"], [], ["L"], [], ["连数N"], ["L", "0"], [], ["L"], ["连数N"], [], ["L", "0"], [], ["L"], []],
+     [["1", "2"], [], ["101", "139"], [], ["144", "182"], [], ["3", "4"], ["177", "215"], [], ["220", "258"], ["5"], [], ["253"], [], ["296"], []]],
+    "normalized": {"columns": ["公称通径 /mm", "", "", "最大 流量 /L·min-1", "", "工作 压力 /MPa", "", "型 号", "", "", "估计总重/kg", "", "", "", "", ""],
+     "rows": [
+      [null, null, null, null, null, null, null, null, null, null, "2", "3", null, "4", null, "5"],
+      [null, null, null, null, null, null, null, null, null, null, "连", "连", null, "连", null, "连"],
+      ["10(3/8′′)", null, null, "30", null, "14.0", null, "ZFS-L10", null, null, "10.5", "13.5", null, "16.5", null, "19.5"],
+      ["20(3/4′′)", null, null, "75", null, "14.0", null, "ZFS-L20", null, null, "24", "31.0", null, "38", null, "45"],
+      ["25(1′′)", null, null, "130", null, "10.5", null, "ZFS-L25", null, null, "42", "53.0", null, "64", null, "75"],
+      [null, "Y型", null, null, null, null, null, null, "B型", null, null, null, null, null, null, null],
+      [null, "油缸", null, null, null, null, null, null, "B口", null, null, null, null, null, null, null],
+      [null, "浮动", null, null, null, null, null, null, "升降用", null, null, null, null, null, null, null],
+      ["连数N", null, "L", null, "L", null, "连数N", "L", null, "L", "连数N", null, "L", null, "L", null],
+      ["连数N", null, "0", null, "L", null, "连数N", "0", null, "L", "连数N", null, "0", null, "L", null],
+      ["1", null, "101", null, "144", null, "3", "177", null, "220", "5", null, "253", null, "296", null],
+      ["2", null, "139", null, "182", null, "4", "215", null, "258", "5", null, "253", null, "296", null]],
+     "unaligned": [
+      {"row": 3, "cells": [["ZFS", "滑", "阀", "机", "能"], ["O型", "全闭口"], [], [], [], [], [], [], ["A型", "A口", "升降用"], [], [], [], [], [], [], []]}]}}]}]
+}

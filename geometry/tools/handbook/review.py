@@ -13,7 +13,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     records, issues = [], []
     references = defaultdict(list)
-    for path in sorted(DATA.glob("L*/*.json")):
+    for path in sorted(DATA.glob("*/*.json")):
         b = json.loads(path.read_text())
         blocks = [t for s in b["segments"] for t in s.get("tables", [])]
         normalized = [t.get("normalized", {}) for t in blocks]
@@ -54,15 +54,23 @@ def main():
     with (ROOT / "geometry/tools/handbook/inventory.csv").open() as f:
         inventory = list(csv.DictReader(f))
     pending = [r for r in inventory if r["layer"] not in {"L1", "L2", "L3", "L4", "L5"}]
-    write("unassigned.csv", pending, list(inventory[0]))
-    expected = {(r["layer"], r["table"]) for r in inventory if r not in pending}
+    for r in pending:
+        # Candidates that look like standard data must be reassigned before coverage is claimed.
+        r["triage"] = "priority" if (r["standards"] or r["standard_based"] == "True"
+                                     or r["proposed_layer"].startswith("L")) else "routine"
+    write("unassigned.csv", pending, list(pending[0]))
+    failed = [r for r in inventory if r.get("raw", "").startswith("error")]
+    for r in failed:
+        issues.append(dict(layer=r["layer"], table=r["table"], issue="extraction_failed", source_file=""))
+    write("issues.csv", issues, ["layer", "table", "issue", "source_file"])
+    expected = {(r["layer"], r["table"]) for r in inventory if r not in failed}
     actual = {(r["layer"], r["table"]) for r in records}
     if expected != actual:
         raise ValueError(f"Inventory mismatch: missing={expected - actual}, unexpected={actual - expected}")
     summary = {layer: dict(tables=sum(r["layer"] == layer for r in records),
                           normalized_rows=sum(r["normalized_rows"] for r in records if r["layer"] == layer),
                           issues=dict(Counter(i["issue"] for i in issues if i["layer"] == layer)))
-               for layer in ("L1", "L2", "L3", "L4", "L5")}
+               for layer in ("L1", "L2", "L3", "L4", "L5", "vendor", "other")}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 

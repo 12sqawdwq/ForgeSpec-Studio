@@ -1,0 +1,69 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-1-21「8.2.2 Z变换的基本性质」的原样数据（第22篇  液压控制 / 第1章  控制理论基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-1-21 \"8.2.2 Z变换的基本性质\" as printed (第22篇  液压控制 / 第1章  控制理论基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 877 页表 22-1-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 877, table 22-1-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-1-21",
+ "layer": "other",
+ "tier": "raw",
+ "title": "8.2.2 Z变换的基本性质",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   877
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第1章  控制理论基础",
+  "section": "8.2 Z变换"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 877, "tables": [
+   {"header_rows": 18, "rows": [
+     [["x(t)或x(k)"], ["Z[x(t)]或Z[x(k)]"]],
+     [["αx(t)"], ["αX(z)"]],
+     [["x(t)+x(t)", "i 2"], ["X (z)+X (z)", "1 2"]],
+     [["x(t+T)或x(k+1)"], ["zX(z)-zx(0)"]],
+     [["x(t+2T)"], ["z2X(z)-z2x(0)-zx(T)"]],
+     [["x(k+2)"], ["z2X(z)-z2x(0)-zx(1)"]],
+     [["x(t+kT)"], ["xkX(z)-zkx(0)-zk-1x(T)-...-zx(kT-T)"]],
+     [["x(k+m)"], ["zmX(z)-zmx(0)-zm-1x(1)...-zx(m-1)"]],
+     [["tx(t)"], ["d", "-Tz [X(z)]", "dz"]],
+     [["kx(k)"], ["d", "-z [X(z)]", "dz"]],
+     [["e-αtx(t)"], ["X(zeαT)"]],
+     [["e-αkx(k)"], ["X(zeα)"]],
+     [["αkx(k)"], ["X( z )", "α"]],
+     [["kαkx(k)"], ["-z d [X( z )]", "dz α"]],
+     [["x(0)"], ["limX(z)如果有极限", "z→∞"]],
+     [["x(∞)"], ["[z-1", "lim[(z-1)X(z)] X(z)在单位圆上和单位圆外是解析的]", "z→1 z"]],
+     [["∞", "∑x(k)", "k=0"], ["X(1)"]],
+     [["∞", "∑x(kT)y(nT -kT)", "k=0"], ["X(z)Y(z)"]]],
+    "normalized": {"columns": ["", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["x(t)或x(k)"], ["Z[x(t)]或Z[x(k)]"]]},
+      {"row": 1, "cells": [["αx(t)"], ["αX(z)"]]},
+      {"row": 2, "cells": [["x(t)+x(t)", "i 2"], ["X (z)+X (z)", "1 2"]]},
+      {"row": 3, "cells": [["x(t+T)或x(k+1)"], ["zX(z)-zx(0)"]]},
+      {"row": 4, "cells": [["x(t+2T)"], ["z2X(z)-z2x(0)-zx(T)"]]},
+      {"row": 5, "cells": [["x(k+2)"], ["z2X(z)-z2x(0)-zx(1)"]]},
+      {"row": 6, "cells": [["x(t+kT)"], ["xkX(z)-zkx(0)-zk-1x(T)-...-zx(kT-T)"]]},
+      {"row": 7, "cells": [["x(k+m)"], ["zmX(z)-zmx(0)-zm-1x(1)...-zx(m-1)"]]},
+      {"row": 8, "cells": [["tx(t)"], ["d", "-Tz [X(z)]", "dz"]]},
+      {"row": 9, "cells": [["kx(k)"], ["d", "-z [X(z)]", "dz"]]},
+      {"row": 10, "cells": [["e-αtx(t)"], ["X(zeαT)"]]},
+      {"row": 11, "cells": [["e-αkx(k)"], ["X(zeα)"]]},
+      {"row": 12, "cells": [["αkx(k)"], ["X( z )", "α"]]},
+      {"row": 13, "cells": [["kαkx(k)"], ["-z d [X( z )]", "dz α"]]},
+      {"row": 14, "cells": [["x(0)"], ["limX(z)如果有极限", "z→∞"]]},
+      {"row": 15, "cells": [["x(∞)"], ["[z-1", "lim[(z-1)X(z)] X(z)在单位圆上和单位圆外是解析的]", "z→1 z"]]},
+      {"row": 16, "cells": [["∞", "∑x(k)", "k=0"], ["X(1)"]]},
+      {"row": 17, "cells": [["∞", "∑x(kT)y(nT -kT)", "k=0"], ["X(z)Y(z)"]]}]}}]}]
+}

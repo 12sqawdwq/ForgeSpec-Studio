@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-144「叠加阀型谱技术规格(一)」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-144 \"叠加阀型谱技术规格(一)\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 562 页表 21-7-144，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 562, table 21-7-144, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-144",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "叠加阀型谱技术规格(一)",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   562
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "4.1 叠加阀型谱(一)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 562, "tables": [
+   {"header_rows": 1, "rows": [
+     [["规 格"], ["阀口径", "/in"], ["最高工作压力", "/MPa"], ["最大流量", "/L·min-1"], ["叠加数"], ["规 格"], ["阀口径", "/in"], ["最高工作压力", "/MPa"], ["最大流量", "/L·min-1"], ["叠加数"]],
+     [["01"], ["1/8"], ["25"], ["35"], ["1~5级"], ["06"], ["3/4"], ["25"], ["125"], ["1~5级"]],
+     [["03"], ["3/8"], ["25"], ["70"], [], [], [], [], [], []],
+     [[], [], [], [], [], ["10"], ["11⁄􀄡"], ["25"], ["250"], []],
+     [["04"], ["1/2"], ["25"], ["80"], ["1~4级"], [], [], [], [], []]],
+    "normalized": {"columns": ["规 格", "阀口径 /in", "最高工作压力 /MPa", "最大流量 /L·min-1", "叠加数", "规 格", "阀口径 /in", "最高工作压力 /MPa", "最大流量 /L·min-1", "叠加数"],
+     "rows": [
+      ["01", "1/8", "25", "35", "1~5级", "06", "3/4", "25", "125", "1~5级"],
+      ["03", "3/8", "25", "70", null, null, null, null, null, null],
+      [null, null, null, null, null, "10", "11⁄􀄡", "25", "250", null],
+      ["04", "1/2", "25", "80", "1~4级", null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

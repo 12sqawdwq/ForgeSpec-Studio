@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-85「2.1.14 DBETR型比例压力溢流阀」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-85 \"2.1.14 DBETR型比例压力溢流阀\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1176 页表 22-6-85，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1176, table 22-6-85, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-85",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.1.14 DBETR型比例压力溢流阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1176
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.1 国内比例阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1176, "text": ["型", "号", "意", "义", "压力级25", "2.5", "重复精度/%", "≤0.5", "压力级80", "8", "滞环/%", "≤1", "最高设定压力/MPa", "压力级180", "18", "≤1.5的最高", "线性度/%(压力等级在3~32MPa)", "压力级315", "31.5", "设定压力", "最低设定压力", "见特性曲线", "矿物油,磷酸酯", "介质", "O口带压力调节", "0.2", "技", "-20~70", "介质温度/°C", "最高工作压力/MPa", "O口", "10", "直流,24V", "术", "电源", "P口", "312", "VT-5003S30", "性", "压力级25", "10", "配套放大器", "(与阀配套供应)", "压力级80", "3", "最大流量/L·min-1", "能", "振荡频率(传感器)/kHz", "2.5", "压力级180", "3", "(在20°C)冷值", "10", "线圈电阻/Ω", "压力级315", "2", "13.9", "最大热态值", "≤20(为保证性", "+50", "环境温度/°C", "过滤精度/μm", "能和延长寿命,建", "议≤10)", "生产厂", "北京华德液压集团液压阀分公司", "特", "性", "曲", "线"]}]
+}

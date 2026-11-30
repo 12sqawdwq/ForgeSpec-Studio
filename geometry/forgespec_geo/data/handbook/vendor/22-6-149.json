@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-149「磁致传感器接线图」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-149 \"磁致传感器接线图\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1246 页表 22-6-149，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1246, table 22-6-149, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-149",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "磁致传感器接线图",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1246
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "3.1 国内生产的伺服液压缸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1246, "tables": [
+   {"header_rows": 8, "rows": [
+     [["输出型式"], ["LH、LD、LS型传感器模拟输出"], ["LH、LD、LS型传感器数字输出"]],
+     [["红或棕色"], ["+24VDC电源输入"], ["24VDC电源输入"]],
+     [["白色"], ["0VDC电源输入"], ["0VDC电源输入"]],
+     [["灰或橙色"], ["4~20mA或0~10V信号输出"], ["PWM输出(-),RS422停止(-)"]],
+     [["粉或蓝色"], ["4~20mA或0~10V信号回路"], ["PWM输出(+),RS422停止(+)"]],
+     [["黄色"], [], ["PWM询问脉冲(+),RS422开始(+)"]],
+     [["绿色"], [], ["PWM询问脉冲(-),RS422开始(-)"]],
+     [[], ["金属屏蔽网接地防止信号受干扰"], ["金属屏蔽网接地防止信号受干扰"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["输出型式"], ["LH、LD、LS型传感器模拟输出"], ["LH、LD、LS型传感器数字输出"]]},
+      {"row": 1, "cells": [["红或棕色"], ["+24VDC电源输入"], ["24VDC电源输入"]]},
+      {"row": 2, "cells": [["白色"], ["0VDC电源输入"], ["0VDC电源输入"]]},
+      {"row": 3, "cells": [["灰或橙色"], ["4~20mA或0~10V信号输出"], ["PWM输出(-),RS422停止(-)"]]},
+      {"row": 4, "cells": [["粉或蓝色"], ["4~20mA或0~10V信号回路"], ["PWM输出(+),RS422停止(+)"]]},
+      {"row": 5, "cells": [["黄色"], [], ["PWM询问脉冲(+),RS422开始(+)"]]},
+      {"row": 6, "cells": [["绿色"], [], ["PWM询问脉冲(-),RS422开始(-)"]]},
+      {"row": 7, "cells": [[], ["金属屏蔽网接地防止信号受干扰"], ["金属屏蔽网接地防止信号受干扰"]]}]}}]}]
+}

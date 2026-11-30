@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-10-6「人手运动范围尺寸」的原样数据（第1篇   一般设计资料 / 第10章  人机工程学有关功能参数）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-10-6 \"人手运动范围尺寸\" as printed (第1篇   一般设计资料 / 第10章  人机工程学有关功能参数). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 745 页表 1-10-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 745, table 1-10-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-10-6",
+ "layer": "other",
+ "tier": "raw",
+ "title": "人手运动范围尺寸",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   745
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第10章  人机工程学有关功能参数",
+  "section": "2.2 人手运动的范围"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 745, "tables": [
+   {"header_rows": 2, "rows": [
+     [[], ["指长l"], ["指宽a"]],
+     [["大指", "中指", "小指"], ["7.8~6.3", "9.6~8.5", "7.4~6.5"], ["2.4~2.2", "2.1~1.9", "1.8~1.5"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [[], ["指长l"], ["指宽a"]]},
+      {"row": 1, "cells": [["大指", "中指", "小指"], ["7.8~6.3", "9.6~8.5", "7.4~6.5"], ["2.4~2.2", "2.1~1.9", "1.8~1.5"]]}]}}]}]
+}

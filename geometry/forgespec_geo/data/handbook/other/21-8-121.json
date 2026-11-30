@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-121「高温对液压元件影响」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-121 \"高温对液压元件影响\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 725 页表 21-8-121，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 725, table 21-8-121, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-121",
+ "layer": "other",
+ "tier": "raw",
+ "title": "高温对液压元件影响",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   725
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "3.1 冷却器的用途"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 725, "tables": [
+   {"header_rows": 4, "rows": [
+     [["元 件"], ["影 响"], ["元 件"], ["影 响"]],
+     [["泵、马达"], ["滑动表面油膜破坏,导致磨损烧伤,产生气穴;泄漏增", "加,流量减少;黏度低,摩擦增加,磨损加快"], ["控制阀"], ["内外泄漏增加"]],
+     [[], [], ["过滤器"], ["非金属滤芯早期老化"]],
+     [["液压缸"], ["密封件早期老化,活塞热胀,容易卡死"], ["密封件"], ["密封材质老化,漏损增加"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["元 件"], ["影 响"], ["元 件"], ["影 响"]]},
+      {"row": 1, "cells": [["泵、马达"], ["滑动表面油膜破坏,导致磨损烧伤,产生气穴;泄漏增", "加,流量减少;黏度低,摩擦增加,磨损加快"], ["控制阀"], ["内外泄漏增加"]]},
+      {"row": 2, "cells": [[], [], ["过滤器"], ["非金属滤芯早期老化"]]},
+      {"row": 3, "cells": [["液压缸"], ["密封件早期老化,活塞热胀,容易卡死"], ["密封件"], ["密封材质老化,漏损增加"]]}]}}]}]
+}

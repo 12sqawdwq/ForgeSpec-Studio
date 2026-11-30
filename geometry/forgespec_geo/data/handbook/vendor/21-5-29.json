@@ -1,0 +1,73 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-5-29「叶片泵技术参数」的原样数据（第21篇  液压传动 / 第5章  液压泵和液压马达）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-5-29 \"叶片泵技术参数\" as printed (第21篇  液压传动 / 第5章  液压泵和液压马达). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 182 页表 21-5-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 182, table 21-5-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-5-29",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "叶片泵技术参数",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   182
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第5章  液压泵和液压马达",
+  "section": "3.2 叶片泵产品及选用指南"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 182, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["排量/mL·r-1"], ["额定压力/MPa"], ["转速/r·min-1"], ["容积效率/%"], ["总效率/%"], ["驱动功率/kW"], ["质量/kg"]],
+     [["YB -2.5", "1"], ["2.5"], ["6.3"], ["1450"], ["≥80"], ["≥80"], ["0.6"], ["5.3"]],
+     [["YB -4", "1"], ["4"], [], [], [], [], ["0.8"], []],
+     [["YB -6.3", "1"], ["6"], [], [], [], [], ["1.5"], []],
+     [["YB -10", "1"], ["10"], [], [], [], [], ["2.2"], []],
+     [["YB -12", "1"], ["12"], [], ["960"], ["≥90"], [], ["2"], ["8.7"]],
+     [["YB -16", "1"], ["16"], [], [], [], [], ["2.2"], []],
+     [["YB -25", "1"], ["25"], [], [], [], [], ["4"], []],
+     [["YB -32", "1"], ["32"], [], [], [], [], ["5"], ["16"]],
+     [["YB -40", "1"], ["40"], [], [], [], [], ["5.5"], []],
+     [["YB -50", "1"], ["50"], [], [], [], [], ["7.5"], []],
+     [["YB -63", "1"], ["63"], [], [], [], [], ["10"], ["20"]],
+     [["YB -80", "1"], ["80"], [], [], [], [], ["12"], []],
+     [["YB -100", "1"], ["100"], [], [], [], [], ["13"], []]],
+    "normalized": {"columns": ["型 号", "排量/mL·r-1", "额定压力/MPa", "转速/r·min-1", "容积效率/%", "总效率/%", "驱动功率/kW", "质量/kg"],
+     "rows": [
+      ["YB -2.5", "2.5", "6.3", "1450", "≥80", "≥80", "0.6", "5.3"],
+      ["1", "2.5", "6.3", "1450", "≥80", "≥80", "0.6", "5.3"],
+      ["YB -4", "4", null, null, null, null, "0.8", null],
+      ["1", "4", null, null, null, null, "0.8", null],
+      ["YB -6.3", "6", null, null, null, null, "1.5", null],
+      ["1", "6", null, null, null, null, "1.5", null],
+      ["YB -10", "10", null, null, null, null, "2.2", null],
+      ["1", "10", null, null, null, null, "2.2", null],
+      ["YB -12", "12", null, "960", "≥90", null, "2", "8.7"],
+      ["1", "12", null, "960", "≥90", null, "2", "8.7"],
+      ["YB -16", "16", null, null, null, null, "2.2", null],
+      ["1", "16", null, null, null, null, "2.2", null],
+      ["YB -25", "25", null, null, null, null, "4", null],
+      ["1", "25", null, null, null, null, "4", null],
+      ["YB -32", "32", null, null, null, null, "5", "16"],
+      ["1", "32", null, null, null, null, "5", "16"],
+      ["YB -40", "40", null, null, null, null, "5.5", null],
+      ["1", "40", null, null, null, null, "5.5", null],
+      ["YB -50", "50", null, null, null, null, "7.5", null],
+      ["1", "50", null, null, null, null, "7.5", null],
+      ["YB -63", "63", null, null, null, null, "10", "20"],
+      ["1", "63", null, null, null, null, "10", "20"],
+      ["YB -80", "80", null, null, null, null, "12", null],
+      ["1", "80", null, null, null, null, "12", null],
+      ["YB -100", "100", null, null, null, null, "13", null],
+      ["1", "100", null, null, null, null, "13", null]],
+     "unaligned": [
+      ]}}]}]
+}

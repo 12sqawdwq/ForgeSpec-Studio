@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-68「1.4.6 PARKERBD90/95系列伺服放大器」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-68 \"1.4.6 PARKERBD90/95系列伺服放大器\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1162 页表 22-6-68，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1162, table 22-6-68, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-68",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "1.4.6 PARKERBD90/95系列伺服放大器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1162
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "1.4 伺服放大器"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1162, "text": ["BD90/95系列高性能放大器与PARKERBD和DY型伺服阀配套使用", "应用", "(1)电压或电流指令:用户可以任选±14VDC电压或±28mA电流作为输入指令信号", "(2)两个不同的输入反馈放大器:内、外回路都有比例-积分-微分增益", "(3)内置电源-BD90:自身具有内置电源,其输入额定值为115VAC或230VAC", "(4)励振回路:用户可以选用面板上的60Hz励振回路,也可以输入自己的外部励振回路", "特点", "(5)基准电源:基准电源电压为±15VDC@350mA和±10VDC@50mA", "(6)外部逻辑切断信号:用户可以用外部电压信号切断供给伺服阀的信号", "(7)方便安装:BD90/95安装在一个方便标准的快接式电路卡座内", "(8)插入式端子束:用户无需从端子束中除去导线", "BD90-115VAC或230V", "AC@30mA,50/60Hz", "±15VDC@350mA", "电源", "基准电压", "BD95- ±15VDC@350mA", "±14VDC,±28mA", "±10VDC@50mA", "技", "指令信号范围", "输出电压", "术", "100kΩ(min)", "4~10VDC,漏输入", "指令端子输入阻抗", "外部逻辑切断信号电压", "性", "50kΩ(min)", "10kΩ", "能", "反馈端子输入阻抗", "切断信号阻抗", "及", "BD90380,0(长)×", "参", "1.5~150mA,I线圈R线圈≤12.5V", "1.75(宽)×82.6(高)", "数", "尺寸/cm", "电流输出", "BD95285.8(长)×", "(BD90端子J33和J35可达200mA)", "30.2(宽)×44.5(高)", "0~70°C", "工作温度范围", "防护等级", "未评定"]}]
+}

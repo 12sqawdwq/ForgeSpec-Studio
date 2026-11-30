@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-72「2.1.1 BQY-G型电液比例三通调速阀」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-72 \"2.1.1 BQY-G型电液比例三通调速阀\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1168 页表 22-6-72，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1168, table 22-6-72, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-72",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.1.1 BQY-G型电液比例三通调速阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1168
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.1 国内比例阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1168, "text": ["技术性能", "工作压力/MPa", "工作流量/L·min-1", "型 号", "公称通径/mm", "线性度/%", "滞环/%", "阶跃响应/s", "生产厂", "技", "额定", "最高", "最低", "额定", "最大", "最小", "术", "BQY-G16", "16", "25", "31.5", "1.5", "63", "80", "6.3", "5", "3", "0.25", "上海液", "性", "BQY-G25", "25", "25", "31.5", "1.5", "160", "200", "16", "5", "3", "0.25", "能", "压件二厂", "BQY-G32", "32", "25", "31.5", "1.5", "250", "320", "25", "5", "3", "0.25", "特", "性", "曲", "线", "2.1.2 BFS和BSL型比例方向流量阀"]}]
+}

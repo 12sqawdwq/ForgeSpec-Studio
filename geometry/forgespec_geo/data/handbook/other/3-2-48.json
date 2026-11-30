@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-2-48「铸造铝合金牌号国际近似对照」的原样数据（第3篇  常用机械工程材料 / 第2章  有色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-2-48 \"铸造铝合金牌号国际近似对照\" as printed (第3篇  常用机械工程材料 / 第2章  有色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1496–1497 页表 3-2-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1496–1497, table 3-2-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-2-48",
+ "layer": "other",
+ "tier": "raw",
+ "title": "铸造铝合金牌号国际近似对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1496,
+   1497
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第2章  有色金属材料",
+  "section": "各国有色金属材料牌号近似对照"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1496, "text": ["ZL101", "ZL102", "ZL103", "ZL104", "ZL105", "ZL106", "ZL107", "ZL108", "ZL109", "ZL110", "ZL111", "ZL201", "ZL202", "ZL203", "GB", "铝", "硅", "合", "金", "铝", "铜", "合", "金", "类", "别"]},
+  {"page": 1497, "text": ["AlSi8Cu3Fe", "国际标准", "AlZn5Mg", "AlSi12Fe", "AlMg3Fe", "AlMg6Fe", "AlSi5Fe", "AlMg6", "AlMg3", "ISO", "日本 JIS", "ADC10", "ADC12", "AC7A", "ADC6", "ADC7", "ADC1", "ADC3", "ADC5", "AC7B", "日本", "JIS", "DIN(数字系统)", "GD-AlSi10Mg", "GD-AlSi6Cu3", "(3.3591.43)", "(3.3561.01)", "(3.2582.05)", "(3.2382.05)", "(3.3292.05)", "(数字系统)", "GD-AlMg10", "GD-AlSi12", "GD-AlMg5", "GD-AlMg9", "G-AlMg10", "GD-AlSi5", "G-AlMg5", "德国", "德国", "DIN", "AIRLA", "法国 NF", "A-G3T", "A-G11", "A-S13", "A-G6", "法国", "A-G3T", "A-Z5G", "A-G6", "NF", "BS/L", "4L53", "L74", "英国 BS", "LM10-M", "LM18-M", "LM24-M", "LM-5M", "LM5-M", "LM6-M", "LM2-M", "英国", "LM10", "LM5", "BS", "SAE", "324", "320", "美国 ASTM", "SG100A", "SC114A", "SC84A", "G10A", "S12A", "G4A", "G8A", "S5C", "520.0", "520.2", "514.0", "514.1", "712.2", "ANSI", "美  国", "AA", "俄罗斯 ГОСТ 美国 SAE", "A05140", "A05141", "A07120", "A07122", "A05200", "A05202", "ASTM", "UNS", "305", "309", "320", "324", "304", "308", "303", "俄罗斯", "ГОСТ", "АЛР1", "АЛ22", "АЛ13", "АЛ24", "АЛ11", "АЛ8", "HZL301", "HZL303", "HZL401", "HZL501", "HB", "YZAlZn11Si7(Y401)", "YZAlSi12Cu2(T108)", "YZAlSi10Mg(Y104)", "YZAlSi9Cu4(Y112)", "TZAlMg5Si1(Y302)", "YZAlSi12(Y102)", "中  国", "中国 JB", "ZL15", "ZL5", "ZL6", "YB", "ZL301", "ZL302", "ZL401", "ZL402", "GB", "类", "别", "铅", "镁", "合", "金", "铝", "锌", "合", "金", "类", "别", "压", "铸", "铝", "合", "金"]}]
+}

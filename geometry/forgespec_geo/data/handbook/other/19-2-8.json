@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-2-8「管内液面空气柱固有频率」的原样数据（第19篇  机械振动的控制及利用 / 第2章  机械振动的基础资料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-2-8 \"管内液面空气柱固有频率\" as printed (第19篇  机械振动的控制及利用 / 第2章  机械振动的基础资料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 896 页表 19-2-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 896, table 19-2-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-2-8",
+ "layer": "other",
+ "tier": "raw",
+ "title": "管内液面空气柱固有频率",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   896
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第2章  机械振动的基础资料",
+  "section": "4.1 单自由度系统的固有角频率"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 896, "text": ["管内液面及空气柱振动的固有角频率", "固有角频率ωn/rad·s-1", "简  图", "序号", "系统形式", "2g", "等截面U形管中的", "ωn=", "1", "l", "液柱", "g———重力加速度,g=9.81m/s2", "gA3(A1+A2)", "ωn=", "导管连接的两容器", "lA1A2+A3(A1+A2)h", "2", "中液面的振动", "A1,A2,A3———分别为容器1、2及导管的截面积,m2", "an", "1.4p", "ωn=", "l", "ρ", "an=π、2π、3π、...", "两端闭", "an=π、2π、3π、...", "两端开", "3", "空气柱的振动", "an=π", "2、3π", "2、5π", "一端开一端闭", "2、...", "p———空气压强,Pa;", "ρ———空气密度,kg/m3", "4.2 二自由度系统的固有角频率"]}]
+}

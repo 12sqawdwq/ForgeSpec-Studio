@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-2-2「周期振动幅值表示法」的原样数据（第19篇  机械振动的控制及利用 / 第2章  机械振动的基础资料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-2-2 \"周期振动幅值表示法\" as printed (第19篇  机械振动的控制及利用 / 第2章  机械振动的基础资料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 886 页表 19-2-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 886, table 19-2-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-2-2",
+ "layer": "other",
+ "tier": "raw",
+ "title": "周期振动幅值表示法",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   886
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第2章  机械振动的基础资料",
+  "section": "1.2 周期振动幅值表示法"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 886, "tables": [
+   {"header_rows": 6, "rows": [
+     [["名 称"], ["幅 值"], ["简谐振动幅值比"], ["简 图"]],
+     [["峰值A"], ["x(t)的最大值"], ["1"], []],
+     [["峰峰值A", "FF"], ["x(t)的最大值和最小值之差"], ["2"], []],
+     [["平均绝对值A"], ["1 ∫T", "|x(t)|dt", "T 0"], ["0.636"], []],
+     [["均方值A", "ms"], ["1 ∫T", "x2(t)dt", "T 0"], ["—"], []],
+     [["均方根值(有效值)A", "rms"], ["1 ∫T", "x2(t)dt", "T 0"], ["0.707"], []]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["名 称"], ["幅 值"], ["简谐振动幅值比"], ["简 图"]]},
+      {"row": 1, "cells": [["峰值A"], ["x(t)的最大值"], ["1"], []]},
+      {"row": 2, "cells": [["峰峰值A", "FF"], ["x(t)的最大值和最小值之差"], ["2"], []]},
+      {"row": 3, "cells": [["平均绝对值A"], ["1 ∫T", "|x(t)|dt", "T 0"], ["0.636"], []]},
+      {"row": 4, "cells": [["均方值A", "ms"], ["1 ∫T", "x2(t)dt", "T 0"], ["—"], []]},
+      {"row": 5, "cells": [["均方根值(有效值)A", "rms"], ["1 ∫T", "x2(t)dt", "T 0"], ["0.707"], []]}]}}]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-2-215「减速器装配布置型式」的原样数据（第17篇  减速器、变速器 / 第2章  标准减速器及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-2-215 \"减速器装配布置型式\" as printed (第17篇  减速器、变速器 / 第2章  标准减速器及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 441–442 页表 17-2-215，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 441–442, table 17-2-215, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-2-215",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "减速器装配布置型式",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   441,
+   442
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第2章  标准减速器及产品",
+  "section": "13.2 装配布置型式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 441, "text": ["装配布置型式", "平行轴减速器", "直交轴减速器", "TH.SH", "TB.SH", "TH.SV         实心轴", "TB.SV         实心轴"]},
+  {"page": 442, "text": ["TH.DH", "TB.DH", "TH.DM", "带胀紧盘空心轴", "TB.DM", "带胀紧盘空心轴", "TH.DV", "TB.DV", "TH.HH", "TB.HH", "TH.HM", "空心轴", "TB.HM", "空心轴", "TH.HV", "TB.HV", "注:1.箭头表示工作机驱动轴插入方向。", "2.篇幅限制,略去输出轴的法兰轴结构形式。", "13.3 外形、安装尺寸", "TH、TB系列减速器均有卧式和立式两种安装方式;由于篇幅限制,本手册仅列入卧式安装方式。略去23~26的", "规格。用户选用立式安装方式时,可选强制润滑或油浸润滑(带补偿油箱),相关安装尺寸详见生产厂家样本。", "TH1SH型减速器的安装尺寸(规格1~19)"]}]
+}

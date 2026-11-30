@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-88「美国锥齿轮精度」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-88 \"美国锥齿轮精度\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1295 页表 15-3-88，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1295, table 15-3-88, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-88",
+ "layer": "other",
+ "tier": "raw",
+ "title": "美国锥齿轮精度",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1295
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "11.3 ANSI/AGMA2005—B88与GB/T11365—1989锥齿轮精度等级对照"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1295, "text": ["美国锥齿轮精度(ANSI/AGMA 2005—B88)", "许用齿距累积误差/μm", "dm", "mm", "150", "6", "19", "28", "38", "53", "74", "104", "170", "300", "12.5", "33", "46", "61", "86", "122", "173", "260", "600", "12.5", "38", "53", "71", "102", "147", "208", "330", "13", "12", "11", "10", "9", "8", "7", "精度级", "4", "5", "6", "7", "8", "9", "精度级", "150", "240", "18", "28", "45", "63", "90", "125", "300", "470", "25", "40", "63", "90", "125", "180", "520", "800", "32", "50", "80", "112", "160", "221", "齿距累积误差Fp/μm", "dm", "L", "中国锥齿轮精度(GB/T11365—1989)"]}]
+}

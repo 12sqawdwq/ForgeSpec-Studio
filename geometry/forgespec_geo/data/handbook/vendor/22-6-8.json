@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-8「1.1.6 动圈式伺服阀(SVA8、SVA10)」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-8 \"1.1.6 动圈式伺服阀(SVA8、SVA10)\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1090–1091 页表 22-6-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1090–1091, table 22-6-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-8",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "1.1.6 动圈式伺服阀(SVA8、SVA10)",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1090,
+   1091
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "1.1 国内电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1090, "text": ["结", "构", "及", "型", "号", "意", "义"]},
+  {"page": 1091, "text": ["规格", "SVA8-□-□/□", "SVA10-□-□/□", "性能", "额定流量Qn/L·min-1", "6.3", "10", "16", "25", "31.5", "40", "63", "80", "100", "125", "160", "200", "250", "300", "工作压力ps/MPa", "1~31.5", "1~20", "最大回油背压/MPa", "≤5", "额定电流In/mA", "300,1000", "线圈电阻/Ω", "30,5", "<0.5+5%Qn", "<0.5+5%Qn", "零耗流量/L·min-1", "滞环/%", "<0.5", "线性度/%", "<7.5", "技", "对称度/%", "<10", "术", "分辨率/%", "<0.5", "性", "零偏/%", "<3", "能", "<2(ps变化±15%时)", "压力零漂/%", "温度零漂/%", "油温每变40°C时<2", "压力增益/%ps,1%In", ">40", "频宽(-3dB)/Hz", ">100", ">50", "工作液体", "矿物油(黏度20~40mm2/s)", "工作油温/°C", "20~60", "要求系统清洁度", "≤10μm", "质量/kg", "4.2", "14.2", "配套放大器", "YCF-6", "生产厂", "北京机械工业自动化研究所", "特", "性", "曲", "线"]}]
+}

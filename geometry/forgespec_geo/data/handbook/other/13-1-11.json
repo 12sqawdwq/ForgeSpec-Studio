@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 13-1-11「滚珠丝杠滚道截面形状」的原样数据（第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 13-1-11 \"滚珠丝杠滚道截面形状\" as printed (第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 742 页表 13-1-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 742, table 13-1-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "13-1-11",
+ "layer": "other",
+ "tier": "raw",
+ "title": "滚珠丝杠滚道截面形状",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   742
+  ],
+  "part": "第13篇  螺旋传动、摩擦轮传动",
+  "chapter": "第1章  螺旋传动",
+  "section": "2.2 滚珠丝杠副的结构及分类"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 742, "text": ["滚道法向截面形状与特点", "单 圆 弧 形", "双 圆 弧 形", "截", "面", "形", "状", "能保持一定的接触角α,传动效率、承载能力和轴向", "磨削滚道的砂轮成形比较方便,容易得到较高的精", "刚度比较稳定,但砂轮成形较复杂,不易获得较高的加", "度,但接触角α 不易控制,它随初始间隙和轴向力大小", "特", "工精度,螺旋槽底部不与滚珠接触,可存纳一定的润滑", "而变化,因而其传动效率、承载能力和轴向刚度均不够", "油与脏物,使磨损减小,对滚珠流畅性有利", "稳定", "点", "适用于双螺母预紧和单螺母增大钢球预紧,以消除轴", "适用于单螺母变位导程预紧结构的滚珠丝杠副", "向间隙"]}]
+}

@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-1-100「常用截面弯曲中心」的原样数据（第1篇   一般设计资料 / 第1章  常用基础资料和公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-1-100 \"常用截面弯曲中心\" as printed (第1篇   一般设计资料 / 第1章  常用基础资料和公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 164 页表 1-1-100，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 164, table 1-1-100, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-1-100",
+ "layer": "other",
+ "tier": "raw",
+ "title": "常用截面弯曲中心",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   164
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第1章  常用基础资料和公式",
+  "section": ") t2"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 164, "text": ["常用截面弯曲中心的位置", "序号", "截面形状", "弯曲中心位置", "序号", "截面形状", "弯曲中心位置", "具有两个对称轴的", "1", "两对称轴的交点", "槽形薄壁截面", "截面", "b", "1", "实心截面或闭口薄", "通常与形心位置很", "t", "2", "壁截面", "接近", "t", "3b2t1", "ez=", "5", "各窄条矩形中心线", "h", "6bt1+ht", "S", "汇交于一点的开口薄", "壁组合截面", "1", "在各矩形中心线的", "3", "t", "S", "汇交点", "e", "b", "z", "S", "I字形薄壁截面(非", "环形段薄壁截面", "对称)", "e=2(sinα-αcosα)", "(α-sinαcosα)r", "b", "1", "1", "r", "α", "t", "t1b3", "6", "当α=π", "2 e=4", "S", "1", "π r", "ey=", "4", "h", "O", "α", "t", "α", "t1b3", "1+t2b3", "t", "α=π e=2r", "S", "2", "h", "y", "2", "e", "e", "t", "b", "2", "注:对于非对称开口薄壁截面梁,要求载荷通过截面的某特定点如图中S,且载荷所在平面平行于形心主惯性平面,此时", "梁不产生扭转变形,只产生平面弯曲,此特定点S称为截面的弯曲中心。"]}]
+}

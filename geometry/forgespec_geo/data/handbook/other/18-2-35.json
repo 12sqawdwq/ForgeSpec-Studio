@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-2-35「传感器转换原理代号」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-2-35 \"传感器转换原理代号\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第2章  常用电器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 797 页表 18-2-35，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 797, table 18-2-35, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-2-35",
+ "layer": "other",
+ "tier": "raw",
+ "title": "传感器转换原理代号",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   797
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第2章  常用电器",
+  "section": "5.1 传感器命名法及代码(摘自GB/T7666—2005)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 797, "text": ["转换原理代号举例", "转换原理", "代号", "转换原理", "代号", "转换原理", "代号", "DR", "FX", "RF", "电容", "分子信标", "热辐射", "DW", "GD", "RH", "电位器", "光导", "热释电", "DZ", "GF", "RL", "电阻", "光伏", "热离子化", "DC", "GX", "SF", "电磁", "光纤", "伺服", "DG", "GS", "SZ", "电感", "光栅", "石英振子", "DL", "HE", "SD", "电离", "霍尔", "隧道效应", "DH", "HX", "SB", "电化学", "红外吸收", "声表面波", "DO", "HF", "SQ", "电涡流", "化学发光", "生物亲和性", "DD", "HS", "WL", "电导", "核辐射", "涡轮", "DJ", "HZ", "WJ", "电解", "核磁共振", "涡街", "DY", "KD", "WS", "电晕放电", "控制电位电解法", "微生物", "DZ", "JG", "XZ", "电紫外光谱", "晶体管", "谐振", "BJ", "PN结", "PN", "XB", "表面等离子激原共振", "消失波", "CD", "LX", "YB", "磁电", "离子选择电极", "应变", "CZ", "LT", "YD", "磁阻", "离子通道", "压电", "CY", "M", "YZ", "差压", "酶", "压阻", "CB", "MY", "YG", "差动变压器", "免疫", "荧光", "CX", "NC", "ZK", "场效应管", "浓差电池", "阻抗", "超声(波)", "CS", "RD", "ZZ", "热电", "转子", "FZ", "ED", "—", "—", "浮子", "热导", "浮子-干簧管", "FH", "RS", "—", "—", "热丝"]}]
+}

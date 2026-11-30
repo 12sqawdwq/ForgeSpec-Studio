@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-154「M类硬质合金牌号对照」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-154 \"M类硬质合金牌号对照\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1374 页表 3-1-154，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1374, table 3-1-154, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-154",
+ "layer": "other",
+ "tier": "raw",
+ "title": "M类硬质合金牌号对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1374
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "4.4 各国硬质合金牌号对照"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1374, "tables": [
+   {"header_rows": 6, "rows": [
+     [["国际标准", "化组织", "ISO"], ["中 国"], [], ["德 国"], [], [], ["法 国"], [], ["日 本"], []],
+     [[], ["YB"], ["Diamond"], ["DIN"], ["Widia"], ["Unit"], ["Tykram"], ["Carbex"], ["JIS"], ["Igetalloy"]],
+     [["M10"], ["YW1"], [], ["M1"], ["AT10", "TG,TN"], ["UA10", "UH51B"], ["TU1"], ["CU10", "RW2110"], ["M10"], ["U10E"]],
+     [["M20"], ["YW2"], [], ["M2"], ["AT15", "TG,TN", "TR"], ["UA20", "UH51B"], ["TU2"], ["CU20", "RW2110"], ["M20"], ["U2"]],
+     [["M30"], [], [], [], ["TR", "TTR"], ["UA30"], ["THX"], ["CU30"], ["M30"], []],
+     [["M40"], [], [], [], ["TR", "TTR"], ["UA40"], [], ["CH10"], ["M40"], ["A40"]]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["国际标准", "化组织", "ISO"], ["中 国"], [], ["德 国"], [], [], ["法 国"], [], ["日 本"], []]},
+      {"row": 1, "cells": [[], ["YB"], ["Diamond"], ["DIN"], ["Widia"], ["Unit"], ["Tykram"], ["Carbex"], ["JIS"], ["Igetalloy"]]},
+      {"row": 2, "cells": [["M10"], ["YW1"], [], ["M1"], ["AT10", "TG,TN"], ["UA10", "UH51B"], ["TU1"], ["CU10", "RW2110"], ["M10"], ["U10E"]]},
+      {"row": 3, "cells": [["M20"], ["YW2"], [], ["M2"], ["AT15", "TG,TN", "TR"], ["UA20", "UH51B"], ["TU2"], ["CU20", "RW2110"], ["M20"], ["U2"]]},
+      {"row": 4, "cells": [["M30"], [], [], [], ["TR", "TTR"], ["UA30"], ["THX"], ["CU30"], ["M30"], []]},
+      {"row": 5, "cells": [["M40"], [], [], [], ["TR", "TTR"], ["UA40"], [], ["CH10"], ["M40"], ["A40"]]}]}}]}]
+}

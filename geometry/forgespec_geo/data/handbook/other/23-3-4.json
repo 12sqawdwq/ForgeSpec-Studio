@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-3-4「除油型过滤器工作原理」的原样数据（第23篇  气压传动 / 第3章  压缩空气净化处理装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-3-4 \"除油型过滤器工作原理\" as printed (第23篇  气压传动 / 第3章  压缩空气净化处理装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1332 页表 23-3-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1332, table 23-3-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-3-4",
+ "layer": "other",
+ "tier": "raw",
+ "title": "除油型过滤器工作原理",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1332
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第3章  压缩空气净化处理装置",
+  "section": "2.3 除油型过滤器(油雾分离器)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1332, "text": ["当含有油雾(0.3~5μm焦油粒子等)的压缩空气通过聚凝式滤芯内部", "向外输出,微小的例子同布朗运动受阻产生相互之间的碰撞。粒子逐渐", "工", "变大,合成较大油滴而进入多孔质的泡沫塑料层表面。由于重力的作", "作", "用,油滴沉落到滤杯底部,以便清除,详见右图", "原", "理", "1—多孔金属筒;2—纤维层(0.3μm);", "3—泡沫塑料;4—过滤纸", "一般采用与油脂有较好糅合性的玻璃纤维、纤维素、陶瓷材料", "性", "滤芯材料", "能", "参", "过滤精度/μm", "1、0.3、0.01", "数", "(1)除油型过滤器(油雾分离器)应安装在除水滤灰型(过滤器)的下游,高精度的油雾过滤器应安装在干燥器的", "下游", "注", "(2)实际使用时的流量不应超过最大允许流量,以防止油滴再次被雾化", "意", "(3)当进出口两端压力超过0.07MPa时,表明其滤芯堵塞严重,应及时更换,避免已被减少滤芯的通道,其流速增大", "事", "项", "而引起油滴被再次雾化", "(4)安装时应注意进气口和出气口的位置,它与除水滤灰型过滤器有所不同"]}]
+}

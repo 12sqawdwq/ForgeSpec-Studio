@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-3-40「滚动导轨块主要尺寸与载荷」的原样数据（第8篇  轴承 / 第3章  直线运动滚动功能部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-3-40 \"滚动导轨块主要尺寸与载荷\" as printed (第8篇  轴承 / 第3章  直线运动滚动功能部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1375 页表 8-3-40，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1375, table 8-3-40, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-3-40",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "滚动导轨块主要尺寸与载荷",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1375
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第3章  直线运动滚动功能部件",
+  "section": "7.2 滚动导轨块系列产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1375, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型号"], ["主要尺寸/mm"], [], [], [], [], [], [], [], [], ["额定载荷/kN"], []],
+     [[], ["A"], ["B"], ["C"], ["D"], ["E"], ["F±0.1"], ["G±0.1"], ["H"], ["J"], ["动载荷C"], ["静载荷C", "0"]],
+     [["HJG-K3475C", "HJG-K47104C", "HJG-K64140C"], ["12.7", "20", "27"], ["34", "47", "64"], ["75", "104", "140"], ["18.7", "28", "37"], ["57", "85", "115"], ["27.7", "39", "49"], ["27", "38", "51"], ["23.7", "30", "37"], ["φ3", "φ5", "φ5.5"], ["33", "68", "110"], ["36", "88.5", "140"]]],
+    "normalized": {"columns": ["型号", "主要尺寸/mm / A", "主要尺寸/mm / B", "主要尺寸/mm / C", "主要尺寸/mm / D", "主要尺寸/mm / E", "主要尺寸/mm / F±0.1", "主要尺寸/mm / G±0.1", "主要尺寸/mm / H", "主要尺寸/mm / J", "额定载荷/kN / 动载荷C", "额定载荷/kN / 静载荷C 0"],
+     "rows": [
+      ["HJG-K3475C", "12.7", "34", "75", "18.7", "57", "27.7", "27", "23.7", "φ3", "33", "36"],
+      ["HJG-K47104C", "20", "47", "104", "28", "85", "39", "38", "30", "φ5", "68", "88.5"],
+      ["HJG-K64140C", "27", "64", "140", "37", "115", "49", "51", "37", "φ5.5", "110", "140"]],
+     "unaligned": [
+      ]}}]}]
+}

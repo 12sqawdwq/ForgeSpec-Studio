@@ -4,8 +4,8 @@
   "en": "Handbook table 5-7-6 \"避免人体挤压最小间距\" as printed (第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 2006 页表 5-7-6，手册注明依据 GB/T 12265.1、GB/T 15706.1。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 2006, table 5-7-6, citing GB/T 12265.1, GB/T 15706.1. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 2006–2007 页表 5-7-6，手册注明依据 GB/T 12265.1、GB/T 15706.1。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 2006–2007, table 5-7-6, citing GB/T 12265.1, GB/T 15706.1. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "5-7-6",
  "layer": "L1",
@@ -18,14 +18,40 @@
  "source": {
   "volume": 1,
   "pages": [
-   2006
+   2006,
+   2007
   ],
   "part": "第5篇  机械产品结构设计",
   "chapter": "第7章  避免或减少对人损害的结构设计准则",
   "section": "1.2 避免人体各部位挤压的最小间距(摘自GB/T12665.3—1997)"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 2006, "text": ["或卷入的危险。如果表中的数值不能保证足够的安全,则应增加适当的余量(可以参考GB/T15706.1,GB/T", "15706.2,GB/T12265.1)。", "mm"]}]
+  {"page": 2006, "tables": [
+   {"header_rows": 5, "rows": [
+     [["身体部位"], ["最小间距a"], ["示图"], ["身体部位"], ["最小间距a"], ["示图"]],
+     [["身体"], ["500"], ["a"], ["腿"], ["250"], ["a"]],
+     [["头部"], ["300"], ["a"], ["脚"], ["120"], ["a"]],
+     [["臂"], ["120"], ["a"], ["脚趾"], ["50"], ["a"]],
+     [[], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["身体部位"], ["最小间距a"], ["示图"], ["身体部位"], ["最小间距a"], ["示图"]]},
+      {"row": 1, "cells": [["身体"], ["500"], ["a"], ["腿"], ["250"], ["a"]]},
+      {"row": 2, "cells": [["头部"], ["300"], ["a"], ["脚"], ["120"], ["a"]]},
+      {"row": 3, "cells": [["臂"], ["120"], ["a"], ["脚趾"], ["50"], ["a"]]},
+      {"row": 4, "cells": [[], [], [], [], [], []]}]}}]},
+  {"page": 2007, "tables": [
+   {"header_rows": 2, "rows": [
+     [["身体部位"], ["最小间距a"], ["示图"], ["身体部位"], ["最小间距a"], ["示图"]],
+     [["手腕拳"], ["100"], ["a"], ["手指"], ["25"], ["a"]]],
+    "normalized": {"columns": ["", "", "", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["身体部位"], ["最小间距a"], ["示图"], ["身体部位"], ["最小间距a"], ["示图"]]},
+      {"row": 1, "cells": [["手腕拳"], ["100"], ["a"], ["手指"], ["25"], ["a"]]}]}}]}]
 }

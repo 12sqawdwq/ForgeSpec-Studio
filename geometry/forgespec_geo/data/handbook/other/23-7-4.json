@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-7-4「普通与带开关真空发生器特性」的原样数据（第23篇  气压传动 / 第7章  真空元件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-7-4 \"普通与带开关真空发生器特性\" as printed (第23篇  气压传动 / 第7章  真空元件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1644 页表 23-7-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1644, table 23-7-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-7-4",
+ "layer": "other",
+ "tier": "raw",
+ "title": "普通与带开关真空发生器特性",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1644
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第7章  真空元件",
+  "section": "2.2 普通真空发生器及带喷射开关真空发生器的技术特性"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1644, "tables": [
+   {"header_rows": 3, "rows": [
+     [["名 称"], ["简 图"], ["技 术 特 性"]],
+     [["普通真空发生器"], [], ["压缩空气从进气口1流到排气口3并在喷射器原理的作用下,在气口2产", "生真空。 通过在排气口3安装消声器,可以使排气过程中所产生的噪声进", "一步降低"]],
+     [["带喷射开", "关真空发生器"], [], ["压缩空气从进气口1流到排气口3并在喷射器原理的作用下,在气口2产", "生真空。 与此同时,压缩空气向一个容积为32cm3的储气罐充气,一旦输入", "压力被切断,该储气罐会释放喷射器脉冲,使工件可靠地从吸盘脱离。 在压", "力为6bar、抽气能力为1m时的最大切换频率为10Hz"]]],
+    "normalized": {"columns": ["", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["名 称"], ["简 图"], ["技 术 特 性"]]},
+      {"row": 1, "cells": [["普通真空发生器"], [], ["压缩空气从进气口1流到排气口3并在喷射器原理的作用下,在气口2产", "生真空。 通过在排气口3安装消声器,可以使排气过程中所产生的噪声进", "一步降低"]]},
+      {"row": 2, "cells": [["带喷射开", "关真空发生器"], [], ["压缩空气从进气口1流到排气口3并在喷射器原理的作用下,在气口2产", "生真空。 与此同时,压缩空气向一个容积为32cm3的储气罐充气,一旦输入", "压力被切断,该储气罐会释放喷射器脉冲,使工件可靠地从吸盘脱离。 在压", "力为6bar、抽气能力为1m时的最大切换频率为10Hz"]]}]}}]}]
+}

@@ -1,0 +1,74 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-167「RFB型过滤器外形尺寸」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-167 \"RFB型过滤器外形尺寸\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 762 页表 21-8-167，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 762, table 21-8-167, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-167",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "RFB型过滤器外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   762
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "4.5 过滤器产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 762, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], ["A"], ["B"], ["C"], ["D"], ["E"], ["F"], ["G"], ["H"], ["J"], ["K"], ["L"], ["N"], ["P"], ["M"], ["a"], ["b"], ["S"], ["T"]],
+     [["C", "RFB-25×※", "Y"], ["78"], ["167"], ["348+Y"], ["124"], ["175"], ["96.5"], ["58"], ["168"], ["75"], ["150"], ["90"], ["7"], ["55"], ["M10"], ["102"], ["78"], ["80"], ["43"]],
+     [["C", "RFB-40×※", "Y"], [], [], ["374+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["C", "RFB-63×※", "Y"], [], [], ["411+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["C", "RFB-100×※", "Y"], [], [], ["473+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["C", "RFB-160×※", "Y"], [], [], ["548+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["C", "RFB-250×※", "Y"], ["120"], ["210"], ["558+Y"], ["186"], ["250"], ["132"], ["74"], ["245"], ["112"], ["225"], ["132"], ["9"], ["80"], ["M12"], ["140"], ["106"], ["110"], ["62"]],
+     [["C", "RFB-400×※", "Y"], [], [], ["708+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["C", "RFB-630×※", "Y"], [], [], ["877+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["C", "RFB-800×※", "Y"], [], [], ["948+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["C", "RFB-1000×※", "Y"], [], [], ["1114+Y"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型 号", "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "N", "P", "M", "a", "b", "S", "T"],
+     "rows": [
+      ["C", "78", "167", "348+Y", "124", "175", "96.5", "58", "168", "75", "150", "90", "7", "55", "M10", "102", "78", "80", "43"],
+      ["RFB-25×※", "78", "167", "348+Y", "124", "175", "96.5", "58", "168", "75", "150", "90", "7", "55", "M10", "102", "78", "80", "43"],
+      ["Y", "78", "167", "348+Y", "124", "175", "96.5", "58", "168", "75", "150", "90", "7", "55", "M10", "102", "78", "80", "43"],
+      ["C", null, null, "374+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-40×※", null, null, "374+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "374+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", null, null, "411+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-63×※", null, null, "411+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "411+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", null, null, "473+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-100×※", null, null, "473+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "473+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", null, null, "548+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-160×※", null, null, "548+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "548+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", "120", "210", "558+Y", "186", "250", "132", "74", "245", "112", "225", "132", "9", "80", "M12", "140", "106", "110", "62"],
+      ["RFB-250×※", "120", "210", "558+Y", "186", "250", "132", "74", "245", "112", "225", "132", "9", "80", "M12", "140", "106", "110", "62"],
+      ["Y", "120", "210", "558+Y", "186", "250", "132", "74", "245", "112", "225", "132", "9", "80", "M12", "140", "106", "110", "62"],
+      ["C", null, null, "708+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-400×※", null, null, "708+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "708+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", null, null, "877+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-630×※", null, null, "877+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "877+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", null, null, "948+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-800×※", null, null, "948+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "948+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["C", null, null, "1114+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["RFB-1000×※", null, null, "1114+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["Y", null, null, "1114+Y", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

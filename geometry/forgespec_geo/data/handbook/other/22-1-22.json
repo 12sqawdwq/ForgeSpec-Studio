@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-1-22「8.3.2 离散控制系统的脉冲传递函数」的原样数据（第22篇  液压控制 / 第1章  控制理论基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-1-22 \"8.3.2 离散控制系统的脉冲传递函数\" as printed (第22篇  液压控制 / 第1章  控制理论基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 879 页表 22-1-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 879, table 22-1-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-1-22",
+ "layer": "other",
+ "tier": "raw",
+ "title": "8.3.2 离散控制系统的脉冲传递函数",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   879
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第1章  控制理论基础",
+  "section": "8.3 脉冲传递函数"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 879, "text": ["C(z)=G(z)R(z)", "1+GH(z)", "G(z)R(z)", "C(z)=", "1+G(z)H(z)", "RG(z)", "C(z)=", "1+HG(z)", "G2(z)RG1(z)", "C(z)=", "1+G1G2H(z)", "G1(z)G2(z)R(z)", "C(z)=", "1+G1(z)G2H(z)", "8.4 离散控制系统分析", "8.4.1 稳定性分析", "(1)稳定条件", "离散控制系统稳定的充要条件是其特征方程的根全部分布在Z平面上以原点为圆心的单位圆内,如图22-1-41所示。", "图22-1-42", "图22-1-41"]}]
+}

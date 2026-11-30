@@ -1,0 +1,67 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-122「2.2.23 BOSCH功率放大器(带与不带缓冲电子放大器)」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-122 \"2.2.23 BOSCH功率放大器(带与不带缓冲电子放大器)\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1212 页表 22-6-122，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1212, table 22-6-122, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-122",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.23 BOSCH功率放大器(带与不带缓冲电子放大器)",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1212
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1212, "tables": [
+   {"header_rows": 3, "rows": [
+     [["技", "术", "性", "能"], ["型号"], [], ["2STV"], ["2/2V"], ["2STV-RGC2"], ["2/2V-RGC1"]],
+     [[], [], [], ["不带缓冲电子放大器"], [], ["带缓冲电子放大器"], []],
+     [[], ["应用对象"], [], ["先导式闭环控制比例阀"], ["插装式比例节流阀"], ["先导式4/3比例方向阀"], ["插装式比例节流阀"]],
+     [[], ["质量/kg"], [], ["0.2"], [], ["0.25"], []],
+     [[], ["电源U 至z -b", "B 2 2"], [], ["24VDC额定值,电源电压21~40V,交流电压整流,U =21~28V(全波单相整流)", "ms"], [], [], []],
+     [[], ["输入电流"], [], ["1.5A,该值会随着U 最小值减小和控制电磁铁用电缆长度加长而升高", "B"], [], [], []],
+     [[], ["位移传感器电源"], [], ["b30:-15V"], [], [], []],
+     [[], [], [], ["z30:+15V"], [], [], []],
+     [[], ["先", "导", "级"], ["实际信号值"], ["b22:0~±10V,R>20kΩ", "i"], [], [], []],
+     [[], [], ["实际信号参考值"], ["b24"], [], [], []],
+     [[], ["主", "级"], ["实际信号值"], ["b26:0~±10V,R>20kΩ", "i"], [], [], []],
+     [[], [], ["实际信号参考值"], ["b28"], [], [], []],
+     [[], ["电磁铁输出b6-b8"], [], ["脉宽调制式电流调节,I =2.7A", "max"], [], [], []],
+     [[], ["放大器/阀引线"], [], ["电磁铁引线:20m时为1.5mm2;20~60m时为2.5mm2"], [], [], []],
+     [[], [], [], ["位移传感器:4mm×0.5mm(屏蔽)"], [], [], []],
+     [[], ["特点"], [], ["测量回路开路保护;带PID调节的位移控制;脉宽调制输出级"], [], [], []],
+     [[], [], [], ["快速激发和关断;输出短路保护"], [], [], []]],
+    "normalized": {"columns": ["技 术 性 能", "型号 / 应用对象", "型号", "2STV / 不带缓冲电子放大器 / 先导式闭环控制比例阀", "2/2V / 不带缓冲电子放大器 / 插装式比例节流阀", "2STV-RGC2 / 带缓冲电子放大器 / 先导式4/3比例方向阀", "2/2V-RGC1 / 带缓冲电子放大器 / 插装式比例节流阀"],
+     "rows": [
+      [null, "质量/kg", null, "0.2", null, "0.25", null],
+      [null, "电源U 至z -b", null, "24VDC额定值,电源电压21~40V,交流电压整流,U =21~28V(全波单相整流)", null, null, null],
+      [null, "B 2 2", null, "ms", null, null, null],
+      [null, "输入电流", null, "1.5A,该值会随着U 最小值减小和控制电磁铁用电缆长度加长而升高", null, null, null],
+      [null, "输入电流", null, "B", null, null, null],
+      [null, "位移传感器电源", null, "b30:-15V", null, null, null],
+      [null, null, null, "z30:+15V", null, null, null],
+      [null, null, "实际信号参考值", "b24", null, null, null],
+      [null, "主", "实际信号值", "b26:0~±10V,R>20kΩ", null, null, null],
+      [null, "级", "实际信号值", "i", null, null, null],
+      [null, null, "实际信号参考值", "b28", null, null, null],
+      [null, "电磁铁输出b6-b8", null, "脉宽调制式电流调节,I =2.7A", null, null, null],
+      [null, "电磁铁输出b6-b8", null, "max", null, null, null],
+      [null, "放大器/阀引线", null, "电磁铁引线:20m时为1.5mm2;20~60m时为2.5mm2", null, null, null],
+      [null, null, null, "位移传感器:4mm×0.5mm(屏蔽)", null, null, null],
+      [null, "特点", null, "测量回路开路保护;带PID调节的位移控制;脉宽调制输出级", null, null, null],
+      [null, null, null, "快速激发和关断;输出短路保护", null, null, null]],
+     "unaligned": [
+      {"row": 8, "cells": [[], ["先", "导", "级"], ["实际信号值"], ["b22:0~±10V,R>20kΩ", "i"], [], [], []]}]}}]}]
+}

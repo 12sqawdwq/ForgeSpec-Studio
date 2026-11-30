@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-7-80「DBT/DBWT遥控溢流阀外形尺寸」的原样数据（第21篇  液压传动 / 第7章  液压控制阀）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-7-80 \"DBT/DBWT遥控溢流阀外形尺寸\" as printed (第21篇  液压传动 / 第7章  液压控制阀). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 494–495 页表 21-7-80，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 494–495, table 21-7-80, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-7-80",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "DBT/DBWT遥控溢流阀外形尺寸",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   494,
+   495
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第7章  液压控制阀",
+  "section": "3.2 DBT/DBWT型遥控溢流阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 494, "text": ["遥", "控", "溢", "流", "阀", "1—Z4型插头;2—插头颜色:灰色;3—Z5型插头;4—Z5L型插头;5—5通径电磁阀;6—标牌;7—控制油外排口Y;8—刻度", "套;9—螺母(只用于31.5MPa);10—调节方式“1”;11—调节方式“2”;12—调节方式“3”;13—电磁铁“ a”;14—故障检查", "按钮"]},
+  {"page": 495, "text": ["安", "装", "底", "板", "15—安装连接板的切口轮廓中心点;16—安装连接板的切口轮廓", "型  号", "扭矩/N·m", "质量/kg", "阀的固定螺栓必须单独外购", "4×M8×40GB/T70.1", "G51/1", "31", "1", "3.3 DB/DBW型先导式溢流阀、电磁溢流阀(5X系列)", "DB/DBW型先导式溢流阀具有压力高、调压性能平稳、最低调节压力低和调压范围大等特点。DB型阀主要", "用于控制系统的压力;DBW型电磁溢流阀也可以控制系统的压力并能在任意时刻使之卸荷。", "图21-7-39 特性曲线", "(曲线是在外部先导无压泄油下绘制的;内部先导", "泄油时必须将B口压力加到所示值上)"]}]
+}

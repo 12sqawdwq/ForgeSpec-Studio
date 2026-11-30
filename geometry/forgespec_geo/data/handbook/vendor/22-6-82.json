@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-82「2.1.11 4WRA型电磁比例换向阀」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-82 \"2.1.11 4WRA型电磁比例换向阀\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1172 页表 22-6-82，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1172, table 22-6-82, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-82",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.1.11 4WRA型电磁比例换向阀",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1172
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.1 国内比例阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1172, "text": ["通径/mm", "6", "10", "A、B、P口", "32", "32", "工作压力", "O口", "16", "16", "/MPa", "43", "95", "流量/L·min-1", "过滤要求/μm", "≤20", "重复精度/%", "<3", "<2", "滞环/%", "<6", "<5", "-3dB下的频率响应/Hz", "5", "3", "技", "矿物油、磷酸酯液", "介质", "术", "-20~70", "介质温度/°C", "(2.8~380)×10-6", "介质黏度/m2·s-1", "性", "1.75", "5.9", "二位阀", "能", "质量/kg", "2.5", "7.5", "、", "三位阀", "型", "直流,24V", "电源", "号", "单个电磁铁最大电流/A", "1.5", "意", "(在20°C)冷值", "5.4", "10", "线圈电", "阻/Ω", "义", "8.1", "15", "最大热态值", "最高环境温度/°C", "50", "线圈温度/°C", "150", "IP65", "绝缘要求", "VT-3013S30", "VT-3014S30", "配套放大器", "(24V桥式整流)", "VT-3017S30", "VT-3018S30", "特", "性", "曲", "线", "注:生产厂家为北京华德液压集团液压阀分公司。"]}]
+}

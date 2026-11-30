@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-6-146「2.2.37 力士乐(REXROTH)VT5001至VT5004和VT5010,2X系列VT5003,4X系列电子放大器」的原样数据（第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-6-146 \"2.2.37 力士乐(REXROTH)VT5001至VT5004和VT5010,2X系列VT5003,4X系列电子放大器\" as printed (第22篇  液压控制 / 第6章  伺服阀、比例阀及伺服缸主要产品简介). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1244 页表 22-6-146，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1244, table 22-6-146, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-6-146",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "2.2.37 力士乐(REXROTH)VT5001至VT5004和VT5010,2X系列VT5003,4X系列电子放大器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1244
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第6章  伺服阀、比例阀及伺服缸主要产品简介",
+  "section": "2.2 国外电液伺服阀主要产品"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1244, "text": ["型", "号", "意", "义", "(1)适用于带阀芯位移反馈的直控式比例阀(方向-压力和流量控制阀;型号:4WRE..A、DBETR、2FRE)的控制", "(2)带差动输入口,可切换成电流输入", "(3)滤波", "(4)稳压", "特", "(5)自振荡输出终端", "(6)感应位移传感器的振荡器和解调器", "点", "(7)PID调节器", "(8)装有一个用于“断开”斜坡时间的继电器", "(9)斜坡发生器", "(10)具有断线识别功能,及LED-显示", "24VDC(22~35VDC)", "斜坡时间(调节范围)t", "30ms~约1s或5s", "工作电压UB", "Imax=1.8(1±20%)A;R20=5.4", "<2A", "VT5001", "电流消耗I", "电磁铁", "技", "Imax=2.2(1±20%)A;R20=10", "术", "<50V·A", "电流,电阻", "VT5002,3,4,10", "功率消耗PS", "参", "2.5A", "0.5~3kHz", "保险IS", "脉冲频率f", "数", "-6V(最大负载电流5mA)", "2.5(1±10%)kHz", "电流实际值U/IB", "振荡频率f", "方", "框", "图", "/", "接", "线", "图"]}]
+}

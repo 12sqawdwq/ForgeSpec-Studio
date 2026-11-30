@@ -1,0 +1,46 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-4-4「混合型非线性力特征」的原样数据（第19篇  机械振动的控制及利用 / 第4章  非线性振动与随机振动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-4-4 \"混合型非线性力特征\" as printed (第19篇  机械振动的控制及利用 / 第4章  非线性振动与随机振动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 935 页表 19-4-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 935, table 19-4-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-4-4",
+ "layer": "other",
+ "tier": "raw",
+ "title": "混合型非线性力特征",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   935
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第4章  非线性振动与随机振动",
+  "section": "1.3 非线性力的特征曲线"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 935, "tables": [
+   {"header_rows": 1, "rows": [
+     [["序号"], ["系统说明"], ["系统图例"], ["力的特性曲线"]],
+     [["1"], ["在其间有库仑摩擦的板弹", "簧组合"], [], []],
+     [["2"], ["固定在螺栓弹簧上的圆盘,", "在旋转时由于弹簧拧紧,它与", "粗糙表面A或B压紧"], [], []],
+     [["3"], ["弹塑性系统"], [], []],
+     [["4"], ["以常压p压在粗糙表面上", "的弹性带钢"], ["P2", "x = max", "max 2fpEFb", "E———弹性模量", "F———截面面积", "b———宽度", "f———摩擦因数", "P =fpbl", "max"], ["P x", "a= ;ξ=", "P x", "max max"]],
+     [["5"], ["具有材料内阻的杆"], [], []]],
+    "normalized": {"columns": ["序号", "系统说明", "系统图例", "力的特性曲线"],
+     "rows": [
+      ["1", "在其间有库仑摩擦的板弹", null, null],
+      ["1", "簧组合", null, null],
+      ["2", "固定在螺栓弹簧上的圆盘,", null, null],
+      ["2", "在旋转时由于弹簧拧紧,它与", null, null],
+      ["2", "粗糙表面A或B压紧", null, null],
+      ["3", "弹塑性系统", null, null],
+      ["5", "具有材料内阻的杆", null, null]],
+     "unaligned": [
+      {"row": 4, "cells": [["4"], ["以常压p压在粗糙表面上", "的弹性带钢"], ["P2", "x = max", "max 2fpEFb", "E———弹性模量", "F———截面面积", "b———宽度", "f———摩擦因数", "P =fpbl", "max"], ["P x", "a= ;ξ=", "P x", "max max"]]}]}}]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-2-20「SMC IDU干燥器」的原样数据（第23篇  气压传动 / 第2章  压缩空气站、管道网路及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-2-20 \"SMC IDU干燥器\" as printed (第23篇  气压传动 / 第2章  压缩空气站、管道网路及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1325 页表 23-2-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1325, table 23-2-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-2-20",
+ "layer": "vendor",
+ "tier": "raw",
+ "title": "SMC IDU干燥器",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1325
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第2章  压缩空气站、管道网路及产品",
+  "section": "5.3 高温进气型(IDU)冷冻式空气干燥器(SMC)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1325, "tables": [
+   {"header_rows": 2, "rows": [
+     [["干燥器", "型号"], ["处理空气量", "(ANR)", "/m3·min-1"], ["进口", "空气", "温度", "/°C"], ["使用压", "力范围", "/MPa"], ["环境", "温度", "/°C"], ["电源", "电压", "/VAC"], ["消耗", "功率", "/W"], ["漏电开关", "容量/A"], ["自动排水器", "型号"], ["冷媒"], ["接管", "口径"], ["适合空", "压机", "功率", "/kW"]],
+     [["IDU3E"], ["0.32"], ["5~80"], ["0.15~", "1.0"], ["2~40"], ["单相", "110", "220"], ["180"], ["10", "(110VAC)", "5", "(220VAC)"], ["AD48"], ["HFC", "134a"], ["R 􀄖􀄥", "c"], ["2.2"]],
+     [["IDU4E"], ["0.52"], [], [], [], [], ["208"], [], [], [], ["R 1⁄􀄟", "c"], ["3.7"]],
+     [["IDU6E"], ["0.75"], [], [], [], [], ["350"], [], [], [], ["R 􀄖􀄡", "c"], ["5.5"]]],
+    "normalized": {"columns": ["干燥器 型号 / IDU3E", "处理空气量 (ANR) /m3·min-1 / 0.32", "进口 空气 温度 /°C / 5~80", "使用压 力范围 /MPa / 0.15~ 1.0", "环境 温度 /°C / 2~40", "电源 电压 /VAC / 单相 110 220", "消耗 功率 /W / 180", "漏电开关 容量/A / 10 (110VAC) 5 (220VAC)", "自动排水器 型号 / AD48", "冷媒 / HFC 134a", "接管 口径 / R 􀄖􀄥 c", "适合空 压机 功率 /kW / 2.2"],
+     "rows": [
+      ["IDU4E", "0.52", null, null, null, null, "208", null, null, null, "R 1⁄􀄟", "3.7"],
+      ["IDU4E", "0.52", null, null, null, null, "208", null, null, null, "c", "3.7"],
+      ["IDU6E", "0.75", null, null, null, null, "350", null, null, null, "R 􀄖􀄡", "5.5"],
+      ["IDU6E", "0.75", null, null, null, null, "350", null, null, null, "c", "5.5"]],
+     "unaligned": [
+      ]}}]}]
+}
