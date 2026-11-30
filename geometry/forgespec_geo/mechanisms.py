@@ -161,6 +161,20 @@ def piston_gen(v: Values):
     return body
 
 
+def _piston_height_options(v: Values) -> list[tuple[str, str, bool]]:
+    """About 0.7 x the diameter, and tall enough to enclose the pin (2.5 x pin diameter)."""
+    try:
+        d = float(v["diameter_mm"])
+    except (KeyError, TypeError, ValueError):
+        return []
+    try:
+        pin = float(v["pin_diameter_mm"])
+    except (KeyError, TypeError, ValueError):
+        pin = 0.0
+    rec = 5 * math.ceil(max(0.7 * d, 2.5 * pin) / 5)
+    return [(f"{rec:g} mm（推荐，约 0.7 倍直径）", f"{rec:g}", True), (f"{rec + 10:g} mm", f"{rec + 10:g}", False)]
+
+
 def piston_bbox(v: Values):
     d = float(v["diameter_mm"])
     return d, d, float(v["height_mm"])
@@ -422,7 +436,8 @@ def specs(ParamSpec) -> dict[str, Mechanism]:
             P("blade_thickness_mm", "叶片厚度"), P("stagger_deg", "安装角", "deg", default=35), P("bore_diameter_mm", "中心孔直径")],
             blade_disk_frames, blade_disk_gen, blade_disk_bbox, "axis at mid-width; bore for the shaft"),
         "piston": Mechanism("Piston", [
-            P("diameter_mm", "直径", required=True), P("height_mm", "高度", required=True), P("pin_diameter_mm", "活塞销直径", required=True),
+            P("diameter_mm", "直径", required=True), P("height_mm", "高度", required=True, options=_piston_height_options),
+            P("pin_diameter_mm", "活塞销直径", required=True),
             P("pin_height_mm", "销孔高度")],
             piston_frames, piston_gen, piston_bbox, "pin (mate revolute to a rod's small_end), axis, top"),
         "connecting_rod": Mechanism("Connecting rod", [

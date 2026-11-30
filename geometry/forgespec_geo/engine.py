@@ -199,9 +199,10 @@ def _crank(v: Values):
     phases = CRANK_PHASES.get(n, [360 * i / n for i in range(n)])
     main_r = float(v["main_diameter_mm"]) / 2
     nose = val(v, "nose_length_mm", 0.4 * spacing)
-    tail = val(v, "tail_length_mm", 0.6 * spacing)
     flange_d = val(v, "flange_diameter_mm", 3.6 * main_r)
     flange_t = val(v, "flange_thickness_mm", 0.12 * spacing)
+    # the flange's inner face stays clear of the block and pan end walls: a thicker flange grows outwards
+    tail = val(v, "tail_length_mm", 0.48 * spacing + flange_t)
     return n, spacing, throw, phases, main_r, nose, tail, flange_d, flange_t
 
 
@@ -566,6 +567,13 @@ INHERIT: dict[str, list[tuple[str, dict[str, Any]]]] = {
         "bolt_size": lambda s: crank_flange_bolts(s)[0] if _crank_ready(s) else None,
         "bolt_count": lambda s: crank_flange_bolts(s)[1] if _crank_ready(s) else None,
         "bolt_circle_diameter_mm": lambda s: round(crank_flange_bolts(s)[2], 2) if _crank_ready(s) else None,
+    })],
+    "connecting_rod": [("crankshaft", {
+        "big_end_diameter_mm": lambda s: round(float(s["pin_diameter_mm"]) + 0.5, 2) if s.get("pin_diameter_mm") else None,
+        "center_distance_mm": lambda s: round(1.7 * float(s["stroke_mm"])) if s.get("stroke_mm") else None,  # rod/stroke ratio 1.7
+    }), ("piston", {
+        "small_end_diameter_mm": lambda s: s.get("pin_diameter_mm"),
+        "thickness_mm": lambda s: s.get("pin_diameter_mm"),
     })],
     "piston_pin": [("piston", {
         "diameter_mm": lambda s: round(float(s["pin_diameter_mm"]) - 0.05, 2) if s.get("pin_diameter_mm") else None,

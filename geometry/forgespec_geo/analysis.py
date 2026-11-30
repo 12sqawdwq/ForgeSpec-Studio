@@ -159,6 +159,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
                 _custom_part(ctx, part)
                 _limit_rules(ctx, part)
                 _default_param_assumptions(ctx, part)
+                _piston_height_rule(ctx, part)
         _deck_rule(ctx)
         _fill_positions(ctx)
         for part in ctx.design.parts:
@@ -343,6 +344,33 @@ def _inherit_params(ctx: Ctx) -> None:
                         continue
                     part.params = [p for p in part.params if p.name != name] + [
                         Param(name=name, label=name, value=value, source="derived", rule=f"{INHERITED} {src.name} ({src.id})")]
+
+
+def _piston_height_rule(ctx: Ctx, part: PartDef) -> None:
+    """A piston must enclose its pin: at least one pin radius of wall below the pin bore and one
+    pin diameter of crown above it. A height the model guessed is derived; a stated one is a conflict."""
+    if ctx.families.get(part.id) != "piston":
+        return
+    v = ctx.values.get(part.id, {})
+    try:
+        h, pin_d = float(v["height_mm"]), float(v["pin_diameter_mm"])
+        pin_z = v.get("pin_height_mm")
+        need = float(pin_z) + 1.5 * pin_d if pin_z not in (None, "") else 2.5 * pin_d
+    except (KeyError, TypeError, ValueError):
+        return
+    if h >= need - 1e-6:
+        return
+    rec = S.round_up(need, 5)
+    rule = f"pin Ø{S.fmt(pin_d)}: wall of one pin radius below the pin bore and one pin diameter of crown above it"
+    param = next(p for p in part.params if p.name == "height_mm")
+    if param.source == "default":
+        param.value, param.source, param.rule = rec, "derived", rule
+        ctx.values[part.id]["height_mm"] = rec
+        ctx.warnings.append(f"part '{part.id}': height_mm raised to {S.fmt(rec)} so the piston pin fits inside the piston")
+        return
+    ctx.gap(part.id, "height_mm", "conflict",
+            f"{part.name} 高 {S.fmt(h)} mm，装不下 Ø{S.fmt(pin_d)} 的活塞销（至少需 {S.fmt(round(need, 1))} mm）", True,
+            (f"{part.name} 高度改为多少？", rule, [(f"{S.fmt(rec)} mm", S.fmt(rec), True)]))
 
 
 DECK_CLEARANCE_MM = 1.0

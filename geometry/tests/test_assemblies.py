@@ -390,6 +390,15 @@ def test_oil_pan_clears_end_caps_with_a_thin_end_wall():
     assert [c["message"] for c in check(out["jobId"]) if c["status"] == "fail"] == []
 
 
+def test_a_thick_crank_flange_grows_away_from_the_pan_end_wall():
+    # DeepSeek run: a 29 mm flange (raised for M10 flywheel bolts) reached into the pan's rear end wall
+    d = load("inline4_full")
+    next(p for p in d["parts"] if p["id"] == "crank")["params"].append({"name": "flange_thickness_mm", "value": 29, "source": "user"})
+    out = build(analyze(d)["design"])
+    assert out["ok"], out
+    assert [c["message"] for c in check(out["jobId"]) if c["status"] == "fail"] == []
+
+
 def test_deck_height_clears_the_piston_at_top_dead_centre():
     # DeepSeek run: stroke 86, rod 150, piston 55 puts the crown at 226 mm in a 220 mm block
     d = load("inline4_full")
@@ -405,6 +414,38 @@ def test_deck_height_clears_the_piston_at_top_dead_centre():
     deck["source"] = "default"  # a model guess is derived instead of asked
     r = analyze(d)
     assert gaps(r) == [] and param(r, "block", "deck_height_mm")["value"] == 230
+
+
+def test_piston_height_encloses_the_pin():
+    # DeepSeek run: a recommended answer of 5 mm left the Ø22 pin bore outside the piston
+    d = load("inline4_full")
+    piston = next(p for p in d["parts"] if p["id"] == "piston")
+    height = next(p for p in piston["params"] if p["name"] == "height_mm")
+    height["value"] = 5
+    r = analyze(d)
+    assert gaps(r) == ["piston:height_mm:conflict"]
+    q = next(q for q in r["questions"] if q["gapIds"] == ["piston:height_mm:conflict"])
+    assert [o["value"] for o in q["options"] if o.get("recommended")] == ["50"]  # 2.5 x pin Ø20
+    height["source"] = "default"
+    r = analyze(d)
+    assert gaps(r) == [] and param(r, "piston", "height_mm")["value"] == 50
+
+
+def test_rod_and_piston_sizes_follow_the_crank_and_pin_when_left_out():
+    # DeepSeek runs: the generic size estimate recommended a 5 mm piston and a 12 mm rod big end
+    d = load("inline4_full")
+    next(p for p in d["parts"] if p["id"] == "rod")["params"] = []
+    piston = next(p for p in d["parts"] if p["id"] == "piston")
+    piston["params"] = [p for p in piston["params"] if p["name"] != "height_mm"]
+    r = analyze(d)
+    assert gaps(r) == ["piston:height_mm:missing"]
+    q = next(q for q in r["questions"] if q["gapIds"] == ["piston:height_mm:missing"])
+    assert [o["value"] for o in q["options"] if o.get("recommended")] == ["60"]  # 0.7 x Ø79, rounded up to 5
+    assert [param(r, "rod", n)["value"] for n in ("big_end_diameter_mm", "center_distance_mm", "small_end_diameter_mm", "thickness_mm")] == [45.5, 136, 20, 20]
+    piston["params"].append({"name": "height_mm", "value": 60, "source": "user"})
+    out = build(analyze(d)["design"])
+    assert out["ok"], out
+    assert [c["message"] for c in check(out["jobId"]) if c["status"] == "fail"] == []
 
 
 def test_a_prismatic_piston_to_bore_mate_does_not_relocate_the_piston():
