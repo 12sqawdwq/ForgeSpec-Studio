@@ -345,12 +345,15 @@ def test_engine_caps_fill_every_saddle_and_holes_take_the_screw_size():
     for i in bottom["instances"]:
         i["qty"] = {"caps": 1, "cap_bolts": 2}.get(i["id"], i["qty"])
     next(p for p in d["parts"] if p["id"] == "cap_bolt")["standard"]["designation"] = "M10"
+    # and a model guess for the pan width that disagrees with the block it bolts to
+    next(p for p in d["parts"] if p["id"] == "pan")["params"].append({"name": "width_mm", "value": 180, "source": "default"})
     r = analyze(d)
     assert r["errors"] == [] and gaps(r) == []
     qty = {i["id"]: i["qty"] for i in next(a for a in r["design"]["assemblies"] if a["id"] == "bottom_end")["instances"]}
     assert qty["caps"] == 5 and qty["cap_bolts"] == 10
     assert param(r, "block", "main_cap_bolt_size")["value"] == "M10"
     assert param(r, "cap", "main_cap_bolt_size")["value"] == "M10"
+    assert param(r, "pan", "width_mm")["value"] == 210
 
 
 def test_screw_longer_than_its_standard_range_asks_for_a_bigger_size():
@@ -368,3 +371,29 @@ def test_screw_longer_than_its_standard_range_asks_for_a_bigger_size():
     assert r["errors"] == [] and gaps(r) == []
     assert next(p for p in r["design"]["parts"] if p["id"] == "head_bolt")["standard"]["designation"].startswith("M12x")
     assert param(r, "block", "head_bolt_size")["value"] == "M12" and param(r, "head", "head_bolt_size")["value"] == "M12"
+
+
+def test_oil_pan_clears_end_caps_with_a_thin_end_wall():
+    # DeepSeek run: end_wall 20 mm put the end bearing caps through the pan's end walls
+    d = load("inline4_full")
+    next(p for p in d["parts"] if p["id"] == "block")["params"].append({"name": "end_wall_mm", "value": 12, "source": "user"})
+    out = build(d)
+    assert out["ok"], out
+    assert [c["message"] for c in check(out["jobId"]) if c["status"] == "fail"] == []
+
+
+def test_deck_height_clears_the_piston_at_top_dead_centre():
+    # DeepSeek run: stroke 86, rod 150, piston 55 puts the crown at 226 mm in a 220 mm block
+    d = load("inline4_full")
+    block = next(p for p in d["parts"] if p["id"] == "block")
+    deck = next(p for p in block["params"] if p["name"] == "deck_height_mm")
+    next(p for p in d["parts"] if p["id"] == "rod")["params"][0]["value"] = 150  # center_distance_mm
+    deck["value"], deck["source"] = 220, "user"
+    r = analyze(d)
+    assert gaps(r) == ["block:deck_height_mm:conflict"]
+    q = next(q for q in r["questions"] if q["gapIds"] == ["block:deck_height_mm:conflict"])
+    # crown at 40 + 150 + 60 - 24 = 226, plus 1 mm clearance -> 230
+    assert [o["value"] for o in q["options"] if o.get("recommended")] == ["230"]
+    deck["source"] = "default"  # a model guess is derived instead of asked
+    r = analyze(d)
+    assert gaps(r) == [] and param(r, "block", "deck_height_mm")["value"] == 230

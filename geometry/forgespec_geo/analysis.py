@@ -156,6 +156,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
                 _custom_part(ctx, part)
                 _limit_rules(ctx, part)
                 _default_param_assumptions(ctx, part)
+        _deck_rule(ctx)
         _fill_positions(ctx)
         for part in ctx.design.parts:
             if part.kind == "standard":
@@ -270,7 +271,8 @@ def _inherit_params(ctx: Ctx) -> None:
     line up by construction. User values win; inherited values are re-derived on every analysis."""
     def overridable(part: PartDef, name: str) -> bool:
         given = next((p for p in part.params if p.name == name), None)
-        return given is None or given.value in (None, "") or (given.source == "derived" and (given.rule or "").startswith(INHERITED))
+        # a model guess (source default) on a part that bolts to another must not break the shared layout
+        return given is None or given.value in (None, "") or given.source == "default" or (given.source == "derived" and (given.rule or "").startswith(INHERITED))
 
     # Bolt holes take the thread size of the screws the model fastened to them, so the size lives in one place.
     for link in ctx.links:
@@ -305,6 +307,41 @@ def _inherit_params(ctx: Ctx) -> None:
                         continue
                     part.params = [p for p in part.params if p.name != name] + [
                         Param(name=name, label=name, value=value, source="derived", rule=f"{INHERITED} {src.name} ({src.id})")]
+
+
+DECK_CLEARANCE_MM = 1.0
+
+
+def _deck_rule(ctx: Ctx) -> None:
+    """The piston crown at top dead centre (throw + rod length + crown above the pin) must stay
+    below the block deck. A deck height the model guessed is derived; a stated one is a conflict."""
+    by_fam: dict[str, list[PartDef]] = {}
+    for part in ctx.design.parts:
+        by_fam.setdefault(ctx.families.get(part.id, ""), []).append(part)
+    if any(len(by_fam.get(f, [])) != 1 for f in ("engine_block", "crankshaft", "connecting_rod", "piston")):
+        return
+    block = by_fam["engine_block"][0]
+    v = {f: ctx.values.get(by_fam[f][0].id, {}) for f in ("engine_block", "crankshaft", "connecting_rod", "piston")}
+    try:
+        h = float(v["piston"]["height_mm"])
+        top = float(v["crankshaft"]["stroke_mm"]) / 2 + float(v["connecting_rod"]["center_distance_mm"]) + h - float(v["piston"].get("pin_height_mm") or 0.4 * h)
+        deck = float(v["engine_block"]["deck_height_mm"])
+    except (KeyError, TypeError, ValueError):
+        return
+    need = top + DECK_CLEARANCE_MM
+    if deck >= need - 1e-6:
+        return
+    rec = S.round_up(need, 5)
+    rule = f"stroke/2 + rod centre distance + piston crown above pin = {S.fmt(round(top, 2))} + {S.fmt(DECK_CLEARANCE_MM)} clearance"
+    param = next(p for p in block.params if p.name == "deck_height_mm")
+    if param.source == "default":
+        param.value, param.source, param.rule = rec, "derived", rule
+        ctx.values[block.id]["deck_height_mm"] = rec
+        ctx.warnings.append(f"part '{block.id}': deck_height_mm raised to {S.fmt(rec)} so the pistons stay below the deck at top dead centre")
+        return
+    ctx.gap(block.id, "deck_height_mm", "conflict",
+            f"活塞在上止点时顶面高 {S.fmt(round(top, 1))} mm，超出缸体高度 {S.fmt(deck)} mm，会顶到缸盖", True,
+            ("缸体高度改为多少？", rule, [(f"{S.fmt(rec)} mm", S.fmt(rec), True)]))
 
 
 def _fill_positions(ctx: Ctx) -> None:
