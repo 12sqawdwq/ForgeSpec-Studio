@@ -31,6 +31,8 @@ class Flat:
     origin: dict[str, tuple[PartInstance, int]] = field(default_factory=dict)
     # flat instance id -> subassembly path, "" for top-level instances
     group: dict[str, str] = field(default_factory=dict)
+    # stack item -> the instance whose axis the stack runs along (for bores derived from a shaft)
+    on_axis: dict[str, str] = field(default_factory=dict)
 
     def write_back(self) -> None:
         """Copy derived quantities from the flat instances to the hierarchical ones."""
@@ -92,6 +94,8 @@ def flatten(design: DesignSpec) -> Flat:
                     out.errors.append(f"{where} has no items")
                 continue
             mates.append(Mate(id=f"{prefix}{s.id}#0", a=base, b=items[0], type="coincident", offset=s.offset or 0))
+            for it in items:
+                out.on_axis[it.instanceId] = base.instanceId
             for k, (prev, nxt) in enumerate(zip(items, items[1:]), start=1):
                 mates.append(Mate(id=f"{prefix}{s.id}#{k}", a=MateEnd(instanceId=prev.instanceId, interface="top"), b=nxt,
                                   type="coincident", offset=s.gap or 0))

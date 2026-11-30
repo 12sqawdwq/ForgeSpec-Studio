@@ -198,7 +198,8 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             inv = frame_loc(src).inverse()
             qty = inst[u_iid]["qty"]
             # a second instance on the same interface (exhaust after intake camshaft) takes the next frames
-            start = used.get((p_iid, placed_end["interface"]), 0)
+            # (instances on a single-frame axis are told apart by their offsets instead)
+            start = used.get((p_iid, placed_end["interface"]), 0) if len(targets) > 1 else 0
             used[(p_iid, placed_end["interface"])] = start + qty
             for k in range(qty):
                 locs[(u_iid, k)] = targets[(start + k) % len(targets)] * j * inv

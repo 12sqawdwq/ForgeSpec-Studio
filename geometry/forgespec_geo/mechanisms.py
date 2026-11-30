@@ -54,6 +54,8 @@ def casing_frames(v: Values):
         "axis": ("axis", [Frame((0, 0, 0), UP, PX)]),
         "inlet": ("plane", [Frame((0, 0, 0), DOWN, PX)]),
         "outlet": ("plane", [Frame((0, 0, length), UP, PX)]),
+        "bottom": ("plane", [Frame((0, 0, 0), DOWN, PX)]),  # inlet/outlet under the names stacks use
+        "top": ("plane", [Frame((0, 0, length), UP, PX)]),
     }
 
 
@@ -86,6 +88,8 @@ def blade_disk_frames(v: Values):
         "bore": ("hole", [Frame((0, 0, w / 2), UP, PX)]),  # the bore is derived from a mated shaft when not given
         "front": ("plane", [Frame((0, 0, 0), DOWN, PX)]),
         "rear": ("plane", [Frame((0, 0, w), UP, PX)]),
+        "bottom": ("plane", [Frame((0, 0, 0), DOWN, PX)]),  # front/rear under the names stacks use
+        "top": ("plane", [Frame((0, 0, w), UP, PX)]),
     }
 
 

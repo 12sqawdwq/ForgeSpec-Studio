@@ -54,7 +54,7 @@ const STACKS_SCHEMA = {
   type: "array",
   description: "parts in order along an axis (bearings, spacers, gears on a shaft): code puts each on the previous one's top face",
   items: obj(
-    { id: str(), base: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]), items: { type: "array", items: str() }, offset: { type: "number", description: "mm along the base axis to the first item" } },
+    { id: str(), base: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]), items: { type: "array", items: str() }, offset: { type: "number", description: "mm along the base axis to the first item" }, gap: { type: "number", description: "mm between neighbouring items" } },
     ["id", "base", "items"],
   ),
 };

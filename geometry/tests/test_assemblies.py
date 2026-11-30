@@ -439,3 +439,32 @@ def test_intake_and_exhaust_camshafts_take_one_cam_axis_each():
     y = {p.node: round(p.loc.position.Y, 3) for p in job.placed if p.node.startswith("top/cam_")}
     assert y["top/cam_in"] == -y["top/cam_ex"] != 0  # one on each cam axis
     assert job.notes == []
+
+
+def test_two_spool_turbofan_stacks_place_stages_without_overlap():
+    # DeepSeek run: model-computed offsets put the turbines inside the combustor and the HP spool
+    parts = [
+        custom("lp_shaft", "shaft", diameter_mm=120, length_mm=2200),
+        custom("hp_shaft", "spacer", outer_diameter_mm=200, inner_diameter_mm=130, length_mm=900),
+        custom("fan", "blade_disk", hub_diameter_mm=300, tip_diameter_mm=1200, blade_count=18, axial_width_mm=300),
+        custom("lpc", "blade_disk", hub_diameter_mm=280, tip_diameter_mm=760, blade_count=24, axial_width_mm=220),
+        custom("hpc", "blade_disk", hub_diameter_mm=260, tip_diameter_mm=620, blade_count=30, axial_width_mm=260),
+        custom("comb", "casing", length_mm=300, inlet_diameter_mm=600, outlet_diameter_mm=560, max_diameter_mm=680),
+        custom("hpt", "blade_disk", hub_diameter_mm=300, tip_diameter_mm=600, blade_count=40, axial_width_mm=160),
+        custom("lpt", "blade_disk", hub_diameter_mm=300, tip_diameter_mm=700, blade_count=40, axial_width_mm=200),
+    ]
+    d = design(parts, [(p["id"], p["id"], 1) for p in parts], [])
+    d["assembly"]["stacks"] = [
+        {"id": "lp", "base": {"instanceId": "lp_shaft", "interface": "axis"}, "items": ["fan", "lpc", "hp_shaft", "lpt"], "offset": 100, "gap": 10},
+        {"id": "hp", "base": {"instanceId": "hp_shaft", "interface": "axis"}, "items": ["hpc", "comb", "hpt"], "offset": 20, "gap": 10},
+    ]
+    r = analyze(d)
+    assert r["errors"] == [] and gaps(r) == []
+    assert param(r, "hpc", "bore_diameter_mm")["value"] == 200.5  # on the HP spool
+    assert param(r, "lpt", "bore_diameter_mm")["value"] == 120.5  # on the LP shaft, after the spool
+    out = build(d)
+    assert out["ok"] and out["notes"] == []
+    z = {k: v[2] for k, v in _node_positions(out).items()}
+    assert z["lpt"] - z["hp_shaft"] == pytest.approx(900 + 10)  # LP turbine front face: spool length + gap
+    checks = {c["id"]: c for c in check(out["jobId"])}
+    assert checks["assembly:interference"]["status"] == "pass", checks["assembly:interference"]["message"]

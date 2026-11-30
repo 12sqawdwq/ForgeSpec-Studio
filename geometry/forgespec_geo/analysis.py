@@ -70,6 +70,7 @@ class Ctx:
     gaps: list[Gap] = field(default_factory=list)
     questions: list[Question] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    on_axis: dict[str, str] = field(default_factory=dict)  # stack item instance -> instance it runs along
     warnings: list[str] = field(default_factory=list)
 
     def drop_gap(self, part_id: str, param: str) -> None:
@@ -146,6 +147,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
     ctx = Ctx(design=flat.design if flat else design, parts={}, inst_part={}, inst_qty={})
     if flat:
         ctx.errors.extend(flat.errors)
+        ctx.on_axis = flat.on_axis
     _validate_structure(ctx)
     if not ctx.errors:
         _collect_links(ctx)
@@ -1232,6 +1234,8 @@ def _shaft_diameter(ctx: Ctx, part: PartDef) -> float | None:
     fam = ctx.families.get(part.id)
     if fam == "shaft":
         return v.get("diameter_mm")
+    if fam == "spacer":  # a hollow shaft (e.g. a high-pressure spool around a low-pressure shaft)
+        return v.get("outer_diameter_mm")
     if fam == "motor" and v.get("diameter_mm"):
         return v.get("shaft_diameter_mm") or 0.2 * float(v["diameter_mm"])
     return None
@@ -1262,26 +1266,25 @@ def _rod_big_end_fit(ctx: Ctx) -> None:
 def _derive_bores(ctx: Ctx) -> None:
     """A rotor or wheel mated onto a shaft gets a bore of shaft diameter + running clearance,
     unless the user gave one."""
-    for m in ctx.design.assembly.mates:
-        if m.type not in ("coaxial", "revolute"):
+    pairs = [(e, o) for m in ctx.design.assembly.mates if m.type in ("coaxial", "revolute") for e, o in ((m.a.instanceId, m.b.instanceId), (m.b.instanceId, m.a.instanceId))]
+    pairs += list(ctx.on_axis.items())
+    for end_id, other_id in pairs:
+        part = ctx.parts.get(ctx.inst_part.get(end_id, ""))
+        shaft = ctx.parts.get(ctx.inst_part.get(other_id, ""))
+        if not part or not shaft or part.kind != "custom":
             continue
-        for end, other in ((m.a, m.b), (m.b, m.a)):
-            part = ctx.parts.get(ctx.inst_part.get(end.instanceId, ""))
-            shaft = ctx.parts.get(ctx.inst_part.get(other.instanceId, ""))
-            if not part or not shaft or part.kind != "custom":
-                continue
-            name = BORE_PARAMS.get(ctx.families.get(part.id, ""))
-            d = _shaft_diameter(ctx, shaft)
-            if not name or d is None:
-                continue
-            given = next((p for p in part.params if p.name == name), None)
-            if given is not None and given.source == "user" and given.value:
-                if float(given.value) < float(d):
-                    ctx.gap(part.id, name, "conflict", f"{part.name} 的轴孔 Ø{S.fmt(float(given.value))} 小于 {shaft.name} 的轴径 Ø{S.fmt(float(d))}", True,
-                            (f"{part.name} 的轴孔改为多少？", "轴孔需大于轴径", [(f"Ø{S.fmt(float(d) + BORE_CLEARANCE_MM)}", S.fmt(float(d) + BORE_CLEARANCE_MM), True)]))
-                continue
-            bore = round(float(d) + BORE_CLEARANCE_MM, 2)
-            part.params = [p for p in part.params if p.name != name] + [
-                Param(name=name, label="轴孔直径", value=bore, unit="mm", source="derived", rule=f"{shaft.name} Ø{S.fmt(float(d))} + {S.fmt(BORE_CLEARANCE_MM)} running clearance")
-            ]
-            ctx.values.setdefault(part.id, {})[name] = bore
+        name = BORE_PARAMS.get(ctx.families.get(part.id, ""))
+        d = _shaft_diameter(ctx, shaft)
+        if not name or d is None:
+            continue
+        given = next((p for p in part.params if p.name == name), None)
+        if given is not None and given.source == "user" and given.value:
+            if float(given.value) < float(d):
+                ctx.gap(part.id, name, "conflict", f"{part.name} 的轴孔 Ø{S.fmt(float(given.value))} 小于 {shaft.name} 的轴径 Ø{S.fmt(float(d))}", True,
+                        (f"{part.name} 的轴孔改为多少？", "轴孔需大于轴径", [(f"Ø{S.fmt(float(d) + BORE_CLEARANCE_MM)}", S.fmt(float(d) + BORE_CLEARANCE_MM), True)]))
+            continue
+        bore = round(float(d) + BORE_CLEARANCE_MM, 2)
+        part.params = [p for p in part.params if p.name != name] + [
+            Param(name=name, label="轴孔直径", value=bore, unit="mm", source="derived", rule=f"{shaft.name} Ø{S.fmt(float(d))} + {S.fmt(BORE_CLEARANCE_MM)} running clearance")
+        ]
+        ctx.values.setdefault(part.id, {})[name] = bore
