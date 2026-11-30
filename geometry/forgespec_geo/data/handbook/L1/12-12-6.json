@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-12-6「弹簧钢带硬度和强度」的原样数据（第12篇  弹簧 / 第12章  发条弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-12-6 \"弹簧钢带硬度和强度\" as printed (第12篇  弹簧 / 第12章  发条弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 639 页表 12-12-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 639, table 12-12-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-12-6",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "弹簧钢带硬度和强度",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   639
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第12章  发条弹簧",
+  "section": "2.3 发条弹簧材料"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 639, "tables": [
+   {"header_rows": 5, "rows": [
+     [["钢带的强度级别"], ["硬 度"], [], ["抗拉强度σ /MPa", "b"]],
+     [[], ["HV"], ["HRC"], []],
+     [["I"], ["375~485"], ["40~48"], ["1275~1600"]],
+     [["II"], ["486~600"], ["48~55"], ["1579~1863"]],
+     [["III"], [">600"], [">55"], [">1863"]]],
+    "normalized": {"columns": ["钢带的强度级别 / I / II / III", "硬 度 / HV / 375~485 / 486~600 / >600", "硬 度 / HRC / 40~48 / 48~55 / >55", "抗拉强度σ /MPa b / HRC / 1275~1600 / 1579~1863 / >1863"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

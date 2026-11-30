@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-1-4「活塞杆外径系列」的原样数据（第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-1-4 \"活塞杆外径系列\" as printed (第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 30 页表 21-1-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 30, table 21-1-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-1-4",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "活塞杆外径系列",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   30
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第1章  基础标准及液压流体力学常用公式",
+  "section": "1.3 液压缸、气缸内径及活塞杆外径系列(摘自GB/T2348—1993)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 30, "tables": [
+   {"header_rows": 0, "rows": [
+     [["4"], ["18"], ["45"], ["110"], ["280"]],
+     [["5"], ["20"], ["50"], ["125"], ["320"]],
+     [["6"], ["22"], ["56"], ["140"], ["360"]],
+     [["8"], ["25"], ["63"], ["160"], []],
+     [["10"], ["28"], ["70"], ["180"], []],
+     [["12"], ["32"], ["80"], ["200"], []],
+     [["14"], ["36"], ["90"], ["220"], []],
+     [["16"], ["40"], ["100"], ["250"], []]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ["4", "18", "45", "110", "280"],
+      ["5", "20", "50", "125", "320"],
+      ["6", "22", "56", "140", "360"],
+      ["8", "25", "63", "160", null],
+      ["10", "28", "70", "180", null],
+      ["12", "32", "80", "200", null],
+      ["14", "36", "90", "220", null],
+      ["16", "40", "100", "250", null]],
+     "unaligned": [
+      ]}}]}]
+}

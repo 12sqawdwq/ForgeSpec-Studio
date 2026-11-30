@@ -1,0 +1,53 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-96「JPQ递进分配器尺寸」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-96 \"JPQ递进分配器尺寸\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 123 页表 11-1-96，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 123, table 11-1-96, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-96",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "JPQ递进分配器尺寸",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   123
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 123, "tables": [
+   {"header_rows": 1, "rows": [
+     [[], ["型号"], ["工作", "块代", "号"], ["公称", "压力", "/MPa"], ["给", "油量", "/mL·", "次-1"], ["进油", "口管", "子外", "径", "/mm"], [], ["出油", "口管", "子外", "径", "/mm"], ["质量", "/kg"], ["型号"], ["工作", "块代", "号"], ["公称", "压力", "/MPa"], [], ["给油", "量/", "mL·", "次-1"], [], ["进油", "口管", "子外", "径", "/mm"], ["出油", "口管", "子外", "径", "/mm"], [], ["质量", "/kg"]],
+     [[], ["JPQS"], ["M1"], ["16", "(K)"], ["0.10"], ["10", "8"], [], ["8", "6"], ["0.486"], ["JPQS"], ["M4"], ["16", "(K)"], [], ["0.40"], [], ["10,8"], ["8,6"], [], ["0.486"]],
+     [[], [], ["M1.5"], [], ["0.15"], [], [], [], [], ["JPQD"], ["M1"], [], [], ["0.35"], [], ["10"], ["10", "8"], [], ["0.812"]],
+     [[], [], ["M2"], [], ["0.20"], [], [], [], [], [], ["M1.5"], [], [], ["0.55"], [], [], [], [], []],
+     [[], [], ["M2.5"], [], ["0.25"], [], [], [], [], [], ["M2"], [], [], ["0.75"], [], [], [], [], []],
+     [[], [], ["M3"], [], ["0.30"], [], [], [], [], [], ["M3"], [], [], ["1.00"], [], [], [], [], []],
+     [[], ["型号"], ["L"], [], [], [], ["A"], [], [], [], ["H"], [], ["B"], [], ["A", "1"], [], [], ["螺钉d"], []],
+     [[], ["JPQS"], ["(工作块数+2)×20"], [], [], [], ["(工作块数+1)×20"], [], [], [], ["55"], [], ["45"], [], ["22"], [], [], ["M5×50"], []],
+     [[], ["JPQD"], ["(工作块数+2)×25"], [], [], [], ["(工作块数+1)×25"], [], [], [], ["80"], [], ["60"], [], ["34"], [], [], ["M6×65"], []]],
+    "normalized": {"columns": ["", "型号", "工作 块代 号", "公称 压力 /MPa", "给 油量 /mL· 次-1", "进油 口管 子外 径 /mm", "", "出油 口管 子外 径 /mm", "质量 /kg", "型号", "工作 块代 号", "公称 压力 /MPa", "", "给油 量/ mL· 次-1", "", "进油 口管 子外 径 /mm", "出油 口管 子外 径 /mm", "", "质量 /kg"],
+     "rows": [
+      [null, "JPQS", "M1", "16", "0.10", "10", null, "8", "0.486", "JPQS", "M4", "16", null, "0.40", null, "10,8", "8,6", null, "0.486"],
+      [null, "JPQS", "M1", "(K)", "0.10", "8", null, "6", "0.486", "JPQS", "M4", "(K)", null, "0.40", null, "10,8", "8,6", null, "0.486"],
+      [null, null, "M1.5", null, "0.15", null, null, null, null, "JPQD", "M1", null, null, "0.35", null, "10", "10", null, "0.812"],
+      [null, null, "M1.5", null, "0.15", null, null, null, null, "JPQD", "M1", null, null, "0.35", null, "10", "8", null, "0.812"],
+      [null, null, "M2", null, "0.20", null, null, null, null, null, "M1.5", null, null, "0.55", null, null, null, null, null],
+      [null, null, "M2.5", null, "0.25", null, null, null, null, null, "M2", null, null, "0.75", null, null, null, null, null],
+      [null, null, "M3", null, "0.30", null, null, null, null, null, "M3", null, null, "1.00", null, null, null, null, null],
+      [null, "型号", "L", null, null, null, "A", null, null, null, "H", null, "B", null, "A", null, null, "螺钉d", null],
+      [null, "型号", "L", null, null, null, "A", null, null, null, "H", null, "B", null, "1", null, null, "螺钉d", null],
+      [null, "JPQS", "(工作块数+2)×20", null, null, null, "(工作块数+1)×20", null, null, null, "55", null, "45", null, "22", null, null, "M5×50", null],
+      [null, "JPQD", "(工作块数+2)×25", null, null, null, "(工作块数+1)×25", null, null, null, "80", null, "60", null, "34", null, null, "M6×65", null]],
+     "unaligned": [
+      ]}}]}]
+}

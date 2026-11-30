@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-18「轴套公差与表面粗糙度」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-18 \"轴套公差与表面粗糙度\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 857 页表 8-1-18，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 857, table 8-1-18, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-18",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "轴套公差与表面粗糙度",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   857
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.5 轴套与轴瓦"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 857, "tables": [
+   {"header_rows": 4, "rows": [
+     [["公差"], ["内径d", "1"], ["外径d", "2"], [], ["翻边外径d", "3"], ["宽度b", "1"], ["轴承座孔"], ["轴径d"]],
+     [[], ["E6"], ["≤120"], ["s6"], ["d11"], ["h13"], ["H7"], ["e7或g7"]],
+     [[], [], [">120"], ["r6"], [], [], [], []],
+     [["表面", "粗糙度"], ["表面粗糙度应根据GB/T131标注(见表8-1-16表头图),如:", ":Ra=1.6μm :Ra=6.3μm", ":Ra=3.2μm :Ra=2.5μm"], [], [], [], [], [], []]],
+    "normalized": {"columns": ["公差 / 表面 粗糙度", "内径d 1 / E6 / 表面粗糙度应根据GB/T131标注(见表8-1-16表头图),如: :Ra=1.6μm :Ra=6.3μm :Ra=3.2μm :Ra=2.5μm", "外径d 2 / ≤120 / >120", "外径d 2 / s6 / r6", "翻边外径d 3 / d11 / r6", "宽度b 1 / h13 / r6", "轴承座孔 / H7 / r6", "轴径d / e7或g7 / r6"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

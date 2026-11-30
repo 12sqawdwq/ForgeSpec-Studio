@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-3-103「软钢纸板规格及技术性能(摘自QB/T2200—1996)」的原样数据（第3篇  常用机械工程材料 / 第3章  非金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-3-103 \"软钢纸板规格及技术性能(摘自QB/T2200—1996)\" as printed (第3篇  常用机械工程材料 / 第3章  非金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1600 页表 3-3-103，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1600, table 3-3-103, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-3-103",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "软钢纸板规格及技术性能(摘自QB/T2200—1996)",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1600
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第3章  非金属材料",
+  "section": "其他非金属材料"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1600, "tables": [
+   {"header_rows": 3, "rows": [
+     [["纸板规格/mm"], [], ["密度/g·cm-3", "(A、B类)"], ["技 术 性 能"], [], [], [], [], ["用 途"], []],
+     [["长度×宽度"], ["厚度"], [], ["项 目"], [], [], ["A类"], ["B类"], ["A类"], ["B类"]],
+     [["920×650", "650×490", "650×400", "400×300", "按订货合同规定"], ["0.5~", "3.0"], ["1.1~1.4"], ["拉伸强度", "/MPa ≥"], ["厚", "度", "/mm"], ["0.5~", "1.0"], ["30"], ["25"], ["供飞机发动", "机制作密封连", "接处的垫片及", "其他部件用"], ["供汽车、拖拉", "机的发动机及其", "他内燃机制作密", "封垫片和其他部", "件用"]],
+     [[], [], [], [], [], ["1.1~", "3.0"], ["30"], ["30"], [], []],
+     [[], [], [], ["抗压强度/MPa ≥"], [], [], ["160"], ["—"], [], []],
+     [[], [], [], ["水分/%"], [], [], ["4~8"], ["4~8"], [], []]],
+    "normalized": {"columns": ["纸板规格/mm / 长度×宽度 / 920×650 650×490 650×400 400×300 按订货合同规定", "纸板规格/mm / 厚度 / 0.5~ 3.0", "密度/g·cm-3 (A、B类) / 厚度 / 1.1~1.4", "技 术 性 能 / 项 目 / 拉伸强度 /MPa ≥", "技 术 性 能 / 项 目 / 厚 度 /mm", "技 术 性 能 / 项 目 / 0.5~ 1.0", "技 术 性 能 / A类 / 30", "技 术 性 能 / B类 / 25", "用 途 / A类 / 供飞机发动 机制作密封连 接处的垫片及 其他部件用", "用 途 / B类 / 供汽车、拖拉 机的发动机及其 他内燃机制作密 封垫片和其他部 件用"],
+     "rows": [
+      [null, null, null, null, null, "1.1~", "30", "30", null, null],
+      [null, null, null, null, null, "3.0", "30", "30", null, null],
+      [null, null, null, "抗压强度/MPa ≥", null, null, "160", "—", null, null],
+      [null, null, null, "水分/%", null, null, "4~8", "4~8", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

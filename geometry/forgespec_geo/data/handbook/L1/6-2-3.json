@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-2-3「铆钉公称杆径和长度计算」的原样数据（第6篇  连接与紧固 / 第2章  铆钉连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-2-3 \"铆钉公称杆径和长度计算\" as printed (第6篇  连接与紧固 / 第2章  铆钉连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 217 页表 6-2-3，手册注明依据 GB/T 18194—2000。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 217, table 6-2-3, citing GB/T 18194—2000. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-2-3",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "铆钉公称杆径和长度计算",
+ "standards": [
+  "GB/T 18194—2000"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   217
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第2章  铆钉连接",
+  "section": "铆钉公称杆径和铆钉长度计算"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 217, "text": ["1", "1.2", "1.6", "2", "2.5", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24", "30", "36", "基本系列", "1.4", "3.5", "7", "14", "18", "22", "27", "33", "第二系列", "名  称", "简   图", "计 算 公 式", "l=1.12∑δ+1.4d(钢制)", "l=∑δ+1.4d(有色金属)", "半圆头铆钉", "式中 ∑δ", "被连接件的总厚度,一般取∑δ≤5d;", "铆钉直径", "d", "d2", "0", "A=", "d2", "l=A∑δ+B+C", "h(D2+Dd0-2d2", "0)", "B=", "沉头铆钉", "3d2", "0", "12~14", "16", "18~20", "22", "24", "27", "30", "铆钉直径", "4~7", "5~9", "5~10", "6~11", "7~12", "C"]}]
+}

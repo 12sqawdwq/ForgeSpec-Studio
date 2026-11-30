@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-3-104「滤芯纸板(摘自QB/T1712—1993)」的原样数据（第3篇  常用机械工程材料 / 第3章  非金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-3-104 \"滤芯纸板(摘自QB/T1712—1993)\" as printed (第3篇  常用机械工程材料 / 第3章  非金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1600 页表 3-3-104，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1600, table 3-3-104, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-3-104",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "滤芯纸板(摘自QB/T1712—1993)",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1600
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第3章  非金属材料",
+  "section": "其他非金属材料"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1600, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["指 标"], [], ["纸板尺寸/mm"]],
+     [[], ["薄滤芯纸板"], ["厚滤芯纸板"], []],
+     [["厚度/mm"], ["0.6±0.05"], ["3.0±0.25"], ["长度×宽度", "(1350×920)±10", "(1150×880)±5"]],
+     [["密度/g·cm-3 ≤"], ["0.70"], ["0.76"], []],
+     [["纵横平均拉伸强度/kPa ≥"], ["8.80"], ["—"], []],
+     [["交货水分/%"], ["10±2.0"], [], []],
+     [["用途"], ["适用于作冲压滤清器的垫片或垫架供汽车、拖拉机", "等滤机油用"], [], []]],
+    "normalized": {"columns": ["项 目 / 厚度/mm", "指 标 / 薄滤芯纸板 / 0.6±0.05", "指 标 / 厚滤芯纸板 / 3.0±0.25", "纸板尺寸/mm / 厚滤芯纸板 / 长度×宽度 (1350×920)±10 (1150×880)±5"],
+     "rows": [
+      ["密度/g·cm-3 ≤", "0.70", "0.76", null],
+      ["纵横平均拉伸强度/kPa ≥", "8.80", "—", null],
+      ["交货水分/%", "10±2.0", null, null],
+      ["用途", "适用于作冲压滤清器的垫片或垫架供汽车、拖拉机", null, null],
+      ["用途", "等滤机油用", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

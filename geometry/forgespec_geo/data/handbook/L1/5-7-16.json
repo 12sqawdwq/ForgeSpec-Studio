@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-7-16「施工噪声限值」的原样数据（第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-7-16 \"施工噪声限值\" as printed (第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 2009 页表 5-7-16，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 2009, table 5-7-16, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-7-16",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "施工噪声限值",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   2009
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第7章  避免或减少对人损害的结构设计准则",
+  "section": "2.1 噪声的限制值"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 2009, "tables": [
+   {"header_rows": 2, "rows": [
+     [["施工阶段"], ["主要噪声源"], ["噪声限值"], []],
+     [[], [], ["昼 间"], ["夜 间"]],
+     [["土石方"], ["推土机、挖掘机、装载机等"], ["75"], ["55"]],
+     [["打桩"], ["各种打桩机等"], ["85"], ["禁止施工"]],
+     [["结构"], ["混凝土搅拌机、振捣棒、电锯等"], ["70"], ["55"]],
+     [["装修"], ["吊车、升降机等"], ["65"], ["55"]]],
+    "normalized": {"columns": ["施工阶段", "主要噪声源", "噪声限值 / 昼 间", "噪声限值 / 夜 间"],
+     "rows": [
+      ["土石方", "推土机、挖掘机、装载机等", "75", "55"],
+      ["打桩", "各种打桩机等", "85", "禁止施工"],
+      ["结构", "混凝土搅拌机、振捣棒、电锯等", "70", "55"],
+      ["装修", "吊车、升降机等", "65", "55"]],
+     "unaligned": [
+      ]}}]}]
+}

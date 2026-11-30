@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-72「有端输送带长度偏差」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-72 \"有端输送带长度偏差\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1569 页表 9-2-72，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1569, table 9-2-72, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-72",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "有端输送带长度偏差",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1569
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": "7.2 织物芯输送带(摘自GB/T4490—2009)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1569, "tables": [
+   {"header_rows": 3, "rows": [
+     [["带交货条件"], ["极限偏差", "(交货长度和订货长度间的最大容许差)"]],
+     [["由一段组成"], ["+2.5%", "0"]],
+     [["由若干段组成", "每单根长度或每段长度", "各段长度之和"], ["±5%", "+2.5%", "0"]]],
+    "normalized": {"columns": ["带交货条件 / 由一段组成 / 由若干段组成 每单根长度或每段长度 各段长度之和", "极限偏差 (交货长度和订货长度间的最大容许差) / +2.5% 0 / ±5% +2.5% 0"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

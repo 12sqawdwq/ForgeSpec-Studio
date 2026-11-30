@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-14-6「扭杆直径及直线度偏差」的原样数据（第12篇  弹簧 / 第14章  扭杆弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-14-6 \"扭杆直径及直线度偏差\" as printed (第12篇  弹簧 / 第14章  扭杆弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 654 页表 12-14-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 654, table 12-14-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-14-6",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "扭杆直径及直线度偏差",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   654
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第14章  扭杆弹簧",
+  "section": "扭杆弹簧的技术要求"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 654, "tables": [
+   {"header_rows": 3, "rows": [
+     [["直径允许偏差/mm"], ["d=6~12", "d=13~25", "d=26~45", "d=46~80"], ["±0.06", "±0.08", "±0.10", "±0.15"], ["扭杆直线度偏差/mm"], ["L<1000"], ["<1.5"]],
+     [[], [], [], [], ["1000<L<1500"], ["<2.0"]],
+     [[], [], [], [], ["L>1500"], ["<2.5"]]],
+    "normalized": {"columns": ["直径允许偏差/mm", "d=6~12 d=13~25 d=26~45 d=46~80", "±0.06 ±0.08 ±0.10 ±0.15", "扭杆直线度偏差/mm", "L<1000 / 1000<L<1500 / L>1500", "<1.5 / <2.0 / <2.5"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

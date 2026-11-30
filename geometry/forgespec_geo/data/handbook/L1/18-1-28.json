@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-1-28「IM代码1与代码2关系」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第1章  常用电机）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-1-28 \"IM代码1与代码2关系\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第1章  常用电机). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 586 页表 18-1-28，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 586, table 18-1-28, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-1-28",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "IM代码1与代码2关系",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   586
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第1章  常用电机",
+  "section": "4.2 旋转电动机结构及安装型式(IM代码)(摘自GB/T997—2008)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 586, "tables": [
+   {"header_rows": 3, "rows": [
+     [["卧式电动机代码1(IM B··)和代码2"], [], ["立式电动机代码1(IM V··)和代码2"], []],
+     [["代码1"], ["代码2"], ["代码1"], ["代码2"]],
+     [["IM B3", "IM B5", "IM B6", "IM B7", "IM B8", "IM B9", "IM B10", "IM B14", "IM B15", "IM B20", "IM B25", "IM B30", "IM B34", "IM B35"], ["IM 1001", "IM 3001", "IM 1051", "IM 1061", "IM 1071", "IM 9101", "IM 4001", "IM 3601", "IM 1201", "IM 1101", "IM 2401", "IM 9201", "IM 2101", "IM 2001"], ["IM V1", "IM V2", "IM V3", "IM V4", "IM V5", "IM V6", "IM V8", "IM V9", "IM V10", "IM V14", "IM V15", "IM V16", "IM V17", "IM V18", "IM V19", "IM V30", "IM V31", "IM V35", "IM V37"], ["IM 3011", "IM 3231", "IM 3031", "IM 3211", "IM 1011", "IM 1031", "IM 9111", "IM 9131", "IM 4011", "IM 4031", "IM 2011", "IM 4131", "IM 2111", "IM 3611", "IM 3631", "IM 9211", "IM 9231", "IM 2031", "IM 2131"]]],
+    "normalized": {"columns": ["卧式电动机代码1(IM B··)和代码2 / 代码1 / IM B3 IM B5 IM B6 IM B7 IM B8 IM B9 IM B10 IM B14 IM B15 IM B20 IM B25 IM B30 IM B34 IM B35", "卧式电动机代码1(IM B··)和代码2 / 代码2 / IM 1001 IM 3001 IM 1051 IM 1061 IM 1071 IM 9101 IM 4001 IM 3601 IM 1201 IM 1101 IM 2401 IM 9201 IM 2101 IM 2001", "立式电动机代码1(IM V··)和代码2 / 代码1 / IM V1 IM V2 IM V3 IM V4 IM V5 IM V6 IM V8 IM V9 IM V10 IM V14 IM V15 IM V16 IM V17 IM V18 IM V19 IM V30 IM V31 IM V35 IM V37", "立式电动机代码1(IM V··)和代码2 / 代码2 / IM 3011 IM 3231 IM 3031 IM 3211 IM 1011 IM 1031 IM 9111 IM 9131 IM 4011 IM 4031 IM 2011 IM 4131 IM 2111 IM 3611 IM 3631 IM 9211 IM 9231 IM 2031 IM 2131"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

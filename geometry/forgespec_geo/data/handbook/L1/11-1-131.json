@@ -1,0 +1,55 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-131「7.3.1 油气喷射润滑装置(摘自JB/ZQ4732—2006)」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-131 \"7.3.1 油气喷射润滑装置(摘自JB/ZQ4732—2006)\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 164–165 页表 11-1-131，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 164–165, table 11-1-131, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-131",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "7.3.1 油气喷射润滑装置(摘自JB/ZQ4732—2006)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   164,
+   165
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "7.3 专用油气润滑装置"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 164, "text": ["油气喷射润滑装置基本参数", "简", "图", "1—空压机;2—过滤调压阀;3—电磁阀;4—PLC电气控制装置;5—油气混合块;", "6—气动泵;7—油箱;8—油气分配器;9—喷嘴", "标记方法:", "标记示例:", "油箱容积20L,供油量0.5mL/行程,喷嘴数量为4的油气喷射", "润滑装置,标记为", "YQR-0.5-4 油气喷射润滑装置 JB/ZQ4732—2006"]},
+  {"page": 165, "tables": [
+   {"header_rows": 1, "rows": [
+     [["基", "本", "参", "数"], ["型号"], ["最大工作压力", "/MPa"], ["压缩空气压力", "/MPa"], ["喷嘴数量"], ["油箱容积", "/L"], ["供油量", "/mL·行程-1"], ["电压(AC)", "/V"]],
+     [[], ["YQR-0.25-3"], ["5"], ["0.4"], ["3"], ["20"], ["0.25"], ["220"]],
+     [[], ["YQR-0.5-3"], [], [], [], [], ["0.50"], []],
+     [[], ["YQR-0.25-4"], [], [], ["4"], [], ["0.25"], []],
+     [[], ["YQR-0.5-4"], [], [], [], [], ["0.50"], []],
+     [[], ["YQR-0.25-5"], [], [], ["5"], [], ["0.25"], []],
+     [[], ["YQR-0.5-5"], [], [], [], [], ["0.50"], []],
+     [[], ["YQR-0.25-6"], [], [], ["6"], [], ["0.25"], []],
+     [[], ["YQR-0.5-6"], [], [], [], [], ["0.50"], []],
+     [["应", "用"], ["油气喷射润滑装置适用于在大型设备,如球磨机、磨煤机和回转窑等设备中,对大型开式齿轮等进行喷射润滑。 润滑装", "置主要由主站(带PLC控制装置)、油气分配器和喷嘴等组成"], [], [], [], [], [], []]],
+    "normalized": {"columns": ["基 本 参 数", "型号", "最大工作压力 /MPa", "压缩空气压力 /MPa", "喷嘴数量", "油箱容积 /L", "供油量 /mL·行程-1", "电压(AC) /V"],
+     "rows": [
+      [null, "YQR-0.25-3", "5", "0.4", "3", "20", "0.25", "220"],
+      [null, "YQR-0.5-3", null, null, null, null, "0.50", null],
+      [null, "YQR-0.25-4", null, null, "4", null, "0.25", null],
+      [null, "YQR-0.5-4", null, null, null, null, "0.50", null],
+      [null, "YQR-0.25-5", null, null, "5", null, "0.25", null],
+      [null, "YQR-0.5-5", null, null, null, null, "0.50", null],
+      [null, "YQR-0.25-6", null, null, "6", null, "0.25", null],
+      [null, "YQR-0.5-6", null, null, null, null, "0.50", null],
+      ["应", "油气喷射润滑装置适用于在大型设备,如球磨机、磨煤机和回转窑等设备中,对大型开式齿轮等进行喷射润滑。 润滑装", null, null, null, null, null, null],
+      ["用", "置主要由主站(带PLC控制装置)、油气分配器和喷嘴等组成", null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-7-6「涂层厚度与刀刃间距」的原样数据（第1篇   一般设计资料 / 第7章  表面技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-7-6 \"涂层厚度与刀刃间距\" as printed (第1篇   一般设计资料 / 第7章  表面技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 577 页表 1-7-6，手册注明依据 GB/T 2423.4。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 577, table 1-7-6, citing GB/T 2423.4. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-7-6",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "涂层厚度与刀刃间距",
+ "standards": [
+  "GB/T 2423.4"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   577
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第7章  表面技术",
+  "section": "3.1 技术要求"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 577, "tables": [
+   {"header_rows": 1, "rows": [
+     [["涂层厚度/μm"], ["刀刃间距/mm"]],
+     [["≤60"], ["1"]],
+     [["6C以上,120以下"], ["2"]],
+     [[">120"], ["3"]]],
+    "normalized": {"columns": ["涂层厚度/μm", "刀刃间距/mm"],
+     "rows": [
+      ["≤60", "1"],
+      ["6C以上,120以下", "2"],
+      [">120", "3"]],
+     "unaligned": [
+      ]}}]}]
+}

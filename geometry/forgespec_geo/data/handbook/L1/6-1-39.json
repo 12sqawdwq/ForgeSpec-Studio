@@ -1,0 +1,63 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-39「30°圆弧螺纹牙型尺寸」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-39 \"30°圆弧螺纹牙型尺寸\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 70 页表 6-1-39，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 70, table 6-1-39, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-39",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "30°圆弧螺纹牙型尺寸",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   70
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "1.16 30°圆弧螺纹"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 70, "tables": [
+   {"header_rows": 3, "rows": [
+     [["实 体 牙 型"], ["尺 寸 计 算"], [], [], []],
+     [[], ["名称及代号"], [], [], ["计算公式"]],
+     [[], ["牙型角α"], [], [], ["α=30°"]],
+     [[], ["螺距P"], [], [], ["25.4", "P=", "n"]],
+     [[], ["牙型高度"], ["原始三角形高度H", "实际高度h", "1", "接触高度h"], [], ["H=1.866P", "h =0.5P", "1", "h=0.0835P"]],
+     [[], ["间隙a", "c"], [], [], ["a =0.05P", "c"]],
+     [[], ["大径"], ["外螺纹d", "内螺纹D"], [], ["d (公称直径)", "D=d+2a", "c"]],
+     [[], ["中径d", "2"], [], [], ["d =d-0.45P", "2"]],
+     [[], ["小径"], ["外螺纹d", "1", "内螺纹D", "1"], [], ["d =d-2h", "1 1", "D =d-2(h -a )", "1 1 c"]],
+     [[], ["圆弧半径"], ["外螺纹r"], [], ["r=0.2385P"]],
+     [[], [], ["内螺纹"], ["R", "R", "1"], ["R=0.256P", "R =0.211P", "1"]]],
+    "normalized": {"columns": ["实 体 牙 型", "尺 寸 计 算 / 名称及代号 / 牙型角α", "尺 寸 计 算 / 名称及代号", "尺 寸 计 算 / 名称及代号", "尺 寸 计 算 / 计算公式 / α=30°"],
+     "rows": [
+      [null, "螺距P", null, null, "25.4"],
+      [null, "螺距P", null, null, "P="],
+      [null, "螺距P", null, null, "n"],
+      [null, "牙型高度", "原始三角形高度H", null, "H=1.866P"],
+      [null, "牙型高度", "实际高度h", null, "h =0.5P"],
+      [null, "牙型高度", "1", null, "1"],
+      [null, "牙型高度", "接触高度h", null, "h=0.0835P"],
+      [null, "间隙a", null, null, "a =0.05P"],
+      [null, "c", null, null, "c"],
+      [null, "中径d", null, null, "d =d-0.45P"],
+      [null, "2", null, null, "2"],
+      [null, "小径", "外螺纹d", null, "d =d-2h"],
+      [null, "小径", "1", null, "1 1"],
+      [null, "小径", "内螺纹D", null, "D =d-2(h -a )"],
+      [null, "小径", "1", null, "1 1 c"],
+      [null, "圆弧半径", "外螺纹r", null, "r=0.2385P"],
+      [null, null, "内螺纹", "R", "R=0.256P"],
+      [null, null, "内螺纹", "R", "R =0.211P"],
+      [null, null, "内螺纹", "1", "1"]],
+     "unaligned": [
+      {"row": 6, "cells": [[], ["大径"], ["外螺纹d", "内螺纹D"], [], ["d (公称直径)", "D=d+2a", "c"]]}]}}]}]
+}

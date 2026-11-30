@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-23「2.3.6 热处理」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-23 \"2.3.6 热处理\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1625 页表 10-2-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1625, table 10-2-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-23",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "2.3.6 热处理",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1625
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "2.3 锻制承插焊和螺纹管件(摘自GB/T14383—2008)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1625, "tables": [
+   {"header_rows": 4, "rows": [
+     [["材料牌号(旧牌号)"], ["热处理要求"], ["材料牌号(旧牌号)"], ["热处理要求"]],
+     [["20"], ["退火或正火"], ["06Cr19Ni10(0Cr18Ni9)", "06Cr17Ni12Mo2(0Cr17Ni12Mo2)", "06Cr18Ni11Ti(0Cr18Ni10Ti)", "022Cr19Ni10(00Cr19Ni10)", "022Cr17Ni12Mo2(00Cr17Ni14Mo2)"], ["固溶"]],
+     [["Q295、Q345"], ["退火或正火+回火"], [], []],
+     [["15CrMo、12Cr1MoV、", "12Cr5Mo(1Cr5Mo)"], ["退火或正火+回火"], [], []]],
+    "normalized": {"columns": ["材料牌号(旧牌号) / 20 / Q295、Q345 / 15CrMo、12Cr1MoV、 12Cr5Mo(1Cr5Mo)", "热处理要求 / 退火或正火 / 退火或正火+回火", "材料牌号(旧牌号) / 06Cr19Ni10(0Cr18Ni9) 06Cr17Ni12Mo2(0Cr17Ni12Mo2) 06Cr18Ni11Ti(0Cr18Ni10Ti) 022Cr19Ni10(00Cr19Ni10) 022Cr17Ni12Mo2(00Cr17Ni14Mo2) / 退火或正火+回火", "热处理要求 / 固溶 / 退火或正火+回火"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

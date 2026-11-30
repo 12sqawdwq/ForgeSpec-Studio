@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-1-38「T型合页(摘自QB/T3878—1999)」的原样数据（第10篇  操作件、小五金及管件 / 第1章  操作件及小五金）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-1-38 \"T型合页(摘自QB/T3878—1999)\" as printed (第10篇  操作件、小五金及管件 / 第1章  操作件及小五金). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1600 页表 10-1-38，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1600, table 10-1-38, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-1-38",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "T型合页(摘自QB/T3878—1999)",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1600
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第1章  操作件及小五金",
+  "section": "1.7 操作件技术要求(摘自JB/T7277—1994)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1600, "text": ["页 板 尺 寸", "配用木螺钉(参考)", "规格", "直径×长度", "L", "B", "A", "h", "数目", "3×25", "75", "75", "63.5", "20", "1.35", "6", "3×25", "100", "100", "63.5", "20", "1.35", "6", "4×30", "125", "125", "70", "22", "1.52", "7", "4×30", "150", "150", "70", "22", "1.52", "7", "4×35", "200", "200", "73", "24", "1.80", "7", "4.5×40", "250", "82.5", "25", "1.80", "9", "250", "5×50", "300", "98.5", "26", "2.05", "9", "300", "非标规格。", "注:装于较阔门扇(如仓库门)、较重箱盖等。", "钢插销(摘自QB/T2032—1994)", "mm"]}]
+}

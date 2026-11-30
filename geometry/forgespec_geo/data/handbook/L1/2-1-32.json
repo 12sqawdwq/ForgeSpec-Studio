@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-1-32「轴承要素符号组合」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-1-32 \"轴承要素符号组合\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 935 页表 2-1-32，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 935, table 2-1-32, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-1-32",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "轴承要素符号组合",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   935
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第1章  机械制图",
+  "section": "滚动轴承表示法(摘自GB/T4459.7—1998)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 935, "text": ["滚动轴承特征简化画法中要素符号的组合", "轴 承 结 构 特 征", "两 个 套 圈", "三 个 套 圈", "轴承承载特性", "单 列", "双 列", "单 列", "双 列", "不可调心", "径", "向", "承", "载", "可调心", "不可调心", "轴", "向", "承", "载", "可调心", "径", "不可调心", "向", "和", "轴", "向", "承", "可调心", "载", "注:表中滚动轴承只画出了其轴线一侧的部分。"]}]
+}

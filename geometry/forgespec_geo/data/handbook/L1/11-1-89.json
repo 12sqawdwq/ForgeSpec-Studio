@@ -1,0 +1,63 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-89「20MPaDSPQ系列双线分配器(摘自JB/ZQ4560—2006)的型式与尺寸」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-89 \"20MPaDSPQ系列双线分配器(摘自JB/ZQ4560—2006)的型式与尺寸\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 119 页表 11-1-89，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 119, table 11-1-89, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-89",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "20MPaDSPQ系列双线分配器(摘自JB/ZQ4560—2006)的型式与尺寸",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   119
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 119, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["L"], ["B"], ["H"], ["L", "1"], ["L", "2"], ["L", "3"], ["L", "4"], ["L", "5"], ["L", "6"], ["L", "7"], ["L", "8"], ["H", "1"], ["H", "2"], ["H", "3"], ["H", "4"], ["d", "1"], ["d", "2"]],
+     [["1DSPQ-L1"], ["44"], ["38"], ["104"], ["8"], ["29"], ["11"], ["22.5"], ["27"], ["10"], ["24"], ["11"], ["64"], ["11"], ["42"], ["39"], ["R 3/8", "c"], ["R 1/4", "c"]],
+     [["2DSPQ-L1"], ["73"], [], [], [], [], [], [], [], ["—"], ["—"], [], [], [], [], ["41"], [], []],
+     [["3DSPQ-L1"], ["102"], [], [], [], [], [], [], [], ["10"], ["82"], [], [], [], [], [], [], []],
+     [["4DSPQ-L1"], ["131"], [], [], [], [], [], [], [], [], ["111"], [], [], [], [], [], [], []],
+     [["1DSPQ-L2"], ["50"], ["40"], ["125"], ["9.5"], ["31"], [], ["25"], ["29"], [], ["30"], [], ["76"], [], ["54"], ["48"], [], []],
+     [["2DSPQ-L2"], ["81"], [], [], [], [], [], [], [], [], ["61"], [], [], [], [], [], [], []],
+     [["3DSPQ-L2"], ["112"], [], [], [], [], [], [], [], [], ["92"], [], [], [], [], [], [], []],
+     [["4DSPQ-L2"], ["143"], [], [], [], [], [], [], [], [], ["123"], [], [], [], [], [], [], []],
+     [["1DSPQ-L3"], ["53"], ["45"], ["138"], [], ["37"], ["14"], ["28"], ["34"], [], ["33"], ["14"], ["83"], ["13"], ["57"], ["53"], [], []],
+     [["2DSPQ-L3"], ["90"], [], [], [], [], [], [], [], [], ["70"], [], [], [], [], [], [], []],
+     [["3DSPQ-L3"], ["127"], [], [], ["10"], [], [], [], [], [], ["107"], [], [], [], [], [], [], []],
+     [["4DSPQ-L3"], ["164"], [], [], [], [], [], [], [], [], ["144"], [], [], [], [], [], [], []],
+     [["1DSPQ-L4"], ["62"], ["57"], ["149"], [], ["46"], ["29"], ["33"], ["45"], [], ["42"], ["20"], ["89"], ["16"], [], ["56"], [], []],
+     [["2DSPQ-L4"], ["108"], [], [], [], [], [], [], [], [], ["88"], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型号", "L", "B", "H", "L 1", "L 2", "L 3", "L 4", "L 5", "L 6", "L 7", "L 8", "H 1", "H 2", "H 3", "H 4", "d 1", "d 2"],
+     "rows": [
+      ["1DSPQ-L1", "44", "38", "104", "8", "29", "11", "22.5", "27", "10", "24", "11", "64", "11", "42", "39", "R 3/8", "R 1/4"],
+      ["1DSPQ-L1", "44", "38", "104", "8", "29", "11", "22.5", "27", "10", "24", "11", "64", "11", "42", "39", "c", "c"],
+      ["2DSPQ-L1", "73", null, null, null, null, null, null, null, "—", "—", null, null, null, null, "41", null, null],
+      ["3DSPQ-L1", "102", null, null, null, null, null, null, null, "10", "82", null, null, null, null, null, null, null],
+      ["4DSPQ-L1", "131", null, null, null, null, null, null, null, null, "111", null, null, null, null, null, null, null],
+      ["1DSPQ-L2", "50", "40", "125", "9.5", "31", null, "25", "29", null, "30", null, "76", null, "54", "48", null, null],
+      ["2DSPQ-L2", "81", null, null, null, null, null, null, null, null, "61", null, null, null, null, null, null, null],
+      ["3DSPQ-L2", "112", null, null, null, null, null, null, null, null, "92", null, null, null, null, null, null, null],
+      ["4DSPQ-L2", "143", null, null, null, null, null, null, null, null, "123", null, null, null, null, null, null, null],
+      ["1DSPQ-L3", "53", "45", "138", null, "37", "14", "28", "34", null, "33", "14", "83", "13", "57", "53", null, null],
+      ["2DSPQ-L3", "90", null, null, null, null, null, null, null, null, "70", null, null, null, null, null, null, null],
+      ["3DSPQ-L3", "127", null, null, "10", null, null, null, null, null, "107", null, null, null, null, null, null, null],
+      ["4DSPQ-L3", "164", null, null, null, null, null, null, null, null, "144", null, null, null, null, null, null, null],
+      ["1DSPQ-L4", "62", "57", "149", null, "46", "29", "33", "45", null, "42", "20", "89", "16", null, "56", null, null],
+      ["2DSPQ-L4", "108", null, null, null, null, null, null, null, null, "88", null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

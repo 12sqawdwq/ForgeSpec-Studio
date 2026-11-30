@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-1-36「机构工作级别」的原样数据（第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-1-36 \"机构工作级别\" as printed (第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 156 页表 17-1-36，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 156, table 17-1-36, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-1-36",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "机构工作级别",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   156
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第1章  减速器设计一般资料及设计举例",
+  "section": "2.1 通用桥式起重机减速器设计"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 156, "tables": [
+   {"header_rows": 6, "rows": [
+     [["载荷状态"], ["名义载荷", "谱系数K", "m"], ["利用等级"], [], [], [], [], [], [], [], [], []],
+     [[], [], ["T", "0"], ["T", "1"], ["T", "2"], ["T", "3"], ["T", "4"], ["T", "5"], ["T", "6"], ["T", "7"], ["T", "8"], ["T", "9"]],
+     [["L —轻", "1"], ["0.125"], ["M1"], ["M1"], ["M1"], ["M2"], ["M3"], ["M4"], ["M5"], ["M6"], ["M7"], ["M8"]],
+     [["L —中", "2"], ["0.25"], ["M1"], ["M1"], ["M2"], ["M3"], ["M4"], ["M5"], ["M6"], ["M7"], ["M8"], ["M8"]],
+     [["L —重", "4"], ["0.5"], ["M1"], ["M2"], ["M3"], ["M4"], ["M5"], ["M6"], ["M7"], ["M8"], ["M8"], ["M8"]],
+     [["L —特重", "4"], ["1"], ["M2"], ["M3"], ["M4"], ["M5"], ["M6"], ["M7"], ["M8"], ["M8"], ["M8"], ["M8"]]],
+    "normalized": {"columns": ["载荷状态 / L —轻 1 / L —中 2 / L —重 4 / L —特重 4", "名义载荷 谱系数K m / 0.125 / 0.25 / 0.5 / 1", "利用等级 / T 0 / M1 / M2", "利用等级 / T 1 / M1 / M2 / M3", "利用等级 / T 2 / M1 / M2 / M3 / M4", "利用等级 / T 3 / M2 / M3 / M4 / M5", "利用等级 / T 4 / M3 / M4 / M5 / M6", "利用等级 / T 5 / M4 / M5 / M6 / M7", "利用等级 / T 6 / M5 / M6 / M7 / M8", "利用等级 / T 7 / M6 / M7 / M8", "利用等级 / T 8 / M7 / M8", "利用等级 / T 9 / M8"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

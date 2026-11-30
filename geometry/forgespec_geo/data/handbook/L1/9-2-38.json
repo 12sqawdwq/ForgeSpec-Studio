@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-38「3.3.2 附件」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-38 \"3.3.2 附件\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1550 页表 9-2-38，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1550, table 9-2-38, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-38",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "3.3.2 附件",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1550
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": "3.3 带附件短节距精密滚子输送链(摘自GB/T1243—2006)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1550, "text": ["板孔直径", "附板平台高", "孔中心间横向距离", "d4", "链号", "h4", "f", "(min)", "06C", "6.4", "2.6", "19.0", "7.9", "3.3", "08A", "25.4", "08B", "8.9", "4.3", "5.1", "10A", "31.8", "10.3", "10B", "5.3", "11.9", "5.1", "12A", "38.1", "12B", "13.5", "6.4", "6.6", "16A", "15.9", "50.8", "16B", "6.4", "8.2", "20A", "63.5", "19.8", "20B", "8.4", "23.0", "9.8", "24A", "76.2", "24B", "26.7", "10.5", "11.4", "28A", "28.6", "88.9", "28B", "13.1", "32A", "31.8", "13.1", "101.6", "32B", "40A", "42.9", "16.3", "127.0", "注:1.p见表9-2-36。", "2.K型附板既可装在外链节,也可装在内链节。", "3.K1和K2型附板可以相同,区别是K1型附板中心有一个孔。", "4.K2型附板不能逐节安装。", "(2)M型附板", "p", "d4", "d4", "h5"]}]
+}

@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-44「链轮精度与轴孔公差」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-44 \"链轮精度与轴孔公差\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1555 页表 9-2-44，手册注明依据 GB/T 1800.2、GB/T 1801、GB/T 1803。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1555, table 9-2-44, citing GB/T 1800.2, GB/T 1801, GB/T 1803. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-44",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "链轮精度与轴孔公差",
+ "standards": [
+  "GB/T 1800.2",
+  "GB/T 1801",
+  "GB/T 1803"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1555
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": ") -d1"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1555, "tables": [
+   {"header_rows": 4, "rows": [
+     [["项目"], ["要 求"]],
+     [["轮齿的节距精度"], ["轮齿的节距精度很重要,用户应向制造商详细咨询"]],
+     [["轮齿的齿数"], ["本标准主要应用的齿数范围为9~150齿。 优选齿数为:17,19,21,23,25,38,57,76,95和114"]],
+     [["轮齿的轴孔公差"], ["轴孔公差应是H8,除非用户与制造商之间另有协议(见GB/T1800.2、GB/T1801、GB/T1803)"]]],
+    "normalized": {"columns": ["项目 / 轮齿的节距精度 / 轮齿的齿数 / 轮齿的轴孔公差", "要 求 / 轮齿的节距精度很重要,用户应向制造商详细咨询 / 本标准主要应用的齿数范围为9~150齿。 优选齿数为:17,19,21,23,25,38,57,76,95和114 / 轴孔公差应是H8,除非用户与制造商之间另有协议(见GB/T1800.2、GB/T1801、GB/T1803)"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

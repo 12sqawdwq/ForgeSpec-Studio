@@ -1,0 +1,76 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 7-2-54「3.10.3 弹性套柱销联轴器的许用补偿量」的原样数据（第7篇  轴及其连接 / 第2章  联轴器）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 7-2-54 \"3.10.3 弹性套柱销联轴器的许用补偿量\" as printed (第7篇  轴及其连接 / 第2章  联轴器). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 536 页表 7-2-54，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 536, table 7-2-54, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "7-2-54",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "3.10.3 弹性套柱销联轴器的许用补偿量",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   536
+  ],
+  "part": "第7篇  轴及其连接",
+  "chapter": "第2章  联轴器",
+  "section": "3.10 弹性套柱销联轴器(摘自GB/T4323—2002)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 536, "tables": [
+   {"header_rows": 7, "rows": [
+     [["型 号"], [], ["允许最大安装误差"], [], ["允许最大运转补偿量"], []],
+     [[], [], ["径向", "ΔY"], ["角向", "Δα"], ["径向", "ΔY"], ["角向", "Δα"]],
+     [[], [], ["mm"], ["(°)"], ["mm"], ["(°)"]],
+     [["LT1"], [], ["0.1"], ["45′"], ["0.2"], ["1°30′"]],
+     [["LT2"], [], [], [], [], []],
+     [["LT3"], [], [], [], [], []],
+     [["LT4"], [], [], [], [], []],
+     [["LT5"], ["LTZ5"], ["0.15"], [], ["0.3"], []],
+     [["LT6"], ["LTZ6"], [], ["30′"], [], ["1°"]],
+     [["LT7"], ["LTZ7"], [], [], [], []],
+     [["LT8"], ["LTZ8"], ["0.2"], [], ["0.4"], []],
+     [["LT9"], ["LTZ9"], [], [], [], []],
+     [["LT10"], ["LTZ10"], [], [], [], []],
+     [["LT11"], ["LTZ11"], ["0.25"], ["15′"], ["0.5"], ["30′"]],
+     [["LT12"], ["LTZ12"], [], [], [], []],
+     [["LT13"], ["LTZ13"], ["0.3"], [], ["0.6"], []]],
+    "normalized": {"columns": ["型 号 / LT1 / LT2 / LT3 / LT4", "型 号 / LT1 / LT2 / LT3", "允许最大安装误差 / 径向 ΔY / mm / 0.1 / LT2 / LT3", "允许最大安装误差 / 角向 Δα / (°) / 45′ / LT2 / LT3", "允许最大运转补偿量 / 径向 ΔY / mm / 0.2 / LT2 / LT3", "允许最大运转补偿量 / 角向 Δα / (°) / 1°30′ / LT2 / LT3"],
+     "rows": [
+      ["LT5", "LTZ5", "0.15", null, "0.3", null],
+      ["LT6", "LTZ6", null, "30′", null, "1°"],
+      ["LT7", "LTZ7", null, null, null, null],
+      ["LT8", "LTZ8", "0.2", null, "0.4", null],
+      ["LT9", "LTZ9", null, null, null, null],
+      ["LT10", "LTZ10", null, null, null, null],
+      ["LT11", "LTZ11", "0.25", "15′", "0.5", "30′"],
+      ["LT12", "LTZ12", null, null, null, null],
+      ["LT13", "LTZ13", "0.3", null, "0.6", null]],
+     "unaligned": [
+      ]}},
+   {"header_rows": 1, "rows": [
+     [["零件名称"], ["材 料"]],
+     [["外齿轴套"], ["45"]],
+     [["内齿套"], []],
+     [["半联轴器"], []],
+     [["制动轮"], ["ZG270~500"]],
+     [["柱销"], ["MC尼龙"]],
+     [["螺栓"], ["性能等级8.8级"]]],
+    "normalized": {"columns": ["零件名称", "材 料"],
+     "rows": [
+      ["外齿轴套", "45"],
+      ["内齿套", null],
+      ["半联轴器", null],
+      ["制动轮", "ZG270~500"],
+      ["柱销", "MC尼龙"],
+      ["螺栓", "性能等级8.8级"]],
+     "unaligned": [
+      ]}}]}]
+}

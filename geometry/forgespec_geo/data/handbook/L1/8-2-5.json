@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-5「滚动轴承代号构成」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-5 \"滚动轴承代号构成\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1047 页表 8-2-5，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1047, table 8-2-5, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-5",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "滚动轴承代号构成",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1047
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "2.1 滚动轴承代号(摘自GB/T272—1993、JB/T2974—2004)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1047, "text": ["本代号构成", "滚动轴承基本代号", "见表8-2-19", "构成见表8-2-18"]}]
+}

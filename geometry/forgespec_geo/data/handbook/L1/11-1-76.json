@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-76「DDB型多点干油泵(10MPa)(摘自JB/ZQ4088—2006)」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-76 \"DDB型多点干油泵(10MPa)(摘自JB/ZQ4088—2006)\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 106 页表 11-1-76，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 106, table 11-1-76, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-76",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "DDB型多点干油泵(10MPa)(摘自JB/ZQ4088—2006)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   106
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 106, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["出油点", "数/点"], ["公称压力", "/MPa"], ["每点给油", "量/mL·", "次-1"], ["给油次", "数/次·", "min-1"], ["储油器", "容积/L"], ["电动机", "功率", "/kW"], ["质量", "/kg"], ["(1)工作环境温度0~40°C", "(2)适用于锥入度不低于265(25°C,150g)/10mm", "的润滑脂", "标记示例:出油口为10个的多点干油泵,标记为", "DDB-10 干油泵 JB/ZQ4088—2006"]],
+     [["DDB-10"], ["10"], ["10", "(J)"], ["0~0.2"], ["13"], ["7"], ["0.37"], ["19"], []],
+     [["DDB-18"], ["18"], [], [], [], ["23"], ["0.56"], ["75"], []],
+     [["DDB-36"], ["36"], [], [], [], [], [], ["80"], []]],
+    "normalized": {"columns": ["型号", "出油点 数/点", "公称压力 /MPa", "每点给油 量/mL· 次-1", "给油次 数/次· min-1", "储油器 容积/L", "电动机 功率 /kW", "质量 /kg", "(1)工作环境温度0~40°C (2)适用于锥入度不低于265(25°C,150g)/10mm 的润滑脂 标记示例:出油口为10个的多点干油泵,标记为 DDB-10 干油泵 JB/ZQ4088—2006"],
+     "rows": [
+      ["DDB-10", "10", "10", "0~0.2", "13", "7", "0.37", "19", null],
+      ["DDB-10", "10", "(J)", "0~0.2", "13", "7", "0.37", "19", null],
+      ["DDB-18", "18", null, null, null, "23", "0.56", "75", null],
+      ["DDB-36", "36", null, null, null, null, null, "80", null]],
+     "unaligned": [
+      ]}}]}]
+}

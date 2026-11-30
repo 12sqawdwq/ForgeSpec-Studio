@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-4-48「衬聚四氟乙烯弯头」的原样数据（第3篇  常用机械工程材料 / 第4章  其他材料及制品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-4-48 \"衬聚四氟乙烯弯头\" as printed (第3篇  常用机械工程材料 / 第4章  其他材料及制品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1638 页表 3-4-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1638, table 3-4-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-4-48",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "衬聚四氟乙烯弯头",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1638
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第4章  其他材料及制品",
+  "section": "5.2 衬里钢管和管件"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1638, "text": ["衬聚四氟乙烯弯头", "25", "32", "40", "50", "65", "80", "100", "125", "150", "200", "250", "300", "350", "400", "公称直径DN", "A(90°弯头)", "88", "98", "107", "126", "145", "164", "202", "250", "289", "375", "451", "537", "613", "700", "B(45°弯头)", "50", "55", "60", "65", "76", "80", "105", "114", "130", "155", "188", "223", "255", "291", "注:壁厚t、t1及适用压力、温度范围和说明见表3-4-46表头说明。"]}]
+}

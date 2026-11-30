@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-1-32「1.7.3 尺寸和形位公差」的原样数据（第10篇  操作件、小五金及管件 / 第1章  操作件及小五金）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-1-32 \"1.7.3 尺寸和形位公差\" as printed (第10篇  操作件、小五金及管件 / 第1章  操作件及小五金). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1598 页表 10-1-32，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1598, table 10-1-32, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-1-32",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "1.7.3 尺寸和形位公差",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1598
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第1章  操作件及小五金",
+  "section": "1.7 操作件技术要求(摘自JB/T7277—1994)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1598, "text": ["手柄垂直度", "4", "5", "6", "8", "10", "12", "14", "16", "18", "20", "25", "d", "0.100", "0.120", "0.150", "0.200", "t", "手柄座下平面的平面度及下平面对孔轴线的垂直度见表10-1-33。", "mm"]}]
+}

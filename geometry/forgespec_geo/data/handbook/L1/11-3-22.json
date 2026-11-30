@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-3-22「润滑脂标记示例」的原样数据（第11篇  润滑与密封 / 第3章  润滑剂）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-3-22 \"润滑脂标记示例\" as printed (第11篇  润滑与密封 / 第3章  润滑剂). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 223 页表 11-3-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 223, table 11-3-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-3-22",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "润滑脂标记示例",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   223
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第3章  润滑剂",
+  "section": "3.2 润滑脂的分类"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 223, "text": ["3", "一种润滑脂,使用在下", "A", "A", "A", "B", "B", "B", "述操作条件", "可选用", "最低操作温度:-20°C", "C", "C", "如下稠", "表示在", "字母B", "度号:", "D", "D", "高载荷或", "最高操作温度:160°C字", "000", "E", "低载荷下,", "E", "在水污", "母E", "00", "F", "F", "润滑脂的", "染的条件", "0", "G", "G", "下,润滑脂", "润滑性和", "环境条件:经受水洗", "1", "H", "极压性,用", "的润滑性、", "防锈性:不需要防锈] 字", "2", "I", "A表示非", "抗水性和", "母G", "3", "极压型脂;", "防锈性", "载荷条件:高载荷 字母B", "4", "用B表示", "稠度等级:00", "5", "极压型脂", "应标记为", "6", "L-XBEGB00"]}]
+}

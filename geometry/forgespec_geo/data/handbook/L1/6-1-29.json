@@ -1,0 +1,31 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-29「圆柱内螺纹与圆锥外螺纹(GB/T7306.1—2000)、圆锥内螺纹与圆锥外螺纹(GB/T7306.2—2000)」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-29 \"圆柱内螺纹与圆锥外螺纹(GB/T7306.1—2000)、圆锥内螺纹与圆锥外螺纹(GB/T7306.2—2000)\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 62 页表 6-1-29，手册注明依据 GB/T 7306.1—2000、GB/T 7306.2—2000。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 62, table 6-1-29, citing GB/T 7306.1—2000, GB/T 7306.2—2000. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-29",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "圆柱内螺纹与圆锥外螺纹(GB/T7306.1—2000)、圆锥内螺纹与圆锥外螺纹(GB/T7306.2—2000)",
+ "standards": [
+  "GB/T 7306.1—2000",
+  "GB/T 7306.2—2000"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   62
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "1.9 55°密封管螺纹(摘自GB/T7306.1~7306.2—2000)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 62, "text": ["28", "28", "19", "19", "14", "14", "11", "11", "11", "11", "11", "11", "11", "11", "11", "n", "尺寸", "代号", "1/16", "长度。", "1/8", "1/4", "3/8", "1/2", "3/4", "11⁄", "􀄡", "11⁄", "􀄟", "21⁄", "􀄟", "1", "2", "3", "4", "5", "6"]}]
+}

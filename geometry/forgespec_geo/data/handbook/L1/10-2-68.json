@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-68「带颈承插焊管法兰密封面形式」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-68 \"带颈承插焊管法兰密封面形式\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1658 页表 10-2-68，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1658, table 10-2-68, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-68",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "带颈承插焊管法兰密封面形式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1658
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "8.6 带颈承插焊钢制管法兰(摘自GB/T9117—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1658, "tables": [
+   {"header_rows": 8, "rows": [
+     [["密封面", "形式"], ["公称压力"], [], [], [], [], []],
+     [[], ["PN10"], ["PN16"], ["PN25"], ["PN40"], ["PN63"], ["PN100"]],
+     [["平面(FF)"], ["DN10~DN50"], [], [], [], ["—"], []],
+     [["突面(RF)"], ["DN10~DN50"], [], [], [], [], []],
+     [["凹凸面(MF)"], ["DN10~DN50"], [], [], [], [], []],
+     [["榫槽面(TG)"], ["DN10~DN50"], [], [], [], [], []],
+     [["O形圈面(OSG)"], ["DN10~DN50"], [], [], [], ["—"], []],
+     [["环连接面(RJ)"], ["—"], [], [], [], ["DN15~DN50"], []]],
+    "normalized": {"columns": ["密封面 形式 / 平面(FF) / 突面(RF) / 凹凸面(MF) / 榫槽面(TG) / O形圈面(OSG) / 环连接面(RJ)", "公称压力 / PN10 / DN10~DN50 / —", "公称压力 / PN16 / DN10~DN50", "公称压力 / PN25 / DN10~DN50", "公称压力 / PN40 / DN10~DN50", "公称压力 / PN63 / — / DN10~DN50 / DN15~DN50", "公称压力 / PN100 / — / DN10~DN50"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

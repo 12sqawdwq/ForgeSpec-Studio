@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-4-94「焊接件允许偏差」的原样数据（第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-4-94 \"焊接件允许偏差\" as printed (第1篇   一般设计资料 / 第4章  焊接和铆接设计工艺性). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 450 页表 1-4-94，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 450, table 1-4-94, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-4-94",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "焊接件允许偏差",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   450
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第4章  焊接和铆接设计工艺性",
+  "section": "焊接件通用技术条件(摘自JB/T5000.3—2007)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 450, "text": ["简  图", "允许值/mm", "简  图", "允许值/mm", "名称", "名称", "槽", "1000长度内", "钢", "平面度允许值f:", "钢", "与", "全长直线度", "板", "工", "δ≤14,f≤2", "f≤1.5", "平", "字", "1000L", "δ>14,f≤1", "面", "钢", "度", "直", "线", "测量工具:1000长平尺", "度", "歪扭:", "L≤10000,", "全长直线度", "f≤3", "f≤1.5", "1000L", "L>10000,", "角", "钢", "槽", "f≤5", "直", "钢", "(L为槽钢与", "线", "与", "腿宽倾斜不成", "度", "工", "工字钢的长度)", "与", "字", "90°,按腿宽B计", "腿", "钢", "算,f≤1", "宽", "歪", "100B", "倾", "扭", "腿宽倾斜", "斜", "但不大于1.5", "f≤1", "100B", "(不等边角钢按", "长腿宽度计算)"]}]
+}

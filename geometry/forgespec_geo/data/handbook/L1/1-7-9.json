@@ -1,0 +1,32 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-7-9「人工气候加速试验」的原样数据（第1篇   一般设计资料 / 第7章  表面技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-7-9 \"人工气候加速试验\" as printed (第1篇   一般设计资料 / 第7章  表面技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 578 页表 1-7-9，手册注明依据 GB/T 14522、GB/T 2423.17、GB/T 2423.4。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 578, table 1-7-9, citing GB/T 14522, GB/T 2423.17, GB/T 2423.4. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-7-9",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "人工气候加速试验",
+ "standards": [
+  "GB/T 14522",
+  "GB/T 2423.17",
+  "GB/T 2423.4"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   578
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第7章  表面技术",
+  "section": "3.2 试验方法"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 578, "text": ["按GB/T14522规定的人工气候加速试验方法对在户外", "使用的机械产品中的粉末涂料、涂料材料制成的零部件进", "行荧光紫外线/冷凝试验进行考核", "(1)将试样固定安装在样品架上,面对荧光灯", "(2)试验温度:光照时可采用50°C、60°C、70°C三种温度中", "的一种;冷凝阶段的温度为50°C。温度的容许误差为±3°C", "(3)光照和冷凝周期可先4h光照4h冷凝或8h光照4h冷凝", "两种循环。涂料一般进行240h、500h、1000h试验的其中一种", "(4)试验后按表1-7-4评定等级"]}]
+}

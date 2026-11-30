@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-31「齿轮公法线长度偏差」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-31 \"齿轮公法线长度偏差\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1445 页表 15-5-31，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1445, table 15-5-31, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-31",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "齿轮公法线长度偏差",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1445
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": ") +cos"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1445, "text": ["分度圆直径/mm", "齿轮精度等级", "≤50", ">50~125", ">125~200", ">200~400", ">400~800", "6", "0.034", "0.040", "0.045", "0.050", "0.055", "7", "0.038", "0.050", "0.055", "0.070", "0.080", "8", "0.048", "0.070", "0.080", "0.090", "0.115", "6.2 行星轮结构", "行星轮结构根据传动型式、传动比大小、轴承类型及轴承的安装形式而定。NGW型和NW型传动常用的行", "星轮结构见表15-5-32。"]}]
+}

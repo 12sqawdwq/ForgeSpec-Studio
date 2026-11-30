@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-3-9「润滑剂黏度等级」的原样数据（第11篇  润滑与密封 / 第3章  润滑剂）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-3-9 \"润滑剂黏度等级\" as printed (第11篇  润滑与密封 / 第3章  润滑剂). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 201 页表 11-3-9，手册注明依据 GB/T 17477—2012。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 201, table 11-3-9, citing GB/T 17477—2012. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-3-9",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "润滑剂黏度等级",
+ "standards": [
+  "GB/T 17477—2012"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   201
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第3章  润滑剂",
+  "section": "2.1 润滑油的主要质量指标"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 201, "tables": [
+   {"header_rows": 1, "rows": [
+     [["黏度等级"], ["最高温度", "(黏度达150000mPa·s)", "/°C"], ["最低黏度(100°C)", "/mm2·s-1"], ["最高黏度(100°C)", "/mm2·s-1"]],
+     [["70W"], ["-55"], ["4.1"], ["—"]],
+     [["75W"], ["-40"], ["4.1"], ["—"]],
+     [["80W"], ["-26"], ["7.0"], ["—"]],
+     [["85W"], ["-12"], ["11.0"], ["—"]],
+     [["90"], ["—"], ["13.5"], ["<24.0"]],
+     [["140"], ["—"], ["24.0"], ["<41.0"]],
+     [["250"], ["—"], ["41.0"], ["—"]]],
+    "normalized": {"columns": ["黏度等级", "最高温度 (黏度达150000mPa·s) /°C", "最低黏度(100°C) /mm2·s-1", "最高黏度(100°C) /mm2·s-1"],
+     "rows": [
+      ["70W", "-55", "4.1", "—"],
+      ["75W", "-40", "4.1", "—"],
+      ["80W", "-26", "7.0", "—"],
+      ["85W", "-12", "11.0", "—"],
+      ["90", "—", "13.5", "<24.0"],
+      ["140", "—", "24.0", "<41.0"],
+      ["250", "—", "41.0", "—"]],
+     "unaligned": [
+      ]}}]}]
+}

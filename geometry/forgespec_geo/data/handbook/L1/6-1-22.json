@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-22「内外螺纹直径公差等级」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-22 \"内外螺纹直径公差等级\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 57 页表 6-1-22，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 57, table 6-1-22, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-22",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "内外螺纹直径公差等级",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   57
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "1.7 锯齿形(3°、30°)螺纹"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 57, "tables": [
+   {"header_rows": 3, "rows": [
+     [["内 螺 纹"], [], [], ["外 螺 纹"], [], []],
+     [["大径D"], ["中径D", "2"], ["小径D", "1"], ["大径d"], ["中径d", "2"], ["小径d", "3"]],
+     [["IT10"], ["7,8,9"], ["4"], ["IT9"], ["7,8,9"], ["7,8,9"]]],
+    "normalized": {"columns": ["内 螺 纹 / 大径D / IT10", "内 螺 纹 / 中径D 2 / 7,8,9", "内 螺 纹 / 小径D 1 / 4", "外 螺 纹 / 大径d / IT9", "外 螺 纹 / 中径d 2 / 7,8,9", "外 螺 纹 / 小径d 3 / 7,8,9"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

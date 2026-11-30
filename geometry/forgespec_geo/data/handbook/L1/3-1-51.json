@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-51「钢板及钢带公称尺寸」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-51 \"钢板及钢带公称尺寸\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1237 页表 3-1-51，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1237, table 3-1-51, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-51",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "钢板及钢带公称尺寸",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1237
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "3.1 钢板"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1237, "tables": [
+   {"header_rows": 6, "rows": [
+     [["项目"], [], ["公称尺寸/mm"]],
+     [["公称厚度"], [], ["0.30~5.0"]],
+     [["公称宽度"], ["钢板及钢带"], ["600~2050"]],
+     [[], ["纵切钢带"], ["<600"]],
+     [["公称长度"], ["钢板"], ["1000~8000"]],
+     [["公称内径"], ["钢带及纵切钢带"], ["610或508"]]],
+    "normalized": {"columns": ["项目 / 公称厚度 / 公称宽度 / 公称长度 / 公称内径", "项目 / 公称厚度 / 钢板及钢带 / 纵切钢带 / 钢板 / 钢带及纵切钢带", "公称尺寸/mm / 0.30~5.0 / 600~2050 / <600 / 1000~8000 / 610或508"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

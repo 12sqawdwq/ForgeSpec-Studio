@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-2-50「5.1.4 圆锥公差的数值」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第2章  极限与配合）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-2-50 \"5.1.4 圆锥公差的数值\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第2章  极限与配合). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1017 页表 2-2-50，手册注明依据 GB/T 1800.1—2009。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1017, table 2-2-50, citing GB/T 1800.1—2009. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-2-50",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "5.1.4 圆锥公差的数值",
+ "standards": [
+  "GB/T 1800.1—2009"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1017
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第2章  极限与配合",
+  "section": "5.1 圆锥公差(摘自GB/T11334—2005)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1017, "text": ["如需要更高或更低等级的圆锥角公差时,按公比1.6向两端延伸得到。更高等级用AT0、AT01等表示,更", "低等级用AT13、AT14等表示。", "圆锥角公差可用两种形式表示。", "a.ATα", "以角度单位微弧度或以度、分、秒表示;", "b.ATD", "以长度单位微米表示。", "ATα 和ATD的关系为", "ATD=ATαL×10-3", "式中,ATD的单位为μm;ATα 的单位为μrad;L的单位为mm。", "ATD值应按上式计算,表2-2-50中仅给出与圆锥长度L的尺寸段相对应的ATD范围值。ATD计算结果的尾", "数按GB/T8170的规定进行修约,其有效位数应与表2-2-50中所列该L尺寸段的最大范围值的位数相同。", "例 L为50mm,选用AT7,查表2-2-50得ATα 为315μrad或1′05′′,则", "ATD=ATαL× 10-3=315× 50× 10-3", "=15.75(μm)", "取ATD=15.8μm。", "图2-2-10 圆锥角的极限偏差", "(4)圆锥角的极限偏差", "圆锥角的极限偏差可按单向或双向(对称或不对称)取值(图2-2-10)。", "(5)圆锥的形状公差", "圆锥的形状公差推荐按GB/T1184中附录B“图样上注出公差值的规定” 选取。", "圆锥直径公差所能限制的最大圆锥角误差见表2-2-51,表中给出了圆锥长度L为100mm,圆锥直径公差TD", "所能限制的最大圆锥角误差Δαmax。"]}]
+}

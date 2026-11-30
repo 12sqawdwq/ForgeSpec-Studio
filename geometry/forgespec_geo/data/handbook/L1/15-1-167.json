@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-167「车辆齿轮油分类」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-167 \"车辆齿轮油分类\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1167 页表 15-1-167，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1167, table 15-1-167, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-167",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "车辆齿轮油分类",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1167
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "13.1 齿轮润滑总体介绍"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1167, "tables": [
+   {"header_rows": 4, "rows": [
+     [["品种代号"], ["美国分类"], ["通用名称"], ["适用范围"]],
+     [["CLC"], ["GL-3"], ["普通车辆齿轮油"], ["适用于中等速度和负荷下比较苛刻的手动变速箱和螺旋", "伞齿轮的传动"]],
+     [["CLD"], ["GL-4"], ["中载荷车辆齿轮油"], ["适用于低速高转矩、高速低转矩的各种齿轮及使用条件", "不太苛刻的车辆用准双曲线齿轮传动"]],
+     [["CLE"], ["GL-5"], ["重载荷车辆齿轮油"], ["适用于高速冲击负荷、高速低转矩、低速高转矩的各种齿", "轮或苛刻的车辆用准双曲线齿轮传动"]]],
+    "normalized": {"columns": ["品种代号 / CLC / CLD / CLE", "美国分类 / GL-3 / GL-4 / GL-5", "通用名称 / 普通车辆齿轮油 / 中载荷车辆齿轮油 / 重载荷车辆齿轮油", "适用范围 / 适用于中等速度和负荷下比较苛刻的手动变速箱和螺旋 伞齿轮的传动 / 适用于低速高转矩、高速低转矩的各种齿轮及使用条件 不太苛刻的车辆用准双曲线齿轮传动 / 适用于高速冲击负荷、高速低转矩、低速高转矩的各种齿 轮或苛刻的车辆用准双曲线齿轮传动"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

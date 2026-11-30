@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-82「单线润滑泵性能参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-82 \"单线润滑泵性能参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 113 页表 11-1-82，手册注明依据 JB/T 8810.2—1998。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 113, table 11-1-82, citing JB/T 8810.2—1998. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-82",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "单线润滑泵性能参数",
+ "standards": [
+  "JB/T 8810.2—1998"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   113
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 113, "text": ["适用于锥入度不低于(25°C,150g)265/10mm", "的润滑脂或黏度值不小于68mm2/s的润滑油。", "工作环境温度-20~80°C", "标记示例:DB-N50 单线润滑泵,标记为", "JB/T8810.2—1998", "电动机", "额定给油量", "公称压力", "储油器容", "质量", "型 号", "/MPa", "积/L", "/kg", "/mL·min-1", "功率", "电压", "DB-N系列的多点润滑泵适用于润滑频率", "/kW", "/V", "较低、润滑点在50点以下、公称压力为", "31.5MPa的单线式中小型机械设备集中润滑", "DB-N25", "0~25", "37", "系统中,直接或通过单线分配器向各润滑点", "供送润滑脂的输送供油装置", "DB-N45", "0~45", "39", "适用于冶金、矿山、运输、建筑等设备的干", "31.5(N)", "30", "0.37", "380", "油润滑", "DB-N50", "0~50", "37", "DB-N90", "0~90", "39", "注:生产厂有南通市南方润滑液压设备有限公司,启东市南方润滑液压设备有限公司,江苏江海润液设备有限公司,南通", "市博南润滑液压设备有限公司,四川川润液压润滑设备有限公司,启东中冶润滑设备有限公司。"]}]
+}

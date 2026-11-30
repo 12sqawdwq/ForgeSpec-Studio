@@ -1,0 +1,186 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-4-98「ISO15552连接件尺寸」的原样数据（第23篇  气压传动 / 第4章  气动执行元件及产品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-4-98 \"ISO15552连接件尺寸\" as printed (第23篇  气压传动 / 第4章  气动执行元件及产品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1499–1502 页表 23-4-98，手册注明依据 ISO 15552。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1499–1502, table 23-4-98, citing ISO 15552. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-4-98",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "ISO15552连接件尺寸",
+ "standards": [
+  "ISO 15552"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1499,
+   1500,
+   1501,
+   1502
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第4章  气动执行元件及产品",
+  "section": "6.3 ISO15552标准普通型气缸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1499, "tables": [
+   {"header_rows": 3, "rows": [
+     [["脚", "架", "式"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["适用", "直径"], ["φAB"], [], ["AH"], [], [], ["AO"], [], ["AT"], [], ["AU"], [], ["SA"], [], [], [], [], ["TR"], [], ["US"], [], [], ["XA"], [], [], [], [], [], ["XS"], ["备 注: 尺 寸", "SA、XA一栏中的", "KP 表示带活塞", "杆锁紧装置的", "气缸"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], [], ["基本", "气缸"], [], ["KP"], [], [], [], [], [], [], [], ["基本", "气缸"], [], [], ["KP"], [], [], [], []],
+     [[], ["32", "40", "50", "63", "80", "100", "125"], ["7", "10", "10", "10", "12", "14.5", "16.5"], [], ["32", "36", "45", "50", "63", "71", "90"], [], [], ["6.5", "9", "10.5", "12.5", "15", "17.5", "22"], [], ["5", "5", "6", "6", "6", "6", "8"], [], ["24", "28", "32", "32", "41", "41", "45"], [], ["142", "161", "170", "185", "210", "220", "250"], [], ["187", "214", "237", "261", "305", "318", "375"], [], [], ["32", "36", "45", "50", "63", "75", "90"], [], ["45", "54", "64", "75", "93", "110", "131"], [], [], ["144", "163", "175", "190", "215", "230", "270"], [], [], ["189", "216", "242", "266", "310", "328", "395"], [], [], ["45", "53", "62", "63", "81", "86", "102"], []],
+     [["前", "/", "后", "法", "兰", "板", "式"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["适用直径"], [], ["E"], [], [], ["φFB", "H13"], [], [], ["MF"], [], [], ["R"], [], ["TF"], [], [], ["UF"], [], [], [], ["W"], [], [], ["ZF"], [], [], [], [], [], ["备注:尺寸ZF", "一栏中的KP 表", "示带活塞杆锁紧", "装置的气缸"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["基本气缸"], [], [], ["KP"], [], [], []],
+     [[], ["32", "40", "50", "63", "80", "100", "125"], [], ["45", "54", "65", "75", "93", "110", "132"], [], [], ["7", "9", "9", "9", "12", "14", "16"], [], [], ["10", "10", "12", "12", "16", "16", "20"], [], [], ["32", "36", "45", "50", "63", "75", "90"], [], ["64", "72", "90", "100", "126", "150", "180"], [], [], ["80", "90", "110", "120", "150", "175", "210"], [], [], [], ["16", "20", "25", "25", "30", "35", "45"], [], [], ["130", "145", "155", "170", "190", "205", "245"], [], [], ["175", "198", "222", "246", "285", "303", "370"], [], [], []],
+     [["前", "端", "耳", "轴", "式"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["适用直径"], [], ["C", "2"], [], ["C", "3"], [], [], ["φTD", "e9"], [], ["TK"], [], [], ["TL"], [], [], ["TM"], [], [], ["US"], [], [], ["XH"], [], [], ["XL"], [], [], [], [], ["备注:尺寸XL", "一栏中的KP 表", "示带活塞杆锁紧", "装置的气缸"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["基本气缸"], [], [], ["KP"], [], []],
+     [[], ["32", "40", "50", "63", "80", "100", "125"], [], ["71", "87", "99", "116", "136", "164", "192"], [], ["86", "105", "117", "136", "156", "189", "217"], [], [], ["12", "16", "16", "20", "20", "25", "25"], [], ["16", "20", "24", "24", "28", "38", "50"], [], [], ["12", "16", "16", "20", "20", "25", "25"], [], [], ["50", "63", "75", "90", "110", "132", "160"], [], [], ["45", "54", "64", "75", "93", "110", "131"], [], [], ["18", "20", "25", "25", "32", "32", "40"], [], [], ["128", "145", "155", "170", "188", "208", "250"], [], [], ["173", "198", "222", "246", "283", "306", "375"], [], []]],
+    "normalized": {"columns": ["脚 架 式", "脚 架 式 / 适用 直径", "脚 架 式 / φAB", "脚 架 式 / φAB", "脚 架 式 / AH", "脚 架 式 / AH", "脚 架 式 / AH", "脚 架 式 / AO", "脚 架 式 / AO", "脚 架 式 / AT", "脚 架 式 / AT", "脚 架 式 / AU", "脚 架 式 / AU", "脚 架 式 / SA / 基本 气缸", "脚 架 式 / SA", "脚 架 式 / SA / KP", "脚 架 式 / SA", "脚 架 式 / SA", "脚 架 式 / TR", "脚 架 式 / TR", "脚 架 式 / US", "脚 架 式 / US", "脚 架 式 / US", "脚 架 式 / XA / 基本 气缸", "脚 架 式 / XA", "脚 架 式 / XA", "脚 架 式 / XA / KP", "脚 架 式 / XA", "脚 架 式 / XA", "脚 架 式 / XS", "脚 架 式 / 备 注: 尺 寸 SA、XA一栏中的 KP 表示带活塞 杆锁紧装置的 气缸"],
+     "rows": [
+      [null, "32", "7", null, "32", null, null, "6.5", null, "5", null, "24", null, "142", null, "187", null, null, "32", null, "45", null, null, "144", null, null, "189", null, null, "45", null],
+      [null, "40", "10", null, "36", null, null, "9", null, "5", null, "28", null, "161", null, "214", null, null, "36", null, "54", null, null, "163", null, null, "216", null, null, "53", null],
+      [null, "50", "10", null, "45", null, null, "10.5", null, "6", null, "32", null, "170", null, "237", null, null, "45", null, "64", null, null, "175", null, null, "242", null, null, "62", null],
+      [null, "63", "10", null, "50", null, null, "12.5", null, "6", null, "32", null, "185", null, "261", null, null, "50", null, "75", null, null, "190", null, null, "266", null, null, "63", null],
+      [null, "80", "12", null, "63", null, null, "15", null, "6", null, "41", null, "210", null, "305", null, null, "63", null, "93", null, null, "215", null, null, "310", null, null, "81", null],
+      [null, "100", "14.5", null, "71", null, null, "17.5", null, "6", null, "41", null, "220", null, "318", null, null, "75", null, "110", null, null, "230", null, null, "328", null, null, "86", null],
+      [null, "125", "16.5", null, "90", null, null, "22", null, "8", null, "45", null, "250", null, "375", null, null, "90", null, "131", null, null, "270", null, null, "395", null, null, "102", null],
+      ["前", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["/", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["后", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["法", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["兰", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["板", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["式", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "基本气缸", null, null, "KP", null, null, null],
+      [null, "32", null, "45", null, null, "7", null, null, "10", null, null, "32", null, "64", null, null, "80", null, null, null, "16", null, null, "130", null, null, "175", null, null, null],
+      [null, "40", null, "54", null, null, "9", null, null, "10", null, null, "36", null, "72", null, null, "90", null, null, null, "20", null, null, "145", null, null, "198", null, null, null],
+      [null, "50", null, "65", null, null, "9", null, null, "12", null, null, "45", null, "90", null, null, "110", null, null, null, "25", null, null, "155", null, null, "222", null, null, null],
+      [null, "63", null, "75", null, null, "9", null, null, "12", null, null, "50", null, "100", null, null, "120", null, null, null, "25", null, null, "170", null, null, "246", null, null, null],
+      [null, "80", null, "93", null, null, "12", null, null, "16", null, null, "63", null, "126", null, null, "150", null, null, null, "30", null, null, "190", null, null, "285", null, null, null],
+      [null, "100", null, "110", null, null, "14", null, null, "16", null, null, "75", null, "150", null, null, "175", null, null, null, "35", null, null, "205", null, null, "303", null, null, null],
+      [null, "125", null, "132", null, null, "16", null, null, "20", null, null, "90", null, "180", null, null, "210", null, null, null, "45", null, null, "245", null, null, "370", null, null, null],
+      ["前", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["端", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["耳", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["轴", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["式", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "基本气缸", null, null, "KP", null, null],
+      [null, "32", null, "71", null, "86", null, null, "12", null, "16", null, null, "12", null, null, "50", null, null, "45", null, null, "18", null, null, "128", null, null, "173", null, null],
+      [null, "40", null, "87", null, "105", null, null, "16", null, "20", null, null, "16", null, null, "63", null, null, "54", null, null, "20", null, null, "145", null, null, "198", null, null],
+      [null, "50", null, "99", null, "117", null, null, "16", null, "24", null, null, "16", null, null, "75", null, null, "64", null, null, "25", null, null, "155", null, null, "222", null, null],
+      [null, "63", null, "116", null, "136", null, null, "20", null, "24", null, null, "20", null, null, "90", null, null, "75", null, null, "25", null, null, "170", null, null, "246", null, null],
+      [null, "80", null, "136", null, "156", null, null, "20", null, "28", null, null, "20", null, null, "110", null, null, "93", null, null, "32", null, null, "188", null, null, "283", null, null],
+      [null, "100", null, "164", null, "189", null, null, "25", null, "38", null, null, "25", null, null, "132", null, null, "110", null, null, "32", null, null, "208", null, null, "306", null, null],
+      [null, "125", null, "192", null, "217", null, null, "25", null, "50", null, null, "25", null, null, "160", null, null, "131", null, null, "40", null, null, "250", null, null, "375", null, null]],
+     "unaligned": [
+      {"row": 5, "cells": [[], ["适用直径"], [], ["E"], [], [], ["φFB", "H13"], [], [], ["MF"], [], [], ["R"], [], ["TF"], [], [], ["UF"], [], [], [], ["W"], [], [], ["ZF"], [], [], [], [], [], ["备注:尺寸ZF", "一栏中的KP 表", "示带活塞杆锁紧", "装置的气缸"]]},
+      {"row": 9, "cells": [[], ["适用直径"], [], ["C", "2"], [], ["C", "3"], [], [], ["φTD", "e9"], [], ["TK"], [], [], ["TL"], [], [], ["TM"], [], [], ["US"], [], [], ["XH"], [], [], ["XL"], [], [], [], [], ["备注:尺寸XL", "一栏中的KP 表", "示带活塞杆锁紧", "装置的气缸"]]}]}}]},
+  {"page": 1500, "tables": [
+   {"header_rows": 3, "rows": [
+     [["中", "间", "耳", "轴", "式"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["适用直径"], ["B", "1"], [], ["C", "2"], [], [], ["C", "3"], [], [], ["φTD", "e9"], [], [], ["TL"], [], [], ["TM"], [], ["UW"], [], [], ["XG"], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], ["基本气缸"], [], [], ["KP"], []],
+     [[], ["32", "40", "50", "63", "80", "100", "125"], ["30", "32", "34", "41", "44", "48", "50"], [], ["71", "87", "99", "116", "136", "164", "192"], [], [], ["86", "105", "117", "136", "156", "189", "217"], [], [], ["12", "16", "16", "20", "20", "25", "25"], [], [], ["12", "16", "16", "20", "20", "25", "25"], [], [], ["50", "63", "75", "90", "110", "132", "160"], [], ["65", "75", "95", "105", "130", "145", "175"], [], [], ["66.1", "75.6", "83.6", "93.1", "103.9", "113.8", "134.7"], [], [], ["111.1", "128.6", "150.6", "169.1", "198.9", "211.8", "259.7"], []],
+     [[], ["适用直径"], [], ["XJ"], [], [], [], [], [], [], [], ["XV"], [], [], [], [], [], [], [], ["备注:尺寸XJ、XV一栏中的", "KP表示带活塞杆锁紧装置的", "气缸"], [], [], [], [], [], []],
+     [[], [], [], ["基本气缸"], [], [], ["KP"], [], [], [], [], ["基本气缸"], [], [], [], [], ["KP"], [], [], [], [], [], [], [], [], []],
+     [[], ["32", "40", "50", "63", "80", "100", "125"], [], ["79.9", "89.4", "96.4", "101.9", "116.1", "126.2", "155.3"], [], [], ["124.9", "142.4", "163.4", "177.9", "211.1", "224.2", "280.3"], [], [], [], [], ["73", "82.5", "90", "97.5", "110", "120", "145"], [], [], [], [], ["118", "135.5", "157", "173.5", "205", "218", "270"], [], [], [], [], [], [], [], [], []],
+     [["中", "间", "耳", "轴", "支", "架"], [], [], [], [], ["适用直径"], [], [], ["φCR", "D11"], ["φDA", "H13"], [], [], ["FK", "±0.1"], [], ["FN"], ["FS"], [], ["H", "1"], ["φHB", "H13"], [], ["KE"], [], ["NH"], ["TH", "±0.2"], [], ["UL"]],
+     [[], [], [], [], [], ["32", "40,50", "63,80", "100,125"], [], [], ["12", "16", "20", "25"], ["11", "15", "18", "20"], [], [], ["15", "18", "20", "25"], [], ["30", "36", "40", "50"], ["10.5", "12", "13", "16"], [], ["15", "18", "20", "24.5"], ["6.6", "9", "11", "14"], [], ["6.8", "9", "11", "13"], [], ["18", "21", "23", "28.5"], ["32", "36", "42", "50"], [], ["46", "55", "65", "75"]]],
+    "normalized": {"columns": ["中 间 耳 轴 式", "中 间 耳 轴 式 / 适用直径", "中 间 耳 轴 式 / B 1", "中 间 耳 轴 式 / B 1", "中 间 耳 轴 式 / C 2", "中 间 耳 轴 式 / C 2", "中 间 耳 轴 式 / C 2", "中 间 耳 轴 式 / C 3", "中 间 耳 轴 式 / C 3", "中 间 耳 轴 式 / C 3", "中 间 耳 轴 式 / φTD e9", "中 间 耳 轴 式 / φTD e9", "中 间 耳 轴 式 / φTD e9", "中 间 耳 轴 式 / TL", "中 间 耳 轴 式 / TL", "中 间 耳 轴 式 / TL", "中 间 耳 轴 式 / TM", "中 间 耳 轴 式 / TM", "中 间 耳 轴 式 / UW", "中 间 耳 轴 式 / UW", "中 间 耳 轴 式 / UW", "中 间 耳 轴 式 / XG / 基本气缸", "中 间 耳 轴 式 / XG", "中 间 耳 轴 式 / XG", "中 间 耳 轴 式 / XG / KP", "中 间 耳 轴 式 / XG"],
+     "rows": [
+      [null, "32", "30", null, "71", null, null, "86", null, null, "12", null, null, "12", null, null, "50", null, "65", null, null, "66.1", null, null, "111.1", null],
+      [null, "40", "32", null, "87", null, null, "105", null, null, "16", null, null, "16", null, null, "63", null, "75", null, null, "75.6", null, null, "128.6", null],
+      [null, "50", "34", null, "99", null, null, "117", null, null, "16", null, null, "16", null, null, "75", null, "95", null, null, "83.6", null, null, "150.6", null],
+      [null, "63", "41", null, "116", null, null, "136", null, null, "20", null, null, "20", null, null, "90", null, "105", null, null, "93.1", null, null, "169.1", null],
+      [null, "80", "44", null, "136", null, null, "156", null, null, "20", null, null, "20", null, null, "110", null, "130", null, null, "103.9", null, null, "198.9", null],
+      [null, "100", "48", null, "164", null, null, "189", null, null, "25", null, null, "25", null, null, "132", null, "145", null, null, "113.8", null, null, "211.8", null],
+      [null, "125", "50", null, "192", null, null, "217", null, null, "25", null, null, "25", null, null, "160", null, "175", null, null, "134.7", null, null, "259.7", null],
+      [null, "适用直径", null, "XJ", null, null, null, null, null, null, null, "XV", null, null, null, null, null, null, null, "备注:尺寸XJ、XV一栏中的", null, null, null, null, null, null],
+      [null, "适用直径", null, "XJ", null, null, null, null, null, null, null, "XV", null, null, null, null, null, null, null, "KP表示带活塞杆锁紧装置的", null, null, null, null, null, null],
+      [null, "适用直径", null, "XJ", null, null, null, null, null, null, null, "XV", null, null, null, null, null, null, null, "气缸", null, null, null, null, null, null],
+      [null, null, null, "基本气缸", null, null, "KP", null, null, null, null, "基本气缸", null, null, null, null, "KP", null, null, null, null, null, null, null, null, null],
+      [null, "32", null, "79.9", null, null, "124.9", null, null, null, null, "73", null, null, null, null, "118", null, null, null, null, null, null, null, null, null],
+      [null, "40", null, "89.4", null, null, "142.4", null, null, null, null, "82.5", null, null, null, null, "135.5", null, null, null, null, null, null, null, null, null],
+      [null, "50", null, "96.4", null, null, "163.4", null, null, null, null, "90", null, null, null, null, "157", null, null, null, null, null, null, null, null, null],
+      [null, "63", null, "101.9", null, null, "177.9", null, null, null, null, "97.5", null, null, null, null, "173.5", null, null, null, null, null, null, null, null, null],
+      [null, "80", null, "116.1", null, null, "211.1", null, null, null, null, "110", null, null, null, null, "205", null, null, null, null, null, null, null, null, null],
+      [null, "100", null, "126.2", null, null, "224.2", null, null, null, null, "120", null, null, null, null, "218", null, null, null, null, null, null, null, null, null],
+      [null, "125", null, "155.3", null, null, "280.3", null, null, null, null, "145", null, null, null, null, "270", null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, "32", null, null, "12", "11", null, null, "15", null, "30", "10.5", null, "15", "6.6", null, "6.8", null, "18", "32", null, "46"],
+      [null, null, null, null, null, "40,50", null, null, "16", "15", null, null, "18", null, "36", "12", null, "18", "9", null, "9", null, "21", "36", null, "55"],
+      [null, null, null, null, null, "63,80", null, null, "20", "18", null, null, "20", null, "40", "13", null, "20", "11", null, "11", null, "23", "42", null, "65"],
+      [null, null, null, null, null, "100,125", null, null, "25", "20", null, null, "25", null, "50", "16", null, "24.5", "14", null, "13", null, "28.5", "50", null, "75"]],
+     "unaligned": [
+      {"row": 7, "cells": [["中", "间", "耳", "轴", "支", "架"], [], [], [], [], ["适用直径"], [], [], ["φCR", "D11"], ["φDA", "H13"], [], [], ["FK", "±0.1"], [], ["FN"], ["FS"], [], ["H", "1"], ["φHB", "H13"], [], ["KE"], [], ["NH"], ["TH", "±0.2"], [], ["UL"]]}]}}]},
+  {"page": 1501, "tables": [
+   {"header_rows": 2, "rows": [
+     [[], [], [], [], [], [], [], [], [], [], ["续表"]],
+     [["1—柱销带一个定位销防止旋转"], ["适用直径", "32", "40", "50", "63", "80", "100"], ["CG", "H14", "14", "16", "21", "21", "25", "25"], ["CP", "d12", "34", "40", "45", "51", "65", "75"], ["φEK", "10", "12", "16", "16", "20", "20"], ["FL", "±0.2", "22", "25", "27", "32", "36", "41"], ["L", "13", "16", "16", "21", "22", "27"], ["SR", "10", "12", "16", "16", "20", "20"], ["XC", "基本", "KP", "气缸", "142 187", "160 213", "170 237", "190 266", "210 305", "230 328"], [], ["备注:尺", "寸 XC 一", "栏中的KP", "表示带活", "塞杆锁紧", "装 置 的", "气缸"]],
+     [[], ["125"], ["37"], ["97"], ["30"], ["50"], ["30"], ["30"], ["275"], ["400"], []]],
+    "normalized": {"columns": ["1—柱销带一个定位销防止旋转", "适用直径 32 40 50 63 80 100", "CG H14 14 16 21 21 25 25", "CP d12 34 40 45 51 65 75", "φEK 10 12 16 16 20 20", "FL ±0.2 22 25 27 32 36 41", "L 13 16 16 21 22 27", "SR 10 12 16 16 20 20", "XC 基本 KP 气缸 142 187 160 213 170 237 190 266 210 305 230 328", "", "续表 / 备注:尺 寸 XC 一 栏中的KP 表示带活 塞杆锁紧 装 置 的 气缸"],
+     "rows": [
+      [null, "125", "37", "97", "30", "50", "30", "30", "275", "400", null]],
+     "unaligned": [
+      ]}},
+   {"header_rows": 1, "rows": [
+     [["适用直径"], ["CB", "H14"], ["φEK", "e8"], ["FL", "±0.2"], ["L"], ["ML"], ["MR"], ["UB", "h14"], ["XC", "基本气缸"], ["KP"], []],
+     [["32"], ["26"], ["10"], ["22"], ["13"], ["55"], ["10"], ["45"], ["142"], ["187"], ["备注:尺寸XC一"]],
+     [["40"], ["28"], ["12"], ["25"], ["16"], ["63"], ["12"], ["52"], ["160"], ["213"], ["栏中的 KP 表示带"]],
+     [["50"], ["32"], ["12"], ["27"], ["16"], ["71"], ["12"], ["60"], ["170"], ["237"], ["活塞杆锁紧装置的"]],
+     [["63", "80", "100"], ["40", "50", "60"], ["16", "16", "20"], ["32", "36", "41"], ["21", "22", "27"], ["83", "103", "127"], ["16", "16", "20"], ["70", "90", "110"], ["190", "210", "230"], ["266", "305", "328"], ["气缸"]],
+     [["125"], ["70"], ["25"], ["50"], ["30"], ["148"], ["25"], ["130"], ["275"], ["400"], []]],
+    "normalized": {"columns": ["适用直径", "CB H14", "φEK e8", "FL ±0.2", "L", "ML", "MR", "UB h14", "XC 基本气缸", "KP", ""],
+     "rows": [
+      ["32", "26", "10", "22", "13", "55", "10", "45", "142", "187", "备注:尺寸XC一"],
+      ["40", "28", "12", "25", "16", "63", "12", "52", "160", "213", "栏中的 KP 表示带"],
+      ["50", "32", "12", "27", "16", "71", "12", "60", "170", "237", "活塞杆锁紧装置的"],
+      ["63", "40", "16", "32", "21", "83", "16", "70", "190", "266", "气缸"],
+      ["80", "50", "16", "36", "22", "103", "16", "90", "210", "305", "气缸"],
+      ["100", "60", "20", "41", "27", "127", "20", "110", "230", "328", "气缸"],
+      ["125", "70", "25", "50", "30", "148", "25", "130", "275", "400", null]],
+     "unaligned": [
+      ]}},
+   {"header_rows": 1, "rows": [
+     [["适用直径"], ["φCN"], ["EP", "±0.2"], ["EX"], ["FL", "±0.2"], ["LT"], ["MS"], ["XC", "基本气缸"], ["KP"], []],
+     [["32", "40"], ["10", "12"], ["10.5", "12"], ["14", "16"], ["22", "25"], ["13", "16"], ["15", "17"], ["142", "160"], ["187", "213"], ["备注:尺寸XC一栏中的"]],
+     [["50"], ["16"], ["15"], ["21"], ["27"], ["18"], ["20"], ["170"], ["237"], ["KP表示带活塞杆锁紧装置"]],
+     [["63"], ["16"], ["15"], ["21"], ["32"], ["21"], ["22"], ["190"], ["266"], ["的气缸"]],
+     [["80"], ["20"], ["18"], ["25"], ["36"], ["22"], ["27"], ["210"], ["305"], []],
+     [["100"], ["20"], ["18"], ["25"], ["41"], ["27"], ["29"], ["230"], ["328"], []],
+     [["125"], ["30"], ["25"], ["37"], ["50"], ["30"], ["39"], ["275"], ["400"], []]],
+    "normalized": {"columns": ["适用直径", "φCN", "EP ±0.2", "EX", "FL ±0.2", "LT", "MS", "XC 基本气缸", "KP", ""],
+     "rows": [
+      ["32", "10", "10.5", "14", "22", "13", "15", "142", "187", "备注:尺寸XC一栏中的"],
+      ["40", "12", "12", "16", "25", "16", "17", "160", "213", "备注:尺寸XC一栏中的"],
+      ["50", "16", "15", "21", "27", "18", "20", "170", "237", "KP表示带活塞杆锁紧装置"],
+      ["63", "16", "15", "21", "32", "21", "22", "190", "266", "的气缸"],
+      ["80", "20", "18", "25", "36", "22", "27", "210", "305", null],
+      ["100", "20", "18", "25", "41", "27", "29", "230", "328", null],
+      ["125", "30", "25", "37", "50", "30", "39", "275", "400", null]],
+     "unaligned": [
+      ]}}]},
+  {"page": 1502, "tables": [
+   {"header_rows": 2, "rows": [
+     [["耳", "环", "式"], ["适用直径"], ["φCD"], ["EW", "h14"], ["FL", "±0.2"], ["L"], ["MR"], ["XC"], [], ["备注:尺寸XC一栏中的KP表示带", "活塞杆锁紧装置的气缸"]],
+     [[], [], [], [], [], [], [], ["基本气缸"], ["KP"], []],
+     [[], ["32", "40", "50", "63", "80", "100", "125"], ["10", "12", "12", "16", "16", "20", "25"], ["26", "28", "32", "40", "50", "60", "70"], ["22", "25", "27", "32", "36", "41", "50"], ["13", "16", "16", "21", "22", "27", "30"], ["10", "12", "12", "16", "16", "20", "25"], ["142", "160", "170", "190", "210", "230", "275"], ["187", "213", "237", "266", "305", "328", "400"], []]],
+    "normalized": {"columns": ["耳 环 式", "适用直径", "φCD", "EW h14", "FL ±0.2", "L", "MR", "XC / 基本气缸", "XC / KP", "备注:尺寸XC一栏中的KP表示带 活塞杆锁紧装置的气缸"],
+     "rows": [
+      [null, "32", "10", "26", "22", "13", "10", "142", "187", null],
+      [null, "40", "12", "28", "25", "16", "12", "160", "213", null],
+      [null, "50", "12", "32", "27", "16", "12", "170", "237", null],
+      [null, "63", "16", "40", "32", "21", "16", "190", "266", null],
+      [null, "80", "16", "50", "36", "22", "16", "210", "305", null],
+      [null, "100", "20", "60", "41", "27", "20", "230", "328", null],
+      [null, "125", "25", "70", "50", "30", "25", "275", "400", null]],
+     "unaligned": [
+      ]}}]}]
+}

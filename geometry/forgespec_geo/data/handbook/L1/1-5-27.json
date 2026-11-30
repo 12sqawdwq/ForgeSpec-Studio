@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-5-27「未注角度极限偏差」的原样数据（第1篇   一般设计资料 / 第5章  零部件冷加工设计工艺性与结构要素）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-5-27 \"未注角度极限偏差\" as printed (第1篇   一般设计资料 / 第5章  零部件冷加工设计工艺性与结构要素). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 478 页表 1-5-27，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 478, table 1-5-27, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-5-27",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "未注角度极限偏差",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   478
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第5章  零部件冷加工设计工艺性与结构要素",
+  "section": "4 切削加工件通用技术条件(重型机械)(摘自JB/T5000.9—2007)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 478, "tables": [
+   {"header_rows": 3, "rows": [
+     [["长度/mm"], ["约10"], [">10~50"], [">50~120"], [">120~400"], [">400"]],
+     [["偏差(m级)"], ["±1°"], ["±30′"], ["±20′"], ["±10′"], ["±5′"]],
+     [["润滑油孔角度偏差(c级)"], ["±1°30′"], ["±1°"], ["±30′"], ["±15′"], ["±10′"]]],
+    "normalized": {"columns": ["长度/mm / 偏差(m级) / 润滑油孔角度偏差(c级)", "约10 / ±1° / ±1°30′", ">10~50 / ±30′ / ±1°", ">50~120 / ±20′ / ±30′", ">120~400 / ±10′ / ±15′", ">400 / ±5′ / ±10′"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

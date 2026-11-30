@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-1-4「电机振动等级限值」的原样数据（第19篇  机械振动的控制及利用 / 第1章  概述）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-1-4 \"电机振动等级限值\" as printed (第19篇  机械振动的控制及利用 / 第1章  概述). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 884 页表 19-1-4，手册注明依据 JB/T 10490—2004。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 884, table 19-1-4, citing JB/T 10490—2004. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-1-4",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "电机振动等级限值",
+ "standards": [
+  "JB/T 10490—2004"
+ ],
+ "source": {
+  "volume": 4,
+  "pages": [
+   884
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第1章  概述",
+  "section": "2.3 其他设备振动烈度举例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 884, "tables": [
+   {"header_rows": 3, "rows": [
+     [["振动等级"], ["额定转速/r·min-1"], ["轴中心高H≤56mm"]],
+     [["N"], ["600~3600"], ["1.8"]],
+     [["R"], ["600~1800"], ["0.45"]],
+     [[], [">1800~3600"], ["0.71"]],
+     [["S"], ["600~1800"], ["0.28"]],
+     [[], [">1800~3600"], ["0.45"]]],
+    "normalized": {"columns": ["振动等级 / N / R", "额定转速/r·min-1 / 600~3600 / 600~1800", "轴中心高H≤56mm / 1.8 / 0.45"],
+     "rows": [
+      [null, ">1800~3600", "0.71"],
+      ["S", "600~1800", "0.28"],
+      [null, ">1800~3600", "0.45"]],
+     "unaligned": [
+      ]}}]}]
+}

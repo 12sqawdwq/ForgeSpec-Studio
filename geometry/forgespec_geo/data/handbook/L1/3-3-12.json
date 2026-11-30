@@ -1,0 +1,62 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-3-12「岸上排吸油橡胶软管(摘自HG/T3038—2008)」的原样数据（第3篇  常用机械工程材料 / 第3章  非金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-3-12 \"岸上排吸油橡胶软管(摘自HG/T3038—2008)\" as printed (第3篇  常用机械工程材料 / 第3章  非金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1519 页表 3-3-12，手册注明依据 HG/T 3038—2008。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1519, table 3-3-12, citing HG/T 3038—2008. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-3-12",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "岸上排吸油橡胶软管(摘自HG/T3038—2008)",
+ "standards": [
+  "HG/T 3038—2008"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1519
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第3章  非金属材料",
+  "section": "1.3 橡胶制品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1519, "tables": [
+   {"header_rows": 0, "rows": [
+     [["公称内径", "/mm"], [], ["50"], ["63"], ["75"], ["80"], ["100"], ["125"], ["160"], ["180"], ["200"], ["250"], ["315"], ["400"], ["500"]],
+     [["内径偏差", "/mm"], ["I型"], ["±1.5"], [], [], ["±2.0"], [], [], [], [], [], ["—"], [], [], []],
+     [[], ["II型"], ["—"], [], [], ["±2.0"], [], [], [], ["±3.0"], [], [], [], ["±4.0"], []],
+     [["允许工作压力", "/MPa"], [], ["A级:0.7 B级:1.0 C级:1.5 D级:2.0"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["结构"], ["I型"], ["无金属螺旋线结构,由内、外胶层及纤维线或胶布构成的增强层组成"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["II型"], ["埋入式或内铠装钢丝结构,由内、外胶层和缠绕钢丝增强层组成"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["类别"], ["1类"], ["芳香烃含量不超过50%(用于石油原油及燃料油的输送)"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["2类"], ["芳香烃含量为50%~100%(用于芳烃类产品的输送)"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["性能"], [], ["耐臭氧性能:臭氧浓度为(50±5)×10-6,暴露72h,用两倍放大镜检查无龟裂现象", "耐负压性能:仅适用I型,将软管内压减小到70kPa,保持5min无异常现象", "软管导电性:软管两端管接头之间,应保持电的连续性(即应导电),允许最小电阻为2×106Ω", "低温弯曲性能:试样内径为25mm±1.2mm,最小弯曲半径为150mm,在-25°C下放置5h,经弯曲,试样内、", "外胶层无龟裂现象"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["应用"], [], ["用于港口码头输送石油及石油基产品的排吸橡胶软管,适用温度为-20~80°C"], [], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["公称内径", null, "50", "63", "75", "80", "100", "125", "160", "180", "200", "250", "315", "400", "500"],
+      ["/mm", null, "50", "63", "75", "80", "100", "125", "160", "180", "200", "250", "315", "400", "500"],
+      ["内径偏差", "I型", "±1.5", null, null, "±2.0", null, null, null, null, null, "—", null, null, null],
+      ["/mm", "I型", "±1.5", null, null, "±2.0", null, null, null, null, null, "—", null, null, null],
+      [null, "II型", "—", null, null, "±2.0", null, null, null, "±3.0", null, null, null, "±4.0", null],
+      ["允许工作压力", null, "A级:0.7 B级:1.0 C级:1.5 D级:2.0", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["/MPa", null, "A级:0.7 B级:1.0 C级:1.5 D级:2.0", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["结构", "I型", "无金属螺旋线结构,由内、外胶层及纤维线或胶布构成的增强层组成", null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "II型", "埋入式或内铠装钢丝结构,由内、外胶层和缠绕钢丝增强层组成", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["类别", "1类", "芳香烃含量不超过50%(用于石油原油及燃料油的输送)", null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "2类", "芳香烃含量为50%~100%(用于芳烃类产品的输送)", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["性能", null, "耐臭氧性能:臭氧浓度为(50±5)×10-6,暴露72h,用两倍放大镜检查无龟裂现象", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["性能", null, "耐负压性能:仅适用I型,将软管内压减小到70kPa,保持5min无异常现象", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["性能", null, "软管导电性:软管两端管接头之间,应保持电的连续性(即应导电),允许最小电阻为2×106Ω", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["性能", null, "低温弯曲性能:试样内径为25mm±1.2mm,最小弯曲半径为150mm,在-25°C下放置5h,经弯曲,试样内、", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["性能", null, "外胶层无龟裂现象", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["应用", null, "用于港口码头输送石油及石油基产品的排吸橡胶软管,适用温度为-20~80°C", null, null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

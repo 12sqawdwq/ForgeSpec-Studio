@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-4-51「技术及性能要求与试验方法」的原样数据（第11篇  润滑与密封 / 第4章  密封）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-4-51 \"技术及性能要求与试验方法\" as printed (第11篇  润滑与密封 / 第4章  密封). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 363 页表 11-4-51，手册注明依据 GB/T 1184—1996。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 363, table 11-4-51, citing GB/T 1184—1996. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-4-51",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "技术及性能要求与试验方法",
+ "standards": [
+  "GB/T 1184—1996"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   363
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第4章  密封",
+  "section": "8.12 机械密封标准"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 363, "tables": [
+   {"header_rows": 4, "rows": [
+     [["轴(或轴套)外径"], ["泄漏量"]],
+     [["/mm"], ["/(mL/h)"]],
+     [["≤50"], ["≤3"]],
+     [[">50"], ["≤5"]]],
+    "normalized": {"columns": ["轴(或轴套)外径 / /mm / ≤50 / >50", "泄漏量 / /(mL/h) / ≤3 / ≤5"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

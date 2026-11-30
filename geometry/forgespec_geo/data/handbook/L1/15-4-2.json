@@ -1,0 +1,32 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-2「普通圆柱蜗杆传动及锥面包络圆柱蜗杆传动的主要参数」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-2 \"普通圆柱蜗杆传动及锥面包络圆柱蜗杆传动的主要参数\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1300 页表 15-4-2，手册注明依据 GB/T 10085—1988、GB/T 10087—1988、GB/T 10088—1988。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1300, table 15-4-2, citing GB/T 10085—1988, GB/T 10087—1988, GB/T 10088—1988. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-2",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "普通圆柱蜗杆传动及锥面包络圆柱蜗杆传动的主要参数",
+ "standards": [
+  "GB/T 10085—1988",
+  "GB/T 10087—1988",
+  "GB/T 10088—1988"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1300
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "2.1 圆柱蜗杆传动主要参数的选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1300, "text": ["1,1.25,(1.5),1.6,2,2.5,(3),3.15,(3.5),4,(4.5),5,(5.5),(6),6.3,(7),8,10,(12),12.5,(14),16,20,25,31.5,40", "注:括号中数字为第2系列,尽量不用;其余为第1系列。", "圆柱蜗杆传动中心距a值(摘自GB/T10085—1988)", "mm"]}]
+}

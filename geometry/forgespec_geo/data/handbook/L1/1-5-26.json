@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-5-26「未注倒圆倒角极限偏差」的原样数据（第1篇   一般设计资料 / 第5章  零部件冷加工设计工艺性与结构要素）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-5-26 \"未注倒圆倒角极限偏差\" as printed (第1篇   一般设计资料 / 第5章  零部件冷加工设计工艺性与结构要素). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 478 页表 1-5-26，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 478, table 1-5-26, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-5-26",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "未注倒圆倒角极限偏差",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   478
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第5章  零部件冷加工设计工艺性与结构要素",
+  "section": "4 切削加工件通用技术条件(重型机械)(摘自JB/T5000.9—2007)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 478, "tables": [
+   {"header_rows": 1, "rows": [
+     [["公称尺寸", "C、C 、r、r", "1 1"], ["0.5~3"], [">3~6"], [">6~30"], [">30~120"], [">120~400"]],
+     [["ΔC、Δr"], ["-0.2"], ["-0.5"], ["-1"], ["-2"], ["-4"]],
+     [["ΔC 、Δr", "1 1"], ["+0.2"], ["+0.5"], ["+1"], ["+2"], ["+4"]]],
+    "normalized": {"columns": ["公称尺寸 C、C 、r、r 1 1", "0.5~3", ">3~6", ">6~30", ">30~120", ">120~400"],
+     "rows": [
+      ["ΔC、Δr", "-0.2", "-0.5", "-1", "-2", "-4"],
+      ["ΔC 、Δr", "+0.2", "+0.5", "+1", "+2", "+4"],
+      ["1 1", "+0.2", "+0.5", "+1", "+2", "+4"]],
+     "unaligned": [
+      ]}}]}]
+}

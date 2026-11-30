@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-2-13「黄铜密度和理论质量换算系数」的原样数据（第3篇  常用机械工程材料 / 第2章  有色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-2-13 \"黄铜密度和理论质量换算系数\" as printed (第3篇  常用机械工程材料 / 第2章  有色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1410 页表 3-2-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1410, table 3-2-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-2-13",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "黄铜密度和理论质量换算系数",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1410
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第2章  有色金属材料",
+  "section": "2.1 铜及铜合金加工产品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1410, "tables": [
+   {"header_rows": 1, "rows": [
+     [["黄铜牌号"], ["密度/(g/cm3)"], ["换算系数"], ["黄铜牌号"], ["密度/(g/cm3)"], ["换算系数"]],
+     [["H68、H65、H62", "HPb63-3、HPb59-1", "HAl67-2.5、HAl66-6-3-2", "HMn58-2、HMn57-3-1", "HMn55-3-1"], ["8.5"], ["1"], ["HSn62-1"], ["8.45"], ["0.9941"]],
+     [[], [], [], ["HAl77-2、HSi80-3"], ["8.6"], ["1.0118"]],
+     [[], [], [], ["HNi65-5"], ["8.66"], ["1.0188"]],
+     [[], [], [], ["H90"], ["8.8"], ["1.0353"]],
+     [["H59、HAl60-1-1"], ["8.4"], ["0.9882"], [], [], []],
+     [[], [], [], ["H96"], ["8.85"], ["1.0412"]]],
+    "normalized": {"columns": ["黄铜牌号", "密度/(g/cm3)", "换算系数", "黄铜牌号", "密度/(g/cm3)", "换算系数"],
+     "rows": [
+      ["H68、H65、H62", "8.5", "1", "HSn62-1", "8.45", "0.9941"],
+      ["HPb63-3、HPb59-1", "8.5", "1", "HSn62-1", "8.45", "0.9941"],
+      ["HAl67-2.5、HAl66-6-3-2", "8.5", "1", "HSn62-1", "8.45", "0.9941"],
+      ["HMn58-2、HMn57-3-1", "8.5", "1", "HSn62-1", "8.45", "0.9941"],
+      ["HMn55-3-1", "8.5", "1", "HSn62-1", "8.45", "0.9941"],
+      [null, null, null, "HAl77-2、HSi80-3", "8.6", "1.0118"],
+      [null, null, null, "HNi65-5", "8.66", "1.0188"],
+      [null, null, null, "H90", "8.8", "1.0353"],
+      ["H59、HAl60-1-1", "8.4", "0.9882", null, null, null],
+      [null, null, null, "H96", "8.85", "1.0412"]],
+     "unaligned": [
+      ]}}]}]
+}

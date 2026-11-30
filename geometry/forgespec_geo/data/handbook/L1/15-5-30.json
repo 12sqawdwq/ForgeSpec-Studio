@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-30「齿面鼓度对称度公差」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-30 \"齿面鼓度对称度公差\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1445 页表 15-5-30，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1445, table 15-5-30, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-30",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "齿面鼓度对称度公差",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1445
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": ") +cos"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1445, "text": ["齿宽bw/mm", "齿轮精度等级", "≤30", ">30~50", ">50~75", ">75~100", ">100~150", "7", "0.03", "0.042", "0.055", "0.078", "0.105", "8", "0.04", "0.050", "0.065", "0.090", "0.115"]}]
+}

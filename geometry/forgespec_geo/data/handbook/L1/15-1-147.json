@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-147「常用齿轮钢材牌号」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-147 \"常用齿轮钢材牌号\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1146 页表 15-1-147，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1146, table 15-1-147, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-147",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "常用齿轮钢材牌号",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1146
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "10.1 齿轮用钢"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1146, "text": ["40CrNiMo", "38CrMoAl", "20CrMnTi", "30CrMnSi", "35CrMnSi", "12Cr2Ni4", "20Cr2Ni4", "35CrMoV", "20MnTiB", "25MnTiB", "15MnVB", "20MnVB", "12CrNi2", "12CrNi3", "20CrNi3", "30CrNi3", "20CrMo", "35CrMo", "42CrMo", "35SiMn", "42SiMn", "45MnB", "40CrNi", "40Mn2", "50Mn2", "50CrV", "20Cr", "40Cr", "序号", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "1", "2", "3", "4", "5", "6", "7", "8", "9"]}]
+}

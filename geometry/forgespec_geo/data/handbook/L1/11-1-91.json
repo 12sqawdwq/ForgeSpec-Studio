@@ -1,0 +1,53 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-91「SSPQ双线分配器尺寸」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-91 \"SSPQ双线分配器尺寸\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 120 页表 11-1-91，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 120, table 11-1-91, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-91",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "SSPQ双线分配器尺寸",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   120
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 120, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型 号"], [], ["A"], [], ["B"], ["C"], ["D"], [], ["E"], ["F"], [], ["G"], ["H"], [], ["I"], ["J"], ["K"], ["L"], ["M"], ["N"], ["O"], ["P"], ["R"], ["S"], ["T"], ["Q"]],
+     [["2SSPQ-P1.15"], [], ["27"], [], ["7"], ["24"], ["48"], [], ["—"], ["—"], [], ["—"], ["20"], [], ["37"], ["52"], ["10.5"], ["32"], ["54"], ["105"], ["9"], ["27"], ["34"], ["—"], ["—"], ["—"]],
+     [["4SSPQ-P1.15"], [], [], [], [], [], ["—"], [], ["75"], ["—"], [], ["—"], [], [], [], [], [], [], [], [], [], [], ["—"], ["61"], ["—"], ["—"]],
+     [["6SSPQ-P1.15"], [], [], [], [], [], ["—"], [], ["—"], ["102"], [], ["—"], [], [], [], [], [], [], [], [], [], [], ["—"], ["—"], ["88"], ["—"]],
+     [["8SSPQ-P1.15"], [], [], [], [], [], ["—"], [], ["—"], ["—"], [], ["129"], [], [], [], [], [], [], [], [], [], [], ["—"], ["—"], ["—"], ["115"]],
+     [["型 号"], ["启动压力", "/MPa"], [], ["出油", "口数"], [], ["每口每次给油量", "/mL"], [], [], [], [], ["损失量", "/mL"], [], [], ["质量", "/kg"], [], ["(1)工作环境温度-20~80°C", "(2)适用于锥入度不小于(25°C,150g)265/10mm的润", "滑脂", "(3)每个出油口均有带调整螺钉的限位器,旋动限位器", "上的调整螺钉,即可分别调节各出油口的给油量,满足不", "同润滑部位不同需油量的要求"], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], ["max"], [], ["min"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["2SSPQ-P1.15"], ["≤1.8"], [], ["2"], [], ["1.15"], [], ["0.35"], [], [], ["0.17"], [], [], ["1.2"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["4SSPQ-P1.15"], [], [], ["4"], [], [], [], [], [], [], [], [], [], ["1.7"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["6SSPQ-P1.15"], ["≤1.8"], [], ["6"], [], ["1.15"], [], ["0.35"], [], [], ["0.17"], [], [], ["2.2"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["8SSPQ-P1.15"], [], [], ["8"], [], [], [], [], [], [], [], [], [], ["2.7"], [], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["型 号", "", "A", "", "B", "C", "D", "", "E", "F", "", "G", "H", "", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "Q"],
+     "rows": [
+      ["2SSPQ-P1.15", null, "27", null, "7", "24", "48", null, "—", "—", null, "—", "20", null, "37", "52", "10.5", "32", "54", "105", "9", "27", "34", "—", "—", "—"],
+      ["4SSPQ-P1.15", null, null, null, null, null, "—", null, "75", "—", null, "—", null, null, null, null, null, null, null, null, null, null, "—", "61", "—", "—"],
+      ["6SSPQ-P1.15", null, null, null, null, null, "—", null, "—", "102", null, "—", null, null, null, null, null, null, null, null, null, null, "—", "—", "88", "—"],
+      ["8SSPQ-P1.15", null, null, null, null, null, "—", null, "—", "—", null, "129", null, null, null, null, null, null, null, null, null, null, "—", "—", "—", "115"],
+      [null, null, null, null, null, "max", null, "min", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["2SSPQ-P1.15", "≤1.8", null, "2", null, "1.15", null, "0.35", null, null, "0.17", null, null, "1.2", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["4SSPQ-P1.15", null, null, "4", null, null, null, null, null, null, null, null, null, "1.7", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["6SSPQ-P1.15", "≤1.8", null, "6", null, "1.15", null, "0.35", null, null, "0.17", null, null, "2.2", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["8SSPQ-P1.15", null, null, "8", null, null, null, null, null, null, null, null, null, "2.7", null, null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      {"row": 5, "cells": [["型 号"], ["启动压力", "/MPa"], [], ["出油", "口数"], [], ["每口每次给油量", "/mL"], [], [], [], [], ["损失量", "/mL"], [], [], ["质量", "/kg"], [], ["(1)工作环境温度-20~80°C", "(2)适用于锥入度不小于(25°C,150g)265/10mm的润", "滑脂", "(3)每个出油口均有带调整螺钉的限位器,旋动限位器", "上的调整螺钉,即可分别调节各出油口的给油量,满足不", "同润滑部位不同需油量的要求"], [], [], [], [], [], [], [], [], [], []]}]}}]}]
+}

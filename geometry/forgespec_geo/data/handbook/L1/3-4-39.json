@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-4-39「不锈钢复合板力学性能」的原样数据（第3篇  常用机械工程材料 / 第4章  其他材料及制品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-4-39 \"不锈钢复合板力学性能\" as printed (第3篇  常用机械工程材料 / 第4章  其他材料及制品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1632 页表 3-4-39，手册注明依据 GB/T 8165—2008。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1632, table 3-4-39, citing GB/T 8165—2008. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-4-39",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "不锈钢复合板力学性能",
+ "standards": [
+  "GB/T 8165—2008"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1632
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第4章  其他材料及制品",
+  "section": "5.1 复合钢板"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1632, "tables": [
+   {"header_rows": 5, "rows": [
+     [["级别"], ["界面抗剪强度", "τ /MPa"], ["上屈服强度", "R /MPa", "eH"], ["抗拉强度", "R /MPa", "m"], ["断后伸长率", "A/%"], ["冲击吸收能量", "A /J", "KV2"], ["结合率", "/%"]],
+     [["I级", "II级"], ["≥210"], ["不小于基层对", "应厚度 钢 板 标", "准值"], ["不小于基层对", "应厚度钢板标准", "下限值,且不大于", "上限值35MPa"], ["不小于基层对", "应厚度 钢 板 标", "准值"], ["应符合基层对", "应厚度 钢 板 的", "规定"], ["100"]],
+     [[], [], [], [], [], [], ["≥99"]],
+     [["III级"], ["≥200"], [], [], [], [], []],
+     [[], [], [], [], [], [], ["≥95"]]],
+    "normalized": {"columns": ["级别 / I级 II级 / III级", "界面抗剪强度 τ /MPa / ≥210 / ≥200", "上屈服强度 R /MPa eH / 不小于基层对 应厚度 钢 板 标 准值 / ≥200", "抗拉强度 R /MPa m / 不小于基层对 应厚度钢板标准 下限值,且不大于 上限值35MPa / ≥200", "断后伸长率 A/% / 不小于基层对 应厚度 钢 板 标 准值 / ≥200", "冲击吸收能量 A /J KV2 / 应符合基层对 应厚度 钢 板 的 规定 / ≥200", "结合率 /% / 100 / ≥99 / ≥200 / ≥95"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-40「蜗杆、蜗轮的检验与公差」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-40 \"蜗杆、蜗轮的检验与公差\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1357 页表 15-4-40，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1357, table 15-4-40, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-40",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "蜗杆、蜗轮的检验与公差",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1357
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "4.1 圆柱蜗杆传动精度(摘自GB/T10089—1988)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1357, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项 目"], ["第I公差组的检验组"], ["第II公差组的检验组"], ["第III公差组的检验组"]],
+     [["蜗 杆"], [], ["Δf ,Δf (用于单头蜗杆);", "h hL", "Δf ,Δf (用于多头蜗杆);", "px hL", "Δf ,Δf ,Δf;", "px pxL r", "Δf ,Δf (用于7~9级);", "px pxL", "Δf (用于10~12级)", "px"], ["Δf", "f1"]],
+     [["蜗 轮"], ["ΔF′ ;ΔF ,ΔF ;", "i p pk", "ΔF (用于5~12级);", "p", "ΔF(用于9~12级);", "r", "ΔF′′(用于7~12级)", "i"], ["Δf′;", "i", "Δf′′(用于7~12级);", "i", "Δf (用于5~12级)", "pt"], ["Δf", "f2"]]],
+    "normalized": {"columns": ["项 目 / 蜗 杆 / 蜗 轮", "第I公差组的检验组 / 蜗 杆 / ΔF′ ;ΔF ,ΔF ; i p pk ΔF (用于5~12级); p ΔF(用于9~12级); r ΔF′′(用于7~12级) i", "第II公差组的检验组 / Δf ,Δf (用于单头蜗杆); h hL Δf ,Δf (用于多头蜗杆); px hL Δf ,Δf ,Δf; px pxL r Δf ,Δf (用于7~9级); px pxL Δf (用于10~12级) px / Δf′; i Δf′′(用于7~12级); i Δf (用于5~12级) pt", "第III公差组的检验组 / Δf f1 / Δf f2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

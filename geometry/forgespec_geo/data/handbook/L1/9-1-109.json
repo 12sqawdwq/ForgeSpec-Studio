@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-109「桥梁用结构钢力学性能」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-109 \"桥梁用结构钢力学性能\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1488 页表 9-1-109，手册注明依据 GB/T 714—2008。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1488, table 9-1-109, citing GB/T 714—2008. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-109",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "桥梁用结构钢力学性能",
+ "standards": [
+  "GB/T 714—2008"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1488
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "6.1 起重吊钩(摘自GB/T10051.1—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1488, "tables": [
+   {"header_rows": 5, "rows": [
+     [["材料牌号"], ["拉伸试验"], [], [], [], ["V形冲击试验"], []],
+     [[], ["下屈服强度R /MPa", "C1"], [], ["抗拉强度", "R / MPa", "m"], ["断后伸长率", "A/%"], ["试验温度/°C"], ["冲击吸收功", "A /J", "KV2"]],
+     [[], ["厚度/mm"], [], [], [], [], []],
+     [[], ["≤50"], [">50~100"], [], [], [], []],
+     [[], ["不小于"], [], [], [], [], ["不小于"]],
+     [["D345qD"], ["345"], ["335"], ["490"], ["20"], ["-20"], ["47"]],
+     [["D420qD"], ["420"], ["410"], ["540"], ["19"], [], []]],
+    "normalized": {"columns": ["材料牌号", "拉伸试验 / 下屈服强度R /MPa C1 / 厚度/mm / ≤50 / 不小于", "拉伸试验 / 下屈服强度R /MPa C1 / 厚度/mm / >50~100", "拉伸试验 / 抗拉强度 R / MPa m / 厚度/mm / >50~100", "拉伸试验 / 断后伸长率 A/% / 厚度/mm / >50~100", "V形冲击试验 / 试验温度/°C / 厚度/mm / >50~100", "V形冲击试验 / 冲击吸收功 A /J KV2 / 厚度/mm / >50~100 / 不小于"],
+     "rows": [
+      ["D345qD", "345", "335", "490", "20", "-20", "47"],
+      ["D420qD", "420", "410", "540", "19", null, null]],
+     "unaligned": [
+      ]}}]}]
+}

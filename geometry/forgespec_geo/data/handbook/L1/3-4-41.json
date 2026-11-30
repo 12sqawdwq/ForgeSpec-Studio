@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-4-41「钛-钢复合板(摘自GB/T8547—2006)」的原样数据（第3篇  常用机械工程材料 / 第4章  其他材料及制品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-4-41 \"钛-钢复合板(摘自GB/T8547—2006)\" as printed (第3篇  常用机械工程材料 / 第4章  其他材料及制品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1633 页表 3-4-41，手册注明依据 GB/T 8547—2006。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1633, table 3-4-41, citing GB/T 8547—2006. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-4-41",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "钛-钢复合板(摘自GB/T8547—2006)",
+ "standards": [
+  "GB/T 8547—2006"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1633
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第4章  其他材料及制品",
+  "section": "5.1 复合钢板"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1633, "text": ["±0.8", "±0.8", "±1.0", "±1.2", "±1.5", "±2.0", "/mm", "厚", "度", "允", "许", "偏", "差", "65~100", "19~28", "29~46", "47~64", "8~18", "厚度", "/mm", "4~8"]}]
+}

@@ -1,0 +1,31 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-7-7「涂层盐雾湿热试验」的原样数据（第1篇   一般设计资料 / 第7章  表面技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-7-7 \"涂层盐雾湿热试验\" as printed (第1篇   一般设计资料 / 第7章  表面技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 578 页表 1-7-7，手册注明依据 GB/T 2423.17、GB/T 2423.4。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 578, table 1-7-7, citing GB/T 2423.17, GB/T 2423.4. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-7-7",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "涂层盐雾湿热试验",
+ "standards": [
+  "GB/T 2423.17",
+  "GB/T 2423.4"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   578
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第7章  表面技术",
+  "section": "3.2 试验方法"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 578, "text": ["交变湿热试验", "对涂层质量考核用GB/T2423.4进行40°C交变湿热试验", "试样在正常条件下(温度15~35°C、相对湿度", "试验前", "45%~75%)进行涂覆层外观质量检查测厚并记录", "检查", "试样在正常条件下放入湿热箱(室)内进行试验前", "预处理", "预", "大件不得少于3h;", "处", "预处", "预处", "温度  25°C±3°C", "中件不得少于2h;", "理", "理时", "理条", "相对湿度 45%~75%", "小件不得少于1h"]}]
+}

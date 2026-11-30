@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-15「4.1.1 橡胶剪切隔振器的国家标准」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-15 \"4.1.1 橡胶剪切隔振器的国家标准\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 978 页表 19-5-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 978, table 19-5-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-15",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "4.1.1 橡胶剪切隔振器的国家标准",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   978
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": "4.1 橡胶减振器"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 978, "tables": [
+   {"header_rows": 2, "rows": [
+     [["表19-5-15"], [], ["隔振器尺寸"], [], [], ["mm"]],
+     [["形式"], ["C"], ["D"], ["d"], ["H"], ["质量/kg"]],
+     [["JG1"], ["24"], ["100"], ["M12-7H"], ["43"], ["0.35"]],
+     [["JG3"], ["49"], ["200"], ["M16-7H"], ["87"], ["2.20"]],
+     [["JG4"], ["84"], ["290"], ["M20-7H"], ["133"], ["6.50"]]],
+    "normalized": {"columns": ["表19-5-15 / 形式", "表19-5-15 / C", "隔振器尺寸 / D", "隔振器尺寸 / d", "隔振器尺寸 / H", "mm / 质量/kg"],
+     "rows": [
+      ["JG1", "24", "100", "M12-7H", "43", "0.35"],
+      ["JG3", "49", "200", "M16-7H", "87", "2.20"],
+      ["JG4", "84", "290", "M20-7H", "133", "6.50"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-73「零件材料力学性能与强度级」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-73 \"零件材料力学性能与强度级\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1451 页表 9-1-73，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1451, table 9-1-73, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-73",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "零件材料力学性能与强度级",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1451
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "2.2 绳具"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1451, "tables": [
+   {"header_rows": 3, "rows": [
+     [["强度级"], ["零 件 名 称"], ["抗拉强度σ", "b", "/MPa"], ["屈服强度σ", "s", "/MPa"], ["伸长率δ", "5", "/%"], ["硬度", "HB"], ["相当材料", "牌 号"]],
+     [["M"], ["开式焊接螺旋套", "开式模锻螺旋套", "旋转式模锻螺旋套", "U形螺杆", "O形螺杆", "C形螺杆", "钩子、叉子", "光直销"], ["≥410"], ["≥235"], ["≥22"], ["130~170"], ["20"]],
+     [["P"], [], ["≥490"], ["≥325"], ["≥19"], [], ["16Mn"]]],
+    "normalized": {"columns": ["强度级 / M / P", "零 件 名 称 / 开式焊接螺旋套 开式模锻螺旋套 旋转式模锻螺旋套 U形螺杆 O形螺杆 C形螺杆 钩子、叉子 光直销", "抗拉强度σ b /MPa / ≥410 / ≥490", "屈服强度σ s /MPa / ≥235 / ≥325", "伸长率δ 5 /% / ≥22 / ≥19", "硬度 HB / 130~170", "相当材料 牌 号 / 20 / 16Mn"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

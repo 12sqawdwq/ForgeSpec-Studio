@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-3-19「润滑脂标记字母顺序」的原样数据（第11篇  润滑与密封 / 第3章  润滑剂）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-3-19 \"润滑脂标记字母顺序\" as printed (第11篇  润滑与密封 / 第3章  润滑剂). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 222 页表 11-3-19，手册注明依据 GB/T 7631.8—1990、ISO 6743。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 222, table 11-3-19, citing GB/T 7631.8—1990, ISO 6743. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-3-19",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "润滑脂标记字母顺序",
+ "standards": [
+  "GB/T 7631.8—1990",
+  "ISO 6743"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   222
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第3章  润滑剂",
+  "section": "3.2 润滑脂的分类"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 222, "tables": [
+   {"header_rows": 2, "rows": [
+     [["L"], ["X(字母1)"], ["字母2"], ["字母3"], ["字母4"], ["字母5"], ["稠度等级"]],
+     [["润滑剂类"], ["润滑脂组别"], ["最低温度"], ["最高温度"], ["水污染", "(抗水性、防锈性)"], ["极压性"], ["稠度号"]]],
+    "normalized": {"columns": ["L / 润滑剂类", "X(字母1) / 润滑脂组别", "字母2 / 最低温度", "字母3 / 最高温度", "字母4 / 水污染 (抗水性、防锈性)", "字母5 / 极压性", "稠度等级 / 稠度号"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

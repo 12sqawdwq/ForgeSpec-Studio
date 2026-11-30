@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-77「ISO被测量参数表」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-77 \"ISO被测量参数表\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1076 页表 15-1-77，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1076, table 15-1-77, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-77",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "ISO被测量参数表",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1076
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "6.11 ISO/DIS1328-1:2011"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1076, "tables": [
+   {"header_rows": 6, "rows": [
+     [["项目"], ["公差组"], ["精度等级"], ["最少可接受参数"], []],
+     [[], [], [], ["方案1:默认参数表"], ["方案2:参数表"]],
+     [["d≤4000"], ["低(L)"], ["10~11"], ["F ,f ,s,F ,F", "p p α β"], ["s,c ,F′′,f′′", "p i i"]],
+     [[], ["中(M)"], ["7~9"], ["F ,f ,s,F ,F", "p p α β"], ["c ,F ,f ,s", "p is is"]],
+     [[], ["高(H)"], ["2~6"], ["F ,f ,s", "p p", "F ,f ,f", "α fα Hα", "F ,f ,f", "β fβ Hβ"], ["c ,F ,f ,s", "p is is"]],
+     [["d>4000"], [], ["7~11"], ["F ,f ,s,F ,F", "p p α β"], ["F ,f ,s,c", "p p p"]]],
+    "normalized": {"columns": ["项目 / d≤4000 / d>4000", "公差组 / 低(L) / 中(M) / 高(H)", "精度等级 / 10~11 / 7~9 / 2~6 / 7~11", "最少可接受参数 / 方案1:默认参数表 / F ,f ,s,F ,F p p α β / F ,f ,s p p F ,f ,f α fα Hα F ,f ,f β fβ Hβ", "最少可接受参数 / 方案2:参数表 / s,c ,F′′,f′′ p i i / c ,F ,f ,s p is is / F ,f ,s,c p p p"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

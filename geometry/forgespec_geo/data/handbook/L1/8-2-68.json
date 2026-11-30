@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-68「滚动轴承游隙选用」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-68 \"滚动轴承游隙选用\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1105 页表 8-2-68，手册注明依据 GB/T 4604.2—2013。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1105, table 8-2-68, citing GB/T 4604.2—2013. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-68",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "滚动轴承游隙选用",
+ "standards": [
+  "GB/T 4604.2—2013"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1105
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "滚动轴承的游隙选用与调整"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1105, "tables": [
+   {"header_rows": 2, "rows": [
+     [["轴承类型"], ["轴"], ["外 壳"]],
+     [["球轴承", "滚子轴承和滚针轴承"], ["j5、...、k5", "k5、...、m5"], ["J6", "K6"]]],
+    "normalized": {"columns": ["轴承类型 / 球轴承 滚子轴承和滚针轴承", "轴 / j5、...、k5 k5、...、m5", "外 壳 / J6 K6"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

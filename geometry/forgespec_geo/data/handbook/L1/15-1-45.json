@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-45「齿轮精度标准适用范围」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-45 \"齿轮精度标准适用范围\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1037 页表 15-1-45，手册注明依据 GB/Z 18620.1。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1037, table 15-1-45, citing GB/Z 18620.1. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-45",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "齿轮精度标准适用范围",
+ "standards": [
+  "GB/Z 18620.1"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1037
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "6.1 适用范围"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1037, "tables": [
+   {"header_rows": 3, "rows": [
+     [["分度圆直径d"], ["5/20/50/125/280/560/1000/1600/2500/4000/6000/8000/10000"]],
+     [["模数(法向模数)m"], ["0.5/2/3.5/6/10/16/25/40/70"]],
+     [["齿宽b"], ["4/10/20/40/80/160/250/400/650/1000"]]],
+    "normalized": {"columns": ["分度圆直径d / 模数(法向模数)m / 齿宽b", "5/20/50/125/280/560/1000/1600/2500/4000/6000/8000/10000 / 0.5/2/3.5/6/10/16/25/40/70 / 4/10/20/40/80/160/250/400/650/1000"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

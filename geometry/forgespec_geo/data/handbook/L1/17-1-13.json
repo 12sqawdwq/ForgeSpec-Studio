@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 17-1-13「通 气 罩」的原样数据（第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 17-1-13 \"通 气 罩\" as printed (第17篇  减速器、变速器 / 第1章  减速器设计一般资料及设计举例). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 131 页表 17-1-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 131, table 17-1-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "17-1-13",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "通 气 罩",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   131
+  ],
+  "part": "第17篇  减速器、变速器",
+  "chapter": "第1章  减速器设计一般资料及设计举例",
+  "section": "1.4 减速器的结构尺寸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 131, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型式"], ["d", "1"], ["d", "2"], ["d", "3"], ["d", "4"], ["d", "5"], ["l"], ["l", "1"], ["l", "2"], ["l", "3"], ["b"], ["b", "1"], ["t", "1"], ["t"], ["R"], ["质量/kg"]],
+     [["图a"], ["M24"], ["M48×1.5"], ["55"], ["22"], ["12"], ["55"], ["40"], ["8"], ["15"], ["20"], ["16"], ["41.6"], ["36"], ["85"], ["0.45"]],
+     [[], ["M36"], ["M64×2"], ["75"], ["30"], ["20"], ["60"], ["40"], ["12"], ["20"], ["20"], ["16"], ["57.7"], ["50"], ["160"], ["0.9"]],
+     [["图b"], ["尺寸见图"], [], [], [], [], [], [], [], [], [], [], [], [], [], ["2.6"]]],
+    "normalized": {"columns": ["型式", "d 1", "d 2", "d 3", "d 4", "d 5", "l", "l 1", "l 2", "l 3", "b", "b 1", "t 1", "t", "R", "质量/kg"],
+     "rows": [
+      ["图a", "M24", "M48×1.5", "55", "22", "12", "55", "40", "8", "15", "20", "16", "41.6", "36", "85", "0.45"],
+      [null, "M36", "M64×2", "75", "30", "20", "60", "40", "12", "20", "20", "16", "57.7", "50", "160", "0.9"],
+      ["图b", "尺寸见图", null, null, null, null, null, null, null, null, null, null, null, null, null, "2.6"]],
+     "unaligned": [
+      ]}}]}]
+}

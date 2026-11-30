@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-125「7.1.1 油气润滑装置(摘自JB/ZQ4711—2006)」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-125 \"7.1.1 油气润滑装置(摘自JB/ZQ4711—2006)\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 158–159 页表 11-1-125，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 158–159, table 11-1-125, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-125",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "7.1.1 油气润滑装置(摘自JB/ZQ4711—2006)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   158,
+   159
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "7.1 油气润滑工作原理、系统及装置"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 158, "text": ["气", "动", "式", "电", "动", "式"]},
+  {"page": 159, "tables": [
+   {"header_rows": 4, "rows": [
+     [["电", "控", "柜"], [], [], [], [], [], [], []],
+     [["基", "本", "参", "数"], ["型号"], ["公称压力", "/MPa"], ["空气压力", "/MPa"], ["油箱容积", "/L"], ["压比", "(空压∶油压)"], ["供油量"], ["电加热器"]],
+     [[], ["QHZ-C6A"], ["10(J)"], ["0.3~0.5"], ["450"], ["1∶ 25"], ["6mL/行程"], ["—"]],
+     [[], ["QHZ-C2.1B"], [], ["0.3~0.5"], ["450"], ["—"], ["2.1L/min"], ["2×3kW"]]],
+    "normalized": {"columns": ["电 控 柜 / 基 本 参 数", "电 控 柜 / 型号 / QHZ-C6A / QHZ-C2.1B", "电 控 柜 / 公称压力 /MPa / 10(J)", "电 控 柜 / 空气压力 /MPa / 0.3~0.5", "电 控 柜 / 油箱容积 /L / 450", "电 控 柜 / 压比 (空压∶油压) / 1∶ 25 / —", "电 控 柜 / 供油量 / 6mL/行程 / 2.1L/min", "电 控 柜 / 电加热器 / — / 2×3kW"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-1-72「螺母试验载荷与公差」的原样数据（第6篇  连接与紧固 / 第1章  螺纹及螺纹连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-1-72 \"螺母试验载荷与公差\" as printed (第6篇  连接与紧固 / 第1章  螺纹及螺纹连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 100 页表 6-1-72，手册注明依据 GB/T 3098.2—2000、GB/T 3098.4—2000。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 100, table 6-1-72, citing GB/T 3098.2—2000, GB/T 3098.4—2000. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-1-72",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "螺母试验载荷与公差",
+ "standards": [
+  "GB/T 3098.2—2000",
+  "GB/T 3098.4—2000"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   100
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第1章  螺纹及螺纹连接",
+  "section": "3.6 螺纹连接力学性能和材料"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 100, "tables": [
+   {"header_rows": 4, "rows": [
+     [["螺 纹 规 格"], [], ["试验载荷比率/%"], [], []],
+     [[">"], ["≤"], ["螺 纹 公 差"], [], []],
+     [[], [], ["6H"], ["7H"], ["6G"]],
+     [["—", "M2.5", "M7", "M16"], ["M2.5", "M7", "M16", "M39"], ["100", "100", "100", "100"], ["—", "95.5", "96", "98"], ["95.5", "97", "97.5", "98.5"]]],
+    "normalized": {"columns": ["螺 纹 规 格 / > / — M2.5 M7 M16", "螺 纹 规 格 / ≤ / M2.5 M7 M16 M39", "试验载荷比率/% / 螺 纹 公 差 / 6H / 100 100 100 100", "试验载荷比率/% / 螺 纹 公 差 / 7H / — 95.5 96 98", "试验载荷比率/% / 螺 纹 公 差 / 6G / 95.5 97 97.5 98.5"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,59 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-4-43「铜-钢复合钢板(摘自GB/T13238—1991)」的原样数据（第3篇  常用机械工程材料 / 第4章  其他材料及制品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-4-43 \"铜-钢复合钢板(摘自GB/T13238—1991)\" as printed (第3篇  常用机械工程材料 / 第4章  其他材料及制品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1635 页表 3-4-43，手册注明依据 GB/T 13238—1991。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1635, table 3-4-43, citing GB/T 13238—1991. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-4-43",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "铜-钢复合钢板(摘自GB/T13238—1991)",
+ "standards": [
+  "GB/T 13238—1991"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1635
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第4章  其他材料及制品",
+  "section": "5.1 复合钢板"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1635, "tables": [
+   {"header_rows": 2, "rows": [
+     [["总厚度/mm"], [], [], ["复层厚度/mm"], [], [], ["长度/mm"], [], ["宽度/mm"], []],
+     [["公称尺寸"], ["允许偏差"], [], ["公称尺寸"], ["允许偏差"], [], ["公称尺寸 允许偏差"], [], ["公称尺寸"], ["允许偏差"]],
+     [[], ["+12%"], [], [], [], [], ["+25"], [], [], ["+20"]],
+     [["8~30"], ["-8%"], [], ["2~6"], ["±10%"], [], ["≥1000", "-10"], [], ["≥1000"], ["-10"]],
+     [[], [], [], [], ["复合钢板材料牌号"], [], [], [], [], []],
+     [["复层"], [], [], ["Tul"], [], [], ["T2"], [], ["B30"], []],
+     [["基层"], [], [], ["Q235、20g、16Mng"], [], [], ["20R、16MnR、16Mn"], [], ["20"], []],
+     [[], [], [], [], ["复合钢板力学性能及用途"], [], [], [], [], []],
+     [["抗拉强度σ", "b"], ["≥"], [], ["t σ +t σ", "σ = 1 1 2 2", "b t +t", "1 2"], [], ["式中 σ 复合钢板的抗拉强度,MPa;", "b", "σ 基材抗拉强度下限值,MPa;", "1", "σ 复材抗拉强度下限值,MPa;", "2", "t 、t 基材、复材的厚度,mm", "1 2"], [], [], [], []],
+     [["伸长率δ /%", "5"], ["≥"], [], [], [], [], ["基材标准的规定值"], [], [], []],
+     [["抗剪强度τ", "b"], ["≥"], [], [], [], [], ["100MPa"], [], [], []],
+     [["用途"], ["制造耐腐蚀的压力容器和真空设备"], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["总厚度/mm / 公称尺寸", "总厚度/mm / 允许偏差", "总厚度/mm", "复层厚度/mm / 公称尺寸", "复层厚度/mm / 允许偏差", "复层厚度/mm", "长度/mm / 公称尺寸 允许偏差", "长度/mm", "宽度/mm / 公称尺寸", "宽度/mm / 允许偏差"],
+     "rows": [
+      [null, "+12%", null, null, null, null, "+25", null, null, "+20"],
+      ["8~30", "-8%", null, "2~6", "±10%", null, "≥1000", null, "≥1000", "-10"],
+      ["8~30", "-8%", null, "2~6", "±10%", null, "-10", null, "≥1000", "-10"],
+      [null, null, null, null, "复合钢板材料牌号", null, null, null, null, null],
+      ["复层", null, null, "Tul", null, null, "T2", null, "B30", null],
+      ["基层", null, null, "Q235、20g、16Mng", null, null, "20R、16MnR、16Mn", null, "20", null],
+      [null, null, null, null, "复合钢板力学性能及用途", null, null, null, null, null],
+      ["伸长率δ /%", "≥", null, null, null, null, "基材标准的规定值", null, null, null],
+      ["5", "≥", null, null, null, null, "基材标准的规定值", null, null, null],
+      ["抗剪强度τ", "≥", null, null, null, null, "100MPa", null, null, null],
+      ["b", "≥", null, null, null, null, "100MPa", null, null, null],
+      ["用途", "制造耐腐蚀的压力容器和真空设备", null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      {"row": 8, "cells": [["抗拉强度σ", "b"], ["≥"], [], ["t σ +t σ", "σ = 1 1 2 2", "b t +t", "1 2"], [], ["式中 σ 复合钢板的抗拉强度,MPa;", "b", "σ 基材抗拉强度下限值,MPa;", "1", "σ 复材抗拉强度下限值,MPa;", "2", "t 、t 基材、复材的厚度,mm", "1 2"], [], [], [], []]}]}}]}]
+}

@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-53「对焊管法兰密封面形式及范围」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-53 \"对焊管法兰密封面形式及范围\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1648 页表 10-2-53，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1648, table 10-2-53, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-53",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "对焊管法兰密封面形式及范围",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1648
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "8.4 对焊钢制管法兰(摘自GB/T9115—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1648, "tables": [
+   {"header_rows": 8, "rows": [
+     [["密封面", "形式"], ["公称压力", "PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400"], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["PN6"], ["PN10"], ["PN16"], ["PN25"], ["PN40"], ["PN63"], ["PN100"], ["PN160"], ["PN250"], ["PN320"], ["PN400"]],
+     [["平面", "(FF)"], ["DN10~", "DN4000"], ["DN10~", "DN3600"], ["DN10~", "DN3000"], ["DN10~", "DN2000"], ["DN10~", "DN1000"], ["DN10~", "DN600"], ["—"], [], [], [], [], []],
+     [["突面", "(RF)"], ["DN10~", "DN4000"], ["DN10~", "DN3600"], ["DN10~", "DN3000"], ["DN10~", "DN2000"], ["DN10~", "DN1000"], ["DN10~", "DN600"], ["DN10~", "DN400"], ["DN10~", "DN350"], ["DN10~", "DN300"], ["DN10~", "DN250"], [], ["DN10~", "DN200"]],
+     [["凹凸面", "(MF)"], ["—"], [], ["DN10~", "DN2000"], [], ["DN10~", "DN1000"], ["DN10~", "DN600"], ["DN10~", "DN400"], ["DN10~", "DN350"], ["DN10~", "DN300"], ["DN10~", "DN250"], [], ["DN10~", "DN200"]],
+     [["榫槽面", "(TG)"], ["—"], [], ["DN10~", "DN2000"], [], ["DN10~", "DN1000"], ["DN10~", "DN600"], ["DN10~", "DN400"], ["DN10~", "DN350"], ["DN10~", "DN300"], ["DN10~", "DN250"], [], ["DN10~", "DN200"]],
+     [["O形", "圈面", "(OSG)"], ["—"], [], ["DN10~", "DN2000"], [], ["DN10~", "DN1000"], ["DN10~", "DN600"], ["—"], [], [], [], [], []],
+     [["环连", "接面", "(RJ)"], ["—"], [], ["—"], [], ["—"], ["—"], ["DN15~", "DN400"], ["DN15~", "DN350"], ["DN15~", "DN300"], ["DN15~", "DN250"], [], ["DN15~", "DN200"]]],
+    "normalized": {"columns": ["密封面 形式 / 平面 (FF) / 突面 (RF) / 凹凸面 (MF) / 榫槽面 (TG) / O形 圈面 (OSG) / 环连 接面 (RJ)", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / DN10~ DN4000 / —", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN6 / DN10~ DN3600 / —", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN10 / DN10~ DN3000 / DN10~ DN2000 / —", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN16 / DN10~ DN2000", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN25 / DN10~ DN1000 / —", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN40 / DN10~ DN600 / —", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN63 / — / DN10~ DN400 / DN15~ DN400", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN100 / — / DN10~ DN350 / DN15~ DN350", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN160 / — / DN10~ DN300 / DN15~ DN300", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN250 / — / DN10~ DN250 / DN15~ DN250", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN320 / — / DN10~ DN250", "公称压力 PN2.5 PN6 PN10 PN16 PN25 PN40 PN63 PN100 PN160 PN250 PN320 PN400 / PN400 / — / DN10~ DN200 / DN15~ DN200"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

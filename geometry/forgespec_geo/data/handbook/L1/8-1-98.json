@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-98「塑料轴承许用载荷」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-98 \"塑料轴承许用载荷\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 931 页表 8-1-98，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 931, table 8-1-98, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-98",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "塑料轴承许用载荷",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   931
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.14 水润滑热固性塑料轴承(摘自JB/T5985—1992)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 931, "tables": [
+   {"header_rows": 2, "rows": [
+     [["表面硬度", "HRC"], ["表面粗糙度", "/μm"], ["推荐材料"], ["止推轴承外径D", "/mm"], ["最大允许载荷", "/kN"], ["止推轴承外径D", "/mm"], ["最大允许载荷", "/kN"]],
+     [["表面淬硬", "或镀铬", "45~50HRC"], ["Ra≤0.8"], ["3Cr13或45"], ["35~45"], ["1.5"], ["85~95"], ["8"]],
+     [[], [], [], ["50~55"], ["2"], ["100~120"], ["10"]],
+     [[], [], [], ["60~65"], ["4"], ["130~150"], ["15"]],
+     [[], [], [], ["70~80"], ["6"], ["160~170"], ["22"]]],
+    "normalized": {"columns": ["表面硬度 HRC / 表面淬硬 或镀铬 45~50HRC", "表面粗糙度 /μm / Ra≤0.8", "推荐材料 / 3Cr13或45", "止推轴承外径D /mm / 35~45", "最大允许载荷 /kN / 1.5", "止推轴承外径D /mm / 85~95", "最大允许载荷 /kN / 8"],
+     "rows": [
+      [null, null, null, "50~55", "2", "100~120", "10"],
+      [null, null, null, "60~65", "4", "130~150", "15"],
+      [null, null, null, "70~80", "6", "160~170", "22"]],
+     "unaligned": [
+      ]}}]}]
+}

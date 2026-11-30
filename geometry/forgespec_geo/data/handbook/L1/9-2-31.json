@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-31「链轮齿及轴孔公差」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-31 \"链轮齿及轴孔公差\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1543 页表 9-2-31，手册注明依据 GB/T 1800。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1543, table 9-2-31, citing GB/T 1800. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-31",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "链轮齿及轴孔公差",
+ "standards": [
+  "GB/T 1800"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1543
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": "3.1 长节距输送链(摘自GB/T8350—2008)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1543, "text": ["非机加工齿", "机加工齿", "按(0.001df+0.1)mm计算,或取0.2mm,选两者中之大值,但最大不", "0.005df或1.5mm,选两者中之大值,但最大不得超", "得超过2mm", "过2mm", "(5)轴孔公差", "除非制造商和用户之间另有协议,否则孔公差应取GB/T1800中规定的H9。", "3.2 输送用平顶链和链轮(摘自GB/T4140—2003)", "3.2.1 输送用平顶链链条", "标准输送用平顶链有两种形式:单铰链式和双铰链式。", "标准输送用平顶链基本参数"]}]
+}

@@ -1,0 +1,52 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-7-60「管道面漆颜色」的原样数据（第1篇   一般设计资料 / 第7章  表面技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-7-60 \"管道面漆颜色\" as printed (第1篇   一般设计资料 / 第7章  表面技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 634–635 页表 1-7-60，手册注明依据 GB 7231—2003。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 634–635, table 1-7-60, citing GB 7231—2003. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-7-60",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "管道面漆颜色",
+ "standards": [
+  "GB 7231—2003"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   634,
+   635
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第7章  表面技术",
+  "section": "高能束表面强化技术"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 634, "tables": [
+   {"header_rows": 4, "rows": [
+     [["管 道 类 别"], ["面漆颜色", "(按GB7231—2003)"], ["管 道 类 别"], ["面漆颜色", "(按GB7231—2003)"]],
+     [["稀油压油管"], ["深黄色(Y08)"], ["水管"], ["淡绿色(G02)"]],
+     [["稀油回油管"], ["柠黄色(Y05)"], ["高压水管"], ["大红色(R03)"]],
+     [["干油管"], ["棕色(YR05)"], ["暖气管"], ["银灰色(B04)"]]],
+    "normalized": {"columns": ["管 道 类 别 / 稀油压油管 / 稀油回油管 / 干油管", "面漆颜色 (按GB7231—2003) / 深黄色(Y08) / 柠黄色(Y05) / 棕色(YR05)", "管 道 类 别 / 水管 / 高压水管 / 暖气管", "面漆颜色 (按GB7231—2003) / 淡绿色(G02) / 大红色(R03) / 银灰色(B04)"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]},
+  {"page": 635, "tables": [
+   {"header_rows": 4, "rows": [
+     [["管 道 类 别"], ["面漆颜色", "(按GB7231—2003)"], ["管 道 类 别"], ["面漆颜色", "(按GB7231—2003)"]],
+     [["蒸汽管"], ["铝色"], ["煤气管"], ["中(酞)蓝(PB04)"]],
+     [["氧气管"], ["淡酞蓝色(PB06)"], ["电线管"], ["中灰(B02)"]],
+     [["压缩空气管"], ["淡酞蓝色(PB06)"], ["下水及粪便管"], ["黑"]]],
+    "normalized": {"columns": ["管 道 类 别 / 蒸汽管 / 氧气管 / 压缩空气管", "面漆颜色 (按GB7231—2003) / 铝色 / 淡酞蓝色(PB06)", "管 道 类 别 / 煤气管 / 电线管 / 下水及粪便管", "面漆颜色 (按GB7231—2003) / 中(酞)蓝(PB04) / 中灰(B02) / 黑"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-59「钢丝绳夹零件材料」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-59 \"钢丝绳夹零件材料\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1437 页表 9-1-59，手册注明依据 GB/T 1348—2009、GB/T 700—2006、GB/T 9440—2010。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1437, table 9-1-59, citing GB/T 1348—2009, GB/T 700—2006, GB/T 9440—2010. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-59",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "钢丝绳夹零件材料",
+ "standards": [
+  "GB/T 1348—2009",
+  "GB/T 700—2006",
+  "GB/T 9440—2010"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1437
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "2.2 绳具"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1437, "tables": [
+   {"header_rows": 6, "rows": [
+     [["零件名称"], [], ["材料"]],
+     [["夹座"], ["锻造"], ["GB/T700—2006规定的Q235-B"]],
+     [[], ["铸造"], ["GB/T1348—2009规定的QT450-10"]],
+     [[], [], ["GB/T9440—2010规定的KTH350-10"]],
+     [[], [], ["GB/T11352—2009规定的ZG270-500"]],
+     [["U形螺栓"], [], ["GB/T700—2006规定的Q235-B"]]],
+    "normalized": {"columns": ["零件名称 / 夹座 / U形螺栓", "零件名称 / 锻造 / 铸造", "材料 / GB/T700—2006规定的Q235-B / GB/T1348—2009规定的QT450-10 / GB/T9440—2010规定的KTH350-10 / GB/T11352—2009规定的ZG270-500"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

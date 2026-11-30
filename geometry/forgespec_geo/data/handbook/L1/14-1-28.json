@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-28「多楔带轮公差及粗糙度」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-28 \"多楔带轮公差及粗糙度\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 830 页表 14-1-28，手册注明依据 GB/T 16588—2009。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 830, table 14-1-28, citing GB/T 16588—2009. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-28",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "多楔带轮公差及粗糙度",
+ "standards": [
+  "GB/T 16588—2009"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   830
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "3.2 带轮"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 830, "tables": [
+   {"header_rows": 3, "rows": [
+     [["有效直径d", "e"], ["轮槽数z"], ["有效直径偏差Δd", "e"], ["径向圆跳动"], ["轴向圆跳动"], ["轮槽工作面粗糙度Ra"], ["直径K的极限偏差"], []],
+     [["d ≤74", "e"], ["≤6"], ["0.1"], ["0.13"], ["0.002d", "e"], ["3.2μm"], ["K≤75"], ["±0.3"]],
+     [[], [">6"], ["0.1+0.003(z-6)"], [], [], [], [], []],
+     [["74<d ≤500", "e"], ["≤10"], ["0.15"], ["0.25"], [], [], ["75<K≤200"], ["±0.6"]],
+     [[], [">10"], ["0.15+0.005(z-10)"], ["0.25+0.0004", "(d -250)", "e"], [], [], [], []],
+     [["d >500", "e"], ["≤10"], ["0.25"], [], [], [], ["K>200后", "每增加25"], ["增加±0.1"]],
+     [[], [">10"], ["0.25+0.01(z-10)"], [], [], [], [], []]],
+    "normalized": {"columns": ["有效直径d e / d ≤74 e", "轮槽数z / ≤6 / >6", "有效直径偏差Δd e / 0.1 / 0.1+0.003(z-6)", "径向圆跳动 / 0.13", "轴向圆跳动 / 0.002d e", "轮槽工作面粗糙度Ra / 3.2μm", "直径K的极限偏差 / K≤75", "直径K的极限偏差 / ±0.3"],
+     "rows": [
+      ["74<d ≤500", "≤10", "0.15", "0.25", null, null, "75<K≤200", "±0.6"],
+      ["e", "≤10", "0.15", "0.25", null, null, "75<K≤200", "±0.6"],
+      [null, ">10", "0.15+0.005(z-10)", "0.25+0.0004", null, null, null, null],
+      [null, ">10", "0.15+0.005(z-10)", "(d -250)", null, null, null, null],
+      [null, ">10", "0.15+0.005(z-10)", "e", null, null, null, null],
+      ["d >500", "≤10", "0.25", null, null, null, "K>200后", "增加±0.1"],
+      ["e", "≤10", "0.25", null, null, null, "每增加25", "增加±0.1"],
+      [null, ">10", "0.25+0.01(z-10)", null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

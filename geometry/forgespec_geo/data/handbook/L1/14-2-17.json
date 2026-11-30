@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-2-17「链轮材料及热处理」的原样数据（第14篇  带、 链传动 / 第2章  链传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-2-17 \"链轮材料及热处理\" as printed (第14篇  带、 链传动 / 第2章  链传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 914 页表 14-2-17，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 914, table 14-2-17, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-2-17",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "链轮材料及热处理",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   914
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第2章  链传动",
+  "section": ") p-0.5d1"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 914, "text": ["链轮材料及热处理", "材 料", "应 用 范 围", "热处理", "齿面硬度", "15、20", "渗碳、淬火、回火", "50~60HRC", "z≤25有冲击载荷的链轮", "35", "160~200HBS", "正常工作条件下z>25的链轮", "正火", "45、50", "淬火、回火", "40~50HRC", "无剧烈冲击振动且在易磨损条件下工作的链轮", "ZG310-570", "15Cr、20Cr", "渗碳、淬火、回火", "55~60HRC", "z<30、有动载荷及传递功率较大的链轮", "40Cr、35SiMn", "淬火、回火", "40~50HRC", "重要的、要求强度较高、轮齿耐磨的链轮", "35CrMo", "Q235、Q275", "约140HBS", "中等速度、传递中等功率的链轮", "焊接后退火", "不低于HT200的灰铸铁", "淬火、回火", "260~280HBS", "外形复杂、强度要求一般的z>50的从动链轮", "P<6kW、速度较高、传动要求平稳和无噪声的链轮", "夹布胶木", "2", "齿形链传动", "2.1 齿形链的分类"]}]
+}

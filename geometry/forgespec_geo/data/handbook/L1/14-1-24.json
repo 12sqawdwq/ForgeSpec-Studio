@@ -1,0 +1,48 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-24「多楔带截面尺寸」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-24 \"多楔带截面尺寸\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 828 页表 14-1-24，手册注明依据 GB/T 16588—2009。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 828, table 14-1-24, citing GB/T 16588—2009. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-24",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "多楔带截面尺寸",
+ "standards": [
+  "GB/T 16588—2009"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   828
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "3.1 带"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 828, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["楔距", "P", "b"], ["带高", "h≈"], ["楔顶圆弧半径", "r", "bmin"], [], [], ["楔底圆弧半径", "r", "tmax"], ["楔数", "z"]],
+     [["PH"], ["1.6"], ["3"], ["0.3"], [], [], ["0.15"], ["4、6、8、10、12、"]],
+     [["PJ"], ["2.34"], ["4"], ["0.4"], [], [], ["0.2"], ["16、20"]],
+     [["PK"], ["3.56"], ["6"], ["0.5"], [], [], ["0.25"], ["6、8、10、12、"]],
+     [["PL"], ["4.7"], ["10"], ["0.4"], [], [], ["0.4"], ["14、16、18、20"]],
+     [["PM"], ["9.4"], ["17"], [], ["0.75"], [], [], ["4、6、8、10、12、"]],
+     [[], [], [], [], [], [], [], ["14、16、18、20"]]],
+    "normalized": {"columns": ["型号", "楔距 P b", "带高 h≈", "楔顶圆弧半径 r bmin", "", "", "楔底圆弧半径 r tmax", "楔数 z"],
+     "rows": [
+      ["PH", "1.6", "3", "0.3", null, null, "0.15", "4、6、8、10、12、"],
+      ["PJ", "2.34", "4", "0.4", null, null, "0.2", "16、20"],
+      ["PK", "3.56", "6", "0.5", null, null, "0.25", "6、8、10、12、"],
+      ["PL", "4.7", "10", "0.4", null, null, "0.4", "14、16、18、20"],
+      ["PM", "9.4", "17", null, "0.75", null, null, "4、6、8、10、12、"],
+      [null, null, null, null, null, null, null, "14、16、18、20"]],
+     "unaligned": [
+      ]}}]}]
+}

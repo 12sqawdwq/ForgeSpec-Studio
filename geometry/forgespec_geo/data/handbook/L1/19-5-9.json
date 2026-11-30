@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 19-5-9「减振器橡胶物理力学性能」的原样数据（第19篇  机械振动的控制及利用 / 第5章  振动的控制）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 19-5-9 \"减振器橡胶物理力学性能\" as printed (第19篇  机械振动的控制及利用 / 第5章  振动的控制). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 967 页表 19-5-9，手册注明依据 GB/T 3532—2011。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 967, table 19-5-9, citing GB/T 3532—2011. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "19-5-9",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "减振器橡胶物理力学性能",
+ "standards": [
+  "GB/T 3532—2011"
+ ],
+ "source": {
+  "volume": 4,
+  "pages": [
+   967
+  ],
+  "part": "第19篇  机械振动的控制及利用",
+  "chapter": "第5章  振动的控制",
+  "section": "3.2 材料的损耗因子与阻尼层结构"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 967, "tables": [
+   {"header_rows": 7, "rows": [
+     [["序号"], ["项目名称"], ["单位"], ["指标"]],
+     [["1"], ["扯断强度"], ["MPa"], ["≥15"]],
+     [["2"], ["扯断伸长率"], ["%"], ["≥300"]],
+     [["3"], ["扯断永久变形"], [], ["≤20"]],
+     [["4"], ["老化变化率(70°C×144h)"], [], ["≥-25"]],
+     [["5"], ["与金属粘结强度"], ["MPa"], ["≥4.2"]],
+     [["6"], ["耐臭氧(40°C,50×10-696h)"], [], ["表面无龟裂"]]],
+    "normalized": {"columns": ["序号 / 1 / 2 / 3 / 4 / 5 / 6", "项目名称 / 扯断强度 / 扯断伸长率 / 扯断永久变形 / 老化变化率(70°C×144h) / 与金属粘结强度 / 耐臭氧(40°C,50×10-696h)", "单位 / MPa / % / 扯断永久变形 / 老化变化率(70°C×144h)", "指标 / ≥15 / ≥300 / ≤20 / ≥-25 / ≥4.2 / 表面无龟裂"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

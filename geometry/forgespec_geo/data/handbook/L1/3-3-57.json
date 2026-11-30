@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-3-57「石墨耐磨材料应用」的原样数据（第3篇  常用机械工程材料 / 第3章  非金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-3-57 \"石墨耐磨材料应用\" as printed (第3篇  常用机械工程材料 / 第3章  非金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1558 页表 3-3-57，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1558, table 3-3-57, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-3-57",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "石墨耐磨材料应用",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1558
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第3章  非金属材料",
+  "section": "石墨制品"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1558, "tables": [
+   {"header_rows": 5, "rows": [
+     [["材料名称"], ["用 途 举 例"]],
+     [["浸渍石墨", "(树脂、青铜、巴氏合金)"], ["油泵、水泵、汽轮机、搅拌机以及各种酸碱化工泵的密封环(静环)、防爆片、管道、管", "件等"]],
+     [["碳石墨-浸渍石墨(树脂、金属)"], ["造纸、木材加工、纺织、食品等机械上,用于忌油脂场所的轴承"]],
+     [["电化石墨-浸渍石墨(金属)"], ["化工用气体压缩机的活塞环等"]],
+     [["浸渍石墨(金属)"], ["计量泵、真空泵、分配泵的刮片"]]],
+    "normalized": {"columns": ["材料名称 / 浸渍石墨 (树脂、青铜、巴氏合金) / 碳石墨-浸渍石墨(树脂、金属) / 电化石墨-浸渍石墨(金属) / 浸渍石墨(金属)", "用 途 举 例 / 油泵、水泵、汽轮机、搅拌机以及各种酸碱化工泵的密封环(静环)、防爆片、管道、管 件等 / 造纸、木材加工、纺织、食品等机械上,用于忌油脂场所的轴承 / 化工用气体压缩机的活塞环等 / 计量泵、真空泵、分配泵的刮片"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

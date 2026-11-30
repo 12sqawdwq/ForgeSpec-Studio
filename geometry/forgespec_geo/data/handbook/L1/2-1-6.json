@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-1-6「CAD字距行距最小距离」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-1-6 \"CAD字距行距最小距离\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 863 页表 2-1-6，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 863, table 2-1-6, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-1-6",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "CAD字距行距最小距离",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   863
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第1章  机械制图",
+  "section": "GB/T14665—2012)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 863, "tables": [
+   {"header_rows": 2, "rows": [
+     [["字体"], ["最小距离"], [], [], [], []],
+     [["汉字"], ["字距"], ["1.5"], ["字母与", "数字"], ["字距"], ["0.5"]],
+     [[], [], [], [], ["间距"], ["1.5"]],
+     [[], ["行距"], ["2"], [], [], []],
+     [[], [], [], [], ["行距"], ["1"]],
+     [[], ["间隔线或基准线与汉字的间距"], ["1"], [], [], []],
+     [[], [], [], [], ["间隔线或基准线与字母、数字的间距"], ["1"]]],
+    "normalized": {"columns": ["字体 / 汉字", "最小距离 / 字距", "最小距离 / 1.5", "最小距离 / 字母与 数字", "最小距离 / 字距", "最小距离 / 0.5"],
+     "rows": [
+      [null, null, null, null, "间距", "1.5"],
+      [null, "行距", "2", null, null, null],
+      [null, null, null, null, "行距", "1"],
+      [null, "间隔线或基准线与汉字的间距", "1", null, null, null],
+      [null, null, null, null, "间隔线或基准线与字母、数字的间距", "1"]],
+     "unaligned": [
+      ]}}]}]
+}

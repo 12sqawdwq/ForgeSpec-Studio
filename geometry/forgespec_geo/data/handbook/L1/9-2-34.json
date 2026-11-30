@@ -1,0 +1,48 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-34「平顶链链轮齿沟尺寸」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-34 \"平顶链链轮齿沟尺寸\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1546 页表 9-2-34，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1546, table 9-2-34, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-34",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "平顶链链轮齿沟尺寸",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1546
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": "3.2 输送用平顶链和链轮(摘自GB/T4140—2003)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1546, "tables": [
+   {"header_rows": 4, "rows": [
+     [["名 称"], [], ["代 号"], ["数 值"], ["备 注"]],
+     [["齿沟圆弧半径"], [], ["r", "i"], ["6.63"], []],
+     [["齿沟中心分离量"], [], ["S"], ["2.00"], []],
+     [["齿 宽"], ["单铰链式"], ["b", "f"], ["42.5"], []],
+     [[], ["双铰链式"], [], ["81.3"], []],
+     [["导向环间宽"], ["单铰链式"], ["b", "d"], ["b ≥b 或b", "d 3 5"], []],
+     [[], ["双铰链式"], [], ["b ≥b 或b", "d 11 13"], []],
+     [["导向环外径"], [], ["d", "d"], ["d ≤d", "d a"], []]],
+    "normalized": {"columns": ["名 称 / 齿沟圆弧半径 / 齿沟中心分离量 / 齿 宽", "名 称 / 齿沟圆弧半径 / 齿沟中心分离量 / 单铰链式", "代 号 / r i / S / b f", "数 值 / 6.63 / 2.00 / 42.5", "备 注 / 6.63 / 2.00"],
+     "rows": [
+      [null, "双铰链式", null, "81.3", null],
+      ["导向环间宽", "单铰链式", "b", "b ≥b 或b", null],
+      ["导向环间宽", "单铰链式", "d", "d 3 5", null],
+      [null, "双铰链式", null, "b ≥b 或b", null],
+      [null, "双铰链式", null, "d 11 13", null],
+      ["导向环外径", null, "d", "d ≤d", null],
+      ["导向环外径", null, "d", "d a", null]],
+     "unaligned": [
+      ]}}]}]
+}

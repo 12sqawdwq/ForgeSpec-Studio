@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-1-7「液压缸气缸活塞行程系列」的原样数据（第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-1-7 \"液压缸气缸活塞行程系列\" as printed (第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 30 页表 21-1-7，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 30, table 21-1-7, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-1-7",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "液压缸气缸活塞行程系列",
+ "standards": [],
+ "source": {
+  "volume": 5,
+  "pages": [
+   30
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第1章  基础标准及液压流体力学常用公式",
+  "section": "1.4 液压缸、气缸活塞行程系列(摘自GB/T2349—1980)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 30, "tables": [
+   {"header_rows": 0, "rows": [
+     [["240"], ["260"], ["300"], ["340"], ["380"], ["420"], ["480"], ["530"], ["600"], ["650"]],
+     [["750"], ["850"], ["950"], ["1050"], ["1200"], ["1300"], ["1500"], ["1700"], ["1900"], ["2100"]],
+     [["2400"], ["2600"], ["3000"], ["3400"], ["3800"], [], [], [], [], []]],
+    "normalized": {"columns": ["", "", "", "", "", "", "", "", "", ""],
+     "rows": [
+      ["240", "260", "300", "340", "380", "420", "480", "530", "600", "650"],
+      ["750", "850", "950", "1050", "1200", "1300", "1500", "1700", "1900", "2100"],
+      ["2400", "2600", "3000", "3400", "3800", null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-6-23「主要零件材料及热处理」的原样数据（第15篇  齿轮传动 / 第6章  渐开线少齿差行星齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-6-23 \"主要零件材料及热处理\" as printed (第15篇  齿轮传动 / 第6章  渐开线少齿差行星齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1519 页表 15-6-23，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1519, table 15-6-23, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-6-23",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "主要零件材料及热处理",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1519
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第6章  渐开线少齿差行星齿轮传动",
+  "section": "7.2 主要零件的常用材料及热处理方法"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1519, "tables": [
+   {"header_rows": 8, "rows": [
+     [["零件名称"], ["材 料"], ["热处理"], ["硬 度"], ["说 明"]],
+     [["齿轮"], ["45、40Cr、40MnB、35CrMoV"], ["调质"], ["<270HB"], ["通用型系列产品", "可用 45 或 40Cr 做", "内、外齿轮。 内齿轮", "也可用QT600-3"]],
+     [[], ["45、40Cr、35CrMn、38CrMoAl"], ["齿面淬火", "氮化"], ["50~55HRC或45~50HRC", "≤900HV"], []],
+     [[], ["20Cr、20CrMnTi"], ["渗碳淬火"], ["58~62HRC"], []],
+     [["柱销", "销套", "浮动盘"], ["GCr15"], ["淬火"], ["销套、浮动盘58~62HRC"], ["20CrMnMoVBA 主", "要用于有冲击载荷", "的柱销或浮动盘"]],
+     [[], ["20CrMnMoVBA"], ["渗碳淬火"], ["柱销、浮动盘60~64HRC"], []],
+     [["轴"], ["45、40Cr、40MnB"], ["调质"], ["≤300HB"], []],
+     [["机座、端盖、壳体"], ["HT200"], [], [], ["铸后退火"]]],
+    "normalized": {"columns": ["零件名称 / 齿轮 / 柱销 销套 浮动盘 / 轴 / 机座、端盖、壳体", "材 料 / 45、40Cr、40MnB、35CrMoV / 45、40Cr、35CrMn、38CrMoAl / 20Cr、20CrMnTi / GCr15 / 20CrMnMoVBA / 45、40Cr、40MnB / HT200", "热处理 / 调质 / 齿面淬火 氮化 / 渗碳淬火 / 淬火", "硬 度 / <270HB / 50~55HRC或45~50HRC ≤900HV / 58~62HRC / 销套、浮动盘58~62HRC / 柱销、浮动盘60~64HRC / ≤300HB", "说 明 / 通用型系列产品 可用 45 或 40Cr 做 内、外齿轮。 内齿轮 也可用QT600-3 / 50~55HRC或45~50HRC ≤900HV / 58~62HRC / 20CrMnMoVBA 主 要用于有冲击载荷 的柱销或浮动盘 / 柱销、浮动盘60~64HRC / ≤300HB / 铸后退火"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

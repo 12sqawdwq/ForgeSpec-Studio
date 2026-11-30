@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-1-4「字体示例」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-1-4 \"字体示例\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 861–862 页表 2-1-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 861–862, table 2-1-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-1-4",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "字体示例",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   861,
+   862
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第1章  机械制图",
+  "section": "GB/T14665—2012)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 861, "text": ["字体示例", "汉字", "数字", "(斜体)", "拉", "丁", "字", "大", "母", "(斜", "写", "体", ")", "拉", "丁", "字", "小", "母", "(斜", "写", "体", ")", "希", "腊", "字", "大", "母", "(斜", "写", "体", ")"]},
+  {"page": 862, "text": ["希", "腊", "字", "小", "母", "(斜", "写", "体", ")", "罗马数字", "(斜体)", "应用", "示例", "注:本表示例中字母和数字均为A型字。", "(3)CAD制图中字体的要求", "1)汉字一般用正体输出;字母除表示变量外,一般以正体输出;数字一般以正体输出。", "2)小数点进行输出时,应占一个字位,并位于中间靠下处。", "3)标点符号除省略号和破折号为两个字位外,其余均为一个符号一个字位。", "4)字体高度h与图纸幅面之间的选用关系,见表2-1-5。", "5)字体的最小字(词)距、行距以及间隔或基准线与字体之间最小距离,见表2-1-6。", "mm"]}]
+}

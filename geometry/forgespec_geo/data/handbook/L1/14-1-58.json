@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-58「带轮齿形尺寸及偏差计算」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-58 \"带轮齿形尺寸及偏差计算\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 850 页表 14-1-58，手册注明依据 JB/T 7512.2—1994。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 850, table 14-1-58, citing JB/T 7512.2—1994. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-58",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "带轮齿形尺寸及偏差计算",
+ "standards": [
+  "JB/T 7512.2—1994"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   850
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "5.3 带轮"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 850, "text": ["mm", "的齿形尺寸及偏差", "计 算 公 式", "切削带轮齿形的刀具类型", "计算项目", "说明", "标准8号渐", "标准齿轮", "切出直线齿廓", "开线盘形", "滚刀", "的特制刀具", "齿轮铣刀", "滚刀基准", "齿条的压", "2φ=2β =40°", "2φ", "2φ≈40°", "齿槽角", "力角", "α=20°", "pb=πm", "pb", "节距", "d=mz", "d", "节圆直径", "模", "1", "1.5", "2", "2.5", "3", "4", "5", "710", "m", "模数", "0.3", "0.4", "0.5", "0.55", "0.60.8", "1", "cm", "齿侧间隙", "数", "0.410.550.690.750.821.1", "1.37", "名义径向间隙e0", "e≈e0+0.4m", "e=e0", "e", "径向间隙", "制", "δ 见表", "d0=d-2δ", "d0", "外圆直径", "14-1-51", "p0=(πd0)/z=π(m-2δ/z)", "p0", "外圆齿距", "b0=s+cm", "b0", "s、ht见", "外圆齿槽宽"]}]
+}

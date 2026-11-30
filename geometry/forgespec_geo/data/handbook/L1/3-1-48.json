@@ -1,0 +1,76 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-48「热镀锌钢板及钢带化学成分」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-48 \"热镀锌钢板及钢带化学成分\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1235 页表 3-1-48，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1235, table 3-1-48, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-48",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "热镀锌钢板及钢带化学成分",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1235
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "3.1 钢板"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1235, "tables": [
+   {"header_rows": 2, "rows": [
+     [["牌号"], ["化学成分(质量分数)/%≤"], [], [], [], [], [], [], [], [], ["牌号"], [], [], ["化学成分(质量分数)/%≤"], [], [], [], [], [], [], []],
+     [[], ["C"], ["Si"], [], ["Mn"], ["P"], [], ["S"], ["Ti"], [], [], [], [], ["C"], [], ["Si"], [], ["Mn"], ["P"], [], ["S"]],
+     [["DX51D+Z,DX51D+ZF"], ["0.12"], ["0.50"], [], ["0.60"], ["0.10"], [], ["0.045"], ["0.30"], [], ["S220GD+Z,S220GD+ZF"], [], [], ["0.20"], [], ["0.60"], [], ["1.70"], ["0.10"], [], ["0.045"]],
+     [["DX52D+Z,DX52D+ZF"], [], [], [], [], [], [], [], [], [], ["S250GD+Z,S250GD+ZF"], [], [], [], [], [], [], [], [], [], []],
+     [["DX53D+Z,DX53D+ZF"], [], [], [], [], [], [], [], [], [], ["S280GD+Z,S280GD+ZF"], [], [], [], [], [], [], [], [], [], []],
+     [["DX54D+Z,DX54D+ZF"], [], [], [], [], [], [], [], [], [], ["S320GD+Z,S320GD+ZF"], [], [], [], [], [], [], [], [], [], []],
+     [["DX56D+Z,DX56D+ZF"], [], [], [], [], [], [], [], [], [], ["S350GD+Z,S350GD+ZF"], [], [], [], [], [], [], [], [], [], []],
+     [["DX57D+Z,DX57D+ZF"], [], [], [], [], [], [], [], [], [], ["S550GD+Z,S550GD+ZF"], [], [], [], [], [], [], [], [], [], []],
+     [["牌号"], [], [], ["化学成分(质量分数)/%≤"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], ["C"], [], [], ["Si"], [], [], ["Mn"], [], ["P"], ["S"], [], ["Al", "t"], [], ["T"], [], [], ["Nb"], []],
+     [["HX180YD+Z,HX180YD+ZF"], [], [], ["0.01"], [], [], ["0.10"], [], [], ["0.70"], [], ["0.06"], ["0.025"], [], ["0.02"], [], ["0.12"], [], [], ["—"], []],
+     [["HX220YD+Z,HX220YD+ZF"], [], [], ["0.01"], [], [], ["0.10"], [], [], ["0.90"], [], ["0.08"], ["0.025"], [], ["0.02"], [], ["0.12"], [], [], ["—"], []],
+     [["HX260YD+Z,HX260YD+ZF"], [], [], ["0.01"], [], [], ["0.10"], [], [], ["1.60"], [], ["0.10"], ["0.025"], [], ["0.02"], [], ["0.12"], [], [], ["—"], []],
+     [["HX180BD+Z,HX180BD+ZF"], [], [], ["0.04"], [], [], ["0.50"], [], [], ["0.70"], [], ["0.06"], ["0.025"], [], ["0.02"], [], ["—"], [], [], ["—"], []],
+     [["HX220BD+Z,HX220BD+ZF"], [], [], ["0.06"], [], [], ["0.50"], [], [], ["0.70"], [], ["0.08"], ["0.025"], [], ["0.02"], [], ["—"], [], [], ["—"], []],
+     [["HX260BD+Z,HX260BD+ZF"], [], [], ["0.11"], [], [], ["0.50"], [], [], ["0.70"], [], ["0.10"], ["0.025"], [], ["0.02"], [], ["—"], [], [], ["—"], []],
+     [["HX300BD+Z,HX300BD+ZF"], [], [], ["0.11"], [], [], ["0.50"], [], [], ["0.70"], [], ["0.12"], ["0.025"], [], ["0.02"], [], ["—"], [], [], ["—"], []],
+     [["HX260LAD+Z,HX260LAD+ZF"], [], [], ["0.11"], [], [], ["0.50"], [], [], ["0.60"], [], ["0.025"], ["0.025"], [], ["0.015"], [], ["0.15"], [], [], ["0.09"], []],
+     [["HX300LAD+Z,HX300LAD+ZF"], [], [], ["0.11"], [], [], ["0.50"], [], [], ["1.00"], [], ["0.025"], ["0.025"], [], ["0.015"], [], ["0.15"], [], [], ["0.09"], []],
+     [["HX340LAD+Z,HX340LAD+ZF"], [], [], ["0.11"], [], [], ["0.50"], [], [], ["1.00"], [], ["0.025"], ["0.025"], [], ["0.015"], [], ["0.15"], [], [], ["0.09"], []],
+     [["HX380LAD+Z,HX380LAD+ZF"], [], [], ["0.11"], [], [], ["0.50"], [], [], ["1.40"], [], ["0.025"], ["0.025"], [], ["0.015"], [], ["0.15"], [], [], ["0.09"], []],
+     [["HX420LAD+Z,HX420LAD+ZF"], [], [], ["0.11"], [], [], ["0.50"], [], [], ["1.40"], [], ["0.025"], ["0.025"], [], ["0.015"], [], ["0.15"], [], [], ["0.09"], []]],
+    "normalized": {"columns": ["牌号", "化学成分(质量分数)/%≤ / C", "化学成分(质量分数)/%≤ / Si", "化学成分(质量分数)/%≤", "化学成分(质量分数)/%≤ / Mn", "化学成分(质量分数)/%≤ / P", "化学成分(质量分数)/%≤", "化学成分(质量分数)/%≤ / S", "化学成分(质量分数)/%≤ / Ti", "化学成分(质量分数)/%≤", "牌号", "牌号", "牌号", "化学成分(质量分数)/%≤ / C", "化学成分(质量分数)/%≤", "化学成分(质量分数)/%≤ / Si", "化学成分(质量分数)/%≤", "化学成分(质量分数)/%≤ / Mn", "化学成分(质量分数)/%≤ / P", "化学成分(质量分数)/%≤", "化学成分(质量分数)/%≤ / S"],
+     "rows": [
+      ["DX51D+Z,DX51D+ZF", "0.12", "0.50", null, "0.60", "0.10", null, "0.045", "0.30", null, "S220GD+Z,S220GD+ZF", null, null, "0.20", null, "0.60", null, "1.70", "0.10", null, "0.045"],
+      ["DX52D+Z,DX52D+ZF", null, null, null, null, null, null, null, null, null, "S250GD+Z,S250GD+ZF", null, null, null, null, null, null, null, null, null, null],
+      ["DX53D+Z,DX53D+ZF", null, null, null, null, null, null, null, null, null, "S280GD+Z,S280GD+ZF", null, null, null, null, null, null, null, null, null, null],
+      ["DX54D+Z,DX54D+ZF", null, null, null, null, null, null, null, null, null, "S320GD+Z,S320GD+ZF", null, null, null, null, null, null, null, null, null, null],
+      ["DX56D+Z,DX56D+ZF", null, null, null, null, null, null, null, null, null, "S350GD+Z,S350GD+ZF", null, null, null, null, null, null, null, null, null, null],
+      ["DX57D+Z,DX57D+ZF", null, null, null, null, null, null, null, null, null, "S550GD+Z,S550GD+ZF", null, null, null, null, null, null, null, null, null, null],
+      ["牌号", null, null, "化学成分(质量分数)/%≤", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, "C", null, null, "Si", null, null, "Mn", null, "P", "S", null, "Al", null, "T", null, null, "Nb", null],
+      [null, null, null, "C", null, null, "Si", null, null, "Mn", null, "P", "S", null, "t", null, "T", null, null, "Nb", null],
+      ["HX180YD+Z,HX180YD+ZF", null, null, "0.01", null, null, "0.10", null, null, "0.70", null, "0.06", "0.025", null, "0.02", null, "0.12", null, null, "—", null],
+      ["HX220YD+Z,HX220YD+ZF", null, null, "0.01", null, null, "0.10", null, null, "0.90", null, "0.08", "0.025", null, "0.02", null, "0.12", null, null, "—", null],
+      ["HX260YD+Z,HX260YD+ZF", null, null, "0.01", null, null, "0.10", null, null, "1.60", null, "0.10", "0.025", null, "0.02", null, "0.12", null, null, "—", null],
+      ["HX180BD+Z,HX180BD+ZF", null, null, "0.04", null, null, "0.50", null, null, "0.70", null, "0.06", "0.025", null, "0.02", null, "—", null, null, "—", null],
+      ["HX220BD+Z,HX220BD+ZF", null, null, "0.06", null, null, "0.50", null, null, "0.70", null, "0.08", "0.025", null, "0.02", null, "—", null, null, "—", null],
+      ["HX260BD+Z,HX260BD+ZF", null, null, "0.11", null, null, "0.50", null, null, "0.70", null, "0.10", "0.025", null, "0.02", null, "—", null, null, "—", null],
+      ["HX300BD+Z,HX300BD+ZF", null, null, "0.11", null, null, "0.50", null, null, "0.70", null, "0.12", "0.025", null, "0.02", null, "—", null, null, "—", null],
+      ["HX260LAD+Z,HX260LAD+ZF", null, null, "0.11", null, null, "0.50", null, null, "0.60", null, "0.025", "0.025", null, "0.015", null, "0.15", null, null, "0.09", null],
+      ["HX300LAD+Z,HX300LAD+ZF", null, null, "0.11", null, null, "0.50", null, null, "1.00", null, "0.025", "0.025", null, "0.015", null, "0.15", null, null, "0.09", null],
+      ["HX340LAD+Z,HX340LAD+ZF", null, null, "0.11", null, null, "0.50", null, null, "1.00", null, "0.025", "0.025", null, "0.015", null, "0.15", null, null, "0.09", null],
+      ["HX380LAD+Z,HX380LAD+ZF", null, null, "0.11", null, null, "0.50", null, null, "1.40", null, "0.025", "0.025", null, "0.015", null, "0.15", null, null, "0.09", null],
+      ["HX420LAD+Z,HX420LAD+ZF", null, null, "0.11", null, null, "0.50", null, null, "1.40", null, "0.025", "0.025", null, "0.015", null, "0.15", null, null, "0.09", null]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-92「SSPQ双线分配器参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-92 \"SSPQ双线分配器参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 121 页表 11-1-92，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 121, table 11-1-92, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-92",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "SSPQ双线分配器参数",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   121
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 121, "tables": [
+   {"header_rows": 4, "rows": [
+     [["型号"], ["公称", "压力", "/MPa"], ["启动", "压力", "/MPa"], ["控制活塞", "工作油量", "/mL"], ["出油口每", "循环额定", "给油量", "/mL"], ["给油", "口数"], ["说明"], ["(1)工作环境温度-20~80°C", "(2)适用于锥入度(25°C,150g)不小于220/10mm", "的润滑脂或黏度值不小于68mm2/s的润滑油"]],
+     [["×SSPQ×-P0.5"], ["40(P)"], ["≤1"], ["0.3"], ["0.5"], ["1~8"], ["配带", "装置"], ["给油螺钉,运动指示调节装置"]],
+     [["×SSPQ×-P1.5"], [], [], [], ["1.5"], [], [], ["给油螺钉,运动指示调节装置,行程开关调节装置"]],
+     [["×SSPQ×-P3.0"], [], [], [], ["3.0"], ["1~4"], [], ["运动指示调节装置"]]],
+    "normalized": {"columns": ["型号 / ×SSPQ×-P0.5 / ×SSPQ×-P1.5 / ×SSPQ×-P3.0", "公称 压力 /MPa / 40(P) / ×SSPQ×-P1.5", "启动 压力 /MPa / ≤1 / ×SSPQ×-P1.5", "控制活塞 工作油量 /mL / 0.3 / ×SSPQ×-P1.5", "出油口每 循环额定 给油量 /mL / 0.5 / 1.5 / 3.0", "给油 口数 / 1~8 / 1.5 / 1~4", "说明 / 配带 装置 / 1.5", "(1)工作环境温度-20~80°C (2)适用于锥入度(25°C,150g)不小于220/10mm 的润滑脂或黏度值不小于68mm2/s的润滑油 / 给油螺钉,运动指示调节装置 / 给油螺钉,运动指示调节装置,行程开关调节装置 / 运动指示调节装置"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

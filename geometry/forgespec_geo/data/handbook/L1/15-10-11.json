@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-10-11「圆弧齿轮齿形参数系数值」的原样数据（第15篇  齿轮传动 / 第10章  塑料齿轮）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-10-11 \"圆弧齿轮齿形参数系数值\" as printed (第15篇  齿轮传动 / 第10章  塑料齿轮). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1572 页表 15-10-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1572, table 15-10-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-10-11",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "圆弧齿轮齿形参数系数值",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1572
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第10章  塑料齿轮",
+  "section": "2.1 塑料齿轮的齿形制"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1572, "text": ["计时仪器用圆弧齿轮齿形参数的系数值", "ρ∗", "Δr∗", "ρ∗", "Δr∗", "s∗", "s∗", "h∗", "小齿轮齿数z1", "齿形类型", "a1", "c1", "a2", "c2", "t1", "t2", "f2", "6", "0.01", "0.19", "7", "0.02", "1.60", "0.16", "1.05", "8", "0.05", "0.11", "1.00", "1.57", "1.30", "第一类型", "9", "0.13", "0.28", "10~11", "0.15", "2.00", "0.23", "1.25", "≥12", "0.19", "0.15", "6~20", "0.90", "0", "1.20", "0.40", "1.30", "1.30", "1.30", "第二类型", "计时仪器用圆弧齿轮标准GB/T9821—1988附录A.1给出模数m=1mm,z1=6~20第一类型齿形的龆", "轮主要尺寸;附录A.2给出模数m=1mm第二类型齿形的龆轮主要尺寸。附录B.1给出了模数m=1mm第", "一类型齿形的部分轮片齿顶圆直径计算值;附录B.2给出模数m=1mm第二类型齿形的部分轮片齿顶圆直", "径计算值。", "(2)计时仪器用圆弧齿轮传动的主要特点", "1)在传动中传动比保持恒定,但瞬时传动比不为常数;"]}]
+}

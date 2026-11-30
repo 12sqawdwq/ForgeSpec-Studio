@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-108「全螺纹螺柱规格及材料牌号」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-108 \"全螺纹螺柱规格及材料牌号\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1687 页表 10-2-108，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1687, table 10-2-108, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-108",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "全螺纹螺柱规格及材料牌号",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1687
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "9.1 紧固件的型式与尺寸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1687, "tables": [
+   {"header_rows": 2, "rows": [
+     [["型式"], ["螺纹规格"], ["长度规格"], ["材料牌号"]],
+     [["全螺纹螺", "柱(专用紧固", "件,图3)"], ["M12、M14、M16、M20、M24、", "M27、M30、M33、M36×3、M39×3、", "M42×3、M45×3、M48×3、M52×3、", "M56×3、M64×3、M72×3、M76×3、", "M80×3、M90×3"], ["l≤80mm 时,按 5mm 递增;", "80mm<l≤200mm 时,按 10mm", "递增;l>200mm 时,按 20mm", "递增"], ["40Cr、30CrMoA、35CrMoA、", "42CrMoA、25Cr2MoVA、", "06Cr19Ni10、06Cr17Ni12Mo2"]]],
+    "normalized": {"columns": ["型式 / 全螺纹螺 柱(专用紧固 件,图3)", "螺纹规格 / M12、M14、M16、M20、M24、 M27、M30、M33、M36×3、M39×3、 M42×3、M45×3、M48×3、M52×3、 M56×3、M64×3、M72×3、M76×3、 M80×3、M90×3", "长度规格 / l≤80mm 时,按 5mm 递增; 80mm<l≤200mm 时,按 10mm 递增;l>200mm 时,按 20mm 递增", "材料牌号 / 40Cr、30CrMoA、35CrMoA、 42CrMoA、25Cr2MoVA、 06Cr19Ni10、06Cr17Ni12Mo2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,87 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-1-62「带轮挡圈尺寸」的原样数据（第14篇  带、 链传动 / 第1章  带传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-1-62 \"带轮挡圈尺寸\" as printed (第14篇  带、 链传动 / 第1章  带传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 858 页表 14-1-62，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 858, table 14-1-62, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-1-62",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "带轮挡圈尺寸",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   858
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第1章  带传动",
+  "section": "5.3 带轮"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 858, "tables": [
+   {"header_rows": 1, "rows": [
+     [[], ["周节制", "(摘自", "GB/T", "11361—", "2008)"], ["槽型"], [], [], ["MXL"], ["XXL"], [], [], ["XL"], [], ["L"], [], ["H"], [], ["XH"], [], [], ["XXH"]],
+     [[], [], ["挡圈最小高度K"], [], [], ["0.5"], ["0.8"], [], [], ["1.0"], [], ["1.5"], [], ["2.0"], [], ["4.8"], [], [], ["6.1"]],
+     [[], [], ["挡圈厚度t"], [], [], ["0.5~1.0"], ["0.5~1.5"], [], [], ["1.0~1.5"], [], ["1.0~2.0"], [], ["1.5~2.5"], [], ["4.0~5.0"], [], [], ["5.0~6.5"]],
+     [[], [], ["带轮外径d", "0"], [], [], ["见表14-1-59"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["挡圈弯曲处直径d", "w"], [], [], ["d =d +(0.38±0.25)", "w 0"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["挡圈外径d", "f"], [], [], ["d =d +2K", "f w"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["模数制"], ["模数"], ["1"], ["1.5"], ["2"], ["2.5"], [], [], ["3"], [], ["4"], [], ["5"], [], ["7"], [], [], ["10"]],
+     [[], [], ["K", "min"], ["0.5"], ["1"], ["1.5"], [], [], [], [], [], ["2"], [], ["3"], [], ["5"], [], [], ["6"]],
+     [[], [], ["t"], ["0.5~1"], ["1.0~1.5"], [], ["1.0~2.0"], [], [], [], [], ["1.5~2.5"], [], ["2.5~4"], [], ["4~5"], [], [], ["5~6.5"]],
+     [[], ["特殊节", "距制"], ["槽型"], [], [], ["T2.5"], [], [], ["T5"], [], [], [], ["T10"], [], [], [], ["T20"], [], []],
+     [[], [], ["挡圈最小高度K"], [], [], ["0.8"], [], [], ["1.2"], [], [], [], ["2.2"], [], [], [], ["3.2"], [], []],
+     [[], [], ["挡圈弯曲处直径d", "w"], [], [], ["d =d +(0.38±0.25)", "w 0"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["挡圈外径d", "f"], [], [], ["d =d +2K", "f w"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["圆弧齿", "(摘自", "JB/T", "7512.2—", "1994)"], ["槽型"], [], [], ["3M"], [], ["5M"], [], [], ["8M"], [], [], [], ["14M"], [], [], ["20M"], []],
+     [[], [], ["挡圈最小高度K"], [], [], ["2.0~2.5"], [], ["2.5~3.5"], [], [], ["4.0~5.5"], [], [], [], ["7.0~7.5"], [], [], ["8.0~8.5"], []],
+     [[], [], ["R=(d -d )/2", "w 0"], [], [], ["1"], [], ["1.5"], [], [], ["2"], [], [], [], ["2.5"], [], [], ["3"], []],
+     [[], [], ["挡圈厚度t"], [], [], ["1.5~2.0"], [], [], [], [], ["1.5~2.5"], [], [], [], ["2.5~3.0"], [], [], ["3.0~3.5"], []],
+     [[], [], ["带轮外径d", "0"], [], [], ["见表14-1-60"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["挡圈弯曲处直径d", "w"], [], [], ["d =d +2R", "w 0"], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], ["挡圈外径d", "f"], [], [], ["d =d +2K", "f w"], [], [], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["", "周节制 (摘自 GB/T 11361— 2008)", "槽型", "", "", "MXL", "XXL", "", "", "XL", "", "L", "", "H", "", "XH", "", "", "XXH"],
+     "rows": [
+      [null, null, "挡圈最小高度K", null, null, "0.5", "0.8", null, null, "1.0", null, "1.5", null, "2.0", null, "4.8", null, null, "6.1"],
+      [null, null, "挡圈厚度t", null, null, "0.5~1.0", "0.5~1.5", null, null, "1.0~1.5", null, "1.0~2.0", null, "1.5~2.5", null, "4.0~5.0", null, null, "5.0~6.5"],
+      [null, null, "带轮外径d", null, null, "见表14-1-59", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "0", null, null, "见表14-1-59", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "挡圈弯曲处直径d", null, null, "d =d +(0.38±0.25)", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "w", null, null, "w 0", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "挡圈外径d", null, null, "d =d +2K", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "f", null, null, "f w", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "模数制", "模数", "1", "1.5", "2", "2.5", null, null, "3", null, "4", null, "5", null, "7", null, null, "10"],
+      [null, null, "K", "0.5", "1", "1.5", null, null, null, null, null, "2", null, "3", null, "5", null, null, "6"],
+      [null, null, "min", "0.5", "1", "1.5", null, null, null, null, null, "2", null, "3", null, "5", null, null, "6"],
+      [null, null, "t", "0.5~1", "1.0~1.5", null, "1.0~2.0", null, null, null, null, "1.5~2.5", null, "2.5~4", null, "4~5", null, null, "5~6.5"],
+      [null, "特殊节", "槽型", null, null, "T2.5", null, null, "T5", null, null, null, "T10", null, null, null, "T20", null, null],
+      [null, "距制", "槽型", null, null, "T2.5", null, null, "T5", null, null, null, "T10", null, null, null, "T20", null, null],
+      [null, null, "挡圈最小高度K", null, null, "0.8", null, null, "1.2", null, null, null, "2.2", null, null, null, "3.2", null, null],
+      [null, null, "挡圈弯曲处直径d", null, null, "d =d +(0.38±0.25)", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "w", null, null, "w 0", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "挡圈外径d", null, null, "d =d +2K", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "f", null, null, "f w", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "圆弧齿", "槽型", null, null, "3M", null, "5M", null, null, "8M", null, null, null, "14M", null, null, "20M", null],
+      [null, "(摘自", "槽型", null, null, "3M", null, "5M", null, null, "8M", null, null, null, "14M", null, null, "20M", null],
+      [null, "JB/T", "槽型", null, null, "3M", null, "5M", null, null, "8M", null, null, null, "14M", null, null, "20M", null],
+      [null, "7512.2—", "槽型", null, null, "3M", null, "5M", null, null, "8M", null, null, null, "14M", null, null, "20M", null],
+      [null, "1994)", "槽型", null, null, "3M", null, "5M", null, null, "8M", null, null, null, "14M", null, null, "20M", null],
+      [null, null, "挡圈最小高度K", null, null, "2.0~2.5", null, "2.5~3.5", null, null, "4.0~5.5", null, null, null, "7.0~7.5", null, null, "8.0~8.5", null],
+      [null, null, "R=(d -d )/2", null, null, "1", null, "1.5", null, null, "2", null, null, null, "2.5", null, null, "3", null],
+      [null, null, "w 0", null, null, "1", null, "1.5", null, null, "2", null, null, null, "2.5", null, null, "3", null],
+      [null, null, "挡圈厚度t", null, null, "1.5~2.0", null, null, null, null, "1.5~2.5", null, null, null, "2.5~3.0", null, null, "3.0~3.5", null],
+      [null, null, "带轮外径d", null, null, "见表14-1-60", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "0", null, null, "见表14-1-60", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "挡圈弯曲处直径d", null, null, "d =d +2R", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "w", null, null, "w 0", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "挡圈外径d", null, null, "d =d +2K", null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, "f", null, null, "f w", null, null, null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      ]}}]}]
+}

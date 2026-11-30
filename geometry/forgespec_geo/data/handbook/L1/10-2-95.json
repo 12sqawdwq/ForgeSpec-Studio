@@ -1,0 +1,49 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-95「8.9.4 连接密封面」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-95 \"8.9.4 连接密封面\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1677 页表 10-2-95，手册注明依据 GB/T 9112。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1677, table 10-2-95, citing GB/T 9112. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-95",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "8.9.4 连接密封面",
+ "standards": [
+  "GB/T 9112"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1677
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "8.9 钢制管法兰的技术条件(摘自GB/T9124—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1677, "tables": [
+   {"header_rows": 2, "rows": [
+     [["密封面形式"], ["密封面代号"], ["Ra/μm"], [], ["Rz/μm"], []],
+     [[], [], ["min"], ["max"], ["min"], ["max"]],
+     [["全平面"], ["FF"], ["3.2"], ["6.3"], ["12.5"], ["50"]],
+     [["突面"], ["RF"], [], [], [], []],
+     [["凹凸面"], ["FM"], [], [], [], []],
+     [["榫槽面"], ["TG"], ["0.8"], ["3.2"], ["3.2"], ["12.5"]],
+     [["O形圈面"], ["OSG"], [], [], [], []],
+     [["环连接面"], ["RJ"], ["0.4"], ["1.6"], ["—"], ["—"]]],
+    "normalized": {"columns": ["密封面形式", "密封面代号", "Ra/μm / min", "Ra/μm / max", "Rz/μm / min", "Rz/μm / max"],
+     "rows": [
+      ["全平面", "FF", "3.2", "6.3", "12.5", "50"],
+      ["突面", "RF", null, null, null, null],
+      ["凹凸面", "FM", null, null, null, null],
+      ["榫槽面", "TG", "0.8", "3.2", "3.2", "12.5"],
+      ["O形圈面", "OSG", null, null, null, null],
+      ["环连接面", "RJ", "0.4", "1.6", "—", "—"]],
+     "unaligned": [
+      ]}}]}]
+}

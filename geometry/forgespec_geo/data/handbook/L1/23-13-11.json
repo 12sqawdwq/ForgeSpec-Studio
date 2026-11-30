@@ -1,0 +1,48 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-13-11「气缸行程误差」的原样数据（第23篇  气压传动 / 第13章  气动相关技术标准及资料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-13-11 \"气缸行程误差\" as printed (第23篇  气压传动 / 第13章  气动相关技术标准及资料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1835 页表 23-13-11，手册注明依据 ISO 6432。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1835, table 23-13-11, citing ISO 6432. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-13-11",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "气缸行程误差",
+ "standards": [
+  "ISO 6432"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1835
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第13章  气动相关技术标准及资料",
+  "section": "气缸行程误差表"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1835, "tables": [
+   {"header_rows": 3, "rows": [
+     [[], ["活塞直径"], ["行程长度"], ["行程长度许用的偏差"]],
+     [["ISO6432"], ["8、10、12、16、20、25"], ["≤500"], ["+1.5"]],
+     [["ISO6431", "(旧标准)"], ["32、40、50"], ["≤500"], ["+2"]],
+     [[], [], [">500~1250"], ["+3.2"]],
+     [[], ["63、80、100"], ["≤500"], ["+2.5"]],
+     [[], [], [">500~1250"], ["+4"]],
+     [[], ["125、160、200、250、320"], ["≤500"], ["+4"]],
+     [[], [], [">500~1250"], ["+5"]]],
+    "normalized": {"columns": ["ISO6432 / ISO6431 (旧标准)", "活塞直径 / 8、10、12、16、20、25 / 32、40、50", "行程长度 / ≤500", "行程长度许用的偏差 / +1.5 / +2"],
+     "rows": [
+      [null, null, ">500~1250", "+3.2"],
+      [null, "63、80、100", "≤500", "+2.5"],
+      [null, null, ">500~1250", "+4"],
+      [null, "125、160、200、250、320", "≤500", "+4"],
+      [null, null, ">500~1250", "+5"]],
+     "unaligned": [
+      ]}}]}]
+}

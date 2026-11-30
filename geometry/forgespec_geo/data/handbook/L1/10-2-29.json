@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-29「固定法兰配合尺寸」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-29 \"固定法兰配合尺寸\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1631 页表 10-2-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1631, table 10-2-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-29",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "固定法兰配合尺寸",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1631
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "7.2 配合尺寸"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1631, "text": ["规定。", "(1)固定法兰", "D", "\u0014", "D", "\u0013", "A", "H", "φ", "n", "D", "C", "h", "EQS", "φ", "A", "X", "M", "D\u0015", "mm"]}]
+}

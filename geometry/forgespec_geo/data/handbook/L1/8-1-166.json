@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-166「8.2.3 磁力轴承的材料」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-166 \"8.2.3 磁力轴承的材料\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1033 页表 8-1-166，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1033, table 8-1-166, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-166",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "8.2.3 磁力轴承的材料",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1033
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": ") cos"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1033, "tables": [
+   {"header_rows": 3, "rows": [
+     [["材料类别"], ["永 磁 材 料"], ["软 磁 材 料"], ["超 导 材 料"]],
+     [["名 称"], ["铁氧体", "铝镍钴合金", "稀土钴", "钕铁硼合金"], ["高硅合金", "硅镍铁合金", "镍铁合金", "坡莫合金", "铁铝合金", "软磁铁氧体"], ["钡镧铜氧系列", "钇钡铜氧系列", "铋锶钙铜氧系列", "铊钡钙铜氧系列"]],
+     [["性能要求"], ["磁能积高", "抗去磁性好", "温度稳定性好", "磁性能稳定", "可加工性好"], ["磁导率高", "铁损耗低", "磁对形变不敏感", "力学稳定性好", "可加工性好"], ["临界温度高"]]],
+    "normalized": {"columns": ["材料类别 / 名 称 / 性能要求", "永 磁 材 料 / 铁氧体 铝镍钴合金 稀土钴 钕铁硼合金 / 磁能积高 抗去磁性好 温度稳定性好 磁性能稳定 可加工性好", "软 磁 材 料 / 高硅合金 硅镍铁合金 镍铁合金 坡莫合金 铁铝合金 软磁铁氧体 / 磁导率高 铁损耗低 磁对形变不敏感 力学稳定性好 可加工性好", "超 导 材 料 / 钡镧铜氧系列 钇钡铜氧系列 铋锶钙铜氧系列 铊钡钙铜氧系列 / 临界温度高"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

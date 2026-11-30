@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-2-24「齿形链链轮尺寸」的原样数据（第14篇  带、 链传动 / 第2章  链传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-2-24 \"齿形链链轮尺寸\" as printed (第14篇  带、 链传动 / 第2章  链传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 925 页表 14-2-24，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 925, table 14-2-24, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-2-24",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "齿形链链轮尺寸",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   925
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第2章  链传动",
+  "section": "] +0.625p"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 925, "text": ["图   例", "名 称", "计 算 公 式", "单位", "链轮节距p", "与配用链条相同", "mm", "由表14-2-20确定", "链轮齿数z", "p", "d=", "sin180°", "分度圆直径d", "z", "da=pcot180°", "-0.032", "齿顶圆直径da", "(", ")", "z", "dgmax=pcot180°", "导槽圆的最", "-1.20", "(", ")", "大直径dgmax", "z", "mm", "偶数齿", "MR=d-0.160pcsc35°-180°", ") +0.667p", "(", "z", "跨柱测量距MR", "奇数齿", "MR=cos90°", "d-0.160pcsc35°-180°", "] +0.667p", "[", "(", ")", "z", "z", "dR=0.667p", "跨柱直径dR", "注:表中公式数值见表14-2-26。", "mm", "节距p=1mm链轮的数表"]}]
+}

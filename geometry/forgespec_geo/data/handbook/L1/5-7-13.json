@@ -1,0 +1,52 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-7-13「环境噪声限值」的原样数据（第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-7-13 \"环境噪声限值\" as printed (第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 2008–2009 页表 5-7-13，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 2008–2009, table 5-7-13, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-7-13",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "环境噪声限值",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   2008,
+   2009
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第7章  避免或减少对人损害的结构设计准则",
+  "section": "2.1 噪声的限制值"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 2008, "tables": [
+   {"header_rows": 2, "rows": [
+     [["类别"], ["区 域"], ["昼间"], ["夜间"]],
+     [["0"], ["疗养区、高级别墅区、高级宾馆区等(位于城郊或乡村的上述区域)"], ["50(45)"], ["40(35)"]],
+     [["1"], ["住宅区、文教机关区等"], ["55"], ["45"]],
+     [["2"], ["住宅、商业和工业的混杂区"], ["60"], ["50"]]],
+    "normalized": {"columns": ["类别 / 0", "区 域 / 疗养区、高级别墅区、高级宾馆区等(位于城郊或乡村的上述区域)", "昼间 / 50(45)", "夜间 / 40(35)"],
+     "rows": [
+      ["1", "住宅区、文教机关区等", "55", "45"],
+      ["2", "住宅、商业和工业的混杂区", "60", "50"]],
+     "unaligned": [
+      ]}}]},
+  {"page": 2009, "tables": [
+   {"header_rows": 1, "rows": [
+     [["类别"], ["区 域"], ["昼间"], ["夜间"]],
+     [["3"], ["工业区"], ["65"], ["55"]],
+     [["4"], ["城市交通干线,内河航道和铁路主、次干线的两侧和穿越区(指非车船通过所临近", "处的背景噪声)"], ["70"], ["55"]]],
+    "normalized": {"columns": ["类别", "区 域", "昼间", "夜间"],
+     "rows": [
+      ["3", "工业区", "65", "55"],
+      ["4", "城市交通干线,内河航道和铁路主、次干线的两侧和穿越区(指非车船通过所临近", "70", "55"],
+      ["4", "处的背景噪声)", "70", "55"]],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-94「JPQ递进分配器基本参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-94 \"JPQ递进分配器基本参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 122 页表 11-1-94，手册注明依据 JB/T 8464—1996。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 122, table 11-1-94, citing JB/T 8464—1996. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-94",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "JPQ递进分配器基本参数",
+ "standards": [
+  "JB/T 8464—1996"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   122
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 122, "tables": [
+   {"header_rows": 5, "rows": [
+     [["型 号"], ["公称压力", "/MPa"], ["每循环每出油口", "额定给油量/mL"], ["启动压力", "/MPa"], ["组合片数"], ["给油口数"], ["JPQ1型、JPQ2型分配器在系统中串联使用", "JPQ3型、JPQ4型分配器在系统中并联使用,根据", "需要可以安装超压指示器", "JPQ4 型在组合时需有一片控制片,此片无给", "油口"]],
+     [["×JPQ1-K×"], ["16(K)"], ["0.07,0.1,0.2,0.3"], ["≤1"], ["3~12"], ["6~24"], []],
+     [["×JPQ2-K×"], [], ["0.5,1.2,2.0"], [], [], [], []],
+     [["×JPQ3-K×"], [], ["0.07,0.1,0.2,0.3"], [], [], [], []],
+     [["×JPQ4-K×"], [], ["0.5,1.2,2.0"], [], ["4~8"], ["6~14"], []]],
+    "normalized": {"columns": ["型 号 / ×JPQ1-K× / ×JPQ2-K× / ×JPQ3-K× / ×JPQ4-K×", "公称压力 /MPa / 16(K) / ×JPQ2-K× / ×JPQ3-K×", "每循环每出油口 额定给油量/mL / 0.07,0.1,0.2,0.3 / 0.5,1.2,2.0", "启动压力 /MPa / ≤1 / 0.5,1.2,2.0 / 0.07,0.1,0.2,0.3", "组合片数 / 3~12 / 0.5,1.2,2.0 / 0.07,0.1,0.2,0.3 / 4~8", "给油口数 / 6~24 / 0.5,1.2,2.0 / 0.07,0.1,0.2,0.3 / 6~14", "JPQ1型、JPQ2型分配器在系统中串联使用 JPQ3型、JPQ4型分配器在系统中并联使用,根据 需要可以安装超压指示器 JPQ4 型在组合时需有一片控制片,此片无给 油口 / 6~24 / 0.5,1.2,2.0 / 0.07,0.1,0.2,0.3"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

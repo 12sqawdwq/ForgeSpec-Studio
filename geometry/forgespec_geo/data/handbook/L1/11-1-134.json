@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-134「7.3.3 行车轨道润滑装置(摘自JB/ZQ4736—2006)」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-134 \"7.3.3 行车轨道润滑装置(摘自JB/ZQ4736—2006)\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 166 页表 11-1-134，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 166, table 11-1-134, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-134",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "7.3.3 行车轨道润滑装置(摘自JB/ZQ4736—2006)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   166
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "7.3 专用油气润滑装置"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 166, "text": ["行车轨道润滑装置基本参数", "装", "置", "简", "图", "及", "其", "喷", "嘴", "安", "装", "图", "泵最大工作压力", "空气压力", "油箱容积", "每行程供油量", "型号", "喷嘴数量", "电源电压", "参", "/MPa", "/MPa", "/L", "/mL", "数", "HCR-10", "5", "0.4", "10", "0.25", "4", "220VAC", "行车轨道润滑装置适用于对行车轨道进行润滑。润滑装置主要由油箱、气动泵、油气分配器、PLC电气控制装置和喷嘴", "应", "用", "等组成", "注:油箱容积10L,供油量0.25mL/行程的行车轨道润滑装置,标记为HCR-10 行车轨道润滑装置 JB/ZQ4736—2006。"]}]
+}

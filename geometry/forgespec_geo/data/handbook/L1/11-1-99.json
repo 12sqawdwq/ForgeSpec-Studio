@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-99「压差开关基本参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-99 \"压差开关基本参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 126 页表 11-1-99，手册注明依据 JB/T 8465—1996。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 126, table 11-1-99, citing JB/T 8465—1996. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-99",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "压差开关基本参数",
+ "standards": [
+  "JB/T 8465—1996"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   126
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 126, "text": ["(1)适用于锥入度(25°C,150g)不小于220/10mm的润", "滑脂或黏度大于等于68mm2/s的润滑油", "(2)工作环境温度-20~80°C", "(3)标记示例:公称压力40MPa,发信压差5MPa的压", "差开关,标记为", "YCK-P5 压差开关 JB/T8465—1996", "公称压力", "开关最大电压", "开关最大电流", "发信压差", "发信油量", "质量", "型  号", "/MPa", "/V", "/A", "/MPa", "/mL", "/kg", "YCK-P5", "40(P)", "约>500", "15", "5", "0.7", "3", "注:生产厂南通市博南润滑液压设备有限公司,南通市南方润滑液压设备有限公司,启东市南方润滑液压设备有限公司,", "四川川润液压润滑设备有限公司,启东中冶润滑设备有限公司,江苏江海润液设备有限公司。"]}]
+}

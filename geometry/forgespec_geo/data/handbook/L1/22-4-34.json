@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 22-4-34「4.2.2 PALL污染度等级代号」的原样数据（第22篇  液压控制 / 第4章  液压伺服系统的设计计算）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 22-4-34 \"4.2.2 PALL污染度等级代号\" as printed (第22篇  液压控制 / 第4章  液压伺服系统的设计计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 968 页表 22-4-34，手册注明依据 ISO 4406。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 968, table 22-4-34, citing ISO 4406. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "22-4-34",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "4.2.2 PALL污染度等级代号",
+ "standards": [
+  "ISO 4406"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   968
+  ],
+  "part": "第22篇  液压控制",
+  "chapter": "第4章  液压伺服系统的设计计算",
+  "section": "4.2 油液污染度等级标准"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 968, "text": ["代 号 的 图 示 法", "等级代号说明", "PALL污染度等级代号表示在每毫升液体", "中,大于2μm、5μm和15μm的颗粒数。颗粒", "的数目在图中左侧标出,找出其污染度等级", "代号。PALL污染度等级代号标准是从ISO", "污染度等级代号标准(ISO4406/SAEJ1165)", "中扩展而来的。它增加了对大于2μm颗粒", "数目的描述,这样对样液中的微粒污染物", "(1~5μm)的含量亦可有所了解", "等级代号每增加一档,污染度增加一倍", "4.2.3 NAS1638污染度等级标准", "NAS1638污染度等级由美国国家宇航学会在1964年提出。它扩充了SAE749D等级的范围,将污染度等级", "扩展到14个等级。NAS1638等级标准目前在美国和世界各国仍得到广泛应用。从表中可以看出相邻两等级颗粒", "浓度的递增比位。因此,当油液污染度超过表中12级,可用外推法确定更高的污染等级。英国流体动力研究协", "会(BHRA)按照NAS1638将最高污染度等级扩展到16级。"]}]
+}

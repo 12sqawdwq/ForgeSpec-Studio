@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-2-16「弹簧材料循环剪切强度」的原样数据（第12篇  弹簧 / 第2章  圆柱螺旋弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-2-16 \"弹簧材料循环剪切强度\" as printed (第12篇  弹簧 / 第2章  圆柱螺旋弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 525 页表 12-2-16，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 525, table 12-2-16, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-2-16",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "弹簧材料循环剪切强度",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   525
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第2章  圆柱螺旋弹簧",
+  "section": "3.4 螺旋弹簧的稳定性、强度和共振的验算"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 525, "tables": [
+   {"header_rows": 0, "rows": [
+     [["循环载荷作用次数N"], ["104"], ["105"], ["106"], ["107"]],
+     [["τ", "0"], ["0.45σ", "b"], ["0.35σ", "b"], ["0.33σ", "b"], ["0.3σ", "b"]]],
+    "normalized": {"columns": ["", "", "", "", ""],
+     "rows": [
+      ["循环载荷作用次数N", "104", "105", "106", "107"],
+      ["τ", "0.45σ", "0.35σ", "0.33σ", "0.3σ"],
+      ["0", "b", "b", "b", "b"]],
+     "unaligned": [
+      ]}}]}]
+}

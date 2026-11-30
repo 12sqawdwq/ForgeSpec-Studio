@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-3-56「切向综合公差计算公式」的原样数据（第15篇  齿轮传动 / 第3章  锥齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-3-56 \"切向综合公差计算公式\" as printed (第15篇  齿轮传动 / 第3章  锥齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1269 页表 15-3-56，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1269, table 15-3-56, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-3-56",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "切向综合公差计算公式",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1269
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第3章  锥齿轮传动",
+  "section": "7.7 齿轮公差与极限偏差数值"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1269, "tables": [
+   {"header_rows": 2, "rows": [
+     [["公差名称"], ["计 算 式"], ["公差名称"], ["计 算 式", "f′′ =0.7f′′", "i􀰐 i􀰐c", "F′=F′ +F′", "ic c1 i2", "f′=f′+f′", "ic i1 i2"]],
+     [["切向综合公差", "一齿切向综合公差", "轴交角综合公差"], ["F′=F +1.15f", "i p c", "f′=0.8(f +1.15f )", "i pt c", "F′′ =0.7F′′", "i􀰐 i􀰐c"], ["一齿轴交角综合公差", "齿轮副切向综合公差", "齿轮副一齿切向综合公差"], []]],
+    "normalized": {"columns": ["公差名称 / 切向综合公差 一齿切向综合公差 轴交角综合公差", "计 算 式 / F′=F +1.15f i p c f′=0.8(f +1.15f ) i pt c F′′ =0.7F′′ i􀰐 i􀰐c", "公差名称 / 一齿轴交角综合公差 齿轮副切向综合公差 齿轮副一齿切向综合公差", "计 算 式 f′′ =0.7f′′ i􀰐 i􀰐c F′=F′ +F′ ic c1 i2 f′=f′+f′ ic i1 i2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

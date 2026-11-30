@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-15「2.3.2 平行下托辊」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-15 \"2.3.2 平行下托辊\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1534 页表 9-2-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1534, table 9-2-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-15",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "2.3.2 平行下托辊",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1534
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": "2.3 平行托辊"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1534, "text": ["平行下托辊的基本参数与尺寸", "辊子", "质量", "H1", "带宽B", "E", "A", "P", "Q", "d", "图号", "/kg", "D", "L", "图号", "轴承", "500", "600", "DTIIGP1107", "792", "740", "10.4", "DTII01C2111", "100", "650", "750", "DTIIGP1109", "4G204", "942", "890", "11.8", "DTII02C2111", "89", "DTIIGP1111", "14.3", "DTII03C2111", "144.5", "DTIIGP1211", "4G205", "145", "M12", "15.8", "DTII03C2112", "800", "950", "DTIIGP2111", "4G204", "1142", "1090", "16.0", "DTII03C2121", "DTIIGP2211", "4G205", "154", "17.4", "DTII03C2122", "108", "DTIIGP2311", "4G305", "17.8", "DTII03C2123", "DTIIGP2212", "4G205", "19.2", "DTII04C2122", "164", "DTIIGP2312", "4G305", "20.8", "DTII04C2123", "1000", "1150", "1342", "1290", "DTIIGP3212", "4G205", "25.7", "DTII04C2132", "133", "176.5", "DTIIGP3312", "4G305", "26.1", "DTII04C2133", "DTIIGP2213", "4G205", "20.7", "DTII05C2122", "108", "DTIIGP2313", "4G305", "174", "23.6", "DTII05C2123", "90", "DTIIGP2413", "4G306", "26.6", "DTII05C2124", "DTIIGP3213", "4G205", "30.0", "DTII05C2132", "133", "186.5", "1200", "1400", "DTIIGP3313", "4G305", "1592", "1540", "30.3", "DTII05C2133", "DTIIGP3413", "4G306", "150", "M16", "32.1", "DTII05C2134", "DTIIGP4213", "4G205", "36.6", "DTII05C2142", "159", "199.5", "DTIIGP4313", "4G305", "37.0", "DTII05C2143", "DTIIGP4413", "4G306", "40.5", "DTII05C2144", "DTIIGP2314", "4G305", "19.8", "DTII06C2123", "108", "184", "DTIIGP2414", "4G306", "29.6", "DTII06C2124", "DTIIGP3314", "4G305", "33.9", "DTII06C2133", "1400", "133", "1600", "1800", "1740", "196.5", "DTIIGP3414", "4G306", "36.8", "DTII06C2134", "DTIIGP4314", "4G305", "41.5", "DTII06C2143", "159", "209.5", "DTIIGP4414", "4G306", "45.2", "DTII06C2144", "说明:与中间架连接的紧固件包括在本装配图内。"]}]
+}

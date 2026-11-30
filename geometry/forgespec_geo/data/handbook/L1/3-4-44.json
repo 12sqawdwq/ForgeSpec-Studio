@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-4-44「塑料复合薄钢板」的原样数据（第3篇  常用机械工程材料 / 第4章  其他材料及制品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-4-44 \"塑料复合薄钢板\" as printed (第3篇  常用机械工程材料 / 第4章  其他材料及制品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1635 页表 3-4-44，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1635, table 3-4-44, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-4-44",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "塑料复合薄钢板",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1635
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第4章  其他材料及制品",
+  "section": "5.1 复合钢板"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1635, "tables": [
+   {"header_rows": 2, "rows": [
+     [["复 材"], ["基 材"], ["基层厚度", "/mm"], ["复层厚度", "/mm"], ["宽度×长度", "/mm"], ["工作温度"], ["用 途"]],
+     [["软质和半软质聚", "氯乙烯塑料薄膜", "(可复合成两面塑", "料)"], ["BY1", "BY2"], ["0.35", "0.50", "0.70", "0.80", "1.00", "1.20", "1.50", "2.00"], ["0.15~0.20"], ["(900~", "1000)×", "(1500~", "2000)"], ["在10~60°C时可", "长期使用,短期可", "耐120°C"], ["排气通风道,电解槽,食盐", "中和槽,硝酸、硫酸及盐酸桶,", "电器外壳,配电盘等"]]],
+    "normalized": {"columns": ["复 材 / 软质和半软质聚 氯乙烯塑料薄膜 (可复合成两面塑 料)", "基 材 / BY1 BY2", "基层厚度 /mm / 0.35 0.50 0.70 0.80 1.00 1.20 1.50 2.00", "复层厚度 /mm / 0.15~0.20", "宽度×长度 /mm / (900~ 1000)× (1500~ 2000)", "工作温度 / 在10~60°C时可 长期使用,短期可 耐120°C", "用 途 / 排气通风道,电解槽,食盐 中和槽,硝酸、硫酸及盐酸桶, 电器外壳,配电盘等"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

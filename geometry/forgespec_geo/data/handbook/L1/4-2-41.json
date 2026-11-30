@@ -1,0 +1,44 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 4-2-41「3.9.2 常用材料」的原样数据（第4篇  机构 / 第2章  基本机构的设计）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 4-2-41 \"3.9.2 常用材料\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1771 页表 4-2-41，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1771, table 4-2-41, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "4-2-41",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "3.9.2 常用材料",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1771
+  ],
+  "part": "第4篇  机构",
+  "chapter": "第2章  基本机构的设计",
+  "section": "3.9 凸轮及滚子结构、材料、强度、精度、表面粗糙度及工作图"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1771, "tables": [
+   {"header_rows": 10, "rows": [
+     [["工作条件"], ["凸 轮"], [], ["从 动 件 接 触 端"], []],
+     [[], ["材 料"], ["热处理、极限应力σ", "HO"], ["材 料"], ["热 处 理"]],
+     [["低速轻载"], ["40、45、50"], ["调质220~260HBS,σ =2HBS+70", "HO"], ["45"], ["表面淬火40~45HRC"]],
+     [[], ["HT200、HT250、", "HT300合金铸铁"], ["退火180~250HBS,σ =2HBS", "HO"], ["青铜"], ["时效80~120HBS"]],
+     [[], ["QT500-7", "QT600-3"], ["正火200~300HBS,σ =2.4HBS", "HO"], ["软、硬黄铜"], ["退火55~90HBS", "140~160HBS"]],
+     [["中速中载"], ["45"], ["表面淬火40~45HRC,σ =17HRC", "HO", "+200"], ["尼龙"], ["积层热压树脂吸振及降", "噪效果好"]],
+     [[], ["45、40Cr"], ["高频淬火52~58HRC,", "σ =17HRC+200", "HO"], ["20Cr"], ["渗碳淬火,渗碳层深", "0.8~1mm,55~60HRC"]],
+     [[], ["15、20、20Cr", "20CrMnTi"], ["渗碳淬火,渗碳层深0.8~1.5mm,", "56~62HRC,σ =23HRC", "HO"], [], []],
+     [["高速重载或靠", "模凸轮"], ["40Cr"], ["高频淬火,表面56~60HRC,芯部45~", "50HRC,σ =17HRC+200", "HO"], ["GCr15", "T8", "T10", "T12"], ["淬火58~62HRC"]],
+     [[], ["38CrMoAl、35CrAl"], ["氮化、表面硬度700~900HV(约60~", "67HRC),σ =1050", "HO"], [], []]],
+    "normalized": {"columns": ["工作条件 / 低速轻载 / 中速中载 / 高速重载或靠 模凸轮", "凸 轮 / 材 料 / 40、45、50 / HT200、HT250、 HT300合金铸铁 / QT500-7 QT600-3 / 45 / 45、40Cr / 15、20、20Cr 20CrMnTi / 40Cr / 38CrMoAl、35CrAl", "凸 轮 / 热处理、极限应力σ HO / 调质220~260HBS,σ =2HBS+70 HO / 退火180~250HBS,σ =2HBS HO / 正火200~300HBS,σ =2.4HBS HO / 表面淬火40~45HRC,σ =17HRC HO +200 / 高频淬火52~58HRC, σ =17HRC+200 HO / 渗碳淬火,渗碳层深0.8~1.5mm, 56~62HRC,σ =23HRC HO / 高频淬火,表面56~60HRC,芯部45~ 50HRC,σ =17HRC+200 HO / 氮化、表面硬度700~900HV(约60~ 67HRC),σ =1050 HO", "从 动 件 接 触 端 / 材 料 / 45 / 青铜 / 软、硬黄铜 / 尼龙 / 20Cr / 渗碳淬火,渗碳层深0.8~1.5mm, 56~62HRC,σ =23HRC HO / GCr15 T8 T10 T12", "从 动 件 接 触 端 / 热 处 理 / 表面淬火40~45HRC / 时效80~120HBS / 退火55~90HBS 140~160HBS / 积层热压树脂吸振及降 噪效果好 / 渗碳淬火,渗碳层深 0.8~1mm,55~60HRC / 渗碳淬火,渗碳层深0.8~1.5mm, 56~62HRC,σ =23HRC HO / 淬火58~62HRC"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

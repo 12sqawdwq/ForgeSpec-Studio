@@ -1,0 +1,74 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-77「电动润滑泵性能参数」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-77 \"电动润滑泵性能参数\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 107 页表 11-1-77，手册注明依据 JB/T 8810.1—1998。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 107, table 11-1-77, citing JB/T 8810.1—1998. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-77",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "电动润滑泵性能参数",
+ "standards": [
+  "JB/T 8810.1—1998"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   107
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.3 干油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 107, "tables": [
+   {"header_rows": 2, "rows": [
+     [["规 格"], [], [], [], ["尺 寸/mm"], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], ["D"], [], ["H"], [], ["H", "1"], [], ["B"], [], ["L"], ["L", "1"]],
+     [["储油器"], ["30L"], [], [], ["310"], [], ["760"], [], ["1140"], [], ["200"], [], ["—"], ["233"]],
+     [[], ["60L"], [], [], ["400"], [], ["810"], [], ["1190"], [], ["230"], [], ["—"], ["278"]],
+     [[], ["100L"], [], [], ["500"], [], ["920"], [], ["1200"], [], ["280"], [], ["—"], ["328"]],
+     [["电动机"], ["0.37kW,80r/min"], [], [], ["—"], [], ["—"], [], ["—"], [], ["—"], [], ["500"], ["—"]],
+     [[], ["0.75kW,80r/min"], [], [], ["—"], [], ["—"], [], ["—"], [], ["—"], [], ["563"], ["—"]],
+     [[], ["1.5kW,160r/min"], [], [], ["—"], [], ["—"], [], ["—"], [], ["—"], [], ["575"], ["—"]],
+     [[], ["1.5kW,250r/min"], [], [], ["—"], [], ["—"], [], ["—"], [], ["—"], [], ["575"], ["—"]],
+     [["型号"], [], ["公称压力", "/MPa"], ["额定给油量", "/mL·min-1"], [], ["储油器容积", "/L"], [], ["减速电动机"], [], [], [], ["环境温度", "/°C"], [], ["质量/kg"]],
+     [[], [], [], [], [], [], [], ["功率/kW"], [], ["电压/V"], [], [], [], []],
+     [["DRB1-P120Z"], [], ["40(P)"], ["120"], [], ["30"], [], ["0.37"], [], ["380"], [], ["0~80"], [], ["56"]],
+     [["DRB2-P120Z"], [], [], [], [], [], [], ["0.75"], [], [], [], ["-20~80"], [], ["64"]],
+     [["DRB3-P120Z"], [], [], [], [], ["60"], [], ["0.37"], [], [], [], ["0~80"], [], ["60"]],
+     [["DRB4-P120Z"], [], [], [], [], [], [], ["0.75"], [], [], [], ["-20~80"], [], ["68"]],
+     [["DRB5-P235Z"], [], [], ["235"], [], ["30"], [], ["1.5"], [], [], [], ["0~80"], [], ["70"]],
+     [["DRB6-P235Z"], [], [], [], [], ["60"], [], [], [], [], [], [], [], ["74"]],
+     [["DRB7-P235Z"], [], [], [], [], ["100"], [], [], [], [], [], [], [], ["82"]],
+     [["DRB8-P365Z"], [], [], ["365"], [], ["60"], [], [], [], [], [], [], [], ["74"]],
+     [["DRB9-P365Z"], [], [], [], [], ["100"], [], [], [], [], [], [], [], ["82"]]],
+    "normalized": {"columns": ["规 格", "规 格", "规 格", "规 格", "尺 寸/mm / D", "尺 寸/mm", "尺 寸/mm / H", "尺 寸/mm", "尺 寸/mm / H 1", "尺 寸/mm", "尺 寸/mm / B", "尺 寸/mm", "尺 寸/mm / L", "尺 寸/mm / L 1"],
+     "rows": [
+      ["储油器", "30L", null, null, "310", null, "760", null, "1140", null, "200", null, "—", "233"],
+      [null, "60L", null, null, "400", null, "810", null, "1190", null, "230", null, "—", "278"],
+      [null, "100L", null, null, "500", null, "920", null, "1200", null, "280", null, "—", "328"],
+      ["电动机", "0.37kW,80r/min", null, null, "—", null, "—", null, "—", null, "—", null, "500", "—"],
+      [null, "0.75kW,80r/min", null, null, "—", null, "—", null, "—", null, "—", null, "563", "—"],
+      [null, "1.5kW,160r/min", null, null, "—", null, "—", null, "—", null, "—", null, "575", "—"],
+      [null, "1.5kW,250r/min", null, null, "—", null, "—", null, "—", null, "—", null, "575", "—"],
+      ["型号", null, "公称压力", "额定给油量", null, "储油器容积", null, "减速电动机", null, null, null, "环境温度", null, "质量/kg"],
+      ["型号", null, "/MPa", "/mL·min-1", null, "/L", null, "减速电动机", null, null, null, "/°C", null, "质量/kg"],
+      [null, null, null, null, null, null, null, "功率/kW", null, "电压/V", null, null, null, null],
+      ["DRB1-P120Z", null, "40(P)", "120", null, "30", null, "0.37", null, "380", null, "0~80", null, "56"],
+      ["DRB2-P120Z", null, null, null, null, null, null, "0.75", null, null, null, "-20~80", null, "64"],
+      ["DRB3-P120Z", null, null, null, null, "60", null, "0.37", null, null, null, "0~80", null, "60"],
+      ["DRB4-P120Z", null, null, null, null, null, null, "0.75", null, null, null, "-20~80", null, "68"],
+      ["DRB5-P235Z", null, null, "235", null, "30", null, "1.5", null, null, null, "0~80", null, "70"],
+      ["DRB6-P235Z", null, null, null, null, "60", null, null, null, null, null, null, null, "74"],
+      ["DRB7-P235Z", null, null, null, null, "100", null, null, null, null, null, null, null, "82"],
+      ["DRB8-P365Z", null, null, "365", null, "60", null, null, null, null, null, null, null, "74"],
+      ["DRB9-P365Z", null, null, null, null, "100", null, null, null, null, null, null, null, "82"]],
+     "unaligned": [
+      ]}}]}]
+}

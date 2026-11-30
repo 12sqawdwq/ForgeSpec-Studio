@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-2-19「铸造公差」的原样数据（第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-2-19 \"铸造公差\" as printed (第1篇   一般设计资料 / 第2章  铸件设计的工艺性和铸件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 247 页表 1-2-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 247, table 1-2-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-2-19",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "铸造公差",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   247
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第2章  铸件设计的工艺性和铸件",
+  "section": "铸造公差(摘自GB/T6414—1999)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 247, "text": ["注:1.铸件尺寸公差不包括拔模斜度。", "2.凡图样及技术文件未作规定时,对铸铁件、有色金属铸件小批和单件生产铸件的尺寸公差等级按框内推荐的等级选取(黑线框", "内为铸铁件;点划线框内为铸钢件;虚线框内为有色金属铸件);成批和大量生产比单件、小批生产相应提高两级选取公差等级。", "3.对铸钢件、毛坯铸件基本尺寸不大于16mm的CT13~CT15级,其公差值均按CT12级选取;毛坯铸件基本尺寸大于16~", "25mm的CT13~CT15级,其公差等级提高一级。"]}]
+}

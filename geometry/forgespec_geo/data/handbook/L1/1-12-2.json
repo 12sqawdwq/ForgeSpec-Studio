@@ -1,0 +1,54 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-12-2「系列1集装箱内部及门框尺寸」的原样数据（第1篇   一般设计资料 / 第12章  装运要求及设备基础）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-12-2 \"系列1集装箱内部及门框尺寸\" as printed (第1篇   一般设计资料 / 第12章  装运要求及设备基础). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 775 页表 1-12-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 775, table 1-12-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-12-2",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "系列1集装箱内部及门框尺寸",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   775
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第12章  装运要求及设备基础",
+  "section": "1.1 包装通用技术条件(摘自JB/T5000.13—2007)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 775, "tables": [
+   {"header_rows": 2, "rows": [
+     [["集装箱型号"], ["最小内部尺寸"], [], [], ["最小门框开口尺寸"], []],
+     [[], ["高度"], ["宽度"], ["长度"], ["高度"], ["宽度"]],
+     [["1AAA"], ["集装箱外部高度", "尺寸减241"], ["2330"], ["11998"], ["2566"], ["2286"]],
+     [["1AA"], [], [], ["11998"], ["2261"], []],
+     [["1A"], [], [], ["11998"], ["2134"], []],
+     [["1BBB"], [], [], ["8931"], ["2566"], []],
+     [["1BB"], [], [], ["8931"], ["2261"], []],
+     [["1B"], [], [], ["8931"], ["2134"], []],
+     [["1CC"], [], [], ["5867"], ["2261"], []],
+     [["1C"], [], [], ["5867"], ["2134"], []],
+     [["1D"], [], [], ["2802"], ["2134"], []]],
+    "normalized": {"columns": ["集装箱型号", "最小内部尺寸 / 高度", "最小内部尺寸 / 宽度", "最小内部尺寸 / 长度", "最小门框开口尺寸 / 高度", "最小门框开口尺寸 / 宽度"],
+     "rows": [
+      ["1AAA", "集装箱外部高度", "2330", "11998", "2566", "2286"],
+      ["1AAA", "尺寸减241", "2330", "11998", "2566", "2286"],
+      ["1AA", null, null, "11998", "2261", null],
+      ["1A", null, null, "11998", "2134", null],
+      ["1BBB", null, null, "8931", "2566", null],
+      ["1BB", null, null, "8931", "2261", null],
+      ["1B", null, null, "8931", "2134", null],
+      ["1CC", null, null, "5867", "2261", null],
+      ["1C", null, null, "5867", "2134", null],
+      ["1D", null, null, "2802", "2134", null]],
+     "unaligned": [
+      ]}}]}]
+}

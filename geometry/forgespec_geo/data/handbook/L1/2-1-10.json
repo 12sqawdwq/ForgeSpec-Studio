@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-1-10「剖面符号」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-1-10 \"剖面符号\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 866–867 页表 2-1-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 866–867, table 2-1-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-1-10",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "剖面符号",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   866,
+   867
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第1章  机械制图",
+  "section": "剖面符号(摘自GB/T4457.5—2013)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 866, "text": ["剖面区域表示法", "金属材料(已有规定剖面符号", "木质胶合板(不分层数)", "者除外)", "线圈绕组元件", "基础周围的泥土", "转子、电枢、变压器和电抗器等的", "混凝土", "叠钢片", "非金属材料(已有规定剖面符号", "钢筋混凝土", "者除外)", "型砂、填砂、粉末冶金、砂轮、陶瓷", "砖", "刀片、硬质合金刀片等", "玻璃及供观察用的其他透明材料", "格网(筛网、过滤网等)"]},
+  {"page": 867, "text": ["纵断面", "液体", "木材", "横断面", "注:1.剖面符号仅表示材料的类别,材料的名称和代号必须另行注明。", "2.叠钢片的剖面线方向,应与束装中叠钢片的方向一致。", "3.液面用细实线绘制。", "4.另有GB/T17453—2005《技术制图 图样画法 剖面区域的表示法》适用于各种技术图样,如机械、电气、建筑和土", "木工程图样等,所以机械制图应同时执行GB/T17453的规定。"]}]
+}

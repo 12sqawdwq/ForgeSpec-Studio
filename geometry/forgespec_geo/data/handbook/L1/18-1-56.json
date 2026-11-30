@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 18-1-56「机座带底脚、端盖上无凸缘(B3)的电动机」的原样数据（第18篇  常用电机 电器用电动（液）推杆与升降机 / 第1章  常用电机）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 18-1-56 \"机座带底脚、端盖上无凸缘(B3)的电动机\" as printed (第18篇  常用电机 电器用电动（液）推杆与升降机 / 第1章  常用电机). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 632 页表 18-1-56，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 632, table 18-1-56, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "18-1-56",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "机座带底脚、端盖上无凸缘(B3)的电动机",
+ "standards": [],
+ "source": {
+  "volume": 4,
+  "pages": [
+   632
+  ],
+  "part": "第18篇  常用电机 电器用电动（液）推杆与升降机",
+  "chapter": "第1章  常用电机",
+  "section": "4.4 一般异步电动机"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 632, "text": ["机座号", "112M", "132M", "160M", "180M", "225M", "250M", "280M", "100L", "160L", "180L", "200L", "132S", "225S", "280S", "80M", "90L", "90S"]}]
+}

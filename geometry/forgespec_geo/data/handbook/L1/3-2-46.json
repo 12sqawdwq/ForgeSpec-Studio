@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-2-46「变形镁合金新旧牌号对照」的原样数据（第3篇  常用机械工程材料 / 第2章  有色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-2-46 \"变形镁合金新旧牌号对照\" as printed (第3篇  常用机械工程材料 / 第2章  有色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1494 页表 3-2-46，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1494, table 3-2-46, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-2-46",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "变形镁合金新旧牌号对照",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1494
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第2章  有色金属材料",
+  "section": "2.5 变形镁及镁合金"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1494, "tables": [
+   {"header_rows": 4, "rows": [
+     [["新牌号"], ["旧牌号"], ["新牌号"], ["旧牌号"], ["新牌号"], ["旧牌号"], ["新牌号"], ["旧牌号"]],
+     [["M2M"], ["MB1"], ["AZ61M"], ["MB5"], ["ME20M"], ["MB8"], ["Mg99.50"], ["Mg1"]],
+     [["AZ40M"], ["MB2"], ["AZ62M"], ["MB6"], ["ZK61M"], ["MB15"], ["Mg99.00"], ["Mg2"]],
+     [["AZ41M"], ["MB3"], ["AZ80M"], ["MB7"], [], [], [], []]],
+    "normalized": {"columns": ["新牌号 / M2M / AZ40M / AZ41M", "旧牌号 / MB1 / MB2 / MB3", "新牌号 / AZ61M / AZ62M / AZ80M", "旧牌号 / MB5 / MB6 / MB7", "新牌号 / ME20M / ZK61M", "旧牌号 / MB8 / MB15", "新牌号 / Mg99.50 / Mg99.00", "旧牌号 / Mg1 / Mg2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

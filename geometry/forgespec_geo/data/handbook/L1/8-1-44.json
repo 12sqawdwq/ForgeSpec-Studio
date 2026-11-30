@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-44「配合表面粗糙度Ra」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-44 \"配合表面粗糙度Ra\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 881 页表 8-1-44，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 881, table 8-1-44, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-44",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "配合表面粗糙度Ra",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   881
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.10 关节轴承"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 881, "tables": [
+   {"header_rows": 2, "rows": [
+     [["配 合 表 面"], ["轴承公称直径/mm"], [], [], ["说 明"]],
+     [[], ["≤80"], [">80~500"], [">500~1000"], ["轴承公称直径系指轴承的内径和", "外径", "轴颈表面、轴肩和内垫圈端面的", "粗糙度以内径查表确定;外壳孔表", "面、外壳孔肩和外垫圈端面的表面", "粗糙度以外径查表确定"]],
+     [["轴颈表面"], ["1.60"], ["3.20"], ["6.3"], []],
+     [["外壳孔表面"], ["1.60"], ["3.20"], ["6.3"], []],
+     [["轴肩、垫圈端面及外壳孔肩"], ["3.20"], ["3.20"], ["12.5"], []]],
+    "normalized": {"columns": ["配 合 表 面", "轴承公称直径/mm / ≤80", "轴承公称直径/mm / >80~500", "轴承公称直径/mm / >500~1000", "说 明 / 轴承公称直径系指轴承的内径和 外径 轴颈表面、轴肩和内垫圈端面的 粗糙度以内径查表确定;外壳孔表 面、外壳孔肩和外垫圈端面的表面 粗糙度以外径查表确定"],
+     "rows": [
+      ["轴颈表面", "1.60", "3.20", "6.3", null],
+      ["外壳孔表面", "1.60", "3.20", "6.3", null],
+      ["轴肩、垫圈端面及外壳孔肩", "3.20", "3.20", "12.5", null]],
+     "unaligned": [
+      ]}}]}]
+}

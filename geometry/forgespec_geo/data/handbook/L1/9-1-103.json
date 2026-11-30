@@ -1,0 +1,45 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-103「6.1.2 起重量」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-103 \"6.1.2 起重量\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1484 页表 9-1-103，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1484, table 9-1-103, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-103",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "6.1.2 起重量",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1484
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "6.1 起重吊钩(摘自GB/T10051.1—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1484, "tables": [
+   {"header_rows": 6, "rows": [
+     [["强度", "等级"], ["结构钢"], [], [], [], [], ["调质钢"], [], []],
+     [[], ["上屈服强度R 或", "eH", "延伸强度R /MPa", "p0.2"], ["冲击吸收功A (ISO-V) /J", "kv"], [], [], [], ["上屈服强度R 或", "eH", "延伸强度R /MPa", "p0.2"], ["冲击吸收功A (ISO-V) /J", "kv"], []],
+     [[], [], ["+20°C"], [], ["-20°C"], [], [], ["+20°C"], ["-20°C"]],
+     [[], [], ["纵向"], ["横向"], ["纵向"], ["横向"], [], ["纵向"], ["纵向"]],
+     [["M"], ["235"], ["(55)"], ["(31)"], ["39"], ["21"], ["—"], ["—"], ["—"]],
+     [["P"], ["315"], [], [], [], [], ["—"], ["—"], ["—"]],
+     [["(S)"], ["390"], [], [], [], [], ["390"], ["(35)"], ["27"]],
+     [["T"], ["—"], ["—"], [], [], [], ["490"], ["(35)"], ["27"]],
+     [["(V)"], ["—"], ["—"], [], [], [], ["620"], ["(30)"], ["27"]]],
+    "normalized": {"columns": ["强度 等级 / M / P", "结构钢 / 上屈服强度R 或 eH 延伸强度R /MPa p0.2 / 235 / 315", "结构钢 / 冲击吸收功A (ISO-V) /J kv / +20°C / 纵向 / (55)", "结构钢 / 冲击吸收功A (ISO-V) /J kv / +20°C / 横向 / (31)", "结构钢 / 冲击吸收功A (ISO-V) /J kv / -20°C / 纵向 / 39", "结构钢 / 冲击吸收功A (ISO-V) /J kv / -20°C / 横向 / 21", "调质钢 / 上屈服强度R 或 eH 延伸强度R /MPa p0.2 / -20°C / 横向 / —", "调质钢 / 冲击吸收功A (ISO-V) /J kv / +20°C / 纵向 / —", "调质钢 / 冲击吸收功A (ISO-V) /J kv / -20°C / 纵向 / —"],
+     "rows": [
+      ["(S)", "390", null, null, null, null, "390", "(35)", "27"],
+      ["T", "—", "—", null, null, null, "490", "(35)", "27"],
+      ["(V)", "—", "—", null, null, null, "620", "(30)", "27"]],
+     "unaligned": [
+      ]}}]}]
+}

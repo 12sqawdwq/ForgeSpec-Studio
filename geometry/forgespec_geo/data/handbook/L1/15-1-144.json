@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-144「渗碳齿轮用钢选择」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-144 \"渗碳齿轮用钢选择\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1145 页表 15-1-144，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1145, table 15-1-144, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-144",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "渗碳齿轮用钢选择",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1145
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "10.1 齿轮用钢"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1145, "tables": [
+   {"header_rows": 7, "rows": [
+     [["齿 轮 种 类"], ["选 择 钢 号"]],
+     [["汽车变速箱、分动箱、启动机及驱动桥的各类齿轮"], ["20Cr、20CrMnTi、20CrMnMo、", "25MnTiB、20MnVB、20CrMo"]],
+     [["拖拉机动力传动装置中的各类齿轮"], []],
+     [["机床变速箱、龙门铣电动机及立车等机械中的高速、重载、受冲击的齿轮"], []],
+     [["起重、运输、矿山、通用、化工、机车等机械的变速箱中的小齿轮"], []],
+     [["化工、冶金、电站、铁路、宇航、海运等设备中的汽轮发电机、工业汽轮机、燃汽轮机、高速", "鼓风机、透平压缩机等的高速齿轮、要求长周期、安全可靠地运行"], ["12Cr2Ni4、20Cr2Ni4、20CrNi3、", "18Cr2Ni4W、20CrNi2Mo、20Cr2Mn2Mo、", "17CrNiMo6"]],
+     [["大型轧钢机减速器齿轮、人字机座轴齿轮,大型皮带运输机传动轴齿轮、锥齿轮、大型挖", "掘机传动箱主动齿轮,井下采煤机传动齿轮,坦克齿轮等低速重载、并受冲击载荷的传动", "齿轮"], []]],
+    "normalized": {"columns": ["齿 轮 种 类 / 汽车变速箱、分动箱、启动机及驱动桥的各类齿轮 / 拖拉机动力传动装置中的各类齿轮 / 机床变速箱、龙门铣电动机及立车等机械中的高速、重载、受冲击的齿轮 / 起重、运输、矿山、通用、化工、机车等机械的变速箱中的小齿轮 / 化工、冶金、电站、铁路、宇航、海运等设备中的汽轮发电机、工业汽轮机、燃汽轮机、高速 鼓风机、透平压缩机等的高速齿轮、要求长周期、安全可靠地运行 / 大型轧钢机减速器齿轮、人字机座轴齿轮,大型皮带运输机传动轴齿轮、锥齿轮、大型挖 掘机传动箱主动齿轮,井下采煤机传动齿轮,坦克齿轮等低速重载、并受冲击载荷的传动 齿轮", "选 择 钢 号 / 20Cr、20CrMnTi、20CrMnMo、 25MnTiB、20MnVB、20CrMo / 拖拉机动力传动装置中的各类齿轮 / 机床变速箱、龙门铣电动机及立车等机械中的高速、重载、受冲击的齿轮 / 起重、运输、矿山、通用、化工、机车等机械的变速箱中的小齿轮 / 12Cr2Ni4、20Cr2Ni4、20CrNi3、 18Cr2Ni4W、20CrNi2Mo、20Cr2Mn2Mo、 17CrNiMo6"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

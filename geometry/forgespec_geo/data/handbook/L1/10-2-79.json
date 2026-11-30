@@ -1,0 +1,54 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-79「钢制管法兰盖密封面及压力范围」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-79 \"钢制管法兰盖密封面及压力范围\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1665 页表 10-2-79，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1665, table 10-2-79, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-79",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "钢制管法兰盖密封面及压力范围",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1665
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "8.8 钢制管法兰盖(摘自GB/T9123—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1665, "tables": [
+   {"header_rows": 1, "rows": [
+     [["密封面", "形式"], ["公称压力PN"], [], [], [], [], [], [], [], []],
+     [[], ["2.5"], ["6"], ["10"], ["16"], ["25"], ["40"], ["63"], ["100"], ["160"]],
+     [["平面(FF)"], ["ND10~", "DN1200"], ["DN10~", "DN2000"], ["DN10~", "DN2000"], ["DN10~", "DN2000"], ["DN10~", "DN600"], [], ["—"], [], []],
+     [["突面(RF)"], ["DN10~", "DN1200"], ["DN10~", "DN2000"], ["DN10~", "DN2000"], ["DN10~", "DN2000"], ["DN10~", "DN600"], [], ["DN10~", "DN400"], ["DN10~", "DN350"], ["DN10~", "DN300"]],
+     [["凹凸面", "(MF)"], ["—"], [], ["DN10~", "DN1200"], ["DN10~", "DN1000"], ["DN10~", "DN600"], [], ["DN10~", "DN400"], ["DN10~", "DN350"], ["DN10~", "DN300"]],
+     [["榫槽面", "(TG)"], ["—"], [], ["DN10~", "DN1200"], ["DN10~", "DN1000"], ["DN10~", "DN600"], [], ["DN10~", "DN400"], ["DN10~", "DN350"], ["DN10~", "DN300"]],
+     [["O形圈面", "(OSG)"], ["—"], [], ["DN10~", "DN1200"], ["DN10~", "DN1000"], ["DN10~", "DN600"], [], ["—"], [], []],
+     [["环连接面", "(RJ)"], ["—"], [], [], [], [], [], ["DN15~", "DN400"], ["DN15~", "DN350"], ["DN15~", "DN300"]]],
+    "normalized": {"columns": ["密封面 形式", "公称压力PN", "", "", "", "", "", "", "", ""],
+     "rows": [
+      [null, "2.5", "6", "10", "16", "25", "40", "63", "100", "160"],
+      ["平面(FF)", "ND10~", "DN10~", "DN10~", "DN10~", "DN10~", null, "—", null, null],
+      ["平面(FF)", "DN1200", "DN2000", "DN2000", "DN2000", "DN600", null, "—", null, null],
+      ["突面(RF)", "DN10~", "DN10~", "DN10~", "DN10~", "DN10~", null, "DN10~", "DN10~", "DN10~"],
+      ["突面(RF)", "DN1200", "DN2000", "DN2000", "DN2000", "DN600", null, "DN400", "DN350", "DN300"],
+      ["凹凸面", "—", null, "DN10~", "DN10~", "DN10~", null, "DN10~", "DN10~", "DN10~"],
+      ["(MF)", "—", null, "DN1200", "DN1000", "DN600", null, "DN400", "DN350", "DN300"],
+      ["榫槽面", "—", null, "DN10~", "DN10~", "DN10~", null, "DN10~", "DN10~", "DN10~"],
+      ["(TG)", "—", null, "DN1200", "DN1000", "DN600", null, "DN400", "DN350", "DN300"],
+      ["O形圈面", "—", null, "DN10~", "DN10~", "DN10~", null, "—", null, null],
+      ["(OSG)", "—", null, "DN1200", "DN1000", "DN600", null, "—", null, null],
+      ["环连接面", "—", null, null, null, null, null, "DN15~", "DN15~", "DN15~"],
+      ["(RJ)", "—", null, null, null, null, null, "DN400", "DN350", "DN300"]],
+     "unaligned": [
+      ]}}]}]
+}

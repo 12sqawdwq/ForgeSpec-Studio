@@ -1,0 +1,85 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-3「油环尺寸及浸油深度」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-3 \"油环尺寸及浸油深度\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 31 页表 11-1-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 31, table 11-1-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-3",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "油环尺寸及浸油深度",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   31
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "2.2 油环"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 31, "tables": [
+   {"header_rows": 2, "rows": [
+     [["简", "图", "及", "尺", "寸"], [], [], [], [], ["d"], ["D"], ["b"], ["s"], ["B"], [], ["d"], ["D"], ["b"], ["s"], ["B"], []],
+     [[], [], [], [], [], [], [], [], [], ["最小"], ["最大"], [], [], [], [], ["最小"], ["最大"]],
+     [[], [], [], [], [], ["10", "12", "13"], ["25", "30"], ["5"], ["2"], ["6"], ["8"], ["45", "48", "50", "52", "55"], ["80", "90"], ["12"], ["4"], ["13"], ["16"]],
+     [["截", "面", "形", "状"], ["内表面", "带轴向", "沟槽"], ["半圆形", "和梯形"], ["光滑", "矩形"], ["圆形"], ["14", "15", "16", "17", "18"], ["35"], ["6"], ["2"], ["7"], ["10"], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["60"], ["100"], ["12"], ["4"], ["13"], ["16"]],
+     [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["62", "65"], ["110"], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["70", "75"], ["120"], [], [], [], []],
+     [["特", "点"], ["用于高", "黏度油"], ["用于高速"], ["带油效", "果最好,", "使用最广"], ["带油量", "最小"], ["20"], ["40"], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["80"], ["130"], [], [], [], []],
+     [[], [], [], [], [], ["22"], ["45"], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["80", "90"], ["140"], ["15"], ["5"], ["18"], ["20"]],
+     [[], [], [], [], [], ["25", "28"], ["50"], ["8"], ["3"], ["9"], ["12"], [], [], [], [], [], []],
+     [["油", "环", "直", "径", "D"], [], ["70~310"], ["40~65"], ["25~40"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["95", "100", "105"], ["150", "165"], [], [], [], []],
+     [[], [], [], [], [], ["30", "32"], ["55", "60"], [], [], [], [], [], [], [], [], [], []],
+     [["浸", "油", "深", "度", "t"], [], ["D", "t=", "6", "=12~52"], ["D", "t=", "5", "=9~13"], ["D", "t=", "4", "=6~10"], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], [], ["35", "38", "40", "42"], ["65", "70", "70", "75"], ["10"], ["3"], ["11"], ["14"], [], [], [], [], [], []],
+     [[], [], [], [], [], [], [], [], [], [], [], ["110", "115", "120"], ["180"], [], [], [], []],
+     [["应", "用"], ["油环仅适用水平轴的润滑, 载荷较小, 圆周速度以0.5~32m/s (转速250~1800r/min) 为宜, 轴承长度大于轴径1.5倍", "时, 应设两个油环"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["简 图 及 尺 寸", "简 图 及 尺 寸", "简 图 及 尺 寸", "简 图 及 尺 寸", "简 图 及 尺 寸", "d", "D", "b", "s", "B / 最小", "B / 最大", "d", "D", "b", "s", "B / 最小", "B / 最大"],
+     "rows": [
+      [null, null, null, null, null, null, null, null, null, null, null, "60", "100", "12", "4", "13", "16"],
+      [null, null, null, null, null, null, null, null, null, null, null, "62", "110", null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "65", "110", null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "70", "120", null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "75", "120", null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "80", "130", null, null, null, null],
+      [null, null, null, null, null, "22", "45", null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "80", "140", "15", "5", "18", "20"],
+      [null, null, null, null, null, null, null, null, null, null, null, "90", "140", "15", "5", "18", "20"],
+      [null, null, null, null, null, "25", "50", "8", "3", "9", "12", null, null, null, null, null, null],
+      [null, null, null, null, null, "28", "50", "8", "3", "9", "12", null, null, null, null, null, null],
+      ["油", null, "70~310", "40~65", "25~40", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["环", null, "70~310", "40~65", "25~40", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["直", null, "70~310", "40~65", "25~40", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["径", null, "70~310", "40~65", "25~40", null, null, null, null, null, null, null, null, null, null, null, null],
+      ["D", null, "70~310", "40~65", "25~40", null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, "30", "55", null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, "32", "60", null, null, null, null, null, null, null, null, null, null],
+      [null, null, null, null, null, "35", "65", "10", "3", "11", "14", null, null, null, null, null, null],
+      [null, null, null, null, null, "38", "70", "10", "3", "11", "14", null, null, null, null, null, null],
+      [null, null, null, null, null, "40", "70", "10", "3", "11", "14", null, null, null, null, null, null],
+      [null, null, null, null, null, "42", "75", "10", "3", "11", "14", null, null, null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "110", "180", null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "115", "180", null, null, null, null],
+      [null, null, null, null, null, null, null, null, null, null, null, "120", "180", null, null, null, null],
+      ["应", "油环仅适用水平轴的润滑, 载荷较小, 圆周速度以0.5~32m/s (转速250~1800r/min) 为宜, 轴承长度大于轴径1.5倍", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["用", "时, 应设两个油环", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      {"row": 2, "cells": [[], [], [], [], [], ["10", "12", "13"], ["25", "30"], ["5"], ["2"], ["6"], ["8"], ["45", "48", "50", "52", "55"], ["80", "90"], ["12"], ["4"], ["13"], ["16"]]},
+      {"row": 3, "cells": [["截", "面", "形", "状"], ["内表面", "带轴向", "沟槽"], ["半圆形", "和梯形"], ["光滑", "矩形"], ["圆形"], ["14", "15", "16", "17", "18"], ["35"], ["6"], ["2"], ["7"], ["10"], [], [], [], [], [], []]},
+      {"row": 5, "cells": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]},
+      {"row": 8, "cells": [["特", "点"], ["用于高", "黏度油"], ["用于高速"], ["带油效", "果最好,", "使用最广"], ["带油量", "最小"], ["20"], ["40"], [], [], [], [], [], [], [], [], [], []]},
+      {"row": 14, "cells": [[], [], [], [], [], [], [], [], [], [], [], ["95", "100", "105"], ["150", "165"], [], [], [], []]},
+      {"row": 16, "cells": [["浸", "油", "深", "度", "t"], [], ["D", "t=", "6", "=12~52"], ["D", "t=", "5", "=9~13"], ["D", "t=", "4", "=6~10"], [], [], [], [], [], [], [], [], [], [], [], []]}]}}]}]
+}

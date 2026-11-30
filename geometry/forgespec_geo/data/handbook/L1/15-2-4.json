@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-2-4「圆弧齿轮侧隙」的原样数据（第15篇  齿轮传动 / 第2章  圆弧圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-2-4 \"圆弧齿轮侧隙\" as printed (第15篇  齿轮传动 / 第2章  圆弧圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1176 页表 15-2-4，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1176, table 15-2-4, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-2-4",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "圆弧齿轮侧隙",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1176
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第2章  圆弧圆柱齿轮传动",
+  "section": "2.2 圆弧齿轮的基本齿廓"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1176, "tables": [
+   {"header_rows": 3, "rows": [
+     [["表 15-2-4"], [], [], ["侧隙"], [], [], [], [], []],
+     [["法向模数m /mm", "n"], ["1.5~3"], [">3~6"], [], [], [">6~10"], [">10~16"], [">16~32"], [">32~50"]],
+     [["侧隙j"], ["0.06m", "n"], ["0.06m", "n"], [], [], ["0.04m", "n"], ["0.04m", "n"], ["0.04m", "n"], ["0.04m", "n"]]],
+    "normalized": {"columns": ["表 15-2-4 / 法向模数m /mm n / 侧隙j", "表 15-2-4 / 1.5~3 / 0.06m n", "表 15-2-4 / >3~6 / 0.06m n", "侧隙 / >3~6", "侧隙 / >3~6", "侧隙 / >6~10 / 0.04m n", "侧隙 / >10~16 / 0.04m n", "侧隙 / >16~32 / 0.04m n", "侧隙 / >32~50 / 0.04m n"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

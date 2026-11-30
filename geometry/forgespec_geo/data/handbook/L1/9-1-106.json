@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-106「6.1.4 材料」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-106 \"6.1.4 材料\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1487 页表 9-1-106，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1487, table 9-1-106, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-106",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "6.1.4 材料",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1487
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "6.1 起重吊钩(摘自GB/T10051.1—2010)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1487, "tables": [
+   {"header_rows": 5, "rows": [
+     [["钩号"], ["柄部直径", "d /mm", "1"], ["强度等级"], [], [], [], []],
+     [[], [], ["M"], ["P"], ["(S)"], ["T"], ["(V)"]],
+     [["0.06~1.6"], ["14~36"], ["Q345qD"], ["Q345qD"], ["Q420qD", "或35CrMo"], ["35CrMo"], ["35CrMo"]],
+     [["2.5~40"], ["42~150"], [], [], [], [], ["34Cr2Ni2Mo"]],
+     [["50~250"], ["170~375"], [], ["Q420qD"], ["35CrMo"], ["34Cr2Ni2Mo"], ["30Cr2Ni2Mo"]]],
+    "normalized": {"columns": ["钩号 / 0.06~1.6 / 2.5~40 / 50~250", "柄部直径 d /mm 1 / 14~36 / 42~150 / 170~375", "强度等级 / M / Q345qD / 42~150", "强度等级 / P / Q345qD / 42~150 / Q420qD", "强度等级 / (S) / Q420qD 或35CrMo / 42~150 / 35CrMo", "强度等级 / T / 35CrMo / 42~150 / 34Cr2Ni2Mo", "强度等级 / (V) / 35CrMo / 34Cr2Ni2Mo / 30Cr2Ni2Mo"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

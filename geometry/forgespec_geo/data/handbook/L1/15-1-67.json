@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-67「6.6.2 轴线平行度偏差」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-67 \"6.6.2 轴线平行度偏差\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1064 页表 15-1-67，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1064, table 15-1-67, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-67",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "6.6.2 轴线平行度偏差",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1064
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "6.6 中心距和轴线的平行度"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1064, "text": ["轴线平行度偏差", "备  注", "名称及代号", "推荐最大值计算式", "f∑δ是在两轴线的公共平面上测量的,这公共平面是用两轴承跨", "距中较长的一个L和另一根轴上的一个轴承来确定的,如果两个", "L", "f∑δ =", "轴线平面内的偏差f∑δ", "轴承的跨距相同,则用小齿轮轴和大齿轮轴的一个轴承", ") Fβ", "(", "b", "轴线平面内的轴线偏差影响螺旋线啮合偏差,它的影响是工作", "压力角的正弦函数", "f∑β是在与轴线公共平面相垂直的“ 交错轴平面” 上测量的垂直", "L", "f∑β =0.5", "垂直平面上的偏差f∑β", ") Fβ", "(", "b", "平面上的轴线偏差影响工作压力角的余弦函数", "注:一定量的垂直平面上偏差导致的啮合偏差将比同样大小的平面内偏差导致的啮合偏差要大2~3倍,对这两种偏差要素", "要规定不同的最大推荐值。", "6.7 齿厚和侧隙", "GB/Z18620.3—2008给出了渐开线圆柱齿轮齿厚和侧隙的检验实施规范,并在附录中提供了选择齿轮的齿", "厚公差和最小侧隙的合理方法。齿厚和侧隙相关项目的定义见表15-1-68。"]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-2-15「量柱测量距MR」的原样数据（第14篇  带、 链传动 / 第2章  链传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-2-15 \"量柱测量距MR\" as printed (第14篇  带、 链传动 / 第2章  链传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 913 页表 14-2-15，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 913, table 14-2-15, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-2-15",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "量柱测量距MR",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   913
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第2章  链传动",
+  "section": ") p-0.5d1"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 913, "tables": [
+   {"header_rows": 3, "rows": [
+     [["名 称"], [], ["计 算 公 式"]],
+     [[], ["偶数齿"], ["M =d+d", "R Rmin"]],
+     [["量柱测量距M", "R"], ["奇数齿"], ["90°", "M =dcos +d", "R z Rmin"]]],
+    "normalized": {"columns": ["名 称 / 量柱测量距M R", "名 称 / 偶数齿 / 奇数齿", "计 算 公 式 / M =d+d R Rmin / 90° M =dcos +d R z Rmin"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-10-3「计时仪器用渐开线基本齿条」的原样数据（第15篇  齿轮传动 / 第10章  塑料齿轮）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-10-3 \"计时仪器用渐开线基本齿条\" as printed (第15篇  齿轮传动 / 第10章  塑料齿轮). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1565 页表 15-10-3，手册注明依据 GB 9821.4—1988。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1565, table 15-10-3, citing GB 9821.4—1988. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-10-3",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "计时仪器用渐开线基本齿条",
+ "standards": [
+  "GB 9821.4—1988"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1565
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第10章  塑料齿轮",
+  "section": "2.1 塑料齿轮的齿形制"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1565, "text": ["计时仪器用渐开线圆柱直齿轮基本齿条", "计时仪器用渐开线圆柱直齿塑料齿轮,多用在石英钟表、洗衣机定时器等计时仪器仪表的传动轮系。由哈尔滨工业大", "适", "学原计时仪器用渐开线齿形研究组编制的计时仪器用渐开线圆柱直齿轮标准GB9821.4—1988,适用于模数m=0.08~", "用", "范", "1.00mm,齿数z≥7的计时仪器用渐开线圆柱直齿轮传动轮系设计", "围", "无侧隙基本齿条", "有侧隙基准本齿条", "当齿数z=7、8、9时采用", "当齿数z≥10时采用", "基", "本", "齿", "条", "齿", "廓", "齿形角α=20°;齿顶高ha=m;齿根高hf=1.4m;齿厚:无侧隙s=0.5πm,有侧隙s=1.41m"]}]
+}

@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-56「渐开线花键公差计算式」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-56 \"渐开线花键公差计算式\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 293 页表 6-3-56，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 293, table 6-3-56, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-56",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "渐开线花键公差计算式",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   293
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.4 圆柱直齿渐开线花键"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 293, "tables": [
+   {"header_rows": 3, "rows": [
+     [["公差等级"], ["齿槽宽和齿厚的总公差", "(T+λ)"], ["综合公差", "λ"], ["齿距累积公差", "F", "p"], ["齿形公差", "f", "f"], ["齿向公差", "F", "β"]],
+     [["4", "5", "6", "7"], ["10i+40i", "16i+64i", "25i+100i", "40i+160i"], ["λ =0.6 (F )2+(f)2+(F )2", "p f β"], ["2.5 L+6.3", "3.55 L+9", "5 L+12.5", "7.1 L+18"], ["1.6φ+10", "f", "2.5φ+16", "f", "4φ+25", "f", "6.3φ+40", "f"], ["0.8 g+4", "1.0 g+5", "1.25 g+6.3", "2.0 g+10"]],
+     [["说明"], ["L 分度圆周长之半,即L=πmz/2,mm;φ 公差因数,φ =m+0.0125D,mm;g 花键长度,mm", "f f"], [], [], [], []]],
+    "normalized": {"columns": ["公差等级 / 4 5 6 7 / 说明", "齿槽宽和齿厚的总公差 (T+λ) / 10i+40i 16i+64i 25i+100i 40i+160i / L 分度圆周长之半,即L=πmz/2,mm;φ 公差因数,φ =m+0.0125D,mm;g 花键长度,mm f f", "综合公差 λ / λ =0.6 (F )2+(f)2+(F )2 p f β", "齿距累积公差 F p / 2.5 L+6.3 3.55 L+9 5 L+12.5 7.1 L+18", "齿形公差 f f / 1.6φ+10 f 2.5φ+16 f 4φ+25 f 6.3φ+40 f", "齿向公差 F β / 0.8 g+4 1.0 g+5 1.25 g+6.3 2.0 g+10"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

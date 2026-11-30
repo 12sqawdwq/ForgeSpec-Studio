@@ -1,0 +1,31 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 5-7-6「避免人体挤压最小间距」的原样数据（第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 5-7-6 \"避免人体挤压最小间距\" as printed (第5篇  机械产品结构设计 / 第7章  避免或减少对人损害的结构设计准则). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 2006 页表 5-7-6，手册注明依据 GB/T 12265.1、GB/T 15706.1。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 2006, table 5-7-6, citing GB/T 12265.1, GB/T 15706.1. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "5-7-6",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "避免人体挤压最小间距",
+ "standards": [
+  "GB/T 12265.1",
+  "GB/T 15706.1"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   2006
+  ],
+  "part": "第5篇  机械产品结构设计",
+  "chapter": "第7章  避免或减少对人损害的结构设计准则",
+  "section": "1.2 避免人体各部位挤压的最小间距(摘自GB/T12665.3—1997)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 2006, "text": ["或卷入的危险。如果表中的数值不能保证足够的安全,则应增加适当的余量(可以参考GB/T15706.1,GB/T", "15706.2,GB/T12265.1)。", "mm"]}]
+}

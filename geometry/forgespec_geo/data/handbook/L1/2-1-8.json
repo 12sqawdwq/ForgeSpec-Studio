@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-1-8「线型应用示例」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-1-8 \"线型应用示例\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第1章  机械制图). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 864–865 页表 2-1-8，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 864–865, table 2-1-8, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-1-8",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "线型应用示例",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   864,
+   865
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第1章  机械制图",
+  "section": "图线(摘自GB/T4457.4—2002)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 864, "text": ["部分线型的应用示例", "图1 过渡线和弯折线             图2 指引线和基准线", "细", "图3 短中心线        图4 尺寸线的起止线", "实", "线", "图5 范围线和分界线            图6 锥形结构的基面表示线", "图7 辅助线     图8 成规律分布的相同要素连线   图9 网格线", "粗", "实", "线", "图10 模样分型线                图11 剖切符号用线", "粗", "虚", "线", "与", "粗", "点", "画", "图12 允许表面处理的表示线        图13 限定范围表示线(例如:限定测量热处理表面的范围)", "线", "细", "点", "画", "线", "图14 孔系分布的中心线      图15 剖切线     图16 分度圆(线)"]},
+  {"page": 865, "text": ["细", "双", "点", "画", "线", "图17 成形前轮廓线    图18 剖切面前的结构轮廓线     图19 特定区域线 图20 工艺用结构的轮廓线"]}]
+}

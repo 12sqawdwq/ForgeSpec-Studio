@@ -1,0 +1,42 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-22「2.3.5 材料」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-22 \"2.3.5 材料\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1624 页表 10-2-22，手册注明依据 GB/T 699。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1624, table 10-2-22, citing GB/T 699. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-22",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "2.3.5 材料",
+ "standards": [
+  "GB/T 699"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1624
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "2.3 锻制承插焊和螺纹管件(摘自GB/T14383—2008)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1624, "tables": [
+   {"header_rows": 6, "rows": [
+     [["材料牌号(旧牌号)"], ["标准编号"], ["材料牌号(旧牌号)"], ["标准编号"]],
+     [["20"], ["GB/T699"], ["06Cr19Ni10(0Cr18Ni9)", "06Cr17Ni12Mo2(0Cr17Ni12Mo2)", "06Cr18Ni11Ti(0Cr18Ni10Ti)"], ["GB/T1220", "GB/T1221"]],
+     [["Q295、Q345"], ["GB/T1591"], [], []],
+     [["15CrMo、12Cr1MoV"], ["GB/T3077"], [], []],
+     [[], [], ["022Cr19Ni10(00Cr19Ni10)", "022Cr17Ni12Mo2(00Cr17Ni14Mo2)"], ["GB/T1220"]],
+     [["12Cr5Mo(1Cr5Mo)"], ["GB/T1221"], [], []]],
+    "normalized": {"columns": ["材料牌号(旧牌号) / 20 / Q295、Q345 / 15CrMo、12Cr1MoV / 12Cr5Mo(1Cr5Mo)", "标准编号 / GB/T699 / GB/T1591 / GB/T3077 / GB/T1221", "材料牌号(旧牌号) / 06Cr19Ni10(0Cr18Ni9) 06Cr17Ni12Mo2(0Cr17Ni12Mo2) 06Cr18Ni11Ti(0Cr18Ni10Ti) / GB/T1591 / GB/T3077 / 022Cr19Ni10(00Cr19Ni10) 022Cr17Ni12Mo2(00Cr17Ni14Mo2)", "标准编号 / GB/T1220 GB/T1221 / GB/T1591 / GB/T3077 / GB/T1220"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

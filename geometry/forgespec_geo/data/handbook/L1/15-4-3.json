@@ -1,0 +1,31 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-4-3「中心距a系列」的原样数据（第15篇  齿轮传动 / 第4章  蜗杆传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-4-3 \"中心距a系列\" as printed (第15篇  齿轮传动 / 第4章  蜗杆传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1300 页表 15-4-3，手册注明依据 GB/T 10085—1988、GB/T 10088—1988。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1300, table 15-4-3, citing GB/T 10085—1988, GB/T 10088—1988. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-4-3",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "中心距a系列",
+ "standards": [
+  "GB/T 10085—1988",
+  "GB/T 10088—1988"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1300
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第4章  蜗杆传动",
+  "section": "2.1 圆柱蜗杆传动主要参数的选择"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1300, "text": ["40,50,63,80,100,125,160,(180),200,(225),250,(280),315,(355),400,(450),500", "注:括号中数字为第2系列,尽量不用;其余为第1系列。", "蜗杆分度圆直径d1值(摘自GB/T10088—1988)", "mm"]}]
+}

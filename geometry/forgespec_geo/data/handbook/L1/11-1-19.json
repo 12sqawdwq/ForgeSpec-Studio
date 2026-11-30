@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-19「电动润滑泵(摘自JB/ZQ4558—1997)」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-19 \"电动润滑泵(摘自JB/ZQ4558—1997)\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 50 页表 11-1-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 50, table 11-1-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-19",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "电动润滑泵(摘自JB/ZQ4558—1997)",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   50
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "4.2 稀油集中润滑系统的主要设备"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 50, "tables": [
+   {"header_rows": 1, "rows": [
+     [["型号"], ["公称流量", "/mL·min-1"], ["公称压力", "/MPa"], ["转速", "/r·min-1"], ["储油器", "容积/L"], ["减速器", "润滑油量", "/L"], ["电动机", "功率", "/kW"], ["减速比"], ["配管", "方式"], ["蓄能器", "容积", "/mL"], ["质量", "/kg"], ["适用范围:", "(1)双线", "式喷射集中", "润滑系统中", "的 电 动 润", "滑泵", "(2)黏度", "值 不 小 于", "120mm2/s的", "润滑油"]],
+     [["DRB-J60Y-H"], ["60"], ["10(J)"], ["100"], ["16"], ["1"], ["0.37"], ["1∶15"], ["环式"], ["50"], ["140"], []],
+     [["DRB-J195Y-H"], ["195"], [], ["75"], ["26"], ["2"], ["0.75"], ["1∶20"], [], [], ["210"], []]],
+    "normalized": {"columns": ["型号", "公称流量 /mL·min-1", "公称压力 /MPa", "转速 /r·min-1", "储油器 容积/L", "减速器 润滑油量 /L", "电动机 功率 /kW", "减速比", "配管 方式", "蓄能器 容积 /mL", "质量 /kg", "适用范围: (1)双线 式喷射集中 润滑系统中 的 电 动 润 滑泵 (2)黏度 值 不 小 于 120mm2/s的 润滑油"],
+     "rows": [
+      ["DRB-J60Y-H", "60", "10(J)", "100", "16", "1", "0.37", "1∶15", "环式", "50", "140", null],
+      ["DRB-J195Y-H", "195", null, "75", "26", "2", "0.75", "1∶20", null, null, "210", null]],
+     "unaligned": [
+      ]}}]}]
+}

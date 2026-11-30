@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 13-1-20「滚珠丝杠副精度项目」的原样数据（第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 13-1-20 \"滚珠丝杠副精度项目\" as printed (第13篇  螺旋传动、摩擦轮传动 / 第1章  螺旋传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 751 页表 13-1-20，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 751, table 13-1-20, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "13-1-20",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "滚珠丝杠副精度项目",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   751
+  ],
+  "part": "第13篇  螺旋传动、摩擦轮传动",
+  "chapter": "第1章  螺旋传动",
+  "section": "2.5 滚珠丝杠副精度标准(摘自GB/T17587.3—1998)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 751, "tables": [
+   {"header_rows": 5, "rows": [
+     [["每一基准长度的行程偏差"], ["滚 珠 丝 杠 副 类 型"], []],
+     [[], ["P"], ["T"]],
+     [[], ["检 验 项 目"], []],
+     [["有效行程l 内行程补偿值C", "u"], ["用户自定"], ["C=0"]],
+     [["目标行程公差e", "p"], ["表13-1-21值"], ["l", "e =2 u V ,V 见表13-1-22", "p 300 300p 300p"]]],
+    "normalized": {"columns": ["每一基准长度的行程偏差 / 有效行程l 内行程补偿值C u / 目标行程公差e p", "滚 珠 丝 杠 副 类 型 / P / 检 验 项 目 / 用户自定 / 表13-1-21值", "滚 珠 丝 杠 副 类 型 / T / 检 验 项 目 / C=0 / l e =2 u V ,V 见表13-1-22 p 300 300p 300p"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

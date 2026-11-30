@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 23-5-33「ISO5599阀界面尺寸」的原样数据（第23篇  气压传动 / 第5章  方向控制阀、流体阀、流量控制阀及阀岛）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 23-5-33 \"ISO5599阀界面尺寸\" as printed (第23篇  气压传动 / 第5章  方向控制阀、流体阀、流量控制阀及阀岛). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 1592 页表 23-5-33，手册注明依据 ISO 5599。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 1592, table 23-5-33, citing ISO 5599. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "23-5-33",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "ISO5599阀界面尺寸",
+ "standards": [
+  "ISO 5599"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   1592
+  ],
+  "part": "第23篇  气压传动",
+  "chapter": "第5章  方向控制阀、流体阀、流量控制阀及阀岛",
+  "section": "6.4 符合ISO5599标准的电磁换向阀"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1592, "text": ["ISO5599标准电磁换向阀最主要界面尺寸反映在B、D、", "W及Y,如表23-5-33中有三角记号。2B、4B、D为四个螺", "钉安装尺寸,W为两个阀中心距离,即反映阀的宽度。凡符", "合ISO5599标准电磁换向阀,2B、4B、D四个螺钉安装尺寸", "是相同的,但W尺寸只能比其小", "ISO阀安装面尺寸(不带电气接头)", "mm"]}]
+}

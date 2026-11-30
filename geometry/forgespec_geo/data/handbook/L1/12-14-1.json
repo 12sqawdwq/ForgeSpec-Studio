@@ -1,0 +1,36 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 12-14-1「扭杆弹簧材料性能」的原样数据（第12篇  弹簧 / 第14章  扭杆弹簧）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 12-14-1 \"扭杆弹簧材料性能\" as printed (第12篇  弹簧 / 第14章  扭杆弹簧). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 651 页表 12-14-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 651, table 12-14-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "12-14-1",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "扭杆弹簧材料性能",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   651
+  ],
+  "part": "第12篇  弹簧",
+  "chapter": "第14章  扭杆弹簧",
+  "section": "扭杆弹簧的材料和许用应力"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 651, "tables": [
+   {"header_rows": 1, "rows": [
+     [["材 料"], ["屈服点σ /MPa", "s"], ["疲劳强度σ /MPa", "-1"], ["剪切疲劳强度τ /MPa", "-1"], ["许用剪切应力τ /MPa", "p"], ["弹性模量E/MPa"], ["切变模量G/MPa"]],
+     [["45CrNiMoVA", "50CrVA", "60Si2MnA"], ["1270~1370", "1078", "1372"], ["800", "510", "529"], ["440"], ["810~890", "735", "785"], ["207760", "196000"], ["76000"]]],
+    "normalized": {"columns": ["材 料", "屈服点σ /MPa s", "疲劳强度σ /MPa -1", "剪切疲劳强度τ /MPa -1", "许用剪切应力τ /MPa p", "弹性模量E/MPa", "切变模量G/MPa"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 1, "cells": [["45CrNiMoVA", "50CrVA", "60Si2MnA"], ["1270~1370", "1078", "1372"], ["800", "510", "529"], ["440"], ["810~890", "735", "785"], ["207760", "196000"], ["76000"]]}]}}]}]
+}

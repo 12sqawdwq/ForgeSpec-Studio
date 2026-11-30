@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 10-2-110「螺母规格及性能等级」的原样数据（第10篇  操作件、小五金及管件 / 第2章  管件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 10-2-110 \"螺母规格及性能等级\" as printed (第10篇  操作件、小五金及管件 / 第2章  管件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1688 页表 10-2-110，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1688, table 10-2-110, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "10-2-110",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "螺母规格及性能等级",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1688
+  ],
+  "part": "第10篇  操作件、小五金及管件",
+  "chapter": "第2章  管件",
+  "section": "9.1 紧固件的型式与尺寸"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1688, "tables": [
+   {"header_rows": 4, "rows": [
+     [["型式"], ["螺纹规格"], ["性能等级"], ["材料牌号"]],
+     [["1型六角螺母", "(商品紧固件)"], ["M10、M12、M14、M16、M20、M24"], ["5、8、A2-50、A2-70、A2-80、", "A4-50、A4-70、A4-80"], ["—"]],
+     [[], ["M27、M30、M33、M36"], ["5、8、A2-50、A4-50"], []],
+     [["大六角螺母", "(专用紧固件)"], ["M12、M14、M16、M20、M24、M27、", "M30、M33、M36×3、M39×3、", "M42×3、M45×3、M48×3、", "M52×3、M56×3、M64×3、", "M72×3、M76×3、M80×3、M90×3"], ["—"], ["35、45、30CrMoA、35CrMoA、", "42CrMoA、06Cr19Ni10、", "06Cr17Ni12Mo2"]]],
+    "normalized": {"columns": ["型式 / 1型六角螺母 (商品紧固件) / 大六角螺母 (专用紧固件)", "螺纹规格 / M10、M12、M14、M16、M20、M24 / M27、M30、M33、M36 / M12、M14、M16、M20、M24、M27、 M30、M33、M36×3、M39×3、 M42×3、M45×3、M48×3、 M52×3、M56×3、M64×3、 M72×3、M76×3、M80×3、M90×3", "性能等级 / 5、8、A2-50、A2-70、A2-80、 A4-50、A4-70、A4-80 / 5、8、A2-50、A4-50 / —", "材料牌号 / — / 5、8、A2-50、A4-50 / 35、45、30CrMoA、35CrMoA、 42CrMoA、06Cr19Ni10、 06Cr17Ni12Mo2"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

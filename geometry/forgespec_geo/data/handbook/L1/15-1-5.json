@@ -1,0 +1,40 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-5「1.2.1 模数(摘自GB/T1357—2008)」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-5 \"1.2.1 模数(摘自GB/T1357—2008)\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 960 页表 15-1-5，手册注明依据 GB/T 1357—2008、ISO 54。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 960, table 15-1-5, citing GB/T 1357—2008, ISO 54. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-5",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "1.2.1 模数(摘自GB/T1357—2008)",
+ "standards": [
+  "GB/T 1357—2008",
+  "ISO 54"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   960
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "1.2 渐开线圆柱齿轮模数"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 960, "tables": [
+   {"header_rows": 2, "rows": [
+     [["系列"], [], ["系列"], [], ["系列"], []],
+     [["I"], ["II"], ["I"], ["II"], ["I"], ["II"]],
+     [["1", "1.25", "1.5", "2", "2.5", "3", "4"], ["1.125", "1.375", "1.75", "2.25", "2.75", "3.5"], ["5", "6", "8", "10", "12"], ["4.5", "5.5", "(6.5)", "7", "9", "11"], ["16", "20", "25", "32", "40", "50"], ["14", "18", "22", "28", "36", "45"]]],
+    "normalized": {"columns": ["系列 / I", "系列 / II", "系列 / I", "系列 / II", "系列 / I", "系列 / II"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 2, "cells": [["1", "1.25", "1.5", "2", "2.5", "3", "4"], ["1.125", "1.375", "1.75", "2.25", "2.75", "3.5"], ["5", "6", "8", "10", "12"], ["4.5", "5.5", "(6.5)", "7", "9", "11"], ["16", "20", "25", "32", "40", "50"], ["14", "18", "22", "28", "36", "45"]]}]}}]}]
+}

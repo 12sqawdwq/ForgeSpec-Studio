@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-1-10「整体无衬正滑动轴承」的原样数据（第8篇  轴承 / 第1章  滑动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-1-10 \"整体无衬正滑动轴承\" as printed (第8篇  轴承 / 第1章  滑动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 849 页表 8-1-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 849, table 8-1-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-1-10",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "整体无衬正滑动轴承",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   849
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第1章  滑动轴承",
+  "section": "3.4 滑动轴承的常见结构型式"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 849, "text": ["整体无衬正滑动轴承", "C1", "d", "l,b", "d1", "l1", "h1", "C", "r", "h", "L", "型式", "(H11)", "±0.5", "16", "12", "30", "70", "20", "18", "9", "40", "18", "20", "12", "35", "50", "70", "20", "20", "10", "42", "22", "自", "1", "2", "25", "行", "14", "40", "60", "80", "24", "24", "10", "50", "28", "考", "型", "型", "30", "虑", "14", "50", "75", "90", "26", "26", "10", "54", "32", "36", "14", "60", "90", "100", "28", "28", "12", "58", "38"]}]
+}

@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 14-2-12「轴面齿廓尺寸(摘自GB/T1243—2006)」的原样数据（第14篇  带、 链传动 / 第2章  链传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 14-2-12 \"轴面齿廓尺寸(摘自GB/T1243—2006)\" as printed (第14篇  带、 链传动 / 第2章  链传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 912 页表 14-2-12，手册注明依据 GB/T 1243—2006。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 912, table 14-2-12, citing GB/T 1243—2006. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "14-2-12",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "轴面齿廓尺寸(摘自GB/T1243—2006)",
+ "standards": [
+  "GB/T 1243—2006"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   912
+  ],
+  "part": "第14篇  带、 链传动",
+  "chapter": "第2章  链传动",
+  "section": ") p-0.5d1"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 912, "tables": [
+   {"header_rows": 7, "rows": [
+     [["名 称"], [], ["计 算 公 式"], [], ["说 明"]],
+     [[], [], ["p≤12.7"], ["p>12.7"], []],
+     [["齿宽b", "f1"], ["单排", "双排、三排", "四排以上"], ["0.93b", "1", "0.91b", "1", "0.88b", "1"], ["0.95b", "1", "0.93b", "1"], ["当p>12.7时,经制造厂同意,亦", "可使用p≤12.7时的齿宽。 b 见", "1", "表14-2-1"]],
+     [["链轮齿总宽b", "fn"], [], ["b =(n-1)p+b", "fn t f1"], [], ["n———排数"]],
+     [["齿侧半径r", "x"], [], ["r =p", "x公称"], [], []],
+     [["齿侧倒角b", "a"], [], ["链号为081、083、084及085时,b =0.06p", "a公称", "其他链号时,b =0.13p", "a公称"], [], []],
+     [["齿侧凸缘(或排间槽)圆角半径r", "a"], [], ["r ≈0.04p", "a"], [], []]],
+    "normalized": {"columns": ["名 称 / 齿宽b f1 / 链轮齿总宽b fn / 齿侧半径r x / 齿侧倒角b a / 齿侧凸缘(或排间槽)圆角半径r a", "名 称 / 单排 双排、三排 四排以上 / 链轮齿总宽b fn / 齿侧半径r x / 齿侧倒角b a", "计 算 公 式 / p≤12.7 / 0.93b 1 0.91b 1 0.88b 1 / b =(n-1)p+b fn t f1 / r =p x公称 / 链号为081、083、084及085时,b =0.06p a公称 其他链号时,b =0.13p a公称 / r ≈0.04p a", "计 算 公 式 / p>12.7 / 0.95b 1 0.93b 1 / b =(n-1)p+b fn t f1 / r =p x公称 / 链号为081、083、084及085时,b =0.06p a公称 其他链号时,b =0.13p a公称", "说 明 / p>12.7 / 当p>12.7时,经制造厂同意,亦 可使用p≤12.7时的齿宽。 b 见 1 表14-2-1 / n———排数 / r =p x公称 / 链号为081、083、084及085时,b =0.06p a公称 其他链号时,b =0.13p a公称"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

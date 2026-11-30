@@ -1,0 +1,39 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-65「基准面与安装面形状公差」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-65 \"基准面与安装面形状公差\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1063 页表 15-1-65，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1063, table 15-1-65, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-65",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "基准面与安装面形状公差",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1063
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "6.5 齿轮坯的精度"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1063, "tables": [
+   {"header_rows": 5, "rows": [
+     [["确定轴线的基准面"], ["公差项目"], [], []],
+     [[], ["圆度"], ["圆柱度"], ["平面度"]],
+     [["两个“短的”圆柱或圆锥形基准面"], ["0.04(L/b)F 或0.1F", "β p", "取两者中之小值"], ["—"], ["—"]],
+     [["一个“长的”圆柱或圆锥形基准面"], ["—"], ["0.04(L/b)F 或0.1F", "β p", "取两者中之小值"], ["—"]],
+     [["一个短的圆柱面和一个端面"], ["0.06F", "p"], ["—"], ["0.06(D /b)F", "d β"]]],
+    "normalized": {"columns": ["确定轴线的基准面 / 两个“短的”圆柱或圆锥形基准面 / 一个“长的”圆柱或圆锥形基准面 / 一个短的圆柱面和一个端面", "公差项目 / 圆度 / 0.04(L/b)F 或0.1F β p 取两者中之小值 / — / 0.06F p", "公差项目 / 圆柱度 / — / 0.04(L/b)F 或0.1F β p 取两者中之小值", "公差项目 / 平面度 / — / 0.06(D /b)F d β"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

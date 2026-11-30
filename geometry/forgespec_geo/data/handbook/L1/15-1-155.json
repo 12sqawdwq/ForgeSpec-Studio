@@ -1,0 +1,50 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-1-155「可锻铸铁力学性能」的原样数据（第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-1-155 \"可锻铸铁力学性能\" as printed (第15篇  齿轮传动 / 第1章  渐开线圆柱齿轮传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1152 页表 15-1-155，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1152, table 15-1-155, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-1-155",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "可锻铸铁力学性能",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1152
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第1章  渐开线圆柱齿轮传动",
+  "section": "10.2 齿轮用铸铁"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1152, "tables": [
+   {"header_rows": 3, "rows": [
+     [["类 型"], ["牌 号"], [], ["试样直径", "/mm"], ["抗拉强度σ", "b"], ["屈服强度σ", "0.2"], ["伸长率δ/%", "(L=3d)"], ["硬 度", "HBS"]],
+     [[], ["A"], ["B"], [], ["MPa≥"], [], [], []],
+     [["黑心可锻铸铁"], ["KTH300-06"], [], ["12或15"], ["300"], [], ["6"], ["<150"]],
+     [[], [], ["KTH330-08"], [], ["330"], [], ["8"], []],
+     [[], ["KTH350-10"], [], [], ["350"], ["200"], ["10"], []],
+     [[], [], ["KTH370-12"], [], ["370"], [], ["12"], []],
+     [["珠光体可锻铸铁"], ["KTZ450-06"], [], ["12或15"], ["450"], ["270"], ["6"], ["150~200"]],
+     [[], ["KTZ550-04"], [], [], ["550"], ["340"], ["4"], ["180~250"]],
+     [[], ["KTZ650-02"], [], [], ["650"], ["430"], ["2"], ["210~260"]],
+     [[], ["KTZ700-02"], [], [], ["700"], ["530"], ["2"], ["210~290"]]],
+    "normalized": {"columns": ["类 型 / 黑心可锻铸铁", "牌 号 / A / KTH300-06", "牌 号 / B", "试样直径 /mm / B / 12或15", "抗拉强度σ b / MPa≥ / 300", "屈服强度σ 0.2 / MPa≥", "伸长率δ/% (L=3d) / MPa≥ / 6", "硬 度 HBS / MPa≥ / <150"],
+     "rows": [
+      [null, null, "KTH330-08", null, "330", null, "8", null],
+      [null, "KTH350-10", null, null, "350", "200", "10", null],
+      [null, null, "KTH370-12", null, "370", null, "12", null],
+      ["珠光体可锻铸铁", "KTZ450-06", null, "12或15", "450", "270", "6", "150~200"],
+      [null, "KTZ550-04", null, null, "550", "340", "4", "180~250"],
+      [null, "KTZ650-02", null, null, "650", "430", "2", "210~260"],
+      [null, "KTZ700-02", null, null, "700", "530", "2", "210~290"]],
+     "unaligned": [
+      ]}}]}]
+}

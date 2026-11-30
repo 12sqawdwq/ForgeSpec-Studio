@@ -1,0 +1,37 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-2-43「链轮径向轴向跳动」的原样数据（第9篇  起重运输机械零部件 / 第2章  输送机零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-2-43 \"链轮径向轴向跳动\" as printed (第9篇  起重运输机械零部件 / 第2章  输送机零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1555 页表 9-2-43，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1555, table 9-2-43, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-2-43",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "链轮径向轴向跳动",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1555
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第2章  输送机零部件",
+  "section": ") -d1"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1555, "tables": [
+   {"header_rows": 3, "rows": [
+     [["项目"], ["要 求"]],
+     [["径向跳动"], ["在轴孔和齿根圆之间的径向圆跳动量的指示器读数值不应大于下列两值中较大的数值:(0.0008d +0.08)mm,或", "f", "0.15mm,最大可达0.76mm"]],
+     [["轴向跳动"], ["以轴孔和齿部侧面的平面部分为测得的轴向跳动指示器读数值不应超过下列计算值:(0.0009d +0.08)mm,最大可", "f", "达1.14mm,对于焊接链轮,如果上式计算值较小,可以采用0.25mm"]]],
+    "normalized": {"columns": ["项目 / 径向跳动 / 轴向跳动", "要 求 / 在轴孔和齿根圆之间的径向圆跳动量的指示器读数值不应大于下列两值中较大的数值:(0.0008d +0.08)mm,或 f 0.15mm,最大可达0.76mm / 以轴孔和齿部侧面的平面部分为测得的轴向跳动指示器读数值不应超过下列计算值:(0.0009d +0.08)mm,最大可 f 达1.14mm,对于焊接链轮,如果上式计算值较小,可以采用0.25mm"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

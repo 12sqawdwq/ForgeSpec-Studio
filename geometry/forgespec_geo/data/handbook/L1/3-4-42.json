@@ -1,0 +1,31 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-4-42「钛-不锈钢复合板(摘自GB/T8546—2007)」的原样数据（第3篇  常用机械工程材料 / 第4章  其他材料及制品）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-4-42 \"钛-不锈钢复合板(摘自GB/T8546—2007)\" as printed (第3篇  常用机械工程材料 / 第4章  其他材料及制品). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1634 页表 3-4-42，手册注明依据 GB 8547—2006、GB/T 8546—2007。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1634, table 3-4-42, citing GB 8547—2006, GB/T 8546—2007. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-4-42",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "钛-不锈钢复合板(摘自GB/T8546—2007)",
+ "standards": [
+  "GB 8547—2006",
+  "GB/T 8546—2007"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1634
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第4章  其他材料及制品",
+  "section": "5.1 复合钢板"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1634, "text": ["用于过渡接", "头、法兰等高", "结合强度,不", "允许不结合区", "存在的某些特", "0类(B0)", "殊用途"]}]
+}

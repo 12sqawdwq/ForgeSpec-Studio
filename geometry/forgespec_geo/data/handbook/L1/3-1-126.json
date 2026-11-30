@@ -1,0 +1,53 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 3-1-126「重要用途低碳钢丝(摘自YB/T5032—2006)」的原样数据（第3篇  常用机械工程材料 / 第1章  黑色金属材料）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 3-1-126 \"重要用途低碳钢丝(摘自YB/T5032—2006)\" as printed (第3篇  常用机械工程材料 / 第1章  黑色金属材料). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1344 页表 3-1-126，手册注明依据 YB/T 5032—2006。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1344, table 3-1-126, citing YB/T 5032—2006. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "3-1-126",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "重要用途低碳钢丝(摘自YB/T5032—2006)",
+ "standards": [
+  "YB/T 5032—2006"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1344
+  ],
+  "part": "第3篇  常用机械工程材料",
+  "chapter": "第1章  黑色金属材料",
+  "section": "3.4 钢丝"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1344, "tables": [
+   {"header_rows": 2, "rows": [
+     [["公称直径/mm"], ["抗拉强度/ (N/mm2), ≥"], [], ["扭转次数/(次/360°)", "≥"], ["弯曲次数/(次/180°)", "≥"]],
+     [[], ["光面"], ["镀锌"], [], []],
+     [["0.3", "0.4", "0.5", "0.6", "0.8", "1.0", "1.2", "1.4", "1.6", "1.8", "2.0", "2.3", "2.6", "3.0", "3.5", "4.0", "4.5", "5.0", "6.0"], ["395"], ["365"], ["30", "30", "30", "30", "30", "25", "25", "20", "20", "18", "18", "15", "15", "12", "12", "10", "10", "8", "6"], ["打结拉伸试验抗拉强度:", "光面≥225MPa", "镀锌≥185MPa"]],
+     [[], [], [], [], ["22", "18", "14", "12", "12", "10", "10", "8", "10", "10", "8", "8", "6", "3"]]],
+    "normalized": {"columns": ["公称直径/mm", "抗拉强度/ (N/mm2), ≥ / 光面", "抗拉强度/ (N/mm2), ≥ / 镀锌", "扭转次数/(次/360°) ≥", "弯曲次数/(次/180°) ≥"],
+     "rows": [
+      [null, null, null, null, "22"],
+      [null, null, null, null, "18"],
+      [null, null, null, null, "14"],
+      [null, null, null, null, "12"],
+      [null, null, null, null, "12"],
+      [null, null, null, null, "10"],
+      [null, null, null, null, "10"],
+      [null, null, null, null, "8"],
+      [null, null, null, null, "10"],
+      [null, null, null, null, "10"],
+      [null, null, null, null, "8"],
+      [null, null, null, null, "8"],
+      [null, null, null, null, "6"],
+      [null, null, null, null, "3"]],
+     "unaligned": [
+      {"row": 2, "cells": [["0.3", "0.4", "0.5", "0.6", "0.8", "1.0", "1.2", "1.4", "1.6", "1.8", "2.0", "2.3", "2.6", "3.0", "3.5", "4.0", "4.5", "5.0", "6.0"], ["395"], ["365"], ["30", "30", "30", "30", "30", "25", "25", "20", "20", "18", "18", "15", "15", "12", "12", "10", "10", "8", "6"], ["打结拉伸试验抗拉强度:", "光面≥225MPa", "镀锌≥185MPa"]]}]}}]}]
+}

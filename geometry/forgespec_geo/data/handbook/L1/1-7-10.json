@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 1-7-10「低温试验方法」的原样数据（第1篇   一般设计资料 / 第7章  表面技术）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 1-7-10 \"低温试验方法\" as printed (第1篇   一般设计资料 / 第7章  表面技术). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 578 页表 1-7-10，手册注明依据 GB/T 14522、GB/T 2423.1。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 578, table 1-7-10, citing GB/T 14522, GB/T 2423.1. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "1-7-10",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "低温试验方法",
+ "standards": [
+  "GB/T 14522",
+  "GB/T 2423.1"
+ ],
+ "source": {
+  "volume": 1,
+  "pages": [
+   578
+  ],
+  "part": "第1篇   一般设计资料",
+  "chapter": "第7章  表面技术",
+  "section": "3.2 试验方法"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 578, "tables": [
+   {"header_rows": 4, "rows": [
+     [["表1-7-10 低温试验"], []],
+     [["按GB/T2423.1规定的低温试验方法考核在寒带、寒温带地区使用的机械产品的涂、镀层质量"], []],
+     [["试验温度"], ["-30°C、-40°C、-55°C 试验周期 2h、16h、72h或96h"]],
+     [["说明"], ["1. 根据产品所到地区或需方要求选其中一个试验温度及试验周期进行试验", "2. 试验后按表1-7-4及表1-7-5检验及评定等级"]]],
+    "normalized": {"columns": ["表1-7-10 低温试验 / 按GB/T2423.1规定的低温试验方法考核在寒带、寒温带地区使用的机械产品的涂、镀层质量 / 试验温度 / 说明", "表1-7-10 低温试验 / 按GB/T2423.1规定的低温试验方法考核在寒带、寒温带地区使用的机械产品的涂、镀层质量 / -30°C、-40°C、-55°C 试验周期 2h、16h、72h或96h / 1. 根据产品所到地区或需方要求选其中一个试验温度及试验周期进行试验 2. 试验后按表1-7-4及表1-7-5检验及评定等级"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

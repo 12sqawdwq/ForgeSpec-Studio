@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-120「吊耳C值表」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-120 \"吊耳C值表\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1495 页表 9-1-120，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1495, table 9-1-120, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-120",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "吊耳C值表",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1495
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "6.2 吊耳"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1495, "text": ["d5(H8)", "25", "32", "40", "50", "65", "80", "100", "125", "160", "200", "2.5", "2.5", "2.5", "4", "4", "6", "10", "10", "10", "16", "C", "7", "车轮及安全装置", "7.1 车轮", "7.1.1 车轮的校验计算(摘自GB/T3811—2008)", "车轮应根据等效工作轮压进行疲劳强度校验计算,应根据最大轮压进行静强度校验计算。"]}]
+}

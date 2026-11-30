@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 2-3-29「对称度未注公差值」的原样数据（第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第3章  几何公差）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 2-3-29 \"对称度未注公差值\" as printed (第2篇  机械制图、极限与配合、形状和位置公差及表面结构 / 第3章  几何公差). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1085 页表 2-3-29，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1085, table 2-3-29, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "2-3-29",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "对称度未注公差值",
+ "standards": [],
+ "source": {
+  "volume": 1,
+  "pages": [
+   1085
+  ],
+  "part": "第2篇  机械制图、极限与配合、形状和位置公差及表面结构",
+  "chapter": "第3章  几何公差",
+  "section": "几何公差的公差值或数系表及应用举例"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1085, "tables": [
+   {"header_rows": 2, "rows": [
+     [["公差等级"], ["基 本 长 度 范 围"], [], [], []],
+     [[], ["≤100"], [">100~300"], [">300~1000"], [">1000~3000"]],
+     [["H"], ["0.5"], [], [], []],
+     [["K"], ["0.6"], [], ["0.8"], ["1"]],
+     [["L"], ["0.6"], ["1"], ["1.5"], ["2"]]],
+    "normalized": {"columns": ["公差等级", "基 本 长 度 范 围 / ≤100", "基 本 长 度 范 围 / >100~300", "基 本 长 度 范 围 / >300~1000", "基 本 长 度 范 围 / >1000~3000"],
+     "rows": [
+      ["H", "0.5", null, null, null],
+      ["K", "0.6", null, "0.8", "1"],
+      ["L", "0.6", "1", "1.5", "2"]],
+     "unaligned": [
+      ]}}]}]
+}

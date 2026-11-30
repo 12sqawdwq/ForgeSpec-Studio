@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 8-2-11「轴承材料改变代号」的原样数据（第8篇  轴承 / 第2章  滚动轴承）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 8-2-11 \"轴承材料改变代号\" as printed (第8篇  轴承 / 第2章  滚动轴承). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1049 页表 8-2-11，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1049, table 8-2-11, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "8-2-11",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "轴承材料改变代号",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1049
+  ],
+  "part": "第8篇  轴承",
+  "chapter": "第2章  滚动轴承",
+  "section": "2.1 滚动轴承代号(摘自GB/T272—1993、JB/T2974—2004)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1049, "text": ["代  号", "含  义", "示  例", "/HE", "电渣重熔轴承钢(军用钢)ZGCr-15制造", "6204/HE", "套圈,滚动体和保", "/HA", "真空冶炼轴承钢制造", "6204/HA", "持架或仅是套圈和", "/HU", "不可淬硬不锈钢1Cr18Ni9Ti制造", "6004/HU", "滚动体由:", "/HV", "可淬硬不锈钢(/HV-9Cr18;/HV1-9Cr18Mo/HV2-GCr18Mo)制造", "6014/HV", "套圈、滚动体由耐热钢(/HN-Cr4Mo4V;/HN1-Cr14Mo4;/HN2-Cr15Mo4V;/HN3-", "/HN", "NU208/HN", "W18Cr4V)制造", "套圈和滚动体或仅是套圈由渗碳钢(/HC-20Cr2Ni4A;/HC1-20Cr2Mn2MoA;/HC2-", "/HC", "—", "15Mn)制造", "/HP", "铍青铜或其他防磁材料制造,材料有变化时,附加数字表示", "—", "套圈和滚动体由:", "/HQ", "非金属材料(/HQ-塑料;/HQ1-陶瓷)制造", "—", "/HG", "套圈和滚动体或仅是套圈由其他轴承钢(/HG-5CrMnMo;/HG1-55SiMoVA)制造", "—", "/CS", "轴承零件采用碳素结构钢制造", "—"]}]
+}

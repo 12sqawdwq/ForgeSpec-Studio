@@ -1,0 +1,30 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 11-1-109「37°扩口软管接头尺寸」的原样数据（第11篇  润滑与密封 / 第1章  润滑方法及润滑装置）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 11-1-109 \"37°扩口软管接头尺寸\" as printed (第11篇  润滑与密封 / 第1章  润滑方法及润滑装置). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 140 页表 11-1-109，手册注明依据 GB/T 9065.5—2010。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 140, table 11-1-109, citing GB/T 9065.5—2010. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "11-1-109",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "37°扩口软管接头尺寸",
+ "standards": [
+  "GB/T 9065.5—2010"
+ ],
+ "source": {
+  "volume": 3,
+  "pages": [
+   140
+  ],
+  "part": "第11篇  润滑与密封",
+  "chapter": "第1章  润滑方法及润滑装置",
+  "section": "5.4 干油集中润滑系统的管路附件"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 140, "text": ["[直通型(SWS)、45°弯曲型(SWE45)、90°弯曲型(SWE型)]", "mm", "S\u0014", "e", "\u0013", "d\u0014", "φ", "a", "d\u0016", "d\u0015", "d\u0015", "d\u0014", "φ", "φ", "φ", "φ", "L\u0018", "L\u0014", "φ", "S\u0014", "d\u0016", "L\u0017", "ᒇᄰด ᆬ ᓞྟ", "ᄿ(SWS)", "a", "e", "\u0013!ᅬཎด ᆬ ᓞྟ", "ᄿSWE(S  M  L)", "ǃ ǃ", "e", "\u0017\u0018", "b", "S\u0014", "(1)在更换O形圈时,管子的自由长度宜位于左侧,以", "d\u0015", "d\u0014", "φ", "φ", "便螺母可以向O形圈沟槽后面移动", "L\u0016", "(2)软管接头与软管之间的扣压方法是可选的", "φ", "d\u0016", "(3)管接头的细节符合ISO8434-1和ISO8434-4", "a", "a为螺纹", "L\u0015", "S1为六角形相对平面间宽度(扳手尺寸)", "e", "\u0017\u0018!ᅬཎด ᆬ ᓞྟ", "ᄿ(SWE45)"]}]
+}

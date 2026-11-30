@@ -1,0 +1,41 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 21-8-15「管接头推荐材料」的原样数据（第21篇  液压传动 / 第8章  液压辅助件及液压泵站）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 21-8-15 \"管接头推荐材料\" as printed (第21篇  液压传动 / 第8章  液压辅助件及液压泵站). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 628 页表 21-8-15，手册注明依据 GB/T 699。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 628, table 21-8-15, citing GB/T 699. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "21-8-15",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "管接头推荐材料",
+ "standards": [
+  "GB/T 699"
+ ],
+ "source": {
+  "volume": 5,
+  "pages": [
+   628
+  ],
+  "part": "第21篇  液压传动",
+  "chapter": "第8章  液压辅助件及液压泵站",
+  "section": "1.2 管接头"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 628, "tables": [
+   {"header_rows": 5, "rows": [
+     [["零 件 名 称"], ["牌 号"], ["标 准 号"]],
+     [["接头体、螺母"], ["35、45"], ["GB/T699"]],
+     [[], ["0Cr18Ni9"], ["GB/T1220"]],
+     [["焊接接管、垫片"], ["20"], ["GB/T699"]],
+     [["垫圈"], ["纯铜"], ["GB/T5231"]]],
+    "normalized": {"columns": ["零 件 名 称 / 接头体、螺母 / 焊接接管、垫片 / 垫圈", "牌 号 / 35、45 / 0Cr18Ni9 / 20 / 纯铜", "标 准 号 / GB/T699 / GB/T1220 / GB/T5231"],
+     "rows": [
+      ],
+     "unaligned": [
+      ]}}]}]
+}

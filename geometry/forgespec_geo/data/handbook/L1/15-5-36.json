@@ -1,0 +1,38 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 15-5-36「最小侧隙jnmin」的原样数据（第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 15-5-36 \"最小侧隙jnmin\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1461 页表 15-5-36，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1461, table 15-5-36, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "15-5-36",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "最小侧隙jnmin",
+ "standards": [],
+ "source": {
+  "volume": 3,
+  "pages": [
+   1461
+  ],
+  "part": "第15篇  齿轮传动",
+  "chapter": "第5章  渐开线圆柱齿轮行星传动",
+  "section": "7.1 对齿轮的要求"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 1461, "tables": [
+   {"header_rows": 2, "rows": [
+     [["侧隙种类"], ["中心距/mm"], [], [], [], [], [], [], [], [], []],
+     [[], ["≤80"], [">80~125"], [">125~180"], [">180~250"], [">250~315"], [">315~400"], [">400~500"], [">500~630"], [">630~800"], [">800~1000"]],
+     [["a", "b"], ["190", "120"], ["220", "140"], ["250", "160"], ["290", "185"], ["320", "210"], ["360", "230"], ["400", "250"], ["440", "280"], ["500", "320"], ["560", "360"]]],
+    "normalized": {"columns": ["侧隙种类", "中心距/mm / ≤80", "中心距/mm / >80~125", "中心距/mm / >125~180", "中心距/mm / >180~250", "中心距/mm / >250~315", "中心距/mm / >315~400", "中心距/mm / >400~500", "中心距/mm / >500~630", "中心距/mm / >630~800", "中心距/mm / >800~1000"],
+     "rows": [
+      ["a", "190", "220", "250", "290", "320", "360", "400", "440", "500", "560"],
+      ["b", "120", "140", "160", "185", "210", "230", "250", "280", "320", "360"]],
+     "unaligned": [
+      ]}}]}]
+}

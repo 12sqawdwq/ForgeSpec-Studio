@@ -1,0 +1,28 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 9-1-92「滑轮允许几何公差」的原样数据（第9篇  起重运输机械零部件 / 第1章  起重机械零部件）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 9-1-92 \"滑轮允许几何公差\" as printed (第9篇  起重运输机械零部件 / 第1章  起重机械零部件). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1470 页表 9-1-92，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1470, table 9-1-92, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "9-1-92",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "滑轮允许几何公差",
+ "standards": [],
+ "source": {
+  "volume": 2,
+  "pages": [
+   1470
+  ],
+  "part": "第9篇  起重运输机械零部件",
+  "chapter": "第1章  起重机械零部件",
+  "section": "4.3 起重机用滑轮(摘自GB/T27546—2011)"
+ },
+ "status": "text_only",
+ "note": null,
+ "segments": [
+  {"page": 1470, "text": ["种类", "符号", "项目", "符号说明", "允许的几何公差", "圆柱度公差t1:", "圆柱度", "t1", "t1=(轮毂孔的公差带)/2", "轮毂孔", "形状", "D", "绳槽半径公差带内的线轮廓度公", "差t2:", "线轮廓度", "t2≤绳槽半径极限偏差", "t2", "绳槽断面", "绳槽底圆跳动公差t3:", "绳槽底圆", "铸造滑轮t3=D/1000≤1.0", "A", "跳动", "其他滑轮t3=2.5D/1000", "D", "位置", "t3", "A", "t4", "D", "≤250", "2.0", ">250~500", "2.5", "绳槽侧向", ">500~1000", "3.0", "圆跳动", ">1000~1200", "4.0", "10", ">1200~1500", "5.0", ">1500~1800", "6.0", "t4", "4.3.4 起重机用轧制滑轮尺寸参数", "b", "b", "R", "R", "f", "2", "2", "4", "4", "E", "E", "#\")Eᡓ60000", "D1", "D1", "d1", "D", "d1", "D", "d", "d", "f", "2", "2", "4", "4", "E", "E", "B", "B", "$ᄤEᡓNJ", "D İ1000", "1120", "D", "İ"]}]
+}

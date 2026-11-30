@@ -1,0 +1,43 @@
+{
+ "description": {
+  "zh": "《机械设计手册》表 6-3-44「矩形花键的位置度公差(摘自GB/T1144—2001)」的原样数据（第6篇  连接与紧固 / 第3章  销、键和花键连接）。第一级原始数据：按印刷版式逐格保存，单元格内堆叠的多个值保留为列表，尚未命名列、未做校验，系统不直接使用。",
+  "en": "Handbook table 6-3-44 \"矩形花键的位置度公差(摘自GB/T1144—2001)\" as printed (第6篇  连接与紧固 / 第3章  销、键和花键连接). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 280 页表 6-3-44，手册注明依据 GB/T 1144—2001。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 280, table 6-3-44, citing GB/T 1144—2001. Extracted by geometry/tools/handbook/raw.py without any model."
+ },
+ "table": "6-3-44",
+ "layer": "L1",
+ "tier": "raw",
+ "title": "矩形花键的位置度公差(摘自GB/T1144—2001)",
+ "standards": [
+  "GB/T 1144—2001"
+ ],
+ "source": {
+  "volume": 2,
+  "pages": [
+   280
+  ],
+  "part": "第6篇  连接与紧固",
+  "chapter": "第3章  销、键和花键连接",
+  "section": "3.3 矩形花键(摘自GB/T1144—2001)"
+ },
+ "status": "ruled",
+ "note": null,
+ "segments": [
+  {"page": 280, "tables": [
+   {"header_rows": 1, "rows": [
+     [["键槽宽和键宽B"], [], [], ["3"], ["3.5~6"], ["7~10"], ["12~18"]],
+     [["t", "1"], ["键 槽 宽"], [], ["0.010"], ["0.015"], ["0.020"], ["0.025"]],
+     [[], ["键 宽"], ["滑动、固定"], ["0.010"], ["0.015"], ["0.020"], ["0.025"]],
+     [[], [], ["紧滑动"], ["0.006"], ["0.010"], ["0.013"], ["0.016"]]],
+    "normalized": {"columns": ["键槽宽和键宽B", "", "", "3", "3.5~6", "7~10", "12~18"],
+     "rows": [
+      ["t", "键 槽 宽", null, "0.010", "0.015", "0.020", "0.025"],
+      ["1", "键 槽 宽", null, "0.010", "0.015", "0.020", "0.025"],
+      [null, "键 宽", "滑动、固定", "0.010", "0.015", "0.020", "0.025"],
+      [null, null, "紧滑动", "0.006", "0.010", "0.013", "0.016"]],
+     "unaligned": [
+      ]}}]}]
+}
