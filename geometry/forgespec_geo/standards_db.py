@@ -100,7 +100,7 @@ def _handbook(con: sqlite3.Connection) -> None:
             base, year = STD.match(code).groups()
             years.setdefault(base, set()).update([year] if year else [])
             cites.add((b["table"], base))
-        body, block = [], 0
+        body, block = [s["chapter"], s["section"]], 0
         for seg in b["segments"]:
             body += seg.get("text", [])
             for t in seg.get("tables", []):
@@ -113,7 +113,7 @@ def _handbook(con: sqlite3.Connection) -> None:
                                 [(b["table"], block, u["row"], json.dumps(u["cells"], ensure_ascii=False)) for u in n["unaligned"]])
                 body += n["columns"]
                 block += 1
-        con.execute("INSERT INTO search VALUES (?,?,?)", (b["table"], b["title"], " ".join(body)))
+        con.execute("INSERT INTO search VALUES (?,?,?)", (b["table"], _squeeze(b["title"]), _squeeze(" ".join(body))))
     con.executemany("INSERT INTO standard VALUES (?, ?)", [(c, ",".join(sorted(y)) or None) for c, y in sorted(years.items())])
     con.executemany("INSERT INTO citation VALUES (?, ?)", sorted(cites))
     for r in _csv(INVENTORY):
@@ -176,11 +176,24 @@ def connect(path: Path = DB) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
 
 
+def _squeeze(text: str) -> str:
+    """The handbook spaces out characters ("名  称", "内 六 角"); search ignores all whitespace."""
+    return re.sub(r"\s+", "", text)
+
+
 def search(con: sqlite3.Connection, text: str, limit: int = 20) -> list[dict[str, Any]]:
-    """Handbook tables whose title, column labels or text contain `text` (3 characters or more)."""
-    q = ("SELECT t.id, t.layer, t.title, t.volume, t.pages FROM search s JOIN source_table t ON t.id = s.table_id"
-         " WHERE search MATCH ? ORDER BY rank LIMIT ?")
-    return [dict(zip(("id", "layer", "title", "volume", "pages"), r)) for r in con.execute(q, (f'"{text}"', limit))]
+    """Handbook tables whose title, column labels or text contain `text`, title matches first."""
+    text = _squeeze(text)
+    head = "SELECT t.id, t.layer, t.title, t.volume, t.pages FROM search s JOIN source_table t ON t.id = s.table_id"
+    if len(text) >= 3:
+        rows = con.execute(head + " WHERE search MATCH ? ORDER BY s.title NOT LIKE ?, rank LIMIT ?",
+                           (f'"{text}"', f"%{text}%", limit))
+    else:
+        # The trigram index needs 3 characters; shorter terms such as 齿轮 or 平键 scan the 6000 rows.
+        like = f"%{text}%"
+        rows = con.execute(head + " WHERE s.title LIKE ? OR s.body LIKE ? ORDER BY s.title NOT LIKE ? LIMIT ?",
+                           (like, like, like, limit))
+    return [dict(zip(("id", "layer", "title", "volume", "pages"), r)) for r in rows]
 
 
 def stats(con: sqlite3.Connection) -> list[tuple]:

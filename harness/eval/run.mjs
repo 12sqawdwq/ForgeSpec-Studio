@@ -89,7 +89,8 @@ async function runSession(sc, run) {
   };
 }
 
-const scenarios = JSON.parse(readFileSync(setPath, "utf8"));
+const text = readFileSync(setPath, "utf8");
+const scenarios = setPath.endsWith(".jsonl") ? text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)) : JSON.parse(text);
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
 const jobs = scenarios.filter((s) => !only || only.has(s.id)).flatMap((sc) => Array.from({ length: Number(process.env.REPEAT ?? sc.repeat ?? REPEAT) }, (_, k) => [sc, k + 1]));
 // Interleave scenarios so a slow one does not hold all the concurrency slots.
