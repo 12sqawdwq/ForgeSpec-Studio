@@ -88,6 +88,8 @@ def _handbook(con: sqlite3.Connection) -> None:
     years: dict[str, set[str]] = {}
     cites: set[tuple[str, str]] = set()
     for f in sorted(HANDBOOK.glob("*/*.json")):
+        if f.parent.name == "ocr":  # raw page transcriptions, not inventory tables; datasets are built from them
+            continue
         b = json.loads(f.read_text(encoding="utf-8"))
         s = b["source"]
         con.execute(

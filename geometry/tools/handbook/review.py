@@ -14,6 +14,8 @@ def main():
     records, issues = [], []
     references = defaultdict(list)
     for path in sorted(DATA.glob("*/*.json")):
+        if path.parent.name == "ocr":  # raw page transcriptions, not inventory tables
+            continue
         b = json.loads(path.read_text())
         blocks = [t for s in b["segments"] for t in s.get("tables", [])]
         normalized = [t.get("normalized", {}) for t in blocks]
