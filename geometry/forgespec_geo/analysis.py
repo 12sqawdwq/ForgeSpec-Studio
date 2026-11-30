@@ -16,11 +16,11 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
-from .engine import BOLT_SIZE_PARAMS, INHERIT
+from .engine import BOLT_SIZE_PARAMS, INHERIT, LAYOUT_CLONES, TAPPED_DEPTH_PARAMS, THREAD_PARTNERS
 from .engine import layout as engine_layout
 from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
 from .flatten import flatten, is_hierarchical
-from .spec import DesignSpec, Gap, Param, PartDef, Question, QuestionOption, dump
+from .spec import DesignSpec, Gap, Mate, MateEnd, Param, PartDef, Question, QuestionOption, dump
 
 FASTENER_FAMILIES = {"socket_head_cap_screw", "hex_head_bolt"}
 HOLE_ALIASES = {
@@ -150,6 +150,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         ctx.on_axis = flat.on_axis
     _validate_structure(ctx)
     if not ctx.errors:
+        _complete_bolted_joints(ctx)
         _collect_links(ctx)
         _inherit_params(ctx)
     if not ctx.errors:
@@ -269,6 +270,34 @@ def _collect_links(ctx: Ctx) -> None:
 INHERITED = "inherited from"
 
 
+def _complete_bolted_joints(ctx: Ctx) -> None:
+    """A bolt fastened to only one side of a known bolted joint (cap to block, head to block...)
+    gets the mate to the other side, so both parts take its size and the thread counts as screwed in."""
+    mates = ctx.design.assembly.mates
+    partners: dict[str, set[str]] = {}
+    for m in mates:
+        partners.setdefault(m.a.instanceId, set()).add(m.b.instanceId)
+        partners.setdefault(m.b.instanceId, set()).add(m.a.instanceId)
+    sides = {**THREAD_PARTNERS, **{v: k for k, v in THREAD_PARTNERS.items()}}
+    fam_of = lambda iid: ctx.families.get(ctx.inst_part.get(iid, ""), "")  # noqa: E731 - local lookup
+    for m in list(mates):
+        if m.type != "fastened":
+            continue
+        for bolt, hole in ((m.a, m.b), (m.b, m.a)):
+            if _std_kind(ctx.parts[ctx.inst_part[bolt.instanceId]]) != "screw" or (fam_of(hole.instanceId), hole.interface) not in sides:
+                continue
+            other_fam, other_iface = sides[(fam_of(hole.instanceId), hole.interface)]
+            if any(fam_of(i) == other_fam for i in partners.get(bolt.instanceId, ())):
+                continue  # the model mated both sides
+            target = next((i for i in sorted(partners.get(hole.instanceId, ())) if fam_of(i) == other_fam), None)
+            if target is None:
+                continue
+            mates.append(Mate(id=f"{m.id}:joint", a=MateEnd(instanceId=bolt.instanceId, interface="thread"),
+                              b=MateEnd(instanceId=target, interface=other_iface), type="fastened"))
+            partners[bolt.instanceId].add(target)
+            ctx.warnings.append(f"bolt '{bolt.instanceId}' also fastened to {target}.{other_iface}: it joins {hole.instanceId} to {target}")
+
+
 def _inherit_params(ctx: Ctx) -> None:
     """Parts that bolt onto another part take its layout params (engine.INHERIT), so their holes
     line up by construction. User values win; inherited values are re-derived on every analysis."""
@@ -300,13 +329,17 @@ def _inherit_params(ctx: Ctx) -> None:
                     continue
                 sv = {p.name: p.value for p in src.params if p.value not in (None, "") and p.source != "missing"}
                 for name, rule in rules.items():
-                    if not overridable(part, name):
-                        continue
                     try:
                         value = rule(sv)
                     except (KeyError, TypeError, ValueError, ZeroDivisionError):
                         value = None
                     if value is None:
+                        continue
+                    if not overridable(part, name):
+                        given = next(p.value for p in part.params if p.name == name)
+                        if ctx.families.get(part.id) in LAYOUT_CLONES and not _same_value(given, value):
+                            ctx.gap(part.id, name, "conflict", f"{part.name} 的 {name} = {given} 与 {src.name} 的 {value} 不一致，两件用螺栓连接，布局必须一致", True,
+                                    (f"{part.name} 的 {name} 用哪个值？", f"{part.name} 的孔位和外形跟随 {src.name}", [(f"{value}（跟随 {src.name}）", str(value), True), (str(given), str(given), False)]))
                         continue
                     part.params = [p for p in part.params if p.name != name] + [
                         Param(name=name, label=name, value=value, source="derived", rule=f"{INHERITED} {src.name} ({src.id})")]
@@ -375,6 +408,13 @@ def _fill_positions(ctx: Ctx) -> None:
                 if ctx.inst_qty[free.instanceId] < need:
                     ctx.warnings.append(f"instance '{free.instanceId}': qty {ctx.inst_qty[free.instanceId]} raised to {need}, one per position of {target.instanceId}.{target.interface}")
                     _set_qty(ctx, free.instanceId, need)
+
+
+def _same_value(a: Any, b: Any) -> bool:
+    try:
+        return abs(float(a) - float(b)) < 1e-6
+    except (TypeError, ValueError):
+        return str(a) == str(b)
 
 
 def _hole_info(ctx: Ctx, link: Link) -> dict[str, Any]:
@@ -801,6 +841,7 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
     clamp_link = None
     clamp = None
     tapped_material = None
+    tapped_link = None
     stack: list[Link] = []
     for link in links:
         hv = _hole_info(ctx, link)
@@ -810,6 +851,7 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
                     ("孔和螺钉统一用哪个规格？", "螺钉必须与通孔/沉孔规格一致", [(size, size, True), (hole_size, hole_size, False)]))
         if hv.get("hole_type") == "tapped":
             tapped_material = _material_class(ctx.parts[link.hole_part].material) or "steel"
+            tapped_link = link
         else:
             stack.append(link)
     # Head-side part: the first clamped part with its own hole pattern; "match" parts follow it.
@@ -901,6 +943,28 @@ def _screw_length(ctx: Ctx, part: PartDef, std: str, size: str, row: dict[str, A
     if mat_rule:
         rule = f"{mat_rule}; {rule}"
     _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clamp, need, rule, clamp_link, designation)
+    if tapped_link is not None and pb.values.get("length_mm") is not None:
+        _tapped_depth_rule(ctx, part, tapped_link, float(pb.values["length_mm"]) - clamp)
+
+
+def _tapped_depth_rule(ctx: Ctx, screw: PartDef, link: Link, into: float) -> None:
+    """The threaded-in length must fit the tapped hole; a screw that would run out of the back of a
+    flange hits whatever is behind it. Only holes whose depth is a free param (TAPPED_DEPTH_PARAMS)."""
+    name = TAPPED_DEPTH_PARAMS.get((ctx.families.get(link.hole_part, ""), link.hole_iface))
+    depth = _hole_info(ctx, link)["thick"]
+    if name is None or depth is None or float(depth) >= into - 1e-6:
+        return
+    hole = ctx.parts[link.hole_part]
+    rec = S.round_up(into + 2, 1)
+    param = next((p for p in hole.params if p.name == name), None)
+    if param is None or param.source in ("default", "derived", "missing"):
+        hole.params = [p for p in hole.params if p.name != name] + [
+            Param(name=name, label=name, value=rec, source="derived", rule=f"{screw.name} threads {S.fmt(round(into, 2))} mm in, + 2 mm")]
+        ctx.values.setdefault(hole.id, {})[name] = rec
+        ctx.warnings.append(f"part '{hole.id}': {name} raised to {S.fmt(rec)} so {screw.id} does not run out of its tapped holes")
+        return
+    ctx.gap(hole.id, name, "conflict", f"{hole.name} 的螺纹孔深 {S.fmt(float(depth))} mm，{screw.name} 拧入 {S.fmt(round(into, 2))} mm，会从背面穿出", True,
+            (f"{hole.name} 的 {name} 改为多少？", "螺纹孔深度需不小于螺钉拧入长度", [(f"{S.fmt(rec)} mm", S.fmt(rec), True)]))
 
 
 def _finish_length(ctx, part, std, size, user_len, lengths, pb, len_source, clamp, need, rule, clamp_link, designation) -> None:

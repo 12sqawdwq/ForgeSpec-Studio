@@ -554,11 +554,13 @@ INHERIT: dict[str, list[tuple[str, dict[str, Any]]]] = {
         "length_mm": lambda s: 2 * (layout(s).length / 2 - 16) if all(s.get(k) for k in ("cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm")) else None,
     })],
     "crankshaft": [("engine_block", {"cylinders": _copy("cylinders"), "cylinder_spacing_mm": _copy("bore_spacing_mm")})],
-    "engine_block": [("crankshaft", {
+    "engine_block": [("cylinder_head", {"cam_towers": lambda s: "no"}), ("crankshaft", {
         "main_bearing_diameter_mm": lambda s: round(float(s["main_diameter_mm"]) + 0.5, 2) if s.get("main_diameter_mm") else None,
         # the rod big end (about 1.7 x pin diameter across) swings at the crank throw: keep 5 mm clear
         "crankcase_radius_mm": lambda s: round(float(s["stroke_mm"]) / 2 + 0.85 * (float(s["pin_diameter_mm"]) + 0.5) + 5, 1)
         if s.get("stroke_mm") and s.get("pin_diameter_mm") else None,
+        # bulkheads sit between the throws (rod journal plus two webs), with 2 mm each side
+        "bulkhead_width_mm": lambda s: _bulkhead_width(s) if s.get("cylinder_spacing_mm") else None,
     })],
     "flywheel": [("crankshaft", {
         "bolt_size": lambda s: crank_flange_bolts(s)[0] if _crank_ready(s) else None,
@@ -571,6 +573,28 @@ INHERIT: dict[str, list[tuple[str, dict[str, Any]]]] = {
     })],
 }
 
+
+def _bulkhead_width(s: Values) -> float:
+    spacing = float(s["cylinder_spacing_mm"])
+    throw = 0.4 * spacing + 2 * val(s, "web_thickness_mm", 0.15 * spacing)
+    return round(max(4.0, min(0.25 * spacing, spacing - throw - 4)), 1)
+
+
+# Tapped holes whose depth is a free param (the crank flange); other tapped holes are sized from d.
+TAPPED_DEPTH_PARAMS: dict[tuple[str, str], str] = {("crankshaft", "flywheel_holes"): "flange_thickness_mm"}
+
+# Families that copy the layout of the part they bolt onto: a stated value that differs is a conflict.
+LAYOUT_CLONES = {"cylinder_head", "valve_cover", "main_bearing_cap", "oil_pan"}
+
+# Bolted joints: the clearance holes of one family and the tapped holes they line up with in the
+# family it bolts onto. A bolt the model mated to only one side is completed to the other.
+THREAD_PARTNERS: dict[tuple[str, str], tuple[str, str]] = {
+    ("main_bearing_cap", "bolt_holes"): ("engine_block", "main_cap_holes"),
+    ("oil_pan", "bolt_holes"): ("engine_block", "pan_holes"),
+    ("cylinder_head", "head_bolt_holes"): ("engine_block", "head_bolt_holes"),
+    ("valve_cover", "bolt_holes"): ("cylinder_head", "cover_holes"),
+    ("flywheel", "bolt_holes"): ("crankshaft", "flywheel_holes"),
+}
 
 # Typed hole interface -> the param that sets its thread size; a screw fastened to the interface sets it.
 BOLT_SIZE_PARAMS: dict[str, dict[str, str]] = {
@@ -653,4 +677,4 @@ def specs(P, Mechanism) -> dict[str, Any]:
     }
 
 
-__all__ = ["BOLT_SIZE_PARAMS", "HoleSet", "INHERIT", "layout", "specs"]
+__all__ = ["BOLT_SIZE_PARAMS", "HoleSet", "INHERIT", "LAYOUT_CLONES", "TAPPED_DEPTH_PARAMS", "THREAD_PARTNERS", "layout", "specs"]

@@ -85,8 +85,15 @@ def flatten(design: DesignSpec) -> Flat:
             a, b = end(m.a, f"mate '{prefix}{m.id}'"), end(m.b, f"mate '{prefix}{m.id}'")
             if a and b:
                 mates.append(m.model_copy(update={"id": prefix + m.id, "a": a, "b": b}))
+        seen_axes: dict[tuple[str, str], str] = {}
         for s in asm.stacks:
             where = f"stack '{prefix}{s.id}'"
+            key = (s.base.instanceId, s.base.interface)
+            if key in seen_axes:
+                out.errors.append(f"stacks '{prefix}{seen_axes[key]}' and '{prefix}{s.id}' both run along {prefix}{s.base.instanceId}.{s.base.interface}, "
+                                  "so their items overlap: put every part on that axis in one stack, in axial order")
+                continue
+            seen_axes[key] = s.id
             base = end(s.base, where)
             items = [end(MateEnd(instanceId=i, interface="bottom"), where) for i in s.items]
             if not base or None in items or not items:

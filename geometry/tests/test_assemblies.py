@@ -468,3 +468,38 @@ def test_two_spool_turbofan_stacks_place_stages_without_overlap():
     assert z["lpt"] - z["hp_shaft"] == pytest.approx(900 + 10)  # LP turbine front face: spool length + gap
     checks = {c["id"]: c for c in check(out["jobId"])}
     assert checks["assembly:interference"]["status"] == "pass", checks["assembly:interference"]["message"]
+
+
+def test_engine_rules_from_round_six_runs():
+    d = load("inline4_full")
+    parts = {p["id"]: p for p in d["parts"]}
+    # a guessed bulkhead width that fills the space between throws is derived from the crank instead
+    parts["block"]["params"].append({"name": "bulkhead_width_mm", "value": 80, "source": "default"})
+    # cam towers left on under a cylinder head are turned off
+    parts["block"]["params"] = [p for p in parts["block"]["params"] if p["name"] != "cam_towers"] + [{"name": "cam_towers", "value": "yes", "source": "default"}]
+    # a stated head width that differs from the block it bolts to is asked about
+    parts["head"]["params"].append({"name": "width_mm", "value": 180, "source": "user"})
+    # cap bolts mated only to the caps also thread into the block
+    bottom = next(a for a in d["assemblies"] if a["id"] == "bottom_end")
+    bottom["mates"] = [m for m in bottom["mates"] if m["id"] != "m_cb2"]
+    # a guessed crank flange thinner than the flywheel bolts thread in is raised
+    parts["crank"]["params"].append({"name": "flange_thickness_mm", "value": 5, "source": "default"})
+    r = analyze(d)
+    assert r["errors"] == []
+    # 90 spacing, throw 0.4 x 90 + 2 x 13.5 = 63 -> min(22.5, 90 - 63 - 4) = 22.5
+    assert param(r, "block", "bulkhead_width_mm")["value"] == 22.5
+    assert param(r, "block", "cam_towers")["value"] == "no"
+    assert gaps(r) == ["head:width_mm:conflict"]
+    assert param(r, "block", "main_cap_bolt_size")["value"] == "M8"  # from the cap bolts through the completed joint
+    flange = param(r, "crank", "flange_thickness_mm")
+    bolt = param(r, "fw_bolt", "length_mm")["value"] - param(r, "fw_bolt", "clamp_length_mm")["value"]
+    assert flange["source"] == "derived" and flange["value"] >= bolt
+
+
+def test_two_stacks_on_one_axis_are_a_structural_error():
+    parts = [custom("shaft", "shaft", diameter_mm=20, length_mm=200), custom("a", "spacer", outer_diameter_mm=30, inner_diameter_mm=21, length_mm=10),
+             custom("b", "spacer", outer_diameter_mm=30, inner_diameter_mm=21, length_mm=10)]
+    d = design(parts, [("shaft", "shaft", 1), ("a", "a", 1), ("b", "b", 1)], [])
+    d["assembly"]["stacks"] = [{"id": "s1", "base": {"instanceId": "shaft", "interface": "axis"}, "items": ["a"]},
+                               {"id": "s2", "base": {"instanceId": "shaft", "interface": "axis"}, "items": ["b"], "offset": 5}]
+    assert any("both run along shaft.axis" in e for e in analyze(d)["errors"])
