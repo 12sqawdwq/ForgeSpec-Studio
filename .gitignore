@@ -25,5 +25,7 @@ _refs/
 .amp/in/
 
 geometry/forgespec_geo/data/library/library.sqlite
+geometry/forgespec_geo/data/standards.sqlite
+geometry/forgespec_geo/data/standards.tmp
 geometry/forgespec_geo/data/library/library.tmp
 geometry/tools/handbook/classify-cache.json
