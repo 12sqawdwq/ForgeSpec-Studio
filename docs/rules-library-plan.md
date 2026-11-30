@@ -13,7 +13,7 @@ Done (branch `rules-engine`):
 
 Next, in order:
 1. Measure against the phase 1 baselines (held-out, tuned, dev) from the eval thread.
-2. Layer 1 data from GB/T for the first batch the baseline needs (bearings, keys, threads above M16, retaining rings), with `basis` and confidence per table.
+2. Layer 1 data from GB/T for the first batch the baseline needs. Started: `forgespec_geo/data/library/` holds one JSON file per standard with its handbook source and a checked/unverified status, compiled into SQLite; GB/T 276, 196, 1095, 1800.1, 894.1 and 1357 are in. Next: fasteners (GB/T 5782/5783, 70.1, 6170, 97.1, 93, 119), fundamental deviations (GB/T 1800.2), roller chains (GB/T 1243), tapered roller bearings (GB/T 297), keys (GB/T 1096).
 3. Move the remaining hard-coded rules in `analysis.py` into rule kinds (check and repair steps, not only derivations).
 4. Gear and housing families, then the first layer 5 schemes and the scheme catalogue tool for the model.
 5. Recommended answers validated by the rules before the user sees them.

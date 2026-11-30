@@ -1,0 +1,53 @@
+"""The standards library. Spot values are the published standard values, written down independently
+of the extraction, so a misaligned column or a footnote read as a digit fails here."""
+
+import pytest
+
+from forgespec_geo import library as L
+
+
+def test_every_file_loads_with_unique_keys():
+    for f in L.files():
+        s = L.load(f)
+        keys = [r[s["key"]] for r in s["rows"]]
+        assert len(keys) == len(set(keys)), f"{s['id']}: duplicate keys"
+        assert s["status"] in ("checked", "unverified")
+        assert (s["status"] == "unverified") == bool(s["issues"]), s["id"]
+
+
+@pytest.mark.parametrize(
+    "std,key,expected",
+    [
+        ("GB/T 276", "6206", {"d": 30, "D": 62, "B": 16, "Cr_kN": 19.5}),
+        ("GB/T 276", "6005", {"d": 25, "D": 47, "B": 12}),
+        ("GB/T 276", "6307", {"d": 35, "D": 80, "B": 21}),
+        ("GB/T 276", "623", {"d": 3, "D": 10, "B": 4}),
+        ("GB/T 196", "M12", {"pitch": 1.75, "d2": 10.863, "d1": 10.106, "coarse": True}),
+        ("GB/T 196", "M20", {"pitch": 2.5, "d2": 18.376, "d1": 17.294}),
+        ("GB/T 196", "M33", {"pitch": 3.5}),
+        ("GB/T 196", "M12x1.25", {"coarse": False, "d2": 11.188}),
+        ("GB/T 1095", "8x7", {"shaft_over_mm": 22, "shaft_to_mm": 30, "t1": 4.0, "t2": 3.3}),
+        ("GB/T 1095", "12x8", {"shaft_over_mm": 38, "shaft_to_mm": 44, "t1": 5.0, "t2": 3.3}),
+        ("GB/T 1800.1", "30.0", {"IT6_um": 13, "IT7_um": 21, "IT8_um": 33}),
+        ("GB/T 1800.1", "120.0", {"IT11_um": 220, "IT12_um": 350}),
+        ("GB/T 894.1", "52", {"s": 2.0, "d2": 49.0, "m": 2.2}),
+        ("GB/T 1357", "m6.5", {"series": "II", "avoid": True}),
+    ],
+)
+def test_published_values(std, key, expected):
+    row = L.get(std, key)
+    assert row is not None, f"{std} {key} missing"
+    assert {k: row[k] for k in expected} == expected
+
+
+def test_coarse_series_is_exactly_gbt193():
+    coarse = sorted(r["d"] for r in L.rows("GB/T 196") if r["coarse"])
+    assert coarse == [1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20,
+                      22, 24, 27, 30, 33, 36, 39, 42, 45, 48, 52, 56, 60, 64]
+    assert L.get("GB/T 196", "M15") is None and L.get("GB/T 196", "M15x1.5") is not None  # fine pitch only
+
+
+def test_catalogue_counts_rows():
+    cat = {s["id"]: s for s in L.catalogue()}
+    assert cat["GB/T 276"]["rows"] > 200
+    assert L.standard("GB/T 276")["source"]["volume"] == 2

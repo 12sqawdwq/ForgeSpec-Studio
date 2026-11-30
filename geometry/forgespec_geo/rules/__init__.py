@@ -104,6 +104,8 @@ Rule = Annotated[Union[InheritRule, BoltedJointRule, MountFaceRule, LayoutAxisRu
 
 
 class RuleFile(_Model):
+    description: dict[str, str] = Field(default_factory=dict)  # zh/en: what the file holds
+    source_note: dict[str, str] = Field(default_factory=dict)  # zh/en: where its values come from
     title: str
     param_groups: dict[str, list[str]] = Field(default_factory=dict)
     rules: list[Rule]

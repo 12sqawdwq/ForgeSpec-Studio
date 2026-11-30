@@ -1,0 +1,251 @@
+{
+ "description": {
+  "zh": "圆柱齿轮模数系列：第 I 系列优先，第 II 系列其次，括号内的模数应避免。用于齿轮设计时把模数取到标准值并校核。",
+  "en": "Cylindrical gear module series: series I first, series II second, bracketed modules to be avoided. Used to round a gear module to a standard value and to check it."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 960 页「模数（摘自 GB/T 1357—2008）」，手册注明摘自 GB/T 1357—2008，对应 ISO 54。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 960, table \"模数（摘自 GB/T 1357—2008）\", which the handbook cites as GB/T 1357—2008 (ISO counterpart: ISO 54). Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 1357",
+ "layer": "L1",
+ "title": "Cylindrical gears - Modules",
+ "title_zh": "通用机械和重型机械用圆柱齿轮 模数",
+ "year": 2008,
+ "iso": "ISO 54",
+ "family": "gear",
+ "key": "designation",
+ "columns": {
+  "module": "normal module m, mm",
+  "series": "I preferred, II second choice",
+  "avoid": "bracketed in the standard: avoid"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   960
+  ],
+  "table": "模数（摘自 GB/T 1357—2008）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "m1",
+   "module": 1.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m1.125",
+   "module": 1.125,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m1.25",
+   "module": 1.25,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m1.375",
+   "module": 1.375,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m1.5",
+   "module": 1.5,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m1.75",
+   "module": 1.75,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m2",
+   "module": 2.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m2.25",
+   "module": 2.25,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m2.5",
+   "module": 2.5,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m2.75",
+   "module": 2.75,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m3",
+   "module": 3.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m3.5",
+   "module": 3.5,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m4",
+   "module": 4.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m4.5",
+   "module": 4.5,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m5",
+   "module": 5.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m5.5",
+   "module": 5.5,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m6",
+   "module": 6.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m6.5",
+   "module": 6.5,
+   "series": "II",
+   "avoid": true
+  },
+  {
+   "designation": "m7",
+   "module": 7.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m8",
+   "module": 8.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m9",
+   "module": 9.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m10",
+   "module": 10.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m11",
+   "module": 11.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m12",
+   "module": 12.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m14",
+   "module": 14.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m16",
+   "module": 16.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m18",
+   "module": 18.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m20",
+   "module": 20.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m22",
+   "module": 22.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m25",
+   "module": 25.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m28",
+   "module": 28.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m32",
+   "module": 32.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m36",
+   "module": 36.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m40",
+   "module": 40.0,
+   "series": "I",
+   "avoid": false
+  },
+  {
+   "designation": "m45",
+   "module": 45.0,
+   "series": "II",
+   "avoid": false
+  },
+  {
+   "designation": "m50",
+   "module": 50.0,
+   "series": "I",
+   "avoid": false
+  }
+ ]
+}

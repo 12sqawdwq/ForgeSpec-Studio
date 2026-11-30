@@ -1,0 +1,3934 @@
+{
+ "description": {
+  "zh": "普通螺纹（米制）基本尺寸：公称直径、螺距、中径 d2、小径 d1，含粗牙（M1–M64，按 GB/T 193）和全部细牙。用于螺栓、螺纹孔建模和旋合长度计算。",
+  "en": "General purpose metric threads: nominal diameter, pitch, pitch diameter d2 and minor diameter d1, coarse pitches M1 to M64 (per GB/T 193) and all fine pitches. Used for screws, tapped holes and thread engagement."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 40–44 页「普通螺纹基本尺寸（摘自 GB/T 196—2003）」，手册注明摘自 GB/T 196—2003，对应 ISO 724。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 40–44, table \"普通螺纹基本尺寸（摘自 GB/T 196—2003）\", which the handbook cites as GB/T 196—2003 (ISO counterpart: ISO 724). Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 196",
+ "layer": "L1",
+ "title": "General purpose metric screw threads - Basic dimensions",
+ "title_zh": "普通螺纹 基本尺寸",
+ "year": 2003,
+ "iso": "ISO 724",
+ "family": "metric_thread",
+ "key": "designation",
+ "columns": {
+  "designation": "M<d> for coarse, M<d>x<P> for fine",
+  "d": "nominal diameter, mm",
+  "pitch": "pitch P, mm",
+  "coarse": "coarse pitch (GB/T 193)",
+  "series": "diameter series 1, 2 or 3 (choose 1 first)",
+  "preferred_pitch": "false when the handbook brackets the pitch",
+  "d2": "pitch diameter, mm",
+  "d1": "minor diameter, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "table": "普通螺纹基本尺寸（摘自 GB/T 196—2003）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "M1",
+   "d": 1.0,
+   "pitch": 0.25,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 0.838,
+   "d1": 0.729
+  },
+  {
+   "designation": "M1x0.2",
+   "d": 1.0,
+   "pitch": 0.2,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 0.87,
+   "d1": 0.783
+  },
+  {
+   "designation": "M5.5x0.5",
+   "d": 5.5,
+   "pitch": 0.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 5.175,
+   "d1": 4.959
+  },
+  {
+   "designation": "M6",
+   "d": 6.0,
+   "pitch": 1.0,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 5.35,
+   "d1": 4.917
+  },
+  {
+   "designation": "M6x0.75",
+   "d": 6.0,
+   "pitch": 0.75,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 5.513,
+   "d1": 5.188
+  },
+  {
+   "designation": "M1.1",
+   "d": 1.1,
+   "pitch": 0.25,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 0.938,
+   "d1": 0.829
+  },
+  {
+   "designation": "M1.1x0.2",
+   "d": 1.1,
+   "pitch": 0.2,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 0.97,
+   "d1": 0.883
+  },
+  {
+   "designation": "M7",
+   "d": 7.0,
+   "pitch": 1.0,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 6.35,
+   "d1": 5.917
+  },
+  {
+   "designation": "M7x0.75",
+   "d": 7.0,
+   "pitch": 0.75,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 6.513,
+   "d1": 6.188
+  },
+  {
+   "designation": "M1.2",
+   "d": 1.2,
+   "pitch": 0.25,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 1.038,
+   "d1": 0.929
+  },
+  {
+   "designation": "M1.2x0.2",
+   "d": 1.2,
+   "pitch": 0.2,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 1.07,
+   "d1": 0.983
+  },
+  {
+   "designation": "M1.4",
+   "d": 1.4,
+   "pitch": 0.3,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 1.205,
+   "d1": 1.075
+  },
+  {
+   "designation": "M1.4x0.2",
+   "d": 1.4,
+   "pitch": 0.2,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 1.27,
+   "d1": 1.183
+  },
+  {
+   "designation": "M8",
+   "d": 8.0,
+   "pitch": 1.25,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 7.188,
+   "d1": 6.647
+  },
+  {
+   "designation": "M8x1",
+   "d": 8.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 7.35,
+   "d1": 6.917
+  },
+  {
+   "designation": "M8x0.75",
+   "d": 8.0,
+   "pitch": 0.75,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 7.513,
+   "d1": 7.188
+  },
+  {
+   "designation": "M1.6",
+   "d": 1.6,
+   "pitch": 0.35,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 1.373,
+   "d1": 1.221
+  },
+  {
+   "designation": "M1.6x0.2",
+   "d": 1.6,
+   "pitch": 0.2,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 1.47,
+   "d1": 1.383
+  },
+  {
+   "designation": "M9",
+   "d": 9.0,
+   "pitch": 1.25,
+   "coarse": true,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 8.188,
+   "d1": 7.647
+  },
+  {
+   "designation": "M9x1",
+   "d": 9.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 8.35,
+   "d1": 7.917
+  },
+  {
+   "designation": "M9x0.75",
+   "d": 9.0,
+   "pitch": 0.75,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 8.513,
+   "d1": 8.188
+  },
+  {
+   "designation": "M1.8",
+   "d": 1.8,
+   "pitch": 0.35,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 1.573,
+   "d1": 1.421
+  },
+  {
+   "designation": "M1.8x0.2",
+   "d": 1.8,
+   "pitch": 0.2,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 1.67,
+   "d1": 1.583
+  },
+  {
+   "designation": "M2",
+   "d": 2.0,
+   "pitch": 0.4,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 1.74,
+   "d1": 1.567
+  },
+  {
+   "designation": "M2x0.25",
+   "d": 2.0,
+   "pitch": 0.25,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 1.838,
+   "d1": 1.729
+  },
+  {
+   "designation": "M10",
+   "d": 10.0,
+   "pitch": 1.5,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 9.026,
+   "d1": 8.376
+  },
+  {
+   "designation": "M10x1.25",
+   "d": 10.0,
+   "pitch": 1.25,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 9.188,
+   "d1": 8.647
+  },
+  {
+   "designation": "M10x1",
+   "d": 10.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 9.35,
+   "d1": 8.917
+  },
+  {
+   "designation": "M10x0.75",
+   "d": 10.0,
+   "pitch": 0.75,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 9.513,
+   "d1": 9.188
+  },
+  {
+   "designation": "M2.2",
+   "d": 2.2,
+   "pitch": 0.45,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 1.908,
+   "d1": 1.713
+  },
+  {
+   "designation": "M2.2x0.25",
+   "d": 2.2,
+   "pitch": 0.25,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 2.038,
+   "d1": 1.929
+  },
+  {
+   "designation": "M2.5",
+   "d": 2.5,
+   "pitch": 0.45,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 2.208,
+   "d1": 2.013
+  },
+  {
+   "designation": "M2.5x0.35",
+   "d": 2.5,
+   "pitch": 0.35,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 2.273,
+   "d1": 2.121
+  },
+  {
+   "designation": "M11",
+   "d": 11.0,
+   "pitch": 1.5,
+   "coarse": true,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 10.026,
+   "d1": 9.376
+  },
+  {
+   "designation": "M11x1",
+   "d": 11.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 10.35,
+   "d1": 9.917
+  },
+  {
+   "designation": "M11x0.75",
+   "d": 11.0,
+   "pitch": 0.75,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 10.513,
+   "d1": 10.188
+  },
+  {
+   "designation": "M3",
+   "d": 3.0,
+   "pitch": 0.5,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 2.675,
+   "d1": 2.459
+  },
+  {
+   "designation": "M3x0.35",
+   "d": 3.0,
+   "pitch": 0.35,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 2.773,
+   "d1": 2.621
+  },
+  {
+   "designation": "M12",
+   "d": 12.0,
+   "pitch": 1.75,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 10.863,
+   "d1": 10.106
+  },
+  {
+   "designation": "M12x1.5",
+   "d": 12.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 11.026,
+   "d1": 10.376
+  },
+  {
+   "designation": "M12x1.25",
+   "d": 12.0,
+   "pitch": 1.25,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 11.188,
+   "d1": 10.647
+  },
+  {
+   "designation": "M12x1",
+   "d": 12.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 11.35,
+   "d1": 10.917
+  },
+  {
+   "designation": "M3.5",
+   "d": 3.5,
+   "pitch": 0.6,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": false,
+   "d2": 3.11,
+   "d1": 2.85
+  },
+  {
+   "designation": "M3.5x0.35",
+   "d": 3.5,
+   "pitch": 0.35,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 3.273,
+   "d1": 3.121
+  },
+  {
+   "designation": "M4",
+   "d": 4.0,
+   "pitch": 0.7,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 3.545,
+   "d1": 3.242
+  },
+  {
+   "designation": "M4x0.5",
+   "d": 4.0,
+   "pitch": 0.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 3.675,
+   "d1": 3.459
+  },
+  {
+   "designation": "M4.5",
+   "d": 4.5,
+   "pitch": 0.75,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": false,
+   "d2": 4.013,
+   "d1": 3.688
+  },
+  {
+   "designation": "M4.5x0.5",
+   "d": 4.5,
+   "pitch": 0.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 4.175,
+   "d1": 3.959
+  },
+  {
+   "designation": "M14",
+   "d": 14.0,
+   "pitch": 2.0,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 12.701,
+   "d1": 11.835
+  },
+  {
+   "designation": "M14x1.5",
+   "d": 14.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 13.026,
+   "d1": 12.376
+  },
+  {
+   "designation": "M14x1.25",
+   "d": 14.0,
+   "pitch": 1.25,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": false,
+   "d2": 13.188,
+   "d1": 12.647
+  },
+  {
+   "designation": "M14x1",
+   "d": 14.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 13.35,
+   "d1": 12.917
+  },
+  {
+   "designation": "M5",
+   "d": 5.0,
+   "pitch": 0.8,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 4.48,
+   "d1": 4.134
+  },
+  {
+   "designation": "M5x0.5",
+   "d": 5.0,
+   "pitch": 0.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 4.675,
+   "d1": 4.459
+  },
+  {
+   "designation": "M15x1.5",
+   "d": 15.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 14.026,
+   "d1": 13.376
+  },
+  {
+   "designation": "M15x1",
+   "d": 15.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 14.35,
+   "d1": 13.917
+  },
+  {
+   "designation": "M32x2",
+   "d": 32.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 30.701,
+   "d1": 29.835
+  },
+  {
+   "designation": "M32x1.5",
+   "d": 32.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 31.026,
+   "d1": 30.376
+  },
+  {
+   "designation": "M16",
+   "d": 16.0,
+   "pitch": 2.0,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 14.701,
+   "d1": 13.835
+  },
+  {
+   "designation": "M16x1.5",
+   "d": 16.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 15.026,
+   "d1": 14.376
+  },
+  {
+   "designation": "M16x1",
+   "d": 16.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 15.35,
+   "d1": 14.917
+  },
+  {
+   "designation": "M33",
+   "d": 33.0,
+   "pitch": 3.5,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 30.727,
+   "d1": 29.211
+  },
+  {
+   "designation": "M33x3",
+   "d": 33.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": false,
+   "d2": 31.051,
+   "d1": 29.752
+  },
+  {
+   "designation": "M33x2",
+   "d": 33.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 31.701,
+   "d1": 30.835
+  },
+  {
+   "designation": "M33x1.5",
+   "d": 33.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 32.026,
+   "d1": 31.376
+  },
+  {
+   "designation": "M17x1.5",
+   "d": 17.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 16.026,
+   "d1": 15.376
+  },
+  {
+   "designation": "M17x1",
+   "d": 17.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 16.35,
+   "d1": 15.917
+  },
+  {
+   "designation": "M35x1.5",
+   "d": 35.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 34.026,
+   "d1": 33.376
+  },
+  {
+   "designation": "M36",
+   "d": 36.0,
+   "pitch": 4.0,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 33.402,
+   "d1": 31.67
+  },
+  {
+   "designation": "M36x3",
+   "d": 36.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 34.051,
+   "d1": 32.752
+  },
+  {
+   "designation": "M36x2",
+   "d": 36.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 34.701,
+   "d1": 33.835
+  },
+  {
+   "designation": "M36x1.5",
+   "d": 36.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 35.026,
+   "d1": 34.376
+  },
+  {
+   "designation": "M18",
+   "d": 18.0,
+   "pitch": 2.5,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 16.376,
+   "d1": 15.294
+  },
+  {
+   "designation": "M18x2",
+   "d": 18.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 16.701,
+   "d1": 15.835
+  },
+  {
+   "designation": "M18x1.5",
+   "d": 18.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 17.026,
+   "d1": 16.376
+  },
+  {
+   "designation": "M18x1",
+   "d": 18.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 17.35,
+   "d1": 16.917
+  },
+  {
+   "designation": "M38x1.5",
+   "d": 38.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 37.026,
+   "d1": 36.376
+  },
+  {
+   "designation": "M20",
+   "d": 20.0,
+   "pitch": 2.5,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 18.376,
+   "d1": 17.294
+  },
+  {
+   "designation": "M20x2",
+   "d": 20.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 18.701,
+   "d1": 17.835
+  },
+  {
+   "designation": "M20x1.5",
+   "d": 20.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 19.026,
+   "d1": 18.376
+  },
+  {
+   "designation": "M20x1",
+   "d": 20.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 19.35,
+   "d1": 18.917
+  },
+  {
+   "designation": "M39",
+   "d": 39.0,
+   "pitch": 4.0,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 36.402,
+   "d1": 34.67
+  },
+  {
+   "designation": "M39x3",
+   "d": 39.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 37.051,
+   "d1": 35.752
+  },
+  {
+   "designation": "M39x2",
+   "d": 39.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 37.701,
+   "d1": 36.835
+  },
+  {
+   "designation": "M39x1.5",
+   "d": 39.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 38.026,
+   "d1": 37.376
+  },
+  {
+   "designation": "M22",
+   "d": 22.0,
+   "pitch": 2.5,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 20.376,
+   "d1": 19.294
+  },
+  {
+   "designation": "M22x2",
+   "d": 22.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 20.701,
+   "d1": 19.835
+  },
+  {
+   "designation": "M22x1.5",
+   "d": 22.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 21.026,
+   "d1": 20.376
+  },
+  {
+   "designation": "M22x1",
+   "d": 22.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 21.35,
+   "d1": 20.917
+  },
+  {
+   "designation": "M40x3",
+   "d": 40.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 38.051,
+   "d1": 36.752
+  },
+  {
+   "designation": "M40x2",
+   "d": 40.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 38.701,
+   "d1": 37.835
+  },
+  {
+   "designation": "M40x1.5",
+   "d": 40.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 39.026,
+   "d1": 38.376
+  },
+  {
+   "designation": "M42",
+   "d": 42.0,
+   "pitch": 4.5,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 39.077,
+   "d1": 37.129
+  },
+  {
+   "designation": "M42x4",
+   "d": 42.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": false,
+   "d2": 39.402,
+   "d1": 37.67
+  },
+  {
+   "designation": "M42x3",
+   "d": 42.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 40.051,
+   "d1": 38.752
+  },
+  {
+   "designation": "M42x2",
+   "d": 42.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 40.701,
+   "d1": 39.835
+  },
+  {
+   "designation": "M42x1.5",
+   "d": 42.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 41.026,
+   "d1": 40.376
+  },
+  {
+   "designation": "M24",
+   "d": 24.0,
+   "pitch": 3.0,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 22.051,
+   "d1": 20.752
+  },
+  {
+   "designation": "M24x2",
+   "d": 24.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 22.701,
+   "d1": 21.835
+  },
+  {
+   "designation": "M24x1.5",
+   "d": 24.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 23.026,
+   "d1": 22.376
+  },
+  {
+   "designation": "M24x1",
+   "d": 24.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 23.35,
+   "d1": 22.917
+  },
+  {
+   "designation": "M45",
+   "d": 45.0,
+   "pitch": 4.5,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 42.077,
+   "d1": 40.129
+  },
+  {
+   "designation": "M45x4",
+   "d": 45.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": false,
+   "d2": 42.402,
+   "d1": 40.67
+  },
+  {
+   "designation": "M45x3",
+   "d": 45.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 43.051,
+   "d1": 41.752
+  },
+  {
+   "designation": "M45x2",
+   "d": 45.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 43.701,
+   "d1": 42.835
+  },
+  {
+   "designation": "M45x1.5",
+   "d": 45.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 44.026,
+   "d1": 43.376
+  },
+  {
+   "designation": "M25x2",
+   "d": 25.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 23.701,
+   "d1": 22.835
+  },
+  {
+   "designation": "M25x1.5",
+   "d": 25.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 24.026,
+   "d1": 23.376
+  },
+  {
+   "designation": "M25x1",
+   "d": 25.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 24.35,
+   "d1": 23.917
+  },
+  {
+   "designation": "M26x1.5",
+   "d": 26.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 25.026,
+   "d1": 24.376
+  },
+  {
+   "designation": "M27",
+   "d": 27.0,
+   "pitch": 3.0,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 25.051,
+   "d1": 23.752
+  },
+  {
+   "designation": "M27x2",
+   "d": 27.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 25.701,
+   "d1": 24.835
+  },
+  {
+   "designation": "M27x1.5",
+   "d": 27.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 26.026,
+   "d1": 25.376
+  },
+  {
+   "designation": "M27x1",
+   "d": 27.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 26.35,
+   "d1": 25.917
+  },
+  {
+   "designation": "M48",
+   "d": 48.0,
+   "pitch": 5.0,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 44.752,
+   "d1": 42.587
+  },
+  {
+   "designation": "M48x4",
+   "d": 48.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": false,
+   "d2": 45.402,
+   "d1": 43.67
+  },
+  {
+   "designation": "M48x3",
+   "d": 48.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 46.051,
+   "d1": 44.752
+  },
+  {
+   "designation": "M48x2",
+   "d": 48.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 46.701,
+   "d1": 45.835
+  },
+  {
+   "designation": "M48x1.5",
+   "d": 48.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 47.026,
+   "d1": 46.376
+  },
+  {
+   "designation": "M28x2",
+   "d": 28.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 26.701,
+   "d1": 25.835
+  },
+  {
+   "designation": "M28x1.5",
+   "d": 28.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 27.026,
+   "d1": 26.376
+  },
+  {
+   "designation": "M28x1",
+   "d": 28.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 27.35,
+   "d1": 26.917
+  },
+  {
+   "designation": "M50x3",
+   "d": 50.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 48.051,
+   "d1": 46.752
+  },
+  {
+   "designation": "M50x2",
+   "d": 50.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 48.701,
+   "d1": 47.835
+  },
+  {
+   "designation": "M50x1.5",
+   "d": 50.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 49.026,
+   "d1": 48.376
+  },
+  {
+   "designation": "M30",
+   "d": 30.0,
+   "pitch": 3.5,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 27.727,
+   "d1": 26.211
+  },
+  {
+   "designation": "M30x3",
+   "d": 30.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": false,
+   "d2": 28.051,
+   "d1": 26.752
+  },
+  {
+   "designation": "M30x2",
+   "d": 30.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 28.701,
+   "d1": 27.835
+  },
+  {
+   "designation": "M30x1.5",
+   "d": 30.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 29.026,
+   "d1": 28.376
+  },
+  {
+   "designation": "M30x1",
+   "d": 30.0,
+   "pitch": 1.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 29.35,
+   "d1": 28.917
+  },
+  {
+   "designation": "M52",
+   "d": 52.0,
+   "pitch": 5.0,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 48.752,
+   "d1": 46.587
+  },
+  {
+   "designation": "M52x4",
+   "d": 52.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": false,
+   "d2": 49.402,
+   "d1": 47.67
+  },
+  {
+   "designation": "M52x3",
+   "d": 52.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 50.051,
+   "d1": 48.752
+  },
+  {
+   "designation": "M52x2",
+   "d": 52.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 50.701,
+   "d1": 49.835
+  },
+  {
+   "designation": "M52x1.5",
+   "d": 52.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 51.026,
+   "d1": 50.376
+  },
+  {
+   "designation": "M55x4",
+   "d": 55.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 52.402,
+   "d1": 50.67
+  },
+  {
+   "designation": "M55x3",
+   "d": 55.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 53.051,
+   "d1": 51.752
+  },
+  {
+   "designation": "M55x2",
+   "d": 55.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 53.701,
+   "d1": 52.835
+  },
+  {
+   "designation": "M55x1.5",
+   "d": 55.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 54.026,
+   "d1": 53.376
+  },
+  {
+   "designation": "M75x4",
+   "d": 75.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 72.402,
+   "d1": 70.67
+  },
+  {
+   "designation": "M75x3",
+   "d": 75.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 73.051,
+   "d1": 71.752
+  },
+  {
+   "designation": "M75x2",
+   "d": 75.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 73.701,
+   "d1": 72.835
+  },
+  {
+   "designation": "M75x1.5",
+   "d": 75.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 74.026,
+   "d1": 73.376
+  },
+  {
+   "designation": "M56",
+   "d": 56.0,
+   "pitch": 5.5,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 52.428,
+   "d1": 50.046
+  },
+  {
+   "designation": "M56x4",
+   "d": 56.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 53.402,
+   "d1": 51.67
+  },
+  {
+   "designation": "M56x3",
+   "d": 56.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 54.051,
+   "d1": 52.752
+  },
+  {
+   "designation": "M56x2",
+   "d": 56.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 54.701,
+   "d1": 53.835
+  },
+  {
+   "designation": "M56x1.5",
+   "d": 56.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 55.026,
+   "d1": 54.376
+  },
+  {
+   "designation": "M76x6",
+   "d": 76.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 72.103,
+   "d1": 69.505
+  },
+  {
+   "designation": "M76x4",
+   "d": 76.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 73.402,
+   "d1": 71.67
+  },
+  {
+   "designation": "M76x3",
+   "d": 76.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 74.051,
+   "d1": 72.752
+  },
+  {
+   "designation": "M76x2",
+   "d": 76.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 74.701,
+   "d1": 73.835
+  },
+  {
+   "designation": "M76x1.5",
+   "d": 76.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 75.026,
+   "d1": 74.376
+  },
+  {
+   "designation": "M58x4",
+   "d": 58.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 55.402,
+   "d1": 53.67
+  },
+  {
+   "designation": "M58x3",
+   "d": 58.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 56.051,
+   "d1": 54.752
+  },
+  {
+   "designation": "M58x2",
+   "d": 58.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 56.701,
+   "d1": 55.835
+  },
+  {
+   "designation": "M58x1.5",
+   "d": 58.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 57.026,
+   "d1": 56.376
+  },
+  {
+   "designation": "M78x2",
+   "d": 78.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 76.7,
+   "d1": 75.835
+  },
+  {
+   "designation": "M80x6",
+   "d": 80.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 76.103,
+   "d1": 73.505
+  },
+  {
+   "designation": "M80x4",
+   "d": 80.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 77.402,
+   "d1": 75.67
+  },
+  {
+   "designation": "M80x3",
+   "d": 80.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 78.051,
+   "d1": 76.752
+  },
+  {
+   "designation": "M80x2",
+   "d": 80.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 78.701,
+   "d1": 77.835
+  },
+  {
+   "designation": "M80x1.5",
+   "d": 80.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 79.026,
+   "d1": 78.376
+  },
+  {
+   "designation": "M60",
+   "d": 60.0,
+   "pitch": 5.5,
+   "coarse": true,
+   "series": 2,
+   "preferred_pitch": false,
+   "d2": 56.428,
+   "d1": 54.046
+  },
+  {
+   "designation": "M60x4",
+   "d": 60.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 57.402,
+   "d1": 55.67
+  },
+  {
+   "designation": "M60x3",
+   "d": 60.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 58.051,
+   "d1": 56.752
+  },
+  {
+   "designation": "M60x2",
+   "d": 60.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 58.701,
+   "d1": 57.835
+  },
+  {
+   "designation": "M60x1.5",
+   "d": 60.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 59.026,
+   "d1": 58.376
+  },
+  {
+   "designation": "M82x2",
+   "d": 82.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 80.701,
+   "d1": 79.835
+  },
+  {
+   "designation": "M62x4",
+   "d": 62.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 59.402,
+   "d1": 57.67
+  },
+  {
+   "designation": "M62x3",
+   "d": 62.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 60.051,
+   "d1": 58.752
+  },
+  {
+   "designation": "M62x2",
+   "d": 62.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 60.701,
+   "d1": 59.835
+  },
+  {
+   "designation": "M62x1.5",
+   "d": 62.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 61.026,
+   "d1": 60.376
+  },
+  {
+   "designation": "M85x6",
+   "d": 85.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 81.103,
+   "d1": 78.505
+  },
+  {
+   "designation": "M85x4",
+   "d": 85.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 82.402,
+   "d1": 80.67
+  },
+  {
+   "designation": "M85x3",
+   "d": 85.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 83.051,
+   "d1": 81.752
+  },
+  {
+   "designation": "M85x2",
+   "d": 85.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 83.701,
+   "d1": 82.835
+  },
+  {
+   "designation": "M64",
+   "d": 64.0,
+   "pitch": 6.0,
+   "coarse": true,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 60.103,
+   "d1": 57.505
+  },
+  {
+   "designation": "M64x4",
+   "d": 64.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 61.402,
+   "d1": 59.67
+  },
+  {
+   "designation": "M64x3",
+   "d": 64.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 62.051,
+   "d1": 60.752
+  },
+  {
+   "designation": "M64x2",
+   "d": 64.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 62.701,
+   "d1": 61.835
+  },
+  {
+   "designation": "M64x1.5",
+   "d": 64.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 63.026,
+   "d1": 62.376
+  },
+  {
+   "designation": "M90x6",
+   "d": 90.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 86.103,
+   "d1": 83.505
+  },
+  {
+   "designation": "M90x4",
+   "d": 90.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 87.402,
+   "d1": 85.67
+  },
+  {
+   "designation": "M90x3",
+   "d": 90.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 88.051,
+   "d1": 86.752
+  },
+  {
+   "designation": "M90x2",
+   "d": 90.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 88.701,
+   "d1": 87.835
+  },
+  {
+   "designation": "M65x4",
+   "d": 65.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 62.402,
+   "d1": 60.67
+  },
+  {
+   "designation": "M65x3",
+   "d": 65.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 63.051,
+   "d1": 61.752
+  },
+  {
+   "designation": "M65x2",
+   "d": 65.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 63.701,
+   "d1": 62.835
+  },
+  {
+   "designation": "M65x1.5",
+   "d": 65.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 64.026,
+   "d1": 63.376
+  },
+  {
+   "designation": "M95x6",
+   "d": 95.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 91.103,
+   "d1": 88.505
+  },
+  {
+   "designation": "M95x4",
+   "d": 95.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 92.402,
+   "d1": 90.67
+  },
+  {
+   "designation": "M95x3",
+   "d": 95.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 93.051,
+   "d1": 91.752
+  },
+  {
+   "designation": "M95x2",
+   "d": 95.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 93.701,
+   "d1": 92.835
+  },
+  {
+   "designation": "M68x6",
+   "d": 68.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 64.103,
+   "d1": 61.505
+  },
+  {
+   "designation": "M68x4",
+   "d": 68.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 65.402,
+   "d1": 63.67
+  },
+  {
+   "designation": "M68x3",
+   "d": 68.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 66.051,
+   "d1": 64.752
+  },
+  {
+   "designation": "M68x2",
+   "d": 68.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 66.701,
+   "d1": 65.835
+  },
+  {
+   "designation": "M68x1.5",
+   "d": 68.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 67.026,
+   "d1": 66.376
+  },
+  {
+   "designation": "M100x6",
+   "d": 100.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 96.103,
+   "d1": 93.505
+  },
+  {
+   "designation": "M100x4",
+   "d": 100.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 97.402,
+   "d1": 95.67
+  },
+  {
+   "designation": "M100x3",
+   "d": 100.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 98.051,
+   "d1": 96.752
+  },
+  {
+   "designation": "M100x2",
+   "d": 100.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 98.701,
+   "d1": 97.835
+  },
+  {
+   "designation": "M70x6",
+   "d": 70.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 66.103,
+   "d1": 63.505
+  },
+  {
+   "designation": "M70x4",
+   "d": 70.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 67.402,
+   "d1": 65.67
+  },
+  {
+   "designation": "M70x3",
+   "d": 70.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": false,
+   "d2": 68.051,
+   "d1": 66.752
+  },
+  {
+   "designation": "M70x2",
+   "d": 70.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 68.701,
+   "d1": 67.835
+  },
+  {
+   "designation": "M70x1.5",
+   "d": 70.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 69.026,
+   "d1": 68.376
+  },
+  {
+   "designation": "M105x6",
+   "d": 105.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 101.103,
+   "d1": 98.505
+  },
+  {
+   "designation": "M105x4",
+   "d": 105.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 102.402,
+   "d1": 100.67
+  },
+  {
+   "designation": "M105x3",
+   "d": 105.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 103.051,
+   "d1": 101.752
+  },
+  {
+   "designation": "M105x2",
+   "d": 105.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 103.701,
+   "d1": 102.835
+  },
+  {
+   "designation": "M72x6",
+   "d": 72.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 68.103,
+   "d1": 65.505
+  },
+  {
+   "designation": "M72x4",
+   "d": 72.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 69.402,
+   "d1": 67.67
+  },
+  {
+   "designation": "M72x3",
+   "d": 72.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 70.051,
+   "d1": 68.752
+  },
+  {
+   "designation": "M72x2",
+   "d": 72.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 70.701,
+   "d1": 69.835
+  },
+  {
+   "designation": "M72x1.5",
+   "d": 72.0,
+   "pitch": 1.5,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 71.026,
+   "d1": 70.376
+  },
+  {
+   "designation": "M110x6",
+   "d": 110.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 106.103,
+   "d1": 103.505
+  },
+  {
+   "designation": "M110x4",
+   "d": 110.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 107.402,
+   "d1": 105.67
+  },
+  {
+   "designation": "M110x3",
+   "d": 110.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 108.051,
+   "d1": 106.752
+  },
+  {
+   "designation": "M110x2",
+   "d": 110.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 108.701,
+   "d1": 107.835
+  },
+  {
+   "designation": "M115x6",
+   "d": 115.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 111.103,
+   "d1": 108.505
+  },
+  {
+   "designation": "M115x4",
+   "d": 115.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 112.402,
+   "d1": 110.67
+  },
+  {
+   "designation": "M115x3",
+   "d": 115.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 113.051,
+   "d1": 111.752
+  },
+  {
+   "designation": "M115x2",
+   "d": 115.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 113.701,
+   "d1": 112.835
+  },
+  {
+   "designation": "M165x6",
+   "d": 165.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 161.103,
+   "d1": 158.505
+  },
+  {
+   "designation": "M165x4",
+   "d": 165.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 162.402,
+   "d1": 160.67
+  },
+  {
+   "designation": "M165x3",
+   "d": 165.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 163.051,
+   "d1": 161.752
+  },
+  {
+   "designation": "M170x8",
+   "d": 170.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 164.804,
+   "d1": 161.34
+  },
+  {
+   "designation": "M170x6",
+   "d": 170.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 166.103,
+   "d1": 163.505
+  },
+  {
+   "designation": "M170x4",
+   "d": 170.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 167.402,
+   "d1": 165.67
+  },
+  {
+   "designation": "M170x3",
+   "d": 170.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 168.051,
+   "d1": 166.752
+  },
+  {
+   "designation": "M120x6",
+   "d": 120.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 116.103,
+   "d1": 113.505
+  },
+  {
+   "designation": "M120x4",
+   "d": 120.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 117.402,
+   "d1": 115.67
+  },
+  {
+   "designation": "M120x3",
+   "d": 120.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 118.051,
+   "d1": 116.752
+  },
+  {
+   "designation": "M120x2",
+   "d": 120.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 118.701,
+   "d1": 117.835
+  },
+  {
+   "designation": "M175x6",
+   "d": 175.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 171.103,
+   "d1": 168.505
+  },
+  {
+   "designation": "M175x4",
+   "d": 175.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 172.402,
+   "d1": 170.67
+  },
+  {
+   "designation": "M175x3",
+   "d": 175.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 173.051,
+   "d1": 171.752
+  },
+  {
+   "designation": "M125x6",
+   "d": 125.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 121.103,
+   "d1": 118.505
+  },
+  {
+   "designation": "M125x4",
+   "d": 125.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 122.402,
+   "d1": 120.67
+  },
+  {
+   "designation": "M125x3",
+   "d": 125.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 123.051,
+   "d1": 121.752
+  },
+  {
+   "designation": "M125x2",
+   "d": 125.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 123.701,
+   "d1": 122.835
+  },
+  {
+   "designation": "M180x8",
+   "d": 180.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 174.804,
+   "d1": 171.34
+  },
+  {
+   "designation": "M180x6",
+   "d": 180.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 176.103,
+   "d1": 173.505
+  },
+  {
+   "designation": "M180x4",
+   "d": 180.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 177.402,
+   "d1": 175.67
+  },
+  {
+   "designation": "M180x3",
+   "d": 180.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 178.051,
+   "d1": 176.752
+  },
+  {
+   "designation": "M130x6",
+   "d": 130.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 126.103,
+   "d1": 123.505
+  },
+  {
+   "designation": "M130x4",
+   "d": 130.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 127.402,
+   "d1": 125.67
+  },
+  {
+   "designation": "M130x3",
+   "d": 130.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 128.051,
+   "d1": 126.752
+  },
+  {
+   "designation": "M130x2",
+   "d": 130.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 128.701,
+   "d1": 127.835
+  },
+  {
+   "designation": "M185x6",
+   "d": 185.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 181.103,
+   "d1": 178.505
+  },
+  {
+   "designation": "M185x4",
+   "d": 185.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 182.402,
+   "d1": 180.67
+  },
+  {
+   "designation": "M185x3",
+   "d": 185.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 183.051,
+   "d1": 181.752
+  },
+  {
+   "designation": "M190x8",
+   "d": 190.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 184.804,
+   "d1": 181.34
+  },
+  {
+   "designation": "M190x6",
+   "d": 190.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 186.103,
+   "d1": 183.505
+  },
+  {
+   "designation": "M190x4",
+   "d": 190.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 187.402,
+   "d1": 185.67
+  },
+  {
+   "designation": "M190x3",
+   "d": 190.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 188.051,
+   "d1": 186.752
+  },
+  {
+   "designation": "M135x6",
+   "d": 135.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 131.103,
+   "d1": 128.505
+  },
+  {
+   "designation": "M135x4",
+   "d": 135.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 132.402,
+   "d1": 130.67
+  },
+  {
+   "designation": "M135x3",
+   "d": 135.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 133.051,
+   "d1": 131.752
+  },
+  {
+   "designation": "M135x2",
+   "d": 135.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 133.701,
+   "d1": 132.835
+  },
+  {
+   "designation": "M195x6",
+   "d": 195.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 191.103,
+   "d1": 188.505
+  },
+  {
+   "designation": "M195x4",
+   "d": 195.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 192.402,
+   "d1": 190.67
+  },
+  {
+   "designation": "M195x3",
+   "d": 195.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 193.051,
+   "d1": 191.752
+  },
+  {
+   "designation": "M140x6",
+   "d": 140.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 136.103,
+   "d1": 133.505
+  },
+  {
+   "designation": "M140x4",
+   "d": 140.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 137.402,
+   "d1": 135.67
+  },
+  {
+   "designation": "M140x3",
+   "d": 140.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 138.051,
+   "d1": 136.752
+  },
+  {
+   "designation": "M140x2",
+   "d": 140.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 138.701,
+   "d1": 137.835
+  },
+  {
+   "designation": "M200x8",
+   "d": 200.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 194.804,
+   "d1": 191.34
+  },
+  {
+   "designation": "M200x6",
+   "d": 200.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 196.103,
+   "d1": 193.505
+  },
+  {
+   "designation": "M200x4",
+   "d": 200.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 197.402,
+   "d1": 195.67
+  },
+  {
+   "designation": "M200x3",
+   "d": 200.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 198.051,
+   "d1": 196.752
+  },
+  {
+   "designation": "M145x6",
+   "d": 145.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 141.103,
+   "d1": 138.505
+  },
+  {
+   "designation": "M145x4",
+   "d": 145.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 142.402,
+   "d1": 140.67
+  },
+  {
+   "designation": "M145x3",
+   "d": 145.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 143.051,
+   "d1": 141.752
+  },
+  {
+   "designation": "M145x2",
+   "d": 145.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 143.701,
+   "d1": 142.835
+  },
+  {
+   "designation": "M205x6",
+   "d": 205.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 201.103,
+   "d1": 198.505
+  },
+  {
+   "designation": "M205x4",
+   "d": 205.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 202.402,
+   "d1": 200.67
+  },
+  {
+   "designation": "M205x3",
+   "d": 205.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 203.051,
+   "d1": 201.752
+  },
+  {
+   "designation": "M210x8",
+   "d": 210.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 204.804,
+   "d1": 201.34
+  },
+  {
+   "designation": "M210x6",
+   "d": 210.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 206.103,
+   "d1": 203.505
+  },
+  {
+   "designation": "M210x4",
+   "d": 210.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 207.402,
+   "d1": 205.67
+  },
+  {
+   "designation": "M210x3",
+   "d": 210.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 208.051,
+   "d1": 206.752
+  },
+  {
+   "designation": "M150x8",
+   "d": 150.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 144.804,
+   "d1": 141.34
+  },
+  {
+   "designation": "M150x6",
+   "d": 150.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 146.103,
+   "d1": 143.505
+  },
+  {
+   "designation": "M150x4",
+   "d": 150.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 147.402,
+   "d1": 145.67
+  },
+  {
+   "designation": "M150x3",
+   "d": 150.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 148.051,
+   "d1": 146.752
+  },
+  {
+   "designation": "M150x2",
+   "d": 150.0,
+   "pitch": 2.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 148.701,
+   "d1": 147.835
+  },
+  {
+   "designation": "M215x6",
+   "d": 215.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 211.103,
+   "d1": 208.505
+  },
+  {
+   "designation": "M215x4",
+   "d": 215.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 212.402,
+   "d1": 210.67
+  },
+  {
+   "designation": "M215x3",
+   "d": 215.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 213.051,
+   "d1": 211.752
+  },
+  {
+   "designation": "M155x6",
+   "d": 155.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 151.103,
+   "d1": 148.505
+  },
+  {
+   "designation": "M155x4",
+   "d": 155.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 152.402,
+   "d1": 150.67
+  },
+  {
+   "designation": "M155x3",
+   "d": 155.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 153.051,
+   "d1": 151.752
+  },
+  {
+   "designation": "M220x8",
+   "d": 220.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 214.804,
+   "d1": 211.34
+  },
+  {
+   "designation": "M220x6",
+   "d": 220.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 216.103,
+   "d1": 213.505
+  },
+  {
+   "designation": "M220x4",
+   "d": 220.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 217.402,
+   "d1": 215.67
+  },
+  {
+   "designation": "M220x3",
+   "d": 220.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 218.051,
+   "d1": 216.752
+  },
+  {
+   "designation": "M160x8",
+   "d": 160.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 154.804,
+   "d1": 151.34
+  },
+  {
+   "designation": "M160x6",
+   "d": 160.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 156.103,
+   "d1": 153.505
+  },
+  {
+   "designation": "M160x4",
+   "d": 160.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 157.402,
+   "d1": 155.67
+  },
+  {
+   "designation": "M160x3",
+   "d": 160.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 158.051,
+   "d1": 156.752
+  },
+  {
+   "designation": "M225x6",
+   "d": 225.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 221.103,
+   "d1": 218.505
+  },
+  {
+   "designation": "M225x4",
+   "d": 225.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 222.402,
+   "d1": 220.67
+  },
+  {
+   "designation": "M225x3",
+   "d": 225.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 223.051,
+   "d1": 221.752
+  },
+  {
+   "designation": "M230x8",
+   "d": 230.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 224.804,
+   "d1": 221.34
+  },
+  {
+   "designation": "M230x6",
+   "d": 230.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 226.103,
+   "d1": 223.505
+  },
+  {
+   "designation": "M230x4",
+   "d": 230.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 227.402,
+   "d1": 225.67
+  },
+  {
+   "designation": "M230x3",
+   "d": 230.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 228.051,
+   "d1": 226.752
+  },
+  {
+   "designation": "M310x6",
+   "d": 310.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 306.103,
+   "d1": 303.505
+  },
+  {
+   "designation": "M310x4",
+   "d": 310.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 307.402,
+   "d1": 305.67
+  },
+  {
+   "designation": "M320x6",
+   "d": 320.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 316.103,
+   "d1": 313.505
+  },
+  {
+   "designation": "M320x4",
+   "d": 320.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 317.402,
+   "d1": 315.67
+  },
+  {
+   "designation": "M235x6",
+   "d": 235.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 231.103,
+   "d1": 228.505
+  },
+  {
+   "designation": "M235x4",
+   "d": 235.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 232.402,
+   "d1": 230.67
+  },
+  {
+   "designation": "M235x3",
+   "d": 235.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 233.051,
+   "d1": 231.752
+  },
+  {
+   "designation": "M330x6",
+   "d": 330.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 326.103,
+   "d1": 323.505
+  },
+  {
+   "designation": "M330x4",
+   "d": 330.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 327.402,
+   "d1": 325.67
+  },
+  {
+   "designation": "M340x6",
+   "d": 340.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 336.103,
+   "d1": 333.505
+  },
+  {
+   "designation": "M340x4",
+   "d": 340.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 337.402,
+   "d1": 335.67
+  },
+  {
+   "designation": "M240x8",
+   "d": 240.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 234.804,
+   "d1": 231.34
+  },
+  {
+   "designation": "M240x6",
+   "d": 240.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 236.103,
+   "d1": 233.505
+  },
+  {
+   "designation": "M240x4",
+   "d": 240.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 237.402,
+   "d1": 235.67
+  },
+  {
+   "designation": "M240x3",
+   "d": 240.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 238.051,
+   "d1": 236.752
+  },
+  {
+   "designation": "M350x6",
+   "d": 350.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 346.103,
+   "d1": 343.505
+  },
+  {
+   "designation": "M350x4",
+   "d": 350.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 347.402,
+   "d1": 345.67
+  },
+  {
+   "designation": "M360x6",
+   "d": 360.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 356.103,
+   "d1": 353.505
+  },
+  {
+   "designation": "M360x4",
+   "d": 360.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 357.402,
+   "d1": 355.67
+  },
+  {
+   "designation": "M245x6",
+   "d": 245.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 241.103,
+   "d1": 238.505
+  },
+  {
+   "designation": "M245x4",
+   "d": 245.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 242.402,
+   "d1": 240.67
+  },
+  {
+   "designation": "M245x3",
+   "d": 245.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 243.051,
+   "d1": 241.752
+  },
+  {
+   "designation": "M370x6",
+   "d": 370.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 366.103,
+   "d1": 363.505
+  },
+  {
+   "designation": "M370x4",
+   "d": 370.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 367.402,
+   "d1": 365.67
+  },
+  {
+   "designation": "M380x6",
+   "d": 380.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 376.103,
+   "d1": 373.505
+  },
+  {
+   "designation": "M380x4",
+   "d": 380.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 377.402,
+   "d1": 375.67
+  },
+  {
+   "designation": "M250x8",
+   "d": 250.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 244.804,
+   "d1": 241.34
+  },
+  {
+   "designation": "M250x6",
+   "d": 250.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 246.103,
+   "d1": 243.505
+  },
+  {
+   "designation": "M250x4",
+   "d": 250.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 247.402,
+   "d1": 245.67
+  },
+  {
+   "designation": "M250x3",
+   "d": 250.0,
+   "pitch": 3.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 248.051,
+   "d1": 246.752
+  },
+  {
+   "designation": "M390x6",
+   "d": 390.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 386.103,
+   "d1": 383.505
+  },
+  {
+   "designation": "M390x4",
+   "d": 390.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 387.402,
+   "d1": 385.67
+  },
+  {
+   "designation": "M400x6",
+   "d": 400.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 396.103,
+   "d1": 393.505
+  },
+  {
+   "designation": "M400x4",
+   "d": 400.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 397.402,
+   "d1": 395.67
+  },
+  {
+   "designation": "M255x6",
+   "d": 255.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 251.103,
+   "d1": 248.505
+  },
+  {
+   "designation": "M255x4",
+   "d": 255.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 252.402,
+   "d1": 250.67
+  },
+  {
+   "designation": "M410x6",
+   "d": 410.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 406.103,
+   "d1": 403.505
+  },
+  {
+   "designation": "M260x8",
+   "d": 260.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 254.804,
+   "d1": 251.34
+  },
+  {
+   "designation": "M260x6",
+   "d": 260.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 256.103,
+   "d1": 253.505
+  },
+  {
+   "designation": "M260x4",
+   "d": 260.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 257.402,
+   "d1": 255.67
+  },
+  {
+   "designation": "M420x6",
+   "d": 420.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 416.103,
+   "d1": 413.505
+  },
+  {
+   "designation": "M430x6",
+   "d": 430.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 426.103,
+   "d1": 423.505
+  },
+  {
+   "designation": "M265x6",
+   "d": 265.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 261.103,
+   "d1": 258.505
+  },
+  {
+   "designation": "M265x4",
+   "d": 265.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 262.402,
+   "d1": 260.67
+  },
+  {
+   "designation": "M440x6",
+   "d": 440.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 436.103,
+   "d1": 433.505
+  },
+  {
+   "designation": "M450x6",
+   "d": 450.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 446.103,
+   "d1": 443.505
+  },
+  {
+   "designation": "M270x8",
+   "d": 270.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 264.804,
+   "d1": 261.34
+  },
+  {
+   "designation": "M270x6",
+   "d": 270.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 266.103,
+   "d1": 263.505
+  },
+  {
+   "designation": "M270x4",
+   "d": 270.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 267.402,
+   "d1": 265.67
+  },
+  {
+   "designation": "M460x6",
+   "d": 460.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 456.103,
+   "d1": 453.505
+  },
+  {
+   "designation": "M470x6",
+   "d": 470.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 466.103,
+   "d1": 463.505
+  },
+  {
+   "designation": "M480x6",
+   "d": 480.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 476.103,
+   "d1": 473.505
+  },
+  {
+   "designation": "M275x6",
+   "d": 275.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 271.103,
+   "d1": 268.505
+  },
+  {
+   "designation": "M275x4",
+   "d": 275.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 272.402,
+   "d1": 270.67
+  },
+  {
+   "designation": "M490x6",
+   "d": 490.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 486.103,
+   "d1": 483.505
+  },
+  {
+   "designation": "M280x8",
+   "d": 280.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 274.804,
+   "d1": 271.34
+  },
+  {
+   "designation": "M280x6",
+   "d": 280.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 276.103,
+   "d1": 273.505
+  },
+  {
+   "designation": "M280x4",
+   "d": 280.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 277.402,
+   "d1": 275.67
+  },
+  {
+   "designation": "M500x6",
+   "d": 500.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 496.103,
+   "d1": 493.505
+  },
+  {
+   "designation": "M510x6",
+   "d": 510.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 506.103,
+   "d1": 503.505
+  },
+  {
+   "designation": "M520x6",
+   "d": 520.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 516.103,
+   "d1": 513.505
+  },
+  {
+   "designation": "M285x6",
+   "d": 285.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 281.103,
+   "d1": 278.505
+  },
+  {
+   "designation": "M285x4",
+   "d": 285.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 282.402,
+   "d1": 280.67
+  },
+  {
+   "designation": "M530x6",
+   "d": 530.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 526.103,
+   "d1": 523.505
+  },
+  {
+   "designation": "M540x6",
+   "d": 540.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 536.103,
+   "d1": 533.505
+  },
+  {
+   "designation": "M290x8",
+   "d": 290.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 284.804,
+   "d1": 281.34
+  },
+  {
+   "designation": "M290x6",
+   "d": 290.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 286.103,
+   "d1": 283.505
+  },
+  {
+   "designation": "M290x4",
+   "d": 290.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 287.402,
+   "d1": 285.67
+  },
+  {
+   "designation": "M550x6",
+   "d": 550.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 546.103,
+   "d1": 543.505
+  },
+  {
+   "designation": "M560x6",
+   "d": 560.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 556.103,
+   "d1": 553.505
+  },
+  {
+   "designation": "M295x6",
+   "d": 295.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 291.103,
+   "d1": 288.505
+  },
+  {
+   "designation": "M295x4",
+   "d": 295.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 292.402,
+   "d1": 290.67
+  },
+  {
+   "designation": "M570x6",
+   "d": 570.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 566.103,
+   "d1": 563.505
+  },
+  {
+   "designation": "M580x6",
+   "d": 580.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 576.103,
+   "d1": 573.505
+  },
+  {
+   "designation": "M300x8",
+   "d": 300.0,
+   "pitch": 8.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 294.804,
+   "d1": 291.34
+  },
+  {
+   "designation": "M300x6",
+   "d": 300.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 296.103,
+   "d1": 293.505
+  },
+  {
+   "designation": "M300x4",
+   "d": 300.0,
+   "pitch": 4.0,
+   "coarse": false,
+   "series": 2,
+   "preferred_pitch": true,
+   "d2": 297.402,
+   "d1": 295.67
+  },
+  {
+   "designation": "M590x6",
+   "d": 590.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 3,
+   "preferred_pitch": true,
+   "d2": 586.103,
+   "d1": 583.505
+  },
+  {
+   "designation": "M600x6",
+   "d": 600.0,
+   "pitch": 6.0,
+   "coarse": false,
+   "series": 1,
+   "preferred_pitch": true,
+   "d2": 596.103,
+   "d1": 593.505
+  }
+ ]
+}

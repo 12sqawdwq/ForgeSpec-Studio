@@ -8,6 +8,7 @@ from typing import Any
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 
+from . import library as L
 from . import rules as RL
 from . import standards as S
 from .analysis import analyze
@@ -36,6 +37,22 @@ def families() -> dict[str, Any]:
 @app.get("/rules")
 def rules_endpoint() -> dict[str, Any]:
     return {"rules": RL.catalogue()}
+
+
+@app.get("/library")
+def library_endpoint(standard: str | None = None, key: str | None = None) -> dict[str, Any]:
+    """The standards library: the catalogue, one standard's header, or one row by its key."""
+    if standard is None:
+        return {"standards": L.catalogue()}
+    head = L.standard(standard)
+    if head is None:
+        raise HTTPException(404, f"no standard {standard}")
+    if key is None:
+        return {"standard": head, "rows": L.rows(standard)}
+    row = L.get(standard, key)
+    if row is None:
+        raise HTTPException(404, f"{standard} has no {key}")
+    return {"standard": head, "row": row}
 
 
 @app.post("/analyze")

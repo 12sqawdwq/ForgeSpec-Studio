@@ -13,20 +13,21 @@ The basis column names the GB/T standard first and its ISO equivalent after it. 
 
 | Principle | Basis | Status |
 |---|---|---|
-| Metric thread basic sizes and pitches | GB/T 196 / ISO 724 | partial: up to M16 |
+| Metric thread basic sizes and pitches | GB/T 196, GB/T 193 / ISO 724 | data: 389 rows, coarse M1–M64 (library L1) |
 | Socket head cap screws | GB/T 70.1 / ISO 4762 | code (ISO table) |
 | Hex bolts and screws | GB/T 5782, GB/T 5783 / ISO 4014, ISO 4017 | partial: ISO 4017 only |
 | Hex nuts | GB/T 6170 / ISO 4032 | code (ISO table) |
 | Plain washers | GB/T 97.1 / ISO 7089 | code (ISO table) |
 | Spring washers | GB/T 93 | missing |
 | Parallel pins | GB/T 119.1 / ISO 2338 | partial: ISO 8734 only |
-| Deep groove ball bearings | GB/T 276 / ISO 15 | partial: 6001, 6002 |
+| Deep groove ball bearings | GB/T 276 / ISO 15 | data: 261 sizes (library L1) |
 | Cylindrical and tapered roller bearings | GB/T 283, GB/T 297 | missing |
-| Parallel keys and keyways | GB/T 1095, GB/T 1096 | partial: one DIN 6885 size |
-| Retaining rings | GB/T 894 (shaft), GB/T 893 (bore) | partial: DIN 471 |
+| Parallel keys and keyways | GB/T 1095, GB/T 1096 | keyways: 26 sizes (library L1); keys not wired into parts yet |
+| Retaining rings | GB/T 894 (shaft), GB/T 893 (bore) | shaft rings: 77 sizes (library L1); not wired into parts yet |
 | O-rings | GB/T 3452.1 | missing |
-| Gear modules | GB/T 1357 / ISO 54 | missing |
+| Gear modules | GB/T 1357 / ISO 54 | data: 36 modules (library L1); no gear family yet |
 | Standard sizes and preferred numbers | GB/T 2822, GB/T 321 | missing |
+| Standard tolerance grades IT1–IT18 | GB/T 1800.1 / ISO 286-1 | data: 21 size ranges (library L1) |
 
 ## 2. Standard-part rules
 

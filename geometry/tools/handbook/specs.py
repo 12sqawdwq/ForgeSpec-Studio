@@ -1,0 +1,281 @@
+"""Per-table extraction specs for the L1 library. Each spec names its handbook pages and turns the
+stacked column values into rows, with checks that mark a table unverified when they fail."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from extract import columns, expand, fill_down, grid, num, tol_units
+
+
+def bearing_bore(designation: str) -> float | None:
+    """Bore from a rolling bearing designation (GB/T 272): '/22' -> 22, code 00..03 -> 10/12/15/17,
+    code 04..99 -> 5 x code, a one-digit code below 10 mm -> that digit."""
+    m = re.fullmatch(r"\d+?/(\d+(?:\.\d+)?)", designation)
+    if m:
+        return float(m.group(1))
+    if not designation.isdigit():
+        return None
+    if len(designation) >= 4:
+        code = int(designation[-2:])
+        return {0: 10.0, 1: 12.0, 2: 15.0, 3: 17.0}.get(code, 5.0 * code)
+    return float(designation[-1])
+
+
+def deep_groove_ball(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows: list[dict] = []
+    issues: list[str] = []
+    names = ["d", "D", "B", "Cr_kN", "C0r_kN", "n_grease_rpm", "n_oil_rpm", "mass_kg", "designation", "d2", "D2", "r_min", "da_min", "Da_max", "ra_max", "Dw", "Z"]
+    for page in spec["pages"]:
+        cols = columns(pdf_dir, spec["vol"], page)
+        n = len(cols[8])
+        page_bores = {num(v) for v in cols[0]}
+        for i in range(n):
+            r: dict = {}
+            for j, name in enumerate(names):
+                if j == 0:
+                    continue
+                v = cols[j][i] if len(cols[j]) == n else None
+                r[name] = v if name == "designation" else (num(v) if v is not None else None)
+            r["d"] = bearing_bore(r["designation"])
+            problems = []
+            if r["d"] is None or r["d"] not in page_bores:
+                problems.append(f"bore {r['d']} not in the page's d column")
+            if not (r["d"] and r["D"] and r["B"] and r["d"] < r["D"] and r["B"] < r["D"]):
+                problems.append("d < D and B < D do not hold")
+            if r["da_min"] and r["Da_max"] and not (r["d"] <= r["da_min"] < r["Da_max"] <= r["D"]):
+                problems.append("mounting diameters outside d..D")
+            if problems:
+                r["status"] = "unverified"
+                issues.append(f"p{page} {r['designation']}: " + "; ".join(problems))
+            rows.append({k: r[k] for k in ["designation", *[x for x in names if x != "designation"]]} | ({"status": r["status"]} if "status" in r else {}))
+    seen: set[str] = set()
+    for r in rows:
+        if r["designation"] in seen:
+            issues.append(f"duplicate designation {r['designation']}")
+        seen.add(r["designation"])
+    return rows, issues
+
+
+def _range(text: str) -> tuple[float | None, float | None]:
+    """'>8~10' -> (8, 10); '6~8' -> (6, 8); '—' -> (None, None)."""
+    m = re.fullmatch(r">?\s*(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)", text.replace(" ", ""))
+    return (float(m.group(1)), float(m.group(2))) if m else (None, None)
+
+
+def _tol(t) -> dict | None:
+    return {"upper": t[0], "lower": t[1]} if t else None
+
+
+def it_grades(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    grades = [f"IT{i}" for i in range(1, 19)]
+    for r in grid(pdf_dir, spec["vol"], spec["pages"][0])[3:]:
+        vals = [c[0] if c else "" for c in r]
+        over, to = num(vals[0]), num(vals[1])
+        row = {"over_mm": over or 0.0, "to_mm": to}
+        for g, v in zip(grades, vals[2:]):
+            x = num(v)
+            # IT1..IT11 are printed in micrometres, IT12..IT18 in millimetres; store micrometres.
+            row[g + "_um"] = None if x is None else round(x * (1000 if int(g[2:]) >= 12 else 1), 3)
+        rows.append(row)
+    for prev, r in zip([None, *rows], rows):
+        seq = [r[g + "_um"] for g in grades if r[g + "_um"] is not None]
+        if seq != sorted(seq):
+            issues.append(f"{r['over_mm']}-{r['to_mm']}: tolerances do not grow with the grade")
+        if prev and prev["to_mm"] != r["over_mm"]:
+            issues.append(f"size ranges not contiguous at {r['over_mm']}")
+    return rows, issues
+
+
+def _pitch_token(t: str) -> tuple[float | None, bool]:
+    """'(1)' is a pitch to avoid where possible; return (pitch, preferred)."""
+    m = re.fullmatch(r"\((\d+(?:\.\d+)?)\)", t)
+    return (float(m.group(1)), False) if m else (num(t), True)
+
+
+def metric_threads(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 196 basic dimensions; the first pitch listed for a diameter is the coarse pitch (GB/T 193).
+    Checks d2 = d - 0.649519P and d1 = d - 1.082532P from the basic profile."""
+    rows, issues = [], []
+    for page in spec["pages"]:
+        for r in grid(pdf_dir, spec["vol"], page)[2:]:
+            for half in (r[:6], r[6:12]):
+                ds = [(i + 1, num(c[0])) for i, c in enumerate(half[:3]) if c and num(c[0]) is not None]
+                if len(ds) != 1 or not half[3]:
+                    continue
+                series, d = ds[0]
+                pitches = [_pitch_token(t) for t in half[3]]
+                d2s, d1s = [num(t) for t in half[4]], [num(t) for t in half[5]]
+                if not (len(pitches) == len(d2s) == len(d1s)):
+                    issues.append(f"p{page} d={d}: {len(pitches)} pitches, {len(d2s)} d2, {len(d1s)} d1")
+                    continue
+                for k, ((p, pref), d2, d1) in enumerate(zip(pitches, d2s, d1s)):
+                    # GB/T 193 lists a coarse pitch, printed first, for series 1 and 2 diameters up to M64
+                    # and for M9 and M11 of series 3; the other series 3 diameters are fine-pitch only.
+                    coarse = k == 0 and d <= 64 and (series in (1, 2) or d in (9, 11)) and p == max(x[0] or 0 for x in pitches)
+                    row = {"designation": f"M{d:g}" if coarse else f"M{d:g}x{p:g}", "d": d, "pitch": p, "coarse": coarse,
+                           "series": series, "preferred_pitch": pref, "d2": d2, "d1": d1}
+                    if p is None or d2 is None or d1 is None or abs(d - 0.649519 * p - d2) > 0.002 or abs(d - 1.082532 * p - d1) > 0.002:
+                        row["status"] = "unverified"
+                        issues.append(f"p{page} {row['designation']}: d2/d1 do not match the basic profile")
+                    rows.append(row)
+    return rows, issues
+
+
+def keyways(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    tol = {3, 4, 5, 6, 7, 9, 11}
+    raw = []
+    for r in grid(pdf_dir, spec["vol"], spec["pages"][0])[5:]:
+        out, bad = expand(r, 1, tol)
+        if bad:
+            issues.append(f"{r[1]}: columns {sorted(bad)} could not be aligned")
+        raw += out
+    fill_down(raw, tol | {12, 13})
+    for x in raw:
+        lo, hi = _range(x[0] or "")
+        b, h = (num(v) for v in (x[1] or "x").split("×")) if x[1] and "×" in x[1] else (None, None)
+        row = {"designation": f"{b:g}x{h:g}" if b and h else x[1], "shaft_over_mm": lo, "shaft_to_mm": hi, "b": b, "h": h,
+               "b_N9_shaft": _tol(x[3]), "b_JS9_hub": _tol(x[4]), "b_P9": _tol(x[5]), "b_H9_shaft": _tol(x[6]), "b_D10_hub": _tol(x[7]),
+               "t1": num(x[8] or ""), "t1_tol": _tol(x[9]), "t2": num(x[10] or ""), "t2_tol": _tol(x[11]),
+               "r_min": num(x[12] or ""), "r_max": num(x[13] or "")}
+        if not (b and h and row["t1"] and row["t2"] and row["t1"] < h and row["t2"] < h and num(x[2] or "") == b):
+            row["status"] = "unverified"
+            issues.append(f"{row['designation']}: b/h/t1/t2 inconsistent")
+        rows.append(row)
+    for prev, r in zip(rows, rows[1:]):
+        if prev["shaft_to_mm"] != r["shaft_over_mm"]:
+            issues.append(f"shaft ranges not contiguous at {r['designation']}")
+    return rows, issues
+
+
+def shaft_circlips(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    tol = {2, 4, 9, 11}
+    raw = []
+    for page in spec["pages"]:
+        for r in grid(pdf_dir, spec["vol"], page):
+            if not r or not r[0] or num(r[0][0]) is None or len(r) not in (14, 15):
+                continue
+            if len(r) == 14:
+                r = [*r[:7], [], *r[7:]]  # pages after the first drop the h column (small sizes only)
+            out, bad = expand(r, 0, tol)
+            for x in out:
+                x.append(bad)
+            raw += out
+    fill_down(raw, tol | {3, 5, 6, 10, 12})
+    for x in raw:
+        d0 = num(x[0])
+        if rows and d0 <= rows[-1]["d0"]:
+            break  # the next table on the page (GB/T 895) restarts the sizes
+        row = {"designation": f"{d0:g}", "d0": d0, "d": num(x[1] or ""), "d_tol": _tol(x[2]), "s": num(x[3] or ""), "s_tol": _tol(x[4]),
+               "b": num(x[5] or ""), "d1": num(x[6] or ""), "d2": num(x[8] or ""), "d2_tol": _tol(x[9]), "m": num(x[10] or ""),
+               "m_tol": _tol(x[11]), "n_min": num(x[12] or ""), "d3_min": num(x[13] or "")}
+        problems = [f"columns {sorted(x[15])} not aligned"] if x[15] else []
+        if not (row["d"] and row["d2"] and row["d"] < row["d2"] < d0):
+            problems.append("free bore < groove diameter < shaft does not hold")
+        if not (row["s"] and row["m"] and row["m"] > row["s"]):
+            problems.append("groove width must exceed ring thickness")
+        if problems:
+            row["status"] = "unverified"
+            issues.append(f"d0={d0:g}: " + "; ".join(problems))
+        rows.append(row)
+    return rows, issues
+
+
+def gear_modules(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    r = grid(pdf_dir, spec["vol"], spec["pages"][0])[2]
+    rows = []
+    for j, cell in enumerate(r):
+        for t in cell:
+            m, preferred = _pitch_token(t)
+            if m is not None:
+                rows.append({"designation": f"m{m:g}", "module": m, "series": "I" if j % 2 == 0 else "II", "avoid": not preferred})
+    rows.sort(key=lambda x: x["module"])
+    issues = [] if len({x["module"] for x in rows}) == len(rows) else ["duplicate modules"]
+    return rows, issues
+
+
+SPECS = [
+    {
+        "id": "GB/T 276",
+        "description_zh": "深沟球轴承（60000 型）的外形尺寸 d/D/B、基本额定载荷、极限转速、安装尺寸（轴肩、座孔肩直径）和球数，按轴承代号查。用于选轴承、定轴径和座孔、画轴承。",
+        "description_en": "Deep groove ball bearings (type 60000): boundary dimensions d/D/B, load ratings, limiting speeds, mounting (shoulder) diameters and ball data, keyed by bearing code. Used to pick bearings and size shafts, housings and the bearing model.",
+        "year": None,  # the handbook cites GB/T 276 without a year
+        "iso": "ISO 15",
+        "title": "Rolling bearings - Deep groove ball bearings - Boundary dimensions",
+        "title_zh": "滚动轴承 深沟球轴承 外形尺寸",
+        "family": "ball_bearing",
+        "key": "designation",
+        "vol": 2,
+        "pages": list(range(1112, 1119)),
+        "table": "深沟球轴承（摘自 GB/T 276）",
+        "columns": {
+            "designation": "bearing code, 60000 type", "d": "bore, mm", "D": "outside diameter, mm", "B": "width, mm",
+            "Cr_kN": "basic dynamic radial load rating, kN", "C0r_kN": "basic static radial load rating, kN",
+            "n_grease_rpm": "limiting speed with grease, r/min", "n_oil_rpm": "limiting speed with oil, r/min", "mass_kg": "mass, kg",
+            "d2": "inner ring shoulder diameter, mm", "D2": "outer ring shoulder diameter, mm", "r_min": "chamfer, mm",
+            "da_min": "shaft shoulder diameter min, mm", "Da_max": "housing shoulder diameter max, mm", "ra_max": "fillet radius max, mm",
+            "Dw": "ball diameter, mm", "Z": "number of balls",
+        },
+        "extract": deep_groove_ball,
+    },
+]
+
+SPECS += [
+    {
+        "id": "GB/T 1800.1",
+        "description_zh": "标准公差数值 IT1–IT18，按公称尺寸段给出（单位 μm）。用于把“Ø30 H7”这类公差代号换算成公差带宽度，是配合和公差判定的基础表。",
+        "description_en": "Standard tolerance values IT1 to IT18 by nominal size range, in micrometres. Turns a tolerance code such as Ø30 H7 into a tolerance width; the base table for fit and tolerance checks.", "year": 2009, "iso": "ISO 286-1",
+        "title": "Limits and fits - Standard tolerance grades IT1 to IT18", "title_zh": "极限与配合 标准公差数值",
+        "family": None, "key": "to_mm", "vol": 1, "pages": [954], "table": "公称尺寸至3150mm的标准公差数值",
+        "columns": {"over_mm": "nominal size over, mm", "to_mm": "nominal size up to and including, mm", "IT1_um..IT18_um": "standard tolerance, micrometres"},
+        "extract": it_grades,
+    },
+    {
+        "id": "GB/T 196",
+        "description_zh": "普通螺纹（米制）基本尺寸：公称直径、螺距、中径 d2、小径 d1，含粗牙（M1–M64，按 GB/T 193）和全部细牙。用于螺栓、螺纹孔建模和旋合长度计算。",
+        "description_en": "General purpose metric threads: nominal diameter, pitch, pitch diameter d2 and minor diameter d1, coarse pitches M1 to M64 (per GB/T 193) and all fine pitches. Used for screws, tapped holes and thread engagement.", "year": 2003, "iso": "ISO 724",
+        "title": "General purpose metric screw threads - Basic dimensions", "title_zh": "普通螺纹 基本尺寸",
+        "family": "metric_thread", "key": "designation", "vol": 2, "pages": [40, 41, 42, 43, 44], "table": "普通螺纹基本尺寸（摘自 GB/T 196—2003）",
+        "columns": {"designation": "M<d> for coarse, M<d>x<P> for fine", "d": "nominal diameter, mm", "pitch": "pitch P, mm",
+                    "coarse": "coarse pitch (GB/T 193)", "series": "diameter series 1, 2 or 3 (choose 1 first)",
+                    "preferred_pitch": "false when the handbook brackets the pitch", "d2": "pitch diameter, mm", "d1": "minor diameter, mm"},
+        "extract": metric_threads,
+    },
+    {
+        "id": "GB/T 1095",
+        "description_zh": "平键键槽尺寸与公差：按轴径段选键 b×h，给出轴槽深 t1、毂槽深 t2、正常/紧密/松连接三种配合的槽宽偏差和槽底圆角。用于轴毂键连接建模和校核。",
+        "description_en": "Parallel key keyways: key size b x h by shaft diameter range, shaft depth t1, hub depth t2, keyway width deviations for normal, close and loose fits, and bottom radius. Used to model and check keyed shaft-hub joints.", "year": 2003, "iso": None,
+        "title": "Parallel keys - Keyway dimensions and tolerances", "title_zh": "平键 键槽的剖面尺寸",
+        "family": "parallel_key", "key": "designation", "vol": 2, "pages": [254], "table": "平键键槽的尺寸与公差（摘自 GB/T 1095—2003）",
+        "columns": {"designation": "key b x h", "shaft_over_mm": "shaft diameter over, mm", "shaft_to_mm": "shaft diameter up to, mm",
+                    "b": "key width, mm", "h": "key height, mm", "b_N9_shaft": "keyway width deviation, normal fit, shaft N9, mm",
+                    "b_JS9_hub": "normal fit, hub JS9, mm", "b_P9": "close fit, shaft and hub P9, mm", "b_H9_shaft": "loose fit, shaft H9, mm",
+                    "b_D10_hub": "loose fit, hub D10, mm", "t1": "shaft keyway depth, mm", "t2": "hub keyway depth, mm",
+                    "r_min": "keyway bottom radius min, mm", "r_max": "keyway bottom radius max, mm"},
+        "extract": keyways,
+    },
+    {
+        "id": "GB/T 894.1",
+        "description_zh": "轴用弹性挡圈 A 型：按轴径 d0 给出挡圈自由内径、厚度和沟槽尺寸（槽径 d2、槽宽 m、槽边距 n）。用于轴上零件（轴承、齿轮）的轴向固定。",
+        "description_en": "Type A circlips for shafts: free inner diameter, thickness and groove dimensions (groove diameter d2, width m, edge distance n) by shaft diameter d0. Used to locate bearings and gears axially on shafts.", "year": 1986, "iso": None,
+        "title": "Circlips for shafts, type A", "title_zh": "轴用弹性挡圈 A 型",
+        "family": "circlip", "key": "designation", "vol": 2, "pages": [198, 199, 200, 201], "table": "轴用弹性挡圈（摘自 GB/T 894.1—1986）",
+        "columns": {"designation": "shaft diameter d0", "d0": "shaft diameter, mm", "d": "free inner diameter, mm", "s": "thickness, mm",
+                    "b": "lug width, mm", "d1": "plier hole diameter, mm", "d2": "groove diameter, mm", "m": "groove width, mm",
+                    "n_min": "groove edge distance min, mm", "d3_min": "smallest bore the fitted ring passes, mm"},
+        "extract": shaft_circlips,
+    },
+    {
+        "id": "GB/T 1357",
+        "description_zh": "圆柱齿轮模数系列：第 I 系列优先，第 II 系列其次，括号内的模数应避免。用于齿轮设计时把模数取到标准值并校核。",
+        "description_en": "Cylindrical gear module series: series I first, series II second, bracketed modules to be avoided. Used to round a gear module to a standard value and to check it.", "year": 2008, "iso": "ISO 54",
+        "title": "Cylindrical gears - Modules", "title_zh": "通用机械和重型机械用圆柱齿轮 模数",
+        "family": "gear", "key": "designation", "vol": 3, "pages": [960], "table": "模数（摘自 GB/T 1357—2008）",
+        "columns": {"module": "normal module m, mm", "series": "I preferred, II second choice", "avoid": "bracketed in the standard: avoid"},
+        "extract": gear_modules,
+    },
+]

@@ -1,4 +1,12 @@
 {
+  "description": {
+    "zh": "直列活塞发动机的装配规则（L4 连接模式 + L5 装配方案）：缸体、缸盖、曲轴、轴承盖、油底壳等零件共享的布局参数如何继承，各处螺栓连接的规格和旋合深度怎么推导，零件安装在哪个面上，多缸沿哪根轴阵列。共 23 条，每条带编号、依据和自测示例。",
+    "en": "Assembly rules for inline piston engines (layer 4 joints and layer 5 scheme): how the block, head, crankshaft, bearing caps and oil pan inherit shared layout params, how each bolted joint derives its size and tapped depth, which face each part mounts on, and the axis cylinders repeat along. 23 rules, each with an id, a basis and self-test examples."
+  },
+  "source_note": {
+    "zh": "手写规则，从原 engine.py 的硬编码表迁移而来，迁移前后推导结果逐项一致。依据为发动机结构的通用设计惯例；螺纹旋合深度按设计手册经验值（钢 1d、铸铁 1.25d、铝 2d）。",
+    "en": "Hand-written rules migrated from the hard-coded tables in engine.py, with identical derivations before and after. Basis: common engine layout practice; thread engagement follows handbook practice (1d steel, 1.25d cast iron, 2d aluminium)."
+  },
   "title": "Inline piston engine: shared layout, bolted joints and mounting faces",
   "param_groups": {
     "engine_block_layout": ["cylinders", "bore_diameter_mm", "bore_spacing_mm", "width_mm", "end_wall_mm", "main_bearing_diameter_mm",

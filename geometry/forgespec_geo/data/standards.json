@@ -1,4 +1,12 @@
 {
+ "description": {
+  "zh": "旧版标准件尺寸表（8 个标准，ISO/DIN 编号）以及通孔、沉孔、旋合长度规则。正在逐步由 data/library/ 下的 GB/T 表取代：条目里的 library 字段指向对应 GB/T 表，查不到的尺寸会去那里查。",
+  "en": "Legacy standard-part tables (8 standards under ISO/DIN numbers) plus clearance hole, counterbore and thread engagement rules. Being replaced by the GB/T tables in data/library/: an entry's library field points to its GB/T table, which answers sizes missing here."
+ },
+ "source_note": {
+  "zh": "从早期的 standards/fasteners.json 和 standards/catalog.json 迁移；数值按 ISO 版本（例如 ISO 4017 M10 对边 s=16），未逐条注明页码。",
+  "en": "Migrated from the early standards/fasteners.json and standards/catalog.json; values follow the ISO editions (for example ISO 4017 M10 s=16) and carry no page references."
+ },
  "version": "1.0.0",
  "note": "Dimension tables for ForgeSpec. Migrated from standards/fasteners.json and standards/catalog.json; head sizes follow the ISO editions (ISO 4017 M10 s=16, M12 s=18).",
  "metric_threads": {
@@ -704,6 +712,14 @@
    ],
    "default_attributes": {
     "seal": "open"
+   },
+   "library": {
+    "standard": "GB/T 276",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "B"
+    }
    },
    "sizes": {
     "6001": {

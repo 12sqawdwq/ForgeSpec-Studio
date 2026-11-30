@@ -23,3 +23,6 @@ _refs/
 .amp/portals/*
 
 .amp/in/
+
+geometry/forgespec_geo/data/library/library.sqlite
+geometry/forgespec_geo/data/library/library.tmp

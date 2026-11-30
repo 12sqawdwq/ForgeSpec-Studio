@@ -13,6 +13,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from . import library as L
+
 DATA = Path(__file__).with_name("data") / "standards.json"
 
 PARAM_LABELS = {
@@ -34,6 +36,7 @@ PARAM_LABELS = {
 }
 
 SCREW_STANDARDS = ("ISO 4762", "ISO 4017")
+SEARCH_SIZES = 24  # sizes shown per standard when the query names none; size_count gives the total
 
 
 @lru_cache(maxsize=1)
@@ -68,17 +71,30 @@ def parse_designation(designation: str) -> tuple[str, float | None]:
     return text.lower() if "X" in text else text, None
 
 
+def _library_size(entry: dict[str, Any], size: str) -> dict[str, Any] | None:
+    """A size from the standards library table the entry points to, renamed to the entry's fields."""
+    link = entry.get("library")
+    row = L.get(link["standard"], size) if link else None
+    if not row or row.get("status") == "unverified":
+        return None
+    return {name: row[col] for name, col in link["fields"].items()}
+
+
 def size_entry(standard: str, size: str) -> dict[str, Any] | None:
     entry = table()["standards"].get(standard)
     if not entry:
         return None
     sizes = entry["sizes"]
-    return sizes.get(size) or sizes.get(size.lower()) or sizes.get(size.upper())
+    return sizes.get(size) or sizes.get(size.lower()) or sizes.get(size.upper()) or _library_size(entry, size)
 
 
 def available_sizes(standard: str) -> list[str]:
     entry = table()["standards"].get(standard)
-    return list(entry["sizes"]) if entry else []
+    if not entry:
+        return []
+    link = entry.get("library")
+    extra = [r[L.standard(link["standard"])["key"]] for r in L.rows(link["standard"]) if r.get("status") != "unverified"] if link else []
+    return list(dict.fromkeys([*entry["sizes"], *extra]))
 
 
 def nearest_sizes(standard: str, size: str, n: int = 3) -> list[str]:
@@ -104,8 +120,9 @@ def search(query: str = "", standard: str | None = None, limit: int = 10) -> lis
         score = 10 if wanted else sum(3 for t in tokens if t in hay) + sum(2 for kw in entry.get("keywords", []) if kw in query)
         if not score and tokens:
             continue
-        sizes = entry["sizes"]
-        shown = {s: v for s, v in sizes.items() if not size_tokens or s.upper() in size_tokens} or sizes
+        names = available_sizes(key)
+        picked = [s for s in names if s.upper() in size_tokens or s in tokens] or names[:SEARCH_SIZES]
+        shown = {s: size_entry(key, s) for s in picked}
         results.append(
             {
                 "standard": key,
@@ -115,6 +132,7 @@ def search(query: str = "", standard: str | None = None, limit: int = 10) -> lis
                 "default_attributes": entry.get("default_attributes", {}),
                 "grades": entry.get("grades", []),
                 "sizes": shown,
+                "size_count": len(names),
                 "score": score,
             }
         )
@@ -140,6 +158,10 @@ def counterbore(size: str) -> tuple[float, float] | None:
 
 
 def thread(size: str) -> dict[str, float] | None:
+    """Coarse thread M<d> from GB/T 196/193 in the library, then the legacy table."""
+    row = L.get("GB/T 196", size)
+    if row and row["coarse"] and row.get("status") != "unverified":
+        return {"d": row["d"], "pitch": row["pitch"]}
     return table()["metric_threads"].get(size)
 
 
