@@ -79,6 +79,13 @@ def normalize(table: dict) -> dict:
     rows = table["rows"]
     width = max(len(r) for r in rows)
     h = table["header_rows"]
+    if h == len(rows):
+        # Numeric-header detection cannot identify the boundary in prose rule tables.
+        return {
+            "columns": [""] * width,
+            "rows": [],
+            "unaligned": [{"row": i, "cells": r} for i, r in enumerate(rows)],
+        }
     out, bad = [], []
     for i, r in enumerate(rows[h:], h):
         got = split(r + [[]] * (width - len(r)))

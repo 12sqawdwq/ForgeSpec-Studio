@@ -31,9 +31,13 @@
      [["内齿轮B"], ["N =60(n -n )C t", "B B X s"], []],
      [["内齿轮E"], ["N =60(n -n )C t", "E E X s"], []],
      [["行星轮C、D"], ["N =N =60(n -n )t", "C D C X"], []]],
-    "normalized": {"columns": ["项 目 / 太阳轮A / 内齿轮B / 内齿轮E / 行星轮C、D", "计 算 公 式 / N =60(n -n )C t A A X s / N =60(n -n )C t B B X s / N =60(n -n )C t E E X s / N =N =60(n -n )t C D C X", "说 明 / t为齿轮同侧齿面总工作时间(h), n 、n 、n 、n 、n 分别代表太阳轮A,内 A B E C X 齿轮B、E、行星轮C和行星架X的转速 (r/min) / N =60(n -n )C t B B X s / N =60(n -n )C t E E X s"],
+    "normalized": {"columns": ["", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项 目"], ["计 算 公 式"], ["说 明"]]},
+      {"row": 1, "cells": [["太阳轮A"], ["N =60(n -n )C t", "A A X s"], ["t为齿轮同侧齿面总工作时间(h),", "n 、n 、n 、n 、n 分别代表太阳轮A,内", "A B E C X", "齿轮B、E、行星轮C和行星架X的转速", "(r/min)"]]},
+      {"row": 2, "cells": [["内齿轮B"], ["N =60(n -n )C t", "B B X s"], []]},
+      {"row": 3, "cells": [["内齿轮E"], ["N =60(n -n )C t", "E E X s"], []]},
+      {"row": 4, "cells": [["行星轮C、D"], ["N =N =60(n -n )t", "C D C X"], []]}]}}]}]
 }

@@ -31,18 +31,22 @@
      [["切向力"], ["1000T", "F = A", "tCA C r", "s A"], ["F =F ≈F", "tAC tCA tBC"], ["F =R A≈2F", "tX xC tAC"], ["F =F ≈F", "tCB tBC tCA"]],
      [["径向力"], ["tanα", "F =F n", "rCA tCAcosβ"], ["tanα", "F =F n≈F", "rAC tCAcosβ rBC"], ["R ≈0", "y′X"], ["F =F", "rCB rBC"]],
      [["单个行星轮,作用在", "轴上或行星轮轴上", "的力"], ["R =F", "xA rCA", "R =F", "yA rCA"], ["R ≈2F", "x′C tAC", "R ≈0", "y′C"], ["R =F ≈2F", "xX tX tAC", "R ≈0", "yX"], ["R =F", "xB tCB", "R =F", "yB rCB"]]],
-    "normalized": {"columns": ["项 目 / 切向力 / 径向力 / 单个行星轮,作用在 轴上或行星轮轴上 的力", "太阳轮A / 1000T F = A tCA C r s A / tanα F =F n rCA tCAcosβ / R =F xA rCA R =F yA rCA", "行星轮C / F =F ≈F tAC tCA tBC / tanα F =F n≈F rAC tCAcosβ rBC / R ≈2F x′C tAC R ≈0 y′C", "行星架X / F =R A≈2F tX xC tAC / R ≈0 y′X / R =F ≈2F xX tX tAC R ≈0 yX", "内齿轮B / F =F ≈F tCB tBC tCA / F =F rCB rBC / R =F xB tCB R =F yB rCB"],
+    "normalized": {"columns": ["", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]},
+      {"row": 0, "cells": [["项 目"], ["太阳轮A"], ["行星轮C"], ["行星架X"], ["内齿轮B"]]},
+      {"row": 1, "cells": [["切向力"], ["1000T", "F = A", "tCA C r", "s A"], ["F =F ≈F", "tAC tCA tBC"], ["F =R A≈2F", "tX xC tAC"], ["F =F ≈F", "tCB tBC tCA"]]},
+      {"row": 2, "cells": [["径向力"], ["tanα", "F =F n", "rCA tCAcosβ"], ["tanα", "F =F n≈F", "rAC tCAcosβ rBC"], ["R ≈0", "y′X"], ["F =F", "rCB rBC"]]},
+      {"row": 3, "cells": [["单个行星轮,作用在", "轴上或行星轮轴上", "的力"], ["R =F", "xA rCA", "R =F", "yA rCA"], ["R ≈2F", "x′C tAC", "R ≈0", "y′C"], ["R =F ≈2F", "xX tX tAC", "R ≈0", "yX"], ["R =F", "xB tCB", "R =F", "yB rCB"]]}]}}]},
   {"page": 1430, "tables": [
    {"header_rows": 2, "rows": [
      [["项 目"], ["太阳轮A"], ["行星轮C"], ["行星架X"], ["内齿轮B"]],
      [["各行星轮作用在轴", "上的总力及转矩"], ["∑R =0", "xA", "∑R =0", "yA", "F r C", "T = tCA A s", "A 1000"], ["∑R =0", "xC", "∑R =0", "yC", "对行星轮轴(O′轴)", "的转矩T =0", "O′"], ["∑R =0", "xX", "∑R =0", "yX", "T =-T iB", "X A AX"], ["∑R =0", "xB", "∑R =0", "yB", "z", "T =T B", "B A z", "A"]]],
-    "normalized": {"columns": ["项 目 / 各行星轮作用在轴 上的总力及转矩", "太阳轮A / ∑R =0 xA ∑R =0 yA F r C T = tCA A s A 1000", "行星轮C / ∑R =0 xC ∑R =0 yC 对行星轮轴(O′轴) 的转矩T =0 O′", "行星架X / ∑R =0 xX ∑R =0 yX T =-T iB X A AX", "内齿轮B / ∑R =0 xB ∑R =0 yB z T =T B B A z A"],
+    "normalized": {"columns": ["", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项 目"], ["太阳轮A"], ["行星轮C"], ["行星架X"], ["内齿轮B"]]},
+      {"row": 1, "cells": [["各行星轮作用在轴", "上的总力及转矩"], ["∑R =0", "xA", "∑R =0", "yA", "F r C", "T = tCA A s", "A 1000"], ["∑R =0", "xC", "∑R =0", "yC", "对行星轮轴(O′轴)", "的转矩T =0", "O′"], ["∑R =0", "xX", "∑R =0", "yX", "T =-T iB", "X A AX"], ["∑R =0", "xB", "∑R =0", "yB", "z", "T =T B", "B A z", "A"]]}]}}]}]
 }

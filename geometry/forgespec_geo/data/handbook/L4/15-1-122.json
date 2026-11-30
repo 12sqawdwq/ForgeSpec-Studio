@@ -39,9 +39,21 @@
      [["10"], ["当量齿轮齿顶载", "荷作用角"], ["α", "Fan"], ["0.5π+2xtanα", "α -γ =tanα -invα - n", "an a an n z", "n"], []],
      [["11"], ["弯曲力臂与模数", "之比"], ["h", "Fa", "m", "n"], ["0.5z n[ cc oo ss αα n -cos( π -θ)] +0.5( mρ ip- coG sθ)", "3", "Fan n"], []],
      [["12"], ["齿廓系数"], ["Y", "Fa"], ["( 6×h Facosα ) æ çs Fnö ÷2 cosα", "m Fan èm ø n", "n n"], []]],
-    "normalized": {"columns": ["序 号 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12", "名 称 / 刀尖圆心至刀齿 对称线的距离 / 辅助值 / 基圆螺旋角 / 当量齿数 / 辅助角 / 危险截面齿厚与 模数之比 / 当量齿轮齿顶压 力角 / 齿顶厚半角 / 当量齿轮齿顶载 荷作用角 / 弯曲力臂与模数 之比 / 齿廓系数", "代 号 / E / G / β b / z n / H / θ / s Fn m n / α an / γ a / α Fan / h Fa m n / Y Fa", "计 算 公 式 / πm s ρ n-h tanα + pr -(1-sinα ) fP 4 fP n cosα n cosα n n / ρ h fP- fP+x m m n n / arccos[ 1-(sinβcosα )2] n / z cos2β cosβ b / 2 ( π - E ) -π z 2 m 3 n n / (2G/z )tanθ-H n / z nsin( π -θ) + 3( coG sθ-ρ mfP) 3 n / arccosé ê cosα n ù ú (d -d) êê1+ a úú ë m z û n n / 0.5π+2xtanα n+invα -invα z n an n / 0.5π+2xtanα α -γ =tanα -invα - n an a an n z n / 0.5z n[ cc oo ss αα n -cos( π -θ)] +0.5( mρ ip- coG sθ) 3 Fan n / ( 6×h Facosα ) æ çs Fnö ÷2 cosα m Fan èm ø n n n", "备 注 / h ———基本齿廓齿根高 fP s ———p -q,见图15-1-93 pr r / x———法向变位系数 / arccos[ 1-(sinβcosα )2] n / z cos2β cosβ b / 2 ( π - E ) -π z 2 m 3 n n / 用牛顿法解时可取初始值 θ=-H/(1-2G/z ) n / ρ ρ /m 按表15-1-120中 F fP n m n 式计算 / d ———齿顶圆直径 a d———齿分圆直径 / 0.5π+2xtanα n+invα -invα z n an n / 0.5π+2xtanα α -γ =tanα -invα - n an a an n z n / 0.5z n[ cc oo ss αα n -cos( π -θ)] +0.5( mρ ip- coG sθ) 3 Fan n"],
+    "normalized": {"columns": ["", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["序 号"], ["名 称"], ["代 号"], ["计 算 公 式"], ["备 注"]]},
+      {"row": 1, "cells": [["1"], ["刀尖圆心至刀齿", "对称线的距离"], ["E"], ["πm s ρ", "n-h tanα + pr -(1-sinα ) fP", "4 fP n cosα n cosα", "n n"], ["h ———基本齿廓齿根高", "fP", "s ———p -q,见图15-1-93", "pr r"]]},
+      {"row": 2, "cells": [["2"], ["辅助值"], ["G"], ["ρ h", "fP- fP+x", "m m", "n n"], ["x———法向变位系数"]]},
+      {"row": 3, "cells": [["3"], ["基圆螺旋角"], ["β", "b"], ["arccos[ 1-(sinβcosα )2]", "n"], []]},
+      {"row": 4, "cells": [["4"], ["当量齿数"], ["z", "n"], ["z", "cos2β cosβ", "b"], []]},
+      {"row": 5, "cells": [["5"], ["辅助值"], ["H"], ["2 ( π - E ) -π", "z 2 m 3", "n n"], []]},
+      {"row": 6, "cells": [["6"], ["辅助角"], ["θ"], ["(2G/z )tanθ-H", "n"], ["用牛顿法解时可取初始值", "θ=-H/(1-2G/z )", "n"]]},
+      {"row": 7, "cells": [["7"], ["危险截面齿厚与", "模数之比"], ["s", "Fn", "m", "n"], ["z nsin( π -θ) + 3( coG sθ-ρ mfP)", "3", "n"], ["ρ", "ρ /m 按表15-1-120中 F", "fP n m", "n", "式计算"]]},
+      {"row": 8, "cells": [["8"], ["当量齿轮齿顶压", "力角"], ["α", "an"], ["arccosé ê cosα n ù ú", "(d -d)", "êê1+ a úú", "ë m z û", "n n"], ["d ———齿顶圆直径", "a", "d———齿分圆直径"]]},
+      {"row": 9, "cells": [["9"], ["齿顶厚半角"], ["γ", "a"], ["0.5π+2xtanα", "n+invα -invα", "z n an", "n"], []]},
+      {"row": 10, "cells": [["10"], ["当量齿轮齿顶载", "荷作用角"], ["α", "Fan"], ["0.5π+2xtanα", "α -γ =tanα -invα - n", "an a an n z", "n"], []]},
+      {"row": 11, "cells": [["11"], ["弯曲力臂与模数", "之比"], ["h", "Fa", "m", "n"], ["0.5z n[ cc oo ss αα n -cos( π -θ)] +0.5( mρ ip- coG sθ)", "3", "Fan n"], []]},
+      {"row": 12, "cells": [["12"], ["齿廓系数"], ["Y", "Fa"], ["( 6×h Facosα ) æ çs Fnö ÷2 cosα", "m Fan èm ø n", "n n"], []]}]}}]}]
 }

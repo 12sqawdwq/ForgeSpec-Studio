@@ -30,19 +30,23 @@
      [["项 目"], ["计 算 公 式"], []],
      [["计算接触应力"], ["斜交传动"], ["K K K K F u +1", "σ H=Z HZ EZ Z βZ A V dH bβ Hα tm× v (N/mm2)", "ε K u", "v1 eH v"]],
      [[], ["正交传动"], ["σ H=Z HZ EZ Z βZ K AK V dK Hβ bK HαF tm× u u2+1 (N/mm2)", "ε K", "m1 eH"]]],
-    "normalized": {"columns": ["项 目 / 计算接触应力", "计 算 公 式 / 斜交传动 / 正交传动", "计 算 公 式 / K K K K F u +1 σ H=Z HZ EZ Z βZ A V dH bβ Hα tm× v (N/mm2) ε K u v1 eH v / σ H=Z HZ EZ Z βZ K AK V dK Hβ bK HαF tm× u u2+1 (N/mm2) ε K m1 eH"],
+    "normalized": {"columns": ["", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]},
+      {"row": 0, "cells": [["项 目"], ["计 算 公 式"], []]},
+      {"row": 1, "cells": [["计算接触应力"], ["斜交传动"], ["K K K K F u +1", "σ H=Z HZ EZ Z βZ A V dH bβ Hα tm× v (N/mm2)", "ε K u", "v1 eH v"]]},
+      {"row": 2, "cells": [[], ["正交传动"], ["σ H=Z HZ EZ Z βZ K AK V dK Hβ bK HαF tm× u u2+1 (N/mm2)", "ε K", "m1 eH"]]}]}}]},
   {"page": 1247, "tables": [
    {"header_rows": 3, "rows": [
      [["项 目"], [], [], [], ["计 算 公 式"]],
      [["许用接触应力"], ["σ =", "Hp"], ["σ", "Hlim", "S", "Hmin"], ["Z Z Z Z", "L v R X"], []],
      [["强度条件"], ["σ ≤σ", "H Hp"], [], [], []]],
-    "normalized": {"columns": ["项 目 / 许用接触应力 / 强度条件", "项 目 / σ = Hp / σ ≤σ H Hp", "项 目 / σ Hlim S Hmin", "项 目 / Z Z Z Z L v R X", "计 算 公 式 / Z Z Z Z L v R X"],
+    "normalized": {"columns": ["", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项 目"], [], [], [], ["计 算 公 式"]]},
+      {"row": 1, "cells": [["许用接触应力"], ["σ =", "Hp"], ["σ", "Hlim", "S", "Hmin"], ["Z Z Z Z", "L v R X"], []]},
+      {"row": 2, "cells": [["强度条件"], ["σ ≤σ", "H Hp"], [], [], []]}]}}]}]
 }

@@ -32,9 +32,14 @@
      [["在重载荷下工作的齿轮"], ["表面耐磨、心部强度高"], ["30CrMnSi、35CrMoV、25Cr2MoV、42CrMo"]],
      [["在重载荷及冲击下工作的齿轮"], ["表面耐磨、心部强度高、韧性高"], ["30CrNiMoA、40CrNiMoA、30CrNi2Mo"]],
      [["精密耐磨齿轮"], ["表面高硬度、变形小"], ["38CrMoAlA、30CrMoAl"]]],
-    "normalized": {"columns": ["齿 轮 种 类 / 一般齿轮 / 在冲击载荷下工作的齿轮 / 在重载荷下工作的齿轮 / 在重载荷及冲击下工作的齿轮 / 精密耐磨齿轮", "性 能 要 求 / 表面耐磨 / 表面耐磨、心部韧性高 / 表面耐磨、心部强度高 / 表面耐磨、心部强度高、韧性高 / 表面高硬度、变形小", "选 择 钢 号 / 20Cr、20CrMnTi、40Cr / 18CrNiWA、18Cr2Ni4WA、30CrNi3、35CrMo / 30CrMnSi、35CrMoV、25Cr2MoV、42CrMo / 30CrNiMoA、40CrNiMoA、30CrNi2Mo / 38CrMoAlA、30CrMoAl"],
+    "normalized": {"columns": ["", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["齿 轮 种 类"], ["性 能 要 求"], ["选 择 钢 号"]]},
+      {"row": 1, "cells": [["一般齿轮"], ["表面耐磨"], ["20Cr、20CrMnTi、40Cr"]]},
+      {"row": 2, "cells": [["在冲击载荷下工作的齿轮"], ["表面耐磨、心部韧性高"], ["18CrNiWA、18Cr2Ni4WA、30CrNi3、35CrMo"]]},
+      {"row": 3, "cells": [["在重载荷下工作的齿轮"], ["表面耐磨、心部强度高"], ["30CrMnSi、35CrMoV、25Cr2MoV、42CrMo"]]},
+      {"row": 4, "cells": [["在重载荷及冲击下工作的齿轮"], ["表面耐磨、心部强度高、韧性高"], ["30CrNiMoA、40CrNiMoA、30CrNi2Mo"]]},
+      {"row": 5, "cells": [["精密耐磨齿轮"], ["表面高硬度、变形小"], ["38CrMoAlA、30CrMoAl"]]}]}}]}]
 }

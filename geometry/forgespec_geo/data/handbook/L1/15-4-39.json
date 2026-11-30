@@ -30,9 +30,12 @@
      [["蜗 杆"], [], ["f ,f ,f ,f ,f", "h hL px pxL r"], ["f", "f1"]],
      [["蜗 轮"], ["F′,F′′,F ,F ,F", "i i p pk r"], ["f′,f′′,f", "i i pt"], ["f", "f2"]],
      [["传 动"], ["F′", "ic"], ["f′", "ic"], ["接触斑点,f ,f ,f", "a Σ x"]]],
-    "normalized": {"columns": ["项 目 / 蜗 杆 / 蜗 轮 / 传 动", "第I公差组 / 蜗 杆 / F′,F′′,F ,F ,F i i p pk r / F′ ic", "第II公差组 / f ,f ,f ,f ,f h hL px pxL r / f′,f′′,f i i pt / f′ ic", "第III公差组 / f f1 / f f2 / 接触斑点,f ,f ,f a Σ x"],
+    "normalized": {"columns": ["", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项 目"], ["第I公差组"], ["第II公差组"], ["第III公差组"]]},
+      {"row": 1, "cells": [["蜗 杆"], [], ["f ,f ,f ,f ,f", "h hL px pxL r"], ["f", "f1"]]},
+      {"row": 2, "cells": [["蜗 轮"], ["F′,F′′,F ,F ,F", "i i p pk r"], ["f′,f′′,f", "i i pt"], ["f", "f2"]]},
+      {"row": 3, "cells": [["传 动"], ["F′", "ic"], ["f′", "ic"], ["接触斑点,f ,f ,f", "a Σ x"]]}]}}]}]
 }

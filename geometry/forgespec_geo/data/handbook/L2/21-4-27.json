@@ -31,9 +31,13 @@
      [["寒天", "寒区或严寒区"], ["HR"], ["HV或HS"], ["HV或HS"], ["HV或HS"]],
      [["地下", "水上"], ["HL"], ["HL或HM"], ["HM"], ["HM"]],
      [["高温热源", "明火附近"], ["HFAE", "HFAS"], ["HFB", "HFC"], ["HFDR"], ["HFDR"]]],
-    "normalized": {"columns": ["环 境 / 室内 固定液压设备 / 寒天 寒区或严寒区 / 地下 水上 / 高温热源 明火附近", "压力<7MPa 温度<50°C / HL / HR / HFAE HFAS", "压力7~14MPa 温度<50°C / HL或HM / HV或HS / HFB HFC", "压力7~14MPa 温度50~80°C / HM / HV或HS / HFDR", "压力>14MPa 温度80~100°C / HM / HV或HS / HFDR"],
+    "normalized": {"columns": ["", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["环 境"], ["压力<7MPa", "温度<50°C"], ["压力7~14MPa", "温度<50°C"], ["压力7~14MPa", "温度50~80°C"], ["压力>14MPa", "温度80~100°C"]]},
+      {"row": 1, "cells": [["室内", "固定液压设备"], ["HL"], ["HL或HM"], ["HM"], ["HM"]]},
+      {"row": 2, "cells": [["寒天", "寒区或严寒区"], ["HR"], ["HV或HS"], ["HV或HS"], ["HV或HS"]]},
+      {"row": 3, "cells": [["地下", "水上"], ["HL"], ["HL或HM"], ["HM"], ["HM"]]},
+      {"row": 4, "cells": [["高温热源", "明火附近"], ["HFAE", "HFAS"], ["HFB", "HFC"], ["HFDR"], ["HFDR"]]}]}}]}]
 }

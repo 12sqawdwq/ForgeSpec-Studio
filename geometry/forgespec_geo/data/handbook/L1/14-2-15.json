@@ -29,9 +29,11 @@
      [["名 称"], [], ["计 算 公 式"]],
      [[], ["偶数齿"], ["M =d+d", "R Rmin"]],
      [["量柱测量距M", "R"], ["奇数齿"], ["90°", "M =dcos +d", "R z Rmin"]]],
-    "normalized": {"columns": ["名 称 / 量柱测量距M R", "名 称 / 偶数齿 / 奇数齿", "计 算 公 式 / M =d+d R Rmin / 90° M =dcos +d R z Rmin"],
+    "normalized": {"columns": ["", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["名 称"], [], ["计 算 公 式"]]},
+      {"row": 1, "cells": [[], ["偶数齿"], ["M =d+d", "R Rmin"]]},
+      {"row": 2, "cells": [["量柱测量距M", "R"], ["奇数齿"], ["90°", "M =dcos +d", "R z Rmin"]]}]}}]}]
 }

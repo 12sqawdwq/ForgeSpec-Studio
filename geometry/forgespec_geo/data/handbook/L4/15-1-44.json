@@ -37,9 +37,19 @@
      [[], ["量柱(球)中心所", "在圆的压力角α", "M"], [], ["invα =invα± d p ∓π +2xtanα", "M mzcosα 2z z"], ["invα =invα± d p ∓π +2x ntanα n", "Mt t m zcosα 2z z", "n n"]],
      [[], ["量柱", "(球)测", "量距M"], ["偶数齿"], ["mzcosα", "M= ±d", "cosα p", "M"], ["mzcosα", "M= t t±d", "cosα p", "Mt"]],
      [[], [], ["奇数齿"], ["mzcosα 90°", "M= cos ±d", "cosα z p", "M"], ["M=m tzcosα tcos90°", "±d", "cosα z p", "Mt"]]],
-    "normalized": {"columns": ["名 称 / 标准 齿轮 / 变位 齿轮", "名 称 / 量柱 (球)直 径d p / 量柱(球)中心所 在圆的压力角α M / 量柱 (球)测 量距M", "名 称 / 外齿轮 / 内齿轮 / 量柱(球)中心所 在圆的压力角α M / 偶数齿 / 奇数齿", "直齿轮(外啮合、内啮合) / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x =0查图15-1-32 n v n / d =1.65m p / invα =invα± d p ∓π M mzcosα 2z / mzcosα M= ±d cosα p M / mzcosα 90° M= cos ±d cosα z p M / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x 查图15-1-32 n v n / invα =invα± d p ∓π +2xtanα M mzcosα 2z z", "斜齿轮(外啮合、内啮合) / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x =0查图15-1-32 n v n / d =1.65m p n / invα =invα± d p ∓π Mt t m zcosα 2z n n / mzcosα M= t t±d cosα p Mt / M=m tzcosα tcos90° ±d cosα z p Mt / 对α(或α )=20°的齿轮,按z(斜齿轮用z )和x 查图15-1-32 n v n / invα =invα± d p ∓π +2x ntanα n Mt t m zcosα 2z z n n"],
+    "normalized": {"columns": ["", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["名 称"], [], [], ["直齿轮(外啮合、内啮合)"], ["斜齿轮(外啮合、内啮合)"]]},
+      {"row": 1, "cells": [["标准", "齿轮"], ["量柱", "(球)直", "径d", "p"], ["外齿轮"], ["对α(或α )=20°的齿轮,按z(斜齿轮用z )和x =0查图15-1-32", "n v n"], []]},
+      {"row": 2, "cells": [[], [], ["内齿轮"], ["d =1.65m", "p"], ["d =1.65m", "p n"]]},
+      {"row": 3, "cells": [[], ["量柱(球)中心所", "在圆的压力角α", "M"], [], ["invα =invα± d p ∓π", "M mzcosα 2z"], ["invα =invα± d p ∓π", "Mt t m zcosα 2z", "n n"]]},
+      {"row": 4, "cells": [[], ["量柱", "(球)测", "量距M"], ["偶数齿"], ["mzcosα", "M= ±d", "cosα p", "M"], ["mzcosα", "M= t t±d", "cosα p", "Mt"]]},
+      {"row": 5, "cells": [[], [], ["奇数齿"], ["mzcosα 90°", "M= cos ±d", "cosα z p", "M"], ["M=m tzcosα tcos90°", "±d", "cosα z p", "Mt"]]},
+      {"row": 6, "cells": [["变位", "齿轮"], ["量柱", "(球)直", "径d", "p"], ["外齿轮"], ["对α(或α )=20°的齿轮,按z(斜齿轮用z )和x 查图15-1-32", "n v n"], []]},
+      {"row": 7, "cells": [[], [], ["内齿轮"], ["d =1.65m", "p"], ["d =1.65m", "p n"]]},
+      {"row": 8, "cells": [[], ["量柱(球)中心所", "在圆的压力角α", "M"], [], ["invα =invα± d p ∓π +2xtanα", "M mzcosα 2z z"], ["invα =invα± d p ∓π +2x ntanα n", "Mt t m zcosα 2z z", "n n"]]},
+      {"row": 9, "cells": [[], ["量柱", "(球)测", "量距M"], ["偶数齿"], ["mzcosα", "M= ±d", "cosα p", "M"], ["mzcosα", "M= t t±d", "cosα p", "Mt"]]},
+      {"row": 10, "cells": [[], [], ["奇数齿"], ["mzcosα 90°", "M= cos ±d", "cosα z p", "M"], ["M=m tzcosα tcos90°", "±d", "cosα z p", "Mt"]]}]}}]}]
 }

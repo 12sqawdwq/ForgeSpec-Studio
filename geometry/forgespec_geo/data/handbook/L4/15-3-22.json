@@ -35,9 +35,17 @@
      [["齿宽中", "点处的轴", "向力F", "x"], ["主动轮"], ["F =F tanαsinδ", "x1 tm 1"], ["F", "F = tm (tanαsinδ +sinβ cosδ )", "x1 cosβ 1 m 1", "m"], [], ["F", "F = tm (tanαsinδ -sinβ cosδ )", "x1 cosβ 1 m 1", "m"], []],
      [[], ["从动轮"], ["F =F tanαsinδ", "x2 tm 2"], ["F", "F = tm (tanαsinδ -sinβ cosδ )", "x2 cosβ 2 m 2", "m"], [], ["F", "F = tm (tanαsinδ +sinβ cosδ )", "x2 cosβ 2 m 2", "m"], []],
      [["说 明"], [], ["T ———主动轮转矩,N·m d ———主动轮齿宽中点处的直径,mm", "1 m1", "d ———主动轮大端分度圆直径,mm n ———主动轮转速,r/min", "1 1", "φ ———齿宽系数 P———传递功率,kW", "R"], [], [], [], []]],
-    "normalized": {"columns": ["传动类型 / 简 图 / 齿宽中点处分度 圆上的切向力F tm / 齿宽中 点处的径 向力F r / 齿宽中 点处的轴 向力F x / 说 明", "传动类型 / 简 图 / 齿宽中点处分度 圆上的切向力F tm / 主动轮 / 从动轮", "直 齿 / 简 图 / =2000T 2000T 19×106P F 1= 1 = tm d d (1-0.5φ ) n d (1-0.5φ ) m1 1 R 1 1 R / F =F tanαcosδ r1 tm 1 / F =F tanαcosδ r2 tm 2 / F =F tanαsinδ x1 tm 1 / F =F tanαsinδ x2 tm 2 / T ———主动轮转矩,N·m d ———主动轮齿宽中点处的直径,mm 1 m1 d ———主动轮大端分度圆直径,mm n ———主动轮转速,r/min 1 1 φ ———齿宽系数 P———传递功率,kW R", "曲 线 齿、斜 齿 / 主动轮:左旋左转 从动轮:右旋右转 / 简 图 / =2000T 2000T 19×106P F 1= 1 = tm d d (1-0.5φ ) n d (1-0.5φ ) m1 1 R 1 1 R / F F = tm (tanαcosδ -sinβ sinδ ) r1 cosβ 1 m 1 m / F F = tm (tanαcosδ +sinβ sinδ ) r2 cosβ 2 m 2 m / F F = tm (tanαsinδ +sinβ cosδ ) x1 cosβ 1 m 1 m / F F = tm (tanαsinδ -sinβ cosδ ) x2 cosβ 2 m 2 m", "曲 线 齿、斜 齿 / 主动轮:右旋右转 从动轮:左旋左转 / 简 图 / =2000T 2000T 19×106P F 1= 1 = tm d d (1-0.5φ ) n d (1-0.5φ ) m1 1 R 1 1 R / F F = tm (tanαcosδ -sinβ sinδ ) r1 cosβ 1 m 1 m / F F = tm (tanαcosδ +sinβ sinδ ) r2 cosβ 2 m 2 m / F F = tm (tanαsinδ +sinβ cosδ ) x1 cosβ 1 m 1 m / F F = tm (tanαsinδ -sinβ cosδ ) x2 cosβ 2 m 2 m", "曲 线 齿、斜 齿 / 主动轮:左旋右转 从动轮:右旋左转 / 简 图 / =2000T 2000T 19×106P F 1= 1 = tm d d (1-0.5φ ) n d (1-0.5φ ) m1 1 R 1 1 R / F F = tm (tanαcosδ +sinβ sinδ ) r1 cosβ 1 m 1 m / F F = tm (tanαcosδ -sinβ sinδ ) r2 cosβ 2 m 2 m / F F = tm (tanαsinδ -sinβ cosδ ) x1 cosβ 1 m 1 m / F F = tm (tanαsinδ +sinβ cosδ ) x2 cosβ 2 m 2 m", "曲 线 齿、斜 齿 / 主动轮:右旋左转 从动轮:左旋右转 / 简 图 / =2000T 2000T 19×106P F 1= 1 = tm d d (1-0.5φ ) n d (1-0.5φ ) m1 1 R 1 1 R / F F = tm (tanαcosδ +sinβ sinδ ) r1 cosβ 1 m 1 m / F F = tm (tanαcosδ -sinβ sinδ ) r2 cosβ 2 m 2 m / F F = tm (tanαsinδ -sinβ cosδ ) x1 cosβ 1 m 1 m / F F = tm (tanαsinδ +sinβ cosδ ) x2 cosβ 2 m 2 m"],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["传动类型"], [], ["直 齿"], ["曲 线 齿、斜 齿"], [], [], []]},
+      {"row": 1, "cells": [[], [], [], ["主动轮:左旋左转", "从动轮:右旋右转"], ["主动轮:右旋右转", "从动轮:左旋左转"], ["主动轮:左旋右转", "从动轮:右旋左转"], ["主动轮:右旋左转", "从动轮:左旋右转"]]},
+      {"row": 2, "cells": [["简 图"], [], [], [], [], [], []]},
+      {"row": 3, "cells": [["齿宽中点处分度", "圆上的切向力F", "tm"], [], ["=2000T 2000T 19×106P", "F 1= 1 =", "tm d d (1-0.5φ ) n d (1-0.5φ )", "m1 1 R 1 1 R"], [], [], [], []]},
+      {"row": 4, "cells": [["齿宽中", "点处的径", "向力F", "r"], ["主动轮"], ["F =F tanαcosδ", "r1 tm 1"], ["F", "F = tm (tanαcosδ -sinβ sinδ )", "r1 cosβ 1 m 1", "m"], [], ["F", "F = tm (tanαcosδ +sinβ sinδ )", "r1 cosβ 1 m 1", "m"], []]},
+      {"row": 5, "cells": [[], ["从动轮"], ["F =F tanαcosδ", "r2 tm 2"], ["F", "F = tm (tanαcosδ +sinβ sinδ )", "r2 cosβ 2 m 2", "m"], [], ["F", "F = tm (tanαcosδ -sinβ sinδ )", "r2 cosβ 2 m 2", "m"], []]},
+      {"row": 6, "cells": [["齿宽中", "点处的轴", "向力F", "x"], ["主动轮"], ["F =F tanαsinδ", "x1 tm 1"], ["F", "F = tm (tanαsinδ +sinβ cosδ )", "x1 cosβ 1 m 1", "m"], [], ["F", "F = tm (tanαsinδ -sinβ cosδ )", "x1 cosβ 1 m 1", "m"], []]},
+      {"row": 7, "cells": [[], ["从动轮"], ["F =F tanαsinδ", "x2 tm 2"], ["F", "F = tm (tanαsinδ -sinβ cosδ )", "x2 cosβ 2 m 2", "m"], [], ["F", "F = tm (tanαsinδ +sinβ cosδ )", "x2 cosβ 2 m 2", "m"], []]},
+      {"row": 8, "cells": [["说 明"], [], ["T ———主动轮转矩,N·m d ———主动轮齿宽中点处的直径,mm", "1 m1", "d ———主动轮大端分度圆直径,mm n ———主动轮转速,r/min", "1 1", "φ ———齿宽系数 P———传递功率,kW", "R"], [], [], [], []]}]}}]}]
 }

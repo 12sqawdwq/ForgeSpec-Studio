@@ -31,9 +31,13 @@
      [["计算应力/MPa"], ["2KT", "σ =Z Z Z Z 1", "H E ε β C bd cosαt", "1"], ["2K T", "σ = 1 1 Y Y Y Y", "F bd m K Fa sa ε β", "1 n F"]],
      [["许用应力/MPa"], ["σ", "σ = HlimZ Z Z", "HP S NT X J", "Hmin"], ["σ", "σ = FlimY Y Y", "FP S ST N X", "Fmin"]],
      [["安全系数"], ["σ", "S = HlimZ Z Z", "H σ NT X J", "H"], ["σ", "S = FlimY Y Y", "F σ ST N X", "F"]]],
-    "normalized": {"columns": ["项目 / 强度条件 / 计算应力/MPa / 许用应力/MPa / 安全系数", "齿面接触疲劳强度 / σ ≤σ 或S ≥S H HP H Hmin / 2KT σ =Z Z Z Z 1 H E ε β C bd cosαt 1 / σ σ = HlimZ Z Z HP S NT X J Hmin / σ S = HlimZ Z Z H σ NT X J H", "齿根弯曲疲劳强度 / σ ≤σ 或S ≥S H HP F Fmin / 2K T σ = 1 1 Y Y Y Y F bd m K Fa sa ε β 1 n F / σ σ = FlimY Y Y FP S ST N X Fmin / σ S = FlimY Y Y F σ ST N X F"],
+    "normalized": {"columns": ["", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项目"], ["齿面接触疲劳强度"], ["齿根弯曲疲劳强度"]]},
+      {"row": 1, "cells": [["强度条件"], ["σ ≤σ 或S ≥S", "H HP H Hmin"], ["σ ≤σ 或S ≥S", "H HP F Fmin"]]},
+      {"row": 2, "cells": [["计算应力/MPa"], ["2KT", "σ =Z Z Z Z 1", "H E ε β C bd cosαt", "1"], ["2K T", "σ = 1 1 Y Y Y Y", "F bd m K Fa sa ε β", "1 n F"]]},
+      {"row": 3, "cells": [["许用应力/MPa"], ["σ", "σ = HlimZ Z Z", "HP S NT X J", "Hmin"], ["σ", "σ = FlimY Y Y", "FP S ST N X", "Fmin"]]},
+      {"row": 4, "cells": [["安全系数"], ["σ", "S = HlimZ Z Z", "H σ NT X J", "H"], ["σ", "S = FlimY Y Y", "F σ ST N X", "F"]]}]}}]}]
 }

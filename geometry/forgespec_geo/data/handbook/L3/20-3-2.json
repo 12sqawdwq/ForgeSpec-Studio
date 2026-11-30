@@ -4,8 +4,8 @@
   "en": "Handbook table 20-3-2 \"截面形状惯性矩比较\" as printed (第20篇  机架设计 / 第3章  梁的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1177 页表 20-3-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1177, table 20-3-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1178 页表 20-3-2，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1178, table 20-3-2, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "20-3-2",
  "layer": "L3",
@@ -15,14 +15,28 @@
  "source": {
   "volume": 4,
   "pages": [
-   1177
+   1178
   ],
   "part": "第20篇  机架设计",
   "chapter": "第3章  梁的设计与计算",
   "section": "1.1 纵梁的结构设计"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 1177, "text": []}]
+  {"page": 1178, "tables": [
+   {"header_rows": 1, "rows": [
+     [["序", "号"], ["截面形状"], ["抗弯惯性矩", "(相对值)"], ["抗扭惯性矩", "(相对值)"], ["序", "号"], ["截面形状"], ["抗弯惯性矩", "(相对值)"], ["抗扭惯性矩", "(相对值)"]],
+     [["1"], [], ["1"], ["1"], ["5"], [], ["1.04"], ["0.88"]],
+     [["2"], [], ["3.03"], ["2.88"], ["6"], [], ["4.13"], ["0.43"]],
+     [["3"], [], ["5.04"], ["5.37"], ["7"], [], ["3.19"], ["1.27"]],
+     [["4"], [], [], ["0.07"], ["8"], [], ["7.35"], ["0.82"]]],
+    "normalized": {"columns": ["序 号", "截面形状", "抗弯惯性矩 (相对值)", "抗扭惯性矩 (相对值)", "序 号", "截面形状", "抗弯惯性矩 (相对值)", "抗扭惯性矩 (相对值)"],
+     "rows": [
+      ["1", null, "1", "1", "5", null, "1.04", "0.88"],
+      ["2", null, "3.03", "2.88", "6", null, "4.13", "0.43"],
+      ["3", null, "5.04", "5.37", "7", null, "3.19", "1.27"],
+      ["4", null, null, "0.07", "8", null, "7.35", "0.82"]],
+     "unaligned": [
+      ]}}]}]
 }

@@ -4,8 +4,8 @@
   "en": "Handbook table 21-1-21 \"管路总压力损失计算\" as printed (第21篇  液压传动 / 第1章  基础标准及液压流体力学常用公式). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 43 页表 21-1-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 43, table 21-1-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 44 页表 21-1-21，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 44, table 21-1-21, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "21-1-21",
  "layer": "L4",
@@ -15,14 +15,58 @@
  "source": {
   "volume": 5,
   "pages": [
-   43
+   44
   ],
   "part": "第21篇  液压传动",
   "chapter": "第1章  基础标准及液压流体力学常用公式",
   "section": "3.4 雷诺数、流态、压力损失公式"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 43, "text": []}]
+  {"page": 44, "tables": [
+   {"header_rows": 2, "rows": [
+     [["入 口 型 式"], ["局 部 阻 力 系 数 ζ"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["入口处为尖角凸边", "Re>104"], ["当δ/d <0.05及b/d ≤0.5时,ζ =1", "0 0", "当δ/d ≥0.05及b/d <0.5时,ζ =0.5", "0 0"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["入口处为尖角", "Re>104"], ["α/(°)"], [], ["20"], [], [], ["30"], [], [], ["45"], [], ["60"], [], [], ["70"], [], [], ["80"], [], ["90"], []],
+     [[], ["ζ"], [], ["0.96"], [], [], ["0.91"], [], [], ["0.81"], [], ["0.7"], [], [], ["0.63"], [], [], ["0.56"], [], ["0.5"], []],
+     [[], ["一般垂直入口,α=90°"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [["入口处为圆角"], ["r/d", "0"], [], [], [], [], [], [], ["0.12"], [], [], [], [], [], [], ["0.16"], [], [], [], [], []],
+     [[], ["ζ"], [], [], [], [], [], [], ["0.1"], [], [], [], [], [], [], ["0.06"], [], [], [], [], []],
+     [["入口处为倒角", "Re>104", "(α=60°时最佳)"], ["α/(°)"], [], [], ["e/d", "0"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], [], [], [], ["0.025"], [], [], ["0.050"], [], [], ["0.075"], [], [], ["0.10"], [], [], ["0.15"], [], [], ["0.60"], []],
+     [[], [], [], [], ["ζ"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+     [[], ["30", "60", "90", "120"], [], [], ["0.43", "0.40", "0.41", "0.43"], [], [], ["0.36", "0.30", "0.33", "0.38"], [], [], ["0.30", "0.23", "0.28", "0.35"], [], [], ["0.25", "0.18", "0.25", "0.33"], [], [], ["0.20", "0.15", "0.23", "0.31"], [], [], ["0.13", "0.12", "0.21", "0.29"], []],
+     [[], ["A /A", "1"], ["1"], [], [], ["0.8"], [], [], ["0.7"], [], ["0.5"], [], ["0.4"], [], [], ["0.3"], [], [], ["0.2"], [], ["0.1"]],
+     [[], ["ζ"], ["1"], [], [], ["1.1"], [], [], ["1.2"], [], ["2"], [], ["3.2"], [], [], ["6.2"], [], [], ["15"], [], ["80"]],
+     [[], ["vδ", "适用于Re= ≥400", "ν", "v———网前液体平均流速", "δ———网孔平均孔径", "ν———液体黏度", "A ———丝网眼孔有效过流面积", "1", "A———管道的过流断面面积"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]],
+    "normalized": {"columns": ["入 口 型 式 / 入口处为尖角凸边 Re>104", "局 部 阻 力 系 数 ζ / 当δ/d <0.05及b/d ≤0.5时,ζ =1 0 0 当δ/d ≥0.05及b/d <0.5时,ζ =0.5 0 0", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ", "局 部 阻 力 系 数 ζ"],
+     "rows": [
+      ["入口处为尖角", "α/(°)", null, "20", null, null, "30", null, null, "45", null, "60", null, null, "70", null, null, "80", null, "90", null],
+      ["Re>104", "α/(°)", null, "20", null, null, "30", null, null, "45", null, "60", null, null, "70", null, null, "80", null, "90", null],
+      [null, "ζ", null, "0.96", null, null, "0.91", null, null, "0.81", null, "0.7", null, null, "0.63", null, null, "0.56", null, "0.5", null],
+      [null, "一般垂直入口,α=90°", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      ["入口处为圆角", "r/d", null, null, null, null, null, null, "0.12", null, null, null, null, null, null, "0.16", null, null, null, null, null],
+      ["入口处为圆角", "0", null, null, null, null, null, null, "0.12", null, null, null, null, null, null, "0.16", null, null, null, null, null],
+      [null, "ζ", null, null, null, null, null, null, "0.1", null, null, null, null, null, null, "0.06", null, null, null, null, null],
+      [null, null, null, null, "0.025", null, null, "0.050", null, null, "0.075", null, null, "0.10", null, null, "0.15", null, null, "0.60", null],
+      [null, null, null, null, "ζ", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "30", null, null, "0.43", null, null, "0.36", null, null, "0.30", null, null, "0.25", null, null, "0.20", null, null, "0.13", null],
+      [null, "60", null, null, "0.40", null, null, "0.30", null, null, "0.23", null, null, "0.18", null, null, "0.15", null, null, "0.12", null],
+      [null, "90", null, null, "0.41", null, null, "0.33", null, null, "0.28", null, null, "0.25", null, null, "0.23", null, null, "0.21", null],
+      [null, "120", null, null, "0.43", null, null, "0.38", null, null, "0.35", null, null, "0.33", null, null, "0.31", null, null, "0.29", null],
+      [null, "A /A", "1", null, null, "0.8", null, null, "0.7", null, "0.5", null, "0.4", null, null, "0.3", null, null, "0.2", null, "0.1"],
+      [null, "1", "1", null, null, "0.8", null, null, "0.7", null, "0.5", null, "0.4", null, null, "0.3", null, null, "0.2", null, "0.1"],
+      [null, "ζ", "1", null, null, "1.1", null, null, "1.2", null, "2", null, "3.2", null, null, "6.2", null, null, "15", null, "80"],
+      [null, "vδ", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "适用于Re= ≥400", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "ν", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "v———网前液体平均流速", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "δ———网孔平均孔径", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "ν———液体黏度", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "A ———丝网眼孔有效过流面积", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "1", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+      [null, "A———管道的过流断面面积", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]],
+     "unaligned": [
+      {"row": 7, "cells": [["入口处为倒角", "Re>104", "(α=60°时最佳)"], ["α/(°)"], [], [], ["e/d", "0"], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []]}]}}]}]
 }

@@ -35,9 +35,17 @@
      [["f :Single flank composite deviation,tooth-to-tooth一齿单侧", "is", "齿面综合偏差"], [], ["Allteeth全齿"]],
      [["c :Contactpattern接触斑点", "p"], [], ["3places3处"]],
      [["Sizes:", "s:Tooththickness齿厚"], ["Toothcaliper齿厚卡尺", "Measurementoverorbetween", "pins跨棒距或棒间距", "Spanmeasurement跨齿测量距", "Compositeactiontest综合测量"], ["3teeth3齿", "2places2处", "2places2处", "Allteeth全齿"]]],
-    "normalized": {"columns": ["检查项目 / Elemental: F :Cumulativepitchdeviation(indexdeviation),total齿距累 p 积总偏差 / f :Singlepitchdeviation单个齿距偏差 p / F :Profiledeviation,total齿廓总偏差 α f :Profileformdeviation齿廓形状偏差 fα f :Profileslopedeviation齿廓斜率偏差 Hα / F :Helixdeviation,total螺旋线总偏差 β f :Helixformdeviation螺旋线形状偏差 fβ f :Helixslopedeviation螺旋线斜率偏差 Hβ / Composite: F :Single flank composite deviation,total单侧齿面综合总 is 偏差 / f :Single flank composite deviation,tooth-to-tooth一齿单侧 is 齿面综合偏差 / c :Contactpattern接触斑点 p / Sizes: s:Tooththickness齿厚", "精度测量方法 / Twoprobe双测头 Singleprobe单测头 / Profiletest齿廓测量 / Helixtest螺旋线测量 / Composite: F :Single flank composite deviation,total单侧齿面综合总 is 偏差 / f :Single flank composite deviation,tooth-to-tooth一齿单侧 is 齿面综合偏差 / c :Contactpattern接触斑点 p / Toothcaliper齿厚卡尺 Measurementoverorbetween pins跨棒距或棒间距 Spanmeasurement跨齿测量距 Compositeactiontest综合测量", "最小测量齿数 / Allteeth全齿 Allteeth全齿 / 3teeth3齿 / Allteeth全齿 / 3places3处 / 3teeth3齿 2places2处 2places2处 Allteeth全齿"],
+    "normalized": {"columns": ["", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["检查项目"], ["精度测量方法"], ["最小测量齿数"]]},
+      {"row": 1, "cells": [["Elemental:", "F :Cumulativepitchdeviation(indexdeviation),total齿距累", "p", "积总偏差"], ["Twoprobe双测头", "Singleprobe单测头"], ["Allteeth全齿", "Allteeth全齿"]]},
+      {"row": 2, "cells": [["f :Singlepitchdeviation单个齿距偏差", "p"], ["Twoprobe双测头", "Singleprobe单测头"], ["Allteeth全齿", "Allteeth全齿"]]},
+      {"row": 3, "cells": [["F :Profiledeviation,total齿廓总偏差", "α", "f :Profileformdeviation齿廓形状偏差", "fα", "f :Profileslopedeviation齿廓斜率偏差", "Hα"], ["Profiletest齿廓测量"], ["3teeth3齿"]]},
+      {"row": 4, "cells": [["F :Helixdeviation,total螺旋线总偏差", "β", "f :Helixformdeviation螺旋线形状偏差", "fβ", "f :Helixslopedeviation螺旋线斜率偏差", "Hβ"], ["Helixtest螺旋线测量"], ["3teeth3齿"]]},
+      {"row": 5, "cells": [["Composite:", "F :Single flank composite deviation,total单侧齿面综合总", "is", "偏差"], [], ["Allteeth全齿"]]},
+      {"row": 6, "cells": [["f :Single flank composite deviation,tooth-to-tooth一齿单侧", "is", "齿面综合偏差"], [], ["Allteeth全齿"]]},
+      {"row": 7, "cells": [["c :Contactpattern接触斑点", "p"], [], ["3places3处"]]},
+      {"row": 8, "cells": [["Sizes:", "s:Tooththickness齿厚"], ["Toothcaliper齿厚卡尺", "Measurementoverorbetween", "pins跨棒距或棒间距", "Spanmeasurement跨齿测量距", "Compositeactiontest综合测量"], ["3teeth3齿", "2places2处", "2places2处", "Allteeth全齿"]]}]}}]}]
 }

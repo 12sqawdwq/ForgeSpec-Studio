@@ -4,8 +4,8 @@
   "en": "Handbook table 15-5-19 \"载荷不均匀系数Kc\" as printed (第15篇  齿轮传动 / 第5章  渐开线圆柱齿轮行星传动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1432 页表 15-5-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1432, table 15-5-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1433 页表 15-5-19，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1433, table 15-5-19, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "15-5-19",
  "layer": "L4",
@@ -15,14 +15,33 @@
  "source": {
   "volume": 3,
   "pages": [
-   1432
+   1433
   ],
   "part": "第15篇  齿轮传动",
   "chapter": "第5章  渐开线圆柱齿轮行星传动",
   "section": "5.4 行星齿轮传动载荷不均匀系数"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 1432, "text": []}]
+  {"page": 1433, "tables": [
+   {"header_rows": 2, "rows": [
+     [["传动情况"], ["两个基本", "构件浮动"], ["E 轮 浮 动"], [], ["B 轮 浮 动"], []],
+     [[], [], ["d >d", "A C"], ["d <d", "A C"], ["d >d", "D C"], ["d <d", "D C"]],
+     [["K", "cHA"], ["1"], ["2", "1+(K -1)", "cFA 3"], [], [], []],
+     [["K", "cFA"], ["1"], ["2~2.5(齿轮为6级精度时取低值,8级精度时取高值,7级精度时取平均值)"], [], [], []],
+     [["K", "cHB"], ["1"], ["z", "1+0.5(K -1) B", "cHA z iE", "A AB"], ["z", "1+(K -1) B", "cHA z iE", "A AB"], ["1"], []],
+     [["K", "cFB"], [], ["z", "1+0.5(K -1) B", "cFA z iE", "A AB"], ["z", "1+(K -1) B", "cFA z iE", "A AB"], [], []],
+     [["K", "cHE"], ["1"], ["1"], [], ["z z", "1+(K -1)- E C", "cHA z z iB", "A D AE"], ["z z", "1+0.5(K -1) E C", "cHA z z iB", "A D AE"]],
+     [["K", "cFE"], [], [], [], ["z z", "1+(K -1) E C", "cFA z z iB", "A D AE"], ["z z", "1+0.5(K -1) E C", "cFA z z iB", "A D AE"]]],
+    "normalized": {"columns": ["传动情况", "两个基本 构件浮动", "E 轮 浮 动 / d >d A C", "E 轮 浮 动 / d <d A C", "B 轮 浮 动 / d >d D C", "B 轮 浮 动 / d <d D C"],
+     "rows": [
+      ["K", "1", "2~2.5(齿轮为6级精度时取低值,8级精度时取高值,7级精度时取平均值)", null, null, null],
+      ["cFA", "1", "2~2.5(齿轮为6级精度时取低值,8级精度时取高值,7级精度时取平均值)", null, null, null]],
+     "unaligned": [
+      {"row": 2, "cells": [["K", "cHA"], ["1"], ["2", "1+(K -1)", "cFA 3"], [], [], []]},
+      {"row": 4, "cells": [["K", "cHB"], ["1"], ["z", "1+0.5(K -1) B", "cHA z iE", "A AB"], ["z", "1+(K -1) B", "cHA z iE", "A AB"], ["1"], []]},
+      {"row": 5, "cells": [["K", "cFB"], [], ["z", "1+0.5(K -1) B", "cFA z iE", "A AB"], ["z", "1+(K -1) B", "cFA z iE", "A AB"], [], []]},
+      {"row": 6, "cells": [["K", "cHE"], ["1"], ["1"], [], ["z z", "1+(K -1)- E C", "cHA z z iB", "A D AE"], ["z z", "1+0.5(K -1) E C", "cHA z z iB", "A D AE"]]},
+      {"row": 7, "cells": [["K", "cFE"], [], [], [], ["z z", "1+(K -1) E C", "cFA z z iB", "A D AE"], ["z z", "1+0.5(K -1) E C", "cFA z z iB", "A D AE"]]}]}}]}]
 }

@@ -32,11 +32,15 @@
      [["环", "柱", "形"], [], ["A m", "K = L xE", "x H", "A m", "K = L yG", "y H", "K =K", "z y"], ["m =1.2(1+1.65n2)", "x", "1", "m =", "y 1+ 4 ( H )2", "9 D", "n=A =π(D2-d2)", "L A", "A L 4", "f", "A =π(D+d)H", "f"]],
      [["矩", "形"], [], ["A m", "K = L xE", "x H", "A m", "K = L yG", "y H", "A m", "K = L zG", "z H"], ["m =1+2.2n2", "x", "1", "m =", "y 1+0.29( H )2", "L", "1", "m =", "z 1+0.29( H )2", "B", "A", "n= L A =LB", "A L", "f", "A =2(L+B)H", "f"]],
      [["圆", "柱", "形"], [], ["πL", "K = (mE+G)", "x D", "ln", "d", "2πL", "K = G", "y D", "ln", "d", "K =K", "z y"], ["dL", "m=1+4.67", "(d+L)(D-d)", "一般m=2~5", "(硬度高,尺寸大者取大值)"]]],
-    "normalized": {"columns": ["类别 / 圆 柱 形 / 环 柱 形 / 矩 形", "简 图 / 圆 柱 形 / 环 柱 形 / 矩 形", "刚 度 / A m K = L xE x H A m K = L yE y H K =K z y / A m K = L xE x H A m K = L yG y H K =K z y / A m K = L xE x H A m K = L yG y H A m K = L zG z H / πL K = (mE+G) x D ln d 2πL K = G y D ln d K =K z y", "计 算 说 明 / m =1+1.65n2 x 1 m = y 1+0.38( H )2 D n=A =πD2 L A A =πDH A L 4 f f ( 1 H ) 一般 ≤ ≤1 4 D (静变形δ =0.15~0.25H) xs / m =1.2(1+1.65n2) x 1 m = y 1+ 4 ( H )2 9 D n=A =π(D2-d2) L A A L 4 f A =π(D+d)H f / m =1+2.2n2 x 1 m = y 1+0.29( H )2 L 1 m = z 1+0.29( H )2 B A n= L A =LB A L f A =2(L+B)H f / dL m=1+4.67 (d+L)(D-d) 一般m=2~5 (硬度高,尺寸大者取大值)"],
+    "normalized": {"columns": ["", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]},
+      {"row": 0, "cells": [["类别"], ["简 图"], ["刚 度"], ["计 算 说 明"]]},
+      {"row": 1, "cells": [["圆", "柱", "形"], [], ["A m", "K = L xE", "x H", "A m", "K = L yE", "y H", "K =K", "z y"], ["m =1+1.65n2", "x", "1", "m =", "y 1+0.38( H )2", "D", "n=A =πD2", "L A A =πDH", "A L 4 f", "f", "( 1 H )", "一般 ≤ ≤1", "4 D", "(静变形δ =0.15~0.25H)", "xs"]]},
+      {"row": 2, "cells": [["环", "柱", "形"], [], ["A m", "K = L xE", "x H", "A m", "K = L yG", "y H", "K =K", "z y"], ["m =1.2(1+1.65n2)", "x", "1", "m =", "y 1+ 4 ( H )2", "9 D", "n=A =π(D2-d2)", "L A", "A L 4", "f", "A =π(D+d)H", "f"]]},
+      {"row": 3, "cells": [["矩", "形"], [], ["A m", "K = L xE", "x H", "A m", "K = L yG", "y H", "A m", "K = L zG", "z H"], ["m =1+2.2n2", "x", "1", "m =", "y 1+0.29( H )2", "L", "1", "m =", "z 1+0.29( H )2", "B", "A", "n= L A =LB", "A L", "f", "A =2(L+B)H", "f"]]},
+      {"row": 4, "cells": [["圆", "柱", "形"], [], ["πL", "K = (mE+G)", "x D", "ln", "d", "2πL", "K = G", "y D", "ln", "d", "K =K", "z y"], ["dL", "m=1+4.67", "(d+L)(D-d)", "一般m=2~5", "(硬度高,尺寸大者取大值)"]]}]}}]},
   {"page": 964, "tables": [
    {"header_rows": 5, "rows": [
      [["类别"], ["简 图"], ["刚 度"], ["计 算 说 明"]],
@@ -44,9 +48,13 @@
      [["圆", "锥", "形"], [], ["πL(R -r )", "K = c c (Emsin2θ+Gcos2θ)", "x H", "π(R-r)(Emη+G)", "K =", "y tanθln(1+2S )", "R+r", "K =L", "z y"], ["L", "E=3G m=1+2.33", "H", "η=2(1-cosζ) δ", "y =sinζ", "sin2ζcosζ S", "F", "δ = y(初估时可取η=1)", "y K", "y"]],
      [["剪", "切", "型"], [], ["2πR H", "K = B BG", "x R -R", "H B", "2πH", "K = G", "x R", "ln H", "R", "B", "2π(R H -R H )", "K = B H H B G", "x R H", "(R -R )ln B H", "H B R H", "H B", "K =K =(2~6)K", "y z x"], ["RH=常数,截面等强度", "H=常数,截面等高度", "RH≠常数,H≠常数,截面不等,高度不等"]],
      [["复", "合", "型"], [], ["K =2K (cos2θ+ 1 sin2θ)", "x p K", "K =2K (sin2θ+ 1 cos2θ)", "y p K", "K =2K", "z q"], ["A m A m", "K = L xE K = L yG", "p H q H", "A m", "K = L zG m =1+2.2n2", "r H x", "1 1", "m = m =", "y 1+0.29( H )2 z 1+0.29( H )2", "L B", "A", "n= L A =LB", "A L", "f", "K", "A =2(L+B)H K= p", "f K", "r"]]],
-    "normalized": {"columns": ["类别 / 圆 筒 形 / 圆 锥 形 / 剪 切 型 / 复 合 型", "简 图 / 圆 筒 形 / 圆 锥 形 / 剪 切 型", "刚 度 / 2πDL K = HG x D-d 4πL d2 K = B G x D2-d2 K =K =(2~6)K y z x / πL(R -r ) K = c c (Emsin2θ+Gcos2θ) x H π(R-r)(Emη+G) K = y tanθln(1+2S ) R+r K =L z y / 2πR H K = B BG x R -R H B 2πH K = G x R ln H R B 2π(R H -R H ) K = B H H B G x R H (R -R )ln B H H B R H H B K =K =(2~6)K y z x / K =2K (cos2θ+ 1 sin2θ) x p K K =2K (sin2θ+ 1 cos2θ) y p K K =2K z q", "计 算 说 明 / LR=常数,截面等强度设计,适宜于承受轴 向载荷 LR2=常数,适宜承受扭转载荷,此时剪切 应力为常数 / L E=3G m=1+2.33 H η=2(1-cosζ) δ y =sinζ sin2ζcosζ S F δ = y(初估时可取η=1) y K y / RH=常数,截面等强度 H=常数,截面等高度 RH≠常数,H≠常数,截面不等,高度不等 / A m A m K = L xE K = L yG p H q H A m K = L zG m =1+2.2n2 r H x 1 1 m = m = y 1+0.29( H )2 z 1+0.29( H )2 L B A n= L A =LB A L f K A =2(L+B)H K= p f K r"],
+    "normalized": {"columns": ["", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["类别"], ["简 图"], ["刚 度"], ["计 算 说 明"]]},
+      {"row": 1, "cells": [["圆", "筒", "形"], [], ["2πDL", "K = HG", "x D-d", "4πL d2", "K = B G", "x D2-d2", "K =K =(2~6)K", "y z x"], ["LR=常数,截面等强度设计,适宜于承受轴", "向载荷", "LR2=常数,适宜承受扭转载荷,此时剪切", "应力为常数"]]},
+      {"row": 2, "cells": [["圆", "锥", "形"], [], ["πL(R -r )", "K = c c (Emsin2θ+Gcos2θ)", "x H", "π(R-r)(Emη+G)", "K =", "y tanθln(1+2S )", "R+r", "K =L", "z y"], ["L", "E=3G m=1+2.33", "H", "η=2(1-cosζ) δ", "y =sinζ", "sin2ζcosζ S", "F", "δ = y(初估时可取η=1)", "y K", "y"]]},
+      {"row": 3, "cells": [["剪", "切", "型"], [], ["2πR H", "K = B BG", "x R -R", "H B", "2πH", "K = G", "x R", "ln H", "R", "B", "2π(R H -R H )", "K = B H H B G", "x R H", "(R -R )ln B H", "H B R H", "H B", "K =K =(2~6)K", "y z x"], ["RH=常数,截面等强度", "H=常数,截面等高度", "RH≠常数,H≠常数,截面不等,高度不等"]]},
+      {"row": 4, "cells": [["复", "合", "型"], [], ["K =2K (cos2θ+ 1 sin2θ)", "x p K", "K =2K (sin2θ+ 1 cos2θ)", "y p K", "K =2K", "z q"], ["A m A m", "K = L xE K = L yG", "p H q H", "A m", "K = L zG m =1+2.2n2", "r H x", "1 1", "m = m =", "y 1+0.29( H )2 z 1+0.29( H )2", "L B", "A", "n= L A =LB", "A L", "f", "K", "A =2(L+B)H K= p", "f K", "r"]]}]}}]}]
 }

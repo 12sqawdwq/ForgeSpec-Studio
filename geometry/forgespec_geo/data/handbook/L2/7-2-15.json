@@ -21,8 +21,19 @@
   "chapter": "第2章  联轴器",
   "section": "公称转矩"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 473, "text": []}]
+  {"page": 473, "tables": [
+   {"header_rows": 3, "rows": [
+     [["许用角向补偿量"], ["最大角向补偿量"]],
+     [["Δα"], ["2Δα"]],
+     [["1°"], ["2°"]]],
+    "normalized": {"columns": ["", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["许用角向补偿量"], ["最大角向补偿量"]]},
+      {"row": 1, "cells": [["Δα"], ["2Δα"]]},
+      {"row": 2, "cells": [["1°"], ["2°"]]}]}}]}]
 }

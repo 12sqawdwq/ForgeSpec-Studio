@@ -36,9 +36,18 @@
      [["啮合线长度"], ["g", "vα"], ["g =0.5( d2 va1-d2 vb1+ d2 va2-d2 vb2)-a vsinα", "vα vt"], []],
      [["端面重合度"], ["ε", "vα"], ["g R", "ε = πm(R-0v .α", "vα 5b)cosα", "vt"], []],
      [["纵向重合度"], ["ε", "vβ"], ["0.85bRtanβ", "ε = πm(R-0.5bm", "vβ )"], []]],
-    "normalized": {"columns": ["项 目 / 分度圆直径 / 中心距 / 齿顶圆直径 / 端面齿形角 / 基圆直径 / 啮合线长度 / 端面重合度 / 纵向重合度", "代号 / d v / a v / d va / α vt / d vb / g vα / ε vα / ε vβ", "计 算 公 式 / 小 齿 轮 / R-0.5b d = d v1 Rcosδ 1 1 / 1 a = (d +d ) v 2 v1 v2 / d =d +2(h -0.5btanθ ) va1 v1 a1 a1 / α =arctan(tanα/cosβ ) vt m / d =d cosα vb1 v1 vt / g =0.5( d2 va1-d2 vb1+ d2 va2-d2 vb2)-a vsinα vα vt / g R ε = πm(R-0v .α vα 5b)cosα vt / 0.85bRtanβ ε = πm(R-0.5bm vβ )", "计 算 公 式 / 大 齿 轮 / R-0.5b d = d v2 Rcosδ 2 2 / 1 a = (d +d ) v 2 v1 v2 / d =d +2(h -0.5btanθ ) va2 v2 a2 a2 / α =arctan(tanα/cosβ ) vt m / d =d cosα vb2 v2 vt / g =0.5( d2 va1-d2 vb1+ d2 va2-d2 vb2)-a vsinα vα vt / g R ε = πm(R-0v .α vα 5b)cosα vt"],
+    "normalized": {"columns": ["", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项 目"], ["代号"], ["计 算 公 式"], []]},
+      {"row": 1, "cells": [[], [], ["小 齿 轮"], ["大 齿 轮"]]},
+      {"row": 2, "cells": [["分度圆直径"], ["d", "v"], ["R-0.5b", "d = d", "v1 Rcosδ 1", "1"], ["R-0.5b", "d = d", "v2 Rcosδ 2", "2"]]},
+      {"row": 3, "cells": [["中心距"], ["a", "v"], ["1", "a = (d +d )", "v 2 v1 v2"], []]},
+      {"row": 4, "cells": [["齿顶圆直径"], ["d", "va"], ["d =d +2(h -0.5btanθ )", "va1 v1 a1 a1"], ["d =d +2(h -0.5btanθ )", "va2 v2 a2 a2"]]},
+      {"row": 5, "cells": [["端面齿形角"], ["α", "vt"], ["α =arctan(tanα/cosβ )", "vt m"], []]},
+      {"row": 6, "cells": [["基圆直径"], ["d", "vb"], ["d =d cosα", "vb1 v1 vt"], ["d =d cosα", "vb2 v2 vt"]]},
+      {"row": 7, "cells": [["啮合线长度"], ["g", "vα"], ["g =0.5( d2 va1-d2 vb1+ d2 va2-d2 vb2)-a vsinα", "vα vt"], []]},
+      {"row": 8, "cells": [["端面重合度"], ["ε", "vα"], ["g R", "ε = πm(R-0v .α", "vα 5b)cosα", "vt"], []]},
+      {"row": 9, "cells": [["纵向重合度"], ["ε", "vβ"], ["0.85bRtanβ", "ε = πm(R-0.5bm", "vβ )"], []]}]}}]}]
 }

@@ -1,5 +1,11 @@
 # Review Brief: Mechanical CAD Standards Preparation
 
+## Source repair update
+
+The tables below preserve the first editorial snapshot. For current counts use [summary.json](summary.json) and [issues.csv](issues.csv). A subsequent deterministic repair scanned all five volumes for exact table-number captions for 43 files with empty segments. Forty files were re-extracted at unique caption candidates; three ambiguous matches were retained unchanged. Files with empty segments fell from 43 to 7. See [source-repairs.csv](source-repairs.csv) for original and candidate pages. Unique caption matching is not source approval: isolated cross-references can still look like captions, and titles and standard citations require independent review after relocation.
+
+The normalizer now retains every row of an all-text block in `unaligned` when its header boundary is unknown, instead of treating the entire block as column names. This intentionally increases review flags. Candidate normalized rows now total 49,052; no new model call was made. The remaining 2043 vendor/other candidates and prose/figure coverage remain unfinished.
+
 ## Scope
 
 This brief reviews a mechanical CAD standards preparation project organised across five layers:

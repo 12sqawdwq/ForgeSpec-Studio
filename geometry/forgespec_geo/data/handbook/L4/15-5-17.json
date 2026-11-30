@@ -31,9 +31,13 @@
      [[], ["z ≤z", "A C"], ["z >z", "A C"], [], ["z ≤z", "D B"], ["z >z", "D B"], [], []],
      [["NGW", "NW", "WW"], ["T", "AK", "C c", "s"], ["T z", "AK C", "C c z", "s A"], [], [], ["T z z", "AK C B", "C cz z", "s A D"], ["—"], ["2000T", "F = 1", "t d", "1"]],
      [["NGWN"], ["T", "AK", "C c", "s"], ["T z", "AK C", "C c z", "s A"], ["T A(iB AEηB AE-1) z", "K C", "C c z", "s B"], ["—"], [], ["T AiB AEηB z", "AEK D", "C c z", "s E"], []]],
-    "normalized": {"columns": ["传动型式 / NGW NW WW / NGWN", "转 矩 T 1 / A-C传动 / z ≤z A C / T AK C c s", "转 矩 T 1 / A-C传动 / z >z A C / T z AK C C c z s A", "转 矩 T 1 / C-B传动 / z >z A C / T z AK C C c z s A / T A(iB AEηB AE-1) z K C C c z s B", "转 矩 T 1 / D-B传动 / z ≤z D B / T z AK C C c z s A / —", "转 矩 T 1 / D-B传动 / z >z D B / T z z AK C B C cz z s A D", "转 矩 T 1 / D-E传动 / z >z D B / — / T AiB AEηB z AEK D C c z s E", "切向力F /N t / D-E传动 / z >z D B / 2000T F = 1 t d 1"],
+    "normalized": {"columns": ["", "", "", "", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["传动型式"], ["转 矩 T", "1"], [], [], [], [], [], ["切向力F /N", "t"]]},
+      {"row": 1, "cells": [[], ["A-C传动"], [], ["C-B传动"], ["D-B传动"], [], ["D-E传动"], []]},
+      {"row": 2, "cells": [[], ["z ≤z", "A C"], ["z >z", "A C"], [], ["z ≤z", "D B"], ["z >z", "D B"], [], []]},
+      {"row": 3, "cells": [["NGW", "NW", "WW"], ["T", "AK", "C c", "s"], ["T z", "AK C", "C c z", "s A"], [], [], ["T z z", "AK C B", "C cz z", "s A D"], ["—"], ["2000T", "F = 1", "t d", "1"]]},
+      {"row": 4, "cells": [["NGWN"], ["T", "AK", "C c", "s"], ["T z", "AK C", "C c z", "s A"], ["T A(iB AEηB AE-1) z", "K C", "C c z", "s B"], ["—"], [], ["T AiB AEηB z", "AEK D", "C c z", "s E"], []]}]}}]}]
 }

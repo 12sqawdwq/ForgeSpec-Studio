@@ -31,9 +31,13 @@
      [["热处理弹簧钢带"], ["65Mn、T7A、T8A、T9A、T10A、60Si2MnA、70Si2CrA"]],
      [["汽车车身附件用异形钢丝"], ["65Mn、50CrVA、1Cr18Ni9"]],
      [["弹簧用不锈钢冷轧钢带"], ["1Cr17Ni7、0Cr19Ni9、3Cr13、0Cr17NiAl"]]],
-    "normalized": {"columns": ["材 料 名 称 / 弹簧钢、工具钢冷轧钢带 / 热处理弹簧钢带 / 汽车车身附件用异形钢丝 / 弹簧用不锈钢冷轧钢带", "牌 号 / 65Mn、T7A、T8A、T9A、T10A、T12A、T13A、Cr06、50CrVA、65Si2MnWA、60Si2Mn、 60Si2MnA、70Si2CrA / 65Mn、T7A、T8A、T9A、T10A、60Si2MnA、70Si2CrA / 65Mn、50CrVA、1Cr18Ni9 / 1Cr17Ni7、0Cr19Ni9、3Cr13、0Cr17NiAl"],
+    "normalized": {"columns": ["", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["材 料 名 称"], ["牌 号"]]},
+      {"row": 1, "cells": [["弹簧钢、工具钢冷轧钢带"], ["65Mn、T7A、T8A、T9A、T10A、T12A、T13A、Cr06、50CrVA、65Si2MnWA、60Si2Mn、", "60Si2MnA、70Si2CrA"]]},
+      {"row": 2, "cells": [["热处理弹簧钢带"], ["65Mn、T7A、T8A、T9A、T10A、60Si2MnA、70Si2CrA"]]},
+      {"row": 3, "cells": [["汽车车身附件用异形钢丝"], ["65Mn、50CrVA、1Cr18Ni9"]]},
+      {"row": 4, "cells": [["弹簧用不锈钢冷轧钢带"], ["1Cr17Ni7、0Cr19Ni9、3Cr13、0Cr17NiAl"]]}]}}]}]
 }

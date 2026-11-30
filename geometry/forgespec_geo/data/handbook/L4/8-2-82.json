@@ -32,10 +32,14 @@
      [[], [], [], ["S >S F <S -S", "I II a I II"], ["F =S", "aI I"], ["F =S -F", "aII I a"]],
      [[], [], ["F 与S", "a I", "方向一致"], ["S ≥S F ≥0", "I II a", "S <S F ≥S -S", "I II a II I"], ["F =S", "aI I"], ["F =S +F", "aII I a"]],
      [[], [], [], ["S <S F <S -S", "I II a II I"], ["F =S -F", "aI II a"], ["F =S", "aII II"]]],
-    "normalized": {"columns": ["F 与S 方向一致 a II", "成 对 安 装 轴 承 轴 向 力", "F 的方向 a / F 与S a II 方向一致 / F 与S a I 方向一致", "条 件 / S ≤S F ≥0 I II a S >S F ≥S -S I II a I II / S >S F <S -S I II a I II / S ≥S F ≥0 I II a S <S F ≥S -S I II a II I / S <S F <S -S I II a II I", "轴承I轴向力 / F =S +F aI II a / F =S aI I / F =S -F aI II a", "轴承II轴向力 / F =S aII II / F =S -F aII I a / F =S +F aII I a"],
+    "normalized": {"columns": ["", "", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]},
+      {"row": 0, "cells": [["F 与S 方向一致", "a II"], ["成", "对", "安", "装", "轴", "承", "轴", "向", "力"], ["F 的方向", "a"], ["条 件"], ["轴承I轴向力"], ["轴承II轴向力"]]},
+      {"row": 1, "cells": [[], [], ["F 与S", "a II", "方向一致"], ["S ≤S F ≥0", "I II a", "S >S F ≥S -S", "I II a I II"], ["F =S +F", "aI II a"], ["F =S", "aII II"]]},
+      {"row": 2, "cells": [[], [], [], ["S >S F <S -S", "I II a I II"], ["F =S", "aI I"], ["F =S -F", "aII I a"]]},
+      {"row": 3, "cells": [[], [], ["F 与S", "a I", "方向一致"], ["S ≥S F ≥0", "I II a", "S <S F ≥S -S", "I II a II I"], ["F =S", "aI I"], ["F =S +F", "aII I a"]]},
+      {"row": 4, "cells": [[], [], [], ["S <S F <S -S", "I II a II I"], ["F =S -F", "aI II a"], ["F =S", "aII II"]]}]}}]},
   {"page": 1153, "text": ["附加轴向力S为由轴承径向力引起的轴向力,在计算成对使用的单列角接触", "Fa与SI方向一致", "球轴承的当量动载荷时,应考虑进去", "附", "接触角α=15°  S=eFr,e为判断系数(见表8-2-81)", "加", "轴", "接触角α=25°  S=0.68Fr", "向", "力", "接触角α=40°  S=1.14Fr", "单列角接触球轴承(摘自GB/T292)", "符号含义与应用", "C—接触角α=15°的轴承", "AC—接触角α=25°的轴承", "B—接触角α=40°的轴承", "单列角接触球轴承是不可分离型,内", "圈和外圈不能分开安装。可同时承受径", "向、单向轴向载荷,承受纯径向载荷时,", "必须成对安装。"]}]
 }

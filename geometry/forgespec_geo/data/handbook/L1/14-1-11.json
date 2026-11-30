@@ -41,9 +41,10 @@
    {"header_rows": 2, "rows": [
      [["槽型"], ["9N/J"], ["15N/J"], ["25N/J"]],
      [["d", "emax"], ["d +4", "emin"], ["d +7", "emin"], ["d +d ×1.6%", "emin emin"]]],
-    "normalized": {"columns": ["槽型 / d emax", "9N/J / d +4 emin", "15N/J / d +7 emin", "25N/J / d +d ×1.6% emin emin"],
+    "normalized": {"columns": ["", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["槽型"], ["9N/J"], ["15N/J"], ["25N/J"]]},
+      {"row": 1, "cells": [["d", "emax"], ["d +4", "emin"], ["d +7", "emin"], ["d +d ×1.6%", "emin emin"]]}]}}]}]
 }

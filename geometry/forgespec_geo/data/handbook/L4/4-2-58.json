@@ -32,9 +32,12 @@
      [["凸轮工作廓线2L、2R 的方程", "式(图4-2-68)"], ["R =[R2 +R2+2R R sin(γ-Φ )]1/2 R =[R2 +R2-2R R sin(γ-Φ )]1/2", "2L 20 r 20 r 20 2R 20 r 20 r 20", "R sinΦ -R cosγ R sinΦ +R cosγ", "Φ =arctan( 20 20 r ) Φ =arctan( 20 20 r )", "2L R cosΦ +R sinγ 2R R cosΦ -R sinγ", "20 20 r 20 20 r", "x =R cosΦ y =R sinΦ x =R cosΦ y =R sinΦ", "2L 2L 2L 2L 2L 2L 2R 2R 2R 2R 2R 2R", "式中 R 滚子半径", "r"]],
      [["与No.1和No.3滚子啮合的凸", "轮理论廓线和工作廓线1L和3R", "的方程式"], ["将上述公式中No.2滚子的起始位置角φ 分别用No.1和No.3的相应值代入即可求得。", "0", "受凸轮宽度l的限制,只需计算在l范围内的y值"]],
      [["凸轮按外圆直径D 展开时的", "o", "各值"], ["将上述公式中的R 均以D /2代替即可求得", "p1 o"]]],
-    "normalized": {"columns": ["项 目 / 凸轮工作廓线2L、2R 的方程 式(图4-2-68) / 与No.1和No.3滚子啮合的凸 轮理论廓线和工作廓线1L和3R 的方程式 / 凸轮按外圆直径D 展开时的 o 各值", "计 算 公 式 与 说 明 / R =[R2 +R2+2R R sin(γ-Φ )]1/2 R =[R2 +R2-2R R sin(γ-Φ )]1/2 2L 20 r 20 r 20 2R 20 r 20 r 20 R sinΦ -R cosγ R sinΦ +R cosγ Φ =arctan( 20 20 r ) Φ =arctan( 20 20 r ) 2L R cosΦ +R sinγ 2R R cosΦ -R sinγ 20 20 r 20 20 r x =R cosΦ y =R sinΦ x =R cosΦ y =R sinΦ 2L 2L 2L 2L 2L 2L 2R 2R 2R 2R 2R 2R 式中 R 滚子半径 r / 将上述公式中No.2滚子的起始位置角φ 分别用No.1和No.3的相应值代入即可求得。 0 受凸轮宽度l的限制,只需计算在l范围内的y值 / 将上述公式中的R 均以D /2代替即可求得 p1 o"],
+    "normalized": {"columns": ["", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项 目"], ["计 算 公 式 与 说 明"]]},
+      {"row": 1, "cells": [["凸轮工作廓线2L、2R 的方程", "式(图4-2-68)"], ["R =[R2 +R2+2R R sin(γ-Φ )]1/2 R =[R2 +R2-2R R sin(γ-Φ )]1/2", "2L 20 r 20 r 20 2R 20 r 20 r 20", "R sinΦ -R cosγ R sinΦ +R cosγ", "Φ =arctan( 20 20 r ) Φ =arctan( 20 20 r )", "2L R cosΦ +R sinγ 2R R cosΦ -R sinγ", "20 20 r 20 20 r", "x =R cosΦ y =R sinΦ x =R cosΦ y =R sinΦ", "2L 2L 2L 2L 2L 2L 2R 2R 2R 2R 2R 2R", "式中 R 滚子半径", "r"]]},
+      {"row": 2, "cells": [["与No.1和No.3滚子啮合的凸", "轮理论廓线和工作廓线1L和3R", "的方程式"], ["将上述公式中No.2滚子的起始位置角φ 分别用No.1和No.3的相应值代入即可求得。", "0", "受凸轮宽度l的限制,只需计算在l范围内的y值"]]},
+      {"row": 3, "cells": [["凸轮按外圆直径D 展开时的", "o", "各值"], ["将上述公式中的R 均以D /2代替即可求得", "p1 o"]]}]}}]}]
 }

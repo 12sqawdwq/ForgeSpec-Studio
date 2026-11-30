@@ -31,9 +31,11 @@
      [["斜齿", "外齿", "轮齿", "顶齿", "廓参", "数的", "计算"], ["(1)齿顶法向余齿宽s", "naeR"], ["s ≈s -2r tan[0.5(90°-α )]", "naeR nae T nae", "式中 s ———齿轮法向齿顶宽度,s =s cosβ ;", "nae nae tae ae", "r ———齿顶圆角半径,由设计者确定;", "T", "α ———齿顶圆渐开线法向压力角", "nae"], []],
      [[], ["(2)有效齿顶圆直径d", "aeE"], ["d ≈d -2r (1-sinα )", "aeE ae T nae"], ["d ———齿顶圆直径", "ae"]],
      [[], ["(3)有效法向齿顶宽度s", "naeE"], ["s ≈s +2r cosα", "naeE naeR T nae"], []]],
-    "normalized": {"columns": ["斜齿 外齿 轮齿 顶齿 廓参 数的 计算", "(1)齿顶法向余齿宽s naeR / (2)有效齿顶圆直径d aeE / (3)有效法向齿顶宽度s naeE", "s ≈s -2r tan[0.5(90°-α )] naeR nae T nae 式中 s ———齿轮法向齿顶宽度,s =s cosβ ; nae nae tae ae r ———齿顶圆角半径,由设计者确定; T α ———齿顶圆渐开线法向压力角 nae / d ≈d -2r (1-sinα ) aeE ae T nae / s ≈s +2r cosα naeE naeR T nae", "s ≈s -2r tan[0.5(90°-α )] naeR nae T nae 式中 s ———齿轮法向齿顶宽度,s =s cosβ ; nae nae tae ae r ———齿顶圆角半径,由设计者确定; T α ———齿顶圆渐开线法向压力角 nae / d ———齿顶圆直径 ae"],
+    "normalized": {"columns": ["", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["斜齿", "外齿", "轮齿", "顶齿", "廓参", "数的", "计算"], ["(1)齿顶法向余齿宽s", "naeR"], ["s ≈s -2r tan[0.5(90°-α )]", "naeR nae T nae", "式中 s ———齿轮法向齿顶宽度,s =s cosβ ;", "nae nae tae ae", "r ———齿顶圆角半径,由设计者确定;", "T", "α ———齿顶圆渐开线法向压力角", "nae"], []]},
+      {"row": 1, "cells": [[], ["(2)有效齿顶圆直径d", "aeE"], ["d ≈d -2r (1-sinα )", "aeE ae T nae"], ["d ———齿顶圆直径", "ae"]]},
+      {"row": 2, "cells": [[], ["(3)有效法向齿顶宽度s", "naeE"], ["s ≈s +2r cosα", "naeE naeR T nae"], []]}]}}]}]
 }

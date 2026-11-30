@@ -30,9 +30,12 @@
      [["正交传动"], ["直齿及零度弧齿"], ["3 T K K", "d =eZ Z 1 A Hβ (mm)", "1 b φ uσ2", "Hlim"], ["3 T K K Y", "d 1=50 1 uA 2+1Fβ× FF lim× 4z (mm)", "σ 1", "3 T K K Y", "d 1=42 1 uA 2+1Fβ× FF lim× 4z (mm)", "σ 1"]],
      [[], ["弧齿、斜齿、摆线齿"], [], []],
      [["斜交传动"], [], ["3 T K K sinΣ", "d =eZ Z 1 A Hβ (mm)", "1 b φ uσ2", "Hlim"], []]],
-    "normalized": {"columns": ["齿 轮 类 型 / 正交传动 / 斜交传动", "齿 轮 类 型 / 直齿及零度弧齿 / 弧齿、斜齿、摆线齿", "接 触 强 度 / 3 T K K d =eZ Z 1 A Hβ (mm) 1 b φ uσ2 Hlim / 弧齿、斜齿、摆线齿 / 3 T K K sinΣ d =eZ Z 1 A Hβ (mm) 1 b φ uσ2 Hlim", "弯 曲 强 度 / 3 T K K Y d 1=50 1 uA 2+1Fβ× FF lim× 4z (mm) σ 1 3 T K K Y d 1=42 1 uA 2+1Fβ× FF lim× 4z (mm) σ 1 / 弧齿、斜齿、摆线齿"],
+    "normalized": {"columns": ["", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["齿 轮 类 型"], [], ["接 触 强 度"], ["弯 曲 强 度"]]},
+      {"row": 1, "cells": [["正交传动"], ["直齿及零度弧齿"], ["3 T K K", "d =eZ Z 1 A Hβ (mm)", "1 b φ uσ2", "Hlim"], ["3 T K K Y", "d 1=50 1 uA 2+1Fβ× FF lim× 4z (mm)", "σ 1", "3 T K K Y", "d 1=42 1 uA 2+1Fβ× FF lim× 4z (mm)", "σ 1"]]},
+      {"row": 2, "cells": [[], ["弧齿、斜齿、摆线齿"], [], []]},
+      {"row": 3, "cells": [["斜交传动"], [], ["3 T K K sinΣ", "d =eZ Z 1 A Hβ (mm)", "1 b φ uσ2", "Hlim"], []]}]}}]}]
 }

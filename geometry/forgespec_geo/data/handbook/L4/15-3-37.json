@@ -30,9 +30,12 @@
      [["计算齿根应力"], ["K K K K F", "σ F= A V F mβ Fα tmY FaY SaY Y βY (N/mm2)", "b ε K", "eF nm"]],
      [["许用齿根应力"], ["σ Y", "σ = Flim STY Y Y (N/mm2)", "FP S δrelT RrelT X", "Fmin"]],
      [["强度条件"], ["σ ≤σ", "F FP"]]],
-    "normalized": {"columns": ["项 目 / 计算齿根应力 / 许用齿根应力 / 强度条件", "计 算 公 式 / K K K K F σ F= A V F mβ Fα tmY FaY SaY Y βY (N/mm2) b ε K eF nm / σ Y σ = Flim STY Y Y (N/mm2) FP S δrelT RrelT X Fmin / σ ≤σ F FP"],
+    "normalized": {"columns": ["", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["项 目"], ["计 算 公 式"]]},
+      {"row": 1, "cells": [["计算齿根应力"], ["K K K K F", "σ F= A V F mβ Fα tmY FaY SaY Y βY (N/mm2)", "b ε K", "eF nm"]]},
+      {"row": 2, "cells": [["许用齿根应力"], ["σ Y", "σ = Flim STY Y Y (N/mm2)", "FP S δrelT RrelT X", "Fmin"]]},
+      {"row": 3, "cells": [["强度条件"], ["σ ≤σ", "F FP"]]}]}}]}]
 }

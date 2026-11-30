@@ -30,9 +30,12 @@
      [[], ["Class150"], ["Class300"], ["Class600"], ["Class900"], ["Class1500"], ["Class2500"]],
      [["突面", "(RF)"], ["NPS1⁄􀄟(DN15)~NPS24(DN600)"], [], [], [], [], ["NPS1⁄􀄟(DN15)~", "NPS12(DN300)"]],
      [["环连接面", "(RJ)"], ["NPS1(DN25)~", "NPS24(DN600)"], ["NPS1⁄􀄟(DN15)~NPS24(DN600)"], [], [], [], ["NPS1⁄􀄟(DN15)~", "NPS12(DN300)"]]],
-    "normalized": {"columns": ["密封面 形式 / 突面 (RF) / 环连接面 (RJ)", "公称压力 / Class150 / NPS1⁄􀄟(DN15)~NPS24(DN600) / NPS1(DN25)~ NPS24(DN600)", "公称压力 / Class300 / NPS1⁄􀄟(DN15)~NPS24(DN600)", "公称压力 / Class600 / NPS1⁄􀄟(DN15)~NPS24(DN600)", "公称压力 / Class900 / NPS1⁄􀄟(DN15)~NPS24(DN600)", "公称压力 / Class1500 / NPS1⁄􀄟(DN15)~NPS24(DN600)", "公称压力 / Class2500 / NPS1⁄􀄟(DN15)~ NPS12(DN300)"],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["密封面", "形式"], ["公称压力"], [], [], [], [], []]},
+      {"row": 1, "cells": [[], ["Class150"], ["Class300"], ["Class600"], ["Class900"], ["Class1500"], ["Class2500"]]},
+      {"row": 2, "cells": [["突面", "(RF)"], ["NPS1⁄􀄟(DN15)~NPS24(DN600)"], [], [], [], [], ["NPS1⁄􀄟(DN15)~", "NPS12(DN300)"]]},
+      {"row": 3, "cells": [["环连接面", "(RJ)"], ["NPS1(DN25)~", "NPS24(DN600)"], ["NPS1⁄􀄟(DN15)~NPS24(DN600)"], [], [], [], ["NPS1⁄􀄟(DN15)~", "NPS12(DN300)"]]}]}}]}]
 }

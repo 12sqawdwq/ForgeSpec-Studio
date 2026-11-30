@@ -4,8 +4,8 @@
   "en": "Handbook table 4-2-3 \"按输入输出位置设计四杆机构\" as printed (第4篇  机构 / 第2章  基本机构的设计). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1710 页表 4-2-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1710, table 4-2-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1711 页表 4-2-3，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1711, table 4-2-3, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "4-2-3",
  "layer": "L4",
@@ -15,7 +15,7 @@
  "source": {
   "volume": 1,
   "pages": [
-   1710
+   1711
   ],
   "part": "第4篇  机构",
   "chapter": "第2章  基本机构的设计",
@@ -24,5 +24,5 @@
  "status": "text_only",
  "note": null,
  "segments": [
-  {"page": 1710, "text": []}]
+  {"page": 1711, "text": ["已知条件和表4-2-2设计铰链四杆机构相同,但CD长度可求解前选定", "1.作AD长度等于d", "2.在输出端选一合适长度CD,作∠C1DC2=Ψ12,", "设", "∠C1DC3=Ψ13,C1、C2、C3是输出杆动铰链的三", "计", "个位置", "曲", "柄", "3.连AC2,作∠C2AC′2=-φ12,并作AC′2=AC2", "摇", "杆", "4.连AC3,作∠C3AC′3=-φ13,并作AC′3=AC3", "机", "5.作C1C′2,C1C′3的垂直平分线m1和m2,相交于B1", "构", "点,AB1C1D即为所求的机构", "已知条件和表4-2-2设计曲柄滑块机构相同,但滑块偏距e给定", "1.过A点按给定偏距e作L线", "2.在L线上任选C1点,作C1C2=S12,C1C3=S13", "设", "3.连AC2,以A为中心,AC2为半径绕A点反转", "计", "-φ12=45°,得AC′2", "曲", "柄", "4.连AC3,使AC3绕中心A反转一角度-φ13=90°,", "滑", "块", "得AC′3", "机", "5.作C1C′2和C1C′3的垂直平分线m1和m2", "构", "6.m1和m2的交点即为B1点,机构在第一位置时的图", "形即为AB1C1", "已知机架长度为d,输入角φ12、φ13、φ14和对应的输出角Ψ12、Ψ13、Ψ14", "1.作机架AD,长度为d(图a)", "2.过A点作∠xAB4=φ34/2=(φ14-φ13)/2", "3.过D点作∠ADB4=Ψ34/2=(Ψ14-Ψ13)/2,B4D与", "B4A相交于B4,选择B3、B4对称于机架Ax线,使B′3能与", "B′4重合", "4.以A为中心,AB4为半径,作一圆弧B1B2B3B4,取", "∠B1AB2=φ12,∠B1AB3=φ13,∠B1AB4=φ14", "5.连B4D,以D为中心,DB4为半径作圆弧B4B′4,使", "设", "计", "∠B4DB′4=-Ψ14", "双", "摇", "6.连B2D,以D为中心,DB2为半径,作圆弧B2B′2使", "杆", "∠B2DB′2=-Ψ12", "机", "构", "7.作B′4B1及B′2B1的垂直平分线,相交于C1点,B1C1", "即为连杆", "图b为机构在四个位置时的简图"]}]
 }

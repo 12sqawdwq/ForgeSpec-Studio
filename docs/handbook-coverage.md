@@ -6,7 +6,7 @@ Scope: automatically detected numbered tables and provisional layer assignments.
 
 Two tiers. Raw (tier 1, `raw.py`, no model): the table as printed, cell by cell, under `geometry/forgespec_geo/data/handbook/<layer>/`. Library (tier 2, `specs.py`): named and checked columns under `geometry/forgespec_geo/data/library/`, the only tier the system reads.
 
-Detected tables: 6046; model-labelled standard-based candidates: 2322 (unverified). L1 extraction statuses: 1801 with detected table grids, 292 text-only, 0 extraction errors. These statuses do not establish completeness or numerical correctness.
+Detected tables: 6046; model-labelled standard-based candidates: 2322 (unverified). L1 extraction statuses: 1808 with detected table grids, 285 text-only, 0 extraction errors. These statuses do not establish completeness or numerical correctness.
 
 Cells read `raw files / candidate tables`. Historical page-based library counts were removed because they matched unrelated tables on the same page. Six curated library files exist; this is not an engineering approval count.
 

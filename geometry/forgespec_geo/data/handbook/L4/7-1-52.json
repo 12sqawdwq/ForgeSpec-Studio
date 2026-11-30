@@ -32,9 +32,14 @@
      [["III"], ["T+RlR"], ["0"], ["0"], ["Ml-Rla"], ["arl-(a-e)Q+ml"], ["0"]],
      [["IV"], ["0"], ["Ml-Rle"], ["T+Rly"], [], ["rle+ml"], ["rl"]],
      [["V"], ["0"], ["-Mr-Rre′"], ["T+SR-Rry"], [], ["rre′-mr"], ["rr"]]],
-    "normalized": {"columns": ["截面编号 / I / II / III / IV / V", "绕x轴转矩 T x / T / T+SR / T+RlR / 0", "绕y轴转矩 T y / 0 / Ml-Rle / -Mr-Rre′", "绕x轴 (yz平面内)弯矩 M x / 0 / T+Rly / T+SR-Rry", "绕y轴 (zx平面内)弯矩 M y / Ml-Rlj / -Mr-Rrj′ / Ml-Rla / T+Rly", "绕z轴 (xy平面内)弯矩 M z / ml+rlj / -mr+rrj′ / arl-(a-e)Q+ml / rle+ml / rre′-mr", "轴向力F a /N / 0 / rl / rr"],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["截面编号"], ["绕x轴转矩", "T", "x"], ["绕y轴转矩", "T", "y"], ["绕x轴", "(yz平面内)弯矩", "M", "x"], ["绕y轴", "(zx平面内)弯矩", "M", "y"], ["绕z轴", "(xy平面内)弯矩", "M", "z"], ["轴向力F", "a", "/N"]]},
+      {"row": 1, "cells": [["I"], ["T"], ["0"], ["0"], ["Ml-Rlj"], ["ml+rlj"], ["0"]]},
+      {"row": 2, "cells": [["II"], ["T+SR"], ["0"], ["0"], ["-Mr-Rrj′"], ["-mr+rrj′"], ["0"]]},
+      {"row": 3, "cells": [["III"], ["T+RlR"], ["0"], ["0"], ["Ml-Rla"], ["arl-(a-e)Q+ml"], ["0"]]},
+      {"row": 4, "cells": [["IV"], ["0"], ["Ml-Rle"], ["T+Rly"], [], ["rle+ml"], ["rl"]]},
+      {"row": 5, "cells": [["V"], ["0"], ["-Mr-Rre′"], ["T+SR-Rry"], [], ["rre′-mr"], ["rr"]]}]}}]}]
 }

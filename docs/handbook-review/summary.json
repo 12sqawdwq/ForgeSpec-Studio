@@ -1,47 +1,46 @@
 {
   "L1": {
     "tables": 2093,
-    "normalized_rows": 35771,
+    "normalized_rows": 35870,
     "issues": {
-      "no_normalized_rows": 496,
-      "unaligned_cells": 386,
-      "text_only_requires_layout_review": 292,
-      "unnamed_columns": 395,
-      "empty_segment": 13
+      "no_normalized_rows": 498,
+      "unnamed_columns": 799,
+      "unaligned_cells": 775,
+      "text_only_requires_layout_review": 285,
+      "empty_segment": 4
     }
   },
   "L2": {
     "tables": 343,
     "normalized_rows": 4938,
     "issues": {
-      "no_normalized_rows": 130,
-      "unaligned_cells": 38,
-      "text_only_requires_layout_review": 52,
-      "empty_segment": 4,
+      "no_normalized_rows": 133,
+      "unnamed_columns": 215,
+      "unaligned_cells": 167,
+      "text_only_requires_layout_review": 49,
       "extraction_note": 1,
-      "unnamed_columns": 84
+      "empty_segment": 1
     }
   },
   "L3": {
     "tables": 399,
-    "normalized_rows": 1524,
+    "normalized_rows": 1538,
     "issues": {
-      "no_normalized_rows": 180,
-      "text_only_requires_layout_review": 121,
-      "unaligned_cells": 31,
-      "unnamed_columns": 36,
-      "empty_segment": 12
+      "no_normalized_rows": 189,
+      "unnamed_columns": 214,
+      "unaligned_cells": 205,
+      "text_only_requires_layout_review": 110
     }
   },
   "L4": {
     "tables": 1050,
-    "normalized_rows": 6059,
+    "normalized_rows": 6355,
     "issues": {
-      "no_normalized_rows": 546,
-      "unnamed_columns": 103,
-      "text_only_requires_layout_review": 233,
-      "unaligned_cells": 99,
-      "empty_segment": 13
+      "no_normalized_rows": 553,
+      "unnamed_columns": 619,
+      "unaligned_cells": 609,
+      "text_only_requires_layout_review": 222,
+      "empty_segment": 1
     }
   },
   "L5": {
@@ -49,9 +48,9 @@
     "normalized_rows": 351,
     "issues": {
       "no_normalized_rows": 58,
-      "unnamed_columns": 11,
+      "unnamed_columns": 64,
+      "unaligned_cells": 62,
       "text_only_requires_layout_review": 27,
-      "unaligned_cells": 12,
       "empty_segment": 1
     }
   }

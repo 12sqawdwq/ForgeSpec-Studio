@@ -33,9 +33,13 @@
      [[], ["中强度"], ["FDCrV(A、B)、FDSiMn"], ["TDCrV(A、B)、TDSiMn"], ["VDCrV(A、B)"]],
      [[], ["高强度"], ["FDCrSi"], ["TDCrSi"], ["VDCrSi"]],
      [["直 径 范 围"], [], ["0.50~17.00mm"], ["0.50~17.00mm"], ["0.50~10.00mm"]]],
-    "normalized": {"columns": ["分 类 / 抗拉强度分级 / 直 径 范 围", "分 类 / 低强度 / 中强度 / 高强度", "静态(FD) / FDC / FDCrV(A、B)、FDSiMn / FDCrSi / 0.50~17.00mm", "中疲劳(TD) / TDC / TDCrV(A、B)、TDSiMn / TDCrSi / 0.50~17.00mm", "高疲劳(VD) / VDC / VDCrV(A、B) / VDCrSi / 0.50~10.00mm"],
+    "normalized": {"columns": ["", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["分 类"], [], ["静态(FD)"], ["中疲劳(TD)"], ["高疲劳(VD)"]]},
+      {"row": 1, "cells": [["抗拉强度分级"], ["低强度"], ["FDC"], ["TDC"], ["VDC"]]},
+      {"row": 2, "cells": [[], ["中强度"], ["FDCrV(A、B)、FDSiMn"], ["TDCrV(A、B)、TDSiMn"], ["VDCrV(A、B)"]]},
+      {"row": 3, "cells": [[], ["高强度"], ["FDCrSi"], ["TDCrSi"], ["VDCrSi"]]},
+      {"row": 4, "cells": [["直 径 范 围"], [], ["0.50~17.00mm"], ["0.50~17.00mm"], ["0.50~10.00mm"]]}]}}]}]
 }

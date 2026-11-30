@@ -271,9 +271,20 @@
      [["ZCuZn40Mn2"], ["ZHMn58-2"], [], [], [], [], []],
      [["ZCuZn25Al6Fe"], ["ZHAl66-6-"], ["CuZn25Al6Fe3"], [], [], [], []],
      [["ZCuZn16Si4"], ["ZHSi80-3"], [], [], [], [], []]],
-    "normalized": {"columns": ["GB/T1176—1987 / ZCuSn10P1 / ZCuSn5Pb5Zn5 / ZcuAl9Mn2 / ZCuAl10Fe3 / ZCuAl10Fe3Mn / ZCuPb30 / ZCuPb10Sn10 / ZCuZn38Mn2Pb / ZCuZn40Mn2 / ZCuZn25Al6Fe / ZCuZn16Si4", "GB1176—1974 / ZQSn10-1 / ZQSn5-5-5 / ZQAl9-2 / ZQAl9-4 / ZQAl10-3- / ZQPb30 / ZQPb10-1 / ZHMn58-2 / ZHAl66-6- / ZHSi80-3", "ISO1338—1977 / CuSn10P / CuPb5Sn5Zn5 / ZQAl9-2 / CuAl10Fe3 / ZQAl10-3- / ZQPb30 / CuPb10Sn10 / ZHMn58-2 / CuZn25Al6Fe3", "GB/T1174—1992 / ZSnSb4Cu4 / ZSnSb8Cu4 / ZSnSb11Cu6 / ZSnSb12Pb10C / ZPbSb16Sn16C / ZPbSb15Sn5Cu / ZPbsb15Sn10 / ZHMn58-2 / CuZn25Al6Fe3", "GB/T1174—1974 / ZChSnSb4-4 / ZChSnSb8-4 / ZChSnSb11- / ZChSnSb12- / ZChPbSb16- / ZChPbSb15- / ZChPb15-10 / ZHMn58-2 / CuZn25Al6Fe3", "GB/T1175—1992 / ZZnAl11Cu / ZChSnSb8-4 / ZChSnSb11- / ZChSnSb12- / ZChPbSb16- / ZChPbSb15- / ZChPb15-10 / ZHMn58-2 / CuZn25Al6Fe3", "GB/T1175—1974 / ZZnAl1 / ZChSnSb8-4 / ZChSnSb11- / ZChSnSb12- / ZChPbSb16- / ZChPbSb15- / ZChPb15-10 / ZHMn58-2 / CuZn25Al6Fe3"],
+    "normalized": {"columns": ["", "", "", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["GB/T1176—1987"], ["GB1176—1974"], ["ISO1338—1977"], ["GB/T1174—1992"], ["GB/T1174—1974"], ["GB/T1175—1992"], ["GB/T1175—1974"]]},
+      {"row": 1, "cells": [["ZCuSn10P1"], ["ZQSn10-1"], ["CuSn10P"], ["ZSnSb4Cu4"], ["ZChSnSb4-4"], ["ZZnAl11Cu"], ["ZZnAl1"]]},
+      {"row": 2, "cells": [["ZCuSn5Pb5Zn5"], ["ZQSn5-5-5"], ["CuPb5Sn5Zn5"], ["ZSnSb8Cu4"], ["ZChSnSb8-4"], [], []]},
+      {"row": 3, "cells": [["ZcuAl9Mn2"], ["ZQAl9-2"], [], ["ZSnSb11Cu6"], ["ZChSnSb11-"], [], []]},
+      {"row": 4, "cells": [["ZCuAl10Fe3"], ["ZQAl9-4"], ["CuAl10Fe3"], ["ZSnSb12Pb10C"], ["ZChSnSb12-"], [], []]},
+      {"row": 5, "cells": [["ZCuAl10Fe3Mn"], ["ZQAl10-3-"], [], ["ZPbSb16Sn16C"], ["ZChPbSb16-"], [], []]},
+      {"row": 6, "cells": [["ZCuPb30"], ["ZQPb30"], [], ["ZPbSb15Sn5Cu"], ["ZChPbSb15-"], [], []]},
+      {"row": 7, "cells": [["ZCuPb10Sn10"], ["ZQPb10-1"], ["CuPb10Sn10"], ["ZPbsb15Sn10"], ["ZChPb15-10"], [], []]},
+      {"row": 8, "cells": [["ZCuZn38Mn2Pb"], ["ZHMn58-2"], [], [], [], [], []]},
+      {"row": 9, "cells": [["ZCuZn40Mn2"], ["ZHMn58-2"], [], [], [], [], []]},
+      {"row": 10, "cells": [["ZCuZn25Al6Fe"], ["ZHAl66-6-"], ["CuZn25Al6Fe3"], [], [], [], []]},
+      {"row": 11, "cells": [["ZCuZn16Si4"], ["ZHSi80-3"], [], [], [], [], []]}]}}]}]
 }

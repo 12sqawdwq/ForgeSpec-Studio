@@ -27,9 +27,9 @@
   {"page": 624, "tables": [
    {"header_rows": 1, "rows": [
      [["片号", "k"], ["L", "k", "/cm"], ["a =L -L", "k+1 1 k+1", "/cm"], ["I", "k", "/cm4"], ["1", "Y =", "k I", "k", "/cm-4"], ["Y -Y", "k k+1", "/cm-4"], ["a3", "k+1", "/cm3"], ["a3 (Y -Y )", "k+1 k k+1", "/cm-1"]]],
-    "normalized": {"columns": ["片号 k", "L k /cm", "a =L -L k+1 1 k+1 /cm", "I k /cm4", "1 Y = k I k /cm-4", "Y -Y k k+1 /cm-4", "a3 k+1 /cm3", "a3 (Y -Y ) k+1 k k+1 /cm-1"],
+    "normalized": {"columns": ["", "", "", "", "", "", "", ""],
      "rows": [
       ],
      "unaligned": [
-      ]}}]}]
+      {"row": 0, "cells": [["片号", "k"], ["L", "k", "/cm"], ["a =L -L", "k+1 1 k+1", "/cm"], ["I", "k", "/cm4"], ["1", "Y =", "k I", "k", "/cm-4"], ["Y -Y", "k k+1", "/cm-4"], ["a3", "k+1", "/cm3"], ["a3 (Y -Y )", "k+1 k k+1", "/cm-1"]]}]}}]}]
 }

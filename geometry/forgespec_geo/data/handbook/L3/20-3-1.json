@@ -4,8 +4,8 @@
   "en": "Handbook table 20-3-1 \"1.1.4 梁截面的有关数据\" as printed (第20篇  机架设计 / 第3章  梁的设计与计算). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1177 页表 20-3-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1177, table 20-3-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 1178 页表 20-3-1，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 1178, table 20-3-1, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "20-3-1",
  "layer": "L3",
@@ -15,14 +15,23 @@
  "source": {
   "volume": 4,
   "pages": [
-   1177
+   1178
   ],
   "part": "第20篇  机架设计",
   "chapter": "第3章  梁的设计与计算",
   "section": "1.1 纵梁的结构设计"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 1177, "text": []}]
+  {"page": 1178, "tables": [
+   {"header_rows": 2, "rows": [
+     [["A(G)=常数"], [], [], [], ["W=常数"], [], [], []],
+     [["图号"], ["G"], ["W"], ["I"], ["图号"], ["G"], ["W"], ["I"]],
+     [["1", "2", "3", "4", "5"], ["1", "1", "1", "1", "1"], ["1", "2.2", "6", "9", "12"], ["1", "6", "25", "40", "70"], ["6", "7", "8", "9"], ["0.6", "0.33", "0.2", "0.12"], ["1", "1", "1", "1"], ["1.7", "3", "3", "3.5"]]],
+    "normalized": {"columns": ["A(G)=常数 / 图号", "A(G)=常数 / G", "A(G)=常数 / W", "A(G)=常数 / I", "W=常数 / 图号", "W=常数 / G", "W=常数 / W", "W=常数 / I"],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 2, "cells": [["1", "2", "3", "4", "5"], ["1", "1", "1", "1", "1"], ["1", "2.2", "6", "9", "12"], ["1", "6", "25", "40", "70"], ["6", "7", "8", "9"], ["0.6", "0.33", "0.2", "0.12"], ["1", "1", "1", "1"], ["1.7", "3", "3", "3.5"]]}]}}]}]
 }

@@ -4,8 +4,8 @@
   "en": "Handbook table 19-3-10 \"等效参数转换计算\" as printed (第19篇  机械振动的控制及利用 / 第3章  线性振动). Tier 1 raw data: cells kept as printed, stacked values as lists, columns not yet named or checked; the system does not read it directly."
  },
  "source_note": {
-  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 920 页表 19-3-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
-  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 920, table 19-3-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
+  "zh": "数据摘自机械设计手册（第六版）第 4 卷第 921–922 页表 19-3-10，手册未注明标准号。由 geometry/tools/handbook/raw.py 自动提取，未经模型处理。",
+  "en": "Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 4, p. 921–922, table 19-3-10, no standard cited. Extracted by geometry/tools/handbook/raw.py without any model."
  },
  "table": "19-3-10",
  "layer": "L4",
@@ -15,14 +15,42 @@
  "source": {
   "volume": 4,
   "pages": [
-   920
+   921,
+   922
   ],
   "part": "第19篇  机械振动的控制及利用",
   "chapter": "第3章  线性振动",
   "section": "7.2 等效参数的转换计算"
  },
- "status": "text_only",
+ "status": "ruled",
  "note": null,
  "segments": [
-  {"page": 920, "text": []}]
+  {"page": 921, "tables": [
+   {"header_rows": 6, "rows": [
+     [["分类"], ["能量守恒原则"], ["等效参数"], ["实 例 计 算 说 明"]],
+     [["等", "效", "刚", "度"], ["1", "V= K x2", "2 e e", "1", "=􀰐 Kx2+􀰐mgh", "2 i i i i", "(V= 1 K φ2=􀰐 1 K φ2)", "2 φe e 2 φi i"], ["2V", "K =", "e x2", "e"], ["x =aθ x =lθ x =aθ", "1 2 e", "1", "h=l(1-cosθ)≈ lθ2", "2", "1 1", "V= Ka2θ2+mg× lθ2", "2 2", "mgl", "K =K+", "e a2"]],
+     [["等", "效", "质", "量"], ["1", "T= m ·x2", "2 e e", "1", "=􀰐 m·x2", "2 i i", "(T= 1 I ·φ2=􀰐 1 I ·φ2)", "2 e e 2 i i"], ["2T", "m =", "e ·x2", "e"], ["·x =aθ̇ ·x =lθ̇ ·x =aθ̇", "1 2 e", "T= 1 ml2 · θ2", "2", "l2", "m =m", "e a2"]],
+     [["弹", "簧", "刚", "度", "的", "等", "效", "质", "量"], ["1", "T+V= m ·x2", "2 e e", "1", "T=􀰐 m·x2", "2 i i", "1", "V=􀰐 Kx2", "2 i i", "( T+V= 21 I ·φ2 T=􀰐 1 I ·φ2", "e e 2 i i", "V=􀰐 1 K φ2 )", "2 φi i"], ["2(T+V)", "m =", "e ·x2", "e"], ["x =B sin(ωt-φ)", "1 1", "·x =B ωcos(ωt-φ)", "1 1", "·x =B ωcos(ωt-φ)", "e 1", "1", "T = m B2ω2cos2(ωt-φ)", "1 2 1 1", "1", "V = K B2[1-cos2(ωt-φ)]", "1 2 1 1", "2(T +V ) K", "所以 m = 1 1 =m - 1", "e1 ·x2 1 ω2", "e", "K", "同理: m =m - 3", "e2 2 ω2", "1 1", "其中 K B2, K B2只表示静态特性", "2 1 1 2 3 2"]],
+     [["等", "效", "阻", "尼"], ["W=C ·x x =C·x x", "e e e i i i", "(W=C ·φ φ =􀰐C ·φ φ)", "φe e e φi i i"], ["W", "C =", "e ·x x", "e e"], ["·x =l̇θ x =lθ", "2 2", "·x =ȧθ x =aθ", "e e", "W=C·x x =Cl2̇ θθ", "2 2", "l2", "C =C", "e a2"]],
+     [["等", "效", "激", "励"], ["W=F(t)x", "e e", "=􀰐F(t)x", "i i", "[W =M(t)φ", "e e", "=􀰐M(t)φ]", "i i"], ["W", "F(t)=", "e x", "e"], ["x =aθ x =lθ", "1 2", "x =aθ", "e", "W=F(t)lθ", "l", "F(t)=F(t)", "e a"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["分类"], ["能量守恒原则"], ["等效参数"], ["实 例 计 算 说 明"]]},
+      {"row": 1, "cells": [["等", "效", "刚", "度"], ["1", "V= K x2", "2 e e", "1", "=􀰐 Kx2+􀰐mgh", "2 i i i i", "(V= 1 K φ2=􀰐 1 K φ2)", "2 φe e 2 φi i"], ["2V", "K =", "e x2", "e"], ["x =aθ x =lθ x =aθ", "1 2 e", "1", "h=l(1-cosθ)≈ lθ2", "2", "1 1", "V= Ka2θ2+mg× lθ2", "2 2", "mgl", "K =K+", "e a2"]]},
+      {"row": 2, "cells": [["等", "效", "质", "量"], ["1", "T= m ·x2", "2 e e", "1", "=􀰐 m·x2", "2 i i", "(T= 1 I ·φ2=􀰐 1 I ·φ2)", "2 e e 2 i i"], ["2T", "m =", "e ·x2", "e"], ["·x =aθ̇ ·x =lθ̇ ·x =aθ̇", "1 2 e", "T= 1 ml2 · θ2", "2", "l2", "m =m", "e a2"]]},
+      {"row": 3, "cells": [["弹", "簧", "刚", "度", "的", "等", "效", "质", "量"], ["1", "T+V= m ·x2", "2 e e", "1", "T=􀰐 m·x2", "2 i i", "1", "V=􀰐 Kx2", "2 i i", "( T+V= 21 I ·φ2 T=􀰐 1 I ·φ2", "e e 2 i i", "V=􀰐 1 K φ2 )", "2 φi i"], ["2(T+V)", "m =", "e ·x2", "e"], ["x =B sin(ωt-φ)", "1 1", "·x =B ωcos(ωt-φ)", "1 1", "·x =B ωcos(ωt-φ)", "e 1", "1", "T = m B2ω2cos2(ωt-φ)", "1 2 1 1", "1", "V = K B2[1-cos2(ωt-φ)]", "1 2 1 1", "2(T +V ) K", "所以 m = 1 1 =m - 1", "e1 ·x2 1 ω2", "e", "K", "同理: m =m - 3", "e2 2 ω2", "1 1", "其中 K B2, K B2只表示静态特性", "2 1 1 2 3 2"]]},
+      {"row": 4, "cells": [["等", "效", "阻", "尼"], ["W=C ·x x =C·x x", "e e e i i i", "(W=C ·φ φ =􀰐C ·φ φ)", "φe e e φi i i"], ["W", "C =", "e ·x x", "e e"], ["·x =l̇θ x =lθ", "2 2", "·x =ȧθ x =aθ", "e e", "W=C·x x =Cl2̇ θθ", "2 2", "l2", "C =C", "e a2"]]},
+      {"row": 5, "cells": [["等", "效", "激", "励"], ["W=F(t)x", "e e", "=􀰐F(t)x", "i i", "[W =M(t)φ", "e e", "=􀰐M(t)φ]", "i i"], ["W", "F(t)=", "e x", "e"], ["x =aθ x =lθ", "1 2", "x =aθ", "e", "W=F(t)lθ", "l", "F(t)=F(t)", "e a"]]}]}}]},
+  {"page": 922, "tables": [
+   {"header_rows": 2, "rows": [
+     [["分类"], ["能量守恒原则"], ["等效参数"], ["实 例 计 算 说 明"]],
+     [["6.", "方", "向", "转", "换"], ["1", "V= K s2", "2 e", "1 1", "= K x2+ K y2", "2 x 2 y"], ["2V", "K =", "e s2"], ["x=scosδ y=ssinδ", "1", "V= (K s2cos2δ+K s2sin2δ)", "2 x y", "K =K cos2δ+K sin2δ", "e x y", "其他参数可类似进行振动方向的转换计算"]]],
+    "normalized": {"columns": ["", "", "", ""],
+     "rows": [
+      ],
+     "unaligned": [
+      {"row": 0, "cells": [["分类"], ["能量守恒原则"], ["等效参数"], ["实 例 计 算 说 明"]]},
+      {"row": 1, "cells": [["6.", "方", "向", "转", "换"], ["1", "V= K s2", "2 e", "1 1", "= K x2+ K y2", "2 x 2 y"], ["2V", "K =", "e s2"], ["x=scosδ y=ssinδ", "1", "V= (K s2cos2δ+K s2sin2δ)", "2 x y", "K =K cos2δ+K sin2δ", "e x y", "其他参数可类似进行振动方向的转换计算"]]}]}}]}]
 }

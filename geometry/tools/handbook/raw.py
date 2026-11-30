@@ -53,7 +53,7 @@ def markers(ls) -> list[tuple[float, float, str]]:
     """Captions (table number) and 续表 marks on a page, top to bottom."""
     out = []
     for y, x, t in ls:
-        m = CAP.match(t)
+        m = CAP.fullmatch(t)
         if m:
             out.append((y, x, m[1]))
         elif t.startswith("续表"):
