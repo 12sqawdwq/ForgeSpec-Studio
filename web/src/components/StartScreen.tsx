@@ -77,17 +77,10 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
       </TopBar>
 
       <section className="hero">
-        <p className="hero-pill">
-          <span className="hero-pill-dot" aria-hidden />
-          {t.tagline}
-          <ArrowRight size={13} aria-hidden />
-        </p>
-        <h1>
-          {t.heroLead}
-          <em>{t.heroAccent}</em>
-          {t.heroTail}
-        </h1>
-        <p className="hero-sub">{t.heroSub}</p>
+        <div className="hero-head">
+          <h1>{t.heroTitle}</h1>
+          <p className="hero-sub">{t.heroSub}</p>
+        </div>
 
         <form
           className={`composer ${create.isPending ? "is-busy" : ""}`}

@@ -91,9 +91,8 @@
   --ascii-ink: rgba(120, 48, 20, 0.9);
   --hero-ink: #1d1a16;
   --hero-sub: #4a4239;
-  --hero-accent: linear-gradient(95deg, #c2683f, #87381f);
+  --hero-scrim: #efece6;
   --hero-accent-solid: #a8492a;
-  --hero-accent-style: italic;
   --section-bg: var(--bg);
   --grid-a: rgba(60, 44, 28, 0.05);
   --grid-b: rgba(60, 44, 28, 0.03);
@@ -167,9 +166,8 @@
   --ascii-ink: rgba(52, 46, 38, 0.85);
   --hero-ink: #1b1916;
   --hero-sub: #423d36;
-  --hero-accent: linear-gradient(95deg, #9a6a3a, #5a3c1f);
+  --hero-scrim: #d6d0c6;
   --hero-accent-solid: #7a4f26;
-  --hero-accent-style: normal;
   --grid-a: rgba(40, 34, 26, 0.05);
   --grid-b: rgba(40, 34, 26, 0.03);
   --viewer-bg: radial-gradient(110% 85% at 50% 10%, #fcfaf6 0%, #ebe6dd 75%);
@@ -246,10 +244,9 @@
   --bd-lit: rgba(255, 255, 255, 0.55);
   --ascii-ink: rgba(236, 236, 236, 0.8);
   --hero-ink: #f5f5f5;
-  --hero-sub: rgba(237, 237, 237, 0.7);
-  --hero-accent: linear-gradient(95deg, #ffffff 20%, #7d7d7d);
+  --hero-sub: #c8c8c8;
+  --hero-scrim: #0e0e0e;
   --hero-accent-solid: #b8b8b8;
-  --hero-accent-style: normal;
   --grid-a: rgba(255, 255, 255, 0.05);
   --grid-b: rgba(255, 255, 255, 0.03);
   --viewer-bg: radial-gradient(110% 85% at 50% 8%, #1d1d1d 0%, #0b0b0b 72%);
@@ -317,10 +314,9 @@
   --bd-lit: rgba(225, 232, 255, 0.75);
   --ascii-ink: rgba(240, 244, 255, 0.85);
   --hero-ink: #ffffff;
-  --hero-sub: rgba(240, 242, 255, 0.86);
-  --hero-accent: linear-gradient(95deg, #e2e6ff, #8fe3ff);
+  --hero-sub: #eef0ff;
+  --hero-scrim: #2f3fc4;
   --hero-accent-solid: #c9d0ff;
-  --hero-accent-style: normal;
   --hero-shadow: 0 1px 18px rgba(10, 16, 90, 0.4);
   --grid-a: rgba(14, 20, 90, 0.05);
   --grid-b: rgba(14, 20, 90, 0.03);
@@ -390,10 +386,9 @@
   --bd-lit: rgba(255, 236, 200, 0.75);
   --ascii-ink: rgba(78, 22, 10, 0.85);
   --hero-ink: #ffffff;
-  --hero-sub: rgba(255, 244, 239, 0.9);
-  --hero-accent: linear-gradient(95deg, #fff3d1, #ffc96b);
+  --hero-sub: #fff4ef;
+  --hero-scrim: #a83c25;
   --hero-accent-solid: #ffe2a8;
-  --hero-accent-style: normal;
   --section-bg: #b5432a;
   --hero-shadow: 0 1px 18px rgba(90, 20, 8, 0.35);
   --grid-a: rgba(90, 30, 15, 0.05);
@@ -466,10 +461,9 @@
   --logo-b: #d96570;
   --logo-ink: #ffffff;
   --hero-ink: #fbf7ff;
-  --hero-sub: rgba(246, 238, 255, 0.82);
-  --hero-accent: linear-gradient(95deg, #8ab4ff, #c4b5fd 55%, #f0a0b0);
+  --hero-sub: #e4dcf5;
+  --hero-scrim: #08090c;
   --hero-accent-solid: #a78bfa;
-  --hero-accent-style: normal;
   --section-bg: var(--bg);
   --hero-shadow: 0 1px 18px rgba(30, 6, 80, 0.45);
 
@@ -2747,31 +2741,25 @@ a.dl {
   text-align: center;
   animation: rise 0.6s var(--ease) both;
 }
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  height: 30px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--hero-ink) 22%, transparent);
-  background: color-mix(in srgb, var(--hero-ink) 6%, transparent);
-  color: var(--hero-ink);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  backdrop-filter: blur(6px);
+/* A soft pool of the theme's ground sits behind the title so it reads over the ASCII art. */
+.hero-head {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  padding: 8px 32px;
 }
-.hero-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--hero-accent-solid);
-  box-shadow: 0 0 8px var(--hero-accent-solid);
+.hero-head::before {
+  content: "";
+  position: absolute;
+  inset: -90px -200px;
+  z-index: -1;
+  background: radial-gradient(farthest-side, var(--hero-scrim) 0%, var(--hero-scrim) 72%, color-mix(in srgb, var(--hero-scrim) 60%, transparent) 88%, transparent 100%);
+  filter: blur(10px);
+  pointer-events: none;
 }
 .hero h1 {
-  margin-top: 26px;
+  margin-top: 0;
   max-width: 1040px;
   font-family: var(--font-display);
   font-synthesis-weight: none;
@@ -2783,19 +2771,14 @@ a.dl {
   text-shadow: var(--hero-shadow);
   text-wrap: balance;
 }
-.hero h1 em {
-  font-style: var(--hero-accent-style, normal);
-  background: var(--hero-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.04em;
-}
 .hero-sub {
-  margin-top: 22px;
+  margin-top: 14px;
   max-width: 58ch;
   color: var(--hero-sub);
-  font-size: 17px;
+  font-family: var(--label-font, inherit);
+  text-transform: var(--label-case, none);
+  letter-spacing: var(--label-tracking, normal);
+  font-size: 15px;
   line-height: 1.65;
   text-shadow: var(--hero-shadow);
   text-wrap: pretty;
