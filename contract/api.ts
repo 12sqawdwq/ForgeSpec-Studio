@@ -151,6 +151,15 @@ export interface SessionState {
   build: BuildResult | null;
   transcript: TranscriptEntry[];
   error?: string;
+  usage?: TokenUsage; // summed over every model call in the session
+}
+
+export interface TokenUsage {
+  requests: number; // model calls
+  input: number; // input tokens that missed the cache
+  cacheRead: number; // input tokens served from the provider's cache
+  output: number; // output tokens, reasoning included
+  costUsd: number; // at the model catalog's list price; peak/off-peak discounts are not applied
 }
 
 // REST

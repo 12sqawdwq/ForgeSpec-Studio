@@ -376,6 +376,15 @@ export class DesignSession {
       const text = e.message.content.filter((c) => c.type === "text").map((c: any) => c.text).join("").trim();
       if (text) this.log({ role: "assistant", text });
       if (e.message.stopReason === "error") this.state.error = e.message.errorMessage;
+      const u = e.message.usage;
+      if (u) {
+        const t = (this.state.usage ??= { requests: 0, input: 0, cacheRead: 0, output: 0, costUsd: 0 });
+        t.requests += 1;
+        t.input += u.input;
+        t.cacheRead += u.cacheRead;
+        t.output += u.output;
+        t.costUsd += u.cost?.total ?? 0;
+      }
     }
   }
 

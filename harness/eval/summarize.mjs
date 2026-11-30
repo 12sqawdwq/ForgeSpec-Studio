@@ -73,6 +73,13 @@ for (const [id, rs] of [...byScenario].sort()) {
   lines.push(`| ${id} | ${rs[0].style ?? ""} | ${pass}/${rs.length} | ${outcomes} | ${median(tc)}, ${Math.max(...tc.filter(Number.isFinite))} | ${median(rs.map((r) => r.clarifyRounds))} | ${(median(rs.map((r) => r.ms)) / 60000).toFixed(1)} |`);
 }
 const total = rows.filter((r) => r.pass).length;
+const used = rows.filter((r) => r.usage);
+if (used.length) {
+  const sum = (k) => used.reduce((n, r) => n + r.usage[k], 0);
+  const inTok = sum("input") + sum("cacheRead");
+  lines.push("", `Token usage over ${used.length} sessions: ${(inTok / 1e6).toFixed(2)}M input (${((100 * sum("cacheRead")) / Math.max(1, inTok)).toFixed(0)}% cache hits), ${(sum("output") / 1e6).toFixed(2)}M output, ` +
+    `$${sum("costUsd").toFixed(3)} at list (peak) price, median $${median(used.map((r) => r.usage.costUsd)).toFixed(3)} per session.`);
+}
 lines.push("", `**Total: ${total}/${rows.length} sessions pass (${((100 * total) / rows.length).toFixed(0)}%); scenarios with at least one pass: ${[...byScenario.values()].filter((rs) => rs.some((r) => r.pass)).length}/${byScenario.size}.**`);
 
 const modeCount = new Map();

@@ -73,6 +73,7 @@ async function runSession(sc, run) {
     clarifyRounds: rounds,
     asked,
     toolCalls: modelCalls.length,
+    usage: s.usage ?? null,
     toolCounts: Object.fromEntries([...new Set(modelCalls.map((t) => t.tool))].map((n) => [n, modelCalls.filter((t) => t.tool === n).length])),
     rejected: modelCalls.filter((t) => /: rejected — /.test(t.text)).map((t) => t.text.slice(0, 400)),
     budgetExhausted: tools.some((t) => /tool budget of/.test(t.text)),
