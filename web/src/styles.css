@@ -4,79 +4,405 @@
   inherits: false;
 }
 
+/* Looks: each pairs one typeface with one ground colour, a monospace label style, and a
+   tonal ramp of that colour (--ramp-*). The 3D viewer colours live in THEMES in prefs.tsx. */
 :root {
   --font: "Inter Variable", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* Crystal (light): cool grey-blue rail, bright canvas. */
-  --bg: #eef1f6;
-  --rail: #e7ebf2;
-  --canvas: #f5f7fa;
-  --surface: #ffffff;
-  --surface-2: #f6f8fb;
-  --surface-3: #edf0f5;
-  --well: #eef1f6;
-  --line: rgba(15, 23, 42, 0.08);
-  --line-strong: rgba(15, 23, 42, 0.15);
-  --ink: #111827;
-  --ink-2: #374151;
-  --muted: #6b7280;
-  --accent: #6b4fd8;
-  --accent-strong: #5536c4;
-  --accent-glow: #9b72cb;
-  --accent-soft: rgba(107, 79, 216, 0.09);
-  --accent-ring: rgba(107, 79, 216, 0.32);
-  --accent-gradient: linear-gradient(110deg, #4285f4 0%, #7c5cff 38%, #9b72cb 62%, #d96570 100%);
-  --on-accent: #ffffff;
-  --warn: #b45309;
-  --warn-soft: rgba(245, 158, 11, 0.13);
-  --danger: #c2341f;
-  --danger-soft: rgba(239, 68, 68, 0.1);
-  --ok: #0f9f6e;
-  --ok-soft: rgba(16, 185, 129, 0.12);
-  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --sheen: linear-gradient(176deg, rgba(255, 255, 255, 0.9), rgba(241, 246, 255, 0.4) 40%, transparent 70%);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow: var(--specular), 0 0 0 1px rgba(15, 23, 42, 0.04), 0 14px 32px -14px rgba(15, 23, 42, 0.18);
-  --shadow-lg: 0 24px 56px -16px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.06);
-  --keycap: linear-gradient(180deg, #ffffff, #f2f4f8);
-  --keycap-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.08);
-  --ambient-a: rgba(124, 92, 255, 0.12);
-  --ambient-b: rgba(66, 133, 244, 0.1);
-  --bd-top: #34108a;
-  --bd-mid: #6a36cc;
-  --bd-horizon: #d8c3f3;
-  --bd-glow: #fff2e8;
-  --bd-ground: #2a0b6c;
-  --bd-dot: rgba(72, 22, 168, 0.5);
-  --bd-far: rgba(74, 34, 170, 0.72);
-  --bd-near: #2b0c72;
-  --grid-a: rgba(15, 23, 42, 0.05);
-  --grid-b: rgba(15, 23, 42, 0.03);
-  --viewer-bg: radial-gradient(110% 85% at 50% 10%, #ffffff 0%, #eef2f7 75%);
-  --prism: conic-gradient(from var(--prism-angle), #9b72cb, #4285f4 18%, #7c5cff 34%, #9b72cb 52%, #d96570 70%, #f2a65a 84%, #9b72cb);
-  --prism-line: linear-gradient(90deg, #4285f4, #7c5cff 28%, #9b72cb 55%, #d96570 80%, #f2a65a);
-
-  --src-user: #1d4ed8;
-  --src-user-bg: rgba(59, 130, 246, 0.11);
-  --src-standard: #6d28d9;
-  --src-standard-bg: rgba(139, 92, 246, 0.11);
-  --src-derived: #be185d;
-  --src-derived-bg: rgba(217, 101, 112, 0.13);
-  --src-default: #4b5563;
-  --src-default-bg: rgba(100, 116, 139, 0.11);
-  --src-missing: #b45309;
-  --src-missing-bg: rgba(245, 158, 11, 0.13);
-
+  --font-display: var(--font);
+  --mono: "Geist Mono Variable", "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans CJK SC", monospace;
   --radius: 12px;
   --radius-sm: 7px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Labels in the five looks are small monospace caps, as on a type specimen. */
+:root:not([data-theme="night"]) {
+  --label-font: var(--mono);
+  --label-case: uppercase;
+  --label-tracking: 0.09em;
+  --label-size: 10.5px;
+  --label-weight: 500;
+  --prism: conic-gradient(from var(--prism-angle), var(--ramp-3), var(--ramp-5) 25%, var(--ramp-7) 50%, var(--ramp-5) 75%, var(--ramp-3));
+  --prism-line: linear-gradient(90deg, var(--ramp-2) 0 20%, var(--ramp-3) 0 40%, var(--ramp-4) 0 60%, var(--ramp-5) 0 80%, var(--ramp-6) 0);
+  --accent-gradient: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --sheen: linear-gradient(176deg, rgba(255, 255, 255, 0.55), transparent 55%);
+  --logo-a: var(--ramp-4);
+  --logo-m: var(--ramp-6);
+  --logo-b: var(--ramp-8);
+  --logo-ink: #ffffff;
+  --hero-shadow: none;
+  --ambient-a: transparent;
+  --ambient-b: transparent;
+  --on-accent: #ffffff;
+}
+
+/* Paper: Instrument Serif on warm off-white, terracotta ink like an engraving. It is also the
+   base that the other looks override. */
+:root:not([data-theme="night"]) {
+  --font-display: "Instrument Serif", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-scale: 1.22;
+  --bg: #efece6;
+  --rail: #ebe7df;
+  --canvas: #f4f2ed;
+  --surface: #fbfaf7;
+  --surface-2: #f5f2ec;
+  --surface-3: #ebe6dc;
+  --well: #ece8e0;
+  --line: rgba(48, 38, 26, 0.09);
+  --line-strong: rgba(48, 38, 26, 0.17);
+  --ink: #1d1a16;
+  --ink-2: #3d3730;
+  --muted: #6d655a;
+  --accent: #a8492a;
+  --accent-strong: #8a3a20;
+  --accent-glow: #c9774f;
+  --accent-soft: rgba(168, 73, 42, 0.1);
+  --accent-ring: rgba(168, 73, 42, 0.32);
+  --ramp-1: #f6ede4;
+  --ramp-2: #ecd3bf;
+  --ramp-3: #deae8e;
+  --ramp-4: #cc855f;
+  --ramp-5: #b8613b;
+  --ramp-6: #a8492a;
+  --ramp-7: #87381f;
+  --ramp-8: #642917;
+  --ramp-9: #3f1a0f;
+  --warn: #965a00;
+  --warn-soft: rgba(196, 128, 18, 0.14);
+  --danger: #b42318;
+  --danger-soft: rgba(204, 51, 34, 0.1);
+  --ok: #246b41;
+  --ok-soft: rgba(44, 122, 75, 0.11);
+  --shadow-sm: 0 1px 2px rgba(60, 44, 28, 0.07);
+  --shadow: var(--specular), 0 0 0 1px rgba(60, 44, 28, 0.06), 0 14px 32px -16px rgba(60, 44, 28, 0.22);
+  --shadow-lg: 0 24px 56px -18px rgba(60, 44, 28, 0.3), 0 2px 6px rgba(60, 44, 28, 0.06);
+  --keycap: linear-gradient(180deg, #fffdf9, #f2eee6);
+  --keycap-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(60, 44, 28, 0.12), 0 0 0 1px rgba(60, 44, 28, 0.1);
+  --bd-top: #f2eee6;
+  --bd-mid: #ede5d7;
+  --bd-horizon: #f1d9c3;
+  --bd-glow: #fff6ea;
+  --bd-ground: #9c4727;
+  --bd-dot: rgba(150, 66, 36, 0.12);
+  --bd-far: rgba(184, 97, 59, 0.3);
+  --bd-near: #9c4727;
+  --hero-ink: #1d1a16;
+  --hero-sub: #4a4239;
+  --grid-a: rgba(60, 44, 28, 0.05);
+  --grid-b: rgba(60, 44, 28, 0.03);
+  --viewer-bg: radial-gradient(110% 85% at 50% 10%, #fffdf8 0%, #efebe3 75%);
+  --src-user: #1f4f99;
+  --src-user-bg: rgba(31, 79, 153, 0.1);
+  --src-standard: #5e3f8f;
+  --src-standard-bg: rgba(94, 63, 143, 0.1);
+  --src-derived: #9b2f57;
+  --src-derived-bg: rgba(155, 47, 87, 0.1);
+  --src-default: #5a544b;
+  --src-default-bg: rgba(90, 84, 75, 0.1);
+  --src-missing: #965a00;
+  --src-missing-bg: rgba(196, 128, 18, 0.14);
+  color-scheme: light;
+}
+
+/* Greige: a grotesk on warm beige, charcoal keys, umber silhouettes. */
+:root[data-theme="greige"] {
+  --font: "Instrument Sans Variable", "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-display: var(--font);
+  --display-weight: 560;
+  --display-tracking: -0.025em;
+  --bg: #d6d0c6;
+  --rail: #e4dfd6;
+  --canvas: #ddd8cf;
+  --surface: #f7f4ef;
+  --surface-2: #f0ece5;
+  --surface-3: #e5e0d7;
+  --well: #e7e2d9;
+  --line: rgba(40, 34, 26, 0.1);
+  --line-strong: rgba(40, 34, 26, 0.19);
+  --ink: #1b1916;
+  --ink-2: #3a3630;
+  --muted: #665f54;
+  --accent: #2f2b26;
+  --accent-strong: #141210;
+  --accent-glow: #6d675d;
+  --accent-soft: rgba(47, 43, 38, 0.08);
+  --accent-ring: rgba(47, 43, 38, 0.3);
+  --on-accent: #f7f4ef;
+  --ramp-1: #f1eee9;
+  --ramp-2: #e1dcd3;
+  --ramp-3: #cbc4b8;
+  --ramp-4: #b0a89b;
+  --ramp-5: #938b7e;
+  --ramp-6: #777064;
+  --ramp-7: #5a544b;
+  --ramp-8: #403b35;
+  --ramp-9: #26231f;
+  --logo-a: var(--ramp-6);
+  --logo-m: var(--ramp-8);
+  --logo-b: var(--ramp-9);
+  --warn: #92560a;
+  --warn-soft: rgba(196, 128, 18, 0.15);
+  --danger: #b42318;
+  --danger-soft: rgba(204, 51, 34, 0.11);
+  --ok: #22683f;
+  --ok-soft: rgba(42, 117, 72, 0.12);
+  --shadow-sm: 0 1px 2px rgba(40, 34, 26, 0.08);
+  --shadow: var(--specular), 0 0 0 1px rgba(40, 34, 26, 0.07), 0 14px 32px -16px rgba(40, 34, 26, 0.25);
+  --shadow-lg: 0 24px 56px -18px rgba(40, 34, 26, 0.32), 0 2px 6px rgba(40, 34, 26, 0.07);
+  --keycap: linear-gradient(180deg, #fbf9f6, #efebe4);
+  --keycap-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(40, 34, 26, 0.13), 0 0 0 1px rgba(40, 34, 26, 0.1);
+  --bd-top: #cbc4b8;
+  --bd-mid: #d6d0c6;
+  --bd-horizon: #ebe4d8;
+  --bd-glow: #faf5ec;
+  --bd-ground: #403b35;
+  --bd-dot: rgba(64, 59, 53, 0.11);
+  --bd-far: rgba(119, 112, 100, 0.42);
+  --bd-near: #403b35;
+  --hero-ink: #1b1916;
+  --hero-sub: #423d36;
+  --grid-a: rgba(40, 34, 26, 0.05);
+  --grid-b: rgba(40, 34, 26, 0.03);
+  --viewer-bg: radial-gradient(110% 85% at 50% 10%, #fcfaf6 0%, #ebe6dd 75%);
+  --src-user: #1f4f99;
+  --src-user-bg: rgba(31, 79, 153, 0.1);
+  --src-standard: #5e3f8f;
+  --src-standard-bg: rgba(94, 63, 143, 0.1);
+  --src-derived: #9b2f57;
+  --src-derived-bg: rgba(155, 47, 87, 0.1);
+  --src-default: #554f46;
+  --src-default-bg: rgba(85, 79, 70, 0.1);
+  --src-missing: #92560a;
+  --src-missing-bg: rgba(196, 128, 18, 0.15);
+  color-scheme: light;
+}
+
+/* Graphite: Geist on near-black, white keys, a single grey ramp. */
+:root[data-theme="graphite"] {
+  --font: "Geist Variable", "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-display: var(--font);
+  --display-weight: 600;
+  --display-tracking: -0.035em;
+  --bg: #0e0e0e;
+  --rail: #121212;
+  --canvas: #0f0f0f;
+  --surface: #171717;
+  --surface-2: #1c1c1c;
+  --surface-3: #262626;
+  --well: #101010;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --ink: #ededed;
+  --ink-2: #c2c2c2;
+  --muted: #919191;
+  --accent: #ededed;
+  --accent-strong: #ffffff;
+  --accent-glow: #a1a1a1;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --accent-ring: rgba(255, 255, 255, 0.32);
+  --accent-gradient: linear-gradient(180deg, #fafafa, #d9d9d9);
+  --on-accent: #0a0a0a;
+  --ramp-1: #f2f2f2;
+  --ramp-2: #d9d9d9;
+  --ramp-3: #b8b8b8;
+  --ramp-4: #959595;
+  --ramp-5: #747474;
+  --ramp-6: #565656;
+  --ramp-7: #3b3b3b;
+  --ramp-8: #232323;
+  --ramp-9: #0a0a0a;
+  --prism-line: linear-gradient(90deg, var(--ramp-6) 0 20%, var(--ramp-5) 0 40%, var(--ramp-4) 0 60%, var(--ramp-3) 0 80%, var(--ramp-1) 0);
+  --logo-a: #fafafa;
+  --logo-m: #e0e0e0;
+  --logo-b: #bdbdbd;
+  --logo-ink: #0a0a0a;
+  --warn: #f5a524;
+  --warn-soft: rgba(245, 165, 36, 0.13);
+  --danger: #ff6369;
+  --danger-soft: rgba(255, 99, 105, 0.13);
+  --ok: #45d29a;
+  --ok-soft: rgba(69, 210, 154, 0.12);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sheen: linear-gradient(172deg, rgba(255, 255, 255, 0.035), transparent 40%);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow: var(--specular), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 16px 40px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 24px 60px -14px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --keycap: linear-gradient(180deg, #262626, #1a1a1a);
+  --keycap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --bd-top: #040404;
+  --bd-mid: #0b0b0b;
+  --bd-horizon: #262626;
+  --bd-glow: rgba(255, 255, 255, 0.13);
+  --bd-ground: #000000;
+  --bd-dot: rgba(255, 255, 255, 0.08);
+  --bd-far: rgba(22, 22, 22, 0.92);
+  --bd-near: #000000;
+  --hero-ink: #f5f5f5;
+  --hero-sub: rgba(237, 237, 237, 0.7);
+  --grid-a: rgba(255, 255, 255, 0.05);
+  --grid-b: rgba(255, 255, 255, 0.03);
+  --viewer-bg: radial-gradient(110% 85% at 50% 8%, #1d1d1d 0%, #0b0b0b 72%);
+  --src-user: #8cbcff;
+  --src-user-bg: rgba(91, 156, 255, 0.14);
+  --src-standard: #c9b8ff;
+  --src-standard-bg: rgba(160, 135, 255, 0.14);
+  --src-derived: #ffa3c8;
+  --src-derived-bg: rgba(255, 120, 170, 0.13);
+  --src-default: #c7c7c7;
+  --src-default-bg: rgba(255, 255, 255, 0.08);
+  --src-missing: #f7b955;
+  --src-missing-bg: rgba(245, 165, 36, 0.13);
+  color-scheme: dark;
+}
+
+/* Cobalt: a geometric sans on saturated blue; white panels float on the blue ground. */
+:root[data-theme="cobalt"] {
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-display: var(--font);
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --bg: #3a4bd6;
+  --rail: #eef0fd;
+  --canvas: #f3f4fe;
+  --surface: #ffffff;
+  --surface-2: #f5f6fe;
+  --surface-3: #e8ebfc;
+  --well: #eef0fd;
+  --line: rgba(22, 30, 110, 0.1);
+  --line-strong: rgba(22, 30, 110, 0.19);
+  --ink: #111640;
+  --ink-2: #2c336e;
+  --muted: #575d92;
+  --accent: #3445d1;
+  --accent-strong: #2433b0;
+  --accent-glow: #7b88f0;
+  --accent-soft: rgba(52, 69, 209, 0.1);
+  --accent-ring: rgba(52, 69, 209, 0.34);
+  --ramp-1: #eef0fd;
+  --ramp-2: #cdd3f9;
+  --ramp-3: #a6b0f3;
+  --ramp-4: #7d8aec;
+  --ramp-5: #5767e2;
+  --ramp-6: #3a4bd6;
+  --ramp-7: #2b39ad;
+  --ramp-8: #1e2882;
+  --ramp-9: #121957;
+  --warn: #935700;
+  --warn-soft: rgba(214, 140, 20, 0.15);
+  --danger: #c0262d;
+  --danger-soft: rgba(212, 48, 56, 0.1);
+  --ok: #157a4a;
+  --ok-soft: rgba(21, 122, 74, 0.11);
+  --shadow-sm: 0 1px 2px rgba(14, 20, 90, 0.1);
+  --shadow: var(--specular), 0 0 0 1px rgba(14, 20, 90, 0.06), 0 14px 32px -14px rgba(14, 20, 90, 0.35);
+  --shadow-lg: 0 24px 56px -16px rgba(14, 20, 90, 0.45), 0 2px 6px rgba(14, 20, 90, 0.1);
+  --keycap: linear-gradient(180deg, #ffffff, #f0f2fd);
+  --keycap-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(14, 20, 90, 0.14), 0 0 0 1px rgba(14, 20, 90, 0.1);
+  --bd-top: #2b3bc6;
+  --bd-mid: #3a4bd6;
+  --bd-horizon: #a3aef5;
+  --bd-glow: #eef0ff;
+  --bd-ground: #141b6b;
+  --bd-dot: rgba(16, 24, 110, 0.2);
+  --bd-far: rgba(36, 48, 170, 0.72);
+  --bd-near: #141b6b;
+  --hero-ink: #ffffff;
+  --hero-sub: rgba(240, 242, 255, 0.86);
+  --hero-shadow: 0 1px 18px rgba(10, 16, 90, 0.4);
+  --grid-a: rgba(14, 20, 90, 0.05);
+  --grid-b: rgba(14, 20, 90, 0.03);
+  --viewer-bg: radial-gradient(110% 85% at 50% 10%, #ffffff 0%, #eceffd 75%);
+  --src-user: #0b6e86;
+  --src-user-bg: rgba(11, 110, 134, 0.1);
+  --src-standard: #5b3bbf;
+  --src-standard-bg: rgba(91, 59, 191, 0.1);
+  --src-derived: #a62a62;
+  --src-derived-bg: rgba(166, 42, 98, 0.1);
+  --src-default: #4b5070;
+  --src-default-bg: rgba(75, 80, 112, 0.1);
+  --src-missing: #935700;
+  --src-missing-bg: rgba(214, 140, 20, 0.15);
+  color-scheme: light;
+}
+
+/* Coral: a display sans on coral, warm white panels, rust silhouettes. */
+:root[data-theme="coral"] {
+  --font-display: "Cal Sans", "Inter Variable", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, sans-serif;
+  /* Cal Sans ships one heavy face; 600 picks a matching CJK fallback weight, and
+     font-synthesis on the display rules keeps Cal Sans itself from a faux bold. */
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --bg: #e0654a;
+  --rail: #fff4ef;
+  --canvas: #fff7f3;
+  --surface: #fffcfa;
+  --surface-2: #fff4ef;
+  --surface-3: #fbe7df;
+  --well: #fbefe9;
+  --line: rgba(90, 30, 15, 0.1);
+  --line-strong: rgba(90, 30, 15, 0.19);
+  --ink: #2a120b;
+  --ink-2: #4d2a1f;
+  --muted: #7a5245;
+  --accent: #b33f25;
+  --accent-strong: #93321c;
+  --accent-glow: #ef8f72;
+  --accent-soft: rgba(196, 71, 42, 0.1);
+  --accent-ring: rgba(196, 71, 42, 0.34);
+  --ramp-1: #fdf0eb;
+  --ramp-2: #f8d4c7;
+  --ramp-3: #f1b19c;
+  --ramp-4: #e98c71;
+  --ramp-5: #e0654a;
+  --ramp-6: #c24d33;
+  --ramp-7: #973a26;
+  --ramp-8: #6b2819;
+  --ramp-9: #3e160d;
+  --warn: #8f5600;
+  --warn-soft: rgba(214, 140, 20, 0.16);
+  --danger: #ad1449;
+  --danger-soft: rgba(173, 20, 73, 0.1);
+  --ok: #1f744a;
+  --ok-soft: rgba(31, 116, 74, 0.11);
+  --shadow-sm: 0 1px 2px rgba(90, 30, 15, 0.1);
+  --shadow: var(--specular), 0 0 0 1px rgba(90, 30, 15, 0.06), 0 14px 32px -14px rgba(90, 30, 15, 0.35);
+  --shadow-lg: 0 24px 56px -16px rgba(90, 30, 15, 0.42), 0 2px 6px rgba(90, 30, 15, 0.1);
+  --keycap: linear-gradient(180deg, #fffdfb, #fbefe9);
+  --keycap-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(90, 30, 15, 0.14), 0 0 0 1px rgba(90, 30, 15, 0.1);
+  --bd-top: #d4523a;
+  --bd-mid: #e0654a;
+  --bd-horizon: #f6b39b;
+  --bd-glow: #fff0e6;
+  --bd-ground: #6b2819;
+  --bd-dot: rgba(107, 40, 25, 0.18);
+  --bd-far: rgba(170, 60, 36, 0.62);
+  --bd-near: #6b2819;
+  --hero-ink: #ffffff;
+  --hero-sub: rgba(255, 244, 239, 0.9);
+  --hero-shadow: 0 1px 18px rgba(90, 20, 8, 0.35);
+  --grid-a: rgba(90, 30, 15, 0.05);
+  --grid-b: rgba(90, 30, 15, 0.03);
+  --viewer-bg: radial-gradient(110% 85% at 50% 10%, #fffdfb 0%, #fbede6 75%);
+  --src-user: #1d5294;
+  --src-user-bg: rgba(29, 82, 148, 0.1);
+  --src-standard: #5e3f8f;
+  --src-standard-bg: rgba(94, 63, 143, 0.1);
+  --src-derived: #9b2f57;
+  --src-derived-bg: rgba(155, 47, 87, 0.1);
+  --src-default: #5c4a44;
+  --src-default-bg: rgba(92, 74, 68, 0.1);
+  --src-missing: #8f5600;
+  --src-missing-bg: rgba(214, 140, 20, 0.16);
   color-scheme: light;
 }
 
 /* Obsidian (dark): layered near-black tones, specular top edges, cool ambient light. */
 :root[data-theme="night"] {
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --bg: #08090c;
   --rail: #0b0d12;
   --canvas: #0a0c10;
@@ -122,6 +448,15 @@
   --grid-a: rgba(148, 163, 184, 0.06);
   --grid-b: rgba(148, 163, 184, 0.035);
   --viewer-bg: radial-gradient(110% 85% at 50% 8%, #171c27 0%, #0a0c11 72%);
+  --prism: conic-gradient(from var(--prism-angle), #9b72cb, #4285f4 18%, #7c5cff 34%, #9b72cb 52%, #d96570 70%, #f2a65a 84%, #9b72cb);
+  --prism-line: linear-gradient(90deg, #4285f4, #7c5cff 28%, #9b72cb 55%, #d96570 80%, #f2a65a);
+  --logo-a: #4285f4;
+  --logo-m: #7c5cff;
+  --logo-b: #d96570;
+  --logo-ink: #ffffff;
+  --hero-ink: #fbf7ff;
+  --hero-sub: rgba(246, 238, 255, 0.82);
+  --hero-shadow: 0 1px 18px rgba(30, 6, 80, 0.45);
 
   --src-user: #93c5fd;
   --src-user-bg: rgba(59, 130, 246, 0.15);
@@ -370,11 +705,13 @@ a {
   padding: 0 4px;
 }
 .sb-title {
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size, 11px);
+  font-weight: var(--label-weight, 600);
+  text-transform: var(--label-case, none);
   color: var(--muted);
   padding: 4px 8px 6px;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--label-tracking, 0.02em);
 }
 .sb-list {
   list-style: none;
@@ -478,10 +815,81 @@ a {
   max-width: 100%;
 }
 .sb-foot .prefs {
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.theme-picker {
+  display: contents;
+}
+.theme-caption {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size, 11px);
+  font-weight: var(--label-weight, 600);
+  text-transform: var(--label-case, none);
+  letter-spacing: var(--label-tracking, 0.02em);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.theme-caption span + span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+}
+.theme-swatches {
+  display: flex;
+  gap: 4px;
+}
+.theme-swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: transform 0.15s var(--spring), box-shadow 0.15s;
+}
+.theme-swatch:hover {
+  transform: translateY(-1px);
+}
+.theme-swatch[aria-checked="true"] {
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 2px var(--rail), 0 0 0 3.5px var(--ink);
+}
+.theme-swatch[data-look="paper"] {
+  font-family: "Instrument Serif", serif;
+  font-size: 14px;
+}
+.theme-swatch[data-look="greige"] {
+  font-family: "Instrument Sans Variable", sans-serif;
+  font-weight: 600;
+}
+.theme-swatch[data-look="graphite"] {
+  font-family: "Geist Variable", sans-serif;
+  font-weight: 600;
+}
+.theme-swatch[data-look="cobalt"] {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 600;
+}
+.theme-swatch[data-look="coral"] {
+  font-family: "Cal Sans", sans-serif;
+}
+.theme-swatch[data-look="night"] {
+  font-family: "Inter Variable", sans-serif;
+  font-weight: 600;
 }
 
-/* Buttons: graphite keycaps; primary is a lit Gemini-gradient key. */
+/* Buttons: keycaps; primary is a lit key in the look's accent. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -617,7 +1025,7 @@ a {
   width: 11px;
   height: 11px;
   flex: none;
-  background: conic-gradient(#9b72cb, #4285f4, #7c5cff, #d96570, #f2a65a, #9b72cb);
+  background: var(--prism);
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
 .dot {
@@ -696,8 +1104,10 @@ a {
   min-width: 0;
 }
 .logo-text strong {
-  font-size: 14px;
-  font-weight: 700;
+  font-synthesis-weight: none;
+  font-family: var(--font-display);
+  font-size: calc(14px * var(--display-scale, 1));
+  font-weight: var(--display-weight, 700);
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
@@ -723,8 +1133,11 @@ a {
   box-shadow: var(--shadow);
 }
 .brief-label {
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size, 11px);
+  font-weight: var(--label-weight, 600);
+  text-transform: var(--label-case, none);
+  letter-spacing: var(--label-tracking, normal);
   color: var(--muted);
   flex: none;
   padding-right: 10px;
@@ -786,15 +1199,20 @@ a {
   align-items: center;
   gap: 8px;
   color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 550;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size, 13px);
+  font-weight: var(--label-weight, 550);
+  text-transform: var(--label-case, none);
+  letter-spacing: var(--label-tracking, normal);
 }
 .hero h1 {
+  font-synthesis-weight: none;
   margin-top: 14px;
-  font-size: clamp(26px, 3.4vw, 38px);
+  font-family: var(--font-display);
+  font-size: calc(clamp(26px, 3.4vw, 38px) * var(--display-scale, 1));
   line-height: 1.16;
-  letter-spacing: -0.025em;
-  font-weight: 650;
+  letter-spacing: var(--display-tracking, -0.025em);
+  font-weight: var(--display-weight, 650);
   text-wrap: balance;
 }
 .hero-sub {
@@ -1070,8 +1488,11 @@ a {
   color: var(--muted);
 }
 .panel-head h2 {
-  font-size: 12.5px;
-  font-weight: 620;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size, 12.5px);
+  font-weight: var(--label-weight, 620);
+  text-transform: var(--label-case, none);
+  letter-spacing: var(--label-tracking, normal);
   color: var(--ink);
 }
 .panel-extra {
@@ -1085,10 +1506,12 @@ a {
 }
 .subhead {
   margin: 12px 0 6px;
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size, 11px);
+  font-weight: var(--label-weight, 600);
+  text-transform: var(--label-case, none);
   color: var(--muted);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--label-tracking, 0.02em);
 }
 
 /* Stepper */
@@ -1778,8 +2201,10 @@ a {
   gap: 8px;
 }
 .part-title h3 {
-  font-size: 15px;
-  font-weight: 680;
+  font-synthesis-weight: none;
+  font-family: var(--font-display);
+  font-size: calc(15px * var(--display-scale, 1));
+  font-weight: var(--display-weight, 680);
   letter-spacing: -0.01em;
 }
 .part-meta {
@@ -2430,15 +2855,15 @@ a.dl {
   }
 }
 
-/* Start screen text sits directly on the violet backdrop. */
+/* Start screen text sits directly on the backdrop. */
 .hero .eyebrow,
 .hero h1,
 .hero-sub {
-  color: #fbf7ff;
-  text-shadow: 0 1px 18px rgba(30, 6, 80, 0.45);
+  color: var(--hero-ink);
+  text-shadow: var(--hero-shadow);
 }
 .hero-sub {
-  color: rgba(246, 238, 255, 0.82);
+  color: var(--hero-sub);
 }
 .start::before {
   display: none;

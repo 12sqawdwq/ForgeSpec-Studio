@@ -26,9 +26,6 @@ function instanceOf(obj: THREE.Object3D | null, ids: Set<string>): string | null
   return null;
 }
 
-const ACCENT = new THREE.Color("#8b6cff");
-const HOVER = new THREE.Color("#c4b5fd");
-
 function Model({
   url,
   instanceIds,
@@ -39,6 +36,8 @@ function Model({
   onLoaded,
   boundsRef,
   edgeColor,
+  selectColor,
+  hoverColor,
 }: {
   url: string;
   instanceIds: string[];
@@ -49,6 +48,8 @@ function Model({
   onLoaded: (box: THREE.Box3) => void;
   boundsRef: React.RefObject<BoundsApi | null>;
   edgeColor: string;
+  selectColor: string;
+  hoverColor: string;
 }) {
   const gltf = useGLTF(url);
   const invalidate = useThree((s) => s.invalidate);
@@ -88,7 +89,7 @@ function Model({
       const isSel = focus && m.instanceId === selected;
       const isHover = m.instanceId !== null && m.instanceId === hovered;
       const dim = focus && !isSel && !isHover;
-      m.material.emissive.copy(isSel ? ACCENT : isHover ? HOVER : new THREE.Color(0));
+      m.material.emissive.set(isSel ? selectColor : isHover ? hoverColor : 0);
       m.material.emissiveIntensity = isSel ? 0.28 : isHover ? 0.18 : 0;
       m.material.transparent = dim;
       m.material.opacity = dim ? 0.22 : 1;
@@ -96,7 +97,7 @@ function Model({
       m.material.needsUpdate = true;
     }
     invalidate();
-  }, [meshes, selected, hovered, invalidate]);
+  }, [meshes, selected, hovered, selectColor, hoverColor, invalidate]);
 
   const pick = (e: ThreeEvent<MouseEvent | PointerEvent>) => instanceOf(e.object, ids);
 
@@ -175,7 +176,8 @@ export function Viewer({
   bboxMm?: [number, number, number];
   drawingUrl?: string | null;
 }) {
-  const { t, theme } = usePrefs();
+  const { t, themeDef } = usePrefs();
+  const palette = themeDef.viewer;
   const boundsRef = useRef<BoundsApi | null>(null);
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
@@ -186,7 +188,6 @@ export function Viewer({
   const drawing = mode === "2d" && drawingUrl ? drawingUrl : null;
 
   const state = !glbUrl ? "sketch" : failedUrl === glbUrl ? "error" : loadedUrl === glbUrl ? "ready" : "loading";
-  const night = theme === "night";
 
   const fit = () => boundsRef.current?.refresh().clip().fit();
 
@@ -212,7 +213,7 @@ export function Viewer({
             gl.toneMappingExposure = 1.05;
           }}
         >
-          <hemisphereLight args={[night ? "#cbd5e1" : "#ffffff", night ? "#0b1220" : "#cbd5e1", night ? 1.2 : 1.5]} />
+          <hemisphereLight args={[palette.sky, palette.ground, palette.light]} />
           <directionalLight position={[3, 5, 2]} intensity={2.2} />
           <directionalLight position={[-4, 2, -3]} intensity={0.8} />
           <Suspense fallback={null}>
@@ -227,7 +228,9 @@ export function Viewer({
                   onSelect={onSelect}
                   onHover={onHover}
                   boundsRef={boundsRef}
-                  edgeColor={night ? "#0b1220" : "#334155"}
+                  edgeColor={palette.edge}
+                  selectColor={palette.select}
+                  hoverColor={palette.hover}
                   onLoaded={(box) => {
                     setLoadedUrl(glbUrl);
                     setFloorY(box.min.y - 0.0005);
@@ -244,8 +247,8 @@ export function Viewer({
             sectionSize={gridScale * 5}
             cellThickness={0.6}
             sectionThickness={1}
-            cellColor={night ? "#1e293b" : "#cbd5e1"}
-            sectionColor={night ? "#334155" : "#94a3b8"}
+            cellColor={palette.cell}
+            sectionColor={palette.section}
             fadeDistance={gridScale * 60}
             fadeStrength={1.5}
             infiniteGrid

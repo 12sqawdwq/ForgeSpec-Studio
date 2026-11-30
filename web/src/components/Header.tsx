@@ -1,8 +1,7 @@
-import { Moon, Sun } from "lucide-react";
 import type { ReactNode } from "react";
 import { useHealth } from "../api";
 import { navigate } from "../App";
-import { usePrefs } from "../prefs";
+import { THEMES, usePrefs } from "../prefs";
 import { Segmented } from "./ui";
 
 export function LogoMark({ size = 26 }: { size?: number }) {
@@ -10,14 +9,14 @@ export function LogoMark({ size = 26 }: { size?: number }) {
     <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden className="logo-mark">
       <defs>
         <linearGradient id="lm-face" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4285f4" />
-          <stop offset="0.5" stopColor="#7c5cff" />
-          <stop offset="1" stopColor="#d96570" />
+          <stop offset="0" style={{ stopColor: "var(--logo-a)" }} />
+          <stop offset="0.5" style={{ stopColor: "var(--logo-m)" }} />
+          <stop offset="1" style={{ stopColor: "var(--logo-b)" }} />
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill="url(#lm-face)" />
-      <path d="M9 11.5 16 7.5l7 4v9l-7 4-7-4z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M9 11.5 16 15.5l7-4M16 15.5v9" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" opacity=".7" />
+      <path d="M9 11.5 16 7.5l7 4v9l-7 4-7-4z" fill="none" stroke="var(--logo-ink)" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M9 11.5 16 15.5l7-4M16 15.5v9" fill="none" stroke="var(--logo-ink)" strokeWidth="2" strokeLinejoin="round" opacity=".7" />
     </svg>
   );
 }
@@ -51,19 +50,43 @@ export function ModelBadge({ model }: { model?: string }) {
   );
 }
 
+export function ThemePicker() {
+  const { theme, themeDef, setTheme, t } = usePrefs();
+  return (
+    <div className="theme-picker">
+      <div className="theme-caption" aria-hidden>
+        <span>{t.theme}</span>
+        <span>
+          {t.themeNames[theme]} · {themeDef.font}
+        </span>
+      </div>
+      <div className="theme-swatches" role="radiogroup" aria-label={t.theme}>
+        {THEMES.map((th) => (
+          <button
+            key={th.id}
+            type="button"
+            role="radio"
+            aria-checked={th.id === theme}
+            aria-label={`${t.themeNames[th.id]} · ${th.font}`}
+            title={`${t.themeNames[th.id]} · ${th.font}`}
+            className="theme-swatch"
+            data-look={th.id}
+            style={{ background: th.swatch[0], color: th.swatch[1] }}
+            onClick={() => setTheme(th.id)}
+          >
+            <span aria-hidden>Aa</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function PrefsControls() {
-  const { lang, theme, setLang, setTheme, t } = usePrefs();
+  const { lang, setLang, t } = usePrefs();
   return (
     <div className="prefs">
-      <Segmented
-        label={t.theme}
-        value={theme}
-        onChange={setTheme}
-        options={[
-          { value: "day", label: <Sun size={14} aria-label={t.day} />, title: t.day },
-          { value: "night", label: <Moon size={14} aria-label={t.night} />, title: t.night },
-        ]}
-      />
+      <ThemePicker />
       <Segmented
         label={t.language}
         value={lang}

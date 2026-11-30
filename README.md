@@ -17,6 +17,8 @@
 
 ## Screenshots
 
+These and the gallery below use the workbench's Night theme. The sidebar also switches between five type-led looks: Paper (Instrument Serif), Greige (Instrument Sans), Graphite (Geist), Cobalt (Plus Jakarta Sans) and Coral (Cal Sans).
+
 | | |
 | --- | --- |
 | ![Hub bearing unit: 9 part types, 24 pieces, 29 checks passed](docs/images/hub-bearing-unit-3d.png) | ![Questions with recommended answers before the first build](docs/images/clarify-questions.png) |

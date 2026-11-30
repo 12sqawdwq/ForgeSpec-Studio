@@ -1,14 +1,79 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type Lang = "zh" | "en";
-export type Theme = "day" | "night";
+
+// Colour + typography looks. Each sets data-theme on <html>; styles.css holds the palette,
+// this table holds what CSS cannot reach (the 3D viewer) and what the switcher shows.
+export interface ThemeDef {
+  id: string;
+  dark: boolean;
+  font: string;
+  swatch: [ground: string, accent: string];
+  viewer: {
+    sky: string;
+    ground: string;
+    light: number;
+    edge: string;
+    cell: string;
+    section: string;
+    select: string;
+    hover: string;
+  };
+}
+
+export const THEMES = [
+  {
+    id: "paper",
+    dark: false,
+    font: "Instrument Serif",
+    swatch: ["#efece6", "#b0532c"],
+    viewer: { sky: "#fffdf8", ground: "#d9d2c4", light: 1.5, edge: "#3b342c", cell: "#ddd6c8", section: "#b9af9d", select: "#c2612f", hover: "#e3a27a" },
+  },
+  {
+    id: "greige",
+    dark: false,
+    font: "Instrument Sans",
+    swatch: ["#d6d0c6", "#3d3830"],
+    viewer: { sky: "#fffaf2", ground: "#cfc6b8", light: 1.45, edge: "#2f2a24", cell: "#d8d0c3", section: "#a89e8e", select: "#8a5a2b", hover: "#c49a6c" },
+  },
+  {
+    id: "graphite",
+    dark: true,
+    font: "Geist",
+    swatch: ["#161616", "#ededed"],
+    viewer: { sky: "#e5e5e5", ground: "#111111", light: 1.2, edge: "#050505", cell: "#262626", section: "#3d3d3d", select: "#5b9cff", hover: "#3a5f99" },
+  },
+  {
+    id: "cobalt",
+    dark: false,
+    font: "Plus Jakarta Sans",
+    swatch: ["#3a4bd6", "#ffffff"],
+    viewer: { sky: "#ffffff", ground: "#c9cff5", light: 1.5, edge: "#1b2268", cell: "#d3d8f7", section: "#9aa4ea", select: "#3a4bd6", hover: "#8792ee" },
+  },
+  {
+    id: "coral",
+    dark: false,
+    font: "Cal Sans",
+    swatch: ["#e0654a", "#fff4ef"],
+    viewer: { sky: "#fffaf7", ground: "#f2cdbf", light: 1.5, edge: "#4a1a10", cell: "#f1d8ce", section: "#dfa48f", select: "#d9512f", hover: "#ef9b80" },
+  },
+  {
+    id: "night",
+    dark: true,
+    font: "Inter",
+    swatch: ["#0b0d12", "#a78bfa"],
+    viewer: { sky: "#cbd5e1", ground: "#0b1220", light: 1.2, edge: "#0b1220", cell: "#1e293b", section: "#334155", select: "#8b6cff", hover: "#c4b5fd" },
+  },
+] as const satisfies readonly ThemeDef[];
+
+export type Theme = (typeof THEMES)[number]["id"];
+const isTheme = (v: string | null): v is Theme => THEMES.some((th) => th.id === v);
 
 const zh = {
   appName: "ForgeSpec Studio",
   appNameLocal: "铸规工坊",
   tagline: "从一句需求到可追溯的参数化装配",
-  day: "日光",
-  night: "黑夜",
+  themeNames: { paper: "纸本", greige: "麻灰", graphite: "石墨", cobalt: "钴蓝", coral: "珊瑚", night: "黑夜" } as Record<Theme, string>,
   theme: "主题",
   language: "语言",
   online: "服务在线",
@@ -126,8 +191,7 @@ const en: Dict = {
   appName: "ForgeSpec Studio",
   appNameLocal: "Workbench",
   tagline: "From a one-line brief to a traceable parametric assembly",
-  day: "Day",
-  night: "Night",
+  themeNames: { paper: "Paper", greige: "Greige", graphite: "Graphite", cobalt: "Cobalt", coral: "Coral", night: "Night" },
   theme: "Theme",
   language: "Language",
   online: "Service online",
@@ -244,6 +308,7 @@ const dicts = { zh, en };
 interface Prefs {
   lang: Lang;
   theme: Theme;
+  themeDef: ThemeDef;
   t: Dict;
   setLang: (l: Lang) => void;
   setTheme: (t: Theme) => void;
@@ -251,22 +316,28 @@ interface Prefs {
 
 const PrefsContext = createContext<Prefs | null>(null);
 
-// Keys are shared with static/index.html so both UIs remember the same choice.
+// Language and day/night are shared with static/index.html, which only knows "day" and
+// "night"; the look itself is stored under a key of our own.
 const LANG_KEY = "gencad_lang";
-const THEME_KEY = "gencad_theme";
+const SHARED_THEME_KEY = "gencad_theme";
+const THEME_KEY = "forgespec_theme";
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem(LANG_KEY) === "en" ? "en" : "zh"));
   const [theme, setThemeState] = useState<Theme>(() => {
     const saved = localStorage.getItem(THEME_KEY);
-    if (saved === "day" || saved === "night") return saved;
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "night" : "day";
+    if (isTheme(saved)) return saved;
+    const shared = localStorage.getItem(SHARED_THEME_KEY);
+    if (shared === "night") return "night";
+    if (shared === "day") return "paper";
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "night" : "paper";
   });
+  const themeDef: ThemeDef = THEMES.find((th) => th.id === theme)!;
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme === "night" ? "dark" : "light";
-  }, [theme]);
+    document.documentElement.style.colorScheme = themeDef.dark ? "dark" : "light";
+  }, [theme, themeDef]);
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   }, [lang]);
@@ -277,10 +348,14 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   }, []);
   const setTheme = useCallback((t: Theme) => {
     localStorage.setItem(THEME_KEY, t);
+    localStorage.setItem(SHARED_THEME_KEY, THEMES.find((th) => th.id === t)!.dark ? "night" : "day");
     setThemeState(t);
   }, []);
 
-  const value = useMemo(() => ({ lang, theme, t: dicts[lang], setLang, setTheme }), [lang, theme, setLang, setTheme]);
+  const value = useMemo(
+    () => ({ lang, theme, themeDef, t: dicts[lang], setLang, setTheme }),
+    [lang, theme, themeDef, setLang, setTheme],
+  );
   return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
 }
 

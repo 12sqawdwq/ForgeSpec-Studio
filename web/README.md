@@ -36,5 +36,5 @@ The mock (`mock/`) is Vite middleware that implements every endpoint and the SSE
 
 - `src/api.ts`: REST client, TanStack Query hooks, and the SSE subscription. `state` events replace the cached session; `text_delta` and `tool` events form a live layer in the activity log until the next snapshot.
 - `src/components/`: sidebar with session history, start screen, workbench (stepper, assembly tree, GLB viewer, parameter table, question cards, checks, exports, activity log).
-- `src/prefs.tsx`: zh/en strings plus the day/night theme. Choices are stored under the same keys as `static/index.html`.
+- `src/prefs.tsx`: zh/en strings and the theme table (Paper, Greige, Graphite, Cobalt, Coral, Night), including the 3D viewer colours of each theme; `src/styles.css` holds their palettes. The theme is stored under `forgespec_theme`, and `gencad_lang` / `gencad_theme` (`day` or `night`) stay shared with `static/index.html`. Fonts come from Fontsource (OFL); Instrument Sans and Plus Jakarta Sans stand in for General Sans and Satoshi, whose licence does not allow redistribution.
 - `e2e/`: Playwright smoke test that runs against the mock.

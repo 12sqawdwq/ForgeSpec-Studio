@@ -69,3 +69,14 @@ test("manual build is rejected while required gaps remain", async ({ page, reque
   expect(res.status()).toBe(409);
   expect((await res.json()).gaps.map((g: { id: string }) => g.id).sort()).toEqual(["g-edge", "g-len"]);
 });
+
+test("theme switcher persists the look and mirrors day/night for the legacy UI", async ({ page }) => {
+  await page.goto("/");
+  const themes = page.getByRole("radiogroup", { name: "Theme" });
+  await expect(themes.getByRole("radio", { checked: true })).toHaveAccessibleName(/^Night/);
+  await themes.getByRole("radio", { name: /^Cobalt/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "cobalt");
+  expect(await page.evaluate(() => localStorage.getItem("gencad_theme"))).toBe("day");
+  await page.reload();
+  await expect(themes.getByRole("radio", { checked: true })).toHaveAccessibleName(/^Cobalt/);
+});
