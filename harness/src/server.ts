@@ -35,7 +35,7 @@ export function createApp(deps: Deps) {
     const images = s.state.images;
     if (images.length) {
       s.log({ role: "user", text: s.state.prompt, images: images.map((i) => i.id) });
-      s.observe(images);
+      await s.observe(images);
       s.setPhase("decompose");
     }
     const spec = parseStandardBrief(s.state.prompt);

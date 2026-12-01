@@ -1,7 +1,8 @@
 // Deterministic loop tests: pi-ai's faux provider plays the model, the real geometry service runs.
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -13,6 +14,7 @@ import { GeometryClient } from "../src/geometry.ts";
 import { MAX_TOOL_CALLS } from "../src/loop.ts";
 import { createApp } from "../src/server.ts";
 import { Store } from "../src/store.ts";
+import type { VisionConfig } from "../src/vision.ts";
 
 const GEO_PORT = 18788 + Math.floor(Math.random() * 1000);
 const tmp = mkdtempSync(join(tmpdir(), "forgespec-harness-"));
@@ -34,12 +36,12 @@ before(async () => {
 });
 after(() => geoProc?.kill());
 
-function setup(dbName: string) {
+function setup(dbName: string, vision?: VisionConfig) {
   const faux = fauxProvider();
   const models = createModels();
   models.setProvider(faux.provider);
   const store = new Store(join(tmp, dbName));
-  const deps = { geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`), model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const }, store };
+  const deps = { geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`), model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const }, store, vision };
   return { faux, store, deps, ...createApp(deps) };
 }
 
@@ -334,7 +336,7 @@ test("images: stored per session, observed before decompose, served, kept out of
   assert.deepEqual(s.state.transcript.slice(0, 3).map((t) => [t.role, t.tool, t.images]), [["user", undefined, ids], ["tool", "observe", undefined], ["tool", "decompose", undefined]]);
   assert.equal(s.state.transcript.filter((t) => t.role === "user").length, 1);
   // The main model sees names and roles only, never image content.
-  assert.match(context, /images from the user: front.png \(front\), side.jpg;/);
+  assert.match(context, /- front.png \(user says front\): not observed \(no vision model\)\\n- side.jpg: not observed/);
   assert.doesNotMatch(context, /"type":"image"|image_url/);
   assert.ok(!context.includes(front.toString("base64").slice(0, 40)));
 
@@ -400,4 +402,67 @@ test("images: stored per session, observed before decompose, served, kept out of
   assert.deepEqual(again.images, s.state.images);
   const file = await restored.app.request(`/api/sessions/${s.state.id}/images/${ids[0]}`);
   assert.deepEqual(Buffer.from(await file.arrayBuffer()), front);
+});
+
+test("observe: each image goes to the vision model, its observation reaches the session and the digest, and a bad reply ends in error", async () => {
+  const requests: any[] = [];
+  const server = createServer(async (req, res) => {
+    let body = "";
+    for await (const c of req) body += c;
+    const r = JSON.parse(body);
+    requests.push(r);
+    const prompt: string = r.messages[0].content[1].text;
+    const content = prompt.includes("bad.png")
+      ? "I see a bracket."
+      : JSON.stringify({
+          kind: "drawing",
+          view: { value: "front", confidence: 0.8 },
+          features: [{ kind: "hole", box: [[100, 200, 300, 400]], note: "4x through" }],
+          texts: [{ text: "Ø90", box: [500, 0, 600, 100], dimension: true }],
+          scaleRefs: [{ kind: "stated_dimension", description: "Ø90 flange", lengthMm: 90 }],
+          summary: "A flange front view.",
+        });
+    res.setHeader("content-type", "application/json");
+    res.end(JSON.stringify({ choices: [{ message: { content } }] }));
+  });
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const vision = { url: `http://127.0.0.1:${(server.address() as any).port}/chat/completions`, key: "k", model: "fake-vl" };
+  try {
+    const { app, idle, faux, sessions } = setup("observe.db", vision);
+    let context = "";
+    faux.setResponses([
+      (ctx) => {
+        context = JSON.stringify(ctx.messages);
+        return call("decompose", BLOCK_DECOMPOSITION);
+      },
+      call("analyze_gaps"),
+      call("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔心距边？" }] }),
+    ]);
+    const image = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png")); // 1296x391
+    const created = (await (await app.request("/api/sessions", json({ prompt: "法兰", images: [upload("front.png", "image/png", image, "front")] }))).json()) as SessionState;
+    await idle();
+    const s = sessions.get(created.id)!;
+    assert.equal(s.state.phase, "clarify");
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].response_format.type, "json_object");
+    assert.equal(requests[0].messages[0].content[0].image_url.url, `data:image/png;base64,${image.toString("base64")}`);
+    const o = s.state.images[0].observation!;
+    // Boxes come back in 0-1000 and are scaled to pixels of the 1296x391 image.
+    assert.deepEqual([o.model, o.width, o.height, o.kind, o.view.value], ["fake-vl", 1296, 391, "drawing", "front"]);
+    assert.deepEqual(o.features[0].box, [130, 78, 389, 156]);
+    assert.deepEqual(o.texts, [{ text: "Ø90", box: [648, 0, 778, 39], dimension: true }]);
+    assert.match(s.state.transcript.find((t) => t.tool === "observe")!.text, /front.png: drawing, front view \(0.80\), 1296x391px; features hole \(4x through\); text dim "Ø90"/);
+    // The main model gets the observation as text, not the image.
+    assert.match(context, /front.png \(user says front\): drawing, front view/);
+    assert.ok(!context.includes(image.toString("base64").slice(0, 40)));
+
+    // An unparsable reply on a later image fails the step instead of guessing.
+    assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("bad.png", "image/png", image)] }))).status, 202);
+    await idle();
+    assert.equal(s.state.phase, "error");
+    assert.match(s.state.error ?? "", /observe bad.png: reply is not JSON/);
+    assert.equal(s.state.images[1].observation, undefined);
+  } finally {
+    server.close();
+  }
 });

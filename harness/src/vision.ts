@@ -1,6 +1,16 @@
-// Vision review of the 2D drawing: a secondary gate that runs only after every numeric check
-// passes. One call to an OpenAI-compatible vision model (default qwen3.8-flash on DashScope).
-import type { DesignSpec } from "../../contract/api.ts";
+// The OpenAI-compatible vision model (default qwen3.8-flash on DashScope): it reads the user's images
+// in the observe step, and reviews the 2D drawing as a secondary gate after every numeric check passes.
+import {
+  FEATURE_KINDS,
+  OBSERVED_KINDS,
+  OBSERVED_VIEWS,
+  SCALE_KINDS,
+  type DesignSpec,
+  type ImageMime,
+  type ImageObservation,
+  type ImageRef,
+  type PixelBox,
+} from "../../contract/api.ts";
 
 export interface VisionConfig {
   url: string; // chat completions endpoint
@@ -51,24 +61,136 @@ export function parseReview(text: string): VisionReview {
   return { verdict, issues, summary: String(raw.summary ?? "") };
 }
 
-export async function reviewDrawing(cfg: VisionConfig, png: Uint8Array, design: DesignSpec, signal?: AbortSignal): Promise<VisionReview> {
+/** One image and one instruction; returns the reply text. */
+async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: string, opts: { json?: boolean; signal?: AbortSignal } = {}): Promise<string> {
   const res = await fetch(cfg.url, {
     method: "POST",
-    signal: signal ?? AbortSignal.timeout(90_000),
+    signal: opts.signal ?? AbortSignal.timeout(90_000),
     headers: { "content-type": "application/json", authorization: `Bearer ${cfg.key}` },
     body: JSON.stringify({
       model: cfg.model,
       temperature: 0,
+      ...(opts.json ? { response_format: { type: "json_object" } } : {}),
       messages: [{
         role: "user",
         content: [
-          { type: "image_url", image_url: { url: `data:image/png;base64,${Buffer.from(png).toString("base64")}` } },
-          { type: "text", text: reviewPrompt(design) },
+          { type: "image_url", image_url: { url: `data:${mime};base64,${Buffer.from(image).toString("base64")}` } },
+          { type: "text", text },
         ],
       }],
     }),
   });
   if (!res.ok) throw new Error(`vision ${cfg.model} -> ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = (await res.json()) as any;
-  return parseReview(String(data.choices?.[0]?.message?.content ?? ""));
+  return String(data.choices?.[0]?.message?.content ?? "");
+}
+
+export async function reviewDrawing(cfg: VisionConfig, png: Uint8Array, design: DesignSpec, signal?: AbortSignal): Promise<VisionReview> {
+  return parseReview(await ask(cfg, png, "image/png", reviewPrompt(design), { signal }));
+}
+
+/** Width and height from the file header (PNG IHDR, JPEG SOFn, WebP VP8/VP8L/VP8X). */
+export function imageSize(b: Uint8Array, mime: ImageMime): { width: number; height: number } {
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  if (mime === "image/png" && b.length >= 24) return { width: v.getUint32(16), height: v.getUint32(20) };
+  if (mime === "image/jpeg") {
+    for (let i = 2; i + 9 < b.length; ) {
+      if (b[i] !== 0xff) break;
+      const marker = b[i + 1];
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { width: v.getUint16(i + 7), height: v.getUint16(i + 5) };
+      i += 2 + v.getUint16(i + 2);
+    }
+  }
+  if (mime === "image/webp" && b.length >= 30) {
+    const chunk = String.fromCharCode(b[12], b[13], b[14], b[15]);
+    if (chunk === "VP8X") return { width: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), height: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
+    if (chunk === "VP8 ") return { width: v.getUint16(26, true) & 0x3fff, height: v.getUint16(28, true) & 0x3fff };
+    if (chunk === "VP8L") {
+      const bits = v.getUint32(21, true);
+      return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+    }
+  }
+  throw new Error(`cannot read the size of this ${mime} file`);
+}
+
+export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: string): string {
+  return `The user attached this image ("${image.name}"${image.role ? `, which they labelled ${image.role}` : ""}) to a mechanical design brief:\n${brief}\n\n` +
+    "Describe only what the image shows; do not design anything and do not guess sizes that are not printed or measurable. " +
+    "Boxes are [x1, y1, x2, y2] normalized to 0-1000 of the image width and height, origin top left.\n" +
+    "Reply with JSON only:\n" +
+    `{"kind": one of ${OBSERVED_KINDS.join("|")},\n` +
+    ` "view": {"value": one of ${OBSERVED_VIEWS.join("|")}, "confidence": 0..1},\n` +
+    ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "count, size or position in a few words"}],\n` +
+    ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout}],\n' +
+    ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", "box": [x1,y1,x2,y2], "lengthMm": known length if any}],\n` +
+    ' "summary": "one sentence"}\n' +
+    "Use empty arrays when there is nothing of a kind. List each visible feature once; group identical ones (e.g. a 4-hole pattern) in one entry with the count in note.";
+}
+
+/** Strictly parses an observation; throws on anything it would otherwise have to guess. */
+export function parseObservation(text: string, size: { width: number; height: number }, model: string): ImageObservation {
+  const body = text.replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "");
+  let raw: any;
+  try {
+    raw = JSON.parse(body.slice(Math.max(0, body.indexOf("{")), body.lastIndexOf("}") + 1));
+  } catch {
+    throw new Error(`reply is not JSON: ${text.slice(0, 120)}`);
+  }
+  const oneOf = <T extends string>(value: unknown, allowed: readonly T[], what: string): T => {
+    if (!allowed.includes(value as T)) throw new Error(`${what} must be one of ${allowed.join(", ")}, got ${JSON.stringify(value)}`);
+    return value as T;
+  };
+  const list = (value: unknown, what: string): any[] => {
+    if (value === undefined) return [];
+    if (!Array.isArray(value)) throw new Error(`${what} must be an array`);
+    return value;
+  };
+  const box = (value: unknown, what: string): PixelBox => {
+    // Qwen's grounding format sometimes nests the box once: [[x1, y1, x2, y2]].
+    const b = Array.isArray(value) && value.length === 1 && Array.isArray(value[0]) ? value[0] : value;
+    if (!Array.isArray(b) || b.length !== 4 || !b.every((n) => typeof n === "number" && n >= 0 && n <= 1000) || b[2] < b[0] || b[3] < b[1])
+      throw new Error(`${what} must be [x1, y1, x2, y2] within 0-1000, got ${JSON.stringify(value)}`);
+    const sx = size.width / 1000;
+    const sy = size.height / 1000;
+    return [Math.round(b[0] * sx), Math.round(b[1] * sy), Math.round(b[2] * sx), Math.round(b[3] * sy)];
+  };
+  const confidence = Number(raw.view?.confidence);
+  if (!(confidence >= 0 && confidence <= 1)) throw new Error(`view.confidence must be 0..1, got ${JSON.stringify(raw.view?.confidence)}`);
+  return {
+    model,
+    ...size,
+    kind: oneOf(raw.kind, OBSERVED_KINDS, "kind"),
+    view: { value: oneOf(raw.view?.value, OBSERVED_VIEWS, "view.value"), confidence },
+    features: list(raw.features, "features").map((f, i) => ({
+      kind: oneOf(f?.kind, FEATURE_KINDS, `features[${i}].kind`),
+      box: box(f?.box, `features[${i}].box`),
+      ...(f?.note ? { note: String(f.note) } : {}),
+    })),
+    texts: list(raw.texts, "texts").map((t, i) => {
+      if (typeof t?.text !== "string" || !t.text.trim()) throw new Error(`texts[${i}].text must be a string`);
+      return { text: t.text.trim(), box: box(t.box, `texts[${i}].box`), dimension: t.dimension === true };
+    }),
+    scaleRefs: list(raw.scaleRefs, "scaleRefs").map((r, i) => ({
+      kind: oneOf(r?.kind, SCALE_KINDS, `scaleRefs[${i}].kind`),
+      description: String(r?.description ?? ""),
+      ...(r?.box != null ? { box: box(r.box, `scaleRefs[${i}].box`) } : {}),
+      ...(typeof r?.lengthMm === "number" && r.lengthMm > 0 ? { lengthMm: r.lengthMm } : {}),
+    })),
+    summary: String(raw.summary ?? ""),
+  };
+}
+
+export async function observeImage(cfg: VisionConfig, image: ImageRef, data: Uint8Array, brief: string, signal?: AbortSignal): Promise<ImageObservation> {
+  const size = imageSize(data, image.mime);
+  return parseObservation(await ask(cfg, data, image.mime, observePrompt(image, brief), { json: true, signal }), size, cfg.model);
+}
+
+/** One line for the transcript and the main model's state digest. */
+export function describeObservation(name: string, o: ImageObservation): string {
+  const parts = [`${name}: ${o.kind}, ${o.view.value} view (${o.view.confidence.toFixed(2)}), ${o.width}x${o.height}px`];
+  if (o.features.length) parts.push(`features ${o.features.map((f) => `${f.kind}${f.note ? ` (${f.note})` : ""}`).join(", ")}`);
+  if (o.texts.length) parts.push(`text ${o.texts.map((t) => `${t.dimension ? "dim " : ""}"${t.text}"`).join(", ")}`);
+  if (o.scaleRefs.length) parts.push(`scale ${o.scaleRefs.map((r) => `${r.kind} ${r.description}${r.lengthMm ? ` = ${r.lengthMm} mm` : ""}`).join(", ")}`);
+  if (o.summary) parts.push(o.summary);
+  return parts.join("; ");
 }

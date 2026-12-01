@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseReview, reviewPrompt } from "../src/vision.ts";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { imageSize, parseObservation, parseReview, reviewPrompt } from "../src/vision.ts";
 
 test("parseReview strips code fences and needs issues to fail", () => {
   assert.deepEqual(parseReview('```json\n{"verdict":"fail","issues":["飞轮悬空"],"summary":"x"}\n```'), { verdict: "fail", issues: ["飞轮悬空"], summary: "x" });
@@ -19,4 +21,24 @@ test("reviewPrompt counts parts through nested subassemblies", () => {
     ],
   } as any);
   assert.match(prompt, /连杆 \(connecting_rod\) x4/);
+});
+
+test("imageSize reads PNG, JPEG and WebP headers", () => {
+  const repo = join(import.meta.dirname, "../..");
+  assert.deepEqual(imageSize(readFileSync(join(repo, "docs/images/gallery/arrangements.png")), "image/png"), { width: 1296, height: 391 });
+  assert.deepEqual(imageSize(readFileSync(join(repo, "web/public/library/structural--shaft.webp")), "image/webp"), { width: 386, height: 270 });
+  // SOI, an APP0 segment to skip, then SOF0 with height 300 and width 500.
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0, 0, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x2c, 0x01, 0xf4, 3, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(imageSize(jpeg, "image/jpeg"), { width: 500, height: 300 });
+});
+
+test("parseObservation is strict: wrong enums, boxes outside 0-1000 and missing confidence throw", () => {
+  const ok = { kind: "photo", view: { value: "isometric", confidence: 0.5 }, summary: "s" };
+  const size = { width: 200, height: 100 };
+  const o = parseObservation("```json\n" + JSON.stringify({ ...ok, scaleRefs: [{ kind: "coin", description: "1 yuan", box: [0, 0, 500, 1000] }] }) + "\n```", size, "m");
+  assert.deepEqual([o.features, o.texts, o.scaleRefs[0].box], [[], [], [0, 0, 100, 100]]);
+  assert.throws(() => parseObservation(JSON.stringify({ ...ok, kind: "render" }), size, "m"), /kind must be one of/);
+  assert.throws(() => parseObservation(JSON.stringify({ ...ok, features: [{ kind: "hole", box: [0, 0, 1200, 10] }] }), size, "m"), /features\[0\].box/);
+  assert.throws(() => parseObservation(JSON.stringify({ ...ok, view: { value: "top" } }), size, "m"), /confidence/);
+  assert.throws(() => parseObservation("no json here", size, "m"), /not JSON/);
 });

@@ -16,7 +16,7 @@ import type {
 import type { Analysis, BuildOut, GeometryClient } from "./geometry.ts";
 import type { ModelConfig } from "./model.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
-import { reviewDrawing, type VisionConfig } from "./vision.ts";
+import { describeObservation, observeImage, reviewDrawing, type VisionConfig } from "./vision.ts";
 import type { Store } from "./store.ts";
 import { createTools, PHASE_TOOLS } from "./tools.ts";
 
@@ -185,9 +185,12 @@ export class DesignSession {
 
   stateDigest(): string {
     const lines = [`phase: ${this.state.phase}; tools now: ${PHASE_TOOLS[this.state.phase].join(", ") || "none"}`];
-    // Only names and roles: the main model never gets image content (#44 adds vision observations).
-    if (this.state.images.length)
-      lines.push(`images from the user: ${this.state.images.map((i) => (i.role ? `${i.name} (${i.role})` : i.name)).join(", ")}; no observations from them yet, work from the text`);
+    // The main model gets the vision model's observations as text, never the image content.
+    if (this.state.images.length) {
+      const label = (i: ImageRef) => (i.role ? `${i.name} (user says ${i.role})` : i.name);
+      lines.push(`images from the user (pixel boxes are [x1,y1,x2,y2]; sizes come only from printed dimensions or scale references):`);
+      for (const i of this.state.images) lines.push(`- ${i.observation ? describeObservation(label(i), i.observation) : `${label(i)}: not observed (no vision model)`}`);
+    }
     lines.push(this.state.design ? `design: ${this.designSummary()}` : "design: none yet");
     lines.push(`gaps: ${this.gapSummary()}`);
     if (this.state.questions.length) lines.push(`open questions: ${this.state.questions.map((q) => q.id).join(", ")}`);
@@ -394,14 +397,41 @@ export class DesignSession {
   }
 
   // ---- run driver ------------------------------------------------------------------------
-  /** Records images for the session. For now it calls no model; #44 fills it in with the vision client. */
-  observe(images: ImageRef[]) {
+  /** Reads each image with the vision model into a structured observation, one transcript entry per
+   * image. A failed call or an unparsable reply throws: the session ends in error instead of guessing. */
+  async observe(images: ImageRef[]) {
     this.setPhase("observe");
+    const vision = this.deps.vision;
+    if (!vision) {
+      // Fallback: without a vision model the images are only recorded, and the digest says so.
+      const summary = `recorded ${images.length} image(s): ${images.map((i) => (i.role ? `${i.name} (${i.role})` : i.name)).join(", ")}; no vision model configured`;
+      this.emit({ type: "tool", name: "observe", status: "start" });
+      this.log({ role: "tool", tool: "observe", text: `observe: ${summary}` });
+      this.emit({ type: "tool", name: "observe", status: "end", summary });
+      this.emitState();
+      return;
+    }
+    // The calls run in parallel (each takes tens of seconds); results are logged in upload order.
     this.emit({ type: "tool", name: "observe", status: "start" });
-    const summary = `recorded ${images.length} image(s): ${images.map((i) => (i.role ? `${i.name} (${i.role})` : i.name)).join(", ")}; no vision model yet`;
-    this.log({ role: "tool", tool: "observe", text: `observe: ${summary}` });
-    this.emit({ type: "tool", name: "observe", status: "end", summary });
+    const results = await Promise.allSettled(
+      images.map((image) => observeImage(vision, image, this.deps.store.imageFile(this.state.id, image.id)!.data, this.state.prompt)),
+    );
+    const errors: string[] = [];
+    results.forEach((r, i) => {
+      const image = images[i];
+      if (r.status === "fulfilled") {
+        image.observation = r.value;
+        this.log({ role: "tool", tool: "observe", text: `observe: ${describeObservation(image.name, r.value)}` });
+      } else {
+        const message = `observe ${image.name}: ${r.reason instanceof Error ? r.reason.message : String(r.reason)}`;
+        this.log({ role: "tool", tool: "observe", text: `observe: rejected — ${message}` });
+        errors.push(message);
+      }
+    });
+    this.emit({ type: "tool", name: "observe", status: "end", summary: errors.length ? "error" : `observed ${images.length} image(s)` });
+    this.save();
     this.emitState();
+    if (errors.length) throw new Error(errors.join("; "));
   }
 
   /** Images added in a later turn: store, observe, then back to parametrize (decompose without a design);
@@ -412,7 +442,7 @@ export class DesignSession {
       const added = this.deps.store.addImages(this.state.id, images);
       this.state.images.push(...added);
       this.log({ role: "user", text: text || `added ${added.length} image(s)`, images: added.map((i) => i.id) });
-      this.observe(added);
+      await this.observe(added);
       this.state.questions = [];
       this.state.error = undefined;
       this.internal.checkRounds = 0;

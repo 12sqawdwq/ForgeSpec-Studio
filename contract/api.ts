@@ -156,6 +156,33 @@ export interface ImageRef {
   mime: ImageMime; // from the file's magic bytes
   bytes: number;
   role?: ImageRole; // what the image shows, when the user said so
+  observation?: ImageObservation; // set by the observe step when a vision model is configured
+}
+
+/** [x1, y1, x2, y2] in pixels of the original image, origin top left. */
+export type PixelBox = [number, number, number, number];
+
+export type ObservedKind = "photo" | "sketch" | "drawing" | "cad_screenshot";
+export type ObservedView = "front" | "side" | "top" | "isometric" | "unknown";
+export type FeatureKind = "hole" | "boss" | "slot" | "fillet" | "thread" | "teeth" | "fastener";
+export type ScaleKind = "ruler" | "coin" | "standard_part" | "stated_dimension";
+
+export const OBSERVED_KINDS: readonly ObservedKind[] = ["photo", "sketch", "drawing", "cad_screenshot"];
+export const OBSERVED_VIEWS: readonly ObservedView[] = ["front", "side", "top", "isometric", "unknown"];
+export const FEATURE_KINDS: readonly FeatureKind[] = ["hole", "boss", "slot", "fillet", "thread", "teeth", "fastener"];
+export const SCALE_KINDS: readonly ScaleKind[] = ["ruler", "coin", "standard_part", "stated_dimension"];
+
+/** What a vision model read from one image, before any geometry. */
+export interface ImageObservation {
+  model: string; // the vision model, e.g. "qwen3.8-flash"
+  width: number; // image size in pixels, read from the file
+  height: number;
+  kind: ObservedKind;
+  view: { value: ObservedView; confidence: number }; // confidence 0..1
+  features: { kind: FeatureKind; box: PixelBox; note?: string }[];
+  texts: { text: string; box: PixelBox; dimension: boolean }[]; // text and dimension callouts as printed
+  scaleRefs: { kind: ScaleKind; description: string; box?: PixelBox; lengthMm?: number }[]; // candidate scale references
+  summary: string; // one sentence
 }
 
 /** An image in a request body. */
