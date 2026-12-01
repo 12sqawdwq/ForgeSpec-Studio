@@ -204,7 +204,7 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             targets = [locs[(p_iid, pc)] * frame_loc(f) for pc in range(inst[p_iid]["qty"]) if (p_iid, pc) in locs for f in targets_local]
             if not targets:
                 continue
-            if mate["type"] == "belt":
+            if mate["type"] in ("belt", "chain"):
                 # b sits at the centre distance (offset) from a, in a's groove plane, towards angle
                 ang, s = math.radians(float(mate.get("angle") or 0)), 1 if placed_end is a else -1
                 c = float(mate.get("offset") or 0)

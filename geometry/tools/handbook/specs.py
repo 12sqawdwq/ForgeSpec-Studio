@@ -759,3 +759,59 @@ SPECS += [
      "columns": {"designation": "datum diameter dd", "dd": "datum diameter, mm", **{g: f"recommended for {g} grooves" for g in V_GROOVES}},
      "extract": v_pulley_diameters},
 ]
+
+
+def _stacked(pdf_dir: Path, vol: int, page: int, names: list[str]) -> list[dict]:
+    """A table whose data row stacks one value per item in every column (all columns equally long)."""
+    cols = grid(pdf_dir, vol, page)[-1]
+    if len(cols) != len(names) or len({len(c) for c in cols}) != 1:
+        raise ValueError(f"p{page}: expected {len(names)} equally long columns")
+    return [{n: (c[i] if n == "designation" else num(c[i])) for n, c in zip(names, cols)} for i in range(len(cols[0]))]
+
+
+def roller_chains(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 1243 short-pitch roller chains (table 14-2-1, two pages joined by chain number)."""
+    a = _stacked(pdf_dir, spec["vol"], 900, ["designation", "p", "d1", "b1", "d2", "d3", "h1", "h2", "h3", "l1", "l2", "c", "pt"])
+    b = _stacked(pdf_dir, spec["vol"], 901, ["designation", "b2", "b3", "b4", "b5", "b6", "b7", "F_measure_1_N", "F_measure_2_N",
+                                             "F_measure_3_N", "Q1_kN", "Q2_kN", "Q3_kN"])
+    issues: list[str] = []
+    if [r["designation"] for r in a] != [r["designation"] for r in b]:
+        return [], ["the two pages list different chain numbers"]
+    rows = []
+    for x, y in zip(a, b):
+        r = {**x, **y}
+        problems = []
+        if not (r["d2"] < r["d3"] < r["d1"] < r["p"] and r["b1"] < r["b2"] <= r["b3"] and r["h2"] <= r["h1"]):
+            problems.append("d2 < d3 < d1 < p, b1 < b2 <= b3 and h2 <= h1 do not hold")
+        widths = [r[k] for k in ("b4", "b5", "b6") if r[k] is not None]
+        if widths != sorted(widths):
+            # a printed pin width out of order is dropped, the row stays usable (the model does not use b4..b6)
+            r["note"] = f"printed b4..b6 {widths} not increasing; b4 dropped (ISO 606 gives a value below b5)"
+            r["b4"] = None
+        if problems:
+            r["status"] = "unverified"
+            issues.append(f"{r['designation']}: " + "; ".join(problems))
+        rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 1243", "year": 2006, "iso": "ISO 606",
+        "description_zh": "短节距传动用精密滚子链（A、B 系列）主要尺寸和抗拉载荷，按链号查：节距 p、滚子直径 d1、内链节内宽 b1、销轴直径 d2、套筒孔径 d3、链条通道高度 h1、内外链板高度 h2/h3、排距 pt、内链节外宽 b2、外链节内宽 b3、销轴全宽 b4–b6、测量力和单/双/三排抗拉载荷。用于链条和链轮建模及链传动校核。",
+        "description_en": "Short-pitch transmission precision roller chains (A and B series), main dimensions and tensile strength by chain number: pitch p, roller diameter d1, inner width b1, pin diameter d2, bush bore d3, chain path depth h1, plate depths h2/h3, transverse pitch pt, inner link outer width b2, outer link inner width b3, pin lengths b4-b6, measuring force and tensile strength for one to three strands. Used to model chains and sprockets and to check chain drives.",
+        "title": "Short-pitch transmission precision roller chains", "title_zh": "传动用短节距精密滚子链",
+        "family": "roller_chain", "key": "designation", "vol": 3, "pages": [900, 901],
+        "table": "滚子链基本参数与尺寸（表 14-2-1，摘自 GB/T 1243—2006）",
+        "columns": {"designation": "ISO chain number", "p": "pitch, mm", "d1": "roller diameter max, mm", "b1": "inner width min, mm",
+                    "d2": "pin diameter max, mm", "d3": "bush bore min, mm", "h1": "chain path depth min, mm", "h2": "inner plate depth max, mm",
+                    "h3": "outer or intermediate plate depth max, mm", "l1": "cranked link dimension min, mm", "l2": "cranked link dimension min, mm",
+                    "c": "clearance, mm", "pt": "transverse pitch, mm (null for single-strand-only chains)", "b2": "inner link outer width max, mm",
+                    "b3": "outer link inner width min, mm", "b4": "pin length, simple chain, max, mm", "b5": "pin length, duplex, max, mm",
+                    "b6": "pin length, triplex, max, mm", "b7": "additional width for the joint fastener max, mm",
+                    "F_measure_1_N": "measuring force, simplex, N", "F_measure_2_N": "measuring force, duplex, N", "F_measure_3_N": "measuring force, triplex, N",
+                    "Q1_kN": "tensile strength min, simplex, kN", "Q2_kN": "tensile strength min, duplex, kN", "Q3_kN": "tensile strength min, triplex, kN",
+                    "note": "present when a printed value was dropped"},
+        "extract": roller_chains,
+    },
+]

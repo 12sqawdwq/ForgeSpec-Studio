@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from itertools import combinations
 from typing import Any
 
@@ -25,6 +26,30 @@ def _check(cid: str, scope: str, status: str, message: str, part_id: str | None 
 
 def _values(part: dict[str, Any]) -> dict[str, Any]:
     return {p["name"]: p.get("value") for p in part.get("params", []) if p.get("value") is not None}
+
+
+def _boxes_apart(b1, b2) -> bool:
+    return b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z
+
+
+def _overlap(a, b) -> float:
+    """Common volume of two shapes, solid by solid with a bounding-box filter. Intersecting a compound of
+    hundreds of solids (a chain) as a whole made build123d copy every child and ran out of memory."""
+    sa, sb = a.solids(), b.solids()
+    if len(sa) == 1 and len(sb) == 1:
+        sa, sb = [a], [b]
+    vol = 0.0
+    boxes_b = [(s, s.bounding_box()) for s in sb]
+    for x in sa:
+        bx = x.bounding_box()
+        for y, by in boxes_b:
+            if _boxes_apart(bx, by):
+                continue
+            common = x.intersect(y)
+            if common is None:
+                continue
+            vol += sum(getattr(c, "volume", 0.0) for c in common) if isinstance(common, list) else common.volume
+    return vol
 
 
 def run_checks(job) -> list[dict[str, Any]]:
@@ -83,6 +108,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     seated, seal_checks = _seal_checks(design, parts, inst)
     out += seal_checks
     out += _belt_checks(design, parts, inst)
+    out += _chain_checks(design, parts, inst)
     mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
         if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated:
@@ -90,13 +116,7 @@ def run_checks(job) -> list[dict[str, Any]]:
         b1, b2 = p.shape.bounding_box(), q.shape.bounding_box()
         if b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z:
             continue
-        common = p.shape.intersect(q.shape)
-        if common is None:
-            vol = 0.0
-        elif isinstance(common, list):
-            vol = sum(getattr(c, "volume", 0.0) for c in common)
-        else:
-            vol = common.volume
+        vol = _overlap(p.shape, q.shape)
         pair = frozenset((p.instance_id, q.instance_id))
         if pair in meshes:
             small = min(p.shape.volume, q.shape.volume)
@@ -275,6 +295,64 @@ def _belt_checks(design, parts, inst) -> list[dict[str, Any]]:
                 problems.append(f"belt {belt['name']} does not match the pulleys (type, diameters or centre distance)")
         msg = (f"{pa['name']} ↔ {pb['name']}: {va['groove_type']} dd {S.fmt(d1)}/{S.fmt(d2)}, a {S.fmt(a)} mm, "
                f"wrap {x['alpha1']:.0f}°, datum length Ld0 {x['Ld']:.0f} mm (pick the nearest standard length)")
+        status = "fail" if problems else "warn" if warns else "pass"
+        out.append(_check(cid, "assembly", status, msg + ("; " + "; ".join(problems + warns) if problems or warns else "")))
+    return out
+
+
+def _chain_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """One check per chain mate (table 14-2-2): same chain number and strands, z1 >= 17 and z2 <= 114,
+    centre distance within a0 min .. 80 p (30-50 p recommended), even link count, wrap angle >= 120
+    deg, and a chain part on the sprockets that matches them."""
+    from . import chains as Ch
+    from .families import resolve_family
+
+    out = []
+    for m in design["assembly"]["mates"]:
+        if m["type"] != "chain" or m["a"]["instanceId"] not in inst or m["b"]["instanceId"] not in inst:
+            continue
+        pa, pb = (parts[inst[m[e]["instanceId"]]["partId"]] for e in ("a", "b"))
+        cid = f"{m['id']}:chain"
+        if not all(resolve_family(p.get("family") or "") == "sprocket" for p in (pa, pb)):
+            out.append(_check(cid, "assembly", "fail", "a chain mate joins two sprocket parts"))
+            continue
+        va, vb = _values(pa), _values(pb)
+        a = float(m.get("offset") or 0)
+        c = Ch.chain(va)
+        if a <= 0 or c is None:
+            out.append(_check(cid, "assembly", "fail", f"{pa['name']} ↔ {pb['name']}: chain mate needs the centre distance as offset and a GB/T 1243 chain"))
+            continue
+        p, z1, z2 = c["p"], int(va["teeth"]), int(vb["teeth"])
+        problems, warns = [], []
+        if str(va["chain_number"]).upper() != str(vb["chain_number"]).upper() or int(va.get("strands") or 1) != int(vb.get("strands") or 1):
+            problems.append(f"chain numbers or strands differ: {va['chain_number']} and {vb['chain_number']}")
+        if min(z1, z2) < 17:
+            warns.append(f"small sprocket has {min(z1, z2)} teeth, under the recommended 17")
+        if max(z1, z2) > 114:
+            problems.append(f"large sprocket has {max(z1, z2)} teeth, over 114")
+        lo, hi = Ch.centre_range(p, z1, z2)
+        da = (Ch.sprocket_dims(va)["da"] + Ch.sprocket_dims(vb)["da"]) / 2
+        if a <= da or a < lo:
+            problems.append(f"centre distance {S.fmt(a)} mm under the minimum {S.fmt(round(max(lo, da), 1))} mm")
+        elif a > hi:
+            problems.append(f"centre distance {S.fmt(a)} mm over 80 p = {S.fmt(round(hi, 1))} mm without a tensioner")
+        elif not 30 * p <= a <= 50 * p:
+            warns.append(f"centre distance {a / p:.1f} p outside the recommended 30-50 p")
+        X = Ch.link_count(p, z1, z2, a)
+        even = 2 * math.ceil(X / 2)
+        if abs(X - round(X)) > 0.05 or round(X) % 2:
+            warns.append(f"link count {X:.2f} is not an even whole number: use {even} links (cranked links lose 20 % strength)")
+        wrap = 180 - (max(z1, z2) - min(z1, z2)) * p / (math.pi * a) * 57.3
+        if wrap < 120:
+            problems.append(f"wrap angle {wrap:.0f}° under 120°")
+        ch = next((q for q in parts.values() if resolve_family(q.get("family") or "") == "roller_chain"), None)
+        if ch:
+            cv = _values(ch)
+            fit = (str(cv.get("chain_number")).upper() == str(va["chain_number"]).upper() and {int(cv.get("drive_teeth") or 0), int(cv.get("driven_teeth") or 0)} == {z1, z2}
+                   and abs(float(cv.get("centre_distance_mm") or 0) - a) < 1e-6 and abs(float(cv.get("direction_deg") or 0) - float(m.get("angle") or 0)) < 1e-6)
+            if not fit:
+                problems.append(f"chain {ch['name']} does not match the sprockets (number, teeth, centre distance or direction)")
+        msg = f"{pa['name']} ↔ {pb['name']}: {c['designation']} z {z1}/{z2}, a {S.fmt(a)} mm = {a / p:.1f} p, links X {X:.2f}, wrap {wrap:.0f}°"
         status = "fail" if problems else "warn" if warns else "pass"
         out.append(_check(cid, "assembly", status, msg + ("; " + "; ".join(problems + warns) if problems or warns else "")))
     return out

@@ -49,6 +49,15 @@ function beltDrive(t: string, d1: number, d2: number, a: number, z: number): Des
     ...belts.map((b, k): Mate => ["p1", b, "coaxial", { a: { instanceId: "p1", interface: "axis" }, b: { instanceId: b, interface: "axis" }, angle: 20, offset: (k - (z - 1) / 2) * pitch }])];
   return spec(`${t} belt drive`, parts, [["p1", "p1"], ["p2", "p2"], ...belts.map((b): [string, string] => [b, "belt"])], mates);
 }
+// Two sprockets joined by a chain mate (offset = centre distance) and the chain on them.
+function chainDrive(cn: string, z1: number, z2: number, a: number, n: number): DesignSpec {
+  const parts = [custom("s1", "sprocket", { chain_number: cn, teeth: z1, strands: n, bore_diameter_mm: 20 }),
+    custom("s2", "sprocket", { chain_number: cn, teeth: z2, strands: n, bore_diameter_mm: 35 }),
+    custom("ch", "roller_chain", { chain_number: cn, drive_teeth: z1, driven_teeth: z2, centre_distance_mm: a, direction_deg: 20, strands: n })];
+  const mates: Mate[] = [["s1", "s2", "chain", { a: { instanceId: "s1", interface: "axis" }, b: { instanceId: "s2", interface: "axis" }, offset: a, angle: 20 }],
+    ["s1", "ch", "coaxial", { a: { instanceId: "s1", interface: "axis" }, b: { instanceId: "ch", interface: "axis" } }]];
+  return spec(`${cn} chain drive`, parts, undefined, mates);
+}
 const groove = { a: { instanceId: "g", interface: "groove" }, b: { instanceId: "o", interface: "axis" } };
 const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")], ["c", "s2", "coincident", seat("shaft_b", "s2", "bottom")]];
 
@@ -142,6 +151,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "pulley-spb", label: "SPB pulley dd 400, 4 grooves, web", spec: one(custom("p", "v_belt_pulley", { groove_type: "SPB", datum_diameter_mm: 400, grooves: 4, bore_diameter_mm: 55 })) },
       { slug: "drive-a", label: "A drive 100 / 250, a = 400", spec: beltDrive("A", 100, 250, 400, 1) },
       { slug: "drive-spz", label: "SPZ 3-belt drive 112 / 315, a = 500", spec: beltDrive("SPZ", 112, 315, 500, 3) },
+    ],
+  },
+  {
+    category: "chain-drives", title: "Roller chain sprockets and drives (GB/T 1243)",
+    items: [
+      { slug: "sprocket-08a", label: "08A sprocket z 17", spec: one(custom("p", "sprocket", { chain_number: "08A", teeth: 17, bore_diameter_mm: 20 })) },
+      { slug: "sprocket-duplex", label: "12A duplex sprocket z 25", spec: one(custom("p", "sprocket", { chain_number: "12A", teeth: 25, strands: 2, bore_diameter_mm: 35 })) },
+      { slug: "drive-08a", label: "08A drive 17 / 34, a = 40 p", spec: chainDrive("08A", 17, 34, 508, 1) },
+      { slug: "drive-10a-duplex", label: "10A duplex drive 19 / 38, a = 35 p", spec: chainDrive("10A", 19, 38, 555.6, 2) },
     ],
   },
   {

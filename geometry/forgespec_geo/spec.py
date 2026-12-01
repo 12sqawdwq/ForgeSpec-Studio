@@ -58,7 +58,7 @@ class Mate(_Model):
     id: str
     a: MateEnd
     b: MateEnd
-    type: Literal["coaxial", "coincident", "fastened", "revolute", "prismatic", "mesh", "belt"]
+    type: Literal["coaxial", "coincident", "fastened", "revolute", "prismatic", "mesh", "belt", "chain"]
     offset: float | None = None
     angle: float | None = None
     limits: list[float] | None = None

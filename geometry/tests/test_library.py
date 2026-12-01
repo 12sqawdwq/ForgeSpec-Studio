@@ -49,6 +49,8 @@ def test_every_file_loads_with_unique_keys():
         ("GB/T 3452.3", "3.55", {"b": 4.8, "t_piston_hydraulic": 2.85, "h_axial": 2.75}),
         ("GB/T 10412", "A", {"bd": 11, "ha_min": 2.75, "hf_min": 8.7, "e": 15, "f_min": 9, "dd_min": 75}),
         ("GB/T 10412", "SPB", {"bd": 14, "hf_min": 14, "e": 19, "dd_min": 140}),
+        ("GB/T 1243", "08A", {"p": 12.7, "d1": 7.92, "b1": 7.85, "pt": 14.38, "Q1_kN": 13.8}),
+        ("GB/T 1243", "16B", {"p": 25.4, "d1": 15.88, "b1": 17.02, "b4": None}),  # printed b4 86.1 dropped
         ("GB/T 5843", "GY4-30", {"D": 105, "D1": 55, "L_Y": 82, "T_Nm": 224}),
         ("GB/T 4323", "LT5-30", {"D": 130, "s": 5, "L_Y": 82, "T_Nm": 125}),
     ],
