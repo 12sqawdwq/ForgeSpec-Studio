@@ -53,7 +53,7 @@ class Family:
 
 
 HOLE_PATTERNS = ("none", "corners", "bolt_circle", "match")  # match: holes follow the fasteners of a mated part
-HOLE_TYPES = ("clearance", "counterbore", "tapped")
+HOLE_TYPES = ("clearance", "counterbore", "countersink", "tapped")
 
 
 def _has_holes(v: Values) -> bool:
@@ -68,6 +68,7 @@ def _hole_type_options(_: Values) -> list[tuple[str, str, bool]]:
     return [
         ("沉孔（内六角螺钉头埋入）", "counterbore", True),
         ("通孔（螺钉头露出）", "clearance", False),
+        ("沉头孔（GB/T 68、GB/T 70.3 沉头螺钉头部平齐）", "countersink", False),
         ("螺纹孔", "tapped", False),
     ]
 
@@ -113,6 +114,7 @@ BLOCK_PARAMS = [
     ParamSpec("edge_distance_mm", "孔心距边", required=_edge_required),
     ParamSpec("bolt_circle_diameter_mm", "孔分布圆直径", required=_pcd_required, options=_pcd_options),
     ParamSpec("center_bore_diameter_mm", "中心孔直径", default=0),
+    ParamSpec("pin_diameter_mm", "定位销孔直径（GB/T 117 圆锥销小端 d）"),
 ]
 
 PLATE_PARAMS = [p if p.name != "height_mm" else ParamSpec("thickness_mm", "厚度", required=True) for p in BLOCK_PARAMS]
@@ -217,6 +219,10 @@ def hole_frames(family: str, v: Values) -> dict[str, list[HoleFrame]]:
     if family == "spacer":
         length = float(v["length_mm"])
         return {"bore": [HoleFrame((0, 0, length), (0, 0, -1), length)]}
+    if family in ("block", "plate") and v.get("pin_diameter_mm"):
+        top = part_height(family, v)
+        x = pin_hole_x(v)
+        frames["pin_holes"] = [HoleFrame((s * x, 0.0, top), (0, 0, -1), top) for s in (1, -1)]
     pattern = v.get("hole_pattern")
     if pattern in (None, "none", "match"):
         return frames
@@ -243,6 +249,14 @@ def hole_frames(family: str, v: Values) -> dict[str, list[HoleFrame]]:
         frames["base_holes"] = [HoleFrame((bx, y, t), (0, 0, -1), t) for y in ys]
         frames["upright_holes"] = [HoleFrame((t, y, uz), (-1, 0, 0), t) for y in ys]
     return frames
+
+
+def pin_hole_x(v: Values) -> float:
+    """Two locating pin holes on the X centre line, as far apart as the screw holes: x = +-(L/2 - e), or
+    2 pin diameters in from the ends without corner holes (simplified, labelled: no handbook table places
+    them)."""
+    e = v.get("edge_distance_mm") if v.get("hole_pattern") == "corners" else None
+    return float(v["length_mm"]) / 2 - float(e if e is not None else 2 * float(v["pin_diameter_mm"]))
 
 
 def hole_sets(family: str | None, v: Values) -> dict[str, Any]:
@@ -368,6 +382,10 @@ def generate(family: str, v: Values):
                     float(v["counterbore_depth_mm"]),
                     align=(Align.CENTER, Align.CENTER, Align.MAX),
                 )
+            if v.get("hole_type") == "countersink" and v.get("countersink_diameter_mm") and f.dir == (0, 0, -1):
+                from . import standards as S
+
+                body -= loc * countersink_cut(float(v["countersink_diameter_mm"]), float(v["countersink_depth_mm"]), S.thread(v["hole_size"])["d"], float(hole_d))
         return body
 
     frames = hole_frames(family, v)
@@ -377,6 +395,8 @@ def generate(family: str, v: Values):
         bore = float(v.get("center_bore_diameter_mm") or 0)
         if bore:
             body -= Cylinder(bore / 2, h, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        for f in frames.get("pin_holes", []):  # straight at d; the 1:50 reamed taper is not modelled (simplified, labelled)
+            body -= Location(f.pos) * Cylinder(float(v["pin_diameter_mm"]) / 2, f.depth, align=(Align.CENTER, Align.CENTER, Align.MAX))
         return through_holes(body, frames.get("holes", []))
     if family == "flange":
         t = float(v["thickness_mm"])
@@ -406,9 +426,20 @@ def generate(family: str, v: Values):
     raise KeyError(family)
 
 
+def countersink_cut(dk: float, k: float, d: float, clearance: float):
+    """The envelope of a 90 degree countersunk head of thread d: a rim of dk down to k - (dk - d) / 2, then
+    the 45 degree cone from dk narrowing to the clearance hole, from z = 0 down."""
+    from build123d import Align, Cone, Cylinder, Location
+
+    mx = (Align.CENTER, Align.CENTER, Align.MAX)
+    rim = max(k - (dk - d) / 2, 0.0)
+    cut = Cone(clearance / 2, dk / 2, (dk - clearance) / 2, align=mx)  # bottom_radius is at -Z
+    return Cylinder(dk / 2, rim, align=mx) + Location((0, 0, -rim)) * cut if rim else cut
+
+
 BASE_INTERFACES = {
-    "block": "top, bottom, front/back (+-X), left/right (+-Y) faces with outward normals; axis (bottom centre, +Z); holes",
-    "plate": "top, bottom, front/back (+-X), left/right (+-Y) faces with outward normals; axis (bottom centre, +Z); holes",
+    "block": "top, bottom, front/back (+-X), left/right (+-Y) faces with outward normals; axis (bottom centre, +Z); holes; pin_holes (two, with pin_diameter_mm)",
+    "plate": "top, bottom, front/back (+-X), left/right (+-Y) faces with outward normals; axis (bottom centre, +Z); holes; pin_holes (two, with pin_diameter_mm)",
     "flange": "top, bottom, axis (bottom centre, +Z), bore, holes",
     "shaft": "axis (starts at the bottom end, +Z along the shaft; offset = distance along it), top, bottom",
     "spacer": "axis (starts at the bottom end), bore (screws seat on the top), top, bottom",

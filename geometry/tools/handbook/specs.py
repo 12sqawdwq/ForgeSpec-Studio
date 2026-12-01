@@ -1649,3 +1649,395 @@ SPECS += [
      "table": "锥齿轮的常用齿形制（表 15-3-2）", "columns": {"designation": "standard", "alpha_deg": "pressure angle, deg", "ha_star": "addendum coefficient",
                                                      "c_star": "clearance coefficient"}, "extract": bevel_tooth_form},
 ]
+
+
+def _coarse_pitch() -> dict[str, float]:
+    import json
+
+    return {r["designation"]: r["pitch"] for r in json.loads((INVENTORY.parent / "library" / "L1" / "gb-t-196.json").read_text())["rows"] if r.get("coarse")}
+
+
+def _size_cols(rows_t: list, start: int = 1) -> list[int]:
+    """Cell indexes of the sizes in a ruled table whose first row prints the thread sizes; other rows
+    leave the same cells empty where the sizes row does."""
+    return [j for j in range(start, len(rows_t[0])) if _cell(rows_t[0], j)]
+
+
+def _span(text: str) -> tuple[float, float] | None:
+    m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)\s*", text or "")
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def _series(text: str) -> tuple[list[float], list[float]]:
+    """A printed l series: all values, and the ones printed in brackets (to be avoided)."""
+    vals = [v.strip() for v in re.split(r"[,，]", text) if v.strip()]
+    return [float(v.strip("()（）")) for v in vals], [float(v.strip("()（）")) for v in vals if v.startswith(("(", "（"))]
+
+
+STUD_LEFT = [12, 14, 16, 18, 20, 22, 25, 28, 30, 32, 35, 38, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130]
+STUD_RIGHT = [140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 280, 300]
+STUD_AVOID = [14, 18, 22, 28, 32, 38, 55, 65, 75, 85, 95]
+
+
+def _stud_cells(text: str, series: list[int]) -> list[tuple[float, float | None]]:
+    out = []
+    for part in filter(None, (p.strip() for p in text.split(";"))):
+        span, b = part.split(":")
+        lo, hi = _span(span) or (float(span), float(span))
+        out += [(float(l), _txt(b)) for l in series if lo <= l <= hi]
+    return out
+
+
+def studs(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 897-900 double end studs (table 6-1-105) from the vision transcription: screw-in length bm
+    per standard and the nut end thread length b for every length of the staircase. A length row inside
+    a size's range with an empty cell (130 for M12 and up) takes the b printed above the right rule
+    (note 1: lengths of the right series read the b above the right thick rule)."""
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-1-105"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            size = c["螺纹规格d"].strip("()")
+            d = float(size[1:])
+            right = _stud_cells(c["b_右l系列"], STUD_RIGHT)
+            pairs = [(l, b if b is not None else (right[0][1] if right else None)) for l, b in _stud_cells(c["b_左l系列"], STUD_LEFT)] + right
+            r = {"designation": size, "d": d, "pitch": coarse.get(size), "avoid": c["螺纹规格d"].startswith("("),
+                 **{f"bm_{n}": _txt(c[f"bm_GB/T{n}"]) for n in (897, 898, 899, 900)},
+                 "lengths": [l for l, _ in pairs], "b": [b for _, b in pairs], "avoid_lengths": [l for l, _ in pairs if l in STUD_AVOID]}
+            ok = (r["pitch"] and all(b is not None and b < l for l, b in pairs) and r["b"] == sorted(r["b"]) and r["bm_900"] == 2 * d
+                  and r["bm_899"] is not None and abs(r["bm_899"] - 1.5 * d) <= 1 and r["bm_897"] in (None, d)
+                  and (r["bm_898"] is None or abs(r["bm_898"] - 1.25 * d) <= 0.5))
+            if not ok:
+                r["status"] = "unverified"
+                issues.append(f"p{page} {size}: coarse pitch, b < l rising with l and bm = 1d / 1.25d / 1.5d / 2d do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+_NUT_SIZES = "6-1-135"
+
+
+def _nuts(m_col: str, e_col: str, dw_col: str, sizes: tuple[str, ...] | None = None) -> tuple[list[dict], list[str]]:
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for page, t in _ocr_tables([_NUT_SIZES]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            size = c["螺纹规格D"].strip("()")
+            if _txt(c[m_col]) is None or (sizes and size not in sizes):
+                continue
+            r = {"designation": size, "d": float(size[1:]), "pitch": coarse.get(size), "avoid": c["螺纹规格D"].startswith("("),
+                 "s": _txt(c["s"]), "e_min": _txt(c[e_col]), "dw_min": _txt(c[dw_col]), "m": _txt(c[m_col])}
+            if not (r["pitch"] and r["dw_min"] < r["s"] < r["e_min"] and 0 < r["m"] < 1.2 * r["d"] + 1):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {size}: dw < s < e, m < 1.2 d + 1 and a coarse pitch do not hold")
+            rows.append(r)
+    ms = [r["m"] for r in rows]
+    if ms != sorted(ms):
+        issues.append("m does not rise with the size")
+    return rows, issues
+
+
+def hex_nuts(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 6170 style 1 hexagon nuts (table 6-1-135, the GB/T 6170 / 6172.1 columns marked ②)."""
+    return _nuts("m_GB/T6170", "e_②", "dw_②")
+
+
+def thin_nuts(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 6172.1 thin hexagon nuts (table 6-1-135: m of the GB/T 6172.1 / 6174 row, e and dw marked ②)."""
+    return _nuts("m_GB/T6172.1_GB/T6174", "e_②", "dw_②")
+
+
+def taper_pins(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 117 taper pins, taper 1:50 (table 6-3-3): small end d (h10), end radius a, length range and
+    the l series; the large end is d + l / 50."""
+    rows_t = _inventory_rows("6-3-3")
+    by = {_cell(r, 0): r for r in rows_t}
+    cols = _size_cols(rows_t, 2)
+    series, avoid = _series(_cell(by["l系列"], 2))
+    rows, issues = [], []
+    for j in cols:
+        d, a, span = num(_cell(rows_t[0], j)), num(_cell(by["a≈"], j)), _span(_cell(by["商品规格l"], j).replace(" ", ""))
+        if span is None:
+            issues.append(f"d {d:g}: no length range")
+            continue
+        r = {"designation": f"{d:g}", "d": d, "a": a, "lengths": [l for l in series if span[0] <= l <= span[1]]}
+        if not (0 < a < d / 4 and r["lengths"] and r["lengths"][0] == span[0] and r["lengths"][-1] == span[1]):
+            r["status"] = "unverified"
+            issues.append(f"d {d:g}: a < d/4 and a length range on the l series do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def anchor_bolts(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 799 anchor bolts (table 6-1-99): thread length b, bend D, hook height h, developed length
+    l1 = l + k, length range on the l series."""
+    rows_t = _inventory_rows("6-1-99")
+    sizes = [(j, _cell(rows_t[0], j)) for j in _size_cols(rows_t)]
+    vals = [r for r in rows_t[1][1:] if r]
+    series, _ = _series(_cell(rows_t[2], 1))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for (_, size), v in zip(sizes, vals):
+        b, bend, h, l1, lo, hi = v[0], v[1], v[2], v[3], v[4], v[5]
+        lo_hi = (num(lo.rstrip("~")), num(hi))
+        d = float(size[1:])
+        r = {"designation": size, "d": d, "pitch": coarse.get(size), "b_min": num(b), "D": num(bend), "h": num(h),
+             "l1_extra": num(l1.replace("l+", "")), "lengths": [l for l in series if lo_hi[0] <= l <= lo_hi[1]]}
+        if not (r["pitch"] and d < r["b_min"] < r["lengths"][0] and r["h"] > r["D"] and r["lengths"] and r["lengths"][-1] == lo_hi[1]):
+            r["status"] = "unverified"
+            issues.append(f"{size}: d < b < l, h > D and a length range on the l series do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def anchor_installation(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Anchor bolt installation by thread size (tables 1-12-4, 1-12-5, 1-12-8): base hole D > d, the
+    exposed length above the base L3 = 2d and thread length L0 = 3d for one nut and washer, the bolt end
+    beyond the nuts 1.5P..5P for two nuts, and the minimum embedment of hooked and anchor plate bolts."""
+    rows, issues = [], []
+    holes = {raw[0]: _txt(raw[1]) for _, t in _ocr_tables(["1-12-4"]) for raw in t["rows"]}
+    embed = [(_span(raw[0]), raw[1], raw[2]) for _, t in _ocr_tables(["1-12-8"]) for raw in t["rows"]]
+    exposed = [raw[1] for _, t in _ocr_tables(["1-12-5"]) for raw in t["rows"]]
+    if not (exposed and "L3 ≈ 2d" in exposed[0] and "L0 ≈ 3d" in exposed[0] and "(1.5~5)P" in exposed[1]):
+        issues.append("table 1-12-5: exposed length rules not found")
+
+    def rng(text: str) -> list[float] | None:
+        sp = _span(text)
+        return [sp[0], sp[1]] if sp else ([float(text)] * 2 if _txt(text) else None)
+
+    for size, D in holes.items():
+        d = float(size[1:])
+        e = next(((rng(hk), rng(an)) for sp, hk, an in embed if sp and sp[0] <= d <= sp[1]), (None, None))
+        r = {"designation": size, "d": d, "base_hole_D": D, "L3": 2 * d, "L0": 3 * d, "L2_min_P": 1.5, "L2_max_P": 5.0,
+             "embed_hooked": e[0], "embed_anchor_plate": e[1]}
+        if not (D > d):
+            r["status"] = "unverified"
+            issues.append(f"{size}: base hole D > d does not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def countersunk_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 68 slotted countersunk head screws (table 6-1-114, the GB/T 68 / GB/T 69 block): head dk, k,
+    slot n and t, length range. Table 6-1-114 prints no l series, so the lengths are the printed range
+    ends plus the l series of table 6-1-111 (same technical conditions) between them."""
+    rows_t = _inventory_rows("6-1-114")
+    series, _ = _series(_cell(next(r for r in _inventory_rows("6-1-111") if _cell(r, 0) == "l系列"), 2))
+    coarse = _coarse_pitch()
+    cols = _size_cols(rows_t, 3)
+    head = next(r for r in rows_t if "GB/T68" in _cell(r, 0) and "d (最大)" in _cell(r, 1))
+    tcell = next(r for r in rows_t if "GB/T68" in _cell(r, 2) and "t" in _cell(r, 1))
+    lens = next(r for r in rows_t if "f≈" in _cell(r, 1))
+    general = rows_t[1]
+    rows, issues = [], []
+    for k, j in enumerate(cols):
+        size = _cell(rows_t[0], j).strip("()")
+        a, b, n = (num(x) for x in general[j])
+        dk, kk, rr = (num(x) for x in head[j])
+        t68, _ = (num(x) for x in tcell[j])
+        f, span = num(lens[j][0]), _span(lens[j][1])
+        r = {"designation": size, "d": float(size[1:]), "pitch": coarse.get(size), "avoid": _cell(rows_t[0], j).startswith("("),
+             "dk": dk, "k": kk, "r_max": rr, "n": n, "t_min": t68, "b_min": b, "a_max": a, "f": f,
+             "lengths": sorted({span[0], span[1], *(l for l in series if span[0] < l < span[1])})}
+        if not (r["pitch"] and r["d"] < dk < 2.2 * r["d"] and t68 < kk < dk and n < r["d"]):
+            r["status"] = "unverified"
+            issues.append(f"{size}: d < dk < 2.2 d and t < k do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def socket_countersunk_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 70.3 hexagon socket countersunk head screws (table 6-1-116, second block): b, ds, dk, k, t,
+    e, s and length range on the l series printed below."""
+    rows_t = _inventory_rows("6-1-116")
+    k0 = next(i for i, r in enumerate(rows_t) if i > 0 and _cell(r, 0) == "螺纹规格d")
+    sizes_row, block = rows_t[k0], rows_t[k0 + 1]
+    series, _ = _series(_cell(next(r for r in rows_t[k0:] if _cell(r, 0) == "l系列"), 2))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for j in _size_cols([sizes_row], 2):
+        size = _cell(sizes_row, j).strip("()")
+        v = block[j]
+        b, ds, dk, kk, t, e, s, span = *(num(x) for x in v[:7]), _span(v[7])
+        r = {"designation": size, "d": float(size[1:]), "pitch": coarse.get(size), "avoid": _cell(sizes_row, j).startswith("("),
+             "b": b, "ds_max": ds, "dk": dk, "k": kk, "t_min": t, "e_min": e, "s": s,
+             "lengths": [l for l in series if span[0] <= l <= span[1]]}
+        if not (r["pitch"] and ds == r["d"] and r["d"] < dk and t < kk and s < e and r["lengths"] and r["lengths"][0] == span[0] and r["lengths"][-1] == span[1]):
+            r["status"] = "unverified"
+            issues.append(f"{size}: ds = d < dk, t < k, s < e and the length range do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def slotted_set_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 71/72/73/74/75 slotted set screws (table 6-1-117): slot n, t, point diameters d1, d2, dz, dt,
+    dp, dog length z (GB/T 75 long dog, GB/T 72) and the length range per standard on the l series."""
+    rows_t = _inventory_rows("6-1-117")
+    by = {_cell(r, 0): r for r in rows_t}
+    pts = next(r for r in rows_t if _cell(r, 0).startswith("n(公称)"))
+    zrow, lrow = by["z"], next(r for r in rows_t if _cell(r, 0).startswith("商品规格"))
+    series, _ = _series(_cell(by["l系列"], 2))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for j in _size_cols(rows_t, 2):
+        size = _cell(rows_t[0], j)
+        n, t, d1, d2, dz, dt, dp = (_txt(x) for x in pts[j])
+        z75, z72 = (_txt(x) for x in zrow[j])
+        spans = dict(zip((71, 72, 73, 74, 75), (_span(x) for x in lrow[j])))
+        r = {"designation": size, "d": float(size[1:]), "pitch": num(_cell(rows_t[1], j)), "n": n, "t_max": t, "d1": d1, "d2": d2, "dz_max": dz,
+             "dt_max": dt, "dp_max": dp, "z_75": z75, "z_72": z72,
+             **{f"lengths_{k}": [l for l in series if sp[0] <= l <= sp[1]] if sp else [] for k, sp in spans.items()}}
+        if not (r["pitch"] == coarse.get(size) and dp < r["d"] and n < dp and t < r["d"] and all(not sp or r[f"lengths_{k}"][-1] == sp[1] for k, sp in spans.items())):
+            r["status"] = "unverified"
+            issues.append(f"{size}: pitch, n < dp < d and the length ranges do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def socket_set_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 77/78/79/80 hexagon socket set screws (table 6-1-118): point diameters dp, dt, dz, socket e
+    and s, dog length z (short GB/T 79 ... long) and the length range per standard on the l series. The
+    socket depth t is drawn but not printed."""
+    rows_t = _inventory_rows("6-1-118")
+    by = {_cell(r, 0): r for r in rows_t}
+    pts = next(r for r in rows_t if "p" in _cell(r, 0) and "s(公称)" in _cell(r, 0))
+    zrow = by["z(最大)"]
+    lrows = {int(re.sub(r"\D", "", _cell(r, 1))): r for r in rows_t if re.fullmatch(r"GB/T\s*(77|78|79|80)", _cell(r, 1))}
+    series, _ = _series(_cell(by["l系列"], 2))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for j in _size_cols(rows_t, 2):
+        size = _cell(rows_t[0], j)
+        dp, dt, dz, e, s = (_txt(x) for x in pts[j])
+        zs, zl = (_txt(x) for x in zrow[j])
+        r = {"designation": size, "d": float(size[1:]), "pitch": num(_cell(rows_t[1], j)), "dp_max": dp, "dt_max": dt, "dz_max": dz, "e_min": e, "s": s,
+             "z_short": zs, "z_long": zl}
+        for k, lr in lrows.items():
+            sp = _span(_cell(lr, j))
+            r[f"lengths_{k}"] = [l for l in series if sp[0] <= l <= sp[1]] if sp else []
+        if not (r["pitch"] == coarse.get(size) and s < e and dp < r["d"] and zs < zl and all(r[f"lengths_{k}"] for k in lrows)):
+            r["status"] = "unverified"
+            issues.append(f"{size}: pitch, s < e, dp < d, z short < long and the length ranges do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+_THREADED = {"designation": "thread size", "d": "thread diameter, mm", "pitch": "coarse pitch (GB/T 196), mm", "avoid": "printed in brackets (avoid)"}
+
+SPECS += [
+    {**_OCR, "id": "GB/T 897", "year": 1988, "iso": None, "pages": [130],
+     "description_zh": "双头螺柱（GB/T 897 bm=1d、GB/T 898 bm=1.25d、GB/T 899 bm=1.5d、GB/T 900 bm=2d）：按螺纹规格给出四种拧入端长度 bm，以及每个公称长度 l 的旋螺母端螺纹长度 b。bm=d 一般用于钢对钢，bm=(1.25~1.5)d 用于钢对铸铁，bm=2d 用于钢对铝合金（表注 5）。用于螺柱连接的拧入深度、长度和螺纹长度选型。",
+     "description_en": "Double end studs (GB/T 897 bm = 1d, GB/T 898 bm = 1.25d, GB/T 899 bm = 1.5d, GB/T 900 bm = 2d): the four screw-in lengths bm by thread size, and the nut end thread length b for each nominal length l. bm = d is for steel into steel, (1.25..1.5)d into cast iron and 2d into aluminium alloy (note 5). Used to choose the screw-in length, length and thread length of stud joints.",
+     "title": "Double end studs", "title_zh": "双头螺柱", "family": "stud_joint",
+     "table": "双头螺柱（表 6-1-105，摘自 GB/T 897~900—1988）",
+     "columns": {**_THREADED, "bm_897": "screw-in length bm = 1d (GB/T 897), mm", "bm_898": "bm = 1.25d (GB/T 898), mm", "bm_899": "bm = 1.5d (GB/T 899), mm",
+                 "bm_900": "bm = 2d (GB/T 900), mm", "lengths": "nominal lengths l (from the screw-in end shoulder to the nut end), mm",
+                 "b": "nut end thread length for each length (same order), mm; the 130 row of M12 and up takes the b above the right rule (note 1)",
+                 "avoid_lengths": "lengths printed in brackets"},
+     "extract": studs},
+    {**_OCR, "id": "GB/T 6170", "year": 2000, "iso": "ISO 4032", "pages": [157],
+     "description_zh": "1 型六角螺母（GB/T 6170，A/B 级）：按螺纹规格给出对边 s、对角 e、支承面直径 dw 和螺母高度 m。螺栓、螺柱、地脚螺栓连接的标准螺母。",
+     "description_en": "Hexagon nuts, style 1 (GB/T 6170, grades A and B): width across flats s, width across corners e, bearing face diameter dw and nut height m by thread size. The standard nut of bolted, stud and anchor bolt joints.",
+     "title": "Hexagon nuts, style 1", "title_zh": "1 型六角螺母", "family": "hex_nut",
+     "table": "表 6-1-135（摘自 GB/T 41、GB/T 6170、GB/T 6172.1、GB/T 6174—2000）",
+     "columns": {**_THREADED, "s": "width across flats, mm", "e_min": "width across corners min, mm", "dw_min": "bearing face diameter min, mm", "m": "height max, mm"},
+     "extract": hex_nuts},
+    {**_OCR, "id": "GB/T 6172.1", "year": 2000, "iso": "ISO 4035", "pages": [157],
+     "description_zh": "六角薄螺母（GB/T 6172.1）：按螺纹规格给出 s、e、dw 和薄螺母高度 m。用作防松的锁紧螺母（如地脚螺栓的双螺母）。",
+     "description_en": "Thin hexagon nuts (GB/T 6172.1): s, e, dw and the thin nut height m by thread size. Used as lock nuts, as in the double nuts of anchor bolts.",
+     "title": "Hexagon thin nuts", "title_zh": "六角薄螺母", "family": "hex_nut",
+     "table": "表 6-1-135（摘自 GB/T 41、GB/T 6170、GB/T 6172.1、GB/T 6174—2000）",
+     "columns": {**_THREADED, "s": "width across flats, mm", "e_min": "width across corners min, mm", "dw_min": "bearing face diameter min, mm", "m": "height max, mm"},
+     "extract": thin_nuts},
+    {"id": "GB/T 117", "year": 2000, "iso": "ISO 2339", "key": "designation", "vol": 2, "pages": [243],
+     "description_zh": "圆锥销（GB/T 117，锥度 1:50，A 型磨削）：按小端直径 d（h10）给出端部倒圆 a、商品长度范围与 l 系列。大端直径为 d + l/50。用于两零件的定位，可多次拆装。",
+     "description_en": "Taper pins (GB/T 117, taper 1:50, type A ground): end radius a, length range and the l series by small end diameter d (h10). The large end is d + l/50. Used to locate two parts on each other, removable many times.",
+     "title": "Taper pins", "title_zh": "圆锥销", "family": "taper_pin", "table": "圆锥销（表 6-3-3，摘自 GB/T 117—2000）",
+     "columns": {"designation": "small end diameter d", "d": "small end diameter (h10), mm", "a": "end radius, mm", "lengths": "lengths of the l series within the range, mm"},
+     "extract": taper_pins},
+    {"id": "GB/T 799", "year": 1988, "iso": None, "key": "designation", "vol": 2, "pages": [124],
+     "description_zh": "地脚螺栓（GB/T 799，弯钩式）：按螺纹规格给出螺纹长度 b、弯钩内径 D、钩高 h、展开长度 l1 = l + 常数和商品长度。与基础浇筑在一起，固定设备底座。",
+     "description_en": "Anchor bolts (GB/T 799, hooked): thread length b, bend diameter D, hook height h, developed length l1 = l + constant and the commercial lengths by thread size. Cast into the foundation to hold machine bases down.",
+     "title": "Anchor bolts", "title_zh": "地脚螺栓", "family": "anchor_bolt", "table": "地脚螺栓（表 6-1-99，摘自 GB/T 799—1988）",
+     "columns": {**{k: v for k, v in _THREADED.items() if k != "avoid"}, "b_min": "thread length min, mm", "D": "hook bend diameter, mm", "h": "hook height, mm",
+                 "l1_extra": "developed length l1 = l + this, mm", "lengths": "lengths of the l series within the range, mm"},
+     "extract": anchor_bolts},
+    {**_OCR, "id": "Anchor bolt installation", "year": None, "vol": 1, "pages": [779, 781],
+     "description_zh": "地脚螺栓安装尺寸（手册第 1 卷第 12 章）：按螺纹规格给出设备底座地脚螺栓孔径 D（d < D，表 1-12-4）、一个螺母一个垫圈时底座上方外露长度 L3 ≈ 2d 与螺纹长度 L0 ≈ 3d、双螺母时螺栓端部外露 L2 ≈ (1.5~5)P（表 1-12-5），以及弯钩式和锚定式的最小埋入深度（表 1-12-8，100 号混凝土）。用于地脚螺栓长度与外露长度的校核。",
+     "description_en": "Anchor bolt installation (handbook vol. 1, chapter 12) by thread size: base hole D in the machine base (d < D, table 1-12-4), the exposed length above the base L3 = 2d and thread length L0 = 3d with one nut and washer, the bolt end beyond double nuts L2 = (1.5..5)P (table 1-12-5), and the minimum embedment of hooked and anchor plate bolts (table 1-12-8, grade 100 concrete). Used to check anchor bolt length and exposed length.",
+     "title": "Anchor bolts - Installation", "title_zh": "地脚螺栓安装尺寸", "family": "anchor_bolt",
+     "table": "地脚螺栓的种类和选用（表 1-12-4）、地脚螺栓的外露长度（表 1-12-5）、地脚螺栓埋入深度（表 1-12-8）",
+     "columns": {"designation": "thread size", "d": "thread diameter, mm", "base_hole_D": "bolt hole in the machine base, mm", "L3": "exposed length above the base (one nut, one washer) = 2d, mm",
+                 "L0": "thread length = 3d, mm", "L2_min_P": "bolt end beyond double nuts, min, pitches", "L2_max_P": "bolt end beyond double nuts, max, pitches",
+                 "embed_hooked": "minimum embedment of a hooked bolt [low, high], mm; null when table 1-12-8 has none",
+                 "embed_anchor_plate": "minimum embedment with an anchor plate [low, high], mm"},
+     "extract": anchor_installation},
+    {"id": "GB/T 68", "year": 2000, "iso": "ISO 2009", "key": "designation", "vol": 2, "pages": [135, 138],
+     "description_zh": "开槽沉头螺钉（GB/T 68，90° 沉头）：按螺纹规格给出头部直径 dk、头高 k、槽宽 n、槽深 t、螺纹长度 b 和长度。表 6-1-114 未印 l 系列，长度取本表长度范围端点与表 6-1-111（技术条件相同）的 l 系列中位于范围内的值。头部沉入 90° 锥形沉孔，与零件表面平齐。",
+     "description_en": "Slotted countersunk head screws (GB/T 68, 90 degree head): head diameter dk, head height k, slot n and t, thread length b and lengths by thread size. Table 6-1-114 prints no l series: the lengths are the printed range ends plus the values of the l series of table 6-1-111 (same technical conditions) between them. The head sinks flush into a 90 degree countersink.",
+     "title": "Slotted countersunk head screws", "title_zh": "开槽沉头螺钉", "family": "countersunk_screw",
+     "table": "开槽圆柱头、盘头、沉头、半沉头螺钉（表 6-1-114，GB/T 68、GB/T 69—2000）；l 系列见表 6-1-111",
+     "columns": {**_THREADED, "dk": "head diameter max, mm", "k": "head height max, mm", "r_max": "fillet max, mm", "n": "slot width, mm", "t_min": "slot depth min (GB/T 68), mm",
+                 "b_min": "thread length min, mm", "a_max": "mm", "f": "mm", "lengths": "nominal lengths (overall, head included), mm"},
+     "extract": countersunk_screws},
+    {"id": "GB/T 70.3", "year": 2008, "iso": "ISO 10642", "key": "designation", "vol": 2, "pages": [141],
+     "description_zh": "内六角沉头螺钉（GB/T 70.3，头部 90°~92°）：按螺纹规格给出螺纹长度 b、头部直径 dk、头高 k、内六角对边 s 与深度 t 和长度系列。头部沉入锥形沉孔，与零件表面平齐。",
+     "description_en": "Hexagon socket countersunk head screws (GB/T 70.3, head 90..92 degrees): thread length b, head diameter dk, head height k, socket s and depth t, and the lengths by thread size. The head sinks flush into a countersink.",
+     "title": "Hexagon socket countersunk head screws", "title_zh": "内六角沉头螺钉", "family": "countersunk_screw",
+     "table": "内六角平圆头螺钉、内六角沉头螺钉（表 6-1-116，摘自 GB/T 70.2、GB/T 70.3—2008）",
+     "columns": {**_THREADED, "b": "thread length (reference), mm", "ds_max": "shank diameter max, mm", "dk": "head diameter max, mm", "k": "head height max, mm",
+                 "t_min": "socket depth min, mm", "e_min": "socket across corners min, mm", "s": "socket across flats, mm", "lengths": "nominal lengths (overall), mm"},
+     "extract": socket_countersunk_screws},
+    {"id": "GB/T 71", "year": 1985, "iso": None, "key": "designation", "vol": 2, "pages": [142],
+     "description_zh": "开槽紧定螺钉（GB/T 71 锥端、GB/T 72 锥端定位、GB/T 73 平端、GB/T 74 凹端、GB/T 75 长圆柱端）：按螺纹规格给出槽宽 n、槽深 t、端部直径 dt/dp/dz/d1/d2、圆柱端长 z 与各标准的长度。拧入轮毂螺纹孔，端部顶紧轴面。",
+     "description_en": "Slotted set screws (GB/T 71 cone point, GB/T 72 cone point for locating, GB/T 73 flat point, GB/T 74 cup point, GB/T 75 long dog point): slot n and t, point diameters dt, dp, dz, d1, d2, dog length z and the lengths of each standard by thread size. Screwed into a tapped hub hole, the point bears on the shaft.",
+     "title": "Slotted set screws", "title_zh": "开槽紧定螺钉", "family": "set_screw", "table": "开槽紧定螺钉（表 6-1-117，摘自 GB/T 71~75）",
+     "columns": {**{k: v for k, v in _THREADED.items() if k != "avoid"}, "n": "slot width, mm", "t_max": "slot depth max, mm", "d1": "GB/T 72 point, mm", "d2": "GB/T 72 hole (recommended), mm",
+                 "dz_max": "cup point (GB/T 74), mm", "dt_max": "cone point tip (GB/T 71), mm", "dp_max": "flat or dog point (GB/T 73, 75), mm",
+                 "z_75": "dog length (GB/T 75), mm", "z_72": "point length (GB/T 72), mm", "lengths_71": "GB/T 71 lengths, mm", "lengths_72": "GB/T 72 lengths, mm",
+                 "lengths_73": "GB/T 73 lengths, mm", "lengths_74": "GB/T 74 lengths, mm", "lengths_75": "GB/T 75 lengths, mm"},
+     "extract": slotted_set_screws},
+    {"id": "GB/T 77", "year": 2007, "iso": "ISO 4026", "key": "designation", "vol": 2, "pages": [143],
+     "description_zh": "内六角紧定螺钉（GB/T 77 平端、GB/T 78 锥端、GB/T 79 圆柱端、GB/T 80 凹端）：按螺纹规格给出端部直径 dp/dt/dz、内六角对边 s 与对角 e、圆柱端长 z 与各标准的长度。表中未印内六角深度 t。",
+     "description_en": "Hexagon socket set screws (GB/T 77 flat point, GB/T 78 cone point, GB/T 79 dog point, GB/T 80 cup point): point diameters dp, dt, dz, socket s and e, dog length z and the lengths of each standard by thread size. The socket depth t is not printed.",
+     "title": "Hexagon socket set screws", "title_zh": "内六角紧定螺钉", "family": "set_screw", "table": "内六角紧定螺钉（表 6-1-118，摘自 GB/T 77~80—2007）",
+     "columns": {**{k: v for k, v in _THREADED.items() if k != "avoid"}, "dp_max": "flat or dog point, mm", "dt_max": "cone point tip, mm", "dz_max": "cup point, mm",
+                 "e_min": "socket across corners min, mm", "s": "socket across flats, mm", "z_short": "short dog, mm", "z_long": "long dog, mm",
+                 "lengths_77": "GB/T 77 lengths, mm", "lengths_78": "GB/T 78 lengths, mm", "lengths_79": "GB/T 79 lengths, mm", "lengths_80": "GB/T 80 lengths, mm"},
+     "extract": socket_set_screws},
+]
+
+
+def plain_washers(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 97.1 plain washers, grade A (table 6-1-157, the middle column group): bore d1, outside d2 and
+    thickness h by thread size, preferred and non-preferred sizes."""
+    rows_t = _inventory_rows("6-1-157")
+    rows, issues = [], []
+    preferred = True
+    for r in rows_t[2:]:
+        if _cell(r, 0):
+            preferred = "非" not in _cell(r, 0)
+        for size, d1, d2, h in zip(r[1], r[5], r[6], r[7]):
+            if _txt(d1) is None:
+                continue
+            d = float(size)
+            row = {"designation": f"M{d:g}", "d": d, "preferred": preferred, "d1": num(d1), "d2": num(d2), "h": num(h)}
+            if not (d < row["d1"] < row["d2"] and 0 < row["h"] < row["d1"]):
+                row["status"] = "unverified"
+                issues.append(f"M{d:g}: d < d1 < d2 and h < d1 do not hold")
+            rows.append(row)
+    rows.sort(key=lambda x: x["d"])
+    return rows, issues
+
+
+SPECS += [
+    {"id": "GB/T 97.1", "year": 2002, "iso": "ISO 7089", "key": "designation", "vol": 2, "pages": [175],
+     "description_zh": "平垫圈 A 级（GB/T 97.1）：按螺纹规格给出内径 d1、外径 d2 和厚度 h，含优选与非优选尺寸。螺栓、螺柱和地脚螺栓连接的螺母下垫圈。",
+     "description_en": "Plain washers, grade A (GB/T 97.1): bore d1, outside diameter d2 and thickness h by thread size, preferred and non-preferred sizes. The washer under the nut of bolt, stud and anchor bolt joints.",
+     "title": "Plain washers - Normal series", "title_zh": "平垫圈 A 级", "family": "plain_washer",
+     "table": "平垫圈 C 级、平垫圈 A 级、平垫圈倒角型 A 级（表 6-1-157，摘自 GB/T 95、GB/T 97.1、GB/T 97.2—2002）",
+     "columns": {"designation": "thread size", "d": "thread diameter, mm", "preferred": "preferred size", "d1": "bore, mm", "d2": "outside diameter, mm", "h": "thickness, mm"},
+     "extract": plain_washers},
+]

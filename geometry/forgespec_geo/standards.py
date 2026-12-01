@@ -38,6 +38,7 @@ PARAM_LABELS = {
 }
 
 SCREW_STANDARDS = ("ISO 4762", "ISO 4017", "GB/T 27")
+COUNTERSUNK_STANDARDS = ("GB/T 68", "GB/T 70.3")  # 90 degree heads that sink flush into a countersink
 SEARCH_SIZES = 24  # sizes shown per standard when the query names none; size_count gives the total
 
 
@@ -73,13 +74,22 @@ def parse_designation(designation: str) -> tuple[str, float | None]:
     return text.lower() if "X" in text else text, None
 
 
+def _pin_size(entry: dict[str, Any], size: str) -> tuple[str, float] | None:
+    """'8x40' of a pin standard in the library: (row key '8', length 40)."""
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)X(\d+(?:\.\d+)?)", size.upper()) if entry.get("kind") == "pin" else None
+    return (f"{float(m.group(1)):g}", float(m.group(2))) if m else None
+
+
 def _library_size(entry: dict[str, Any], size: str) -> dict[str, Any] | None:
-    """A size from the standards library table the entry points to, renamed to the entry's fields."""
+    """A size from the standards library table the entry points to, renamed to the entry's fields. A pin
+    size names its length too ('8x40'), which must be one of the row's lengths."""
     link = entry.get("library")
-    row = L.get(link["standard"], size) if link else None
-    if not row or row.get("status") == "unverified":
+    pin = _pin_size(entry, size)
+    row = L.get(link["standard"], pin[0] if pin else size) if link else None
+    if not row or row.get("status") == "unverified" or (pin and pin[1] not in row.get("lengths", [])):
         return None
-    return {name: row[col] for name, col in link["fields"].items() if row.get(col) is not None}
+    out = {name: row[col] for name, col in link["fields"].items() if row.get(col) is not None}
+    return {**out, "length": pin[1]} if pin else out
 
 
 def size_entry(standard: str, size: str) -> dict[str, Any] | None:
@@ -95,12 +105,18 @@ def available_sizes(standard: str) -> list[str]:
     if not entry:
         return []
     link = entry.get("library")
-    extra = [r[L.standard(link["standard"])["key"]] for r in L.rows(link["standard"]) if r.get("status") != "unverified"] if link else []
+    rows = [r for r in L.rows(link["standard"]) if r.get("status") != "unverified"] if link else []
+    key = L.standard(link["standard"])["key"] if link else None
+    extra = [f"{r[key]}x{l:g}" for r in rows for l in r["lengths"]] if entry.get("kind") == "pin" else [r[key] for r in rows]
     return list(dict.fromkeys([*entry["sizes"], *extra]))
 
 
 def nearest_sizes(standard: str, size: str, n: int = 3) -> list[str]:
     sizes = available_sizes(standard)
+    pin = _pin_size(table()["standards"].get(standard) or {}, size)
+    if pin:
+        d, length = float(pin[0]), pin[1]
+        return sorted(sizes, key=lambda s: (abs(float(s.split("x")[0]) - d), abs(float(s.split("x")[1]) - length)))[:n]
     m = re.match(r"M(\d+(?:\.\d+)?)", size.upper())
     if not m:
         return sizes[:n]
@@ -163,6 +179,12 @@ def counterbore(size: str) -> tuple[float, float] | None:
     if dia is None or head is None:
         return None
     return float(dia), float(head["head_height"]) + float(rule["depth_clearance_mm"])
+
+
+def countersink(standard: str, size: str) -> tuple[float, float] | None:
+    """Countersink for a GB/T 68 / GB/T 70.3 head: diameter at the surface = head dk, depth = head k (90 degrees)."""
+    head = size_entry(standard, size) if standard in COUNTERSUNK_STANDARDS else None
+    return (float(head["head_diameter"]), float(head["head_height"])) if head else None
 
 
 def thread(size: str) -> dict[str, float] | None:

@@ -1,0 +1,133 @@
+{
+ "volume": 1,
+ "page": 779,
+ "method": "vision transcription by claude-opus-5-5",
+ "tables": [
+  {
+   "caption": "1-12-4",
+   "continued": false,
+   "title": "地脚螺栓的种类和选用",
+   "standard": null,
+   "columns": [
+    "d",
+    "D"
+   ],
+   "units": {
+    "D": "mm"
+   },
+   "notes": [
+    "Page printed as 1-754. Only the selection block of the 选用 column is transcribed: 地脚螺栓直径 d < 设备底座上地脚螺栓孔径 D.",
+    "地脚螺栓、螺母和垫圈一般是随机带来的，应符合设计和设备安装说明书的规定。无规定时可参照下列原则选用。",
+    "地脚螺栓长度按施工图规定，无规定时可按下式确定：L1 = 15D + S + (5~10) mm，式中 L1——地脚螺栓长度，mm；D——地脚螺栓直径，mm；S——垫铁高度，机座和螺母厚度以及预留余量（2~3 牙）的总和，mm。",
+    "短地脚螺栓（死地脚螺栓）：往往与基础浇筑在一起；长度一般为 100~1000mm；头部制成开叉式或带钩的形状。长地脚螺栓（活地脚螺栓）与锚板一起使用，长度一般为 1~4m。"
+   ],
+   "rows": [
+    [
+     "M8",
+     "15"
+    ],
+    [
+     "M10",
+     "17"
+    ],
+    [
+     "M12",
+     "20"
+    ],
+    [
+     "M16",
+     "24"
+    ],
+    [
+     "M20",
+     "28"
+    ],
+    [
+     "M24",
+     "34"
+    ],
+    [
+     "M30",
+     "40"
+    ],
+    [
+     "M36",
+     "46"
+    ],
+    [
+     "M42",
+     "52"
+    ],
+    [
+     "M48",
+     "58"
+    ],
+    [
+     "M56",
+     "66"
+    ],
+    [
+     "M64",
+     "74"
+    ],
+    [
+     "M72",
+     "82"
+    ],
+    [
+     "M80",
+     "90"
+    ],
+    [
+     "M90",
+     "100"
+    ],
+    [
+     "M100",
+     "110"
+    ],
+    [
+     "M110",
+     "120"
+    ],
+    [
+     "M125",
+     "135"
+    ],
+    [
+     "M140",
+     "155"
+    ],
+    [
+     "M160",
+     "175"
+    ]
+   ]
+  },
+  {
+   "caption": "1-12-5",
+   "continued": false,
+   "title": "地脚螺栓的外露长度",
+   "standard": null,
+   "columns": [
+    "安装型式",
+    "外露长度"
+   ],
+   "units": {},
+   "notes": [
+    "Figure: L from the top of the grout (underside of the machine base) to the bolt end; L3 from the washer seat (top of the base flange) to the bolt end; L0 thread length from the bolt end; L2 bolt end beyond the nut.",
+    "说明：L 及 L0 太大或太小都会影响设备安装。"
+   ],
+   "rows": [
+    [
+     "一个螺母，一个垫圈",
+     "L3 ≈ 2d, L0 ≈ 3d"
+    ],
+    [
+     "两个螺母（一个标准型，一个扁螺母），一个垫圈",
+     "L2 ≈ (1.5~5)P，式中 L0——螺纹长度，P——螺距，L2——螺栓端部外露长度"
+    ]
+   ]
+  }
+ ]
+}

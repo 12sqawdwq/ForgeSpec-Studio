@@ -102,6 +102,10 @@ def run_checks(job) -> list[dict[str, Any]]:
             if (hs.type if hs else _values(hole[1]).get("hole_type")) == "tapped":
                 tapped_pairs.add(frozenset((fast[0]["instanceId"], hole[0]["instanceId"])))
     clashes = []
+    threaded, joint_checks = _stud_anchor_checks(design, parts, inst)
+    out += joint_checks
+    pinned, pin_checks = _pin_checks(job, parts, inst)
+    out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
     out += mesh_checks
     seated, seal_checks = _seal_checks(design, parts, inst)
@@ -112,8 +116,8 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _plain_bearing_checks(design, parts, inst)
     out += _chain_checks(design, parts, inst)
     for p, q in combinations(job.placed, 2):
-        if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated:
-            continue  # tapped threads overlap by design; an O-ring in its groove is squeezed (seal check)
+        if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated | threaded | pinned:
+            continue  # tapped threads overlap by design; an O-ring in its groove is squeezed (seal check); a taper pin seats in its reamed hole
         b1, b2 = p.shape.bounding_box(), q.shape.bounding_box()
         if b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z:
             continue
@@ -152,7 +156,16 @@ def run_checks(job) -> list[dict[str, Any]]:
             problems.append(f"hole size {hv.get('hole_size')} != screw {size}")
         if hpart["family"] == "spacer" and float(hv.get("inner_diameter_mm") or 0) <= float(d or 0):
             problems.append(f"spacer bore Ø{hv.get('inner_diameter_mm')} does not clear d={d}")
-        if hv.get("hole_type") in ("clearance", "counterbore"):
+        countersunk = fpart["standard"]["standard"] in S.COUNTERSUNK_STANDARDS
+        if hv.get("hole_type") == "countersink":
+            sink = S.countersink(fpart["standard"]["standard"], size)
+            if sink is None:
+                problems.append(f"countersink takes a GB/T 68 / GB/T 70.3 countersunk screw, not {fpart['standard']['standard']}")
+            elif abs(float(hv.get("countersink_diameter_mm") or 0) - sink[0]) > 1e-6:
+                problems.append(f"countersink Ø{S.fmt(float(hv.get('countersink_diameter_mm') or 0))} != head dk {S.fmt(sink[0])}: the head does not sit flush")
+        elif countersunk and hv.get("hole_type") in ("clearance", "counterbore"):
+            problems.append(f"{fpart['standard']['standard']} countersunk head needs a countersink, not a {hv.get('hole_type')} hole")
+        if hv.get("hole_type") in ("clearance", "counterbore", "countersink"):
             clr = hv.get("clearance_diameter_mm")
             iso = S.clearance_hole(size)
             if clr is None or clr <= d:
@@ -177,7 +190,8 @@ def run_checks(job) -> list[dict[str, Any]]:
         msg = (f"{size} fitted bolt ↔ {hpart['name']} reamed holes Ø{S.fmt(hv['reamed_diameter_mm'])} = shank ds (GB/T 27, hole H9 / shank h9)"
                if hv.get("hole_type") == "reamed" else
                f"{size} screw ↔ {hpart['name']} holes: clearance Ø{S.fmt(hv.get('clearance_diameter_mm') or 0)}"
-               + (f", counterbore Ø{S.fmt(hv['counterbore_diameter_mm'])} x {S.fmt(hv['counterbore_depth_mm'])}" if hv.get("hole_type") == "counterbore" else ""))
+               + (f", counterbore Ø{S.fmt(hv['counterbore_diameter_mm'])} x {S.fmt(hv['counterbore_depth_mm'])}" if hv.get("hole_type") == "counterbore" else "")
+               + (f", countersink Ø{S.fmt(hv['countersink_diameter_mm'])} 90° (head flush)" if hv.get("hole_type") == "countersink" else ""))
         out.append(_check(f"{mid}:fit", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, fpart["id"]))
 
         if hv.get("hole_type") != "tapped" and fv.get("min_length_mm") is not None and mid not in seen_length:
@@ -517,6 +531,102 @@ def _mesh_checks(design, parts, inst) -> tuple[dict[frozenset, bool], list[dict[
             msg += (f", centre distance {S.fmt(round(a, 3))} mm; tooth thickness allowance for backlash"
                     f" j_bn ≥ {G.min_backlash(float(va['module_mm']), a):.3f} mm (ISO/TR 10064-2)")
         out.append(_check(f"{m['id']}:mesh", "assembly", "pass", msg))
+    return pairs, out
+
+
+def _hole_kind(part: dict[str, Any], iface: str) -> tuple[str | None, str | None, float | None]:
+    """(hole type, thread size, drilled diameter) of a custom part's hole interface."""
+    hs = hole_sets(part["family"], _values(part)).get(iface)
+    v = _values(part)
+    if hs:
+        return hs.type, hs.size, hs.diameter or S.clearance_hole(hs.size)
+    return v.get("hole_type"), v.get("hole_size"), v.get("clearance_diameter_mm") or v.get("tap_drill_diameter_mm")
+
+
+def _stud_anchor_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, Any]]]:
+    """A stud joint mated to a tapped part: engagement of bm for that part's material (table 6-1-105 note
+    5), the hole's thread, the clamp and the nut end thread; its thread overlaps the tapped hole by design.
+    An anchor bolt mated to a machine base: exposed length (table 1-12-5), embedment (table 1-12-8), base
+    hole and the stated base thickness against the base part."""
+    from . import fasteners
+    from .analysis import _material_class
+    from .families import resolve_family
+
+    pairs, out = set(), []
+    for m in design["assembly"]["mates"]:
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        fam = {id(p): resolve_family(p.get("family") or "") if p["kind"] == "custom" else None for _, p in ends}
+        joint = next(((e, p) for e, p in ends if fam[id(p)] in ("stud_joint", "anchor_bolt")), None)
+        host = next(((e, p) for e, p in ends if joint and p is not joint[1] and fam[id(p)] and fam[id(p)] not in ("stud_joint", "anchor_bolt")), None)
+        if joint is None or host is None or not host[0]["interface"].endswith("holes"):
+            continue
+        (je, jp), (he, hp) = joint, host
+        typ, size, dia = _hole_kind(hp, he["interface"])
+        v = _values(jp)
+        if fam[id(jp)] == "stud_joint":
+            if fasteners.stud_row(v) is None:
+                continue
+            if typ == "tapped":
+                pairs.add(frozenset((je["instanceId"], he["instanceId"])))
+            mat = _material_class(hp.get("material")) if typ == "tapped" else None
+            problems = fasteners.stud_problems(v, mat, size if typ == "tapped" else None)
+            if typ != "tapped":
+                problems.append(f"{hp['name']}.{he['interface']} is a {typ} hole: mate the stud to the tapped part")
+            x = fasteners.stud_row(v)
+            k = fasteners.SCREW_IN.get(mat or str(v.get("screw_in_material") or "steel"), (None, 1.0, ""))
+            msg = (f"{x['standard']} {v['thread_size']}x{S.fmt(x['l'])}: bm {S.fmt(x['bm'])} >= {S.fmt(k[1])}d into {hp['name']} ({k[2] or 'steel'}), "
+                   f"clamp {S.fmt(x['clamp'])} + washer + nut + 2P <= l, thread b {S.fmt(x['b'])} below the washer seat")
+            out.append(_check(f"{m['id']}:engagement_length", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, jp["id"]))
+        else:
+            if fasteners.anchor_row(v) is None:
+                continue
+            problems = fasteners.anchor_problems(v, float(dia) if dia else None)
+            tp = FAMILIES[fam[id(hp)]].thickness_param
+            if tp and _values(hp).get(tp) is not None and abs(float(_values(hp)[tp]) - float(v["base_thickness_mm"])) > 1e-6:
+                problems.append(f"base_thickness_mm {S.fmt(float(v['base_thickness_mm']))} != {hp['name']} {tp} {S.fmt(float(_values(hp)[tp]))}")
+            x = fasteners.anchor_row(v)
+            msg = (f"GB/T 799 {v['thread_size']}x{S.fmt(x['l'])}: exposed {S.fmt(x['exposed'])} above {hp['name']} (table 1-12-5), "
+                   f"embedment {S.fmt(x['embed'])}" + (f" >= {S.fmt(x['embed_min'])} (table 1-12-8)" if x["embed_min"] else "") + f", hole Ø{S.fmt(float(dia or 0))} clears d")
+            out.append(_check(f"{m['id']}:exposed_length", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, jp["id"]))
+    return pairs, out
+
+
+def _pin_checks(job, parts, inst) -> tuple[set[frozenset], list[dict[str, Any]]]:
+    """Every GB/T 117 taper pin copy must sit on the axis of a pin hole in at least two parts (the parts it
+    locates) and reach into each; pin and holes share the diameter d. A taper pin bears in its reamed 1:50
+    hole by design (the hole is drawn straight at d), so those pairs skip interference."""
+    from build123d import Location
+
+    def at(loc, p):
+        return (loc * Location(tuple(p))).position
+
+    pins = [pl for pl in job.placed if parts[pl.part_id]["kind"] == "standard" and parts[pl.part_id]["standard"]["standard"] == "GB/T 117"]
+    if not pins:
+        return set(), []
+    holed = [(pl, h) for pl in job.placed if parts[pl.part_id]["kind"] == "custom"
+             for h in hole_frames(parts[pl.part_id]["family"], _values(parts[pl.part_id])).get("pin_holes", [])]
+    pairs, out = set(), []
+    for pin in pins:
+        v = _values(parts[pin.part_id])
+        o = at(pin.loc, (0, 0, 0))
+        z = at(pin.loc, (0, 0, 1)) - o
+        hit, problems = [], []
+        for pl, h in holed:
+            ho, hz = at(pl.loc, h.pos), at(pl.loc, h.dir) - at(pl.loc, (0, 0, 0))
+            if abs(abs(z.dot(hz)) - 1) > 1e-6 or (ho - o).cross(z).length > 0.01:
+                continue
+            hit.append(pl)
+            hv = _values(parts[pl.part_id])
+            if abs(float(hv["pin_diameter_mm"]) - float(v["diameter_mm"])) > 1e-6:
+                problems.append(f"{pl.node} pin hole Ø{S.fmt(float(hv['pin_diameter_mm']))} != pin d {S.fmt(float(v['diameter_mm']))}")
+            span = sorted(((ho - o).dot(z), (ho + hz * h.depth - o).dot(z)))
+            if span[1] <= 0 or span[0] >= float(v["length_mm"]):
+                problems.append(f"pin does not reach into {pl.node}")
+            pairs.add(frozenset((pin.instance_id, pl.instance_id)))
+        if len({pl.node for pl in hit}) < 2:
+            problems.append(f"on the axis of {len(hit)} pin hole(s); it must locate two parts")
+        msg = f"GB/T 117 {S.fmt(float(v['diameter_mm']))}x{S.fmt(float(v['length_mm']))} on the common axis of the pin holes in " + ", ".join(pl.node for pl in hit)
+        out.append(_check(f"{pin.node}:pin_holes_coaxial", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, pin.part_id))
     return pairs, out
 
 

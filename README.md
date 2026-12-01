@@ -34,6 +34,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Standard fasteners: ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, DIN 6885, DIN 471](docs/images/gallery/fasteners.png)
 
+**Studs, pins, anchor bolts, countersunk and set screws**: a stud_joint is a GB/T 897-900 double end stud with its GB/T 6170 nut and GB/T 97.1 washer; the screw-in length bm follows the tapped part's material (d steel, 1.25d cast iron, 2d aluminium), and the check requires that engagement, the clamp with washer, nut and 2P, and a thread b that reaches below the washer. GB/T 117 taper pins sit in the pin_holes of two plates or blocks and must lie on their common axis. An anchor_bolt is a GB/T 799 hooked bolt whose exposed length (L3 = 2d, or 1.5P..5P beyond double nuts), base hole and minimum embedment come from the handbook's installation tables 1-12-4, 1-12-5 and 1-12-8. GB/T 68 and GB/T 70.3 countersunk screws sit flush in 90° countersinks, and GB/T 71, 73, 74, 75, 77 and 78 set screws take their points and lengths from the tables. Nuts (ISO 4032) and washers (ISO 7089) now read GB/T 6170 and GB/T 97.1. Threads are plain cylinders, taper pin holes are drawn straight at d, and the anchor hook is a half torus of the printed bend D.
+
+![Fastener joints: GB/T 898 studs in cast iron, GB/T 117 taper pins, GB/T 799 anchor bolts with one and two nuts, GB/T 70.3 countersunk screws, GB/T 75 set screw](docs/images/gallery/fastener-joints.png)
+
 **Rolling bearings**: deep groove, angular contact, self-aligning ball, cylindrical roller, spherical roller, single, double and four-row tapered roller, and thrust ball bearings (GB/T 276, 292, 281, 283, 288, 297, 299, 300, 301), sized from handbook tables (garbled pages transcribed from page images). Modelled with rings and rolling elements inside the standard envelope; element size and count are illustrative where the table does not give them, and cages and seals are not modelled.
 
 ![Rolling bearings: deep groove 6205, angular contact 7206C, thrust 51208](docs/images/gallery/bearings.png)

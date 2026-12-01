@@ -43,6 +43,39 @@ function rackDrive(): DesignSpec {
   d.assembly.instances.find((i) => i.id === "screw")!.qty = 5;
   return d;
 }
+// Named-interface mates and instance quantities for the fastener joints.
+const at = (a: string, ai: string, b: string, bi: string, type: string): Mate => [a, b, type, { a: { instanceId: a, interface: ai }, b: { instanceId: b, interface: bi } }];
+function withQty(d: DesignSpec, qty: Record<string, number>): DesignSpec {
+  for (const i of d.assembly.instances) i.qty = qty[i.id] ?? i.qty;
+  return d;
+}
+const corners = (extra: Record<string, number | string>) => ({ hole_pattern: "corners", ...extra });
+// A cast iron block with M10 tapped holes, a 20 mm cover and four GB/T 898 studs with nuts and washers.
+function studJoint(): DesignSpec {
+  const block = { ...custom("block", "block", corners({ length_mm: 120, width_mm: 80, height_mm: 40, hole_size: "M10", hole_type: "tapped", edge_distance_mm: 15 })), material: "HT200 铸铁" };
+  return withQty(spec("stud joint", [block, custom("cover", "plate", corners({ length_mm: 120, width_mm: 80, thickness_mm: 20, hole_size: "M10", edge_distance_mm: 15 })),
+    custom("stud", "stud_joint", { thread_size: "M10", screw_in_material: "cast_iron", clamp_thickness_mm: 20 })], undefined,
+    [at("cover", "bottom", "block", "top", "coincident"), at("stud", "axis", "block", "holes", "coaxial")]), { stud: 4 });
+}
+// Two plates located by two GB/T 117 8x40 taper pins and held by four M8 screws.
+function pinnedPlates(): DesignSpec {
+  const plate = (id: string, extra: Record<string, number | string>) =>
+    custom(id, "plate", corners({ length_mm: 120, width_mm: 80, thickness_mm: 20, hole_size: "M8", edge_distance_mm: 12, pin_diameter_mm: 8, ...extra }));
+  return withQty(spec("taper pins", [plate("lower", { hole_type: "tapped" }), plate("upper", {}), std("pin", "GB/T 117", "8x40"), std("screw", "ISO 4762", "M8")], undefined,
+    [at("upper", "bottom", "lower", "top", "coincident"), at("pin", "axis", "lower", "pin_holes", "coaxial"),
+     at("screw", "head_seat", "upper", "holes", "fastened"), at("screw", "thread", "lower", "holes", "fastened")]), { pin: 2, screw: 4 });
+}
+// A 25 mm machine base held down by four GB/T 799 M20 anchor bolts (base hole D 28 from table 1-12-4).
+function anchoredBase(nuts: string): DesignSpec {
+  return withQty(spec("anchor bolts", [custom("base", "plate", corners({ length_mm: 600, width_mm: 400, thickness_mm: 25, hole_size: "M20", edge_distance_mm: 50, clearance_diameter_mm: 28 })),
+    custom("anchor", "anchor_bolt", { thread_size: "M20", base_thickness_mm: 25, nuts })], undefined, [at("anchor", "axis", "base", "holes", "coaxial")]), { anchor: 4 });
+}
+// A cover held by four GB/T 70.3 countersunk screws, flush in its countersinks.
+function countersunkCover(): DesignSpec {
+  return withQty(spec("countersunk screws", [custom("block", "block", corners({ length_mm: 100, width_mm: 60, height_mm: 30, hole_size: "M8", hole_type: "tapped", edge_distance_mm: 12 })),
+    custom("cover", "plate", corners({ length_mm: 100, width_mm: 60, thickness_mm: 12, hole_size: "M8", hole_type: "countersink", edge_distance_mm: 12 })), std("screw", "GB/T 70.3", "M8")],
+    undefined, [at("cover", "bottom", "block", "top", "coincident"), at("screw", "head_seat", "cover", "holes", "fastened"), at("screw", "thread", "block", "holes", "fastened")]), { screw: 4 });
+}
 // Two shafts seated in a coupling: each shaft end sits on the coupling's shaft_a / shaft_b seat.
 const seat = (iface: string, shaft: string, end: string) =>
   ({ a: { instanceId: "c", interface: iface }, b: { instanceId: shaft, interface: end } });
@@ -89,6 +122,17 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "dowel", label: "ISO 8734 8x32", spec: one(std("p", "ISO 8734", "8x32")) },
       { slug: "key", label: "DIN 6885 6x6x28", spec: one(std("p", "DIN 6885", "6x6x28")) },
       { slug: "circlip", label: "DIN 471 12", spec: one(std("p", "DIN 471", "12")) },
+    ],
+  },
+  {
+    category: "fastener-joints", title: "Studs, pins, anchor bolts, countersunk and set screws (GB/T 897-900, 117, 799, 68, 70.3, 71-78)",
+    items: [
+      { slug: "stud-joint", label: "GB/T 898 M10x35 studs in cast iron", spec: studJoint() },
+      { slug: "taper-pins", label: "GB/T 117 8x40 pins locating two plates", spec: pinnedPlates() },
+      { slug: "anchor-bolts", label: "GB/T 799 M20x300 anchor bolts", spec: anchoredBase("one") },
+      { slug: "anchor-double-nut", label: "GB/T 799 M20, double nuts", spec: anchoredBase("two") },
+      { slug: "countersunk", label: "GB/T 70.3 M8x20 countersunk screws", spec: countersunkCover() },
+      { slug: "set-screw", label: "GB/T 75 M8x20 dog point set screw", spec: one(std("p", "GB/T 75", "M8x20")) },
     ],
   },
   {

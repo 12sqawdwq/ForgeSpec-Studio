@@ -1,0 +1,280 @@
+{
+ "description": {
+  "zh": "1 型六角螺母（GB/T 6170，A/B 级）：按螺纹规格给出对边 s、对角 e、支承面直径 dw 和螺母高度 m。螺栓、螺柱、地脚螺栓连接的标准螺母。",
+  "en": "Hexagon nuts, style 1 (GB/T 6170, grades A and B): width across flats s, width across corners e, bearing face diameter dw and nut height m by thread size. The standard nut of bolted, stud and anchor bolt joints."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 157 页「表 6-1-135（摘自 GB/T 41、GB/T 6170、GB/T 6172.1、GB/T 6174—2000）」，手册注明摘自 GB/T 6170—2000，对应 ISO 4032。该页 PDF 文字层为乱码，先按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 157, table \"表 6-1-135（摘自 GB/T 41、GB/T 6170、GB/T 6172.1、GB/T 6174—2000）\", which the handbook cites as GB/T 6170—2000 (ISO counterpart: ISO 4032). The page's PDF text layer is garbled, so the table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 6170",
+ "layer": "L1",
+ "title": "Hexagon nuts, style 1",
+ "title_zh": "1 型六角螺母",
+ "year": 2000,
+ "iso": "ISO 4032",
+ "family": "hex_nut",
+ "key": "designation",
+ "columns": {
+  "designation": "thread size",
+  "d": "thread diameter, mm",
+  "pitch": "coarse pitch (GB/T 196), mm",
+  "avoid": "printed in brackets (avoid)",
+  "s": "width across flats, mm",
+  "e_min": "width across corners min, mm",
+  "dw_min": "bearing face diameter min, mm",
+  "m": "height max, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   157
+  ],
+  "table": "表 6-1-135（摘自 GB/T 41、GB/T 6170、GB/T 6172.1、GB/T 6174—2000）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "M1.6",
+   "d": 1.6,
+   "pitch": 0.35,
+   "avoid": false,
+   "s": 3.2,
+   "e_min": 3.4,
+   "dw_min": 2.4,
+   "m": 1.3
+  },
+  {
+   "designation": "M2",
+   "d": 2.0,
+   "pitch": 0.4,
+   "avoid": false,
+   "s": 4.0,
+   "e_min": 4.3,
+   "dw_min": 3.1,
+   "m": 1.6
+  },
+  {
+   "designation": "M2.5",
+   "d": 2.5,
+   "pitch": 0.45,
+   "avoid": false,
+   "s": 5.0,
+   "e_min": 5.5,
+   "dw_min": 4.1,
+   "m": 2.0
+  },
+  {
+   "designation": "M3",
+   "d": 3.0,
+   "pitch": 0.5,
+   "avoid": false,
+   "s": 5.5,
+   "e_min": 6.0,
+   "dw_min": 4.6,
+   "m": 2.4
+  },
+  {
+   "designation": "M3.5",
+   "d": 3.5,
+   "pitch": 0.6,
+   "avoid": true,
+   "s": 6.0,
+   "e_min": 6.6,
+   "dw_min": 5.1,
+   "m": 2.8
+  },
+  {
+   "designation": "M4",
+   "d": 4.0,
+   "pitch": 0.7,
+   "avoid": false,
+   "s": 7.0,
+   "e_min": 7.7,
+   "dw_min": 5.9,
+   "m": 3.2
+  },
+  {
+   "designation": "M5",
+   "d": 5.0,
+   "pitch": 0.8,
+   "avoid": false,
+   "s": 8.0,
+   "e_min": 8.8,
+   "dw_min": 6.9,
+   "m": 4.7
+  },
+  {
+   "designation": "M6",
+   "d": 6.0,
+   "pitch": 1.0,
+   "avoid": false,
+   "s": 10.0,
+   "e_min": 11.0,
+   "dw_min": 8.9,
+   "m": 5.2
+  },
+  {
+   "designation": "M8",
+   "d": 8.0,
+   "pitch": 1.25,
+   "avoid": false,
+   "s": 13.0,
+   "e_min": 14.4,
+   "dw_min": 11.6,
+   "m": 6.8
+  },
+  {
+   "designation": "M10",
+   "d": 10.0,
+   "pitch": 1.5,
+   "avoid": false,
+   "s": 16.0,
+   "e_min": 17.8,
+   "dw_min": 14.6,
+   "m": 8.4
+  },
+  {
+   "designation": "M12",
+   "d": 12.0,
+   "pitch": 1.75,
+   "avoid": false,
+   "s": 18.0,
+   "e_min": 20.0,
+   "dw_min": 16.6,
+   "m": 10.8
+  },
+  {
+   "designation": "M14",
+   "d": 14.0,
+   "pitch": 2.0,
+   "avoid": true,
+   "s": 21.0,
+   "e_min": 23.4,
+   "dw_min": 19.6,
+   "m": 12.8
+  },
+  {
+   "designation": "M16",
+   "d": 16.0,
+   "pitch": 2.0,
+   "avoid": false,
+   "s": 24.0,
+   "e_min": 26.8,
+   "dw_min": 22.5,
+   "m": 14.8
+  },
+  {
+   "designation": "M18",
+   "d": 18.0,
+   "pitch": 2.5,
+   "avoid": true,
+   "s": 27.0,
+   "e_min": 29.6,
+   "dw_min": 24.9,
+   "m": 15.8
+  },
+  {
+   "designation": "M20",
+   "d": 20.0,
+   "pitch": 2.5,
+   "avoid": false,
+   "s": 30.0,
+   "e_min": 33.0,
+   "dw_min": 27.7,
+   "m": 18.0
+  },
+  {
+   "designation": "M22",
+   "d": 22.0,
+   "pitch": 2.5,
+   "avoid": true,
+   "s": 34.0,
+   "e_min": 37.3,
+   "dw_min": 31.4,
+   "m": 19.4
+  },
+  {
+   "designation": "M24",
+   "d": 24.0,
+   "pitch": 3.0,
+   "avoid": false,
+   "s": 36.0,
+   "e_min": 39.6,
+   "dw_min": 33.3,
+   "m": 21.5
+  },
+  {
+   "designation": "M27",
+   "d": 27.0,
+   "pitch": 3.0,
+   "avoid": true,
+   "s": 41.0,
+   "e_min": 45.2,
+   "dw_min": 38.0,
+   "m": 23.8
+  },
+  {
+   "designation": "M30",
+   "d": 30.0,
+   "pitch": 3.5,
+   "avoid": false,
+   "s": 46.0,
+   "e_min": 50.9,
+   "dw_min": 42.8,
+   "m": 25.6
+  },
+  {
+   "designation": "M36",
+   "d": 36.0,
+   "pitch": 4.0,
+   "avoid": false,
+   "s": 55.0,
+   "e_min": 60.8,
+   "dw_min": 51.1,
+   "m": 31.0
+  },
+  {
+   "designation": "M42",
+   "d": 42.0,
+   "pitch": 4.5,
+   "avoid": false,
+   "s": 65.0,
+   "e_min": 71.3,
+   "dw_min": 60.0,
+   "m": 34.0
+  },
+  {
+   "designation": "M48",
+   "d": 48.0,
+   "pitch": 5.0,
+   "avoid": false,
+   "s": 75.0,
+   "e_min": 82.6,
+   "dw_min": 69.5,
+   "m": 38.0
+  },
+  {
+   "designation": "M56",
+   "d": 56.0,
+   "pitch": 5.5,
+   "avoid": false,
+   "s": 85.0,
+   "e_min": 93.6,
+   "dw_min": 78.7,
+   "m": 45.0
+  },
+  {
+   "designation": "M64",
+   "d": 64.0,
+   "pitch": 6.0,
+   "avoid": false,
+   "s": 95.0,
+   "e_min": 104.9,
+   "dw_min": 88.2,
+   "m": 51.0
+  }
+ ]
+}

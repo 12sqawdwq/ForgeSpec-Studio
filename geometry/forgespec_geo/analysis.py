@@ -20,7 +20,7 @@ from . import rules as RL
 from .rules import expr as rule_expr
 from .engine import crank_flange_inner_face
 from .engine import layout as engine_layout
-from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
+from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, pin_hole_x, resolve_family
 from .flatten import flatten, is_hierarchical
 from .spec import DesignSpec, Gap, Mate, MateEnd, Param, PartDef, Question, QuestionOption, dump
 
@@ -557,7 +557,7 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
     pb = Params(part)
     known = {p.name for p in fam.params}
     for name in pb.user:
-        if name not in known and name not in ("clearance_diameter_mm", "counterbore_diameter_mm", "counterbore_depth_mm"):
+        if name not in known and name not in ("clearance_diameter_mm", "counterbore_diameter_mm", "counterbore_depth_mm", "countersink_diameter_mm", "countersink_depth_mm"):
             ctx.warnings.append(f"part '{part.id}': param '{name}' is not used by family '{fam_name}' and was dropped")
 
     for spec in fam.params:
@@ -591,6 +591,7 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
     if fam.hole_interfaces:
         _hole_rules(ctx, part, fam_name, pb)
     _shape_rules(ctx, part, fam_name, pb)
+    _pin_hole_rules(ctx, part, fam_name, pb)
 
     if not part.material:
         part.material = DEFAULT_MATERIAL
@@ -741,8 +742,13 @@ def _hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
         return
     d = t["d"]
     hole_type = v.get("hole_type", "clearance")
-    if hole_type in ("clearance", "counterbore"):
+    if hole_type in ("clearance", "counterbore", "countersink"):
         clr = S.clearance_hole(size)
+        if "clearance_diameter_mm" not in pb.user and clr is None:
+            pb.put("clearance_diameter_mm", "通孔直径", None, "missing", required=True)
+            ctx.gap(part.id, "clearance_diameter_mm", "missing", f"ISO 273 通孔表没有 {size}，{part.name} 需给出通孔直径", True,
+                    ("通孔直径用多少？", f"通孔需大于螺纹公称直径 {S.fmt(d)} mm（地脚螺栓按其 base_hole_mm）", []))
+            return
         if "clearance_diameter_mm" not in pb.user:
             pb.put("clearance_diameter_mm", "通孔直径", clr, "derived", rule=f"ISO 273 medium: {size} -> {S.fmt(clr)}")
         else:
@@ -772,6 +778,21 @@ def _hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
             if v["counterbore_depth_mm"] < head["head_height"]:
                 ctx.gap(part.id, "counterbore_depth_mm", "conflict", f"沉孔深 {S.fmt(v['counterbore_depth_mm'])} 小于螺钉头高 {S.fmt(head['head_height'])}，螺钉头会露出", True,
                         ("沉孔深度用多少？", "沉孔深度需不小于螺钉头高度", [(f"{S.fmt(cb_h)} mm", S.fmt(cb_h), True)]))
+    if hole_type == "countersink":
+        head_std = _head_standard_for(ctx, part.id) or "GB/T 70.3"
+        sink = S.countersink(head_std, size)
+        if sink is None:
+            ctx.gap(part.id, "hole_type", "conflict", f"沉头孔需配 GB/T 68 或 GB/T 70.3 沉头螺钉，{head_std} {size} 没有沉头尺寸", True,
+                    (f"{part.name} 的孔改成哪种？", "沉头孔按沉头螺钉头部 dk、k 加工", [("通孔", "clearance", True), ("沉孔（ISO 4762）", "counterbore", False)]))
+        else:
+            for name, label, value in (("countersink_diameter_mm", "沉头孔直径", sink[0]), ("countersink_depth_mm", "沉头孔深度", sink[1])):
+                pb.put(name, label, value, "derived", rule=f"{head_std} {size}: head dk {S.fmt(sink[0])}, k {S.fmt(sink[1])}, 90°")
+            thick = v.get(FAMILIES[fam].thickness_param) if FAMILIES[fam].thickness_param else None
+            if thick is not None and float(thick) < sink[1] + 0.5 * d:
+                ctx.gap(part.id, FAMILIES[fam].thickness_param, "conflict",
+                        f"{part.name} 厚 {S.fmt(thick)} mm，{size} 沉头深 {S.fmt(sink[1])} mm，沉头下方不足 0.5d 材料", True,
+                        ("零件厚度要加到多少？", "沉头孔下方需保留至少 0.5d 的材料承受螺钉预紧力",
+                         [(f"{S.fmt(S.round_up(sink[1] + d, 1))} mm", S.fmt(S.round_up(sink[1] + d, 1)), True)]))
     if hole_type == "tapped":
         tap = round(d - t["pitch"], 2)
         pb.put("tap_drill_diameter_mm", "螺纹底孔直径", tap, "derived", rule=f"{size}: d - P = {S.fmt(d)} - {S.fmt(t['pitch'])} = {S.fmt(tap)}")
@@ -825,6 +846,31 @@ def _hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
             rec = S.round_up((lo + hi) / 2, 1)
             ctx.gap(part.id, "bolt_circle_diameter_mm", "conflict", "；".join(problems), True,
                     ("孔分布圆直径改为多少？", f"可行范围约 Ø{lo:.1f} - Ø{hi:.1f} mm", [(f"Ø{S.fmt(rec)} mm", S.fmt(rec), True)]))
+
+
+def _pin_hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
+    """Locating pin holes take a GB/T 117 diameter and must clear the corner screw holes."""
+    v = pb.values
+    if fam not in ("block", "plate") or not v.get("pin_diameter_mm") or not v.get("length_mm"):
+        return
+    dp = float(v["pin_diameter_mm"])
+    sizes = sorted({float(s.split("x")[0]) for s in S.available_sizes("GB/T 117")})
+    if dp not in sizes:
+        near = sorted(sizes, key=lambda x: abs(x - dp))[:3]
+        ctx.gap(part.id, "pin_diameter_mm", "conflict", f"GB/T 117 圆锥销没有小端直径 {S.fmt(dp)} mm", True,
+                ("定位销直径用多少？", "GB/T 117 圆锥销小端直径系列", [(f"{S.fmt(x)} mm", S.fmt(x), i == 0) for i, x in enumerate(near)]))
+        return
+    if v.get("hole_pattern") != "corners" or v.get("edge_distance_mm") is None or not v.get("width_mm"):
+        return
+    wall = max(WALL_MIN_MM, 0.25 * dp)
+    gap = float(v["width_mm"]) / 2 - float(v["edge_distance_mm"])
+    feat = _feature_diameter(v) or (S.thread(v.get("hole_size") or "") or {"d": 0})["d"]
+    need = (feat + dp) / 2 + wall
+    if gap < need - 1e-9:
+        rec = S.round_up(2 * (float(v["edge_distance_mm"]) + need), 5)
+        ctx.gap(part.id, "width_mm", "conflict",
+                f"定位销孔（x = ±{S.fmt(pin_hole_x(v))}，中线上）与角部螺钉孔中心距 {S.fmt(round(gap, 2))} mm，小于 {S.fmt(round(need, 2))} mm", True,
+                (f"{part.name} 宽度改为多少？", "两个定位销孔在长度方向中线上，与角部螺钉孔同一 x 位置，孔间需留壁厚", [(f"{S.fmt(rec)} mm", S.fmt(rec), True)]))
 
 
 def _shape_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
