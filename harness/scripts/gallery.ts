@@ -35,6 +35,14 @@ function spec(name: string, parts: Part[], instances: [id: string, partId: strin
 }
 
 const one = (p: Part) => spec(p.name, [p]);
+// A rack fixed by M6 screws from below into its tapped holes (five at 100 mm), meshed by a pinion.
+function rackDrive(): DesignSpec {
+  const d = spec("rack and pinion", [custom("rack", "rack", { module_mm: 2, teeth: 80, face_width_mm: 20, height_mm: 20, screw_size: "M6" }),
+    custom("pinion", "spur_gear", { module_mm: 2, teeth: 25, face_width_mm: 20 }), std("screw", "ISO 4762", "M6x10")],
+    undefined, [["rack", "pinion", "mesh"], ["screw", "rack", "fastened", { a: { instanceId: "screw", interface: "thread" }, b: { instanceId: "rack", interface: "holes" } }]]);
+  d.assembly.instances.find((i) => i.id === "screw")!.qty = 5;
+  return d;
+}
 // Two shafts seated in a coupling: each shaft end sits on the coupling's shaft_a / shaft_b seat.
 const seat = (iface: string, shaft: string, end: string) =>
   ({ a: { instanceId: "c", interface: iface }, b: { instanceId: shaft, interface: end } });
@@ -161,9 +169,7 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
           [["sun", "sun"], ["p0", "planet"], ["p1", "planet"], ["p2", "planet"], ["ring", "ring"]],
           [["sun", "p0", "mesh", { angle: 0 }], ["sun", "p1", "mesh", { angle: 120 }], ["sun", "p2", "mesh", { angle: 240 }],
            ["sun", "ring", "coaxial"], ["p0", "ring", "mesh"], ["p1", "ring", "mesh"], ["p2", "ring", "mesh"]]) },
-      { slug: "rack-pinion", label: "Rack and pinion m2 z25",
-        spec: spec("rack and pinion", [custom("rack", "rack", { module_mm: 2, teeth: 40, face_width_mm: 20 }), custom("pinion", "spur_gear", { module_mm: 2, teeth: 25, face_width_mm: 20 })],
-          undefined, [["rack", "pinion", "mesh"]]) },
+      { slug: "rack-pinion", label: "Rack m2 x 503 on 5 x M6 and pinion z25", tilt: 120, spec: rackDrive() },
       { slug: "worm-pair", label: "Worm pair m4 z1/z40",
         spec: spec("worm pair", [custom("wheel", "worm_wheel", { module_mm: 4, teeth: 40, face_width_mm: 30 }), custom("worm", "worm", { module_mm: 4, length_mm: 60 })],
           undefined, [["wheel", "worm", "mesh", { angle: 270 }]]) },

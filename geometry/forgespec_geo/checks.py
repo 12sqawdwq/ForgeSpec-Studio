@@ -14,7 +14,6 @@ INTERFERENCE_TOL_MM3 = 0.01
 # allowance), so they touch: up to 0.1 % of the smaller gear's volume is flank contact (measured at
 # most 0.02 % for racks and worms). Bevel teeth are an approximate form: up to 0.5 % is a warning.
 MESH_CONTACT_SHARE = 0.001
-BEVEL_CONTACT_SHARE = 0.005
 
 
 def _check(cid: str, scope: str, status: str, message: str, part_id: str | None = None) -> dict[str, Any]:
@@ -112,7 +111,6 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _arrangement_checks(design, parts, inst)
     out += _plain_bearing_checks(design, parts, inst)
     out += _chain_checks(design, parts, inst)
-    mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
         if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated:
             continue  # tapped threads overlap by design; an O-ring in its groove is squeezed (seal check)
@@ -123,16 +121,12 @@ def run_checks(job) -> list[dict[str, Any]]:
         pair = frozenset((p.instance_id, q.instance_id))
         if pair in meshes:
             small = min(p.shape.volume, q.shape.volume)
-            if vol > (BEVEL_CONTACT_SHARE if meshes[pair] else MESH_CONTACT_SHARE) * small:
+            if vol > MESH_CONTACT_SHARE * small:
                 clashes.append(f"{p.node} ∩ {q.node} = {vol:.2f} mm³ (meshing gears: more than tooth contact)")
-            elif vol > MESH_CONTACT_SHARE * small:
-                mesh_notes.append(f"{p.node} ↔ {q.node}: {vol:.1f} mm³ overlap from the approximate bevel tooth form")
         elif vol > INTERFERENCE_TOL_MM3:
             clashes.append(f"{p.node} ∩ {q.node} = {vol:.2f} mm³")
     out.append(_check("assembly:interference", "assembly", "fail" if clashes else "pass",
                       "; ".join(clashes) if clashes else f"no interference between {len(job.placed)} placed bodies"))
-    for note in mesh_notes:
-        out.append(_check(f"assembly:mesh_contact:{len(out)}", "assembly", "warn", note))
 
     seen_length: set[str] = set()
     for mate, (fend, fpart), (hend, hpart) in links:

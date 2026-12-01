@@ -1610,3 +1610,42 @@ SPECS += [
                  "T_1e4N": "tangential force, quenched and tempered, 10^4 N", "mass_kg": "mass, kg"},
      "extract": slewing_bearings},
 ]
+
+
+def bevel_modules(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 12368 standard modules of bevel gears (table 15-3-5), read from the text layer between the
+    caption and table 15-3-6; the series must rise."""
+    from extract import page_text  # noqa: PLC0415 - sits next to this file
+
+    text = page_text(pdf_dir, 3, 1217)
+    body = text[text.index("GB/T12368"):text.index("表15-3-6")]
+    mods = [float(x) for x in re.findall(r"^\s*(\d+(?:\.\d+)?)\s*$", body.split("mm", 1)[1], re.M)]
+    issues = [] if mods == sorted(set(mods)) and len(mods) == 39 else [f"p1217: {len(mods)} modules, not a rising series of 39"]
+    return [{"designation": f"{m:g}", "module": m} for m in mods], issues
+
+
+def bevel_tooth_form(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 12369 basic tooth form of straight and helical bevel gears (row of table 15-3-2)."""
+    from extract import page_text  # noqa: PLC0415 - sits next to this file
+
+    m = re.search(r"GB/T12369—\s*1990\s*(\d+)°\s*(\d+(?:\.\d+)?)\s*(\d+(?:\.\d+)?)", page_text(pdf_dir, 3, 1213))
+    if not m:
+        return [], ["p1213: GB/T 12369 row not found"]
+    alpha, ha, c = (float(x) for x in m.groups())
+    issues = [] if (alpha, ha) == (20.0, 1.0) and 0 < c < 0.5 else [f"p1213: alpha {alpha}, ha* {ha}, c* {c} out of range"]
+    return [{"designation": "GB/T 12369", "alpha_deg": alpha, "ha_star": ha, "c_star": c}], issues
+
+
+SPECS += [
+    {"id": "GB/T 12368", "year": 1990, "iso": None, "key": "designation", "vol": 3, "pages": [1217],
+     "description_zh": "锥齿轮模数（GB/T 12368）：直齿、斜齿和曲线齿锥齿轮大端端面模数的标准系列 1~50 mm。锥齿轮选模数时取此系列，不在系列内的模数作为冲突提示。",
+     "description_en": "Bevel gear modules (GB/T 12368): the standard series of large-end transverse modules of straight, helical and spiral bevel gears, 1 to 50 mm. Bevel gear modules are taken from this series; any other module is raised as a conflict.",
+     "title": "Bevel gears - Modules", "title_zh": "锥齿轮模数", "family": "bevel_gear", "table": "标准系列模数（表 15-3-5，GB/T 12368—1990）",
+     "columns": {"designation": "module, e.g. 3", "module": "large-end module, mm"}, "extract": bevel_modules},
+    {"id": "GB/T 12369", "year": 1990, "iso": None, "key": "designation", "vol": 3, "pages": [1213],
+     "description_zh": "直齿及斜齿锥齿轮基本齿廓（GB/T 12369）：齿形角 α、齿顶高系数 ha*、顶隙系数 c*。锥齿轮按大端背锥上的当量齿轮用此齿廓生成齿形。",
+     "description_en": "Basic tooth profile of straight and helical bevel gears (GB/T 12369): pressure angle alpha, addendum coefficient ha* and clearance coefficient c*. The bevel tooth is generated with this profile on the virtual gear of the large-end back cone.",
+     "title": "Straight bevel gears - Basic rack tooth profile", "title_zh": "直齿及斜齿锥齿轮基本齿廓", "family": "bevel_gear",
+     "table": "锥齿轮的常用齿形制（表 15-3-2）", "columns": {"designation": "standard", "alpha_deg": "pressure angle, deg", "ha_star": "addendum coefficient",
+                                                     "c_star": "clearance coefficient"}, "extract": bevel_tooth_form},
+]

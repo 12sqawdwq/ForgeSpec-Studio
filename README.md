@@ -54,9 +54,9 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Slewing bearings: 011.30.500 with a pinion, 013.40.900, 130.25.500](docs/images/gallery/slewing-bearings.png)
 
-**Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
+**Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. Bevel gears take the GB/T 12368 module series and the GB/T 12369 tooth form on the back cone (Tredgold virtual gear at the large end, ruled to the small end). A rack with screw_size gets tapped holes in its bottom face (GB/T 196 thread, 1.5 d deep, hole_spacing_mm apart; the spacing has no handbook table) for screws from below.
 
-![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
+![Involute gears: spur, helical, NGW planetary, rack on M6 screws and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
 
 **Shaft couplings**: rigid flange (GB/T 5843, GY1–GY13), pin and bush (GB/T 4323, LT1–LT13) and jaw couplings with a spider (GB/T 5272, LM1–LM14); the two halves can take different bores of one size. The handbook has no dimension table for LX pin couplings (GB/T 5014). Size, hole length, diameters and gap come from the tables by shaft bore and torque; a bore the standard does not list is a conflict with standard options. Flange couplings are bolted with GB/T 27 fitted bolts in reamed holes (hole = shank ds); the bolt size passes the handbook's shear check for fitted bolts (table 6-1-63, τ ≤ σs/2.5 at the nominal torque), and the bolt length follows from both flanges plus the nut. GB/T 5843 gives no bolt layout, so the bolt circle (midway between hub and rim) and the minimum bolt size (d ≥ 0.06 D) are simplifications, as is the pin layout of LT couplings. Coupling, pulley and sprocket bores carry a GB/T 1095 hub keyway (width b, depth t2 by bore diameter) unless `keyway` is `none`.
 
