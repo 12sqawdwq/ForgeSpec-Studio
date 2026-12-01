@@ -188,7 +188,7 @@ export class DesignSession {
     // The main model gets the vision model's observations as text, never the image content.
     if (this.state.images.length) {
       const label = (i: ImageRef) => (i.role ? `${i.name} (user says ${i.role})` : i.name);
-      lines.push(`images from the user (pixel boxes are [x1,y1,x2,y2]; sizes come only from printed dimensions or scale references):`);
+      lines.push(`images from the user (printed dimensions are the user's values; a drawn hole Ø is clearance_diameter_mm; sizes come only from printed dimensions or scale references):`);
       for (const i of this.state.images) lines.push(`- ${i.observation ? describeObservation(label(i), i.observation) : `${label(i)}: not observed (no vision model)`}`);
     }
     lines.push(this.state.design ? `design: ${this.designSummary()}` : "design: none yet");
@@ -447,7 +447,15 @@ export class DesignSession {
       this.state.error = undefined;
       this.internal.checkRounds = 0;
       this.setPhase(this.state.design ? "parametrize" : "decompose");
-      if (text) return await this.run(text, { log: false }); // without text, no model call: the user continues when ready
+      if (text) return await this.run(text, { log: false });
+      // Without text no model call; with a design, the gaps are analyzed again and required ones are
+      // asked with the analysis' suggested questions, so none is left open without a question.
+      if (this.state.design) {
+        await this.reanalyze();
+        const required = new Set(this.state.gaps.filter((g) => g.required).map((g) => g.id));
+        this.state.questions = this.internal.suggestions.filter((q) => q.gapIds.some((id) => required.has(id))).slice(0, MAX_QUESTIONS);
+        if (this.state.questions.length) this.setPhase("clarify");
+      }
       this.state.running = false;
       this.save();
       this.emitState();

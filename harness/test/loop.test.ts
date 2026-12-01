@@ -350,6 +350,11 @@ test("images: stored per session, observed before decompose, served, kept out of
     assert.equal((await app.request(`/api/sessions/${path}`)).status, 404, path);
 
   // Rejected uploads store nothing.
+  // Images alone start a session; the brief asks for the part they show.
+  const bare = await app.request("/api/sessions", json({ prompt: "", images: [upload("a.png", "image/png", png())] }));
+  assert.equal(((await bare.json()) as SessionState).prompt, "按附图（1 张）反求这个零件");
+  await idle();
+  assert.equal((await app.request("/api/sessions", json({ prompt: " " }))).status, 400);
   const before = store.list().length;
   const gif = Buffer.from("GIF89a-------");
   const cases: [unknown[], number, RegExp][] = [
@@ -371,14 +376,15 @@ test("images: stored per session, observed before decompose, served, kept out of
   assert.equal(tooMany.status, 400);
   assert.match(((await tooMany.json()) as any).error, /2 already, 7 sent/);
 
-  // A later turn without text: observe again, back to parametrize, no model call.
+  // A later turn without text: observe again and re-analyze without a model call; the required gaps
+  // are asked again with the analysis' suggested questions.
   const calls = faux.state.callCount;
   assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("detail.png", "image/png", png(), "detail")] }))).status, 202);
   await idle();
   assert.equal(faux.state.callCount, calls);
-  assert.equal(s.state.phase, "parametrize");
+  assert.equal(s.state.phase, "clarify");
   assert.equal(s.state.running, false);
-  assert.deepEqual(s.state.questions, []);
+  assert.deepEqual(s.state.questions.flatMap((q) => q.gapIds).sort(), GAPS);
   const added = s.state.images[2];
   assert.deepEqual([s.state.images.length, added.name, added.role], [3, "detail.png", "detail"]);
   assert.deepEqual(s.state.transcript.slice(-2).map((t) => [t.role, t.tool, t.images]), [["user", undefined, [added.id]], ["tool", "observe", undefined]]);

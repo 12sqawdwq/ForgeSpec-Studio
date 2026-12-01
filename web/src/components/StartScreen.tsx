@@ -32,7 +32,7 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
 
   const submit = () => {
     const text = brief.trim();
-    if (text && !create.isPending) create.mutate({ prompt: text, images: images.uploads() });
+    if ((text || images.drafts.length) && !create.isPending) create.mutate({ prompt: text, images: images.uploads() });
   };
   const fillBrief = (text: string) => {
     setBrief(text);
@@ -122,7 +122,7 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
         </form>
 
         <div className="hero-actions">
-          <button type="button" className="pill pill-solid pill-lg" disabled={!brief.trim() || create.isPending} onClick={submit}>
+          <button type="button" className="pill pill-solid pill-lg" disabled={(!brief.trim() && !images.drafts.length) || create.isPending} onClick={submit}>
             {create.isPending ? <Spinner size={15} /> : null}
             {create.isPending ? t.starting : t.start}
             {!create.isPending && <ArrowRight size={16} aria-hidden />}

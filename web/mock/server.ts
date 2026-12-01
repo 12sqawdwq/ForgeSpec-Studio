@@ -295,10 +295,10 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
       }
       if (method === "POST") {
         const body = await readBody(req);
-        const prompt = String(body.prompt ?? "").trim();
-        if (!prompt) return json(res, 400, { error: "prompt is required" });
         const checked = checkImageUploads(body.images);
         if (!checked.ok) return json(res, checked.status, { error: checked.error, image: checked.image });
+        const prompt = String(body.prompt ?? "").trim() || (checked.images.length ? `按附图（${checked.images.length} 张）反求这个零件` : "");
+        if (!prompt) return json(res, 400, { error: "prompt or images are required" });
         const s = createSession(prompt, checked.images);
         json(res, 200, s.state);
         guard(s, async () => {

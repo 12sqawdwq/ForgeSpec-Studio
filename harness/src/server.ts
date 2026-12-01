@@ -12,6 +12,8 @@ const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json|drawing\.svg)$/;
 const IMAGE_BODY_LIMIT = Math.ceil((MAX_IMAGES_PER_SESSION * MAX_IMAGE_BYTES * 4) / 3) + 1024 * 1024;
 const GEOMETRY_FILE: Record<string, string> = { glb: "model.glb", step: "model.step", stl: "model.stl", "report.json": "report.json", "drawing.svg": "drawing.svg" };
 
+export const imagesOnlyPrompt = (n: number) => `按附图（${n} 张）反求这个零件`;
+
 export function createApp(deps: Deps) {
   const sessions = new Map<string, DesignSession>();
   const background = new Set<Promise<unknown>>();
@@ -69,10 +71,11 @@ export function createApp(deps: Deps) {
 
   app.post("/api/sessions", imageBodyLimit, async (c) => {
     const body = await c.req.json().catch(() => ({}));
-    const prompt = String(body?.prompt ?? "").trim();
-    if (!prompt) return c.json({ error: "prompt is required" }, 400);
     const checked = checkImageUploads(body?.images);
     if (!checked.ok) return c.json({ error: checked.error, image: checked.image }, checked.status);
+    // A session may start from images alone; the brief then asks for the part they show.
+    const prompt = String(body?.prompt ?? "").trim() || (checked.images.length ? imagesOnlyPrompt(checked.images.length) : "");
+    if (!prompt) return c.json({ error: "prompt or images are required" }, 400);
     const s = new DesignSession(deps, newState(randomUUID(), prompt, deps.model.name), newInternal());
     s.state.images = deps.store.addImages(s.state.id, checked.images);
     sessions.set(s.state.id, s);

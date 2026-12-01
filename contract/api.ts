@@ -180,7 +180,7 @@ export interface ImageObservation {
   kind: ObservedKind;
   view: { value: ObservedView; confidence: number }; // confidence 0..1
   features: { kind: FeatureKind; box: PixelBox; note?: string }[];
-  texts: { text: string; box: PixelBox; dimension: boolean }[]; // text and dimension callouts as printed
+  texts: { text: string; box: PixelBox; dimension: boolean; measures?: string }[]; // text and dimension callouts as printed; measures says what a dimension spans
   scaleRefs: { kind: ScaleKind; description: string; box?: PixelBox; lengthMm?: number }[]; // candidate scale references
   summary: string; // one sentence
 }
@@ -268,7 +268,7 @@ export interface TokenUsage {
 }
 
 // REST
-// POST /api/sessions                       body { prompt: string; images?: ImageUpload[] } -> SessionState
+// POST /api/sessions                       body { prompt: string; images?: ImageUpload[] } -> SessionState  (prompt may be empty when images are sent)
 // POST /api/sessions/:id/images            body { images: ImageUpload[]; text?: string }    -> 202  (add images in a later turn; reruns observe, then parametrize)
 // GET  /api/sessions/:id/images/:imageId                                                      -> image file with its mime type
 //   Image errors: 400 malformed or more than MAX_IMAGES_PER_SESSION in the session, 413 larger than MAX_IMAGE_BYTES,
