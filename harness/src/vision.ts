@@ -120,11 +120,13 @@ export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: str
     "Reply with JSON only:\n" +
     `{"kind": one of ${OBSERVED_KINDS.join("|")},\n` +
     ` "view": {"value": one of ${OBSERVED_VIEWS.join("|")}, "confidence": 0..1},\n` +
-    ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "count, size or position in a few words"}],\n` +
+    ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "what it is and its pattern, in a few words"}],\n` +
     ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout}],\n' +
     ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", "box": [x1,y1,x2,y2], "lengthMm": known length if any}],\n` +
     ' "summary": "one sentence"}\n' +
-    "Use empty arrays when there is nothing of a kind. List each visible feature once; group identical ones (e.g. a 4-hole pattern) in one entry with the count in note.";
+    "Use empty arrays when there is nothing of a kind. Give every visible feature instance its own entry with a tight box around that one instance: " +
+    "a pattern of 4 holes is 4 entries, never one box around the pattern; say in note which pattern it belongs to. " +
+    "List only instances you can see; do not add hidden ones to complete a pattern. Call a hole through only if you can see through it; otherwise say blind or recess in note.";
 }
 
 /** Strictly parses an observation; throws on anything it would otherwise have to guess. */
