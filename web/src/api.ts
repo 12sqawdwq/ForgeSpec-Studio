@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import type { Gap, SessionEvent, SessionState } from "@contract/api";
+import type { Gap, ImageUpload, SessionEvent, SessionState } from "@contract/api";
 
 export class ApiError extends Error {
   constructor(
@@ -40,7 +40,8 @@ export const api = {
   health: () => request<{ ok: boolean; model: string }>("/health"),
   sessions: () => request<{ sessions: SessionSummary[] }>("/sessions"),
   session: (id: string) => request<SessionState>(`/sessions/${id}`),
-  create: (prompt: string) => request<SessionState>("/sessions", { json: { prompt } }),
+  create: (prompt: string, images: ImageUpload[] = []) => request<SessionState>("/sessions", { json: images.length ? { prompt, images } : { prompt } }),
+  addImages: (id: string, body: { images: ImageUpload[]; text?: string }) => request<unknown>(`/sessions/${id}/images`, { json: body }),
   answers: (id: string, body: { answers: { questionId: string; value: string }[]; acceptRecommended?: boolean }) =>
     request<unknown>(`/sessions/${id}/answers`, { json: body }),
   message: (id: string, text: string) => request<unknown>(`/sessions/${id}/messages`, { json: { text } }),
@@ -48,6 +49,8 @@ export const api = {
     request<unknown>(`/sessions/${id}/params`, { json: body }),
   build: (id: string) => request<unknown>(`/sessions/${id}/build`, { method: "POST" }),
 };
+
+export const imageUrl = (sessionId: string, imageId: string) => `/api/sessions/${sessionId}/images/${imageId}`;
 
 export function buildRejectedGaps(err: unknown): Gap[] | null {
   if (err instanceof ApiError && err.status === 409 && err.body && typeof err.body === "object" && "gaps" in err.body) {
@@ -150,6 +153,9 @@ export function useSessionActions(id: string) {
       onError: invalidate,
     }),
     message: useMutation({ mutationFn: (text: string) => api.message(id, text), onSuccess: optimisticRunning }),
+    // No optimistic `running`: without text the harness finishes before it answers 202, so the
+    // final snapshot can arrive first and would be overwritten. Its own snapshots mark the run.
+    addImages: useMutation({ mutationFn: (body: Parameters<typeof api.addImages>[1]) => api.addImages(id, body) }),
     param: useMutation({
       mutationFn: (body: Parameters<typeof api.param>[1]) => api.param(id, body),
       onSuccess: optimisticRunning,

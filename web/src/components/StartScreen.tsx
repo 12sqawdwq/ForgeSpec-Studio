@@ -1,11 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { useRef, useState } from "react";
+import { MAX_IMAGES_PER_SESSION, type ImageUpload } from "@contract/api";
 import { api, sessionKey } from "../api";
 import { navigate } from "../App";
 import { LIBRARY, LIBRARY_CATEGORIES, libraryImage, type LibraryCategory } from "../library";
 import { usePrefs } from "../prefs";
 import { AppearanceMenu, HistoryButton, ModelBadge, TopBar } from "./Header";
+import { AttachButton, ImageTray, useImageDrafts, useImageDrop } from "./Images";
 import { Spinner, toast } from "./ui";
 
 export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
@@ -15,9 +17,11 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const libraryRef = useRef<HTMLElement>(null);
   const qc = useQueryClient();
+  const images = useImageDrafts(MAX_IMAGES_PER_SESSION);
+  const drop = useImageDrop(images.add);
 
   const create = useMutation({
-    mutationFn: api.create,
+    mutationFn: ({ prompt, images }: { prompt: string; images: ImageUpload[] }) => api.create(prompt, images),
     onSuccess: (state) => {
       qc.setQueryData(sessionKey(state.id), state);
       qc.invalidateQueries({ queryKey: ["sessions"] });
@@ -28,7 +32,7 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
 
   const submit = () => {
     const text = brief.trim();
-    if (text && !create.isPending) create.mutate(text);
+    if (text && !create.isPending) create.mutate({ prompt: text, images: images.uploads() });
   };
   const fillBrief = (text: string) => {
     setBrief(text);
@@ -83,7 +87,9 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
         </div>
 
         <form
-          className={`composer ${create.isPending ? "is-busy" : ""}`}
+          className={`composer ${create.isPending ? "is-busy" : ""} ${drop.dragging ? "is-dropping" : ""}`}
+          data-drop-label={t.dropImages}
+          {...drop.handlers}
           onSubmit={(e) => {
             e.preventDefault();
             submit();
@@ -107,7 +113,9 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
               }
             }}
           />
+          <ImageTray images={images} />
           <div className="composer-foot">
+            <AttachButton onFiles={images.add} disabled={create.isPending} />
             <ModelBadge />
             <span className="hint">{t.shortcut}</span>
           </div>
