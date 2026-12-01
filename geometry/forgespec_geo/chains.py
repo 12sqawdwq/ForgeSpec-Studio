@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from . import library
+from . import keyways, library
 from .mechanisms import DOWN, PX, UP, Frame
 
 Values = dict[str, Any]
@@ -71,6 +71,8 @@ def sprocket_conflicts(v: Values) -> list[tuple[str, str, list]]:
         return [("teeth", "链轮齿数太少（不少于 9，小链轮推荐 17 以上，表 14-2-2）", [(s, s, s == "17") for s in ("17", "19", "21")])]
     if v.get("teeth") and v.get("bore_diameter_mm") and float(v["bore_diameter_mm"]) >= sprocket_dims(v)["dg"] - 6:
         return [("bore_diameter_mm", f"轴孔太大：要小于齿侧凸缘直径 dg = {sprocket_dims(v)['dg']:.1f} mm 再留壁厚", [])]
+    if v.get("teeth"):
+        return keyways.conflicts(v, _hub(sprocket_dims(v), v)[0] / 2)
     return []
 
 
@@ -83,7 +85,8 @@ def sprocket_looked_up(v: Values) -> list[tuple]:
             ("outer_diameter_mm", "齿顶圆直径 da", round(x["da"], 3), "mm", f"{rule}: mean of da max {x['da_max']:.2f} and da min {x['da_min']:.2f}"),
             ("root_diameter_mm", "齿根圆直径 df", round(x["df"], 3), "mm", f"{rule}: df = d - d1"),
             ("tooth_width_mm", "齿宽 bf1", round(x["bf1"], 3), "mm", "table 14-2-12"),
-            ("flange_limit_mm", "齿侧凸缘直径上限 dg", round(x["dg"], 2), "mm", f"{rule}: dg < p cot(180°/z) - 1.04 h2 - 0.76")]
+            ("flange_limit_mm", "齿侧凸缘直径上限 dg", round(x["dg"], 2), "mm", f"{rule}: dg < p cot(180°/z) - 1.04 h2 - 0.76"),
+            *keyways.looked_up(v)]
 
 
 def sprocket_frames(v: Values):
@@ -135,6 +138,8 @@ def sprocket_gen(v: Values):
     bore = float(v.get("bore_diameter_mm") or 0)
     if bore:
         body -= Pos(0, 0, -x["bfn"] / 2 - hl) * Cylinder(bore / 2, hl + x["bfn"], align=mn)
+        if keyways.wanted(v):
+            body = keyways.cut(body, bore, -x["bfn"] / 2 - hl, hl + x["bfn"])
     return body
 
 
@@ -245,7 +250,8 @@ def specs(P, M) -> dict[str, Any]:
     cn = P("chain_number", "链号", None, "str", required=True, options=chain_options)
     return {
         "sprocket": M("Roller chain sprocket (GB/T 1243)", [
-            cn, P("teeth", "齿数", None, "int", required=True), P("strands", "排数", None, "int", default=1), P("bore_diameter_mm", "轴孔直径")],
+            cn, P("teeth", "齿数", None, "int", required=True), P("strands", "排数", None, "int", default=1), P("bore_diameter_mm", "轴孔直径"),
+            keyways.param(P)],
             sprocket_frames, sprocket_gen, sprocket_bbox,
             "axis (mid tooth width: mate coaxial to a shaft; chain mate between two sprockets' axis), bore, top, bottom; "
             "pitch diameter, tip and root diameters and tooth width come from GB/T 1243 by chain number and teeth",

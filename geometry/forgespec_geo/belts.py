@@ -13,7 +13,7 @@ import math
 import re
 from typing import Any
 
-from . import library
+from . import keyways, library
 from .mechanisms import DOWN, PX, UP, Frame
 
 Values = dict[str, Any]
@@ -70,6 +70,7 @@ def conflicts(v: Values) -> list[tuple[str, str, list]]:
         x = dims(v)
         if float(v["bore_diameter_mm"]) >= x["df"] - 2 * x["g"]["delta_min"]:
             return [("bore_diameter_mm", f"轴孔太大：要小于槽底直径 {x['df']:g} mm 减去两倍轮缘厚 {x['g']['delta_min']:g} mm", [])]
+        return keyways.conflicts(v, _hub_d(x, v) / 2)
     return []
 
 
@@ -82,7 +83,7 @@ def looked_up(v: Values) -> list[tuple]:
             ("groove_angle_deg", "轮槽角 φ", x["phi"], "deg", f"{rule}: dd {x['dd']:g}"),
             ("groove_pitch_mm", "槽间距 e", x["g"]["e"], "mm", rule),
             ("face_width_mm", "轮宽 B", x["B"], "mm", f"{rule}: B = (z - 1) e + 2 f"),
-            ("datum_width_mm", "基准宽度 bd", x["g"]["bd"], "mm", rule)]
+            ("datum_width_mm", "基准宽度 bd", x["g"]["bd"], "mm", rule), *keyways.looked_up(v)]
 
 
 def frames(v: Values):
@@ -103,7 +104,7 @@ def gen(v: Values):
     ra, rf, tan = x["da"] / 2, x["df"] / 2, math.tan(math.radians(x["phi"] / 2))
     w_top, w_bot = g["bd"] + 2 * g["ha_min"] * tan, g["bd"] - 2 * g["hf_min"] * tan
     bore = float(v.get("bore_diameter_mm") or 0)
-    hub = max(1.8 * bore, 0.3 * x["dd"]) if bore else 0.3 * x["dd"]
+    hub = _hub_d(x, v)
     rim_in = rf - g["delta_min"]
     webbed = x["dd"] > 3 * hub and rim_in > hub / 2 + 5
     web = 0.3 * B
@@ -120,7 +121,13 @@ def gen(v: Values):
     else:
         pts += [(bore / 2, B)]
     face = make_face(Polyline(*[(r, 0, z) for r, z in pts], close=True))
-    return revolve(face, Axis.Z, 360)
+    body = revolve(face, Axis.Z, 360)
+    return keyways.cut(body, bore, 0, B) if keyways.wanted(v) else body
+
+
+def _hub_d(x: dict, v: Values) -> float:
+    bore = float(v.get("bore_diameter_mm") or 0)
+    return max(1.8 * bore, 0.3 * x["dd"]) if bore else 0.3 * x["dd"]
 
 
 def bbox(v: Values):
@@ -277,7 +284,7 @@ def specs(P, M) -> dict[str, Any]:
         "v_belt_pulley": M("V-belt pulley (GB/T 10412 grooves, datum width system)", [
             P("groove_type", "槽型", None, "str", required=True, choices=GROOVES, options=groove_options),
             P("datum_diameter_mm", "基准直径 dd", required=True, options=diameter_options),
-            P("grooves", "槽数", None, "int", default=1), P("bore_diameter_mm", "轴孔直径")],
+            P("grooves", "槽数", None, "int", default=1), P("bore_diameter_mm", "轴孔直径"), keyways.param(P)],
             frames, gen, bbox,
             "axis (mid face width: mate coaxial to a shaft), bore, top, bottom; groove section, groove angle, outer diameter and "
             "face width come from GB/T 10412 by groove type, datum diameter and groove count; the datum diameter must be in the series",

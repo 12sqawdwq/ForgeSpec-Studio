@@ -25,6 +25,7 @@ PARAM_LABELS = {
     "head_height": "头部高度",
     "socket_size": "内六角对边",
     "width_across_flats": "对边宽度",
+    "shank_diameter": "光杆直径 ds",
     "length_mm": "公称长度",
     "thickness": "厚度",
     "inner_diameter": "内径",
@@ -36,7 +37,7 @@ PARAM_LABELS = {
     "height": "高度",
 }
 
-SCREW_STANDARDS = ("ISO 4762", "ISO 4017")
+SCREW_STANDARDS = ("ISO 4762", "ISO 4017", "GB/T 27")
 SEARCH_SIZES = 24  # sizes shown per standard when the query names none; size_count gives the total
 
 
@@ -146,6 +147,12 @@ def search(query: str = "", standard: str | None = None, limit: int = 10) -> lis
 def clearance_hole(size: str, series: str = "medium") -> float | None:
     row = table()["rules"]["iso273_clearance"]["table"].get(size)
     return row.get(series) if row else None
+
+
+def reamed_hole(size: str) -> float | None:
+    """Reamed hole diameter for a GB/T 27 bolt: its shank ds (h9), the hole reamed to the same nominal size."""
+    row = size_entry("GB/T 27", size)
+    return float(row["shank_diameter"]) if row else None
 
 
 def counterbore(size: str) -> tuple[float, float] | None:

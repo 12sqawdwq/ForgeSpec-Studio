@@ -72,6 +72,8 @@ def standard_shape(part: dict[str, Any]):
         from bd_warehouse.fastener import HexHeadScrew
 
         return HexHeadScrew(_std_size_string(size), float(v["length_mm"]), "iso4017", simple=True)
+    if std == "GB/T 27":
+        return reamed_bolt_shape(v)
     if std == "ISO 4032":
         from bd_warehouse.fastener import HexNut
 
@@ -98,12 +100,30 @@ def standard_shape(part: dict[str, Any]):
     raise KeyError(f"no generator for {std}")
 
 
+def reamed_bolt_shape(v: dict[str, Any]):
+    """GB/T 27 bolt in the ISO 4017 layout of bd_warehouse (head above z = 0, corners on X, shank
+    down to -l). Simplified, labelled: the handbook table gives no thread length, so the ds shank
+    ends 1 mm short of the clamped length (the nut must clamp on thread) or, without a joint, at
+    l - 1.5 d; the thread is a plain d cylinder."""
+    from build123d import RegularPolygon, extrude
+
+    s, k, ds, d, length = (float(v[n]) for n in ("width_across_flats_mm", "head_height_mm", "shank_diameter_mm", "thread_d_mm", "length_mm"))
+    clamp = v.get("clamp_length_mm")
+    shank = min(length, float(clamp) - 1 if clamp else length - 1.5 * d)
+    mx = (Align.CENTER, Align.CENTER, Align.MAX)
+    head = extrude(RegularPolygon(s / math.sqrt(3), 6), k)
+    return head + Cylinder(ds / 2, shank, align=mx) + Location((0, 0, -shank)) * Cylinder(d / 2, length - shank, align=mx)
+
+
 def standard_expected_bbox(part: dict[str, Any]) -> tuple[float, float, float]:
     std = part["standard"]["standard"]
     v = _values(part)
     if std == "ISO 4762":
         return v["head_diameter_mm"], v["head_diameter_mm"], v["length_mm"] + v["head_height_mm"]
     if std == "ISO 4017":
+        s = v["width_across_flats_mm"]
+        return 2 * s / math.sqrt(3), s, v["length_mm"] + v["head_height_mm"]
+    if std == "GB/T 27":
         s = v["width_across_flats_mm"]
         return 2 * s / math.sqrt(3), s, v["length_mm"] + v["head_height_mm"]
     if std == "ISO 4032":

@@ -61,6 +61,7 @@ def test_every_file_loads_with_unique_keys():
         ("GB/T 5272", "LM3-24", {"T_Nm": 100, "D": 70, "L_Y": 52, "L_J1": 38, "L0": 103}),
         ("GB/T 5843", "GY4-30", {"D": 105, "D1": 55, "L_Y": 82, "T_Nm": 224}),
         ("GB/T 4323", "LT5-30", {"D": 130, "s": 5, "L_Y": 82, "T_Nm": 125}),
+        ("GB/T 27", "M16", {"ds_max": 17, "s": 24, "k": 9, "e_min": 26.75, "l2": 3}),
     ],
 )
 def test_published_values(std, key, expected):

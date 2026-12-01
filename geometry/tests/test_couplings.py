@@ -87,3 +87,40 @@ def test_jaw_coupling_with_two_shafts_builds_clear():
                extra=[custom("a", "shaft", diameter_mm=24, length_mm=120), custom("b", "shaft", diameter_mm=20, length_mm=120)])
     out = build(d)
     assert out["ok"] and [c for c in check(out["jobId"]) if c["status"] == "fail"] == []
+
+
+def bolted_gy4(bolt_standard="GB/T 27"):
+    d = single(custom("c", "flange_coupling", bore_diameter_mm=30))
+    d["parts"] += [{"id": "bolt", "name": "bolt", "kind": "standard", "standard": {"standard": bolt_standard, "designation": "M8"}, "params": []},
+                   {"id": "nut", "name": "nut", "kind": "standard", "standard": {"standard": "ISO 4032", "designation": "M8"}, "params": []}]
+    d["assembly"]["instances"] += [{"id": "bolts", "partId": "bolt", "qty": 6}, {"id": "nuts", "partId": "nut", "qty": 6}]
+    d["assembly"]["mates"] += [{"id": "mb", "a": {"instanceId": "bolts", "interface": "thread"}, "b": {"instanceId": "c", "interface": "bolt_holes"}, "type": "fastened"},
+                               {"id": "mn", "a": {"instanceId": "bolts", "interface": "thread"}, "b": {"instanceId": "nuts", "interface": "thread"}, "type": "fastened"}]
+    return d
+
+
+def test_gy4_takes_fitted_bolts_in_reamed_holes_and_keyed_bores():
+    p = looked_up(analyze(single(custom("c", "flange_coupling", bore_diameter_mm=30))))
+    # GB/T 1095 for d 22-30: 8x7 key, hub depth t2 3.3; GB/T 27 M8 shank ds 9 (d >= 0.06 x D 105 = 6.3, shear 15 MPa at Tn 224 N·m)
+    assert [p[k][0] for k in ("keyway_width_mm", "keyway_depth_mm", "bolt_size", "bolt_hole_diameter_mm", "bolt_circle_diameter_mm")] == [8, 3.3, "M8", 9, 80]
+    r = analyze(bolted_gy4())
+    assert r["errors"] == [] and r["gaps"] == []
+    bolt = {q["name"]: q["value"] for q in next(x for x in r["design"]["parts"] if x["id"] == "bolt")["params"]}
+    assert bolt["clamp_length_mm"] == 64 and bolt["length_mm"] == 75  # both flanges 2 b = 64 + nut 6.8 + 2P 2.5 = 73.3
+    out = build(bolted_gy4())
+    checks = {c["id"]: c for c in check(out["jobId"])}
+    assert out["ok"] and [c for c in checks.values() if c["status"] == "fail"] == []
+    assert "reamed holes Ø9" in checks["mb:fit"]["message"]
+
+
+def test_a_plain_bolt_in_reamed_holes_fails_the_fit_check():
+    out = build(bolted_gy4("ISO 4017"))
+    fit = next(c for c in check(out["jobId"]) if c["id"] == "mb:fit")
+    assert fit["status"] == "fail" and "takes a GB/T 27 fitted bolt" in fit["message"]
+
+
+def test_bolts_too_weak_for_the_torque_are_a_conflict():
+    # GY11 (Tn 25000 N·m, D0 320): 4 x M6 would see tau = 2T / (n D0 pi/4 ds^2) ~ 1000 MPa > 640 / 2.5
+    r = analyze(single(custom("c", "flange_coupling", bore_diameter_mm=160, bolt_count=4, bolt_size="M6")))
+    gap = next(g for g in r["gaps"] if g["param"] == "bolt_size")
+    assert gap["kind"] == "conflict" and gap["required"] and "超过许用 256 MPa" in gap["message"]

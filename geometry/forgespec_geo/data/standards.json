@@ -521,6 +521,41 @@
     }
    }
   },
+  "GB/T 27": {
+   "title": "Hexagon head bolt for reamed holes",
+   "family": "reamed_bolt",
+   "kind": "screw",
+   "aliases": [
+    "GB/T 28"
+   ],
+   "keywords": [
+    "reamed bolt",
+    "fitted bolt",
+    "铰制孔螺栓",
+    "加强杆螺栓",
+    "六角头加强杆螺栓"
+   ],
+   "default_attributes": {
+    "grade": "8.8",
+    "finish": "black oxide"
+   },
+   "grades": [
+    "8.8",
+    "10.9"
+   ],
+   "library": {
+    "standard": "GB/T 27",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "shank_diameter": "ds_max",
+     "width_across_flats": "s",
+     "head_height": "k",
+     "lengths": "lengths"
+    }
+   },
+   "sizes": {}
+  },
   "ISO 4032": {
    "title": "Hexagon regular nut, style 1",
    "family": "hex_nut",

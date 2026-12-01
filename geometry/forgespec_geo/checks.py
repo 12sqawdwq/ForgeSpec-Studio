@@ -144,7 +144,10 @@ def run_checks(job) -> list[dict[str, Any]]:
         hs = hole_sets(hpart["family"], hv).get(hend["interface"])
         if hs:
             # typed mechanism holes: the drilled size and type come from the hole set
-            hv = {"hole_size": hs.size, "hole_type": hs.type, "clearance_diameter_mm": S.clearance_hole(hs.size) if hs.type != "tapped" else None}
+            hv = {"hole_size": hs.size, "hole_type": hs.type,
+                  "clearance_diameter_mm": S.clearance_hole(hs.size) if hs.type in ("clearance", "counterbore") else None}
+            if hs.type == "reamed":
+                hv["reamed_diameter_mm"] = S.reamed_hole(hs.size)
             if hs.type == "counterbore":
                 hv["counterbore_diameter_mm"], hv["counterbore_depth_mm"] = S.counterbore(hs.size) or (None, None)
         if hv.get("hole_size") and hv.get("hole_size") != size:
@@ -158,6 +161,14 @@ def run_checks(job) -> list[dict[str, Any]]:
                 problems.append(f"clearance Ø{clr} does not clear d={d}")
             elif iso and abs(clr - iso) > 1e-6:
                 problems.append(f"clearance Ø{S.fmt(clr)} differs from ISO 273 medium Ø{S.fmt(iso)}")
+        reamed_bolt = fv.get("shank_diameter_mm") is not None
+        if hv.get("hole_type") == "reamed":
+            if not reamed_bolt:
+                problems.append(f"reamed hole Ø{S.fmt(hv['reamed_diameter_mm'])} takes a GB/T 27 fitted bolt, not {fpart['standard']['standard']}")
+            elif abs(float(fv["shank_diameter_mm"]) - hv["reamed_diameter_mm"]) > 1e-6:
+                problems.append(f"shank ds {S.fmt(fv['shank_diameter_mm'])} != reamed hole Ø{S.fmt(hv['reamed_diameter_mm'])}")
+        elif reamed_bolt:
+            problems.append(f"GB/T 27 fitted bolt needs a reamed hole of its shank ds {S.fmt(fv['shank_diameter_mm'])}, not a {hv.get('hole_type')} hole")
         if hv.get("hole_type") == "counterbore":
             cb_d, cb_h = hv.get("counterbore_diameter_mm"), hv.get("counterbore_depth_mm")
             hd, hh = fv.get("head_diameter_mm"), fv.get("head_height_mm")
@@ -165,7 +176,9 @@ def run_checks(job) -> list[dict[str, Any]]:
                 problems.append(f"counterbore Ø{cb_d} too small for head Ø{hd}")
             if hh is None or cb_h is None or cb_h < hh:
                 problems.append(f"counterbore depth {cb_h} < head height {hh}")
-        msg = (f"{size} screw ↔ {hpart['name']} holes: clearance Ø{S.fmt(hv.get('clearance_diameter_mm') or 0)}"
+        msg = (f"{size} fitted bolt ↔ {hpart['name']} reamed holes Ø{S.fmt(hv['reamed_diameter_mm'])} = shank ds (GB/T 27, hole H9 / shank h9)"
+               if hv.get("hole_type") == "reamed" else
+               f"{size} screw ↔ {hpart['name']} holes: clearance Ø{S.fmt(hv.get('clearance_diameter_mm') or 0)}"
                + (f", counterbore Ø{S.fmt(hv['counterbore_diameter_mm'])} x {S.fmt(hv['counterbore_depth_mm'])}" if hv.get("hole_type") == "counterbore" else ""))
         out.append(_check(f"{mid}:fit", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, fpart["id"]))
 

@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from . import library
+from . import keyways, library
 from .mechanisms import DOWN, PX, UP, Frame
 
 Values = dict[str, Any]
@@ -61,6 +61,8 @@ def pulley_conflicts(v: Values) -> list[tuple[str, str, list]]:
         return [("teeth", f"带轮齿数不少于 {MIN_TEETH}（表 14-1-67，转速越高最少齿数越多）", [(s, s, s == "20") for s in ("16", "20", "24")])]
     if v.get("teeth") and v.get("bore_diameter_mm") and float(v["bore_diameter_mm"]) > pulley_dims(v)["d0"] - 2 * b["pulley_hg"] - 6:
         return [("bore_diameter_mm", "轴孔太大：齿槽底下至少留 3 mm 壁厚", [])]
+    if v.get("teeth"):
+        return keyways.conflicts(v, pulley_dims(v)["d0"] / 2 - b["pulley_hg"])
     return []
 
 
@@ -71,7 +73,7 @@ def pulley_looked_up(v: Values) -> list[tuple]:
     rule = f"{STD} {x['b']['designation']}"
     return [("pitch_mm", "节距 pb", x["b"]["pb"], "mm", rule), ("pitch_diameter_mm", "节径 d", round(x["d"], 3), "mm", f"{rule}: d = z·pb/π"),
             ("outer_diameter_mm", "外径 d0", round(x["d0"], 3), "mm", f"{rule}: d0 = d - 2δ, 2δ = {x['b']['two_delta']:g}"),
-            ("pulley_width_mm", "轮宽 b''f", x["B"], "mm", f"table 14-1-61: belt width {x['bs']:g}, no flanges")]
+            ("pulley_width_mm", "轮宽 b''f", x["B"], "mm", f"table 14-1-61: belt width {x['bs']:g}, no flanges"), *keyways.looked_up(v)]
 
 
 def pulley_frames(v: Values):
@@ -110,7 +112,8 @@ def pulley_gen(v: Values):
     bore = float(v.get("bore_diameter_mm") or 0)
     if bore:
         profile -= Circle(bore / 2)
-    return Pos(0, 0, -x["B"] / 2) * extrude(profile, x["B"])
+    body = Pos(0, 0, -x["B"] / 2) * extrude(profile, x["B"])
+    return keyways.cut(body, bore, -x["B"] / 2, x["B"]) if bore and keyways.wanted(v) else body
 
 
 def pulley_bbox(v: Values):
@@ -221,7 +224,7 @@ def specs(P, M) -> dict[str, Any]:
     w = P("belt_width_mm", "带宽", options=width_options)
     return {
         "timing_pulley": M("Synchronous belt pulley (GB/T 11361 / JB/T 7512)", [
-            t, P("teeth", "齿数", None, "int", required=True), w, P("bore_diameter_mm", "轴孔直径")],
+            t, P("teeth", "齿数", None, "int", required=True), w, P("bore_diameter_mm", "轴孔直径"), keyways.param(P)],
             pulley_frames, pulley_gen, pulley_bbox,
             "axis (mid width: mate coaxial to a shaft; belt mate between two pulleys' axis), bore, top, bottom; "
             "pitch and outside diameters and width come from the standard by belt type, teeth and belt width",
