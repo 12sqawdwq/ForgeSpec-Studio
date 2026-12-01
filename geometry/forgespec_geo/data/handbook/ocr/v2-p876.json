@@ -1,0 +1,107 @@
+{
+  "volume": 2,
+  "page": 876,
+  "method": "vision transcription by claude-opus-5-5",
+  "tables": [
+    {
+      "caption": null,
+      "continued": true,
+      "title": "关节轴承代号构成及排列",
+      "standard": null,
+      "columns": [
+        "代号部分",
+        "分类",
+        "代号",
+        "含义"
+      ],
+      "units": {},
+      "rows": [
+        [
+          "基本代号",
+          "类型代号",
+          "SQD",
+          "单杆型球头杆端关节轴承"
+        ],
+        [
+          "基本代号",
+          "类型代号",
+          "SQL",
+          "左旋弯杆型球头杆端关节轴承"
+        ],
+        [
+          "基本代号",
+          "类型代号",
+          "SQLD",
+          "左旋单杆型球头杆端关节轴承"
+        ],
+        [
+          "基本代号",
+          "类型代号",
+          "SK",
+          "带圆柱焊接型杆端关节轴承（圆柱型）"
+        ],
+        [
+          "基本代号",
+          "类型代号",
+          "SF",
+          "带平底座焊接型杆端关节轴承（方型）"
+        ],
+        [
+          "基本代号",
+          "类型代号",
+          "SIR",
+          "带锁口型杆端关节轴承"
+        ],
+        [
+          "基本代号",
+          "结构型式、材料代号",
+          "S",
+          "套圈或杆端有润滑槽和润滑孔"
+        ],
+        [
+          "基本代号",
+          "结构型式、材料代号",
+          "T",
+          "外圈滑动表面为聚四氟乙烯织物"
+        ],
+        [
+          "基本代号",
+          "结构型式、材料代号",
+          "X",
+          "双缝外圈（部分外圈）"
+        ],
+        [
+          "基本代号",
+          "结构型式、材料代号",
+          "-2RS",
+          "两面带密封圈"
+        ],
+        [
+          "基本代号",
+          "结构型式、材料代号",
+          "-2Z",
+          "两面带防尘盖"
+        ],
+        [
+          "基本代号",
+          "结构型式、材料代号",
+          "-RS",
+          "一面带密封圈"
+        ],
+        [
+          "基本代号",
+          "结构型式、材料代号",
+          "-Z",
+          "一面带防尘盖"
+        ]
+      ],
+      "notes": [
+        "Page printed as 8-42. 续表 of 表 8-1-37 from page 875, same layout and row scheme. On this page only 类型代号 and 结构型式、材料代号 have entries; 尺寸系列代号, 内径代号, 补充代号 and 游隙组别代号 columns are empty.",
+        "No standard number printed; standard left null.",
+        "Footnotes: 注：1. 补充代号用字母和数字表示，并用斜线“/”相隔。最多允许采用三个字母，依次表示轴承零件材料改变、特殊技术要求及结构改变。2. 游隙组别代号标注在关节轴承代号的最右边，并以短线“-”相隔，按“N 组”径向游隙制造时，在关节轴承代号中不标注游隙组别代号。",
+        "代号标志示例 below the table: GE G 30 E S-2RS/X R-C2 — GE 向心关节轴承; G G 系列; 30 内径尺寸为 30mm; E 单缝外圈; S 套圈有润滑槽和润滑孔; -2RS 两面带密封圈; X 套圈由不锈钢制造; R 填充特殊润滑脂; C2 游隙符合标准规定的 2 组.",
+        "Check: every code in the example decodes to the meaning listed for it in 表 8-1-37 (pages 875–876): GE, G, E, S, -2RS, X (材料改变), R (特殊技术要求), C2. The example writes 'S 套圈有润滑槽和润滑孔' where the table says '套圈或杆端有润滑槽和润滑孔'. 'X' appears both here (双缝外圈) and in 材料改变 on page 875 (不锈钢); the example uses the 补充代号 meaning after '/', consistent with note 1."
+      ]
+    }
+  ]
+}
