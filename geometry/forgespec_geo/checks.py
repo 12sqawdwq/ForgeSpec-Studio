@@ -110,6 +110,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _belt_checks(design, parts, inst)
     out += _housing_checks(design, parts, inst)
     out += _arrangement_checks(design, parts, inst)
+    out += _plain_bearing_checks(design, parts, inst)
     out += _chain_checks(design, parts, inst)
     mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
@@ -269,6 +270,27 @@ def _arrangement_checks(design, parts, inst) -> list[dict[str, Any]]:
         msg = (f"{r['designation']} pair {lay['arrangement']} on Ø{S.fmt(r['d'])}: load centre span {S.fmt(round(lay['span'], 2))}, "
                f"shaft shoulder >= da {S.fmt(r['da_min'])}, housing shoulder <= Da {S.fmt(r['Da_max'])}")
         out.append(_check(f"{m['id']}:arrangement", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg))
+    return out
+
+
+def _plain_bearing_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """One check per shaft mated coaxial to a JB/T 2560 plain bearing: running clearance in the H8 bore,
+    the JB/ZQ 4613 bush filling the housing, and an open oil path from the oil cup to the bore."""
+    from . import plain
+    from .families import resolve_family
+
+    out = []
+    for m in design["assembly"]["mates"]:
+        ends = [parts[inst[m[e]["instanceId"]]["partId"]] for e in ("a", "b") if m[e]["instanceId"] in inst]
+        brg = next((p for p in ends if p["kind"] == "custom" and resolve_family(p.get("family") or "") == "plain_bearing"), None)
+        shaft = next((p for p in ends if p is not brg and p["kind"] == "custom" and resolve_family(p.get("family") or "") == "shaft"), None)
+        if brg is None or shaft is None or plain.rows_for(_values(brg)) is None:
+            continue
+        h, b = plain.rows_for(_values(brg))
+        problems = plain.problems(_values(brg), float(_values(shaft).get("diameter_mm") or 0))
+        msg = (f"{h['designation']}: journal in bush Ø{S.fmt(b['d'])} H8 (clearance), bush {S.fmt(b['D'])} x {S.fmt(b['B_oil'])}, "
+               f"oil path {h['oil_cup_thread']} -> Ø{S.fmt(b['oil_hole_d1'])} open")
+        out.append(_check(f"{m['id']}:plain_bearing", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg))
     return out
 
 

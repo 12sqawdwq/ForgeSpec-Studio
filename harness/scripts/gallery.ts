@@ -126,6 +126,16 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "plain-bearings", title: "Plain bearings (JB/T 2560, JB/ZQ 4613, GB/T 9163)",
+    items: [
+      { slug: "hz050", label: "HZ050 with B50x60x75 bush", spec: one(custom("p", "plain_bearing", { bore_diameter_mm: 50 })) },
+      { slug: "hz030-shaft", label: "HZ030 on a Ø30 shaft",
+        spec: spec("plain bearing", [custom("p", "plain_bearing", { bore_diameter_mm: 30 }), custom("s", "shaft", { diameter_mm: 30, length_mm: 140, chamfer_mm: 1 })],
+          [["p", "p"], ["s", "s"]], [["s", "p", "coaxial", { a: { instanceId: "s", interface: "axis" }, b: { instanceId: "p", interface: "axis" } }]]) },
+      { slug: "ge30es", tilt: 120, label: "GE30ES spherical plain bearing", spec: one(custom("p", "spherical_plain_bearing", { bearing: "GE30ES" })) },
+    ],
+  },
+  {
     category: "gears", title: "Involute gears (GB/T 1356 rack, GB/T 1357 modules)",
     items: [
       { slug: "spur-pair", label: "Spur pair m2 z20/z50",

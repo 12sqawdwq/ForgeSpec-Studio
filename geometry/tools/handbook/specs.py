@@ -1450,3 +1450,96 @@ SPECS += [
         "extract": tab_washers,
     },
 ]
+
+
+def _txt(v: str):
+    return None if v in ("", "—", "-") else num(v.strip("()"))
+
+
+def plain_housings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 2560 HZ solid plummer blocks with a bush (table 8-1-9) from the vision transcription."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["8-1-9"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            r = {"designation": c["型号"], **{k: _txt(c[k]) for k in ("d", "D", "R", "B", "b", "L", "L1", "H", "h", "H1", "d1", "C")},
+                 "oil_cup_thread": c["d2"].replace("×", "x"), "mass_kg": _txt(c["W"])}
+            if not (r["d"] < r["D"] and r["L1"] < r["L"] and r["h"] < r["H"] and r["designation"] == f"HZ{int(r['d']):03d}"):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {r['designation']}: d < D, L1 < L, h < H do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def solid_bushes(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/ZQ 4613 solid copper alloy bushes (table 8-1-20): A plain, B with oil hole and groove (fits the
+    JB/T 2560 housings), C flanged; lengths B1..B3 (A, C) and B4 (B)."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["8-1-20"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            d = _txt(c["d"])
+            r = {"designation": f"{d:g}", "d": d, "avoid": c["d"].startswith("("), "D": _txt(c["D"]), "D1": _txt(c["D1"]),
+                 "lengths": [x for x in (_txt(c[f"B_{k}"]) for k in (1, 2, 3)) if x], "B_oil": _txt(c["B_4"]),
+                 "oil_hole_d1": _txt(c["d1"]), "flange_l1": _txt(c["l1"]), "flange_l2": _txt(c["l2(h12)"]), "groove_t": _txt(c["t"]),
+                 "groove_b": _txt(c["b"]), "C": _txt(c["C"]), "C1": _txt(c["C1"])}
+            if not (d < r["D"] < r["D1"] and r["lengths"] == sorted(r["lengths"])):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {c['d']}: d < D < D1 and rising lengths do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def spherical_plain(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Lubricated radial spherical plain bearings GE..E/ES, GEG, GEEW/GEEM (table 8-1-61, three pages):
+    one row per designation, the -2RS sealed one sharing the open one's dimensions."""
+    rows, issues, seen = [], [], set()
+    for page, t in _ocr_tables(["8-1-61"]):
+        cols = t["columns"]
+        for raw in t["rows"]:
+            c = dict(zip(cols, raw))
+            base = {_RENAME.get(k, k): _txt(c[k]) for k in cols if k not in ("型号", "型号_2RS", "系列")}
+            base["alpha_deg"] = base.pop("α")
+            for k in ("型号", "型号_2RS"):
+                code = re.sub(r"\s+", "", c.get(k) or "")
+                if not code or code in seen:
+                    continue
+                seen.add(code)
+                r = {"designation": code, "sealed": code.endswith("-2RS"), **base}
+                if not (r["d"] < r["dk"] < r["D"] and r["C"] < r["B"]):
+                    r["status"] = "unverified"
+                    issues.append(f"p{page} {code}: d < dk < D and C < B do not hold")
+                rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "JB/T 2560", "year": 2007, "iso": None,
+     "description_zh": "整体有衬正滑动轴承座（JB/T 2560，HZ 系列）：按轴承内径给出轴套外径 D、座宽 B、底座宽 b、总长 L、地脚螺栓孔距 L1、中心高 h、高 H、底座厚 H1、螺栓孔 d1、油杯螺纹 d2 和倒角 C。配 JB/ZQ 4613 B 型轴套。用于低速、轻载轴的整体滑动轴承支承建模。",
+     "description_en": "Solid plummer blocks for plain bearings with a bush (JB/T 2560, HZ series): bush outside diameter D, width B, base width b, length L, bolt spacing L1, centre height h, height H, base thickness H1, bolt hole d1, oil cup thread d2 and chamfer C by bore. Takes a JB/ZQ 4613 type B bush. Used to model solid plain bearing supports of slow, lightly loaded shafts.",
+     "title": "Solid plummer blocks for plain bearings with bush", "title_zh": "整体有衬正滑动轴承座",
+     "family": "plain_bearing", "pages": [849], "table": "整体有衬正滑动轴承（表 8-1-9，摘自 JB/T 2560—2007）",
+     "columns": {"designation": "HZ + bore", "d": "bore (H8), mm", "D": "bush outside diameter = housing bore, mm", "R": "boss radius, mm", "B": "housing width, mm",
+                 "b": "base width, mm", "L": "length, mm", "L1": "bolt spacing, mm", "H": "height, mm", "h": "centre height (h12), mm", "H1": "base thickness, mm",
+                 "d1": "bolt hole, mm", "oil_cup_thread": "oil cup thread d2", "C": "chamfer, mm", "mass_kg": "mass, kg"},
+     "extract": plain_housings},
+    {**_OCR, "id": "JB/ZQ 4613", "year": 2006, "iso": None,
+     "description_zh": "整体轴套（JB/ZQ 4613，ZCuAl10Fe3）：按内径给出外径 D、法兰径 D1、A/C 型长度 B1~B3、B 型（带油孔油槽，配 JB/T 2560 轴承座）长度 B4、油孔 d1、法兰 l1/l2、油槽 t/b 和倒角。括号内尺寸尽量不选用。用于滑动轴承轴套选型和建模。",
+     "description_en": "Solid bushes (JB/ZQ 4613, ZCuAl10Fe3): outside diameter D, flange diameter D1, lengths B1..B3 of types A and C, length B4 of type B (oil hole and groove, fits JB/T 2560 housings), oil hole d1, flange l1/l2, groove t/b and chamfers by bore. Sizes in brackets are to be avoided. Used to select and model plain bearing bushes.",
+     "title": "Solid bushes", "title_zh": "整体轴套", "family": "plain_bearing", "pages": [859],
+     "table": "整体轴套尺寸（表 8-1-20，摘自 JB/ZQ 4613—2006）",
+     "columns": {"designation": "bore d", "d": "bore, mm", "avoid": "printed in brackets (avoid)", "D": "outside diameter, mm", "D1": "flange diameter (C), mm",
+                 "lengths": "lengths B1..B3 (A, C), mm", "B_oil": "length B4 (B, with oil hole), mm", "oil_hole_d1": "oil hole (B), mm", "flange_l1": "flange l1 (C), mm",
+                 "flange_l2": "flange thickness l2 (C, h12), mm", "groove_t": "oil groove depth, mm", "groove_b": "oil groove width (B), mm", "C": "chamfer, mm", "C1": "chamfer C1 (B), mm"},
+     "extract": solid_bushes},
+    {**_OCR, "id": "GB/T 9163", "year": 2001, "iso": None,
+     "description_zh": "润滑型向心关节轴承（GB/T 9163，GE…E/ES 正常系列、GEG 加宽系列、GEEW/GEEM 系列，-2RS 带密封）：按型号给出 d、D、内圈宽 B、外圈宽 C、球径 dk、d1、倒角、额定动/静载荷、倾斜角 α、质量和安装尺寸。手册 3.10.5 节注明 GB/T 9161~9164—2001 规定关节轴承外形尺寸。用于连杆、液压缸耳环等摆动支点。",
+     "description_en": "Lubricated radial spherical plain bearings (GB/T 9163: GE..E/ES normal series, GEG wide series, GEEW/GEEM, -2RS sealed): d, D, inner ring width B, outer ring width C, sphere diameter dk, d1, chamfers, dynamic and static ratings, tilt angle alpha, mass and mounting dimensions by designation. The handbook's section 3.10.5 cites GB/T 9161..9164-2001 for spherical plain bearing dimensions. Used for oscillating pivots such as links and cylinder eyes.",
+     "title": "Spherical plain bearings - Radial", "title_zh": "向心关节轴承", "family": "spherical_plain_bearing", "pages": [890, 891, 892],
+     "table": "润滑型向心关节轴承（表 8-1-61）",
+     "columns": {"designation": "bearing code", "sealed": "-2RS", "d": "bore, mm", "D": "outside diameter, mm", "B": "inner ring width, mm", "C": "outer ring width, mm",
+                 "dk": "sphere diameter, mm", "d1": "inner ring shoulder, mm", "rs_min": "chamfer, mm", "r1s_min": "chamfer, mm", "Cr_kN": "dynamic rating, kN",
+                 "C0r_kN": "static rating, kN", "alpha_deg": "tilt angle, deg", "mass_kg": "mass, kg", "da_max": "shaft shoulder max, mm", "da_min": "shaft shoulder min, mm",
+                 "Da_max": "housing shoulder max, mm", "Da_min": "housing shoulder min, mm", "Db_max": "mm", "Db_min": "mm", "ra_max": "mm", "rb_max": "mm"},
+     "extract": spherical_plain},
+]

@@ -46,6 +46,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Bearing arrangements: 30208 pair X and O, 7008C O pair with spacers, M40x1.5 round nut and tab washer](docs/images/gallery/arrangements.png)
 
+**Plain bearings**: a plain_bearing is a JB/T 2560 HZ solid plummer block (15 sizes) with its JB/ZQ 4613 type B bronze bush (29 bushes) chosen by journal diameter; bush wall, length, oil hole, centre height, bolt holes and the oil cup thread come from the tables, and a bush length or wall that the table does not give is a conflict. The check requires running clearance in the H8 bore, a bush that fills the housing and an open oil path from the oil cup to the bore. Spherical plain bearings come from GB/T 9163 (146 GE, GEG, GEEW/GEEM bearings). The housing body is a simplified shape and the oil groove is not modelled.
+
+![Plain bearings: HZ050 with its bush, HZ030 on a shaft, GE30ES](docs/images/gallery/plain-bearings.png)
+
 **Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
 
 ![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
