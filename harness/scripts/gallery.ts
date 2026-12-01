@@ -136,6 +136,16 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "slewing-bearings", title: "Slewing bearings (JB/T 2300)",
+    items: [
+      { slug: "011-30-500-pinion", label: "011.30.500 external gear with a z17 pinion",
+        spec: spec("slewing ring drive", [custom("s", "slewing_bearing", { designation: "011.30.500" }), custom("p", "spur_gear", { module_mm: 5, teeth: 17, face_width_mm: 60 })],
+          [["s", "s"], ["p", "p"]], [["s", "p", "mesh", { a: { instanceId: "s", interface: "pitch" }, b: { instanceId: "p", interface: "pitch" } }]]) },
+      { slug: "013-40-900", label: "013.40.900 internal gear", spec: one(custom("s", "slewing_bearing", { designation: "013.40.900" })) },
+      { slug: "130-25-500", label: "130.25.500 three-row roller, gearless", spec: one(custom("s", "slewing_bearing", { designation: "130.25.500" })) },
+    ],
+  },
+  {
     category: "gears", title: "Involute gears (GB/T 1356 rack, GB/T 1357 modules)",
     items: [
       { slug: "spur-pair", label: "Spur pair m2 z20/z50",

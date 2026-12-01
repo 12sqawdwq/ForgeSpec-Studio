@@ -267,11 +267,24 @@ def min_backlash(module: float, centre_distance: float) -> float:
     return 2 / 3 * (0.06 + 0.0005 * abs(centre_distance) + 0.03 * module)
 
 
+def as_gear(family: str, v: Values) -> tuple[str, Values]:
+    """A slewing bearing meshes as the spur or internal gear on its ring (JB/T 2300 table values)."""
+    if family == "slewing_bearing":
+        from .slewing import gear_view
+
+        return gear_view(v) or (family, v)
+    return family, v
+
+
 def mesh_joint(placed_family: str, pv: Values, free_family: str, fv: Values, angle: float):
     """Location of the free gear's pitch frame relative to the placed gear's pitch frame.
     `angle` turns the free gear's position about the placed gear's axis."""
     from build123d import Location
 
+    (placed_family, pv), (free_family, fv) = as_gear(placed_family, pv), as_gear(free_family, fv)
+    # A profile-shifted gear (slewing ring, x m) moves a zero-shift mate out by x m; the pair then has
+    # the backlash of a generating rack pulled out by the shift.
+    shift = float(pv.get("profile_shift_mm") or 0) + float(fv.get("profile_shift_mm") or 0)
     # Phase: bd_warehouse gears have a tooth centred on local +X, and a ring gear a tooth space
     # there; a rack has tooth spaces at x = k * pi * m from its left end.
     # Turning the free gear's position by `angle` also turns which part of the placed gear faces
@@ -309,13 +322,14 @@ def mesh_joint(placed_family: str, pv: Values, free_family: str, fv: Values, ang
         return Location((s - (int(fv["teeth"]) // 2) * pitch, -rp, 0))
     if "internal_gear" in (placed_family, free_family):
         # Pinion inside the ring: the ring's tooth space on +X takes the pinion's tooth on +X.
-        return turn * Location((rp - rf, 0, 0)) * Location((0, 0, 0), (0, 0, -angle * ratio))
-    return turn * Location((rp + rf, 0, 0)) * Location((0, 0, 0), (0, 0, 180 + half_tooth + angle * ratio))
+        return turn * Location((rp - rf + shift, 0, 0)) * Location((0, 0, 0), (0, 0, -angle * ratio))
+    return turn * Location((rp + rf + shift, 0, 0)) * Location((0, 0, 0), (0, 0, 180 + half_tooth + angle * ratio))
 
 
 def mesh_problems(fa: str, va: Values, fb: str, vb: Values) -> list[str]:
     """Why two gears cannot mesh: module, helix hand, ring smaller than the pinion, bevel pairing."""
     out = []
+    (fa, va), (fb, vb) = as_gear(fa, va), as_gear(fb, vb)
     if fa not in GEAR_FAMILIES or fb not in GEAR_FAMILIES:
         return [f"mesh needs two gears, got {fa} and {fb}"]
     if abs(float(va["module_mm"]) - float(vb["module_mm"])) > 1e-6:

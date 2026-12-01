@@ -50,6 +50,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Plain bearings: HZ050 with its bush, HZ030 on a shaft, GE30ES](docs/images/gallery/plain-bearings.png)
 
+**Slewing bearings**: a slewing_bearing is a JB/T 2300 slewing ring (300 designations: 01 single-row four-point contact ball and 13 three-row roller, gearless, external or internal gear) chosen by designation or by series, raceway diameter, gear and module; the bolt circles, hole count and bolt size of both rings, height and the x = +0.5 ring gear (tip De with the tip reduction of note 4) come from the table, and a value the table does not give is a conflict. A pinion meshes the ring gear with the `mesh` mate, moved out by the profile shift. The rings are plain annuli; raceway, rolling elements, seals and lubrication holes are not modelled.
+
+![Slewing bearings: 011.30.500 with a pinion, 013.40.900, 130.25.500](docs/images/gallery/slewing-bearings.png)
+
 **Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
 
 ![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)

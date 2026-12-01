@@ -514,8 +514,10 @@ def _mesh_checks(design, parts, inst) -> tuple[dict[frozenset, bool], list[dict[
         if problems:
             out.append(_check(f"{m['id']}:mesh", "assembly", "fail", f"{pa['name']} ↔ {pb['name']}: " + "; ".join(problems)))
             continue
+        (fa, va), (fb, vb) = G.as_gear(fa, va), G.as_gear(fb, vb)
         ra, rb = G.pitch_diameter(fa, va) / 2, G.pitch_diameter(fb, vb) / 2
-        a = abs(ra - rb) if "internal_gear" in (fa, fb) else ra + rb
+        shift = float(va.get("profile_shift_mm") or 0) + float(vb.get("profile_shift_mm") or 0)
+        a = (abs(ra - rb) if "internal_gear" in (fa, fb) else ra + rb) + shift
         msg = f"{pa['name']} ↔ {pb['name']}: m{S.fmt(float(va['module_mm']))}"
         if fa != "rack" and fb != "rack" and "bevel_gear" not in (fa, fb):
             msg += (f", centre distance {S.fmt(round(a, 3))} mm; tooth thickness allowance for backlash"

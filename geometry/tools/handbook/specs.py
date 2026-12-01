@@ -1543,3 +1543,70 @@ SPECS += [
                  "Da_max": "housing shoulder max, mm", "Da_min": "housing shoulder min, mm", "Db_max": "mm", "Db_min": "mm", "ra_max": "mm", "rb_max": "mm"},
      "extract": spherical_plain},
 ]
+
+
+_SLEWING = {"8-2-132": "01", "8-2-133": "13"}
+_SLEWING_GEAR = {"型号_无齿式": "none", "型号_外齿式": "external", "型号_内齿式": "internal"}
+
+
+def slewing_bearings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 2300 slewing bearings: single-row four-point contact ball (01 series, table 8-2-132) and
+    three-row roller (13 series, table 8-2-133), from the vision transcriptions. Each printed line names
+    a gearless, an external and an internal designation; each becomes one row, the gearless one once."""
+    rows, issues, seen = [], [], set()
+    for table, series in _SLEWING.items():
+        for page, t in _ocr_tables([table]):
+            for raw in t["rows"]:
+                c = dict(zip(t["columns"], raw))
+                hole, bolt = re.fullmatch(r"(\d+(?:\.\d+)?) \((M\d+)\)", c["φ"]).groups()
+                base = {"series": series, "curve": c["承载曲线图编号"],
+                        **{k: _txt(c[k]) for k in ("D", "d", "H", "D1", "D2", "n", "n1", "H1", "h", "b", "x")},
+                        "hole_d": float(hole), "bolt_size": bolt, "D3": _txt(c.get("D3", "")), "d1": _txt(c.get("d1", "")),
+                        "mass_kg": _txt(c["W"])}
+                for col, gear in _SLEWING_GEAR.items():
+                    code = re.sub(r"\s+", "", c[col])
+                    if code in seen:
+                        continue
+                    seen.add(code)
+                    prefix, mid, dl = code.split(".")
+                    r = {"designation": code, "gear": gear, "DL": float(dl), **base}
+                    if gear == "none":
+                        r.update({"m": None, "De": None, "z": None, "Z_1e4N": None, "T_1e4N": None})
+                    else:
+                        side = "外齿" if gear == "external" else "内齿"
+                        r.update({"m": _txt(c["m"]), "De": _txt(c[f"De_{side}"]), "z": _txt(c[f"z_{side}"]),
+                                  "Z_1e4N": _txt(c["Z"]), "T_1e4N": _txt(c["T"])})
+                    problems = []
+                    D, d, DL = r["D"], r["d"], r["DL"]
+                    if not (prefix[:2] == series and d < r["D2"] < DL < r["D1"] < D):
+                        problems.append("series prefix, d < D2 < DL < D1 < D")
+                    if series == "01" and not (d < r["d1"] < DL < r["D3"] < r["D1"]):
+                        problems.append("d < d1 < DL < D3 < D1")
+                    if not (r["H1"] < r["H"] and r["h"] < r["H"] and r["b"] <= r["H"] < D):
+                        problems.append("H1 < H, h < H, b <= H < D")
+                    if gear == "external" and not (abs(r["De"] - r["m"] * (r["z"] + 2.8)) < 0.01 and r["De"] > D and r["Z_1e4N"] < r["T_1e4N"]):
+                        problems.append("external De = m(z + 2.8) > D")
+                    if gear == "internal" and not (abs(r["De"] - r["m"] * (r["z"] - 0.6)) < 0.01 and r["De"] < d and r["Z_1e4N"] < r["T_1e4N"]):
+                        problems.append("internal De = m(z - 0.6) < d")
+                    if problems:
+                        r["status"] = "unverified"
+                        issues.append(f"p{page} {code}: " + "; ".join(problems) + " do not hold")
+                    rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "JB/T 2300", "year": 2011, "iso": None,
+     "description_zh": "回转支承（JB/T 2300）：单排四点接触球式（01 系列，无齿式 010、外齿式 011/012、内齿式 013/014）和三排滚柱式（13 系列，130~134）。按型号（滚道中心径 DL）给出外径 D、内径 d、高 H、内外圈安装螺栓孔分布圆 D1/D2、孔数 n 与孔径 φ（及螺栓规格）、结构尺寸 D3/d1/H1/h、齿宽 b、变位系数 x、模数 m、齿顶圆 De、齿数 z、齿轮圆周力和质量。用于起重机、挖掘机、转台的回转支承选型和建模。",
+     "description_en": "Slewing bearings (JB/T 2300): single-row four-point contact ball (01 series: gearless 010, external gear 011/012, internal gear 013/014) and three-row roller (13 series, 130..134). By designation (raceway diameter DL): outside diameter D, bore d, height H, outer and inner ring bolt circles D1/D2, hole count n and hole diameter phi (with the bolt size), ring dimensions D3/d1/H1/h, face width b, profile shift x, module m, tip diameter De, teeth z, tooth tangential force and mass. Used to select and model slewing rings of cranes, excavators and turntables.",
+     "title": "Slewing bearings", "title_zh": "回转支承", "family": "slewing_bearing", "pages": [1311, 1312, 1313, 1314, 1315, 1316],
+     "table": "单排四点接触球式回转支承（表 8-2-132）、三排滚柱式回转支承（表 8-2-133）",
+     "columns": {"designation": "type.load group.DL, e.g. 011.30.500", "gear": "none | external | internal", "DL": "raceway centre diameter, mm",
+                 "series": "01 single-row ball | 13 three-row roller", "curve": "load curve number", "D": "outside diameter, mm", "d": "bore, mm",
+                 "H": "overall height, mm", "D1": "outer ring bolt circle, mm", "D2": "inner ring bolt circle, mm", "n": "bolt holes per ring",
+                 "hole_d": "bolt hole diameter phi, mm", "bolt_size": "bolt thread printed under phi", "n1": "lubrication holes", "D3": "outer ring inner diameter (01), mm",
+                 "d1": "inner ring outer diameter (01), mm", "H1": "ring height, mm", "h": "step between the rings, mm", "b": "face width, mm",
+                 "x": "radial profile shift coefficient", "m": "module, mm", "De": "tip diameter, mm", "z": "teeth", "Z_1e4N": "tangential force, normalized, 10^4 N",
+                 "T_1e4N": "tangential force, quenched and tempered, 10^4 N", "mass_kg": "mass, kg"},
+     "extract": slewing_bearings},
+]
