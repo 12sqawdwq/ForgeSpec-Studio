@@ -42,6 +42,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Riveted lap joints: GB/T 12618.1 blind rivets in 3 mm and 2 mm aluminium, GB/T 867 solid rivets in steel, a single blind rivet](docs/images/gallery/rivets.png)
 
+**Fits and rectangular splines**: a fitted_pair is a shaft with a hub or bush on it and an ISO fit such as H7/s6. The limit deviations of holes H and shafts a..u come from GB/T 1800.2; h is derived from the GB/T 1800.1 IT values. The pair reports the limit clearance or interference, and the check confirms that a clearance fit never interferes (clearance_positive) and that an interference fit always interferes (interference_designed). A spline_joint is a GB/T 1144 rectangular spline shaft and hub of the light or medium series. Its d, D and B zones follow the use and assembly type in table 6-3-43, and their fits come from GB/T 1800.2. Both are drawn at nominal size, and the spline has no run-out, chamfer or fillet.
+
+![Fits and splines: Ø60 H7/s6 ring, Ø40 H7/g6 bush, GB/T 1144 6x26x30x6 and 10x72x82x12 splines](docs/images/gallery/fits-splines.png)
+
 **Rolling bearings**: deep groove, angular contact, self-aligning ball, cylindrical roller, spherical roller, single, double and four-row tapered roller, and thrust ball bearings (GB/T 276, 292, 281, 283, 288, 297, 299, 300, 301), sized from handbook tables (garbled pages transcribed from page images). Modelled with rings and rolling elements inside the standard envelope; element size and count are illustrative where the table does not give them, and cages and seals are not modelled.
 
 ![Rolling bearings: deep groove 6205, angular contact 7206C, thrust 51208](docs/images/gallery/bearings.png)

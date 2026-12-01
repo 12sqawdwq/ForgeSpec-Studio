@@ -3,6 +3,7 @@ stacked column values into rows, with checks that mark a table unverified when t
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 
@@ -2185,4 +2186,154 @@ SPECS += [
                  "shear_10_N": "grade 10 shear load min, N", "tensile_10_N": "grade 10 tensile load min, N", "shear_11_N": "grade 11 shear load min, N",
                  "tensile_11_N": "grade 11 tensile load min, N", "mandrel_break_max_N": "mandrel break load max, N", "countersunk_12617": "GB/T 12617.1 has this size (note 1)"},
      "extract": blind_rivets},
+]
+
+
+def _deviation_tables(tables: list[str]) -> dict[str, list[list[float]]]:
+    """Limit deviation tables of GB/T 1800.2 (handbook vol. 1, 2.6): a header row names the deviation
+    letters (a letter covers the columns up to the next one), the next row the grades; data rows are
+    'over, to' then [upper, lower] per column. Deviations are in µm; columns at or right of a 'mm'
+    unit cell (the H table from IT12 on) are converted. Returns zone -> [[over, to, upper, lower], ...]."""
+    out: dict[str, list[list[float]]] = {}
+    for table in tables:
+        letters: dict[int, str] = {}
+        grades: dict[int, str] = {}
+        mm_from = None
+        for r in _inventory_rows(table):
+            first = _cell(r, 0)
+            if first.startswith("公称尺寸"):
+                starts = [i for i in range(len(r)) if _cell(r, i).startswith("公称尺寸")]
+                letters, cur = {}, None
+                for i in range(len(r)):
+                    if i in starts:
+                        cur = None
+                    elif re.fullmatch(r"[A-Za-z]{1,2}", _cell(r, i)):
+                        cur = _cell(r, i)
+                    if cur:
+                        letters[i] = cur
+                mm_from, grades = None, {}
+                continue
+            if first in ("", "大于") and not grades and any(_cell(r, i).isdigit() for i in letters):
+                grades = {i: _cell(r, i) for i in letters if _cell(r, i).isdigit()}
+                continue
+            mm = [i for i in range(len(r)) if _cell(r, i) == "mm"]
+            if mm:
+                mm_from = mm[0]
+                continue
+            for i, g in grades.items():
+                left = max(k for k in range(i) if k not in letters)
+                over, to = _cell(r, left - 1), _cell(r, left)
+                if not re.fullmatch(r"\d+", to) or not re.fullmatch(r"—|\d+", over) or len(r[i]) != 2:
+                    continue
+                try:
+                    up, lo = (float(x.replace("−", "-")) for x in r[i])
+                except ValueError:
+                    continue
+                scale = 1000.0 if mm_from is not None and i >= mm_from else 1.0
+                out.setdefault(f"{letters[i]}{g}", []).append([0.0 if over == "—" else float(over), float(to), up * scale, lo * scale])
+    return out
+
+
+def limit_deviations(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 1800.2 limit deviations of hole H and shafts a..u (handbook tables 2-2-16, 2-2-27..2-2-31,
+    2-2-34..2-2-39), one row per tolerance zone with its size ranges. Shaft h (tables 2-2-32/33 are not
+    in the inventory) is derived from GB/T 1800.1: es = 0, ei = -IT (the definition of h; labelled).
+    Every range is checked: upper - lower equals the GB/T 1800.1 IT value of its grade."""
+    import json
+
+    it = json.loads((Path(__file__).resolve().parents[2] / "forgespec_geo" / "data" / "library" / "L1" / "gb-t-1800.1.json").read_text(encoding="utf-8"))["rows"]
+
+    def it_um(over: float, to: float, grade: str) -> float | None:
+        row = next((x for x in it if x["over_mm"] <= over and to <= x["to_mm"]), None)
+        return row.get(f"IT{grade}_um") if row else None
+
+    zones = _deviation_tables(["2-2-16", "2-2-27", "2-2-28", "2-2-29", "2-2-30", "2-2-31", "2-2-34", "2-2-35", "2-2-36", "2-2-37", "2-2-38", "2-2-39"])
+    for g in range(1, 19):
+        zones[f"h{g}"] = [[x["over_mm"], x["to_mm"], 0.0, -x[f"IT{g}_um"]] for x in it if x.get(f"IT{g}_um") is not None and x["to_mm"] <= 3150]
+    rows, issues = [], []
+    for zone in sorted(zones, key=lambda z: (z[0].islower(), z.rstrip("0123456789"), int(re.sub(r"\D", "", z)))):
+        m = re.fullmatch(r"([A-Za-z]+)(\d+)", zone)
+        ranges = sorted(zones[zone])
+        bad = [f"{o:g}-{t:g}" for o, t, up, lo in ranges if it_um(o, t, m.group(2)) is None or abs((up - lo) - it_um(o, t, m.group(2))) > 1e-6]
+        r = {"designation": zone, "letter": m.group(1), "grade": int(m.group(2)), "kind": "hole" if zone[0].isupper() else "shaft",
+             "derived": zone[0] == "h", "ranges": ranges}
+        if bad:
+            r["status"] = "unverified"
+            issues.append(f"{zone}: upper - lower != IT{m.group(2)} for {', '.join(bad[:4])} as printed (checked on the page image: a 1 µm misprint)")
+        rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {"id": "GB/T 1800.2", "year": 2009, "iso": "ISO 286-2", "key": "designation", "vol": 1, "pages": [976, 989, 990, 991, 992, 993, 997, 998, 999, 1000, 1001, 1002],
+     "description_zh": "孔与轴的极限偏差（GB/T 1800.2）：按公差带代号（孔 H，轴 a~u）给出各公称尺寸段的上、下极限偏差（µm）。轴 h 由 GB/T 1800.1 标准公差推得（es = 0，ei = −IT）。用于计算配合的极限间隙或过盈（间隙配合、过渡配合、过盈配合）。",
+     "description_en": "Limit deviations of holes and shafts (GB/T 1800.2): upper and lower deviations (µm) per nominal size range for tolerance zones of hole H and shafts a..u. Shaft h is derived from the GB/T 1800.1 standard tolerances (es = 0, ei = -IT). Used to compute the limit clearances or interferences of a fit (clearance, transition, interference).",
+     "title": "Limits and fits - Limit deviations of holes and shafts", "title_zh": "孔与轴的极限偏差", "family": "fitted_pair",
+     "table": "孔与轴的极限偏差数值（表 2-2-16、2-2-27~2-2-31、2-2-34~2-2-39，摘自 GB/T 1800.2—2009）",
+     "columns": {"designation": "tolerance zone, e.g. H7, s6", "letter": "fundamental deviation", "grade": "IT grade", "kind": "hole or shaft",
+                 "derived": "h zones derived from GB/T 1800.1 (es = 0, ei = -IT)", "ranges": "[over mm, to mm, upper µm, lower µm] per size range"},
+     "extract": limit_deviations},
+]
+
+
+def rect_splines(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 1144 rectangular splines (table 6-3-40, vision transcription): one row per size of the light
+    and medium series with N, minor d, major D, key width B, chamfer C, fillet r and the reference d1, a."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-3-40"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            for series, zh in (("light", "轻系列"), ("medium", "中系列")):
+                spec_ = c[f"{zh} 规格 N×d×D×B"]
+                if spec_ == "—":
+                    continue
+                n, d, D, B = (float(x) for x in spec_.split("×"))
+                r = {"designation": spec_.replace("×", "x"), "series": series, "N": int(n), "d": d, "D": D, "B": B,
+                     "C": num(c[f"{zh} C"]), "r": num(c[f"{zh} r"]), "d1_min": _txt(c[f"{zh} d1(最小)"]), "a_min": _txt(c[f"{zh} a(最小)"])}
+                ok = (d == float(c["小径 d"]) and d < D and B < d and r["r"] < r["C"] and n in (6, 8, 10)
+                      and (r["d1_min"] is None or r["d1_min"] < d) and n * B < math.pi * d)
+                if not ok:
+                    r["status"] = "unverified"
+                    issues.append(f"p{page} {spec_}: d < D, B < d, r < C, N in 6/8/10, d1 < d and N B < pi d do not hold")
+                rows.append(r)
+    return rows, issues
+
+
+def spline_tolerances(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 1144 tolerance zones (table 6-3-43, vision transcription) by use and assembly type."""
+    uses = {"一般用": "general", "精密传动用": "precision"}
+    types = {"滑动": "sliding", "紧滑动": "close_sliding", "固定": "fixed"}
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-3-43"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            key = f"{uses[c['用途']]}/{types[c['装配型式']]}" + ("" if c["用途"] == "一般用" else f"/{c['内花键 d']}")
+            r = {"designation": key, "use": uses[c["用途"]], "fit_type": types[c["装配型式"]], "hole_d": c["内花键 d"], "hole_D": c["内花键 D"],
+                 "hole_B": c["内花键 B 拉削后不热处理"].split(",")[-1], "hole_B_hardened": c["内花键 B 拉削后热处理"].split(",")[-1],
+                 "shaft_d": c["外花键 d"], "shaft_D": c["外花键 D"], "shaft_B": c["外花键 B"]}
+            if not (r["hole_d"][0] == "H" and r["shaft_d"][0] in "fgh" and r["shaft_D"] == "a11"):
+                r["status"] = "unverified"
+                issues.append(f"{key}: hole H, shaft f/g/h and D a11 do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 1144", "year": 2001, "iso": "ISO 14", "pages": [278],
+     "description_zh": "矩形花键基本尺寸系列（GB/T 1144，小径定心）：轻系列与中系列的规格 N×d×D×B（键数、小径、大径、键宽）、倒角 C、圆角 r 和参考尺寸 d1、a。用于花键轴与花键毂的建模和标记。",
+     "description_en": "Rectangular splines (GB/T 1144, minor diameter centring): light and medium series sizes N x d x D x B (keys, minor diameter, major diameter, key width), chamfer C, fillet r and the reference d1 and a. Used to model and designate spline shafts and hubs.",
+     "title": "Straight-sided splines - Dimensions", "title_zh": "矩形花键基本尺寸系列", "family": "spline_joint",
+     "table": "矩形花键基本尺寸系列（表 6-3-40，摘自 GB/T 1144—2001）",
+     "columns": {"designation": "N x d x D x B, e.g. 6x26x30x6", "series": "light or medium", "N": "number of keys", "d": "minor diameter, mm", "D": "major diameter, mm",
+                 "B": "key width, mm", "C": "chamfer, mm", "r": "fillet, mm", "d1_min": "reference d1 min, mm", "a_min": "reference a min, mm"},
+     "extract": rect_splines},
+    {**_OCR, "id": "GB/T 1144 tolerances", "year": 2001, "iso": None, "pages": [280],
+     "description_zh": "矩形花键的尺寸公差带（GB/T 1144，表 6-3-43）：一般用与精密传动用的内、外花键小径 d、大径 D、键（槽）宽 B 的公差带，按装配型式（滑动、紧滑动、固定）。用于花键副的配合标记和间隙计算。",
+     "description_en": "Tolerance zones of rectangular splines (GB/T 1144, table 6-3-43): zones of the minor diameter d, major diameter D and key (slot) width B of hub and shaft for general and precision use by assembly type (sliding, close sliding, fixed). Used for the spline pair's fit designation and clearances.",
+     "title": "Straight-sided splines - Tolerance zones", "title_zh": "矩形花键的尺寸公差带", "family": "spline_joint",
+     "table": "矩形花键的尺寸公差带和表面粗糙度 Ra（表 6-3-43）",
+     "columns": {"designation": "use/fit_type[/hub d zone]", "use": "general or precision", "fit_type": "sliding, close_sliding or fixed", "hole_d": "hub minor diameter zone",
+                 "hole_D": "hub major diameter zone", "hole_B": "hub slot width zone, broached and not heat treated (precision: H9 unless the key side clearance is controlled, note 1)",
+                 "hole_B_hardened": "hub slot width zone after heat treatment", "shaft_d": "shaft minor diameter zone", "shaft_D": "shaft major diameter zone", "shaft_B": "shaft key width zone"},
+     "extract": spline_tolerances},
 ]

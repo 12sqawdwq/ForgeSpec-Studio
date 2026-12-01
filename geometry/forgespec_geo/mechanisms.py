@@ -426,10 +426,10 @@ class Mechanism:
 
 
 def specs(ParamSpec) -> dict[str, Mechanism]:
-    from . import arrangements, belts, plain, slewing, chains, couplings, engine, fasteners, gears, housings, rivets, seals, timing
+    from . import arrangements, belts, plain, slewing, chains, couplings, engine, fasteners, fits, gears, housings, rivets, seals, timing
 
     P = ParamSpec
-    return {**engine.specs(P, Mechanism), **gears.specs(P, Mechanism), **couplings.specs(P, Mechanism), **seals.specs(P, Mechanism), **belts.specs(P, Mechanism), **chains.specs(P, Mechanism), **timing.specs(P, Mechanism), **housings.specs(P, Mechanism), **arrangements.specs(P, Mechanism), **plain.specs(P, Mechanism), **slewing.specs(P, Mechanism), **fasteners.specs(P, Mechanism), **rivets.specs(P, Mechanism), **{
+    return {**engine.specs(P, Mechanism), **gears.specs(P, Mechanism), **couplings.specs(P, Mechanism), **seals.specs(P, Mechanism), **belts.specs(P, Mechanism), **chains.specs(P, Mechanism), **timing.specs(P, Mechanism), **housings.specs(P, Mechanism), **arrangements.specs(P, Mechanism), **plain.specs(P, Mechanism), **slewing.specs(P, Mechanism), **fasteners.specs(P, Mechanism), **rivets.specs(P, Mechanism), **fits.specs(P, Mechanism), **{
         "casing": Mechanism("Revolved casing / nacelle", [
             P("length_mm", "长度", required=True), P("inlet_diameter_mm", "进口直径", required=True),
             P("outlet_diameter_mm", "出口直径", required=True), P("max_diameter_mm", "最大直径"), P("wall_mm", "壁厚", default=3)],

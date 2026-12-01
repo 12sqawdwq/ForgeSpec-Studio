@@ -104,6 +104,10 @@ def test_every_file_loads_with_unique_keys():
         ("Rivet spacing", "edge_e2_rolled", {"min_chain": 1.2}),
         ("GB/T 867", "8", {"dk": 14.35, "k": 5.04, "R": 8, "r": 0.3}),
         ("GB/T 12618.1", "4", {"dk_max": 8.4, "k_max": 1.7, "hole_max": 4.2, "hole_min": 4.1, "shear_10_N": 850, "tensile_10_N": 1200}),
+        ("GB/T 1800.2", "f7", {"kind": "shaft", "grade": 7}),
+        ("GB/T 1144", "6x26x30x6", {"series": "light", "N": 6, "C": 0.3, "r": 0.2, "d1_min": 24.5, "a_min": 3.8}),
+        ("GB/T 1144", "8x32x38x6", {"series": "medium", "C": 0.4, "r": 0.3, "d1_min": 29.4, "a_min": 1.0}),
+        ("GB/T 1144 tolerances", "general/sliding", {"hole_d": "H7", "hole_D": "H10", "hole_B": "H9", "hole_B_hardened": "H11", "shaft_d": "f7", "shaft_D": "a11", "shaft_B": "d10"}),
         ("GB/T 12618.1", "6.4", {"lengths": [12, 16, 20, 25, 30], "grip": [[3, 6], [6, 10], [10, 14], [14, 18], [18, 23]], "b_extra": 5.5}),
         ],
 )
@@ -111,6 +115,13 @@ def test_published_values(std, key, expected):
     row = L.get(std, key)
     assert row is not None, f"{std} {key} missing"
     assert {k: row[k] for k in expected} == expected
+
+
+def test_limit_deviations_as_printed():
+    # page images v1 p992 (table 2-2-30) and p1000 (table 2-2-37)
+    ranges = lambda zone: {(o, t): (up, lo) for o, t, up, lo in L.get("GB/T 1800.2", zone)["ranges"]}  # noqa: E731 - local lookup
+    assert ranges("f7")[(18, 30)] == (-20, -41) and ranges("f8")[(50, 80)] == (-30, -76)
+    assert ranges("r6")[(50, 65)] == (60, 41) and ranges("r5")[(65, 80)] == (56, 43)
 
 
 def test_coarse_series_is_exactly_gbt193():

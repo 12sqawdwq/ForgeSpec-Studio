@@ -150,6 +150,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "fits-splines", title: "Fits and rectangular splines (GB/T 1800.2 limit deviations, GB/T 1144)",
+    items: [
+      { slug: "shrink-fit", label: "Ø60 H7/s6 ring, interference 23..72 µm", spec: one(custom("p", "fitted_pair", { nominal_diameter_mm: 60, shaft_zone: "s6", fit_intent: "interference", fit_length_mm: 50, hub_outer_diameter_mm: 100 })) },
+      { slug: "bush-fit", label: "Ø40 H7/g6 bush, clearance 9..50 µm", spec: one(custom("p", "fitted_pair", { nominal_diameter_mm: 40, shaft_zone: "g6", fit_length_mm: 30, hub_outer_diameter_mm: 55, shaft_length_mm: 80 })) },
+      { slug: "spline-light", label: "GB/T 1144 6x26x30x6 light series", spec: one(custom("p", "spline_joint", { designation: "6x26x30x6", shaft_length_mm: 80, hub_length_mm: 40, hub_outer_diameter_mm: 50 })) },
+      { slug: "spline-medium", label: "GB/T 1144 10x72x82x12 medium series", spec: one(custom("p", "spline_joint", { designation: "10x72x82x12", fit_type: "fixed", shaft_length_mm: 120, hub_length_mm: 60, hub_outer_diameter_mm: 125 })) },
+    ],
+  },
+  {
     category: "bearings", title: "Rolling bearings (GB/T 276, 281, 283, 288, 292, 297, 299, 300, 301)",
     items: [
       { slug: "deep-groove", label: "ISO 15 / GB/T 276 6205", spec: one(std("p", "ISO 15", "6205")) },

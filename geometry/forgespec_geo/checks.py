@@ -105,6 +105,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     threaded, joint_checks = _stud_anchor_checks(design, parts, inst)
     out += joint_checks
     out += _rivet_checks(design, parts, inst)
+    out += _fit_checks(parts)
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -628,6 +629,34 @@ def _rivet_checks(design, parts, inst) -> list[dict[str, Any]]:
         msg = (f"{rivets.BLIND} Φ{S.fmt(r['d'])}x{S.fmt(r['l'])}: grip {S.fmt(grip)} in {S.fmt(r['grip_range'][0])}..{S.fmt(r['grip_range'][1])} (table 6-2-16)" if r["type"] == "blind"
                else f"{rivets.SOLID} {S.fmt(r['d'])}x{S.fmt(r['l'])}: l >= {r['need']:.2f} (table 6-2-3), Σδ {S.fmt(grip)} <= 5d")
         out.append(_check(f"{m['id']}:grip_range", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, rp["id"]))
+    return out
+
+
+def _fit_checks(parts) -> list[dict[str, Any]]:
+    """A fitted pair's limit clearances against its intent (GB/T 1800.2): clearance_positive for a
+    clearance fit, interference_designed for an interference fit; a spline joint's size, zones and fits
+    against GB/T 1144 and GB/T 1800.2 (spline_from_standard)."""
+    from . import fits
+    from .families import resolve_family
+
+    out = []
+    for pid, p in parts.items():
+        fam = resolve_family(p.get("family") or "") if p["kind"] == "custom" else None
+        v = _values(p)
+        if fam == "fitted_pair" and fits.pair_fit(v):
+            f = fits.pair_fit(v)
+            name = {"clearance": "clearance_positive", "interference": "interference_designed"}.get(v.get("fit_intent") or f["kind"], "fit_kind")
+            problems = fits.pair_problems(v)
+            if name == "clearance_positive" and f["min_clearance"] < 0:
+                problems.append(f"minimum clearance {S.fmt(f['min_clearance'])} µm < 0")
+            if name == "interference_designed" and f["max_clearance"] >= 0:
+                problems.append(f"maximum clearance {S.fmt(f['max_clearance'])} µm >= 0: no interference guaranteed")
+            msg = f"Ø{S.fmt(float(v['nominal_diameter_mm']))} {f['label']}: {fits._fmt_fit(f)} (GB/T 1800.2 ES {f['ES']:+g}, EI {f['EI']:+g}, es {f['es']:+g}, ei {f['ei']:+g} µm)"
+            out.append(_check(f"{pid}:{name}", "part", "fail" if problems else "pass", "; ".join(problems) if problems else msg, pid))
+        elif fam == "spline_joint" and fits.spline_row(v):
+            problems = fits.spline_problems(v)
+            msg = (f"{fits.spline_label(v)}: " + ", ".join(f"{k} {fs['label']} {fits._fmt_fit(fs)}" for k, fs in fits.spline_fits(v).items())) if not problems else ""
+            out.append(_check(f"{pid}:spline_from_standard", "part", "fail" if problems else "pass", "; ".join(problems) if problems else msg, pid))
     return out
 
 
