@@ -1,0 +1,44 @@
+{
+  "volume": 2,
+  "page": 1278,
+  "method": "vision transcription by claude-opus-5-5",
+  "tables": [
+    {
+      "caption": null,
+      "continued": true,
+      "title": "带滑块座外球面球轴承（续表，UCK/UELK 型，表号未印在本页）",
+      "standard": null,
+      "columns": ["d", "D", "B", "S", "C", "ds", "G", "d1_max", "Cr", "C0r", "偏心套代号", "A_max", "A1", "A2_max", "H_max", "H1", "H2_max", "L_max", "L1_max", "L2_min", "L3_max", "N_min", "N1_min", "N2_min", "UCK 型 / UELK 型", "UC 型 / UEL 型", "K 型"],
+      "units": {"d": "mm", "D": "mm", "B": "mm", "S": "mm", "C": "mm", "G": "mm", "d1_max": "mm", "A_max": "mm", "A1": "mm", "A2_max": "mm", "H_max": "mm", "H1": "mm", "H2_max": "mm", "L_max": "mm", "L1_max": "mm", "L2_min": "mm", "L3_max": "mm", "N_min": "mm", "N1_min": "mm", "N2_min": "mm", "Cr": "kN", "C0r": "kN"},
+      "rows": [
+        ["105", "225", "112", "44", "56", "M18×1.5", "18", "—", "142", "152", "—", "120", "35", "75", "290", "260", "175", "345", "210", "32", "200", "59", "48", "115", "UCK 321", "UC 321", "K 321"],
+        ["110", "240", "117", "46", "60", "M18×1.5", "18", "—", "158", "178", "—", "130", "38", "80", "320", "285", "185", "385", "235", "38", "215", "65", "52", "125", "UCK 322", "UC 322", "K 322"],
+        ["120", "260", "126", "51", "64", "M18×1.5", "18", "—", "175", "208", "—", "140", "45", "90", "355", "320", "210", "432", "267", "42", "230", "70", "60", "140", "UCK 324", "UC 324", "K 324"],
+        ["130", "280", "135", "54", "68", "M20×1.5", "20", "—", "195", "242", "—", "150", "50", "100", "385", "350", "220", "465", "285", "45", "240", "75", "65", "150", "UCK 326", "UC 326", "K 326"],
+        ["140", "300", "145", "59", "72", "M20×1.5", "20", "—", "212", "272", "—", "155", "50", "100", "415", "380", "230", "515", "315", "50", "255", "80", "70", "160", "UCK 328", "UC 328", "K 328"]
+      ],
+      "notes": [
+        "Continuation page (printed page 8-444, header 续表); caption number not printed. The figure of table 8-2-116 on this page shows K 型 as the 滑块座 (take-up housing), so this is the 带滑块座外球面球轴承 table that precedes 表 8-2-116 (presumably 表 8-2-115; its first page is not in this batch, so the number is not confirmed). Same columns as pages 1276–1277.",
+        "Only UCK 3xx rows (no UELK) for d 105–140.",
+        "Checks: d < D and B < D hold on all rows; bore from the UC designation equals d on all rows."
+      ]
+    },
+    {
+      "caption": "8-2-116",
+      "continued": false,
+      "title": "带滑块座外球面球轴承（带紧定套）（摘自 GB/T 7810—1995）",
+      "standard": "GB/T 7810—1995",
+      "columns": ["dz", "D", "d0", "B2", "B_min", "B_max", "C", "轴承 UK 型", "紧定套 H 型", "Cr", "C0r", "A_max", "A1", "A2_max", "H_max", "H1", "H2_max", "L_max", "L1_max", "L2_min", "L3_max", "N_min", "N1_min", "N2_min", "UKK+H 型", "UK+H 型", "K 型"],
+      "units": {"dz": "mm", "D": "mm", "d0": "mm", "B2": "mm", "B_min": "mm", "B_max": "mm", "C": "mm", "A_max": "mm", "A1": "mm", "A2_max": "mm", "H_max": "mm", "H1": "mm", "H2_max": "mm", "L_max": "mm", "L1_max": "mm", "L2_min": "mm", "L3_max": "mm", "N_min": "mm", "N1_min": "mm", "N2_min": "mm", "Cr": "kN", "C0r": "kN"},
+      "rows": [
+        ["25", "52", "20", "35", "15", "27", "17", "UK 205", "H 2305", "10.8", "7.88", "51", "13.5", "38", "94", "76", "64", "104", "69", "9", "59", "18", "15", "30", "UKK 205+H 2305", "UK 205+H 2305", "K 205"],
+        ["25", "62", "20", "35", "21", "27", "21", "UK 305", "H 2305", "17.2", "11.5", "36", "12", "26", "89", "80", "62", "122", "76", "12", "65", "26", "16", "36", "UKK 305+H 2305", "UK 305+H 2305", "K 305"]
+      ],
+      "notes": [
+        "Table 表 8-2-116 starts on this page: 带滑块座外球面球轴承（带紧定套）（摘自 GB/T 7810—1995）, figures UK 型, UK+H 型, UKK+H 型; 符号含义与应用 见前。 Continues on page 1279.",
+        "Column groups as printed: 轴承尺寸/mm (dz, D, d0, B2, B min/max, C); 配用件代号 (轴承, 紧定套); 基本额定载荷/kN (Cr, C0r); 座尺寸/mm (A max … N2 min); 带座轴承代号 UKK+H 型; 轴承代号 UK+H 型; 座代号 K 型. dz is the tapered bore (1:12), d0 the shaft diameter through the adapter sleeve.",
+        "Checks: dz < D and B2 < D on all rows; bore check done against dz (UK 205/305 → 25), passes; d0 is the sleeve bore and is not checked against the designation."
+      ]
+    }
+  ]
+}

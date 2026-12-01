@@ -1,0 +1,44 @@
+{
+  "volume": 2,
+  "page": 1275,
+  "method": "vision transcription by claude-opus-5-5",
+  "tables": [
+    {
+      "caption": null,
+      "continued": true,
+      "title": "带凸台圆形座外球面球轴承（带紧定套）（续表 8-2-114）",
+      "standard": "GB/T 7810",
+      "columns": ["dz", "D", "d0", "B2", "B_min", "B_max", "C", "bearing", "adapter_sleeve", "Cr", "C0r", "A", "A1", "A2", "D1", "D2_max", "H1", "J", "N_max", "P", "UKFC+H 型", "UK+H 型", "FC 型"],
+      "units": {"dz": "mm", "D": "mm", "d0": "mm", "B2": "mm", "B_min": "mm", "B_max": "mm", "C": "mm", "Cr": "kN", "C0r": "kN", "A": "mm", "A1": "mm", "A2": "mm", "D1": "mm", "D2_max": "mm", "H1": "mm", "J": "mm", "N_max": "mm", "P": "mm"},
+      "rows": [
+        ["75", "130", "65", "73", "25", "58", "30", "UK 215", "H 2315", "50.8", "49.5", "56", "40", "18", "160", "220", "18", "130.1", "19", "184", "UKFC 215+H 2315", "UK 215+H 2315", "FC 215"],
+        ["80", "140", "70", "78", "26", "61", "33", "UK 216", "H 2316", "55.0", "54.2", "58", "42", "18", "170", "240", "18", "141.4", "23", "200", "UKFC 216+H 2316", "UK 216+H 2316", "FC 216"],
+        ["85", "150", "75", "82", "28", "64", "35", "UK 217", "H 2317", "64.0", "63.8", "63", "45", "18", "180", "250", "20", "147.1", "23", "208", "UKFC 217+H 2317", "UK 217+H 2317", "FC 217"],
+        ["90", "160", "80", "86", "30", "68", "37", "UK 218", "H 2318", "73.8", "71.5", "68", "50", "22", "190", "265", "20", "155.5", "23", "220", "UKFC 218+H 2318", "UK 218+H 2318", "FC 218"]
+      ],
+      "notes": [
+        "Continuation of 表 8-2-114; same columns as page 1274. Last page of the table.",
+        "No UK 214 row is printed (the table goes from UK 213+H 2313 on page 1274 to UK 215+H 2315 here).",
+        "dz is the bearing bore (matches the UK code) and d0 the shaft diameter of the adapter sleeve; the bore check uses dz. Bore check skipped for the housing column FC 型."
+      ]
+    },
+    {
+      "caption": "8-2-115",
+      "continued": false,
+      "title": "带滑块座外球面球轴承（带顶丝、带偏心套）（摘自 GB/T 7810—1995）",
+      "standard": "GB/T 7810",
+      "columns": ["d", "D", "B", "S", "C", "ds", "G", "d1_max", "Cr", "C0r", "eccentric_collar", "A_max", "A1", "A2_max", "H_max", "H1", "H2_max", "L_max", "L1_max", "L2_min", "L3_max", "N_min", "N1_min", "N2_min", "UCK(UELK) 型", "UC(UEL) 型", "K 型"],
+      "units": {"d": "mm", "D": "mm", "B": "mm", "S": "mm", "C": "mm", "ds": "mm", "G": "mm", "d1_max": "mm", "Cr": "kN", "C0r": "kN", "A_max": "mm", "A1": "mm", "A2_max": "mm", "H_max": "mm", "H1": "mm", "H2_max": "mm", "L_max": "mm", "L1_max": "mm", "L2_min": "mm", "L3_max": "mm", "N_min": "mm", "N1_min": "mm", "N2_min": "mm"},
+      "rows": [
+        ["20", "47", "31.0", "12.7", "17", "M6×0.75", "5", "—", "9.88", "6.65", "—", "51", "13.5", "36", "94", "76", "64", "104", "69", "9", "59", "18", "15", "30", "UCK 204", "UC 204", "K 204"],
+        ["20", "47", "43.7", "17.1", "17", "—", "—", "33.3", "9.88", "6.65", "E 204", "51", "13.5", "36", "94", "76", "64", "104", "69", "9", "59", "18", "15", "30", "UELK 204", "UEL 204", "K 204"]
+      ],
+      "notes": [
+        "Column groups as printed: 轴承尺寸/mm (d, D, B, S, C, ds, G, d1 max); 基本额定载荷/kN (Cr, C0r); 配用偏心套代号 (eccentric_collar); 座尺寸/mm (A max, A1, A2 max, H max, H1, H2 max, L max, L1 max, L2 min, L3 max, N min, N1 min, N2 min); 带座轴承代号 (UCK 型 / UELK 型, one column); 轴承代号 (UC 型 / UEL 型, one column); 座代号 (K 型).",
+        "Table starts at the bottom of this page with d = 20 and continues on page 1276 (not in this batch).",
+        "Bore check skipped for the housing column K 型.",
+        "Page text: 符号含义与应用：K—铸造滑块座；其他符号与应用见前。"
+      ]
+    }
+  ]
+}
