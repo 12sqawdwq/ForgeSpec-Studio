@@ -38,6 +38,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Fastener joints: GB/T 898 studs in cast iron, GB/T 117 taper pins, GB/T 799 anchor bolts with one and two nuts, GB/T 70.3 countersunk screws, GB/T 75 set screw](docs/images/gallery/fastener-joints.png)
 
+**Riveted lap joints**: a riveted_lap is two lapped sheets with one row of rivet holes, and a rivet is a GB/T 12618.1 open end blind rivet or a GB/T 867 half round head solid rivet. Holes come from the blind rivet's own table or from GB/T 152.1 (fine assembly). Pitch and edge distances are checked against GB/T 152.1 table 6-2-2: multiples of d0 and of the thinner sheet for steel, and the note 3 minima for aluminium. A blind rivet's length is the one whose recommended grip range holds both sheets; a solid rivet's length is l = Σδ + 1.4d (1.12Σδ for steel). Rivets are drawn before setting, without the formed head or the mandrel.
+
+![Riveted lap joints: GB/T 12618.1 blind rivets in 3 mm and 2 mm aluminium, GB/T 867 solid rivets in steel, a single blind rivet](docs/images/gallery/rivets.png)
+
 **Rolling bearings**: deep groove, angular contact, self-aligning ball, cylindrical roller, spherical roller, single, double and four-row tapered roller, and thrust ball bearings (GB/T 276, 292, 281, 283, 288, 297, 299, 300, 301), sized from handbook tables (garbled pages transcribed from page images). Modelled with rings and rolling elements inside the standard envelope; element size and count are illustrative where the table does not give them, and cages and seals are not modelled.
 
 ![Rolling bearings: deep groove 6205, angular contact 7206C, thrust 51208](docs/images/gallery/bearings.png)

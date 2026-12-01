@@ -1,0 +1,192 @@
+{
+ "description": {
+  "zh": "铆钉用通孔直径（GB/T 152.1）：按铆钉公称直径 d 给出精装配（d 0.6~16）和粗装配（d 10~36）的钉孔直径 d0。实心铆钉连接的钉孔尺寸。",
+  "en": "Rivet holes (GB/T 152.1): hole diameter d0 for fine assembly (d 0.6..16) and coarse assembly (d 10..36) by nominal rivet diameter d. The hole size of solid rivet joints."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 218 页「铆钉用通孔直径（表 6-2-4，摘自 GB/T 152.1—1988）」，手册注明摘自 GB/T 152.1—1988。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 218, table \"铆钉用通孔直径（表 6-2-4，摘自 GB/T 152.1—1988）\", which the handbook cites as GB/T 152.1—1988. Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 152.1",
+ "layer": "L1",
+ "title": "Rivets - Clearance holes",
+ "title_zh": "铆钉用通孔直径",
+ "year": 1988,
+ "iso": null,
+ "family": "riveted_lap",
+ "key": "designation",
+ "columns": {
+  "designation": "rivet diameter d",
+  "d": "rivet diameter, mm",
+  "d0_fine": "hole for fine assembly, mm",
+  "d0_coarse": "hole for coarse assembly, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   218
+  ],
+  "table": "铆钉用通孔直径（表 6-2-4，摘自 GB/T 152.1—1988）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "0.6",
+   "d": 0.6,
+   "d0_fine": 0.7,
+   "d0_coarse": null
+  },
+  {
+   "designation": "0.7",
+   "d": 0.7,
+   "d0_fine": 0.8,
+   "d0_coarse": null
+  },
+  {
+   "designation": "0.8",
+   "d": 0.8,
+   "d0_fine": 0.9,
+   "d0_coarse": null
+  },
+  {
+   "designation": "1",
+   "d": 1.0,
+   "d0_fine": 1.1,
+   "d0_coarse": null
+  },
+  {
+   "designation": "1.2",
+   "d": 1.2,
+   "d0_fine": 1.3,
+   "d0_coarse": null
+  },
+  {
+   "designation": "1.4",
+   "d": 1.4,
+   "d0_fine": 1.5,
+   "d0_coarse": null
+  },
+  {
+   "designation": "1.6",
+   "d": 1.6,
+   "d0_fine": 1.7,
+   "d0_coarse": null
+  },
+  {
+   "designation": "2",
+   "d": 2.0,
+   "d0_fine": 2.1,
+   "d0_coarse": null
+  },
+  {
+   "designation": "2.5",
+   "d": 2.5,
+   "d0_fine": 2.6,
+   "d0_coarse": null
+  },
+  {
+   "designation": "3",
+   "d": 3.0,
+   "d0_fine": 3.1,
+   "d0_coarse": null
+  },
+  {
+   "designation": "3.5",
+   "d": 3.5,
+   "d0_fine": 3.6,
+   "d0_coarse": null
+  },
+  {
+   "designation": "4",
+   "d": 4.0,
+   "d0_fine": 4.1,
+   "d0_coarse": null
+  },
+  {
+   "designation": "5",
+   "d": 5.0,
+   "d0_fine": 5.2,
+   "d0_coarse": null
+  },
+  {
+   "designation": "6",
+   "d": 6.0,
+   "d0_fine": 6.2,
+   "d0_coarse": null
+  },
+  {
+   "designation": "8",
+   "d": 8.0,
+   "d0_fine": 8.2,
+   "d0_coarse": null
+  },
+  {
+   "designation": "10",
+   "d": 10.0,
+   "d0_fine": 10.3,
+   "d0_coarse": 11.0
+  },
+  {
+   "designation": "12",
+   "d": 12.0,
+   "d0_fine": 12.4,
+   "d0_coarse": 13.0
+  },
+  {
+   "designation": "14",
+   "d": 14.0,
+   "d0_fine": 14.5,
+   "d0_coarse": 15.0
+  },
+  {
+   "designation": "16",
+   "d": 16.0,
+   "d0_fine": 16.5,
+   "d0_coarse": 17.0
+  },
+  {
+   "designation": "18",
+   "d": 18.0,
+   "d0_fine": null,
+   "d0_coarse": 19.0
+  },
+  {
+   "designation": "20",
+   "d": 20.0,
+   "d0_fine": null,
+   "d0_coarse": 21.5
+  },
+  {
+   "designation": "22",
+   "d": 22.0,
+   "d0_fine": null,
+   "d0_coarse": 23.5
+  },
+  {
+   "designation": "24",
+   "d": 24.0,
+   "d0_fine": null,
+   "d0_coarse": 25.5
+  },
+  {
+   "designation": "27",
+   "d": 27.0,
+   "d0_fine": null,
+   "d0_coarse": 28.5
+  },
+  {
+   "designation": "30",
+   "d": 30.0,
+   "d0_fine": null,
+   "d0_coarse": 32.0
+  },
+  {
+   "designation": "36",
+   "d": 36.0,
+   "d0_fine": null,
+   "d0_coarse": 38.0
+  }
+ ]
+}

@@ -97,7 +97,15 @@ def test_every_file_loads_with_unique_keys():
         ("GB/T 70.3", "M20", {"dk": 40.32, "k": 10.16, "s": 12}),
         ("GB/T 71", "M8", {"n": 1.2, "t_max": 2.5, "dt_max": 2, "dp_max": 5.5, "z_75": 4.3}),
         ("GB/T 77", "M8", {"dp_max": 5.5, "dt_max": 2, "dz_max": 5, "e_min": 4.583, "s": 4}),
-    ],
+        ("GB/T 152.1", "4", {"d0_fine": 4.1, "d0_coarse": None}),
+        ("GB/T 152.1", "20", {"d0_fine": None, "d0_coarse": 21.5}),
+        ("Rivet spacing", "pitch_outer", {"min_chain": 3, "min_staggered": 3.5, "max_d0": 8, "max_delta": 12}),
+        ("Rivet spacing", "edge_e1", {"min_chain": 2, "max_d0": 4, "max_delta": 8}),
+        ("Rivet spacing", "edge_e2_rolled", {"min_chain": 1.2}),
+        ("GB/T 867", "8", {"dk": 14.35, "k": 5.04, "R": 8, "r": 0.3}),
+        ("GB/T 12618.1", "4", {"dk_max": 8.4, "k_max": 1.7, "hole_max": 4.2, "hole_min": 4.1, "shear_10_N": 850, "tensile_10_N": 1200}),
+        ("GB/T 12618.1", "6.4", {"lengths": [12, 16, 20, 25, 30], "grip": [[3, 6], [6, 10], [10, 14], [14, 18], [18, 23]], "b_extra": 5.5}),
+        ],
 )
 def test_published_values(std, key, expected):
     row = L.get(std, key)

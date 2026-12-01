@@ -104,6 +104,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     clashes = []
     threaded, joint_checks = _stud_anchor_checks(design, parts, inst)
     out += joint_checks
+    out += _rivet_checks(design, parts, inst)
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -589,6 +590,45 @@ def _stud_anchor_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[
                    f"embedment {S.fmt(x['embed'])}" + (f" >= {S.fmt(x['embed_min'])} (table 1-12-8)" if x["embed_min"] else "") + f", hole Ø{S.fmt(float(dia or 0))} clears d")
             out.append(_check(f"{m['id']}:exposed_length", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, jp["id"]))
     return pairs, out
+
+
+def _rivet_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """A rivet mated into a riveted lap: the row's pitch and edge distances against GB/T 152.1 (table 6-2-2,
+    note 3 for non-ferrous sheets), the rivet's type and diameter against the lap's holes, its copies
+    against the lap's rivet count, and its grip against the two sheets (table 6-2-16 grip range, or the
+    solid rivet length of table 6-2-3)."""
+    from . import rivets
+    from .families import resolve_family
+
+    out = []
+    for m in design["assembly"]["mates"]:
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        fam = {id(p): resolve_family(p.get("family") or "") if p["kind"] == "custom" else None for _, p in ends}
+        rivet = next(((e, p) for e, p in ends if fam[id(p)] == "rivet"), None)
+        lap = next(((e, p) for e, p in ends if fam[id(p)] == "riveted_lap"), None)
+        if rivet is None or lap is None or lap[0]["interface"] != "rivet_holes":
+            continue
+        (re_, rp), (le, lp) = rivet, lap
+        rv, lv = _values(rp), _values(lp)
+        if rivets.limits(lv) is None or rivets.rivet_row(rv) is None:
+            continue
+        x = rivets.lap_dims(lv)
+        problems = rivets.lap_problems(lv)
+        if rivets.rivet_type(rv) != rivets.rivet_type(lv) or abs(float(rv["diameter_mm"]) - float(lv["rivet_diameter_mm"])) > 1e-9:
+            problems.append(f"{rp['name']} is a {rivets.rivet_type(rv)} Φ{S.fmt(float(rv['diameter_mm']))} rivet, the holes take {rivets.rivet_type(lv)} Φ{S.fmt(float(lv['rivet_diameter_mm']))}")
+        if inst[re_["instanceId"]]["qty"] != x["n"]:
+            problems.append(f"{inst[re_['instanceId']]['qty']} rivets for {x['n']} holes")
+        lim = rivets.limits(lv)
+        msg = (f"{x['n']} rivets, t {S.fmt(x['p'])} in {lim['pitch'][0]:.2f}..{lim['pitch'][1]:.2f}, e1 {S.fmt(x['e1'])} in {lim['e1'][0]:.2f}..{lim['e1'][1]:.2f}, "
+               f"e2 {S.fmt(x['e2'])} in {lim['e2'][0]:.2f}..{lim['e2'][1]:.2f} (GB/T 152.1 table 6-2-2), holes Ø{S.fmt(x['d0'])}")
+        out.append(_check(f"{m['id']}:edge_distance", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, lp["id"]))
+        grip = x["t1"] + x["t2"]
+        problems = rivets.rivet_problems(rv, grip)
+        r = rivets.rivet_row(rv)
+        msg = (f"{rivets.BLIND} Φ{S.fmt(r['d'])}x{S.fmt(r['l'])}: grip {S.fmt(grip)} in {S.fmt(r['grip_range'][0])}..{S.fmt(r['grip_range'][1])} (table 6-2-16)" if r["type"] == "blind"
+               else f"{rivets.SOLID} {S.fmt(r['d'])}x{S.fmt(r['l'])}: l >= {r['need']:.2f} (table 6-2-3), Σδ {S.fmt(grip)} <= 5d")
+        out.append(_check(f"{m['id']}:grip_range", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg, rp["id"]))
+    return out
 
 
 def _pin_checks(job, parts, inst) -> tuple[set[frozenset], list[dict[str, Any]]]:

@@ -2041,3 +2041,148 @@ SPECS += [
      "columns": {"designation": "thread size", "d": "thread diameter, mm", "preferred": "preferred size", "d1": "bore, mm", "d2": "outside diameter, mm", "h": "thickness, mm"},
      "extract": plain_washers},
 ]
+
+
+def rivet_holes(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 152.1 rivet holes (table 6-2-4): hole d0 for fine assembly (d 0.6..16) and coarse assembly
+    (d 10..36) by rivet diameter d."""
+    rows_t = _inventory_rows("6-2-4")
+    blocks = [(rows_t[0], rows_t[1], None), (rows_t[2], rows_t[3], rows_t[4])]
+    rows, issues = [], []
+    for d_row, fine_row, coarse_row in blocks:
+        for j in range(3, len(d_row)):
+            d = _txt(_cell(d_row, j))
+            if d is None:
+                continue
+            r = {"designation": f"{d:g}", "d": d, "d0_fine": _txt(_cell(fine_row, j)), "d0_coarse": _txt(_cell(coarse_row, j)) if coarse_row else None}
+            if not all(x is None or x > d for x in (r["d0_fine"], r["d0_coarse"])) or (r["d0_fine"] or r["d0_coarse"]) is None:
+                r["status"] = "unverified"
+                issues.append(f"d {d:g}: d0 > d does not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def _multiple(text: str, unit: str) -> float | None:
+    m = re.search(rf"(\d+(?:\.\d+)?)\s*{unit}", text)
+    return float(m.group(1)) if m else None
+
+
+def rivet_spacing(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 152.1 rivet pitch and edge distances (table 6-2-2) as multiples of the hole d0 and of the
+    thinner plate δ, plus note 3's recommendation for non-ferrous or mixed materials (multiples of the
+    rivet d)."""
+    names = {"外排": "pitch_outer", "中间排 构件受压": "pitch_middle_compression", "中间排 构件受拉": "pitch_middle_tension",
+             "平行于载荷的方向 e1": "edge_e1", "垂直于载荷的方向 e2 切割边": "edge_e2_sheared", "垂直于载荷的方向 e2 轧制边": "edge_e2_rolled"}
+    rows, issues = [], []
+    for _, t in _ocr_tables(["6-2-2"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            mn = c["最小允许距离"]
+            r = {"designation": names[c["位置与方向"]], "basis": "d0", "max_d0": _multiple(c["最大允许距离（取两者的小值）"], "d0"),
+                 "max_delta": _multiple(c["最大允许距离（取两者的小值）"], "δ"),
+                 "min_chain": _multiple(mn.split("；")[0], "d0"), "min_staggered": _multiple(mn.split("；")[-1], "d0")}
+            if not (r["max_d0"] and r["max_delta"] and r["min_chain"] and r["min_chain"] <= r["min_staggered"] < r["max_d0"]):
+                r["status"] = "unverified"
+                issues.append(f"{r['designation']}: min < max does not hold")
+            rows.append(r)
+        note = next((n for n in t["notes"] if n.startswith("3.")), "")
+        m = re.search(r"d = 1\.5δ\+2mm；间距 t = \(2\.5~3\)d；边距 e1 ≥ d，e2 ≥ \(1\.8~2\)d", note)
+        if not m:
+            issues.append("note 3: non-ferrous recommendation not found")
+            continue
+        rows += [{"designation": "nonferrous_pitch", "basis": "d", "min_chain": 2.5, "min_staggered": 2.5, "max_d0": None, "max_delta": None, "recommended_max": 3.0},
+                 {"designation": "nonferrous_edge_e1", "basis": "d", "min_chain": 1.0, "min_staggered": 1.0, "max_d0": None, "max_delta": None},
+                 {"designation": "nonferrous_edge_e2", "basis": "d", "min_chain": 1.8, "min_staggered": 1.8, "max_d0": None, "max_delta": None, "recommended_max": 2.0},
+                 {"designation": "nonferrous_diameter", "basis": "δ", "factor": 1.5, "plus_mm": 2.0}]
+    return rows, issues
+
+
+def solid_rivets(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 867 half round head rivets (table 6-2-12, vision transcription of the rotated page): head
+    dk, k, R and the lengths of the l series within the printed range; d 2..10 are commercial sizes."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-2-12"]):
+        series, _ = _series(next(n for n in t["notes"] if n.startswith("l 系列")).split(":", 1)[1])
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            d = float(c["d 公称"].strip("()"))
+            span = _span(c["GB/T 867 l"])
+            r = {"designation": f"{d:g}", "d": d, "avoid": c["d 公称"].startswith("("), "commercial": 2 <= d <= 10,
+                 "dk": _txt(c["GB/T 867 dk max"]), "k": _txt(c["GB/T 867 k max"]), "R": _txt(c["GB/T 867 R≈"]), "r": _txt(c["r"]),
+                 "lengths": [l for l in series if span and span[0] <= l <= span[1]]}
+            if not (span and r["lengths"] and r["lengths"][0] == span[0] and r["lengths"][-1] == span[1] and d < r["dk"] and r["k"] < r["dk"] / 2 + 1e-9):
+                r["status"] = "unverified"
+                issues.append(f"p{page} d {d:g}: d < dk, k <= dk/2 and a length range on the l series do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def blind_rivets(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 12618.1 open end blind rivets with dome head (table 6-2-16, vision transcription): body d,
+    head dk and k, mandrel dm and p, blind side length b = l_max + x, hole, the recommended grip range for
+    every length, and the grade 10 / 11 shear and tensile loads."""
+    rows, issues = [], []
+    tables = [t for _, t in _ocr_tables(["6-2-16"])]
+    body, grip, loads = tables
+    groups = [c.removeprefix("d=").split(", ") for c in grip["columns"][2:]]
+    load = {r[0]: [num(x) for x in r[1:]] for r in loads["rows"]}
+    for raw in body["rows"]:
+        c = dict(zip(body["columns"], raw))
+        size = c["d 公称"]
+        d = float(size)
+        g = next(i for i, grp in enumerate(groups) if size in grp)
+        cells = [(num(gr[0]), num(gr[1]), _span(gr[2 + g])) for gr in grip["rows"]]
+        hole_max, hole_min = (num(x) for x in c["铆钉孔直径(最大/最小)"].split("/"))
+        r = {"designation": f"{d:g}", "d": d, "d_max": num(c["d max"]), "d_min": num(c["d min"]), "dk_max": num(c["dk max"]), "dk_min": num(c["dk min"]),
+             "k_max": num(c["k max"]), "dm_max": num(c["钉芯 dm max"]), "p_min": num(c["钉芯 p min"]),
+             "b_extra": num(c["盲区长度 b max"].removeprefix("l_max+")), "hole_max": hole_max, "hole_min": hole_min,
+             "lengths": [l for l, _, sp in cells if sp], "l_max": [lm for _, lm, sp in cells if sp], "grip": [list(sp) for _, _, sp in cells if sp],
+             "shear_10_N": load[size][0], "tensile_10_N": load[size][1], "shear_11_N": load[size][2], "tensile_11_N": load[size][3],
+             "mandrel_break_max_N": load[size][4], "countersunk_12617": d not in (6.0, 6.4)}
+        ok = (abs(r["d_max"] - (d + 0.08)) < 1e-6 and abs(r["d_min"] - (d - 0.15)) < 1e-6 and abs(r["dk_max"] - round(2.1 * d, 1)) <= 0.05
+              and -0.05 <= r["k_max"] - 0.415 * d < 0.1 and r["d_max"] < r["hole_min"] < r["hole_max"] and r["dm_max"] < d
+              and all(lo < hi <= l for l, (lo, hi) in zip(r["lengths"], r["grip"])) and r["grip"] == sorted(r["grip"]))
+        if not ok:
+            r["status"] = "unverified"
+            issues.append(f"d {d:g}: note 3 (d +0.08/-0.15, dk 2.1d, k 0.415d rounded up to 0.1), d < hole, grip below l and rising do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {"id": "GB/T 152.1", "year": 1988, "iso": None, "key": "designation", "vol": 2, "pages": [218],
+     "description_zh": "铆钉用通孔直径（GB/T 152.1）：按铆钉公称直径 d 给出精装配（d 0.6~16）和粗装配（d 10~36）的钉孔直径 d0。实心铆钉连接的钉孔尺寸。",
+     "description_en": "Rivet holes (GB/T 152.1): hole diameter d0 for fine assembly (d 0.6..16) and coarse assembly (d 10..36) by nominal rivet diameter d. The hole size of solid rivet joints.",
+     "title": "Rivets - Clearance holes", "title_zh": "铆钉用通孔直径", "family": "riveted_lap", "table": "铆钉用通孔直径（表 6-2-4，摘自 GB/T 152.1—1988）",
+     "columns": {"designation": "rivet diameter d", "d": "rivet diameter, mm", "d0_fine": "hole for fine assembly, mm", "d0_coarse": "hole for coarse assembly, mm"},
+     "extract": rivet_holes},
+    {**_OCR, "id": "Rivet spacing", "year": 1988, "iso": None, "pages": [217],
+     "description_zh": "铆钉孔间距（GB/T 152.1，表 6-2-2）：间距 t 与边距 e1（平行于载荷）、e2（垂直于载荷，切割边/轧制边）的最小与最大允许值，按钉孔直径 d0 与较薄板厚 δ 的倍数给出（最大值取两者小值）；另含表注 3 对有色金属或异种材料铆缝的推荐（d = 1.5δ+2，t = (2.5~3)d，e1 ≥ d，e2 ≥ (1.8~2)d）。用于铆缝排列的校核。",
+     "description_en": "Rivet pitch and edge distances (GB/T 152.1, table 6-2-2): minimum and maximum pitch t and edge distances e1 (along the load) and e2 (across the load, sheared or rolled edge) as multiples of the hole d0 and of the thinner plate δ (the maximum is the smaller of the two), plus note 3's recommendation for non-ferrous or mixed materials (d = 1.5δ + 2, t = (2.5..3)d, e1 >= d, e2 >= (1.8..2)d). Used to check rivet layouts.",
+     "title": "Rivets - Pitch and edge distances", "title_zh": "铆钉孔间距", "family": "riveted_lap", "table": "铆钉孔间距（表 6-2-2，摘自 GB/T 152.1—1988）",
+     "columns": {"designation": "rule", "basis": "the diameter the multiples refer to: d0 (hole) or d (rivet); δ for the diameter rule",
+                 "min_chain": "minimum, chain rows, multiple of the basis", "min_staggered": "minimum, staggered rows, multiple of the basis",
+                 "max_d0": "maximum, multiple of d0", "max_delta": "maximum, multiple of the thinner plate δ (the smaller maximum applies)",
+                 "recommended_max": "upper end of note 3's recommended range, multiple of d", "factor": "d = factor δ + plus_mm", "plus_mm": "mm"},
+     "extract": rivet_spacing},
+    {**_OCR, "id": "GB/T 867", "year": 1986, "iso": None, "pages": [225],
+     "description_zh": "半圆头铆钉（GB/T 867）：按公称直径 d 给出头部直径 dk、头高 k、球半径 R、过渡圆角 r 与 l 系列中的长度；d = 2~10 为商品规格。冷铆实心铆钉，钉孔按 GB/T 152.1，长度按 l = ∑δ + 1.4d（有色金属）或 1.12∑δ + 1.4d（钢）。",
+     "description_en": "Half round head rivets (GB/T 867): head diameter dk, head height k, head radius R, fillet r and the lengths of the l series by nominal diameter d; d 2..10 are commercial sizes. Cold driven solid rivets; holes after GB/T 152.1, length l = Σδ + 1.4d (non-ferrous) or 1.12Σδ + 1.4d (steel).",
+     "title": "Half round head rivets", "title_zh": "半圆头铆钉", "family": "riveted_lap", "table": "半圆头铆钉、沉头铆钉（表 6-2-12，摘自 GB/T 867、GB/T 869—1986）",
+     "columns": {"designation": "nominal diameter d", "d": "shank diameter, mm", "avoid": "printed in brackets", "commercial": "commercial size (note 1)",
+                 "dk": "head diameter max, mm", "k": "head height max, mm", "R": "head radius, mm", "r": "fillet under the head max, mm",
+                 "lengths": "lengths of the l series within the printed range, mm"},
+     "extract": solid_rivets},
+    {**_OCR, "id": "GB/T 12618.1", "year": 2006, "iso": "ISO 15977", "pages": [228],
+     "description_zh": "开口型平圆头抽芯铆钉（GB/T 12618.1，10、11 级铝合金钉体，钢钉芯）：按公称直径给出钉体 d、头部 dk 和 k、钉芯 dm 和 p、盲区长度 b、铆钉孔直径、每个长度的推荐铆接范围（铆接厚度），以及剪切、拉力和钉芯断裂载荷。用于薄板单面铆接的选型与校核。GB/T 12617.1 开口型沉头抽芯铆钉同表（无 d 6、6.4）。",
+     "description_en": "Open end blind rivets with dome head (GB/T 12618.1, aluminium alloy body grades 10 and 11, steel mandrel): body d, head dk and k, mandrel dm and p, blind side length b, rivet hole, the recommended grip range for every length, and shear, tensile and mandrel break loads by nominal diameter. Used to choose and check one-side riveting of sheets. GB/T 12617.1 countersunk blind rivets share the table (no d 6, 6.4).",
+     "title": "Open end blind rivets with break pull mandrel and protruding head", "title_zh": "开口型平圆头抽芯铆钉", "family": "riveted_lap",
+     "table": "开口型沉头抽芯铆钉、开口型平圆头抽芯铆钉（表 6-2-16，摘自 GB/T 12617.1、GB/T 12618.1—2006）",
+     "columns": {"designation": "nominal diameter d", "d": "nominal diameter, mm", "d_max": "body diameter max, mm", "d_min": "body diameter min, mm",
+                 "dk_max": "head diameter max, mm", "dk_min": "head diameter min, mm", "k_max": "head height max, mm", "dm_max": "mandrel diameter max, mm",
+                 "p_min": "mandrel length min, mm", "b_extra": "blind side length b max = l_max + b_extra, mm", "hole_max": "rivet hole max, mm", "hole_min": "rivet hole min, mm",
+                 "lengths": "nominal lengths l (= min), mm", "l_max": "l max for each length, mm", "grip": "recommended grip [min, max] for each length, mm",
+                 "shear_10_N": "grade 10 shear load min, N", "tensile_10_N": "grade 10 tensile load min, N", "shear_11_N": "grade 11 shear load min, N",
+                 "tensile_11_N": "grade 11 tensile load min, N", "mandrel_break_max_N": "mandrel break load max, N", "countersunk_12617": "GB/T 12617.1 has this size (note 1)"},
+     "extract": blind_rivets},
+]

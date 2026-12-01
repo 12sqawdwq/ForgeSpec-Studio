@@ -76,6 +76,11 @@ function countersunkCover(): DesignSpec {
     custom("cover", "plate", corners({ length_mm: 100, width_mm: 60, thickness_mm: 12, hole_size: "M8", hole_type: "countersink", edge_distance_mm: 12 })), std("screw", "GB/T 70.3", "M8")],
     undefined, [at("cover", "bottom", "block", "top", "coincident"), at("screw", "head_seat", "cover", "holes", "fastened"), at("screw", "thread", "block", "holes", "fastened")]), { screw: 4 });
 }
+// Two sheets lapped and joined by one row of rivets (pitch and edge distances checked against GB/T 152.1).
+function rivetLap(type: string, d: number, t: number, n: number, pitch: number, e1: number, sheet: string): DesignSpec {
+  return withQty(spec("riveted lap", [custom("lap", "riveted_lap", { rivet_type: type, rivet_diameter_mm: d, sheet_thickness_mm: t, rivet_count: n, pitch_mm: pitch, edge_distance_mm: e1, sheet_material: sheet }),
+    custom("rivet", "rivet", { rivet_type: type, diameter_mm: d, grip_mm: 2 * t, material: sheet })], undefined, [at("rivet", "axis", "lap", "rivet_holes", "coaxial")]), { rivet: n });
+}
 // Two shafts seated in a coupling: each shaft end sits on the coupling's shaft_a / shaft_b seat.
 const seat = (iface: string, shaft: string, end: string) =>
   ({ a: { instanceId: "c", interface: iface }, b: { instanceId: shaft, interface: end } });
@@ -133,6 +138,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "anchor-double-nut", label: "GB/T 799 M20, double nuts", spec: anchoredBase("two") },
       { slug: "countersunk", label: "GB/T 70.3 M8x20 countersunk screws", spec: countersunkCover() },
       { slug: "set-screw", label: "GB/T 75 M8x20 dog point set screw", spec: one(std("p", "GB/T 75", "M8x20")) },
+    ],
+  },
+  {
+    category: "rivets", title: "Riveted lap joints (GB/T 12618.1 blind rivets, GB/T 867 solid rivets, GB/T 152.1 spacing)",
+    items: [
+      { slug: "blind-lap", label: "5 x GB/T 12618.1 Φ4x10, 3 mm aluminium", spec: rivetLap("blind", 4, 3, 5, 25, 8, "aluminum") },
+      { slug: "blind-thin", label: "8 x GB/T 12618.1 Φ3.2x8, 2 mm aluminium", spec: rivetLap("blind", 3.2, 2, 8, 15, 6, "aluminum") },
+      { slug: "solid-steel", label: "4 x GB/T 867 6x20, 5 mm steel", spec: rivetLap("solid", 6, 5, 4, 30, 14, "steel") },
+      { slug: "blind-rivet", label: "GB/T 12618.1 Φ6.4x16 blind rivet", spec: one(custom("r", "rivet", { diameter_mm: 6.4, grip_mm: 8 })) },
     ],
   },
   {
