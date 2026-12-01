@@ -936,3 +936,188 @@ SPECS += [
         "extract": timing_belts,
     },
 ]
+
+
+CLASSICAL_V = ("Y", "Z", "A", "B", "C", "D", "E")
+NARROW_V = ("SPZ", "SPA", "SPB", "SPC")
+
+
+def v_belt_lengths(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Datum lengths and length factor KL of classical and narrow V-belts (table 14-1-22). The
+    printed grid merges cells, so read positions: a header line names the belt types, each line
+    below holds datum lengths (integers) and KL values (two decimals); a KL value belongs to the
+    header nearest its centre. A length listed with a KL for a type is a standard length of it."""
+    import unicodedata
+
+    from extract import doc, positioned_numbers
+
+    page = spec["pages"][0]
+    words = doc(pdf_dir, spec["vol"])[page - 1].get_text("words")
+    nums = positioned_numbers(pdf_dir, spec["vol"], page)
+    rows, issues = [], []
+    for types, y0, y1 in ((CLASSICAL_V, 190, 352), (NARROW_V, 358, 485)):
+        heads = [((w[0] + w[2]) / 2, unicodedata.normalize("NFKC", w[4])) for w in words if y0 <= w[1] <= y0 + 12 and unicodedata.normalize("NFKC", w[4]) in types]
+        lines: dict[float, list] = {}
+        for x, y, t in nums:
+            if y0 + 12 < y < y1:
+                lines.setdefault(y, []).append((x, t))
+        for y, items in sorted(lines.items()):
+            items.sort()
+            length = None
+            for x, t in items:
+                if "." not in t:
+                    length = float(t)
+                    continue
+                cx = x + 2.2 * len(t)
+                h = min(heads, key=lambda hd: abs(hd[0] - cx))
+                if abs(h[0] - cx) > 9 or length is None:
+                    issues.append(f"p{page} y{y}: KL {t} not under a type column")
+                    continue
+                rows.append({"designation": f"{h[1]}-{length:g}", "type": h[1], "Ld": length, "KL": float(t)})
+    for t in (*CLASSICAL_V, *NARROW_V):
+        kl = [r["KL"] for r in sorted((r for r in rows if r["type"] == t), key=lambda r: r["Ld"])]
+        if len(kl) < 5:
+            issues.append(f"{t}: only {len(kl)} lengths")
+        elif any(b < a for a, b in zip(kl, kl[1:])):
+            issues.append(f"{t}: KL does not grow with length")
+    seen = set()
+    for r in rows:
+        if r["designation"] in seen:
+            issues.append(f"duplicate {r['designation']}")
+        seen.add(r["designation"])
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 11544 lengths", "year": 2012, "iso": "ISO 4184",
+        "description_zh": "普通 V 带（Y、Z、A、B、C、D、E）和基准宽度制窄 V 带（SPZ、SPA、SPB、SPC）的标准基准长度 Ld 及带长修正系数 KL（表 14-1-22）。某型号在某长度下有 KL 值，即该长度是这一型号的标准带长。用于把计算带长圆整到标准长度并求修正系数。",
+        "description_en": "Standard datum lengths Ld of classical (Y to E) and narrow (SPZ to SPC) V-belts with the length factor KL (table 14-1-22). A length with a KL for a type is a standard length of that type. Used to round a computed belt length to a standard one and to rate the belt.",
+        "title": "V-belts - Datum lengths and length factor", "title_zh": "V 带基准长度及带长修正系数",
+        "family": "v_belt", "key": "designation", "vol": 3, "pages": [827], "table": "带长修正系数 KL（表 14-1-22）",
+        "columns": {"designation": "<type>-<Ld>", "type": "belt type", "Ld": "datum length, mm", "KL": "length factor"},
+        "extract": v_belt_lengths,
+    },
+]
+
+
+def v_belt_wrap_factor(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Wrap angle factor Ka (table 14-1-21): angles (90..180 in steps of 5) above their factors; each
+    factor is the decimal just below its angle."""
+    from extract import positioned_numbers
+
+    nums = [(x, y, t) for x, y, t in positioned_numbers(pdf_dir, spec["vol"], spec["pages"][0]) if 75 < y < 145]
+    angles = [(x, y, float(t)) for x, y, t in nums if "." not in t and t != "—" and 90 <= float(t) <= 180 and float(t) % 5 == 0]
+    factors = [(x, y, float(t)) for x, y, t in nums if "." in t]
+    rows, issues = [], []
+    for xa, ya, a in angles:
+        below = [f for f in factors if 0 < f[1] - ya < 25]
+        if not below:
+            issues.append(f"angle {a:g}: no factor below")
+            continue
+        f = min(below, key=lambda f: abs(f[0] - xa))
+        rows.append({"designation": f"{a:g}", "alpha_deg": a, "Ka": f[2]})
+    rows.sort(key=lambda r: -r["alpha_deg"])
+    if [r["alpha_deg"] for r in rows] != [180 - 5 * k for k in range(19)] or any(b["Ka"] > a["Ka"] for a, b in zip(rows, rows[1:])):
+        issues.append("angles not 180..90 in 5 deg steps, or Ka not falling with the angle")
+    return rows, issues
+
+
+def v_belt_ratings(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Basic power ratings P1 (kW) of one belt at i = 1 by small datum diameter and speed: classical
+    belts from table 14-1-18 read by word position (the grid merges cells), narrow belts from the
+    transcribed table 14-1-19, which also gives P1 at i = 1.5 and i >= 3. Increments dP1 of table
+    14-1-18 are printed in merged cells spanning several speeds and are not read: ratings at i = 1
+    are conservative for i > 1."""
+    from extract import positioned_numbers
+
+    rows, issues = [], []
+    first_dd = {"Y": 20, "Z": 50, "A": 75, "B": 125, "C": 200, "D": 355, "E": 500}
+    order = list(first_dd)
+    block = None
+    for page in spec["classical_pages"]:
+        lines: dict[float, list] = {}
+        for x, y, t in positioned_numbers(pdf_dir, spec["vol"], page):
+            lines.setdefault(y, []).append((x, t))
+        for y in sorted(lines):
+            items = sorted(lines[y])
+            left = [(x, t) for x, t in items if x < 300]
+            if any(t == "2.00" for x, t in items if x > 400) and left and all("." not in t for _, t in left):
+                merged = []  # header: "31", "5" printed apart is 31.5
+                for x, t in left:
+                    if merged and len(t) == 1 and x - merged[-1][2] < 14:
+                        merged[-1] = (merged[-1][0], f"{merged[-1][1]}.{t}", x)
+                    else:
+                        merged.append((x, t, x))
+                block = {"type": order[len({r["type"] for r in rows}) if block is None or block.get("rows") else order.index(block["type"])],
+                         "dd": [(x, float(t)) for x, t, _ in merged], "rows": 0}
+                if block["dd"][0][1] != first_dd[block["type"]]:
+                    issues.append(f"p{page}: block starting at dd {block['dd'][0][1]} is not {block['type']}")
+                continue
+            if block is None or not left or "." in left[0][1] or float(left[0][1]) < 100 or left[0][0] > 90:
+                continue
+            n1 = float(left[0][1])
+            block["rows"] += 1
+            last_dd = block["dd"][-1][0]
+            for x, t in left[1:]:
+                if x > last_dd + 12:
+                    break  # the ratio increments dP1 to the right (merged cells, not read)
+                if t == "—":
+                    continue
+                cx = x + 4
+                dd = min(block["dd"], key=lambda d: abs(d[0] - cx))
+                if abs(dd[0] - cx) > 11:
+                    issues.append(f"p{page} {block['type']} n1 {n1:g}: {t} not under a dd1 column")
+                    continue
+                rows.append({"designation": f"{block['type']}-{dd[1]:g}-{n1:g}", "type": block["type"], "dd1": dd[1], "n1": n1, "P1": float(t)})
+    for page, t in _ocr_tables(["14-1-19"]):
+        cols = t["columns"]
+        speeds = [(c, float(c.split("=")[1])) for c in cols if c.startswith("n1=")]
+        by_key: dict[tuple, dict] = {}
+        for raw in t["rows"]:
+            c = dict(zip(cols, raw))
+            for name, n1 in speeds:
+                v = num(c[name].rstrip("①").strip()) if c[name] not in ("", "—") else None
+                if v is None:
+                    continue
+                key = (c["型号"], float(c["dd1"]), n1)
+                r = by_key.setdefault(key, {"designation": f"{key[0]}-{key[1]:g}-{n1:g}", "type": key[0], "dd1": key[1], "n1": n1})
+                r[{"1": "P1", "1.5": "P1_i1_5", "≥3": "P1_i3"}[c["i"]]] = v
+        rows += [r for r in by_key.values() if "P1" in r]
+    seen = set()
+    for r in rows:
+        if r["designation"] in seen:
+            issues.append(f"duplicate {r['designation']}")
+        seen.add(r["designation"])
+    for typ in set(r["type"] for r in rows):
+        for dd in set(r["dd1"] for r in rows if r["type"] == typ):
+            rs = sorted((r for r in rows if r["type"] == typ and r["dd1"] == dd), key=lambda r: r["n1"])
+            for a, r, b in zip(rs, rs[1:], rs[2:]):
+                if r["P1"] < a["P1"] and b["P1"] > a["P1"]:  # a dip between two higher speeds: likely a misprint
+                    r["status"] = "unverified"
+                    r["note"] = f"printed {r['P1']:g} kW is below both neighbours ({a['P1']:g} at {a['n1']:g}, {b['P1']:g} at {b['n1']:g} r/min)"
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "V-belt wrap factor", "year": None, "iso": None, "key": "designation", "vol": 3, "pages": [827],
+        "description_zh": "V 带包角修正系数 Kα（表 14-1-21），小带轮包角 180°～90°，每 5° 一档。",
+        "description_en": "Wrap angle factor Ka of V-belts (table 14-1-21), small pulley wrap 180 to 90 deg in 5 deg steps.",
+        "title": "V-belts - Wrap angle factor", "title_zh": "V 带包角修正系数", "family": "v_belt", "table": "包角修正系数 Kα（表 14-1-21）",
+        "columns": {"designation": "wrap angle", "alpha_deg": "small pulley wrap angle, deg", "Ka": "wrap angle factor"},
+        "extract": v_belt_wrap_factor,
+    },
+    {
+        "id": "V-belt ratings", "year": None, "iso": None, "key": "designation", "vol": 3, "pages": [816, 817, 818, 819, 820, 821, 822, 823],
+        "classical_pages": [816, 817, 818, 819],
+        "description_zh": "单根 V 带的基本额定功率 P1（kW）：普通 V 带（Y～E，表 14-1-18，i = 1）和基准宽度制窄 V 带（SPZ～SPC，表 14-1-19，另给 i = 1.5 和 i ≥ 3 的值），按带型、小带轮基准直径 dd1 和转速 n1 查。普通 V 带的传动比功率增量 ΔP1 未收录，按 i = 1 计算偏于保守。窄 V 带部分来自乱码页的视觉转录。",
+        "description_en": "Basic power rating P1 (kW) of one V-belt: classical Y to E (table 14-1-18, i = 1) and narrow SPZ to SPC (table 14-1-19, also i = 1.5 and i >= 3), by type, small datum diameter dd1 and speed n1. The classical ratio increments dP1 are not included: rating at i = 1 is conservative. The narrow part comes from the vision transcription of garbled pages.",
+        "title": "V-belts - Basic power ratings", "title_zh": "V 带额定功率", "family": "v_belt",
+        "table": "普通 V 带额定功率（表 14-1-18）、基准宽度制窄 V 带额定功率（表 14-1-19）",
+        "columns": {"designation": "<type>-<dd1>-<n1>", "type": "belt type", "dd1": "small datum diameter, mm", "n1": "small pulley speed, r/min",
+                    "P1": "rating at i = 1, kW", "P1_i1_5": "rating at i = 1.5 (narrow only), kW", "P1_i3": "rating at i >= 3 (narrow only), kW",
+                    "note": "why a row is unverified"},
+        "extract": v_belt_ratings,
+    },
+]

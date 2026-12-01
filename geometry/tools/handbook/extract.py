@@ -174,3 +174,20 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def positioned_numbers(pdf_dir: Path, vol: int, page: int, decimals: int = 2) -> list[tuple[float, float, str]]:
+    """Numbers on a page with their position, read character by character: (x of the first
+    character, line y, text). Words whose numbers run together without a space ("0.960.81", the
+    decimal point printed as a private glyph) are split into numbers with the table's number of
+    decimals, or integers; a dash is kept as "—"."""
+    out = []
+    for block in doc(pdf_dir, vol)[page - 1].get_text("rawdict")["blocks"]:
+        for line in block.get("lines", []):
+            for span in line["spans"]:
+                chars = [(c["bbox"][0], c["bbox"][1], unicodedata.normalize("NFKC", c["c"])) for c in span["chars"]]
+                text = "".join("." if not (ch.isascii() or ch == "—") else ch for _, _, ch in chars)
+                for m in re.finditer(rf"\d\.\d{{{decimals}}}|\d+\.\d{{{decimals}}}|\d+|—", text):
+                    x, y, _ = chars[m.start()]
+                    out.append((x, round(span["bbox"][1], 1), m.group()))
+    return out

@@ -55,14 +55,31 @@ def drive(a, d2=250):
                       custom("belt", "v_belt", belt_type="A", drive_datum_diameter_mm=100, driven_datum_diameter_mm=d2, centre_distance_mm=a)]}
 
 
-def test_belt_drive_builds_clear_and_reports_length_and_wrap():
-    d = drive(400)
-    belt = params({"design": {"parts": [analyze(d)["design"]["parts"][2]]}})
+def test_belt_drive_reports_length_and_wrap_and_rounds_to_a_standard_length():
+    belt = params({"design": {"parts": [analyze(drive(400))["design"]["parts"][2]]}})
     assert belt["datum_length_mm"] == pytest.approx(2 * 400 + math.pi * 350 / 2 + 150 ** 2 / 1600, abs=0.1)
     assert belt["wrap_angle_deg"] == pytest.approx(180 - 150 / 400 * 57.3, abs=0.1)
-    checks = {c["id"]: c for c in check(build(d)["jobId"])}
+    # Ld0 1363.8 is not an A length: the nearest in table 14-1-22 is 1400, at a = 400 + (1400 - 1363.8)/2
+    assert belt["standard_length_mm"] == 1400 and belt["centre_distance_for_standard_mm"] == pytest.approx(418.1, abs=0.05)
+    assert {c["id"]: c for c in check(build(drive(400))["jobId"])}["m0:belt"]["status"] == "warn"
+
+
+def test_belt_drive_on_a_standard_length_builds_clear():
+    checks = {c["id"]: c for c in check(build(drive(418.08))["jobId"])}
     assert checks["m0:belt"]["status"] == "pass" and checks["belt:brep"]["status"] == "pass"
     assert checks["assembly:interference"]["status"] == "pass"
+
+
+def test_number_of_belts_from_the_ratings():
+    # A, dd1 100 at 1450 r/min: P1 = 1.32 kW (table 14-1-18); at a = 418.08 the wrap is 159.4 deg -> Ka 0.948
+    # (between 0.93 at 155 and 0.95 at 160); Ld 1400 -> KL 0.96: 1.2 x 3 / (1.32 x 0.948 x 0.96) = 3.0 -> 3 belts
+    d = drive(418.08)
+    d["parts"][2]["params"] += [{"name": "power_kW", "value": 3, "source": "user"}, {"name": "drive_speed_rpm", "value": 1450, "source": "user"},
+                                {"name": "service_factor", "value": 1.2, "source": "user"}]
+    belt = params({"design": {"parts": [analyze(d)["design"]["parts"][2]]}})
+    assert belt["rated_power_kW"] == pytest.approx(1.32) and belt["belts_needed"] == 3
+    msg = {c["id"]: c for c in check(build(d)["jobId"])}["m0:belt"]
+    assert msg["status"] == "fail" and "3 belts needed" in msg["message"]  # the pulleys have one groove
 
 
 def test_too_short_a_centre_distance_fails_the_belt_check():

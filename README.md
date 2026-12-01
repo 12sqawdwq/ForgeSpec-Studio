@@ -50,7 +50,7 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![O-rings and glands: O-ring, piston, rod gland, pneumatic piston](docs/images/gallery/seals.png)
 
-**V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°, datum length Ld0), and the belt is swept along the pitch line inside the grooves.
+**V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°), rounds the datum length to the nearest standard length of table 14-1-22 and gives the centre distance for it, and, when the belt part has power and speed, sizes the number of belts from the ratings P1 (tables 14-1-18/19), Kα and KL. Classical belts are rated at i = 1, leaving out the ratio increment, which is conservative. The belt is swept along the pitch line inside the grooves.
 
 ![V-belt pulleys and drives: A and SPB pulleys, A drive, SPZ three-belt drive](docs/images/gallery/belt-drives.png)
 

@@ -53,6 +53,11 @@ def test_every_file_loads_with_unique_keys():
         ("GB/T 1243", "16B", {"p": 25.4, "d1": 15.88, "b1": 17.02, "b4": None}),  # printed b4 86.1 dropped
         ("GB/T 11616", "XL", {"pb": 5.08, "s": 2.57, "ht": 1.27, "two_delta": 0.508}),
         ("GB/T 11616", "5M", {"pb": 5, "ht": 2.06, "pulley_hg": 2.16, "two_delta": 1.144}),
+        ("GB/T 11544 lengths", "A-1400", {"KL": 0.96}),
+        ("GB/T 11544 lengths", "SPZ-630", {"KL": 0.82}),
+        ("V-belt wrap factor", "120", {"Ka": 0.82}),
+        ("V-belt ratings", "A-100-1450", {"P1": 1.32}),
+        ("V-belt ratings", "SPZ-63-1450", {"P1": 0.93, "P1_i1_5": 1.16, "P1_i3": 1.23}),
         ("GB/T 5843", "GY4-30", {"D": 105, "D1": 55, "L_Y": 82, "T_Nm": 224}),
         ("GB/T 4323", "LT5-30", {"D": 130, "s": 5, "L_Y": 82, "T_Nm": 125}),
     ],

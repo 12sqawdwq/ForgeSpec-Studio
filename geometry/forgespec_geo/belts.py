@@ -142,6 +142,75 @@ def belt_layout(dd1: float, dd2: float, a: float) -> dict:
             "a_range": (0.7 * (dd1 + dd2), 2 * (dd1 + dd2))}
 
 
+def standard_lengths(t: str) -> list[tuple[float, float]]:
+    """(Ld, KL) of a belt type from table 14-1-22, shortest first."""
+    return sorted((r["Ld"], r["KL"]) for r in library.rows("GB/T 11544 lengths") if r["type"] == t)
+
+
+def wrap_factor(alpha: float) -> float:
+    """Ka for the small pulley wrap angle, interpolated in table 14-1-21 (180 deg and above: 1)."""
+    pts = sorted((r["alpha_deg"], r["Ka"]) for r in library.rows("V-belt wrap factor"))
+    alpha = max(min(alpha, pts[-1][0]), pts[0][0])
+    for (a0, k0), (a1, k1) in zip(pts, pts[1:]):
+        if a0 <= alpha <= a1:
+            return k0 + (k1 - k0) * (alpha - a0) / (a1 - a0)
+    return pts[-1][1]
+
+
+def _interp(pts: list[tuple[float, float]], x: float) -> float | None:
+    pts = sorted(pts)
+    if not pts or x < pts[0][0] or x > pts[-1][0]:
+        return None
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 <= x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return pts[-1][1]
+
+
+def rating(t: str, dd1: float, n1: float, i: float) -> float | None:
+    """One belt's power (kW) at the small pulley: P1 interpolated in dd1 and n1 (tables 14-1-18/19).
+    Narrow belts include the ratio through the i = 1.5 and i >= 3 columns; classical belts use i = 1,
+    which is conservative (the ratio increment dP1 is left out)."""
+    rows = [r for r in library.rows("V-belt ratings") if r["type"] == t and r.get("status") != "unverified"]
+    dds = sorted({r["dd1"] for r in rows})
+    if not dds or dd1 < dds[0]:
+        return None
+    lo = max(d for d in dds if d <= dd1)
+    hi = min((d for d in dds if d >= dd1), default=lo)
+
+    def at(dd: float) -> float | None:
+        rs = [r for r in rows if r["dd1"] == dd]
+        p = _interp([(r["n1"], r["P1"]) for r in rs], n1)
+        if p is None or "P1_i3" not in rs[0] or i <= 1:
+            return p
+        p15 = _interp([(r["n1"], r["P1_i1_5"]) for r in rs if "P1_i1_5" in r], n1)
+        p3 = _interp([(r["n1"], r["P1_i3"]) for r in rs if "P1_i3" in r], n1)
+        if p15 is None or p3 is None:
+            return p
+        return p + (p15 - p) * min(i - 1, 0.5) / 0.5 if i <= 1.5 else p15 + (p3 - p15) * min(i - 1.5, 1.5) / 1.5
+
+    pl, ph = at(lo), at(hi)
+    if pl is None or ph is None:
+        return None
+    return pl if hi == lo else pl + (ph - pl) * (dd1 - lo) / (hi - lo)
+
+
+def drive_design(t: str, dd1: float, dd2: float, a: float, power: float | None = None, n1: float | None = None, ka_service: float = 1.0) -> dict:
+    """Table 14-1-15 with the standard length: Ld0 from a, the nearest standard Ld and its KL, the
+    centre distance for it a = a0 + (Ld - Ld0)/2, and with power and speed the number of belts
+    z = KA P / (P1 Ka KL)."""
+    x = belt_layout(dd1, dd2, a)
+    lengths = standard_lengths(t)
+    ld, kl = min(lengths, key=lambda l: abs(l[0] - x["Ld"])) if lengths else (None, None)
+    out = {**x, "Ld_std": ld, "KL": kl, "a_std": a + (ld - x["Ld"]) / 2 if ld else None, "Ka": wrap_factor(x["alpha1"])}
+    if power and n1 and ld:
+        small, big = min(dd1, dd2), max(dd1, dd2)
+        p1 = rating(t, small, n1, big / small)
+        out["P1"] = p1
+        out["z"] = math.ceil(ka_service * power / (p1 * out["Ka"] * kl) - 1e-9) if p1 else None
+    return out
+
+
 def belt_frames(v: Values):
     return {"axis": ("axis", [Frame((0, 0, 0), UP, PX)])}  # the drive pulley's centre, groove plane; +X to the driven pulley
 
@@ -180,9 +249,18 @@ def belt_bbox(v: Values):
 def belt_looked_up(v: Values) -> list[tuple]:
     if not all(v.get(k) for k in ("drive_datum_diameter_mm", "driven_datum_diameter_mm", "centre_distance_mm")):
         return []
-    x = belt_layout(float(v["drive_datum_diameter_mm"]), float(v["driven_datum_diameter_mm"]), float(v["centre_distance_mm"]))
-    return [("datum_length_mm", "基准长度 Ld0", round(x["Ld"], 1), "mm", "table 14-1-15: Ld0 = 2a + π(dd1 + dd2)/2 + (dd2 - dd1)²/4a"),
-            ("wrap_angle_deg", "小带轮包角 α1", round(x["alpha1"], 1), "deg", "table 14-1-15: α1 = 180° - (dd2 - dd1)/a × 57.3°")]
+    t = str(v["belt_type"]).upper()
+    x = drive_design(t, float(v["drive_datum_diameter_mm"]), float(v["driven_datum_diameter_mm"]), float(v["centre_distance_mm"]),
+                     float(v.get("power_kW") or 0) or None, float(v.get("drive_speed_rpm") or 0) or None, float(v.get("service_factor") or 1))
+    out = [("datum_length_mm", "基准长度 Ld0", round(x["Ld"], 1), "mm", "table 14-1-15: Ld0 = 2a + π(dd1 + dd2)/2 + (dd2 - dd1)²/4a"),
+           ("wrap_angle_deg", "小带轮包角 α1", round(x["alpha1"], 1), "deg", "table 14-1-15: α1 = 180° - (dd2 - dd1)/a × 57.3°")]
+    if x["Ld_std"]:
+        out += [("standard_length_mm", "标准基准长度 Ld", x["Ld_std"], "mm", f"nearest {t} length in table 14-1-22, KL {x['KL']:g}"),
+                ("centre_distance_for_standard_mm", "按标准带长的中心距", round(x["a_std"], 1), "mm", "table 14-1-15: a = a0 + (Ld - Ld0)/2")]
+    if x.get("z"):
+        out += [("rated_power_kW", "单根带额定功率 P1", round(x["P1"], 3), "kW", f"tables 14-1-18/19 at dd1, n1{'' if t.startswith('SP') else ', i = 1 (conservative)'}"),
+                ("belts_needed", "所需带根数 z", x["z"], None, f"z = KA·P/(P1·Kα·KL), Kα {x['Ka']:.3f}, KL {x['KL']:g}")]
+    return out
 
 
 def specs(P, M) -> dict[str, Any]:
@@ -190,7 +268,8 @@ def specs(P, M) -> dict[str, Any]:
         "v_belt": M("V-belt running on two pulleys (GB/T 11544 section)", [
             P("belt_type", "带型", None, "str", required=True, choices=GROOVES),
             P("drive_datum_diameter_mm", "主动轮基准直径 dd1", required=True), P("driven_datum_diameter_mm", "从动轮基准直径 dd2", required=True),
-            P("centre_distance_mm", "中心距 a", required=True)],
+            P("centre_distance_mm", "中心距 a", required=True), P("power_kW", "传递功率", "kW"),
+            P("drive_speed_rpm", "小带轮转速", "r/min"), P("service_factor", "工况系数 KA", None, default=1.0)],
             belt_frames, belt_gen, belt_bbox,
             "axis (drive pulley centre in the groove plane, +X towards the driven pulley): mate coaxial to the drive pulley's axis with the "
             "belt mate's angle; datum length and wrap angle are reported",

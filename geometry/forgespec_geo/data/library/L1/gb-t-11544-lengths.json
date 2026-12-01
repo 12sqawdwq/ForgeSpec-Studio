@@ -1,0 +1,1038 @@
+{
+ "description": {
+  "zh": "普通 V 带（Y、Z、A、B、C、D、E）和基准宽度制窄 V 带（SPZ、SPA、SPB、SPC）的标准基准长度 Ld 及带长修正系数 KL（表 14-1-22）。某型号在某长度下有 KL 值，即该长度是这一型号的标准带长。用于把计算带长圆整到标准长度并求修正系数。",
+  "en": "Standard datum lengths Ld of classical (Y to E) and narrow (SPZ to SPC) V-belts with the length factor KL (table 14-1-22). A length with a KL for a type is a standard length of that type. Used to round a computed belt length to a standard one and to rate the belt."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 827 页「带长修正系数 KL（表 14-1-22）」，手册注明摘自 GB/T 11544 lengths—2012，对应 ISO 4184。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 827, table \"带长修正系数 KL（表 14-1-22）\", which the handbook cites as GB/T 11544 lengths—2012 (ISO counterpart: ISO 4184). Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 11544 lengths",
+ "layer": "L1",
+ "title": "V-belts - Datum lengths and length factor",
+ "title_zh": "V 带基准长度及带长修正系数",
+ "year": 2012,
+ "iso": "ISO 4184",
+ "family": "v_belt",
+ "key": "designation",
+ "columns": {
+  "designation": "<type>-<Ld>",
+  "type": "belt type",
+  "Ld": "datum length, mm",
+  "KL": "length factor"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   827
+  ],
+  "table": "带长修正系数 KL（表 14-1-22）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "Y-200",
+   "type": "Y",
+   "Ld": 200.0,
+   "KL": 0.81
+  },
+  {
+   "designation": "Z-630",
+   "type": "Z",
+   "Ld": 630.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "A-630",
+   "type": "A",
+   "Ld": 630.0,
+   "KL": 0.81
+  },
+  {
+   "designation": "A-2000",
+   "type": "A",
+   "Ld": 2000.0,
+   "KL": 1.03
+  },
+  {
+   "designation": "B-2000",
+   "type": "B",
+   "Ld": 2000.0,
+   "KL": 0.98
+  },
+  {
+   "designation": "C-2000",
+   "type": "C",
+   "Ld": 2000.0,
+   "KL": 0.88
+  },
+  {
+   "designation": "C-6300",
+   "type": "C",
+   "Ld": 6300.0,
+   "KL": 1.12
+  },
+  {
+   "designation": "D-6300",
+   "type": "D",
+   "Ld": 6300.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "E-6300",
+   "type": "E",
+   "Ld": 6300.0,
+   "KL": 0.97
+  },
+  {
+   "designation": "Y-224",
+   "type": "Y",
+   "Ld": 224.0,
+   "KL": 0.82
+  },
+  {
+   "designation": "Z-710",
+   "type": "Z",
+   "Ld": 710.0,
+   "KL": 0.99
+  },
+  {
+   "designation": "A-710",
+   "type": "A",
+   "Ld": 710.0,
+   "KL": 0.83
+  },
+  {
+   "designation": "A-2240",
+   "type": "A",
+   "Ld": 2240.0,
+   "KL": 1.06
+  },
+  {
+   "designation": "B-2240",
+   "type": "B",
+   "Ld": 2240.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "C-2240",
+   "type": "C",
+   "Ld": 2240.0,
+   "KL": 0.91
+  },
+  {
+   "designation": "C-7100",
+   "type": "C",
+   "Ld": 7100.0,
+   "KL": 1.15
+  },
+  {
+   "designation": "D-7100",
+   "type": "D",
+   "Ld": 7100.0,
+   "KL": 1.03
+  },
+  {
+   "designation": "E-7100",
+   "type": "E",
+   "Ld": 7100.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "Y-250",
+   "type": "Y",
+   "Ld": 250.0,
+   "KL": 0.84
+  },
+  {
+   "designation": "Z-800",
+   "type": "Z",
+   "Ld": 800.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "A-800",
+   "type": "A",
+   "Ld": 800.0,
+   "KL": 0.85
+  },
+  {
+   "designation": "A-2500",
+   "type": "A",
+   "Ld": 2500.0,
+   "KL": 1.09
+  },
+  {
+   "designation": "B-2500",
+   "type": "B",
+   "Ld": 2500.0,
+   "KL": 1.03
+  },
+  {
+   "designation": "C-2500",
+   "type": "C",
+   "Ld": 2500.0,
+   "KL": 0.93
+  },
+  {
+   "designation": "C-8000",
+   "type": "C",
+   "Ld": 8000.0,
+   "KL": 1.18
+  },
+  {
+   "designation": "D-8000",
+   "type": "D",
+   "Ld": 8000.0,
+   "KL": 1.06
+  },
+  {
+   "designation": "E-8000",
+   "type": "E",
+   "Ld": 8000.0,
+   "KL": 1.02
+  },
+  {
+   "designation": "Y-280",
+   "type": "Y",
+   "Ld": 280.0,
+   "KL": 0.87
+  },
+  {
+   "designation": "Z-900",
+   "type": "Z",
+   "Ld": 900.0,
+   "KL": 1.03
+  },
+  {
+   "designation": "A-900",
+   "type": "A",
+   "Ld": 900.0,
+   "KL": 0.87
+  },
+  {
+   "designation": "B-900",
+   "type": "B",
+   "Ld": 900.0,
+   "KL": 0.82
+  },
+  {
+   "designation": "A-2800",
+   "type": "A",
+   "Ld": 2800.0,
+   "KL": 1.11
+  },
+  {
+   "designation": "B-2800",
+   "type": "B",
+   "Ld": 2800.0,
+   "KL": 1.05
+  },
+  {
+   "designation": "C-2800",
+   "type": "C",
+   "Ld": 2800.0,
+   "KL": 0.95
+  },
+  {
+   "designation": "D-2800",
+   "type": "D",
+   "Ld": 2800.0,
+   "KL": 0.83
+  },
+  {
+   "designation": "C-9000",
+   "type": "C",
+   "Ld": 9000.0,
+   "KL": 1.21
+  },
+  {
+   "designation": "D-9000",
+   "type": "D",
+   "Ld": 9000.0,
+   "KL": 1.08
+  },
+  {
+   "designation": "E-9000",
+   "type": "E",
+   "Ld": 9000.0,
+   "KL": 1.05
+  },
+  {
+   "designation": "Y-315",
+   "type": "Y",
+   "Ld": 315.0,
+   "KL": 0.89
+  },
+  {
+   "designation": "Z-1000",
+   "type": "Z",
+   "Ld": 1000.0,
+   "KL": 1.06
+  },
+  {
+   "designation": "A-1000",
+   "type": "A",
+   "Ld": 1000.0,
+   "KL": 0.89
+  },
+  {
+   "designation": "B-1000",
+   "type": "B",
+   "Ld": 1000.0,
+   "KL": 0.84
+  },
+  {
+   "designation": "A-3150",
+   "type": "A",
+   "Ld": 3150.0,
+   "KL": 1.13
+  },
+  {
+   "designation": "B-3150",
+   "type": "B",
+   "Ld": 3150.0,
+   "KL": 1.07
+  },
+  {
+   "designation": "C-3150",
+   "type": "C",
+   "Ld": 3150.0,
+   "KL": 0.97
+  },
+  {
+   "designation": "D-3150",
+   "type": "D",
+   "Ld": 3150.0,
+   "KL": 0.86
+  },
+  {
+   "designation": "C-10000",
+   "type": "C",
+   "Ld": 10000.0,
+   "KL": 1.23
+  },
+  {
+   "designation": "D-10000",
+   "type": "D",
+   "Ld": 10000.0,
+   "KL": 1.11
+  },
+  {
+   "designation": "E-10000",
+   "type": "E",
+   "Ld": 10000.0,
+   "KL": 1.07
+  },
+  {
+   "designation": "Y-355",
+   "type": "Y",
+   "Ld": 355.0,
+   "KL": 0.92
+  },
+  {
+   "designation": "Z-1120",
+   "type": "Z",
+   "Ld": 1120.0,
+   "KL": 1.08
+  },
+  {
+   "designation": "A-1120",
+   "type": "A",
+   "Ld": 1120.0,
+   "KL": 0.91
+  },
+  {
+   "designation": "B-1120",
+   "type": "B",
+   "Ld": 1120.0,
+   "KL": 0.86
+  },
+  {
+   "designation": "A-3550",
+   "type": "A",
+   "Ld": 3550.0,
+   "KL": 1.17
+  },
+  {
+   "designation": "B-3550",
+   "type": "B",
+   "Ld": 3550.0,
+   "KL": 1.09
+  },
+  {
+   "designation": "C-3550",
+   "type": "C",
+   "Ld": 3550.0,
+   "KL": 0.99
+  },
+  {
+   "designation": "D-3550",
+   "type": "D",
+   "Ld": 3550.0,
+   "KL": 0.89
+  },
+  {
+   "designation": "D-11200",
+   "type": "D",
+   "Ld": 11200.0,
+   "KL": 1.14
+  },
+  {
+   "designation": "E-11200",
+   "type": "E",
+   "Ld": 11200.0,
+   "KL": 1.1
+  },
+  {
+   "designation": "Y-400",
+   "type": "Y",
+   "Ld": 400.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "Z-400",
+   "type": "Z",
+   "Ld": 400.0,
+   "KL": 0.87
+  },
+  {
+   "designation": "Z-1250",
+   "type": "Z",
+   "Ld": 1250.0,
+   "KL": 1.11
+  },
+  {
+   "designation": "A-1250",
+   "type": "A",
+   "Ld": 1250.0,
+   "KL": 0.93
+  },
+  {
+   "designation": "B-1250",
+   "type": "B",
+   "Ld": 1250.0,
+   "KL": 0.88
+  },
+  {
+   "designation": "A-4000",
+   "type": "A",
+   "Ld": 4000.0,
+   "KL": 1.19
+  },
+  {
+   "designation": "B-4000",
+   "type": "B",
+   "Ld": 4000.0,
+   "KL": 1.13
+  },
+  {
+   "designation": "C-4000",
+   "type": "C",
+   "Ld": 4000.0,
+   "KL": 1.02
+  },
+  {
+   "designation": "D-4000",
+   "type": "D",
+   "Ld": 4000.0,
+   "KL": 0.91
+  },
+  {
+   "designation": "D-12500",
+   "type": "D",
+   "Ld": 12500.0,
+   "KL": 1.17
+  },
+  {
+   "designation": "E-12500",
+   "type": "E",
+   "Ld": 12500.0,
+   "KL": 1.12
+  },
+  {
+   "designation": "Y-450",
+   "type": "Y",
+   "Ld": 450.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "Z-450",
+   "type": "Z",
+   "Ld": 450.0,
+   "KL": 0.89
+  },
+  {
+   "designation": "Z-1400",
+   "type": "Z",
+   "Ld": 1400.0,
+   "KL": 1.14
+  },
+  {
+   "designation": "A-1400",
+   "type": "A",
+   "Ld": 1400.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "B-1400",
+   "type": "B",
+   "Ld": 1400.0,
+   "KL": 0.9
+  },
+  {
+   "designation": "B-4500",
+   "type": "B",
+   "Ld": 4500.0,
+   "KL": 1.15
+  },
+  {
+   "designation": "C-4500",
+   "type": "C",
+   "Ld": 4500.0,
+   "KL": 1.04
+  },
+  {
+   "designation": "D-4500",
+   "type": "D",
+   "Ld": 4500.0,
+   "KL": 0.93
+  },
+  {
+   "designation": "E-4500",
+   "type": "E",
+   "Ld": 4500.0,
+   "KL": 0.9
+  },
+  {
+   "designation": "D-14000",
+   "type": "D",
+   "Ld": 14000.0,
+   "KL": 1.2
+  },
+  {
+   "designation": "E-14000",
+   "type": "E",
+   "Ld": 14000.0,
+   "KL": 1.15
+  },
+  {
+   "designation": "Y-500",
+   "type": "Y",
+   "Ld": 500.0,
+   "KL": 1.02
+  },
+  {
+   "designation": "Z-500",
+   "type": "Z",
+   "Ld": 500.0,
+   "KL": 0.91
+  },
+  {
+   "designation": "Z-1600",
+   "type": "Z",
+   "Ld": 1600.0,
+   "KL": 1.16
+  },
+  {
+   "designation": "A-1600",
+   "type": "A",
+   "Ld": 1600.0,
+   "KL": 0.99
+  },
+  {
+   "designation": "B-1600",
+   "type": "B",
+   "Ld": 1600.0,
+   "KL": 0.92
+  },
+  {
+   "designation": "C-1600",
+   "type": "C",
+   "Ld": 1600.0,
+   "KL": 0.83
+  },
+  {
+   "designation": "B-5000",
+   "type": "B",
+   "Ld": 5000.0,
+   "KL": 1.18
+  },
+  {
+   "designation": "C-5000",
+   "type": "C",
+   "Ld": 5000.0,
+   "KL": 1.07
+  },
+  {
+   "designation": "D-5000",
+   "type": "D",
+   "Ld": 5000.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "E-5000",
+   "type": "E",
+   "Ld": 5000.0,
+   "KL": 0.92
+  },
+  {
+   "designation": "D-16000",
+   "type": "D",
+   "Ld": 16000.0,
+   "KL": 1.22
+  },
+  {
+   "designation": "E-16000",
+   "type": "E",
+   "Ld": 16000.0,
+   "KL": 1.18
+  },
+  {
+   "designation": "Z-560",
+   "type": "Z",
+   "Ld": 560.0,
+   "KL": 0.94
+  },
+  {
+   "designation": "Z-1800",
+   "type": "Z",
+   "Ld": 1800.0,
+   "KL": 1.18
+  },
+  {
+   "designation": "A-1800",
+   "type": "A",
+   "Ld": 1800.0,
+   "KL": 1.01
+  },
+  {
+   "designation": "B-1800",
+   "type": "B",
+   "Ld": 1800.0,
+   "KL": 0.95
+  },
+  {
+   "designation": "C-1800",
+   "type": "C",
+   "Ld": 1800.0,
+   "KL": 0.86
+  },
+  {
+   "designation": "C-5600",
+   "type": "C",
+   "Ld": 5600.0,
+   "KL": 1.09
+  },
+  {
+   "designation": "D-5600",
+   "type": "D",
+   "Ld": 5600.0,
+   "KL": 0.98
+  },
+  {
+   "designation": "E-5600",
+   "type": "E",
+   "Ld": 5600.0,
+   "KL": 0.95
+  },
+  {
+   "designation": "SPZ-630",
+   "type": "SPZ",
+   "Ld": 630.0,
+   "KL": 0.82
+  },
+  {
+   "designation": "SPZ-1250",
+   "type": "SPZ",
+   "Ld": 1250.0,
+   "KL": 0.94
+  },
+  {
+   "designation": "SPA-1250",
+   "type": "SPA",
+   "Ld": 1250.0,
+   "KL": 0.89
+  },
+  {
+   "designation": "SPB-1250",
+   "type": "SPB",
+   "Ld": 1250.0,
+   "KL": 0.82
+  },
+  {
+   "designation": "SPZ-2800",
+   "type": "SPZ",
+   "Ld": 2800.0,
+   "KL": 1.09
+  },
+  {
+   "designation": "SPA-2800",
+   "type": "SPA",
+   "Ld": 2800.0,
+   "KL": 1.02
+  },
+  {
+   "designation": "SPB-2800",
+   "type": "SPB",
+   "Ld": 2800.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "SPC-2800",
+   "type": "SPC",
+   "Ld": 2800.0,
+   "KL": 0.88
+  },
+  {
+   "designation": "SPB-6300",
+   "type": "SPB",
+   "Ld": 6300.0,
+   "KL": 1.1
+  },
+  {
+   "designation": "SPC-6300",
+   "type": "SPC",
+   "Ld": 6300.0,
+   "KL": 1.02
+  },
+  {
+   "designation": "SPZ-710",
+   "type": "SPZ",
+   "Ld": 710.0,
+   "KL": 0.84
+  },
+  {
+   "designation": "SPZ-1400",
+   "type": "SPZ",
+   "Ld": 1400.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "SPA-1400",
+   "type": "SPA",
+   "Ld": 1400.0,
+   "KL": 0.91
+  },
+  {
+   "designation": "SPB-1400",
+   "type": "SPB",
+   "Ld": 1400.0,
+   "KL": 0.84
+  },
+  {
+   "designation": "SPZ-3150",
+   "type": "SPZ",
+   "Ld": 3150.0,
+   "KL": 1.11
+  },
+  {
+   "designation": "SPA-3150",
+   "type": "SPA",
+   "Ld": 3150.0,
+   "KL": 1.04
+  },
+  {
+   "designation": "SPB-3150",
+   "type": "SPB",
+   "Ld": 3150.0,
+   "KL": 0.98
+  },
+  {
+   "designation": "SPC-3150",
+   "type": "SPC",
+   "Ld": 3150.0,
+   "KL": 0.9
+  },
+  {
+   "designation": "SPB-7100",
+   "type": "SPB",
+   "Ld": 7100.0,
+   "KL": 1.12
+  },
+  {
+   "designation": "SPC-7100",
+   "type": "SPC",
+   "Ld": 7100.0,
+   "KL": 1.04
+  },
+  {
+   "designation": "SPZ-800",
+   "type": "SPZ",
+   "Ld": 800.0,
+   "KL": 0.86
+  },
+  {
+   "designation": "SPA-800",
+   "type": "SPA",
+   "Ld": 800.0,
+   "KL": 0.81
+  },
+  {
+   "designation": "SPZ-1600",
+   "type": "SPZ",
+   "Ld": 1600.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "SPA-1600",
+   "type": "SPA",
+   "Ld": 1600.0,
+   "KL": 0.93
+  },
+  {
+   "designation": "SPB-1600",
+   "type": "SPB",
+   "Ld": 1600.0,
+   "KL": 0.86
+  },
+  {
+   "designation": "SPZ-3550",
+   "type": "SPZ",
+   "Ld": 3550.0,
+   "KL": 1.13
+  },
+  {
+   "designation": "SPA-3550",
+   "type": "SPA",
+   "Ld": 3550.0,
+   "KL": 1.06
+  },
+  {
+   "designation": "SPB-3550",
+   "type": "SPB",
+   "Ld": 3550.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "SPC-3550",
+   "type": "SPC",
+   "Ld": 3550.0,
+   "KL": 0.92
+  },
+  {
+   "designation": "SPB-8000",
+   "type": "SPB",
+   "Ld": 8000.0,
+   "KL": 1.14
+  },
+  {
+   "designation": "SPC-8000",
+   "type": "SPC",
+   "Ld": 8000.0,
+   "KL": 1.06
+  },
+  {
+   "designation": "SPZ-900",
+   "type": "SPZ",
+   "Ld": 900.0,
+   "KL": 0.88
+  },
+  {
+   "designation": "SPA-900",
+   "type": "SPA",
+   "Ld": 900.0,
+   "KL": 0.83
+  },
+  {
+   "designation": "SPZ-1800",
+   "type": "SPZ",
+   "Ld": 1800.0,
+   "KL": 1.01
+  },
+  {
+   "designation": "SPA-1800",
+   "type": "SPA",
+   "Ld": 1800.0,
+   "KL": 0.95
+  },
+  {
+   "designation": "SPB-1800",
+   "type": "SPB",
+   "Ld": 1800.0,
+   "KL": 0.88
+  },
+  {
+   "designation": "SPA-4000",
+   "type": "SPA",
+   "Ld": 4000.0,
+   "KL": 1.08
+  },
+  {
+   "designation": "SPB-4000",
+   "type": "SPB",
+   "Ld": 4000.0,
+   "KL": 1.02
+  },
+  {
+   "designation": "SPC-4000",
+   "type": "SPC",
+   "Ld": 4000.0,
+   "KL": 0.94
+  },
+  {
+   "designation": "SPC-9000",
+   "type": "SPC",
+   "Ld": 9000.0,
+   "KL": 1.08
+  },
+  {
+   "designation": "SPZ-1000",
+   "type": "SPZ",
+   "Ld": 1000.0,
+   "KL": 0.9
+  },
+  {
+   "designation": "SPA-1000",
+   "type": "SPA",
+   "Ld": 1000.0,
+   "KL": 0.85
+  },
+  {
+   "designation": "SPZ-2000",
+   "type": "SPZ",
+   "Ld": 2000.0,
+   "KL": 1.02
+  },
+  {
+   "designation": "SPA-2000",
+   "type": "SPA",
+   "Ld": 2000.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "SPB-2000",
+   "type": "SPB",
+   "Ld": 2000.0,
+   "KL": 0.9
+  },
+  {
+   "designation": "SPC-2000",
+   "type": "SPC",
+   "Ld": 2000.0,
+   "KL": 0.81
+  },
+  {
+   "designation": "SPA-4500",
+   "type": "SPA",
+   "Ld": 4500.0,
+   "KL": 1.09
+  },
+  {
+   "designation": "SPB-4500",
+   "type": "SPB",
+   "Ld": 4500.0,
+   "KL": 1.04
+  },
+  {
+   "designation": "SPC-4500",
+   "type": "SPC",
+   "Ld": 4500.0,
+   "KL": 0.96
+  },
+  {
+   "designation": "SPC-10000",
+   "type": "SPC",
+   "Ld": 10000.0,
+   "KL": 1.1
+  },
+  {
+   "designation": "SPZ-1120",
+   "type": "SPZ",
+   "Ld": 1120.0,
+   "KL": 0.93
+  },
+  {
+   "designation": "SPA-1120",
+   "type": "SPA",
+   "Ld": 1120.0,
+   "KL": 0.87
+  },
+  {
+   "designation": "SPZ-2240",
+   "type": "SPZ",
+   "Ld": 2240.0,
+   "KL": 1.05
+  },
+  {
+   "designation": "SPA-2240",
+   "type": "SPA",
+   "Ld": 2240.0,
+   "KL": 0.98
+  },
+  {
+   "designation": "SPB-2240",
+   "type": "SPB",
+   "Ld": 2240.0,
+   "KL": 0.92
+  },
+  {
+   "designation": "SPC-2240",
+   "type": "SPC",
+   "Ld": 2240.0,
+   "KL": 0.83
+  },
+  {
+   "designation": "SPB-5000",
+   "type": "SPB",
+   "Ld": 5000.0,
+   "KL": 1.06
+  },
+  {
+   "designation": "SPC-5000",
+   "type": "SPC",
+   "Ld": 5000.0,
+   "KL": 0.98
+  },
+  {
+   "designation": "SPC-11200",
+   "type": "SPC",
+   "Ld": 11200.0,
+   "KL": 1.12
+  },
+  {
+   "designation": "SPZ-2500",
+   "type": "SPZ",
+   "Ld": 2500.0,
+   "KL": 1.07
+  },
+  {
+   "designation": "SPA-2500",
+   "type": "SPA",
+   "Ld": 2500.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "SPB-2500",
+   "type": "SPB",
+   "Ld": 2500.0,
+   "KL": 0.94
+  },
+  {
+   "designation": "SPC-2500",
+   "type": "SPC",
+   "Ld": 2500.0,
+   "KL": 0.86
+  },
+  {
+   "designation": "SPB-5600",
+   "type": "SPB",
+   "Ld": 5600.0,
+   "KL": 1.08
+  },
+  {
+   "designation": "SPC-5600",
+   "type": "SPC",
+   "Ld": 5600.0,
+   "KL": 1.0
+  },
+  {
+   "designation": "SPC-12500",
+   "type": "SPC",
+   "Ld": 12500.0,
+   "KL": 1.14
+  }
+ ]
+}

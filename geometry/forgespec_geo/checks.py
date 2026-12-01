@@ -292,13 +292,28 @@ def _belt_checks(design, parts, inst) -> list[dict[str, Any]]:
         elif x["alpha1"] < 120:
             warns.append(f"wrap angle {x['alpha1']:.0f}° under 120°: increase the centre distance or add an idler")
         belt = next((p for p in parts.values() if resolve_family(p.get("family") or "") == "v_belt"), None)
+        bv = _values(belt) if belt else {}
+        x = Bt.drive_design(str(va["groove_type"]).upper(), d1, d2, a, float(bv.get("power_kW") or 0) or None,
+                            float(bv.get("drive_speed_rpm") or 0) or None, float(bv.get("service_factor") or 1))
+        if x["Ld_std"] and abs(x["a_std"] - a) > 0.5:
+            warns.append(f"Ld0 {x['Ld']:.0f} mm is not a standard length: use Ld {x['Ld_std']:g} mm at a = {x['a_std']:.1f} mm")
+        if x.get("z"):
+            grooves = min(int(va.get("grooves") or 1), int(vb.get("grooves") or 1))
+            belts = sum(int(i.get("qty") or 1) for i in inst.values() if belt and i["partId"] == belt["id"])
+            if x["z"] > grooves:
+                problems.append(f"{x['z']} belts needed for {S.fmt(float(bv['power_kW']))} kW but the pulleys have {grooves} grooves")
+            elif x["z"] > belts:
+                warns.append(f"{x['z']} belts needed for {S.fmt(float(bv['power_kW']))} kW, {belts} modelled")
+        elif bv.get("power_kW") and not x.get("P1"):
+            warns.append("no rating in tables 14-1-18/19 for this diameter and speed")
         if belt:
             bv = _values(belt)
             fit = {float(bv.get("drive_datum_diameter_mm") or 0), float(bv.get("driven_datum_diameter_mm") or 0)} == {d1, d2}
             if not fit or abs(float(bv.get("centre_distance_mm") or 0) - a) > 1e-6 or str(bv.get("belt_type")).upper() != str(va["groove_type"]).upper():
                 problems.append(f"belt {belt['name']} does not match the pulleys (type, diameters or centre distance)")
         msg = (f"{pa['name']} ↔ {pb['name']}: {va['groove_type']} dd {S.fmt(d1)}/{S.fmt(d2)}, a {S.fmt(a)} mm, "
-               f"wrap {x['alpha1']:.0f}°, datum length Ld0 {x['Ld']:.0f} mm (pick the nearest standard length)")
+               f"wrap {x['alpha1']:.0f}°, datum length Ld0 {x['Ld']:.0f} mm" + (f", standard Ld {x['Ld_std']:g} (KL {x['KL']:g})" if x["Ld_std"] else "")
+               + (f", {x['z']} belts for {S.fmt(float(bv['power_kW']))} kW (P1 {x['P1']:.2f} kW, Kα {x['Ka']:.2f})" if x.get("z") else ""))
         status = "fail" if problems else "warn" if warns else "pass"
         out.append(_check(cid, "assembly", status, msg + ("; " + "; ".join(problems + warns) if problems or warns else "")))
     return out
