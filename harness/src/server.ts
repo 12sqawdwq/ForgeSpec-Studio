@@ -1,12 +1,15 @@
 // REST + SSE routes from contract/api.ts.
 import { randomUUID } from "node:crypto";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { streamSSE } from "hono/streaming";
-import type { SessionEvent } from "../../contract/api.ts";
+import { checkImageUploads, MAX_IMAGE_BYTES, MAX_IMAGES_PER_SESSION, type SessionEvent } from "../../contract/api.ts";
 import { parseStandardBrief } from "./fastpath.ts";
 import { type Deps, DesignSession, newInternal, newState } from "./loop.ts";
 
 const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json|drawing\.svg)$/;
+// Every image at the size limit, base64-encoded, plus room for the rest of the body.
+const IMAGE_BODY_LIMIT = Math.ceil((MAX_IMAGES_PER_SESSION * MAX_IMAGE_BYTES * 4) / 3) + 1024 * 1024;
 const GEOMETRY_FILE: Record<string, string> = { glb: "model.glb", step: "model.step", stl: "model.stl", "report.json": "report.json", "drawing.svg": "drawing.svg" };
 
 export function createApp(deps: Deps) {
@@ -29,11 +32,17 @@ export function createApp(deps: Deps) {
   };
 
   async function start(s: DesignSession) {
+    const images = s.state.images;
+    if (images.length) {
+      s.log({ role: "user", text: s.state.prompt, images: images.map((i) => i.id) });
+      s.observe(images);
+      s.setPhase("decompose");
+    }
     const spec = parseStandardBrief(s.state.prompt);
     if (spec) {
       const a = await deps.geo.analyze(spec);
       if (a.ready) {
-        s.state.transcript.push({ role: "user", text: s.state.prompt, at: new Date().toISOString() });
+        if (!images.length) s.state.transcript.push({ role: "user", text: s.state.prompt, at: new Date().toISOString() });
         s.state.transcript.push({ role: "tool", tool: "lookup_standard", text: `lookup_standard: ${a.design.parts[0].standard?.standard} ${a.design.parts[0].standard?.designation} from the standards table (no agent run)`, at: new Date().toISOString() });
         s.applyAnalysis(a);
         await s.buildNow("standard-part brief: built in code without the agent");
@@ -46,18 +55,26 @@ export function createApp(deps: Deps) {
         return;
       }
     }
-    await s.run(s.state.prompt);
+    await s.run(s.state.prompt, { log: !images.length });
   }
 
   const app = new Hono();
 
   app.get("/api/health", (c) => c.json({ ok: true, model: deps.model.name }));
 
-  app.post("/api/sessions", async (c) => {
+  const imageBodyLimit = bodyLimit({
+    maxSize: IMAGE_BODY_LIMIT,
+    onError: (c) => c.json({ error: `request body larger than ${IMAGE_BODY_LIMIT} bytes` }, 413),
+  });
+
+  app.post("/api/sessions", imageBodyLimit, async (c) => {
     const body = await c.req.json().catch(() => ({}));
     const prompt = String(body?.prompt ?? "").trim();
     if (!prompt) return c.json({ error: "prompt is required" }, 400);
+    const checked = checkImageUploads(body?.images);
+    if (!checked.ok) return c.json({ error: checked.error, image: checked.image }, checked.status);
     const s = new DesignSession(deps, newState(randomUUID(), prompt, deps.model.name), newInternal());
+    s.state.images = deps.store.addImages(s.state.id, checked.images);
     sessions.set(s.state.id, s);
     s.state.running = true;
     s.save();
@@ -93,6 +110,33 @@ export function createApp(deps: Deps) {
     if (!text) return c.json({ error: "text is required" }, 400);
     track(s.message(text));
     return c.body(null, 202);
+  });
+
+  app.post("/api/sessions/:id/images", imageBodyLimit, async (c) => {
+    const s = get(c.req.param("id"));
+    if (!s) return c.json({ error: "not found" }, 404);
+    if (s.state.running) return c.json({ error: "session is running" }, 409);
+    const body = await c.req.json().catch(() => ({}));
+    const checked = checkImageUploads(body?.images, s.state.images.length);
+    if (!checked.ok) return c.json({ error: checked.error, image: checked.image }, checked.status);
+    if (!checked.images.length) return c.json({ error: "images is required" }, 400);
+    track(s.addImages(checked.images, String(body?.text ?? "").trim()));
+    return c.body(null, 202);
+  });
+
+  app.get("/api/sessions/:id/images/:imageId", (c) => {
+    const id = c.req.param("id");
+    const file = get(id) && deps.store.imageFile(id, c.req.param("imageId"));
+    if (!file) return c.json({ error: "not found" }, 404);
+    return new Response(new Uint8Array(file.data), {
+      headers: {
+        "content-type": file.ref.mime,
+        "content-length": String(file.data.length),
+        "x-content-type-options": "nosniff",
+        "content-disposition": `inline; filename*=UTF-8''${encodeURIComponent(file.ref.name)}`,
+        "cache-control": "private, max-age=31536000, immutable",
+      },
+    });
   });
 
   app.post("/api/sessions/:id/params", async (c) => {

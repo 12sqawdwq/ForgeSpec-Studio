@@ -1,9 +1,12 @@
 // SQLite persistence (node:sqlite): session state, harness bookkeeping, and the agent transcript.
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+// Session images are files under <dir of the database>/images/<sessionId>/, with their metadata here.
+import { randomUUID } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import type { Phase, SessionState } from "../../contract/api.ts";
+import type { CheckedImage, ImageRef, Phase, SessionState } from "../../contract/api.ts";
 import type { Internal } from "./loop.ts";
 
 export interface StoredSession {
@@ -14,16 +17,21 @@ export interface StoredSession {
 
 export class Store {
   private db: DatabaseSync;
+  private imageDir: string;
 
   constructor(path: string) {
     if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
+    this.imageDir = path === ":memory:" ? mkdtempSync(join(tmpdir(), "forgespec-images-")) : join(dirname(path), "images");
     this.db = new DatabaseSync(path);
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS sessions (
         id TEXT PRIMARY KEY, prompt TEXT NOT NULL, phase TEXT NOT NULL,
         state TEXT NOT NULL, internal TEXT NOT NULL, messages TEXT NOT NULL,
         created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
-      CREATE TABLE IF NOT EXISTS builds (job_id TEXT PRIMARY KEY, session_id TEXT NOT NULL);`);
+      CREATE TABLE IF NOT EXISTS builds (job_id TEXT PRIMARY KEY, session_id TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS images (
+        id TEXT PRIMARY KEY, session_id TEXT NOT NULL, seq INTEGER NOT NULL, name TEXT NOT NULL, mime TEXT NOT NULL,
+        bytes INTEGER NOT NULL, role TEXT, created_at TEXT NOT NULL);`);
   }
 
   save(state: SessionState, internal: Internal, messages: AgentMessage[]) {
@@ -40,11 +48,45 @@ export class Store {
   load(id: string): StoredSession | undefined {
     const row = this.db.prepare("SELECT state, internal, messages FROM sessions WHERE id = ?").get(id) as any;
     if (!row) return undefined;
-    return { state: { ...JSON.parse(row.state), running: false }, internal: JSON.parse(row.internal), messages: JSON.parse(row.messages) };
+    return { state: { images: [], ...JSON.parse(row.state), running: false }, internal: JSON.parse(row.internal), messages: JSON.parse(row.messages) };
   }
 
   list(): { id: string; prompt: string; phase: Phase; updatedAt: string }[] {
     return this.db.prepare("SELECT id, prompt, phase, updated_at AS updatedAt FROM sessions ORDER BY updated_at DESC").all() as any;
+  }
+
+  /** Writes the files first, then the rows in one transaction; returns the refs in upload order. */
+  addImages(sessionId: string, images: CheckedImage[]): ImageRef[] {
+    const dir = join(this.imageDir, sessionId);
+    mkdirSync(dir, { recursive: true });
+    const refs = images.map((img): ImageRef => {
+      const ref: ImageRef = { id: randomUUID(), name: img.name, mime: img.mime, bytes: img.data.length, ...(img.role ? { role: img.role } : {}) };
+      writeFileSync(join(dir, ref.id), img.data);
+      return ref;
+    });
+    const t = new Date().toISOString();
+    const start = this.images(sessionId).length;
+    const insert = this.db.prepare("INSERT INTO images (id, session_id, seq, name, mime, bytes, role, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    this.db.exec("BEGIN");
+    try {
+      refs.forEach((r, i) => insert.run(r.id, sessionId, start + i, r.name, r.mime, r.bytes, r.role ?? null, t));
+      this.db.exec("COMMIT");
+    } catch (err) {
+      this.db.exec("ROLLBACK");
+      throw err;
+    }
+    return refs;
+  }
+
+  images(sessionId: string): ImageRef[] {
+    const rows = this.db.prepare("SELECT id, name, mime, bytes, role FROM images WHERE session_id = ? ORDER BY seq").all(sessionId) as any[];
+    return rows.map((r) => ({ id: r.id, name: r.name, mime: r.mime, bytes: r.bytes, ...(r.role ? { role: r.role } : {}) }));
+  }
+
+  /** The image's metadata and bytes; the path is built only from ids read back from the database. */
+  imageFile(sessionId: string, imageId: string): { ref: ImageRef; data: Buffer } | undefined {
+    const ref = this.images(sessionId).find((r) => r.id === imageId);
+    return ref && { ref, data: readFileSync(join(this.imageDir, sessionId, ref.id)) };
   }
 
   saveBuild(jobId: string, sessionId: string) {

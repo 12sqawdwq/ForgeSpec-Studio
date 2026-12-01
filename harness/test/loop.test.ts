@@ -308,3 +308,96 @@ test("a model that loops on set_params runs out of tool budget and code asks the
   assert.equal(s.phase, "clarify");
   assert.deepEqual(s.questions.map((q) => q.gapIds[0]).sort(), GAPS);
 });
+
+const png = (n = 64) => Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(n, 7)]);
+const jpeg = (n = 64) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(n, 3)]);
+const upload = (name: string, mime: string, data: Buffer, role?: string) => ({ name, mime, data: data.toString("base64"), ...(role ? { role } : {}) });
+
+test("images: stored per session, observed before decompose, served, kept out of the model's context, and added later", async () => {
+  const { app, idle, faux, sessions, store, deps } = setup("images.db");
+  let context = "";
+  faux.setResponses([
+    (ctx) => {
+      context = JSON.stringify(ctx.messages);
+      return call("decompose", BLOCK_DECOMPOSITION);
+    },
+    call("analyze_gaps"),
+    call("ask_user", { questions: GAPS.map((id) => ({ gapIds: [id], text: id })) }),
+  ]);
+  const front = png(300);
+  const created = (await (await app.request("/api/sessions", json({ prompt: "按照照片做一个安装块", images: [upload("front.png", "image/png", front, "front"), upload("side.jpg", "image/jpeg", jpeg())] }))).json()) as SessionState;
+  assert.deepEqual(created.images.map((i) => [i.name, i.mime, i.bytes, i.role]), [["front.png", "image/png", 308, "front"], ["side.jpg", "image/jpeg", 68, undefined]]);
+  await idle();
+  const s = sessions.get(created.id)!;
+  assert.equal(s.state.phase, "clarify");
+  const ids = s.state.images.map((i) => i.id);
+  assert.deepEqual(s.state.transcript.slice(0, 3).map((t) => [t.role, t.tool, t.images]), [["user", undefined, ids], ["tool", "observe", undefined], ["tool", "decompose", undefined]]);
+  assert.equal(s.state.transcript.filter((t) => t.role === "user").length, 1);
+  // The main model sees names and roles only, never image content.
+  assert.match(context, /images from the user: front.png \(front\), side.jpg;/);
+  assert.doesNotMatch(context, /"type":"image"|image_url/);
+  assert.ok(!context.includes(front.toString("base64").slice(0, 40)));
+
+  const res = await app.request(`/api/sessions/${s.state.id}/images/${ids[0]}`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "image/png");
+  assert.deepEqual(Buffer.from(await res.arrayBuffer()), front);
+  const other = (await (await app.request("/api/sessions", json({ prompt: "M6 螺母", images: [upload("a.png", "image/png", png())] }))).json()) as SessionState;
+  await idle();
+  for (const path of [`${s.state.id}/images/nope`, `${other.id}/images/${ids[0]}`, `${s.state.id}/images/..%2F..%2Fimages.db`, `${s.state.id}/images/..%2F${other.id}%2F${other.images[0].id}`])
+    assert.equal((await app.request(`/api/sessions/${path}`)).status, 404, path);
+
+  // Rejected uploads store nothing.
+  const before = store.list().length;
+  const gif = Buffer.from("GIF89a-------");
+  const cases: [unknown[], number, RegExp][] = [
+    [[upload("x.png", "image/png", jpeg())], 415, /declared image\/png but the content is image\/jpeg/],
+    [[upload("x.gif", "image/gif", gif)], 415, /not PNG, JPEG or WebP/],
+    [[upload("x.png", "image/png", gif)], 415, /content is not/],
+    [[upload("big.png", "image/png", png(8 * 1024 * 1024))], 413, /larger than/],
+    [Array.from({ length: 9 }, (_, i) => upload(`${i}.png`, "image/png", png())), 400, /at most 8 images/],
+    [[{ name: "x.png", mime: "image/png", data: "@@@" }], 400, /base64/],
+    [[upload("x.png", "image/png", png(), "elevation")], 400, /role must be one of/],
+  ];
+  for (const [images, status, error] of cases) {
+    const r = await app.request("/api/sessions", json({ prompt: "安装块", images }));
+    assert.equal(r.status, status);
+    assert.match(((await r.json()) as any).error, error);
+  }
+  assert.equal(store.list().length, before);
+  const tooMany = await app.request(`/api/sessions/${s.state.id}/images`, json({ images: Array.from({ length: 7 }, (_, i) => upload(`${i}.png`, "image/png", png())) }));
+  assert.equal(tooMany.status, 400);
+  assert.match(((await tooMany.json()) as any).error, /2 already, 7 sent/);
+
+  // A later turn without text: observe again, back to parametrize, no model call.
+  const calls = faux.state.callCount;
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("detail.png", "image/png", png(), "detail")] }))).status, 202);
+  await idle();
+  assert.equal(faux.state.callCount, calls);
+  assert.equal(s.state.phase, "parametrize");
+  assert.equal(s.state.running, false);
+  assert.deepEqual(s.state.questions, []);
+  const added = s.state.images[2];
+  assert.deepEqual([s.state.images.length, added.name, added.role], [3, "detail.png", "detail"]);
+  assert.deepEqual(s.state.transcript.slice(-2).map((t) => [t.role, t.tool, t.images]), [["user", undefined, [added.id]], ["tool", "observe", undefined]]);
+  assert.match(s.state.transcript.at(-1)!.text, /observe: recorded 1 image\(s\): detail.png \(detail\)/);
+
+  // With text, the agent runs on it; the text is logged once, with the images.
+  faux.setResponses([call("analyze_gaps"), call("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔心距边？" }] })]);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("top.jpg", "image/jpeg", jpeg(), "top")], text: "俯视图在这里" }))).status, 202);
+  await idle();
+  assert.equal(faux.state.callCount, calls + 2);
+  assert.equal(s.state.phase, "clarify");
+  assert.deepEqual(s.state.transcript.filter((t) => t.text === "俯视图在这里").map((t) => t.images), [[s.state.images[3].id]]);
+
+  s.state.running = true;
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("y.png", "image/png", png())] }))).status, 409);
+  s.state.running = false;
+
+  // Metadata and files survive a restart.
+  const restored = createApp(deps);
+  const again = (await (await restored.app.request(`/api/sessions/${s.state.id}`)).json()) as SessionState;
+  assert.deepEqual(again.images, s.state.images);
+  const file = await restored.app.request(`/api/sessions/${s.state.id}/images/${ids[0]}`);
+  assert.deepEqual(Buffer.from(await file.arrayBuffer()), front);
+});

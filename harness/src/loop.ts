@@ -3,8 +3,10 @@ import { Agent, type AgentEvent, type AgentMessage, type AgentTool } from "@eare
 import type {
   BuildResult,
   Check,
+  CheckedImage,
   DesignSpec,
   Gap,
+  ImageRef,
   Phase,
   Question,
   SessionEvent,
@@ -183,6 +185,9 @@ export class DesignSession {
 
   stateDigest(): string {
     const lines = [`phase: ${this.state.phase}; tools now: ${PHASE_TOOLS[this.state.phase].join(", ") || "none"}`];
+    // Only names and roles: the main model never gets image content (#44 adds vision observations).
+    if (this.state.images.length)
+      lines.push(`images from the user: ${this.state.images.map((i) => (i.role ? `${i.name} (${i.role})` : i.name)).join(", ")}; no observations from them yet, work from the text`);
     lines.push(this.state.design ? `design: ${this.designSummary()}` : "design: none yet");
     lines.push(`gaps: ${this.gapSummary()}`);
     if (this.state.questions.length) lines.push(`open questions: ${this.state.questions.map((q) => q.id).join(", ")}`);
@@ -358,7 +363,7 @@ export class DesignSession {
     this.emit({ type: "state", state: this.state });
   }
 
-  private log(entry: Omit<TranscriptEntry, "at">) {
+  log(entry: Omit<TranscriptEntry, "at">) {
     this.state.transcript.push({ ...entry, at: now() });
   }
 
@@ -389,6 +394,38 @@ export class DesignSession {
   }
 
   // ---- run driver ------------------------------------------------------------------------
+  /** Records images for the session. For now it calls no model; #44 fills it in with the vision client. */
+  observe(images: ImageRef[]) {
+    this.setPhase("observe");
+    this.emit({ type: "tool", name: "observe", status: "start" });
+    const summary = `recorded ${images.length} image(s): ${images.map((i) => (i.role ? `${i.name} (${i.role})` : i.name)).join(", ")}; no vision model yet`;
+    this.log({ role: "tool", tool: "observe", text: `observe: ${summary}` });
+    this.emit({ type: "tool", name: "observe", status: "end", summary });
+    this.emitState();
+  }
+
+  /** Images added in a later turn: store, observe, then back to parametrize (decompose without a design);
+   * the agent runs only when text came with the images. */
+  async addImages(images: CheckedImage[], text: string) {
+    try {
+      this.state.running = true;
+      const added = this.deps.store.addImages(this.state.id, images);
+      this.state.images.push(...added);
+      this.log({ role: "user", text: text || `added ${added.length} image(s)`, images: added.map((i) => i.id) });
+      this.observe(added);
+      this.state.questions = [];
+      this.state.error = undefined;
+      this.internal.checkRounds = 0;
+      this.setPhase(this.state.design ? "parametrize" : "decompose");
+      if (text) return await this.run(text, { log: false }); // without text, no model call: the user continues when ready
+      this.state.running = false;
+      this.save();
+      this.emitState();
+    } catch (err) {
+      this.fail(err);
+    }
+  }
+
   /** Serialize agent runs; resolves when this run and its fallbacks are finished. */
   run(text: string, opts: { log?: boolean } = {}): Promise<void> {
     if (opts.log !== false) this.log({ role: "user", text });

@@ -22,7 +22,7 @@ npm test             # faux-provider loop tests; starts geometry/.venv's uvicorn
 | `FORGESPEC_MODEL` | `deepseek/deepseek-flash` | Model, for example `deepseek/deepseek-v4-pro` |
 | `FORGESPEC_THINKING` | `off` | pi thinking level |
 | `DEEPSEEK_API_KEY` | (required) | Read by the DeepSeek provider |
-| `FORGESPEC_DATA_DIR` | `harness/data` | SQLite database (`sessions.db`) |
+| `FORGESPEC_DATA_DIR` | `harness/data` | SQLite database (`sessions.db`) and session images (`images/<sessionId>/`) |
 
 ## How the loop works
 
@@ -32,4 +32,5 @@ npm test             # faux-provider loop tests; starts geometry/.venv's uvicorn
 - Answers (`POST /answers`) are written back as `user` params on the gap's part, the analysis runs again, and the agent continues.
 - Standard-part-only briefs (for example `M10x50 六角头螺栓 8.8 级`) are parsed in `src/fastpath.ts` and built without calling the model.
 - `src/store.ts`: sessions (state, harness bookkeeping, agent messages) in SQLite via `node:sqlite`; a session is restored by assigning the stored messages to `agent.state.messages`.
+- Images (`POST /api/sessions` with `images`, `POST /api/sessions/:id/images`): validated with `checkImageUploads` from the contract (PNG, JPEG or WebP by magic bytes, `MAX_IMAGE_BYTES` each, `MAX_IMAGES_PER_SESSION` per session; 400, 413 or 415 otherwise). Files go to `<data dir>/images/<sessionId>/<imageId>`, metadata to the `images` table, and `GET /api/sessions/:id/images/:imageId` serves them by ids read from the database. A session with images starts with an `observe` step, and images added later run `observe` again and return the session to parametrize (decompose without a design); the agent runs only when text came with them. `observe` records the images and calls no model yet; the main model only sees their names and roles in the state digest, never their content.
 - Artifact URLs are `/api/sessions/:id/artifacts/<jobId>.glb|.step|.stl|.report.json`, proxied from the geometry service.
