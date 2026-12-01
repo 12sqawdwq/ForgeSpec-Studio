@@ -85,6 +85,11 @@ def standard_shape(part: dict[str, Any]):
         return Cylinder(float(v["diameter_mm"]) / 2, float(v["length_mm"]), align=mn)
     if std in BEARING_STYLE:
         return bearing_shape(std, v)
+    if std == "GB/T 3452.1":  # torus, sitting on z = 0
+        from build123d import Torus
+
+        d1, d2 = float(v["inner_diameter_mm"]), float(v["cross_section_mm"])
+        return Location((0, 0, d2 / 2)) * Torus((d1 + d2) / 2, d2 / 2)
     if std == "DIN 471":
         h = float(v.get("width_mm") or v.get("thickness_mm"))
         return Cylinder(float(v["outer_diameter_mm"]) / 2, h, align=mn) - Cylinder(float(v["inner_diameter_mm"]) / 2, h, align=mn)
@@ -108,6 +113,9 @@ def standard_expected_bbox(part: dict[str, Any]) -> tuple[float, float, float]:
         return v["outer_diameter_mm"], v["outer_diameter_mm"], v["thickness_mm"]
     if std == "ISO 8734":
         return v["diameter_mm"], v["diameter_mm"], v["length_mm"]
+    if std == "GB/T 3452.1":
+        od = v["inner_diameter_mm"] + 2 * v["cross_section_mm"]
+        return od, od, v["cross_section_mm"]
     if std in BEARING_STYLE:
         return v["outer_diameter_mm"], v["outer_diameter_mm"], v["width_mm"]
     if std == "DIN 6885":

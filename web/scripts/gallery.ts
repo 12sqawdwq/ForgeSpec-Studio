@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
-interface Item { category: string; title: string; slug: string; label: string; sessionId: string; ok: boolean }
+interface Item { category: string; title: string; slug: string; label: string; sessionId: string; ok: boolean; tilt?: number }
 
 const [manifestPath, outArg, base = "http://127.0.0.1:5199"] = process.argv.slice(2);
 // GALLERY_ONLY=couplings,gears re-renders just those sheets.
@@ -32,6 +32,16 @@ for (const it of items.filter((i) => i.ok)) {
     ".viewer{position:fixed!important;inset:0!important;z-index:999;--inset-l:0px!important;--inset-r:0px!important;--inset-b:0px!important;--viewer-fill:var(--viewer-bg)!important}.viewer-mode{display:none!important}" });
   await page.keyboard.press("Escape"); // whole assembly selected: no part dimmed
   await page.waitForTimeout(2000); // <Bounds observe> refits after the resize
+  if (it.tilt) {
+    // Tall parts (e.g. multi-row bearings) hide their insides from the default eye height: drag the
+    // orbit camera up so the view looks down into the bore.
+    const box = (await page.locator(".viewer-canvas").boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + it.tilt, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(1200);
+  }
   await viewer.screenshot({ path: join(tiles, `${it.category}--${it.slug}.png`) });
   console.log(`shot ${it.category}/${it.slug}`);
 }

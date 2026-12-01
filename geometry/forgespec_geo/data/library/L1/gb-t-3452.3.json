@@ -1,0 +1,132 @@
+{
+ "description": {
+  "zh": "O 形圈沟槽尺寸：按截面直径 d2 给出径向密封沟槽宽度 b（气动动密封、液压动密封或静密封，以及带一个、两个挡圈时的 b1、b2）、活塞和活塞杆沟槽深度 t（液压动密封、气动动密封、静密封）、最小导角长度 Z，以及轴向（端面）密封沟槽宽度和深度。活塞沟槽底径 d3 = d4 − 2t，活塞杆沟槽底径 d6 = d5 + 2t。",
+  "en": "O-ring gland dimensions by cross section d2: radial gland width b (pneumatic dynamic; hydraulic dynamic or static; b1, b2 with one or two back-up rings), piston and rod gland depth t (hydraulic dynamic, pneumatic dynamic, static), minimum lead-in chamfer Z, and axial (face) gland width and depth. Piston groove diameter d3 = d4 - 2t, rod groove diameter d6 = d5 + 2t."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 415 页「径向密封沟槽尺寸（表 11-5-14）和轴向密封沟槽尺寸（表 11-5-15），摘自 GB/T 3452.3—2005」，手册注明摘自 GB/T 3452.3—2005，对应 ISO 3601-2。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 415, table \"径向密封沟槽尺寸（表 11-5-14）和轴向密封沟槽尺寸（表 11-5-15），摘自 GB/T 3452.3—2005\", which the handbook cites as GB/T 3452.3—2005 (ISO counterpart: ISO 3601-2). Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 3452.3",
+ "layer": "L1",
+ "title": "Fluid power systems - O-rings - Housing dimensions for general applications",
+ "title_zh": "液压气动用 O 形橡胶密封圈 沟槽尺寸",
+ "year": 2005,
+ "iso": "ISO 3601-2",
+ "family": "o_ring_groove",
+ "key": "designation",
+ "columns": {
+  "designation": "cross section d2",
+  "d2": "O-ring cross section, mm",
+  "b_pneumatic": "radial groove width, pneumatic dynamic, mm",
+  "b": "radial groove width, hydraulic dynamic or static, mm",
+  "b1": "width with one back-up ring, mm",
+  "b2": "width with two back-up rings, mm",
+  "t_piston_hydraulic": "piston groove depth, hydraulic dynamic, mm",
+  "t_piston_pneumatic": "piston groove depth, pneumatic dynamic, mm",
+  "t_piston_static": "piston groove depth, static, mm",
+  "t_rod_hydraulic": "rod groove depth, hydraulic dynamic, mm",
+  "t_rod_pneumatic": "rod groove depth, pneumatic dynamic, mm",
+  "t_rod_static": "rod groove depth, static, mm",
+  "Z_min": "minimum lead-in chamfer length, mm",
+  "b_axial": "axial (face) groove width, mm",
+  "h_axial": "axial (face) groove depth, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   415
+  ],
+  "table": "径向密封沟槽尺寸（表 11-5-14）和轴向密封沟槽尺寸（表 11-5-15），摘自 GB/T 3452.3—2005"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "1.8",
+   "d2": 1.8,
+   "b_pneumatic": 2.2,
+   "b": 2.4,
+   "b1": 3.8,
+   "b2": 5.2,
+   "t_piston_hydraulic": 1.35,
+   "t_piston_pneumatic": 1.4,
+   "t_piston_static": 1.32,
+   "t_rod_hydraulic": 1.35,
+   "t_rod_pneumatic": 1.4,
+   "t_rod_static": 1.32,
+   "Z_min": 1.1,
+   "b_axial": 2.6,
+   "h_axial": 1.28
+  },
+  {
+   "designation": "2.65",
+   "d2": 2.65,
+   "b_pneumatic": 3.4,
+   "b": 3.6,
+   "b1": 5.0,
+   "b2": 6.4,
+   "t_piston_hydraulic": 2.1,
+   "t_piston_pneumatic": 2.15,
+   "t_piston_static": 2.0,
+   "t_rod_hydraulic": 2.1,
+   "t_rod_pneumatic": 2.15,
+   "t_rod_static": 2.0,
+   "Z_min": 1.5,
+   "b_axial": 3.8,
+   "h_axial": 1.97
+  },
+  {
+   "designation": "3.55",
+   "d2": 3.55,
+   "b_pneumatic": 4.6,
+   "b": 4.8,
+   "b1": 6.2,
+   "b2": 7.6,
+   "t_piston_hydraulic": 2.85,
+   "t_piston_pneumatic": 2.95,
+   "t_piston_static": 2.9,
+   "t_rod_hydraulic": 2.85,
+   "t_rod_pneumatic": 2.95,
+   "t_rod_static": 2.9,
+   "Z_min": 1.8,
+   "b_axial": 5.0,
+   "h_axial": 2.75
+  },
+  {
+   "designation": "5.3",
+   "d2": 5.3,
+   "b_pneumatic": 6.9,
+   "b": 7.1,
+   "b1": 9.0,
+   "b2": 10.9,
+   "t_piston_hydraulic": 4.35,
+   "t_piston_pneumatic": 4.5,
+   "t_piston_static": 4.31,
+   "t_rod_hydraulic": 4.35,
+   "t_rod_pneumatic": 4.5,
+   "t_rod_static": 4.31,
+   "Z_min": 2.7,
+   "b_axial": 7.3,
+   "h_axial": 4.24
+  },
+  {
+   "designation": "7",
+   "d2": 7.0,
+   "b_pneumatic": 9.3,
+   "b": 9.5,
+   "b1": 12.3,
+   "b2": 15.1,
+   "t_piston_hydraulic": 5.85,
+   "t_piston_pneumatic": 6.1,
+   "t_piston_static": 5.85,
+   "t_rod_hydraulic": 5.85,
+   "t_rod_pneumatic": 6.1,
+   "t_rod_static": 5.85,
+   "Z_min": 3.6,
+   "b_axial": 9.7,
+   "h_axial": 5.72
+  }
+ ]
+}

@@ -80,10 +80,12 @@ def run_checks(job) -> list[dict[str, Any]]:
     clashes = []
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
     out += mesh_checks
+    seated, seal_checks = _seal_checks(design, parts, inst)
+    out += seal_checks
     mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
-        if frozenset((p.instance_id, q.instance_id)) in tapped_pairs:
-            continue
+        if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated:
+            continue  # tapped threads overlap by design; an O-ring in its groove is squeezed (seal check)
         b1, b2 = p.shape.bounding_box(), q.shape.bounding_box()
         if b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z:
             continue
@@ -179,6 +181,57 @@ def run_checks(job) -> list[dict[str, Any]]:
 
         out += sweep(job)  # functional check: rotors turn a full revolution without collisions
     return out
+
+
+# Engineering practice, labelled (not a table of GB/T 3452.3): installed O-ring stretch on a piston
+# groove up to 6 %; the squeeze (d2 - t) / d2 that the standard's depths give is 15-30 %.
+MAX_STRETCH = 0.06
+SQUEEZE = (0.08, 0.32)
+
+
+def _seal_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, Any]]]:
+    """One check per O-ring seated in a gland's groove: the section matches the gland, the stretch
+    on a piston groove and the squeeze; returns the seated instance pairs, which skip interference."""
+    from .families import resolve_family
+
+    seated: set[frozenset] = set()
+    out = []
+    for m in design["assembly"]["mates"]:
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        ring = next((p for _, p in ends if p["kind"] == "standard" and p["standard"]["standard"] == "GB/T 3452.1"), None)
+        gland = next(((e, p) for e, p in ends if p["kind"] == "custom" and e["interface"] == "groove"
+                      and resolve_family(p.get("family") or "") in ("o_ring_piston", "o_ring_rod_gland")), None)
+        if ring is None or gland is None:
+            continue
+        seated.add(frozenset(e["instanceId"] for e, _ in ends))
+        rv, gv = _values(ring), _values(gland[1])
+        d1, d2 = rv.get("inner_diameter_mm"), rv.get("cross_section_mm")
+        t, gd = gv.get("groove_depth_mm"), gv.get("groove_diameter_mm")
+        cid, name = f"{m['id']}:seal", f"{ring['name']} in {gland[1]['name']}"
+        if None in (d1, d2, t, gd):
+            out.append(_check(cid, "assembly", "fail", f"{name}: O-ring or groove dimensions missing"))
+            continue
+        problems = []
+        if abs(d2 - float(gv.get("o_ring_section_mm") or 0)) > 1e-6:
+            problems.append(f"section {S.fmt(d2)} mm but the groove is for {gv.get('o_ring_section_mm')} mm")
+        squeeze = (d2 - t) / d2
+        if not SQUEEZE[0] <= squeeze <= SQUEEZE[1]:
+            problems.append(f"squeeze {squeeze:.0%} outside {SQUEEZE[0]:.0%}-{SQUEEZE[1]:.0%}")
+        if resolve_family(gland[1].get("family")) == "o_ring_piston":
+            stretch = gd / d1 - 1
+            if stretch < 0:
+                problems.append(f"inside diameter {S.fmt(d1)} mm is larger than the groove {S.fmt(gd)} mm: the ring sits loose")
+            elif stretch > MAX_STRETCH:
+                problems.append(f"stretch {stretch:.1%} over {MAX_STRETCH:.0%}")
+            fit = f"stretch {stretch:.1%}"
+        else:
+            rod = float(gv.get("rod_diameter_mm") or 0)
+            if d1 < rod:
+                problems.append(f"inside diameter {S.fmt(d1)} mm is smaller than the rod {S.fmt(rod)} mm")
+            fit = f"rod {S.fmt(rod)} mm"
+        msg = f"{name}: d1 {S.fmt(d1)} x d2 {S.fmt(d2)}, groove depth {S.fmt(t)} mm, squeeze {squeeze:.0%}, {fit}"
+        out.append(_check(cid, "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else "")))
+    return seated, out
 
 
 def _mesh_checks(design, parts, inst) -> tuple[dict[frozenset, bool], list[dict[str, Any]]]:

@@ -36,6 +36,7 @@ STANDARD_INTERFACES = {
     "pin": [("axis", "axis")],
     "bearing": [("axis", "axis"), ("bore", "hole"), ("outer", "face"), ("top", "plane"), ("bottom", "plane")],
     "key": [("top", "plane"), ("bottom", "plane")],
+    "o_ring": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
     "retaining_ring": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
 }
 FASTENER_IFACE_ALIASES = {"shank", "head", "seat", "head_seat", "thread", "axis", "bore", "body", "screw", "bolt"}

@@ -28,6 +28,7 @@ PARAM_LABELS = {
     "length_mm": "公称长度",
     "thickness": "厚度",
     "inner_diameter": "内径",
+    "cross_section": "截面直径",
     "outer_diameter": "外径",
     "diameter": "直径",
     "length": "长度",

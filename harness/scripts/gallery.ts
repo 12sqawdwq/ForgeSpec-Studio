@@ -38,9 +38,10 @@ const one = (p: Part) => spec(p.name, [p]);
 // Two shafts seated in a coupling: each shaft end sits on the coupling's shaft_a / shaft_b seat.
 const seat = (iface: string, shaft: string, end: string) =>
   ({ a: { instanceId: "c", interface: iface }, b: { instanceId: shaft, interface: end } });
+const groove = { a: { instanceId: "g", interface: "groove" }, b: { instanceId: "o", interface: "axis" } };
 const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")], ["c", "s2", "coincident", seat("shaft_b", "s2", "bottom")]];
 
-export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec }[] }[] = [
+export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
   {
     category: "fasteners", title: "Standard fasteners and connectors",
     items: [
@@ -63,8 +64,8 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "cylindrical-nu", label: "GB/T 283 NU205E", spec: one(std("p", "GB/T 283", "NU205E")) },
       { slug: "spherical-roller", label: "GB/T 288 22208CC/W33", spec: one(std("p", "GB/T 288", "22208CC/W33")) },
       { slug: "tapered", label: "GB/T 297 30205", spec: one(std("p", "GB/T 297", "30205")) },
-      { slug: "tapered-double", label: "GB/T 299 351305E", spec: one(std("p", "GB/T 299", "351305E")) },
-      { slug: "tapered-four-row", label: "GB/T 300 382028", spec: one(std("p", "GB/T 300", "382028")) },
+      { slug: "tapered-double", tilt: 160, label: "GB/T 299 351305E", spec: one(std("p", "GB/T 299", "351305E")) },
+      { slug: "tapered-four-row", tilt: 160, label: "GB/T 300 382028", spec: one(std("p", "GB/T 300", "382028")) },
     ],
   },
   {
@@ -106,6 +107,21 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "pin-bush-on-shafts", label: "LT7 joining two Ø45 shafts, J hole",
         spec: spec("pin and bush coupling on shafts", [custom("c", "pin_bush_coupling", { bore_diameter_mm: 45, hole_type: "J" }), custom("s", "shaft", { diameter_mm: 45, length_mm: 220, chamfer_mm: 1 })],
           [["c", "c"], ["s1", "s"], ["s2", "s"]], shafts) },
+    ],
+  },
+  {
+    category: "seals", title: "O-rings and glands (GB/T 3452.1, GB/T 3452.3)",
+    items: [
+      { slug: "o-ring", label: "O-ring 50x3.55", spec: one(std("p", "GB/T 3452.1", "50x3.55")) },
+      { slug: "piston", label: "Piston Ø43, O-ring 36.5x3.55",
+        spec: spec("piston seal", [custom("g", "o_ring_piston", { bore_diameter_mm: 43, o_ring_section_mm: "3.55", length_mm: 30 }), std("o", "GB/T 3452.1", "36.5x3.55")],
+          [["g", "g"], ["o", "o"]], [["g", "o", "coaxial", groove]]) },
+      { slug: "rod-gland", label: "Rod gland Ø25, O-ring 25x3.55",
+        spec: spec("rod seal", [custom("g", "o_ring_rod_gland", { rod_diameter_mm: 25, o_ring_section_mm: "3.55", length_mm: 30 }), std("o", "GB/T 3452.1", "25x3.55")],
+          [["g", "g"], ["o", "o"]], [["g", "o", "coaxial", groove]]) },
+      { slug: "pneumatic-piston", label: "Pneumatic piston Ø80, 5.3 section",
+        spec: spec("pneumatic piston", [custom("g", "o_ring_piston", { bore_diameter_mm: 80, o_ring_section_mm: "5.3", service: "pneumatic", length_mm: 40 }), std("o", "GB/T 3452.1", "69x5.3")],
+          [["g", "g"], ["o", "o"]], [["g", "o", "coaxial", groove]]) },
     ],
   },
   {
@@ -151,7 +167,7 @@ for (const cat of GALLERY) {
     const gaps = await s.buildNow("gallery seed");
     const failed = (s.state.build?.checks ?? []).filter((c) => c.status === "fail").map((c) => `${c.id}: ${c.message}`);
     const ok = !gaps.length && !s.state.error && !!s.state.build?.artifacts.glb;
-    manifest.push({ category: cat.category, title: cat.title, slug: item.slug, label: item.label, sessionId: s.state.id, ok, failed,
+    manifest.push({ category: cat.category, title: cat.title, slug: item.slug, tilt: item.tilt, label: item.label, sessionId: s.state.id, ok, failed,
       problems: [...gaps.map((g) => `gap ${g.partId}.${g.param}`), ...(s.state.error ? [s.state.error] : [])] });
     console.log(`${ok ? (failed.length ? "WARN" : "ok  ") : "FAIL"} ${cat.category}/${item.slug}${failed.length ? ` ${failed.join("; ")}` : ""}${ok ? "" : ` ${JSON.stringify(manifest.at(-1)!.problems)}`}`);
   }

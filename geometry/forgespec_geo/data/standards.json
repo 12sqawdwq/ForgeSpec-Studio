@@ -987,6 +987,31 @@
     }
    },
    "sizes": {}
+  },
+  "GB/T 3452.1": {
+   "title": "O-ring",
+   "family": "o_ring",
+   "kind": "o_ring",
+   "aliases": [
+    "ISO 3601-1"
+   ],
+   "keywords": [
+    "O-ring",
+    "O形圈",
+    "密封圈",
+    "seal"
+   ],
+   "default_attributes": {
+    "material": "NBR"
+   },
+   "library": {
+    "standard": "GB/T 3452.1",
+    "fields": {
+     "inner_diameter": "d1",
+     "cross_section": "d2"
+    }
+   },
+   "sizes": {}
   }
  }
 }

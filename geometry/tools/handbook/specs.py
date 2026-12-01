@@ -575,3 +575,101 @@ SPECS += [
                  "e": "load factor e", "Y1": "Y for Fa/Fr <= e", "Y2": "Y for Fa/Fr > e", "Y0": "static Y0"},
      "extract": ocr_bearing_table(["8-2-101"], "T")},
 ]
+
+
+O_RING_SECTIONS = (1.8, 2.65, 3.55, 5.3, 7.0)
+
+
+def o_rings(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 3452.1 O-rings: each printed line holds two (d1, tolerance) entries side by side, each
+    with a cross mark under every section d2 it comes in; one row per (d1, d2) pair."""
+    rows: list[dict] = []
+    issues: list[str] = []
+    entries: list[tuple[float, float, list[bool]]] = []
+    for page in spec["pages"]:
+        left, right = [], []
+        for r in grid(pdf_dir, spec["vol"], page):
+            if len(r) != 14:
+                continue
+            for half, out in ((r[:7], left), (r[7:], right)):
+                d1 = num(half[0][0]) if half[0] else None
+                if d1 is None:
+                    continue
+                out.append((d1, num(half[1][0]) if half[1] else None, [bool(c and c[0] == "×") for c in half[2:]]))
+        entries += left + right  # the left half runs down the page, then the right half
+    prev = 0.0
+    for d1, tol, marks in entries:
+        if d1 <= prev:
+            issues.append(f"d1 {d1:g} does not increase (after {prev:g})")
+        prev = d1
+        if not any(marks):
+            issues.append(f"d1 {d1:g}: no cross section marked")
+        for d2, on in zip(O_RING_SECTIONS, marks):
+            if on:
+                rows.append({"designation": f"{d1:g}x{d2:g}", "d1": d1, "d1_tol": tol, "d2": d2,
+                             "d2_tol": {1.8: 0.08, 2.65: 0.09, 3.55: 0.10, 5.3: 0.13, 7.0: 0.15}[d2]})
+    # ISO 3601-1 class B tolerance on d1: ±(0.009 d1^0.95 + 0.11). A printed value off by more than
+    # rounding keeps the printed value and gets a note; the tolerance does not change the model.
+    for r in rows:
+        calc = 0.009 * r["d1"] ** 0.95 + 0.11
+        if r["d1_tol"] is None:
+            issues.append(f"d1 {r['d1']:g}: tolerance missing")
+        elif abs(r["d1_tol"] - calc) > 0.015:
+            r["note"] = f"printed d1 tolerance ±{r['d1_tol']:g}; ISO 3601-1 formula gives ±{calc:.2f}"
+    return rows, issues
+
+
+def o_ring_grooves(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 3452.3 groove dimensions by O-ring section: radial glands (table 11-5-14: widths b for
+    pneumatic and for hydraulic/static, b1/b2 with one or two back-up rings, depths t for piston and
+    rod glands by service, chamfer Z) and axial (face) glands (11-5-15: width b, depth h)."""
+    radial = grid(pdf_dir, spec["vol"], spec["pages"][0], 0)
+    axial = grid(pdf_dir, spec["vol"], spec["pages"][0], 1)
+    v = lambda r, i: num(r[i][0])  # noqa: E731
+    rows, issues = [], []
+    for k, d2 in enumerate(O_RING_SECTIONS):
+        i = 3 + k
+        r = {"designation": f"{d2:g}", "d2": d2,
+             "b_pneumatic": v(radial[1], i), "b": v(radial[2], i), "b1": v(radial[3], i), "b2": v(radial[4], i),
+             "t_piston_hydraulic": v(radial[5], i), "t_piston_pneumatic": v(radial[6], i), "t_piston_static": v(radial[7], i),
+             "t_rod_hydraulic": v(radial[8], i), "t_rod_pneumatic": v(radial[9], i), "t_rod_static": v(radial[10], i),
+             "Z_min": v(radial[11], i), "b_axial": num(axial[1][1 + k][0]), "h_axial": num(axial[2][1 + k][0])}
+        ts = [r[x] for x in r if x.startswith("t_")]
+        if any(x is None for x in r.values()):
+            issues.append(f"d2 {d2:g}: missing value")
+        elif not (all(t < d2 for t in ts) and d2 < r["b"] < r["b1"] < r["b2"] and r["h_axial"] < d2 < r["b_axial"]):
+            issues.append(f"d2 {d2:g}: depth must be under d2 and width over it (seal squeeze and room to deform)")
+        rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 3452.1", "year": 2005, "iso": "ISO 3601-1",
+        "description_zh": "液压、气动用 O 形橡胶密封圈的尺寸系列：内径 d1 及其公差、截面直径 d2（1.8、2.65、3.55、5.3、7）及其公差，按“d1×d2”查。表中每个 d1 只与部分截面配套，不在表中的组合不是标准 O 形圈。",
+        "description_en": "O-rings for hydraulic and pneumatic use: inside diameter d1 with tolerance and cross section d2 (1.8, 2.65, 3.55, 5.3, 7) with tolerance, keyed by d1 x d2. Each d1 comes only in some sections; a pair not in the table is not a standard O-ring.",
+        "title": "Fluid power systems - O-rings - Inside diameters, cross-sections, tolerances and designation codes",
+        "title_zh": "液压气动用 O 形橡胶密封圈 尺寸及公差", "family": "o_ring", "key": "designation", "vol": 3,
+        "pages": [388, 389, 390, 391], "table": "O 形橡胶密封圈尺寸及公差（表 11-5-5，摘自 GB/T 3452.1—2005）",
+        "columns": {"designation": "d1 x d2, e.g. 50x3.55", "d1": "inside diameter, mm", "d1_tol": "d1 tolerance ±, mm",
+                    "d2": "cross section diameter, mm", "d2_tol": "d2 tolerance ±, mm",
+                    "note": "present when the printed d1 tolerance differs from the ISO 3601-1 formula"},
+        "extract": o_rings,
+    },
+    {
+        "id": "GB/T 3452.3", "year": 2005, "iso": "ISO 3601-2",
+        "description_zh": "O 形圈沟槽尺寸：按截面直径 d2 给出径向密封沟槽宽度 b（气动动密封、液压动密封或静密封，以及带一个、两个挡圈时的 b1、b2）、活塞和活塞杆沟槽深度 t（液压动密封、气动动密封、静密封）、最小导角长度 Z，以及轴向（端面）密封沟槽宽度和深度。活塞沟槽底径 d3 = d4 − 2t，活塞杆沟槽底径 d6 = d5 + 2t。",
+        "description_en": "O-ring gland dimensions by cross section d2: radial gland width b (pneumatic dynamic; hydraulic dynamic or static; b1, b2 with one or two back-up rings), piston and rod gland depth t (hydraulic dynamic, pneumatic dynamic, static), minimum lead-in chamfer Z, and axial (face) gland width and depth. Piston groove diameter d3 = d4 - 2t, rod groove diameter d6 = d5 + 2t.",
+        "title": "Fluid power systems - O-rings - Housing dimensions for general applications",
+        "title_zh": "液压气动用 O 形橡胶密封圈 沟槽尺寸", "family": "o_ring_groove", "key": "designation", "vol": 3,
+        "pages": [415], "table": "径向密封沟槽尺寸（表 11-5-14）和轴向密封沟槽尺寸（表 11-5-15），摘自 GB/T 3452.3—2005",
+        "columns": {"designation": "cross section d2", "d2": "O-ring cross section, mm", "b_pneumatic": "radial groove width, pneumatic dynamic, mm",
+                    "b": "radial groove width, hydraulic dynamic or static, mm", "b1": "width with one back-up ring, mm",
+                    "b2": "width with two back-up rings, mm", "t_piston_hydraulic": "piston groove depth, hydraulic dynamic, mm",
+                    "t_piston_pneumatic": "piston groove depth, pneumatic dynamic, mm", "t_piston_static": "piston groove depth, static, mm",
+                    "t_rod_hydraulic": "rod groove depth, hydraulic dynamic, mm", "t_rod_pneumatic": "rod groove depth, pneumatic dynamic, mm",
+                    "t_rod_static": "rod groove depth, static, mm", "Z_min": "minimum lead-in chamfer length, mm",
+                    "b_axial": "axial (face) groove width, mm", "h_axial": "axial (face) groove depth, mm"},
+        "extract": o_ring_grooves,
+    },
+]

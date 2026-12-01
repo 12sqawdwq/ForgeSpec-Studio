@@ -73,6 +73,14 @@ def standard_frames(part: dict[str, Any]) -> dict[str, tuple[str, list[Frame]]]:
             "bottom": ("plane", [Frame((0, 0, 0), DOWN, PX)]),
             "top": ("plane", [Frame((0, 0, w), UP, PX)]),
         }
+    if kind == "o_ring":
+        h = float(v.get("cross_section_mm") or 0)
+        return {
+            "axis": ("axis", [Frame((0, 0, h / 2), UP, PX)]),
+            "bore": ("hole", [Frame((0, 0, h / 2), UP, PX)]),
+            "bottom": ("plane", [Frame((0, 0, 0), DOWN, PX)]),
+            "top": ("plane", [Frame((0, 0, h), UP, PX)]),
+        }
     if kind == "pin":
         return {"axis": ("axis", [Frame((0, 0, float(v.get("length_mm") or 0) / 2), UP, PX)])}
     h = float(v.get("height_mm") or 0)

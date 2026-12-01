@@ -8,7 +8,7 @@
 
 ## What it does
 
-- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, bearings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
+- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
 - **Asks before it guesses.** When a required dimension is missing or two dimensions conflict, it asks up to 3 questions with a recommended answer each. It does not build until every required parameter is known.
 - **Checks its own work.** Valid solids, size against parameters, interference between parts, screw against hole and counterbore, screw length against clamp thickness, fastener counts, BOM.
 - **Exports** STEP, GLB, STL, a 2D drawing sheet (SVG: three views, isometric view, overall dimensions, parts list, title block) and a JSON report with the source of every value: user, standard, derived, default or missing.
@@ -34,7 +34,7 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Standard fasteners: ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, DIN 6885, DIN 471](docs/images/gallery/fasteners.png)
 
-**Rolling bearings**: sizes from GB/T 276, GB/T 292 and GB/T 301 tables taken from the handbook. Modelled as the envelope ring (d, D, B or T); rolling elements and cages are not modelled yet.
+**Rolling bearings**: deep groove, angular contact, self-aligning ball, cylindrical roller, spherical roller, single, double and four-row tapered roller, and thrust ball bearings (GB/T 276, 292, 281, 283, 288, 297, 299, 300, 301), sized from handbook tables (garbled pages transcribed from page images). Modelled with rings and rolling elements inside the standard envelope; element size and count are illustrative where the table does not give them, and cages and seals are not modelled.
 
 ![Rolling bearings: deep groove 6205, angular contact 7206C, thrust 51208](docs/images/gallery/bearings.png)
 
@@ -45,6 +45,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 **Shaft couplings**: rigid flange (GB/T 5843, GY1–GY13) and pin and bush (GB/T 4323, LT1–LT13). Size, hole length, diameters and gap come from the tables by shaft bore and torque; a bore the standard does not list is a conflict with standard options. Bolt and pin layouts are illustrative, because the tables do not give them.
 
 ![Shaft couplings: GY4 and LT5 alone, GY6 and LT7 joining two shafts](docs/images/gallery/couplings.png)
+
+**O-rings and glands**: O-rings (GB/T 3452.1, 483 sizes) are standard parts; piston and rod glands take groove width and depth from GB/T 3452.3 by section and service (hydraulic, pneumatic, static) and report the matching O-ring. A seated O-ring is judged by a seal check (section, squeeze, stretch) instead of the interference check, because it is squeezed by design.
+
+![O-rings and glands: O-ring, piston, rod gland, pneumatic piston](docs/images/gallery/seals.png)
 
 **Custom structural parts**: parametric families with hole patterns that follow the screws mated to them.
 
