@@ -60,8 +60,22 @@ def _has_holes(v: Values) -> bool:
     return v.get("hole_pattern") not in (None, "none")
 
 
-def _size_options(_: Values) -> list[tuple[str, str, bool]]:
-    return [("M4", "M4", False), ("M5", "M5", False), ("M6", "M6", True), ("M8", "M8", False)]
+def _size_options(v: Values) -> list[tuple[str, str, bool]]:
+    # A stated clearance hole (e.g. Ø11 read from a drawing) picks its ISO 273 medium size, else M6.
+    sizes = ["M4", "M5", "M6", "M8"]
+    rec = "M6"
+    try:
+        clr = float(v.get("clearance_diameter_mm") or 0)
+    except (TypeError, ValueError):
+        clr = 0
+    if clr:
+        from . import standards as S
+
+        table = S.table()["rules"]["iso273_clearance"]["table"]
+        rec = min(table, key=lambda s: abs(table[s]["medium"] - clr))
+        i = list(table).index(rec)
+        sizes = list(table)[max(0, i - 1) : i + 2]
+    return [(s, s, s == rec) for s in sizes]
 
 
 def _hole_type_options(_: Values) -> list[tuple[str, str, bool]]:

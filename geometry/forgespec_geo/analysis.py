@@ -29,6 +29,7 @@ HOLE_ALIASES = {
     "hole", "holes", "hole_pattern", "counterbore", "counterbores", "counterbored_holes", "clearance_hole",
     "clearance_holes", "mounting_holes", "bolt_holes", "tapped_holes", "threaded_holes", "corner_holes",
 }
+FACE_NAMES = {"top", "bottom", "front", "back", "left", "right", "face", "top_face", "bottom_face"}
 STANDARD_INTERFACES = {
     "screw": [("axis", "axis"), ("head_seat", "plane"), ("thread", "thread")],
     "nut": [("axis", "axis"), ("seat", "plane"), ("thread", "thread"), ("top", "plane"), ("bottom", "plane")],
@@ -313,6 +314,11 @@ def _collect_links(ctx: Ctx) -> None:
         if fam and iface.lower() in HOLE_ALIASES:
             iface = FAMILIES[fam].hole_interfaces[0] if FAMILIES[fam].hole_interfaces else iface
             h.interface = iface
+        elif fam and FAMILIES[fam].hole_interfaces and mate.type == "fastened" and kinds[fast[0]] == "screw" and iface.lower() in FACE_NAMES:
+            # a screw fastened to a holed part's face (block.top) goes through its holes, not one frame on the face
+            iface = FAMILIES[fam].hole_interfaces[0]
+            ctx.warnings.append(f"mate '{mate.id}': {f.instanceId} fastened to {h.instanceId}.{h.interface}; using its holes '{iface}'")
+            h.interface = iface
         ctx.links.append(Link(mate.id, f.instanceId, ctx.inst_part[f.instanceId], h.instanceId, hole_part.id, iface))
 
 
@@ -585,7 +591,8 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
             continue
         if required:
             pb.put(spec.name, spec.label, None, "missing", spec.unit, required=True)
-            question = _missing_question(ctx, part, spec, pb.values)
+            # Options also see stated params the family derives later, e.g. clearance_diameter_mm for hole_size.
+            question = _missing_question(ctx, part, spec, {**{k: p.value for k, p in pb.user.items()}, **pb.values})
             ctx.gap(part.id, spec.name, "missing", f"{part.name} 缺少必填参数：{spec.label}", True, question)
 
     if fam.hole_interfaces:
@@ -733,6 +740,9 @@ def _hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
         return
     size = v.get("hole_size")
     if not size:
+        # Keep a stated hole diameter while the size is open: it decides the recommended size.
+        if "clearance_diameter_mm" in pb.user:
+            pb.put("clearance_diameter_mm", "通孔直径", float(pb.user["clearance_diameter_mm"].value), "user")
         return
     t = S.thread(size)
     if not t:
