@@ -126,10 +126,11 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
-    category: "couplings", title: "Shaft couplings (GB/T 5843, GB/T 4323)",
+    category: "couplings", title: "Shaft couplings (GB/T 5843, GB/T 4323, GB/T 5272)",
     items: [
       { slug: "flange-gy4", label: "Flange coupling GY4, bore 30", spec: one(custom("p", "flange_coupling", { bore_diameter_mm: 30 })) },
       { slug: "pin-bush-lt5", label: "Pin and bush coupling LT5, bore 30", spec: one(custom("p", "pin_bush_coupling", { bore_diameter_mm: 30 })) },
+      { slug: "jaw-lm3", label: "Jaw coupling LM3, bores 24 / 20, 80 N·m", spec: one(custom("p", "jaw_coupling", { bore_diameter_mm: 24, second_bore_diameter_mm: 20, torque_Nm: 80 })) },
       { slug: "flange-on-shafts", label: "GY6 joining two Ø40 shafts, 900 N·m",
         spec: spec("flange coupling on shafts", [custom("c", "flange_coupling", { bore_diameter_mm: 40, torque_Nm: 800 }), custom("s", "shaft", { diameter_mm: 40, length_mm: 220, chamfer_mm: 1 })],
           [["c", "c"], ["s1", "s"], ["s2", "s"]], shafts) },

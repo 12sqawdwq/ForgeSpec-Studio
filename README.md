@@ -42,7 +42,7 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
 
-**Shaft couplings**: rigid flange (GB/T 5843, GY1–GY13) and pin and bush (GB/T 4323, LT1–LT13). Size, hole length, diameters and gap come from the tables by shaft bore and torque; a bore the standard does not list is a conflict with standard options. Bolt and pin layouts are illustrative, because the tables do not give them.
+**Shaft couplings**: rigid flange (GB/T 5843, GY1–GY13), pin and bush (GB/T 4323, LT1–LT13) and jaw couplings with a spider (GB/T 5272, LM1–LM14); the two halves can take different bores of one size. The handbook has no dimension table for LX pin couplings (GB/T 5014). Size, hole length, diameters and gap come from the tables by shaft bore and torque; a bore the standard does not list is a conflict with standard options. Bolt and pin layouts are illustrative, because the tables do not give them.
 
 ![Shaft couplings: GY4 and LT5 alone, GY6 and LT7 joining two shafts](docs/images/gallery/couplings.png)
 

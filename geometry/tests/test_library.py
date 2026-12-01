@@ -58,6 +58,7 @@ def test_every_file_loads_with_unique_keys():
         ("V-belt wrap factor", "120", {"Ka": 0.82}),
         ("V-belt ratings", "A-100-1450", {"P1": 1.32}),
         ("V-belt ratings", "SPZ-63-1450", {"P1": 0.93, "P1_i1_5": 1.16, "P1_i3": 1.23}),
+        ("GB/T 5272", "LM3-24", {"T_Nm": 100, "D": 70, "L_Y": 52, "L_J1": 38, "L0": 103}),
         ("GB/T 5843", "GY4-30", {"D": 105, "D1": 55, "L_Y": 82, "T_Nm": 224}),
         ("GB/T 4323", "LT5-30", {"D": 130, "s": 5, "L_Y": 82, "T_Nm": 125}),
     ],

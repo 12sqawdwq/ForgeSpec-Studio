@@ -1121,3 +1121,133 @@ SPECS += [
         "extract": v_belt_ratings,
     },
 ]
+
+
+def jaw_couplings(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 5272 LM jaw couplings (table 7-2-49), printed sideways: one column group per size, one
+    column per bore group inside it. Rows are found by their printed labels; rows split by type
+    (LM, LMD, LMS) follow their label row, and the LM row is the one used."""
+    rows, issues = [], []
+    for page in spec["pages"]:
+        g = grid(pdf_dir, spec["vol"], page)
+        label = lambda r: (" ".join(r[0]).strip(), " ".join(r[1]).strip(), " ".join(r[2]).strip())  # noqa: E731
+
+        def find(first: str, second: str | None = None) -> list:
+            for k, r in enumerate(g):
+                a, b, _ = label(r)
+                if a == first and (second is None or b == second):
+                    return r
+            raise ValueError(f"p{page}: no row {first!r} {second!r}")
+
+        def lm_of(first: str) -> list:  # the LM row of a label split by type (LMS printed first)
+            k = next(k for k, r in enumerate(g) if label(r)[0] == first)
+            return next(r for r in g[k:] if label(r)[1] == "LM")
+
+        sizes, bores = find("型 号"), next(r for r in g if label(r)[0].startswith("轴孔直径"))
+        ly = next(r for r in g if label(r)[1] == "Y型")
+        lj = next(r for r in g if label(r)[1].startswith("J"))
+        ta = next(r for r in g if label(r)[2] == "a/HA")
+        tb = next(r for r in g if label(r)[2] == "b/HD")
+        speed_k = next(k for k, r in enumerate(g) if label(r)[0].startswith("许用转速"))
+        size_cols = [j for j in range(4, len(sizes)) if sizes[j]]
+        for n, j0 in enumerate(size_cols):
+            j1 = size_cols[n + 1] if n + 1 < len(size_cols) else len(sizes)
+            v = lambda r, j=j0: num(" ".join(r[j])) if j < len(r) and r[j] else None  # noqa: E731
+            size = " ".join(sizes[j0]).split()[0]  # the cell names LM, LMD and LMS of one size
+            base = {"size": size, "T_Nm": v(ta), "T_b_Nm": v(tb), "n_max_rpm": v(g[speed_k + 1]), "n_max_lmd_rpm": v(g[speed_k]),
+                    "L_rec": v(next(r for r in g if label(r)[1] == "L 推荐")), "D": v(find("D")), "D1": v(find("D 1")),
+                    "L0": v(lm_of("L 0")), "mass_kg": v(lm_of("质 量")), "inertia_kgm2": v(lm_of("转动惯量"))}
+            for j in range(j0, j1):
+                for t in " ".join(bores[j]).split(","):
+                    d = num(t.replace("∗", "").strip())
+                    if d is not None:
+                        rows.append({"designation": f"{size}-{d:g}", **base, "d": d, "L_Y": v(ly, j), "L_J1": v(lj, j), "star": "∗" in t,
+                                     "gap": round(base["L0"] - 2 * base["L_rec"], 3)})
+    for r in rows:
+        if not (r["d"] < r["D"] and r["L_J1"] < r["L_Y"] and r["gap"] > 0 and r["D"] < r["D1"]):
+            r["status"] = "unverified"
+            issues.append(f"{r['designation']}: d < D < D1, J1 < Y and a positive gap L0 - 2 L do not hold")
+    sizes = list(dict.fromkeys(r["size"] for r in rows))
+    first = {s: next(r for r in rows if r["size"] == s) for s in sizes}
+    for a, b in zip(sizes, sizes[1:]):
+        if first[b]["T_Nm"] <= first[a]["T_Nm"]:
+            issues.append(f"torque does not grow from {a} to {b}")
+    for a, b, c in zip(sizes, sizes[1:], sizes[2:]):
+        if first[b]["n_max_rpm"] < first[c]["n_max_rpm"]:  # speed falls with size: a dip is a misprint (LM2 prints 1200 for 12000)
+            for r in rows:
+                if r["size"] == b:
+                    r["note"] = f"printed LM speed {first[b]['n_max_rpm']:g} r/min is below the larger {c} ({first[c]['n_max_rpm']:g}); likely a misprint"
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 5272", "year": 2002, "iso": None,
+        "description_zh": "梅花形弹性联轴器（LM 基本型，LMD 单法兰、LMS 双法兰同规格）：按型号和轴孔直径给出公称转矩（弹性件 a 硬度 80HA、b 硬度 90HD）、许用转速、Y 型和 J1/Z 型轴孔长度、推荐轴孔长度、总长 L0、外径 D、法兰径 D1、质量和转动惯量。带“∗”的轴孔直径见手册注。用于电机与丝杠、泵等之间的减振连接。",
+        "description_en": "Jaw (spider) couplings, type LM (LMD and LMS share the sizes): nominal torque for elements of hardness a (80 HA) and b (90 HD), allowed speed, Y and J1/Z hole lengths, recommended hole length, overall length L0, outside diameter D, flange diameter D1, mass and inertia, by size and bore. Bores marked with an asterisk follow the handbook's note. Used for damped joints between motors and lead screws or pumps.",
+        "title": "Jaw couplings with spider", "title_zh": "梅花形弹性联轴器",
+        "family": "jaw_coupling", "key": "designation", "vol": 2, "pages": [528, 529],
+        "table": "LM 型—基本型、LMD 型—单法兰型、LMS 型—双法兰型联轴器（表 7-2-49，摘自 GB/T 5272—2002）",
+        "columns": {"designation": "<size>-<bore>, e.g. LM3-24", "size": "LM1..LM14", "d": "shaft bore, mm", "star": "bore marked with an asterisk",
+                    "T_Nm": "nominal torque, element a (80 HA), N·m", "T_b_Nm": "nominal torque, element b (90 HD), N·m",
+                    "n_max_rpm": "allowed speed, LM, r/min", "n_max_lmd_rpm": "allowed speed, LMD/LMS, r/min", "L_Y": "Y type hole length, mm",
+                    "L_J1": "J1/Z type hole length, mm", "L_rec": "recommended hole length, mm", "L0": "overall length of LM at L_rec, mm",
+                    "gap": "spider gap L0 - 2 L_rec, mm", "D": "outside diameter, mm", "D1": "flange diameter (LMD, LMS), mm",
+                    "mass_kg": "mass of LM, kg", "inertia_kgm2": "inertia of LM, kg·m²", "note": "remark on a printed value"},
+        "extract": jaw_couplings,
+    },
+]
+
+
+def reamed_bolts(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 27/28 hexagon head reamed bolts (table 6-1-89): shank ds (h9), head s and k, length range
+    per size and the length series printed under the table; pitch from GB/T 196 (coarse)."""
+    import json
+
+    from extract import page_text
+
+    rows_t = _inventory_rows("6-1-89")
+    sizes = [_cell(rows_t[0], j).strip("()") for j in range(2, len(rows_t[0]))]
+    ds_max = [num(_cell(rows_t[1], j)) for j in range(2, len(rows_t[1]))]
+    ds_min = [num(_cell(rows_t[2], j)) for j in range(2, len(rows_t[2]))]
+    stacked = [_cell(rows_t[3], j).split() for j in range(2, len(rows_t[3]))]
+    lsizes = [_cell(rows_t[4], j).strip("()") for j in range(1, len(rows_t[4]))]
+    lcells = {lsizes[k]: _cell(rows_t[5], k + 1) for k in range(len(lsizes)) if lsizes[k]}
+    text = page_text(pdf_dir, spec["vol"], 118)
+    series = [v for v in (num(x.strip("() \n")) for x in re.split(r"[,，]", text[text.index("l系列") + 3: text.index("技术条件")])) if v]
+    coarse = {r["designation"]: r["pitch"] for r in json.loads((INVENTORY.parent / "library" / "L1" / "gb-t-196.json").read_text())["rows"] if r.get("coarse")}
+    rows, issues = [], []
+    for size, dmax, dmin, st in zip(sizes, ds_max, ds_min, stacked):
+        if len(st) != 7:
+            issues.append(f"{size}: expected s k r e dp l2 d1, got {st}")
+            continue
+        s, k, r, e, dp, l2, d1 = (num(x) for x in st)
+        m = re.match(r"(\d+)~\s*(\d+)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)", lcells.get(size, ""))
+        if not m:
+            issues.append(f"{size}: no length range")
+            continue
+        lmin, lmax = float(m.group(1)), float(m.group(2))
+        d = float(size[1:])
+        row = {"designation": size, "d": d, "pitch": coarse.get(size), "ds_max": dmax, "ds_min": dmin, "s": s, "k": k, "r_min": r, "e_min": e,
+               "dp": dp, "l2": l2, "d1_min": d1, "lengths": [l for l in series if lmin <= l <= lmax], "m": float(m.group(3)), "n": float(m.group(4))}
+        if not (d < dmax and dmin < dmax and s > dmax and row["pitch"] and row["lengths"]):
+            row["status"] = "unverified"
+            issues.append(f"{size}: d < ds, s > ds, coarse pitch and lengths do not hold")
+        rows.append(row)
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 27", "year": 2013, "iso": None,
+        "description_zh": "六角头加强杆螺栓（铰制孔用螺栓，GB/T 27；带开口销孔的 GB/T 28 同尺寸）：按螺纹规格给出无螺纹杆径 ds（h9）、对边 s、头高 k、对角 e、长度范围和长度系列。螺栓杆与铰制孔配合传递横向载荷，用于凸缘联轴器等。",
+        "description_en": "Hexagon head reamed (fitted) bolts, GB/T 27 (GB/T 28 with a split pin hole shares the sizes): shank diameter ds (h9), width across flats s, head height k, width across corners e, length range and length series by thread size. The shank fits a reamed hole and carries shear, as in flange couplings.",
+        "title": "Hexagon head bolts for reamed holes", "title_zh": "六角头加强杆螺栓",
+        "family": "reamed_bolt", "key": "designation", "vol": 2, "pages": [117, 118], "table": "六角头螺杆带孔加强杆螺栓（表 6-1-89，摘自 GB/T 27、GB/T 28—2013）",
+        "columns": {"designation": "thread size", "d": "thread diameter, mm", "pitch": "coarse pitch (GB/T 196), mm", "ds_max": "shank diameter max (h9), mm",
+                    "ds_min": "shank diameter min, mm", "s": "width across flats, mm", "k": "head height, mm", "r_min": "fillet min, mm",
+                    "e_min": "width across corners min, mm", "dp": "point diameter, mm", "l2": "thread end length, mm", "d1_min": "split pin hole min (GB/T 28), mm",
+                    "lengths": "nominal lengths of the series within the range, mm", "m": "split pin hole position (GB/T 28), mm", "n": "(GB/T 28), mm"},
+        "extract": reamed_bolts,
+    },
+]

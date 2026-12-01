@@ -67,3 +67,23 @@ def test_lt5_pin_bush_coupling_leaves_the_standard_gap_between_shafts():
     assert out["ok"] and [c for c in check(out["jobId"]) if c["status"] == "fail"] == []
     pos = {n["node"]: n["positionMm"] for n in json.loads((DATA_DIR / "jobs" / out["jobId"] / "report.json").read_text())["nodes"]}
     assert pos["s2"][2] - (pos["s1"][2] + 160) == pytest.approx(5)  # s = 5 mm between the shaft ends
+
+
+def test_lm_jaw_coupling_takes_two_bores_of_one_size():
+    p = looked_up(analyze(single(custom("c", "jaw_coupling", bore_diameter_mm=24, second_bore_diameter_mm=20))))
+    # the smallest size listing both is LM1 (20, 22, 24 with Y length 52, table 7-2-49); gap L0 - 2 L = 86 - 2 x 35
+    assert p["size"][0] == "LM1" and p["hole_length_mm"][0] == 52 and p["gap_mm"][0] == 16 and p["nominal_torque_Nm"][0] == 25
+    # 80 N·m moves it to LM3 (LM1 25, LM2 50, LM3 100)
+    assert looked_up(analyze(single(custom("c", "jaw_coupling", bore_diameter_mm=24, second_bore_diameter_mm=20, torque_Nm=80))))["size"][0] == "LM3"
+
+
+def test_bores_no_size_shares_are_a_conflict():
+    r = analyze(single(custom("c", "jaw_coupling", bore_diameter_mm=19, second_bore_diameter_mm=15)))  # LM has no 15 mm bore
+    assert any(g["param"] == "second_bore_diameter_mm" and g["required"] for g in r["gaps"])
+
+
+def test_jaw_coupling_with_two_shafts_builds_clear():
+    d = single(custom("c", "jaw_coupling", bore_diameter_mm=24, second_bore_diameter_mm=20), mates=[("s1", "a", "shaft_a", "top"), ("s2", "b", "shaft_b", "bottom")],
+               extra=[custom("a", "shaft", diameter_mm=24, length_mm=120), custom("b", "shaft", diameter_mm=20, length_mm=120)])
+    out = build(d)
+    assert out["ok"] and [c for c in check(out["jobId"]) if c["status"] == "fail"] == []
