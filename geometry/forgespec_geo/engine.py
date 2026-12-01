@@ -26,6 +26,7 @@ class HoleSet:
     depth: float  # material along the hole; the clamp length for clearance holes
     size: str  # thread designation, e.g. "M10"
     type: str  # clearance | counterbore | tapped | reamed (GB/T 27 bolt shank ds)
+    diameter: float | None = None  # a clearance hole printed by the part's own standard (bearing housings); else ISO 273 medium
 
     @property
     def seat(self) -> float:
@@ -56,6 +57,8 @@ def drill(body, holes: HoleSet):
         r = (t["d"] - t["pitch"]) / 2
     elif holes.type == "reamed":
         r = S.reamed_hole(holes.size) / 2
+    elif holes.diameter:
+        r = holes.diameter / 2
     else:
         r = (S.clearance_hole(holes.size) or t["d"] + 0.6) / 2
     cb = S.counterbore(holes.size) if holes.type == "counterbore" else None

@@ -38,6 +38,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Rolling bearings: deep groove 6205, angular contact 7206C, thrust 51208](docs/images/gallery/bearings.png)
 
+**Bearing units and housings**: housed insert bearing units from GB/T 7810 (cast pillow block UCP, square flange UCFU, rhombus flange UCFLU, each with set-screw UC or eccentric-collar UEL inserts; 203 units) and SN split plummer blocks from GB/T 7813 (41 housings). The unit or housing follows from the shaft diameter; centre height, length, bolt spacing and bolt hole come from the tables, and a shaft the table does not list is a conflict with standard options. An SN housing takes a separate GB/T 281 or GB/T 288 bearing mated coaxial to its seat; the seat check requires the table's outside diameter, a width within the seat width g and a bearing the table lists for that housing. The housing body, the insert's inner ring and round bolt holes at the printed slot width are simplified shapes, and the bolt for a unit is the largest first-choice thread through the printed hole, because the tables give mounting dimensions only.
+
+![Bearing units and housings: UCP 205, UCFU 206, UELFLU 208, SN 507 with 1207K](docs/images/gallery/housings.png)
+
 **Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
 
 ![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)

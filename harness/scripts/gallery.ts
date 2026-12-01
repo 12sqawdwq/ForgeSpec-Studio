@@ -98,6 +98,22 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "housings", title: "Bearing units and housings (GB/T 7810, GB/T 7813)",
+    items: [
+      { slug: "ucp", label: "UCP 205 pillow block unit", spec: one(custom("p", "bearing_unit", { bore_diameter_mm: 25 })) },
+      { slug: "ucfu", tilt: 120, label: "UCFU 206 square flange unit", spec: one(custom("p", "bearing_unit", { bore_diameter_mm: 30, unit_type: "UCFU" })) },
+      { slug: "uelflu", tilt: 120, label: "UELFLU 208 rhombus flange unit", spec: one(custom("p", "bearing_unit", { bore_diameter_mm: 40, unit_type: "UCFLU", insert: "UEL" })) },
+      { slug: "sn-on-shaft", label: "SN 507 with 1207K on a Ø30 shaft, 2 x M12",
+        spec: spec("plummer block", [custom("h", "plummer_block", { shaft_diameter_mm: 30 }), std("b", "GB/T 281", "1207K"),
+          custom("s", "shaft", { diameter_mm: 30, length_mm: 160, chamfer_mm: 1 }), std("bolt", "ISO 4017", "M12"), std("nut", "ISO 4032", "M12")],
+          [["h", "h"], ["b", "b"], ["s", "s"], ["bolts", "bolt"], ["nuts", "nut"]],
+          [["b", "h", "coaxial", { a: { instanceId: "b", interface: "axis" }, b: { instanceId: "h", interface: "seat" } }],
+            ["s", "h", "coaxial", { a: { instanceId: "s", interface: "axis" }, b: { instanceId: "h", interface: "axis" } }],
+            ["bolts", "h", "fastened", { a: { instanceId: "bolts", interface: "thread" }, b: { instanceId: "h", interface: "bolt_holes" } }],
+            ["bolts", "nuts", "fastened", { a: { instanceId: "bolts", interface: "thread" }, b: { instanceId: "nuts", interface: "thread" } }]]) },
+    ],
+  },
+  {
     category: "gears", title: "Involute gears (GB/T 1356 rack, GB/T 1357 modules)",
     items: [
       { slug: "spur-pair", label: "Spur pair m2 z20/z50",

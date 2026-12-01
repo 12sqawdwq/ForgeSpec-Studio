@@ -108,6 +108,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     seated, seal_checks = _seal_checks(design, parts, inst)
     out += seal_checks
     out += _belt_checks(design, parts, inst)
+    out += _housing_checks(design, parts, inst)
     out += _chain_checks(design, parts, inst)
     mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
@@ -145,7 +146,8 @@ def run_checks(job) -> list[dict[str, Any]]:
         if hs:
             # typed mechanism holes: the drilled size and type come from the hole set
             hv = {"hole_size": hs.size, "hole_type": hs.type,
-                  "clearance_diameter_mm": S.clearance_hole(hs.size) if hs.type in ("clearance", "counterbore") else None}
+                  "clearance_diameter_mm": (hs.diameter or S.clearance_hole(hs.size)) if hs.type in ("clearance", "counterbore") else None,
+                  "printed_hole": hs.diameter is not None}
             if hs.type == "reamed":
                 hv["reamed_diameter_mm"] = S.reamed_hole(hs.size)
             if hs.type == "counterbore":
@@ -159,7 +161,7 @@ def run_checks(job) -> list[dict[str, Any]]:
             iso = S.clearance_hole(size)
             if clr is None or clr <= d:
                 problems.append(f"clearance Ø{clr} does not clear d={d}")
-            elif iso and abs(clr - iso) > 1e-6:
+            elif iso and abs(clr - iso) > 1e-6 and not hv.get("printed_hole"):
                 problems.append(f"clearance Ø{S.fmt(clr)} differs from ISO 273 medium Ø{S.fmt(iso)}")
         reamed_bolt = fv.get("shank_diameter_mm") is not None
         if hv.get("hole_type") == "reamed":
@@ -221,6 +223,29 @@ def run_checks(job) -> list[dict[str, Any]]:
 # groove up to 6 %; the squeeze (d2 - t) / d2 that the standard's depths give is 15-30 %.
 MAX_STRETCH = 0.06
 SQUEEZE = (0.08, 0.32)
+
+
+def _housing_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """One check per bearing mated to an SN plummer block's seat: the seat diameter and width and the
+    bearings GB/T 7813 lists for the housing."""
+    from . import housings
+    from .families import resolve_family
+
+    out = []
+    for m in design["assembly"]["mates"]:
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        brg = next((p for _, p in ends if p["kind"] == "standard" and S.table()["standards"].get(p["standard"]["standard"], {}).get("kind") == "bearing"), None)
+        box = next((p for e, p in ends if p["kind"] == "custom" and e["interface"] in ("seat", "axis", "bore")
+                    and resolve_family(p.get("family") or "") == "plummer_block"), None)
+        if brg is None or box is None:
+            continue
+        row = housings.sn_row(_values(box))
+        if row is None:
+            continue
+        problems = housings.seat_check(row, _values(brg), brg["standard"]["designation"])
+        msg = f"{brg['standard']['designation']} in {row['designation']}: D {S.fmt(row['D'])}, width {S.fmt(_values(brg).get('width_mm') or 0)} <= g {S.fmt(row['g'])}"
+        out.append(_check(f"{m['id']}:seat", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg))
+    return out
 
 
 def _seal_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, Any]]]:

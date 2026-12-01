@@ -299,7 +299,7 @@ def interfaces(family: str, v: Values) -> list[dict[str, Any]]:
     for name, h in hole_sets(family, v).items():
         from . import standards as S
 
-        out.append({"name": name, "type": "thread" if h.type == "tapped" else "hole", "value": S.clearance_hole(h.size) if h.type != "tapped" else None,
+        out.append({"name": name, "type": "thread" if h.type == "tapped" else "hole", "value": None if h.type == "tapped" else S.reamed_hole(h.size) if h.type == "reamed" else (h.diameter or S.clearance_hole(h.size)),
                     "rule": f"{len(h.pts)} x {h.type} {h.size}"})
     for name in () if hole_sets(family, v) else FAMILIES[family].hole_interfaces:
         frames = hole_frames(family, v).get(name) if all(v.get(p.name) is not None for p in FAMILIES[family].params if p.is_required(v)) else None

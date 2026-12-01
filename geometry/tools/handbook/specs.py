@@ -1251,3 +1251,116 @@ SPECS += [
         "extract": reamed_bolts,
     },
 ]
+
+
+# GB/T 7810 housed insert bearings: the units the system models, by housing type (table, housing column
+# names as printed). UCFU/UCFLU are the handbook's names for UCF/UCFL.
+_UNIT_TABLES = {"8-2-109": "P", "8-2-111": "FU", "8-2-118": "FLU"}
+_UNIT_TEXT = {"ds", "eccentric_collar", "偏心套代号"}
+
+
+def housed_units(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 7810 pillow block (UCP/UELP), square flange (UCFU/UELFU) and rhombus flange (UCFLU/UELFLU)
+    units from the vision transcriptions: one row per unit, with its insert bearing (UC/UEL, GB/T 3882),
+    housing number and housing dimensions as printed."""
+    rows, issues, seen = [], [], set()
+    for page, t in _ocr_tables(list(_UNIT_TABLES)):
+        cols = t["columns"]
+        unit_col = next(c for c in cols if c.startswith("UC"))
+        brg_col = next(c for c in cols if c != unit_col and c.startswith("UC"))
+        housing_col = cols[-1]
+        for raw in t["rows"]:
+            cell = dict(zip(cols, raw))
+            unit = re.sub(r"\s+", " ", cell[unit_col]).strip()
+            if unit in seen:
+                continue
+            seen.add(unit)
+            kind = unit.split()[0]
+            r = {"designation": unit, "type": kind, "bearing": re.sub(r"\s+", " ", cell[brg_col]).strip(),
+                 "housing": re.sub(r"\s+", " ", cell[housing_col]).strip()}
+            for c in cols:
+                if c in (unit_col, brg_col, housing_col):
+                    continue
+                name = {"偏心套代号": "eccentric_collar", "ds": "set_screw"}.get(c, _RENAME.get(c, c))
+                v = cell[c]
+                r[name] = None if v in ("", "—") else (v.replace("×", "x") if c in _UNIT_TEXT else num(v))
+            if r.get("C") is None and r.get("C_max") is not None:
+                r["C"] = r["C_max"]  # from size 216 up the table prints the outer ring width as min / max
+            problems = []
+            d, D, B = r.get("d"), r.get("D"), r.get("B")
+            code = re.search(r"(\d)(\d\d)$", unit)
+            if not (d and D and B and d < D and r.get("C") and r["C"] < D):
+                problems.append("d < D and C < D do not hold")
+            if not code or d != {0: 10.0, 1: 12.0, 2: 15.0, 3: 17.0}.get(int(code.group(2)), 5.0 * int(code.group(2))):
+                problems.append(f"bore {d} does not match {unit}")
+            if kind in ("UCP", "UELP") and not (r.get("H") and r.get("J") and r.get("L_max") and r["J"] < r["L_max"] and r["H"] > D / 2):
+                problems.append("J < L and H > D/2 do not hold")
+            if kind in ("UCFU", "UELFU", "UCFLU", "UELFLU") and not (r.get("J") and r.get("L_max") and r["J"] < (r.get("H_max") or r["L_max"] * 1.5)):
+                problems.append("bolt spacing J does not fit the flange")
+            if problems:
+                r["status"] = "unverified"
+                issues.append(f"p{page} {unit}: " + "; ".join(problems))
+            rows.append(r)
+    return rows, issues
+
+
+def plummer_blocks(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 7813 SN plummer block housings for adapter-sleeve bearings (table 8-2-126): one row per
+    housing with the bearings it takes, as printed."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["8-2-126"]):
+        cols = t["columns"]
+        brg_cols = [c for c in cols if c.startswith("调心")]
+        for raw in t["rows"]:
+            cell = dict(zip(cols, raw))
+            r = {"designation": re.sub(r"\s+", " ", cell["SN 型"]).strip()}
+            for c in cols:
+                if c == "SN 型" or c in brg_cols:
+                    continue
+                v = cell[c]
+                r[_RENAME.get(c, c)] = None if v in ("", "—") else (v if c == "S" else num(v))
+            r["bearings"] = [re.sub(r"\s+", " ", cell[c]).strip() for c in brg_cols if cell[c] not in ("", "—")]
+            problems = []
+            if not (r.get("d1") and r.get("d") and r.get("D") and r["d1"] < r["d"] < r["D"]):
+                problems.append("d1 < d < D does not hold")
+            if not (r.get("H") and r.get("J") and r.get("L_max") and r["J"] < r["L_max"] and r["H"] > r["D"] / 2):
+                problems.append("J < L and H > D/2 do not hold")
+            if not re.fullmatch(r"M\d+", r.get("S") or ""):
+                problems.append(f"bolt thread {r.get('S')}")
+            if problems:
+                r["status"] = "unverified"
+                issues.append(f"p{page} {r['designation']}: " + "; ".join(problems))
+            rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 7810", "year": 1995, "iso": None,
+     "description_zh": "带座外球面球轴承（GB/T 7810）：铸造立式座 UCP/UELP、方形座 UCFU/UELFU、菱形座 UCFLU/UELFLU 三种带座轴承，按带座轴承代号给出所配外球面球轴承（UC 顶丝型 / UEL 偏心套型）的 d、D、B、C、S、额定载荷，以及座的中心高、总长、地脚螺栓孔距 J、螺栓孔 N 等安装尺寸。用于输送、农机等轻载轴系的整体轴承座选型和建模。",
+     "description_en": "Housed insert ball bearing units (GB/T 7810): cast pillow blocks UCP/UELP, square flanges UCFU/UELFU and rhombus flanges UCFLU/UELFLU. By unit designation: the insert bearing (UC with set screws, UEL with an eccentric collar) d, D, B, C, S and load ratings, and the housing's centre height, length, bolt spacing J, bolt hole N and other mounting dimensions. Used to select and model one-piece bearing units for light shafts such as conveyors.",
+     "title": "Rolling bearings - Insert bearing units with cast housings", "title_zh": "带座外球面球轴承",
+     "family": "bearing_unit", "pages": list(range(1260, 1264)) + list(range(1266, 1270)) + list(range(1282, 1285)),
+     "table": "带立式座、方形座、菱形座外球面球轴承（表 8-2-109、8-2-111、8-2-118，摘自 GB/T 7810—1995）",
+     "columns": {"designation": "unit designation, e.g. UCP 205", "type": "UCP, UELP, UCFU, UELFU, UCFLU or UELFLU",
+                 "bearing": "insert bearing, UC (set screws) or UEL (eccentric collar)", "housing": "housing number (P, FU, FLU)",
+                 "d": "bore, mm", "D": "outside diameter, mm", "B": "inner ring width, mm", "S": "inner ring offset to the outer ring centre, mm",
+                 "C": "outer ring width, mm (the max where min / max are printed)", "C_min": "outer ring width min (216 and up), mm",
+                 "C_max": "outer ring width max (216 and up), mm", "set_screw": "set screw thread (UC)", "G": "set screw position, mm", "d1_max": "eccentric collar diameter (UEL), mm",
+                 "Cr_kN": "basic dynamic radial load rating, kN", "C0r_kN": "basic static radial load rating, kN", "eccentric_collar": "eccentric collar (UEL)",
+                 "A_max": "housing width, mm", "H": "centre height (pillow block), mm", "H1_max": "base thickness (pillow block), mm",
+                 "N_min": "bolt hole width, mm", "N_max": "bolt hole length (slot), mm", "N1_min": "slot length at the base (pillow block), mm",
+                 "J": "bolt spacing, mm", "L_max": "overall length (pillow block) or flange side (square, rhombus width), mm",
+                 "A1_max": "flange thickness (flanges), mm", "A2": "mounting face to bearing centre (flanges), mm", "H_max": "rhombus flange length, mm"},
+     "extract": housed_units},
+    {**_OCR, "id": "GB/T 7813", "year": 2008, "iso": "ISO 113",
+     "description_zh": "SN 型剖分立式轴承座（GB/T 7813，适用带紧定套的调心球/调心滚子轴承）：按座型号给出轴径 d1、轴承内径 d、外径 D、座宽 g、中心高 H、底座厚 H1、总长 L、地脚螺栓孔距 J、螺栓规格 S、孔尺寸 N/N1 和所配轴承代号。用于重载轴系（风机、输送机滚筒）的轴承座选型和建模。",
+     "description_en": "SN split plummer block housings (GB/T 7813) for self-aligning ball and spherical roller bearings on adapter sleeves: shaft d1, bearing bore d and outside diameter D, seat width g, centre height H, base thickness H1, length L, bolt spacing J, bolt thread S, bolt hole N/N1 and the bearings each housing takes, by housing designation. Used for heavy shafts such as fans and conveyor pulleys.",
+     "title": "Rolling bearings - Plummer block housings, SN series", "title_zh": "滚动轴承 SN 型剖分立式轴承座",
+     "family": "plummer_block", "pages": [1296, 1297], "table": "适用带紧定套轴承的等径孔滚动轴承座（表 8-2-126，摘自 GB/T 7813—2008）",
+     "columns": {"designation": "housing designation, e.g. SN 507", "d1": "shaft diameter (adapter sleeve), mm", "d": "bearing bore, mm",
+                 "D": "bearing outside diameter = housing seat, mm", "g": "seat width, mm", "A_max": "housing width, mm", "A1": "base width, mm",
+                 "H": "centre height, mm", "H1_max": "base thickness, mm", "L_max": "overall length, mm", "J": "bolt spacing, mm", "S": "bolt thread",
+                 "N1": "bolt hole width, mm", "N": "bolt hole length (slot), mm", "mass_kg": "mass, kg",
+                 "bearings": "bearings it takes as printed (12/13, 22/23 self-aligning ball; 222, 223 spherical roller), with adapter sleeves"},
+     "extract": plummer_blocks},
+]
