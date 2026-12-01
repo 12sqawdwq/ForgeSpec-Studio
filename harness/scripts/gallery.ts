@@ -54,11 +54,17 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
-    category: "bearings", title: "Rolling bearings",
+    category: "bearings", title: "Rolling bearings (GB/T 276, 281, 283, 288, 292, 297, 299, 300, 301)",
     items: [
       { slug: "deep-groove", label: "ISO 15 / GB/T 276 6205", spec: one(std("p", "ISO 15", "6205")) },
       { slug: "angular-contact", label: "GB/T 292 7206C", spec: one(std("p", "GB/T 292", "7206C")) },
       { slug: "thrust", label: "GB/T 301 51208", spec: one(std("p", "GB/T 301", "51208")) },
+      { slug: "self-aligning-ball", label: "GB/T 281 1204", spec: one(std("p", "GB/T 281", "1204")) },
+      { slug: "cylindrical-nu", label: "GB/T 283 NU205E", spec: one(std("p", "GB/T 283", "NU205E")) },
+      { slug: "spherical-roller", label: "GB/T 288 22208CC/W33", spec: one(std("p", "GB/T 288", "22208CC/W33")) },
+      { slug: "tapered", label: "GB/T 297 30205", spec: one(std("p", "GB/T 297", "30205")) },
+      { slug: "tapered-double", label: "GB/T 299 351305E", spec: one(std("p", "GB/T 299", "351305E")) },
+      { slug: "tapered-four-row", label: "GB/T 300 382028", spec: one(std("p", "GB/T 300", "382028")) },
     ],
   },
   {

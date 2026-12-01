@@ -31,7 +31,10 @@ def _polylines(edges) -> list[list[tuple[float, float]]]:
     out = []
     for e in edges:
         n = 2 if e.geom_type == GeomType.LINE else max(8, min(48, int(e.length / 2)))
-        pts = [e.position_at(i / (n - 1)) for i in range(n)]
+        try:
+            pts = [e.position_at(i / (n - 1)) for i in range(n)]
+        except Exception:  # noqa: BLE001 - fallback, disclosed: HLR can emit degenerate (near zero-length) edges that OCCT cannot sample; they draw nothing, so skip them
+            continue
         out.append([(p.X, p.Y) for p in pts])
     return out
 

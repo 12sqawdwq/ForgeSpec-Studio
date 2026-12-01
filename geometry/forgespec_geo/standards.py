@@ -77,7 +77,7 @@ def _library_size(entry: dict[str, Any], size: str) -> dict[str, Any] | None:
     row = L.get(link["standard"], size) if link else None
     if not row or row.get("status") == "unverified":
         return None
-    return {name: row[col] for name, col in link["fields"].items()}
+    return {name: row[col] for name, col in link["fields"].items() if row.get(col) is not None}
 
 
 def size_entry(standard: str, size: str) -> dict[str, Any] | None:

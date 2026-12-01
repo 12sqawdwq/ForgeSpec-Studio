@@ -448,3 +448,130 @@ SPECS += [
         "extract": pin_bush_couplings,
     },
 ]
+
+
+OCR_DIR = Path(__file__).resolve().parents[2] / "forgespec_geo" / "data" / "handbook" / "ocr"
+_RENAME = {"Cr": "Cr_kN", "C0r": "C0r_kN", "n_grease": "n_grease_rpm", "n_oil": "n_oil_rpm", "W": "mass_kg"}
+
+
+def _ocr_tables(captions: list[str]) -> list[tuple[int, dict]]:
+    """(page, table) for every page of the given captions, continuation pages included."""
+    import json
+
+    out, cap = [], None
+    for f in sorted(OCR_DIR.glob("v*-p*.json")):
+        page = json.loads(f.read_text(encoding="utf-8"))
+        for t in page["tables"]:
+            cap = t.get("caption") or cap
+            if cap in captions:
+                out.append((page["page"], t))
+    return out
+
+
+def _bore_codes(core: str) -> set[float]:
+    """Bores a designation's digits can stand for: '/22' -> 22; else the last two digits as a
+    GB/T 272 bore code (00..03 -> 10/12/15/17, 04.. -> x5), or a last digit for miniature sizes."""
+    if "/" in core:
+        return {float(core.split("/")[1])}
+    out = {float(core[-1])}
+    if len(core) >= 3:
+        code = int(core[-2:])
+        out.add({0: 10.0, 1: 12.0, 2: 15.0, 3: 17.0}.get(code, 5.0 * code))
+    return out
+
+
+def ocr_bearing_table(captions: list[str], width: str, bore_col: str = "d"):
+    """Extractor for bearing tables transcribed from page images (data/handbook/ocr). Each printed row
+    can name several designations (e.g. NU / NJ / NUP, cylindrical and tapered bore); each becomes
+    one row with its variant (the column it came from). Values stay as printed: a dash is null."""
+
+    def extract(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+        rows: list[dict] = []
+        issues: list[str] = []
+        seen: set[str] = set()
+        for page, t in _ocr_tables(captions):
+            cols = t["columns"]
+            codes = [c for c in cols if c.endswith("型") or c in ("圆柱孔", "圆锥孔")]
+            for raw in t["rows"]:
+                cell = dict(zip(cols, raw))
+                base = {_RENAME.get(c, c): num(cell[c]) if cell[c] not in ("", "—") else None
+                        for c in cols if c not in codes}
+                for c in codes:
+                    code = re.sub(r"\s+", "", cell[c] or "")
+                    if code in ("", "—") or code in seen:
+                        continue
+                    seen.add(code)
+                    r = {"designation": code, "variant": c.replace(" 型", "").replace("型", ""), **base}
+                    problems = []
+                    d, D, w = r.get(bore_col), r.get("D"), r.get(width)
+                    if not (d and D and w and d < D and w < D):
+                        problems.append(f"{bore_col} < D and {width} < D do not hold")
+                    core = re.search(r"\d+(?:/\d+(?:\.\d+)?)?", code)
+                    if bore_col == "d" and (not core or d not in _bore_codes(core.group())):
+                        problems.append(f"bore {d} does not match the designation")
+                    if problems:
+                        r["status"] = "unverified"
+                        issues.append(f"p{page} {code}: " + "; ".join(problems))
+                    rows.append(r)
+        return rows, issues
+
+    return extract
+
+
+_ROLLER = {**_BEARING_COLUMNS, "variant": "type column the designation came from",
+           "Cr_kN": "basic dynamic radial load rating, kN", "C0r_kN": "basic static radial load rating, kN",
+           "d2": "inner ring shoulder diameter, mm", "D2": "outer ring shoulder diameter, mm"}
+_OCR = {"from_ocr": True, "key": "designation", "vol": 2, "extract": None}
+
+SPECS += [
+    {**_OCR, "id": "GB/T 283", "year": None, "iso": "ISO 15",
+     "description_zh": "圆柱滚子轴承（NU、NJ、NUP、N、NF 型）的外形尺寸 d/D/B、滚子组内径 Fw 或外径 Ew、基本额定载荷、极限转速和安装尺寸，按轴承代号查。用于承受大径向载荷的支承（主轴、齿轮箱）选型和建模。",
+     "description_en": "Cylindrical roller bearings (types NU, NJ, NUP, N, NF): boundary dimensions d/D/B, roller set bore Fw or outside diameter Ew, load ratings, limiting speeds and mounting dimensions, keyed by bearing code. Used for heavy radial supports such as spindles and gearboxes.",
+     "title": "Rolling bearings - Cylindrical roller bearings - Boundary dimensions", "title_zh": "滚动轴承 圆柱滚子轴承 外形尺寸",
+     "family": "cylindrical_roller_bearing", "pages": list(range(1170, 1185)), "table": "圆柱滚子轴承（表 8-2-88、8-2-89，摘自 GB/T 283）",
+     "columns": {**_ROLLER, "B": "width, mm", "Fw": "roller set bore (NU, NJ, NUP), mm", "Ew": "roller set outside diameter (N, NF), mm",
+                 "r1_min": "side chamfer, mm"},
+     "extract": ocr_bearing_table(["8-2-88", "8-2-89"], "B")},
+    {**_OCR, "id": "GB/T 281", "year": None, "iso": "ISO 15",
+     "description_zh": "调心球轴承（10000 型圆柱孔、10000K 型圆锥孔）的外形尺寸 d/D/B、基本额定载荷、极限转速、计算系数 e/Y 和安装尺寸，按轴承代号查。用于轴挠曲或对中误差较大的支承。",
+     "description_en": "Self-aligning ball bearings (type 10000 cylindrical bore, 10000K tapered bore): boundary dimensions d/D/B, load ratings, limiting speeds, load factors e/Y and mounting dimensions, keyed by bearing code. Used where the shaft deflects or is misaligned.",
+     "title": "Rolling bearings - Self-aligning ball bearings - Boundary dimensions", "title_zh": "滚动轴承 调心球轴承 外形尺寸",
+     "family": "self_aligning_ball_bearing", "pages": list(range(1138, 1146)), "table": "调心球轴承（表 8-2-78，摘自 GB/T 281）",
+     "columns": {**_ROLLER, "B": "width, mm", "e": "load factor e", "Y1": "Y for Fa/Fr <= e", "Y2": "Y for Fa/Fr > e", "Y0": "static Y0"},
+     "extract": ocr_bearing_table(["8-2-78"], "B")},
+    {**_OCR, "id": "GB/T 288", "year": None, "iso": "ISO 15",
+     "description_zh": "调心滚子轴承（20000 型圆柱孔、20000K 型圆锥孔）的外形尺寸 d/D/B、基本额定载荷、极限转速、计算系数 e/Y 和安装尺寸，按轴承代号查。用于重载且有对中误差的支承（输送机滚筒、破碎机）。",
+     "description_en": "Spherical roller bearings (type 20000 cylindrical bore, 20000K tapered bore): boundary dimensions d/D/B, load ratings, limiting speeds, load factors e/Y and mounting dimensions, keyed by bearing code. Used for heavy, misaligned supports such as conveyor pulleys and crushers.",
+     "title": "Rolling bearings - Spherical roller bearings - Boundary dimensions", "title_zh": "滚动轴承 调心滚子轴承 外形尺寸",
+     "family": "spherical_roller_bearing", "pages": list(range(1211, 1219)), "table": "调心滚子轴承（表 8-2-97，摘自 GB/T 288）",
+     "columns": {**_ROLLER, "B": "width, mm", "B0": "lubrication groove width, mm", "e": "load factor e", "Y1": "Y for Fa/Fr <= e",
+                 "Y2": "Y for Fa/Fr > e", "Y0": "static Y0"},
+     "extract": ocr_bearing_table(["8-2-97"], "B")},
+    {**_OCR, "id": "GB/T 297", "year": 1994, "iso": "ISO 355",
+     "description_zh": "单列圆锥滚子轴承（30000 型）的外形尺寸 d/D/T、内圈宽 B、外圈宽 C、基本额定载荷、极限转速、计算系数 e/Y、载荷中心距 a 和安装尺寸，按轴承代号查。用于同时承受径向和单向轴向载荷、通常成对安装的支承（轮毂、减速器）。",
+     "description_en": "Single-row tapered roller bearings (type 30000): boundary dimensions d/D/T, cone width B, cup width C, load ratings, limiting speeds, load factors e/Y, load centre a and mounting dimensions, keyed by bearing code. Used in pairs for combined radial and axial loads (wheel hubs, gearboxes).",
+     "title": "Rolling bearings - Tapered roller bearings - Boundary dimensions", "title_zh": "滚动轴承 圆锥滚子轴承 外形尺寸",
+     "family": "tapered_roller_bearing", "pages": list(range(1225, 1237)), "table": "单列圆锥滚子轴承（表 8-2-99，摘自 GB/T 297—1994）",
+     "columns": {**_ROLLER, "T": "overall width, mm", "B": "cone (inner ring) width, mm", "C": "cup (outer ring) width, mm",
+                 "e": "load factor e", "Y": "dynamic Y", "Y0": "static Y0", "a": "load centre distance from the back face, mm",
+                 "r1_min": "cup chamfer, mm", "db_max": "shaft abutment max, mm", "Da_min": "housing abutment min, mm",
+                 "Db_min": "cup back abutment min, mm", "a1_min": "cup back clearance min, mm", "a2_min": "cone front clearance min, mm",
+                 "rb_max": "housing fillet max, mm"},
+     "extract": ocr_bearing_table(["8-2-99"], "T")},
+    {**_OCR, "id": "GB/T 299", "year": None, "iso": None,
+     "description_zh": "双列圆锥滚子轴承（350000 型）的外形尺寸 d/D/B1、外圈宽 C1、基本额定载荷、极限转速和计算系数，按轴承代号查。用于轧机、起重设备等重载双向轴向支承。",
+     "description_en": "Double-row tapered roller bearings (type 350000): boundary dimensions d/D/B1, cup width C1, load ratings, limiting speeds and load factors, keyed by bearing code. Used for heavy two-way axial supports in mills and cranes.",
+     "title": "Rolling bearings - Double row tapered roller bearings - Boundary dimensions", "title_zh": "滚动轴承 双列圆锥滚子轴承 外形尺寸",
+     "family": "tapered_roller_bearing", "pages": list(range(1237, 1244)), "table": "双列圆锥滚子轴承（表 8-2-100，摘自 GB/T 299）",
+     "columns": {**_ROLLER, "B1": "overall width, mm", "C1": "cup width, mm", "b1": "lubrication groove width, mm",
+                 "e": "load factor e", "Y1": "Y for Fa/Fr <= e", "Y2": "Y for Fa/Fr > e", "Y0": "static Y0"},
+     "extract": ocr_bearing_table(["8-2-100"], "B1")},
+    {**_OCR, "id": "GB/T 300", "year": None, "iso": None,
+     "description_zh": "四列圆锥滚子轴承（380000 型）的外形尺寸 d/D/T、基本额定载荷、极限转速和计算系数，按轴承代号查。用于轧机辊颈等极重载支承。",
+     "description_en": "Four-row tapered roller bearings (type 380000): boundary dimensions d/D/T, load ratings, limiting speeds and load factors, keyed by bearing code. Used for very heavy supports such as rolling mill roll necks.",
+     "title": "Rolling bearings - Four row tapered roller bearings - Boundary dimensions", "title_zh": "滚动轴承 四列圆锥滚子轴承 外形尺寸",
+     "family": "tapered_roller_bearing", "pages": [1244, 1245, 1246], "table": "四列圆锥滚子轴承（表 8-2-101，摘自 GB/T 300）",
+     "columns": {**_ROLLER, "T": "overall width, mm", "b1": "groove width, mm", "b2": "groove width, mm", "a1": "clearance, mm",
+                 "e": "load factor e", "Y1": "Y for Fa/Fr <= e", "Y2": "Y for Fa/Fr > e", "Y0": "static Y0"},
+     "extract": ocr_bearing_table(["8-2-101"], "T")},
+]

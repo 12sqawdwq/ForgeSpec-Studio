@@ -834,6 +834,159 @@
     }
    },
    "sizes": {}
+  },
+  "GB/T 283": {
+   "title": "Cylindrical roller bearing",
+   "family": "cylindrical_roller_bearing",
+   "kind": "bearing",
+   "aliases": [
+    "ISO 15 cylindrical roller"
+   ],
+   "keywords": [
+    "bearing",
+    "轴承",
+    "圆柱滚子轴承",
+    "NU",
+    "NJ",
+    "NUP",
+    "N",
+    "NF"
+   ],
+   "default_attributes": {},
+   "library": {
+    "standard": "GB/T 283",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "B",
+     "roller_set_bore": "Fw",
+     "roller_set_outer": "Ew"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 281": {
+   "title": "Self-aligning ball bearing",
+   "family": "self_aligning_ball_bearing",
+   "kind": "bearing",
+   "aliases": [
+    "ISO 15 self-aligning"
+   ],
+   "keywords": [
+    "bearing",
+    "轴承",
+    "调心球轴承",
+    "1200",
+    "2200"
+   ],
+   "default_attributes": {},
+   "library": {
+    "standard": "GB/T 281",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "B"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 288": {
+   "title": "Spherical roller bearing",
+   "family": "spherical_roller_bearing",
+   "kind": "bearing",
+   "aliases": [
+    "ISO 15 spherical roller"
+   ],
+   "keywords": [
+    "bearing",
+    "轴承",
+    "调心滚子轴承",
+    "22200",
+    "21300"
+   ],
+   "default_attributes": {},
+   "library": {
+    "standard": "GB/T 288",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "B"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 297": {
+   "title": "Single-row tapered roller bearing",
+   "family": "tapered_roller_bearing",
+   "kind": "bearing",
+   "aliases": [
+    "ISO 355"
+   ],
+   "keywords": [
+    "bearing",
+    "轴承",
+    "圆锥滚子轴承",
+    "30000",
+    "30205"
+   ],
+   "default_attributes": {},
+   "library": {
+    "standard": "GB/T 297",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "T",
+     "cone_width": "B",
+     "cup_width": "C",
+     "load_centre": "a"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 299": {
+   "title": "Double-row tapered roller bearing",
+   "family": "tapered_roller_bearing",
+   "kind": "bearing",
+   "aliases": [],
+   "keywords": [
+    "bearing",
+    "轴承",
+    "双列圆锥滚子轴承",
+    "350000"
+   ],
+   "default_attributes": {},
+   "library": {
+    "standard": "GB/T 299",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "B1",
+     "cup_width": "C1"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 300": {
+   "title": "Four-row tapered roller bearing",
+   "family": "tapered_roller_bearing",
+   "kind": "bearing",
+   "aliases": [],
+   "keywords": [
+    "bearing",
+    "轴承",
+    "四列圆锥滚子轴承",
+    "380000"
+   ],
+   "default_attributes": {},
+   "library": {
+    "standard": "GB/T 300",
+    "fields": {
+     "inner_diameter": "d",
+     "outer_diameter": "D",
+     "width": "T"
+    }
+   },
+   "sizes": {}
   }
  }
 }
