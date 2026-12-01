@@ -114,6 +114,18 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "arrangements", title: "Bearing arrangements (GB/T 297, GB/T 292, GB/T 812, GB/T 858)",
+    items: [
+      { slug: "tapered-x", label: "30208 X pair, span 5.7", spec: one(custom("p", "bearing_pair", { bearing: "30208", arrangement: "face_to_face" })) },
+      { slug: "tapered-o", label: "30208 O pair, span 33.8", spec: one(custom("p", "bearing_pair", { bearing: "30208", arrangement: "back_to_back" })) },
+      { slug: "spindle", label: "7008C O pair, spacers, M40x1.5 nut",
+        spec: spec("spindle bearings", [custom("p", "bearing_pair", { bearing: "7008C", arrangement: "back_to_back", spacer_mm: 10, lock_nut: "yes" }),
+          custom("s", "shaft", { diameter_mm: 40, length_mm: 120, chamfer_mm: 1 })],
+          [["s", "s"], ["p", "p"]],
+          [["p", "s", "coaxial", { a: { instanceId: "p", interface: "axis" }, b: { instanceId: "s", interface: "axis" }, offset: 20 }]]) },
+    ],
+  },
+  {
     category: "gears", title: "Involute gears (GB/T 1356 rack, GB/T 1357 modules)",
     items: [
       { slug: "spur-pair", label: "Spur pair m2 z20/z50",

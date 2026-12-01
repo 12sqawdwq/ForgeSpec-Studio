@@ -42,6 +42,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Bearing units and housings: UCP 205, UCFU 206, UELFLU 208, SN 507 with 1207K](docs/images/gallery/housings.png)
 
+**Bearing arrangements**: a bearing_pair is two GB/T 297 tapered roller or GB/T 292 angular contact bearings back-to-back (O), face-to-face (X) or in tandem, with optional spacer rings and a GB/T 812 slotted round nut locked by a GB/T 858 tab washer (48 sizes each). The load centre span follows from the table's load centre distance a (O: s + 2a, X: 2W + s - 2a), and the shaft and housing shoulder diameters da/Da, the nut, washer, shaft thread and slot come from the tables. A shaft that is not the bearing bore fails the arrangement check and an unknown bearing is a conflict with standard options. Spacers run from d to da and from Da to D, and the tab washer is a plain ring (tabs not modelled).
+
+![Bearing arrangements: 30208 pair X and O, 7008C O pair with spacers, M40x1.5 round nut and tab washer](docs/images/gallery/arrangements.png)
+
 **Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
 
 ![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)

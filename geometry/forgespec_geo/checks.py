@@ -109,6 +109,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += seal_checks
     out += _belt_checks(design, parts, inst)
     out += _housing_checks(design, parts, inst)
+    out += _arrangement_checks(design, parts, inst)
     out += _chain_checks(design, parts, inst)
     mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
@@ -245,6 +246,29 @@ def _housing_checks(design, parts, inst) -> list[dict[str, Any]]:
         problems = housings.seat_check(row, _values(brg), brg["standard"]["designation"])
         msg = f"{brg['standard']['designation']} in {row['designation']}: D {S.fmt(row['D'])}, width {S.fmt(_values(brg).get('width_mm') or 0)} <= g {S.fmt(row['g'])}"
         out.append(_check(f"{m['id']}:seat", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg))
+    return out
+
+
+def _arrangement_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """One check per bearing_pair mated coaxial to a shaft: the shaft takes the bearing bore, plus the
+    arrangement's own table checks (shoulders, nut thread and face, load centre spans)."""
+    from . import arrangements
+    from .families import resolve_family
+
+    out = []
+    for m in design["assembly"]["mates"]:
+        ends = [parts[inst[m[e]["instanceId"]]["partId"]] for e in ("a", "b") if m[e]["instanceId"] in inst]
+        pair = next((p for p in ends if p["kind"] == "custom" and resolve_family(p.get("family") or "") == "bearing_pair"), None)
+        shaft = next((p for p in ends if p is not pair and p["kind"] == "custom" and resolve_family(p.get("family") or "") == "shaft"), None)
+        if pair is None or shaft is None or arrangements.bearing_row(_values(pair)) is None:
+            continue
+        v = _values(pair)
+        problems = arrangements.problems(v, shaft_diameter=float(_values(shaft).get("diameter_mm") or 0))
+        lay = arrangements.layout(v)
+        r = lay["row"]
+        msg = (f"{r['designation']} pair {lay['arrangement']} on Ø{S.fmt(r['d'])}: load centre span {S.fmt(round(lay['span'], 2))}, "
+               f"shaft shoulder >= da {S.fmt(r['da_min'])}, housing shoulder <= Da {S.fmt(r['Da_max'])}")
+        out.append(_check(f"{m['id']}:arrangement", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else msg))
     return out
 
 

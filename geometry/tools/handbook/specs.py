@@ -1364,3 +1364,89 @@ SPECS += [
                  "bearings": "bearings it takes as printed (12/13, 22/23 self-aligning ball; 222, 223 spherical roller), with adapter sleeves"},
      "extract": plummer_blocks},
 ]
+
+
+def _merged(rows: list[list[str]]) -> list[list[str]]:
+    """Fill the cells of vertically merged bands: the ruled grid prints a band's value in its first row."""
+    out, last = [], None
+    for r in rows:
+        r = [c if c else (last[i] if last and i < len(last) else "") for i, c in enumerate(r)]
+        out.append(r)
+        last = r
+    return out
+
+
+_BEARING_ONLY_NUTS = {"M25x1.5", "M35x1.5", "M40x1.5", "M50x1.5", "M55x2", "M65x2", "M75x2"}
+
+
+def round_nuts(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 812 slotted round nuts (table 6-1-154): dk, d1, m, slot h and t, chamfers C and C1 by thread.
+    The sizes footnoted (1) mainly serve rolling bearing locking (the ruled grid drops the marks; the
+    page image lists M25, M35, M40, M50, M55, M65 and M75)."""
+    rows_t = [[_cell(r, i) for i in range(9)] for r in _inventory_rows("6-1-154")[1:]]
+    rows_t = _merged([r for r in rows_t if r[0].startswith("M")])
+    rows, issues = [], []
+    for r in rows_t:
+        m = re.fullmatch(r"M(\d+)×(\d+(?:\.\d+)?)", r[0])
+        size = f"M{m.group(1)}x{m.group(2)}"
+        d, pitch = float(m.group(1)), float(m.group(2))
+        dk, d1, mm, h, t, c, c1, mass = (num(x) for x in r[1:])
+        row = {"designation": size, "d": d, "pitch": pitch, "dk": dk, "d1": d1, "m": mm, "h_min": h, "t_min": t, "C": c, "C1": c1,
+               "mass_kg_per_1000": mass, "slots": 4 if d <= 100 else 6, "bearing_locking": size in _BEARING_ONLY_NUTS}
+        if not (d < d1 < dk and h < dk - d1 and t < (dk - d) / 2 and mm and mass):
+            row["status"] = "unverified"
+            issues.append(f"{size}: d < d1 < dk and slot within the wall do not hold")
+        rows.append(row)
+    if len(rows) != 48:
+        issues.append(f"expected 48 sizes, got {len(rows)}")
+    return rows, issues
+
+
+def tab_washers(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 858 tab washers for round nuts (table 6-1-172, printed in two halves): d, D, D1, S, b, a, h
+    and the shaft end slot b1 x t; '—' in t marks the bearing-locking-only sizes."""
+    raw = [[_cell(r, i) for i in range(22)] for r in _inventory_rows("6-1-172")[2:]]
+    halves = [_merged([r[:11] for r in raw]), _merged([r[11:] for r in raw])]
+    rows, issues = [], []
+    for half in halves:
+        for r in half:
+            size = num(r[0])
+            d, D, D1, s, b, a, h, mass, b1 = (num(x) for x in r[1:10])
+            t = None if r[10] in ("—", "-") else num(r[10])
+            row = {"designation": f"{size:g}", "thread_d": size, "d": d, "D": D, "D1": D1, "S": s, "b": b, "a": a, "h": h,
+                   "mass_kg_per_1000": mass, "b1": b1, "t": t, "bearing_locking_only": t is None}
+            if not (size < d < D1 < D and a < d and b1 > b and (t is None or t < size)):
+                row["status"] = "unverified"
+                issues.append(f"{size:g}: thread < d < D1 < D, a < d, b1 > b, t < thread do not hold")
+            rows.append(row)
+    if len(rows) != 48:
+        issues.append(f"expected 48 sizes, got {len(rows)}")
+    return rows, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 812", "year": 1988, "iso": None,
+        "description_zh": "圆螺母（GB/T 812，细牙，4 槽或 6 槽）：按螺纹规格给出外径 dk、端面凸台径 d1、厚度 m、槽宽 h、槽深 t 和倒角 C/C1。注①的规格（M25、M35、M40 等）多用于滚动轴承锁紧。用于轴端锁紧滚动轴承内圈，与 GB/T 858 止动垫圈配用。",
+        "description_en": "Slotted round nuts (GB/T 812, fine thread, 4 or 6 slots): outside diameter dk, face diameter d1, thickness m, slot width h, slot depth t and chamfers C/C1 by thread. The footnoted sizes (M25, M35, M40 ...) mainly serve rolling bearing locking. Used to lock a bearing inner ring on a shaft end, with a GB/T 858 tab washer.",
+        "title": "Slotted round nuts", "title_zh": "圆螺母",
+        "family": "round_nut", "key": "designation", "vol": 2, "pages": [172], "table": "圆螺母（表 6-1-154，摘自 GB/T 812—1988）",
+        "columns": {"designation": "thread, e.g. M40x1.5", "d": "thread diameter, mm", "pitch": "fine pitch, mm", "dk": "outside diameter, mm",
+                    "d1": "face (boss) diameter, mm", "m": "thickness, mm", "h_min": "slot width min, mm", "t_min": "slot depth min, mm",
+                    "C": "outer chamfer, mm", "C1": "bore chamfer, mm", "mass_kg_per_1000": "mass per 1000, kg", "slots": "4 up to M100x2, 6 from M105x2",
+                    "bearing_locking": "footnoted size, mainly for rolling bearing locking"},
+        "extract": round_nuts,
+    },
+    {
+        "id": "GB/T 858", "year": 1988, "iso": None,
+        "description_zh": "圆螺母用止动垫圈（GB/T 858）：按规格（螺纹大径）给出内径 d、外径 D（参考）、齿外径 D1、厚度 S、外齿宽 b、内舌至外侧距离 a、内舌高 h，以及轴端槽宽 b1 和槽深定位 t。t 为“—”的规格仅用于滚动轴承锁紧。用于与 GB/T 812 圆螺母配合防松。",
+        "description_en": "Tab washers for slotted round nuts (GB/T 858): bore d, outside diameter D (reference), tab circle D1, thickness S, outer tab width b, inner tab position a and height h, and the shaft end slot width b1 and depth t, by size (thread diameter). Sizes with t printed as a dash serve rolling bearing locking only. Locks a GB/T 812 round nut.",
+        "title": "Tab washers for slotted round nuts", "title_zh": "圆螺母用止动垫圈",
+        "family": "tab_washer", "key": "designation", "vol": 2, "pages": [186], "table": "圆螺母用止动垫圈（表 6-1-172，摘自 GB/T 858—1988）",
+        "columns": {"designation": "size (thread diameter), e.g. 40", "thread_d": "thread diameter, mm", "d": "bore, mm", "D": "outside diameter (reference), mm",
+                    "D1": "tab circle diameter, mm", "S": "thickness, mm", "b": "outer tab width, mm", "a": "inner tab: bore side to tab tip, mm",
+                    "h": "inner tab height, mm", "mass_kg_per_1000": "mass per 1000, kg", "b1": "shaft end slot width, mm",
+                    "t": "shaft end slot: thread side to slot bottom, mm (none for bearing-locking-only sizes)", "bearing_locking_only": "t printed as a dash"},
+        "extract": tab_washers,
+    },
+]
