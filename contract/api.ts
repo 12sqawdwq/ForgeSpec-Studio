@@ -43,9 +43,9 @@ export interface Mate {
   id: string;
   a: { instanceId: string; interface: string };
   b: { instanceId: string; interface: string };
-  type: "coaxial" | "coincident" | "fastened" | "revolute" | "prismatic" | "mesh";
-  offset?: number; // mm along the shared axis (coaxial, revolute, prismatic, fastened) or along a's face normal (coincident); default 0
-  angle?: number; // deg, rotation of b about the shared axis / face normal; for revolute it is the joint's current position; for mesh, the direction of b around a's axis; default 0
+  type: "coaxial" | "coincident" | "fastened" | "revolute" | "prismatic" | "mesh" | "belt";
+  offset?: number; // mm along the shared axis (coaxial, revolute, prismatic, fastened) or along a's face normal (coincident); for belt, the centre distance between the two pulleys; default 0
+  angle?: number; // deg, rotation of b about the shared axis / face normal; for revolute it is the joint's current position; for mesh and belt, the direction of b around a's axis; default 0
   limits?: [number, number]; // joint range: deg for revolute, mm for prismatic
 }
 

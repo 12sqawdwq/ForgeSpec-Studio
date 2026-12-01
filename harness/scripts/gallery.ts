@@ -38,6 +38,17 @@ const one = (p: Part) => spec(p.name, [p]);
 // Two shafts seated in a coupling: each shaft end sits on the coupling's shaft_a / shaft_b seat.
 const seat = (iface: string, shaft: string, end: string) =>
   ({ a: { instanceId: "c", interface: iface }, b: { instanceId: shaft, interface: end } });
+// Two pulleys joined by a belt mate (offset = centre distance) and the belts on them, one per groove.
+function beltDrive(t: string, d1: number, d2: number, a: number, z: number): DesignSpec {
+  const belts = Array.from({ length: z }, (_, k) => `belt${k}`);
+  const parts = [custom("p1", "v_belt_pulley", { groove_type: t, datum_diameter_mm: d1, grooves: z, bore_diameter_mm: 24 }),
+    custom("p2", "v_belt_pulley", { groove_type: t, datum_diameter_mm: d2, grooves: z, bore_diameter_mm: 38 }),
+    custom("belt", "v_belt", { belt_type: t, drive_datum_diameter_mm: d1, driven_datum_diameter_mm: d2, centre_distance_mm: a })];
+  const pitch = z > 1 ? ({ SPZ: 12, SPA: 15, SPB: 19, SPC: 25.5, Z: 12, A: 15, B: 19, C: 25.5 } as Record<string, number>)[t] : 0;
+  const mates: Mate[] = [["p1", "p2", "belt", { a: { instanceId: "p1", interface: "axis" }, b: { instanceId: "p2", interface: "axis" }, offset: a, angle: 20 }],
+    ...belts.map((b, k): Mate => ["p1", b, "coaxial", { a: { instanceId: "p1", interface: "axis" }, b: { instanceId: b, interface: "axis" }, angle: 20, offset: (k - (z - 1) / 2) * pitch }])];
+  return spec(`${t} belt drive`, parts, [["p1", "p1"], ["p2", "p2"], ...belts.map((b): [string, string] => [b, "belt"])], mates);
+}
 const groove = { a: { instanceId: "g", interface: "groove" }, b: { instanceId: "o", interface: "axis" } };
 const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")], ["c", "s2", "coincident", seat("shaft_b", "s2", "bottom")]];
 
@@ -122,6 +133,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "pneumatic-piston", label: "Pneumatic piston Ø80, 5.3 section",
         spec: spec("pneumatic piston", [custom("g", "o_ring_piston", { bore_diameter_mm: 80, o_ring_section_mm: "5.3", service: "pneumatic", length_mm: 40 }), std("o", "GB/T 3452.1", "69x5.3")],
           [["g", "g"], ["o", "o"]], [["g", "o", "coaxial", groove]]) },
+    ],
+  },
+  {
+    category: "belt-drives", title: "V-belt pulleys and belt drives (GB/T 10412, GB/T 11544)",
+    items: [
+      { slug: "pulley-a", label: "A pulley dd 100, 2 grooves", spec: one(custom("p", "v_belt_pulley", { groove_type: "A", datum_diameter_mm: 100, grooves: 2, bore_diameter_mm: 24 })) },
+      { slug: "pulley-spb", label: "SPB pulley dd 400, 4 grooves, web", spec: one(custom("p", "v_belt_pulley", { groove_type: "SPB", datum_diameter_mm: 400, grooves: 4, bore_diameter_mm: 55 })) },
+      { slug: "drive-a", label: "A drive 100 / 250, a = 400", spec: beltDrive("A", 100, 250, 400, 1) },
+      { slug: "drive-spz", label: "SPZ 3-belt drive 112 / 315, a = 500", spec: beltDrive("SPZ", 112, 315, 500, 3) },
     ],
   },
   {

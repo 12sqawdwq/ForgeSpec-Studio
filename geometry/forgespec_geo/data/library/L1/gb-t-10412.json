@@ -1,0 +1,243 @@
+{
+ "description": {
+  "zh": "普通和窄 V 带轮（基准宽度制）轮槽截面尺寸：按槽型（Y、Z、A、B、C、D、E 和 SPZ、SPA、SPB、SPC）给出基准宽度 bd、基准线上槽深 ha、下槽深 hf、槽间距 e 及偏差、槽边距 f、最小轮缘厚 δ、圆角 r2、最小基准直径，以及轮槽角 φ（32°/34°/36°/38°）对应的基准直径范围。用于 V 带轮建模和校核。",
+  "en": "Groove sections of classical and narrow V-belt pulleys (datum width system) by groove type (Y, Z, A, B, C, D, E; SPZ, SPA, SPB, SPC): datum width bd, depths above and below the datum line, groove pitch e with tolerance, edge distance f, minimum rim thickness, fillet r2, minimum datum diameter and the datum diameter ranges for groove angles 32/34/36/38 deg. Used to model and check V-belt pulleys."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 808 页「轮槽截面尺寸（表 14-1-9，摘自 GB/T 10412—2002）」，手册注明摘自 GB/T 10412—2002，对应 ISO 4183。该页 PDF 文字层为乱码，先按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 808, table \"轮槽截面尺寸（表 14-1-9，摘自 GB/T 10412—2002）\", which the handbook cites as GB/T 10412—2002 (ISO counterpart: ISO 4183). The page's PDF text layer is garbled, so the table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 10412",
+ "layer": "L1",
+ "title": "Belt drives - Pulleys and V-ribbed pulleys - Groove sections (datum system)",
+ "title_zh": "带传动 普通和窄 V 带轮 轮槽截面尺寸（基准宽度制）",
+ "year": 2002,
+ "iso": "ISO 4183",
+ "family": "v_belt_pulley",
+ "key": "designation",
+ "columns": {
+  "designation": "groove type",
+  "narrow": "narrow (SP) section",
+  "bd": "datum width, mm",
+  "ha_min": "groove depth above datum, min, mm",
+  "hf_min": "groove depth below datum, min, mm",
+  "e": "groove pitch, mm",
+  "e_tol": "pitch tolerance ±, mm",
+  "f_min": "edge distance, min, mm",
+  "delta_min": "rim thickness, min, mm",
+  "r2_min": "fillet, min, mm",
+  "r2_max": "fillet, max, mm",
+  "dd_min": "minimum datum diameter, mm",
+  "phi_limits": "groove angle (deg) -> datum diameter range as printed"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   808
+  ],
+  "table": "轮槽截面尺寸（表 14-1-9，摘自 GB/T 10412—2002）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "Y",
+   "narrow": false,
+   "bd": 5.3,
+   "ha_min": 1.6,
+   "hf_min": 4.7,
+   "e": 8.0,
+   "e_tol": 0.3,
+   "f_min": 6.0,
+   "delta_min": 5.0,
+   "r2_min": 0.5,
+   "r2_max": 1.0,
+   "dd_min": 20.0,
+   "phi_limits": {
+    "32": "≤60",
+    "36": ">60"
+   }
+  },
+  {
+   "designation": "Z",
+   "narrow": false,
+   "bd": 8.5,
+   "ha_min": 2.0,
+   "hf_min": 7.0,
+   "e": 12.0,
+   "e_tol": 0.3,
+   "f_min": 7.0,
+   "delta_min": 5.5,
+   "r2_min": 0.5,
+   "r2_max": 1.0,
+   "dd_min": 50.0,
+   "phi_limits": {
+    "34": "≤80",
+    "38": ">80"
+   }
+  },
+  {
+   "designation": "SPZ",
+   "narrow": true,
+   "bd": 8.5,
+   "ha_min": 2.0,
+   "hf_min": 9.0,
+   "e": 12.0,
+   "e_tol": 0.3,
+   "f_min": 7.0,
+   "delta_min": 5.5,
+   "r2_min": 0.5,
+   "r2_max": 1.0,
+   "dd_min": 63.0,
+   "phi_limits": {
+    "34": "≤80",
+    "38": ">80"
+   }
+  },
+  {
+   "designation": "A",
+   "narrow": false,
+   "bd": 11.0,
+   "ha_min": 2.75,
+   "hf_min": 8.7,
+   "e": 15.0,
+   "e_tol": 0.3,
+   "f_min": 9.0,
+   "delta_min": 6.0,
+   "r2_min": 0.5,
+   "r2_max": 1.0,
+   "dd_min": 75.0,
+   "phi_limits": {
+    "34": "≤118",
+    "38": ">118"
+   }
+  },
+  {
+   "designation": "SPA",
+   "narrow": true,
+   "bd": 11.0,
+   "ha_min": 2.75,
+   "hf_min": 11.0,
+   "e": 15.0,
+   "e_tol": 0.3,
+   "f_min": 9.0,
+   "delta_min": 6.0,
+   "r2_min": 0.5,
+   "r2_max": 1.0,
+   "dd_min": 90.0,
+   "phi_limits": {
+    "34": "≤118",
+    "38": ">118"
+   }
+  },
+  {
+   "designation": "B",
+   "narrow": false,
+   "bd": 14.0,
+   "ha_min": 3.5,
+   "hf_min": 10.8,
+   "e": 19.0,
+   "e_tol": 0.4,
+   "f_min": 11.5,
+   "delta_min": 7.5,
+   "r2_min": 0.5,
+   "r2_max": 1.0,
+   "dd_min": 125.0,
+   "phi_limits": {
+    "34": "≤190",
+    "38": ">190"
+   }
+  },
+  {
+   "designation": "SPB",
+   "narrow": true,
+   "bd": 14.0,
+   "ha_min": 3.5,
+   "hf_min": 14.0,
+   "e": 19.0,
+   "e_tol": 0.4,
+   "f_min": 11.5,
+   "delta_min": 7.5,
+   "r2_min": 0.5,
+   "r2_max": 1.0,
+   "dd_min": 140.0,
+   "phi_limits": {
+    "34": "≤190",
+    "38": ">190"
+   }
+  },
+  {
+   "designation": "C",
+   "narrow": false,
+   "bd": 19.0,
+   "ha_min": 4.8,
+   "hf_min": 14.3,
+   "e": 25.5,
+   "e_tol": 0.5,
+   "f_min": 16.0,
+   "delta_min": 10.0,
+   "r2_min": 1.0,
+   "r2_max": 1.6,
+   "dd_min": 200.0,
+   "phi_limits": {
+    "34": "≤315",
+    "38": ">315"
+   }
+  },
+  {
+   "designation": "SPC",
+   "narrow": true,
+   "bd": 19.0,
+   "ha_min": 4.8,
+   "hf_min": 19.0,
+   "e": 25.5,
+   "e_tol": 0.5,
+   "f_min": 16.0,
+   "delta_min": 10.0,
+   "r2_min": 1.0,
+   "r2_max": 1.6,
+   "dd_min": 224.0,
+   "phi_limits": {
+    "34": "≤315",
+    "38": ">315"
+   }
+  },
+  {
+   "designation": "D",
+   "narrow": false,
+   "bd": 27.0,
+   "ha_min": 8.1,
+   "hf_min": 19.9,
+   "e": 37.0,
+   "e_tol": 0.6,
+   "f_min": 23.0,
+   "delta_min": 12.0,
+   "r2_min": 1.6,
+   "r2_max": 2.0,
+   "dd_min": 355.0,
+   "phi_limits": {
+    "36": "≤475",
+    "38": ">475"
+   }
+  },
+  {
+   "designation": "E",
+   "narrow": false,
+   "bd": 32.0,
+   "ha_min": 9.6,
+   "hf_min": 23.4,
+   "e": 44.5,
+   "e_tol": 0.7,
+   "f_min": 28.0,
+   "delta_min": 15.0,
+   "r2_min": 1.6,
+   "r2_max": 2.0,
+   "dd_min": 500.0,
+   "phi_limits": {
+    "36": "≤600",
+    "38": ">600"
+   }
+  }
+ ]
+}

@@ -8,7 +8,7 @@
 
 ## What it does
 
-- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
+- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, V-belt pulleys and belts, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
 - **Asks before it guesses.** When a required dimension is missing or two dimensions conflict, it asks up to 3 questions with a recommended answer each. It does not build until every required parameter is known.
 - **Checks its own work.** Valid solids, size against parameters, interference between parts, screw against hole and counterbore, screw length against clamp thickness, fastener counts, BOM.
 - **Exports** STEP, GLB, STL, a 2D drawing sheet (SVG: three views, isometric view, overall dimensions, parts list, title block) and a JSON report with the source of every value: user, standard, derived, default or missing.
@@ -49,6 +49,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 **O-rings and glands**: O-rings (GB/T 3452.1, 483 sizes) are standard parts; piston and rod glands take groove width and depth from GB/T 3452.3 by section and service (hydraulic, pneumatic, static) and report the matching O-ring. A seated O-ring is judged by a seal check (section, squeeze, stretch) instead of the interference check, because it is squeezed by design.
 
 ![O-rings and glands: O-ring, piston, rod gland, pneumatic piston](docs/images/gallery/seals.png)
+
+**V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°, datum length Ld0), and the belt is swept along the pitch line inside the grooves.
+
+![V-belt pulleys and drives: A and SPB pulleys, A drive, SPZ three-belt drive](docs/images/gallery/belt-drives.png)
 
 **Custom structural parts**: parametric families with hole patterns that follow the screws mated to them.
 

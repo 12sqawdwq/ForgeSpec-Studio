@@ -82,6 +82,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += mesh_checks
     seated, seal_checks = _seal_checks(design, parts, inst)
     out += seal_checks
+    out += _belt_checks(design, parts, inst)
     mesh_notes: list[str] = []
     for p, q in combinations(job.placed, 2):
         if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated:
@@ -232,6 +233,51 @@ def _seal_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, An
         msg = f"{name}: d1 {S.fmt(d1)} x d2 {S.fmt(d2)}, groove depth {S.fmt(t)} mm, squeeze {squeeze:.0%}, {fit}"
         out.append(_check(cid, "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else "")))
     return seated, out
+
+
+def _belt_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """One check per belt mate (handbook table 14-1-15): same groove type, standard datum diameters,
+    0.7 (dd1 + dd2) <= a < 2 (dd1 + dd2), wrap angle of the small pulley >= 120 deg (a warning down
+    to 90), and a belt part on the pulleys that matches them."""
+    from . import belts as Bt
+    from .families import resolve_family
+
+    out = []
+    for m in design["assembly"]["mates"]:
+        if m["type"] != "belt" or m["a"]["instanceId"] not in inst or m["b"]["instanceId"] not in inst:
+            continue
+        pa, pb = (parts[inst[m[e]["instanceId"]]["partId"]] for e in ("a", "b"))
+        cid = f"{m['id']}:belt"
+        if not all(resolve_family(p.get("family") or "") == "v_belt_pulley" for p in (pa, pb)):
+            out.append(_check(cid, "assembly", "fail", "a belt mate joins two v_belt_pulley parts"))
+            continue
+        va, vb = _values(pa), _values(pb)
+        d1, d2, a = float(va["datum_diameter_mm"]), float(vb["datum_diameter_mm"]), float(m.get("offset") or 0)
+        problems, warns = [], []
+        if str(va["groove_type"]).upper() != str(vb["groove_type"]).upper():
+            problems.append(f"groove types differ: {va['groove_type']} and {vb['groove_type']}")
+        if a <= 0:
+            out.append(_check(cid, "assembly", "fail", f"{pa['name']} ↔ {pb['name']}: belt mate needs the centre distance as offset"))
+            continue
+        x = Bt.belt_layout(d1, d2, a)
+        lo, hi = x["a_range"]
+        if not lo <= a < hi:
+            problems.append(f"centre distance {S.fmt(a)} mm outside 0.7(dd1+dd2) .. 2(dd1+dd2) = {S.fmt(round(lo, 1))} .. {S.fmt(round(hi, 1))} mm")
+        if x["alpha1"] < 90:
+            problems.append(f"wrap angle {x['alpha1']:.0f}° under 90°")
+        elif x["alpha1"] < 120:
+            warns.append(f"wrap angle {x['alpha1']:.0f}° under 120°: increase the centre distance or add an idler")
+        belt = next((p for p in parts.values() if resolve_family(p.get("family") or "") == "v_belt"), None)
+        if belt:
+            bv = _values(belt)
+            fit = {float(bv.get("drive_datum_diameter_mm") or 0), float(bv.get("driven_datum_diameter_mm") or 0)} == {d1, d2}
+            if not fit or abs(float(bv.get("centre_distance_mm") or 0) - a) > 1e-6 or str(bv.get("belt_type")).upper() != str(va["groove_type"]).upper():
+                problems.append(f"belt {belt['name']} does not match the pulleys (type, diameters or centre distance)")
+        msg = (f"{pa['name']} ↔ {pb['name']}: {va['groove_type']} dd {S.fmt(d1)}/{S.fmt(d2)}, a {S.fmt(a)} mm, "
+               f"wrap {x['alpha1']:.0f}°, datum length Ld0 {x['Ld']:.0f} mm (pick the nearest standard length)")
+        status = "fail" if problems else "warn" if warns else "pass"
+        out.append(_check(cid, "assembly", status, msg + ("; " + "; ".join(problems + warns) if problems or warns else "")))
+    return out
 
 
 def _mesh_checks(design, parts, inst) -> tuple[dict[frozenset, bool], list[dict[str, Any]]]:

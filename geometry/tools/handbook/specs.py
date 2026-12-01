@@ -673,3 +673,89 @@ SPECS += [
         "extract": o_ring_grooves,
     },
 ]
+
+
+V_GROOVES = ("Y", "Z", "SPZ", "A", "SPA", "B", "SPB", "C", "SPC", "D", "E")
+
+
+def v_pulley_grooves(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 10412 groove sections (datum width system) from the transcribed page: a printed line
+    names a classical (普通) or a narrow (窄) groove type; the groove angle phi is 32/34/36/38 deg by
+    datum diameter, kept as the printed limits."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["14-1-9"]):
+        if "GB/T 10412" not in (t.get("standard") or ""):
+            continue
+        cols = t["columns"]
+        for raw in t["rows"]:
+            c = dict(zip(cols, raw))
+            g = c["普通V带轮槽型"] if c["普通V带轮槽型"] not in ("", "—") else c["窄V带轮槽型"]
+            lim = {a: c[f"φ{a}"] for a in (32, 34, 36, 38) if c[f"φ{a}"] not in ("", "—")}
+            r1, r2 = (num(x) for x in c["r2"].split("～"))
+            r = {"designation": g, "narrow": g.startswith("SP"), "bd": num(c["bd"]), "ha_min": num(c["ha_min"]), "hf_min": num(c["hf_min"]),
+                 "e": num(c["e"]), "e_tol": num(c["e_tol"].lstrip("±")), "f_min": num(c["f_min"]), "delta_min": num(c["δ_min"]),
+                 "r2_min": r1, "r2_max": r2, "dd_min": num(c["dd_min"]),
+                 "phi_limits": {str(a): v for a, v in lim.items()}}
+            if not (r["ha_min"] < r["hf_min"] and r["bd"] < r["e"] and r["f_min"] < r["e"] and r["dd_min"]):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {g}: ha < hf, bd < e, f < e do not hold")
+            rows.append(r)
+    widths = [r["bd"] for r in rows]
+    if widths != sorted(widths):
+        issues.append("datum widths do not grow from Y to E")
+    return rows, issues
+
+
+def v_pulley_diameters(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Table 14-1-10 datum diameter series: the grid stacks the marks without their rows, so read
+    word positions instead. Each half of the page has a dd column and one column per groove pair
+    (Y, Z/SPZ, A/SPA, B/SPB, C/SPC, D, E); "+" means classical belts only, "·" classical and narrow,
+    no mark not recommended."""
+    import unicodedata
+
+    from extract import doc
+
+    words = [(w[0], w[1], unicodedata.normalize("NFKC", w[4]).strip()) for w in doc(pdf_dir, spec["vol"])[spec["pages"][0] - 1].get_text("words")]
+    heads = [(x, y, t) for x, y, t in words if t in ("Y", "Z", "A", "B", "C", "D", "E") and 90 < y < 105]
+    groups = {"Y": ("Y",), "Z": ("Z", "SPZ"), "A": ("A", "SPA"), "B": ("B", "SPB"), "C": ("C", "SPC"), "D": ("D",), "E": ("E",)}
+    rows, issues = [], []
+    for half in (0, 1):
+        cols = sorted((x, t) for x, _, t in heads if (x > 280) == bool(half))
+        dd_x = 55 + 223 * half
+        dds = [(y, num(t)) for x, y, t in words if abs(x - dd_x) < 8 and y > 115 and num(t) is not None]
+        for y, dd in dds:
+            r = {"designation": f"{dd:g}", "dd": dd}
+            for cx, head in cols:
+                mark = next((t for x, my, t in words if t in ("+", "·") and abs(my - y) < 2.5 and abs(x - cx) < 6), None)
+                for g in groups[head]:
+                    narrow = g.startswith("SP")
+                    r[g] = mark == "·" if narrow else mark in ("+", "·")
+            rows.append(r)
+    rows.sort(key=lambda r: r["dd"])
+    if len({r["dd"] for r in rows}) != len(rows):
+        issues.append("duplicate diameters")
+    for g in V_GROOVES:
+        if not any(r[g] for r in rows):
+            issues.append(f"no diameter marked for {g}")
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 10412", "year": 2002, "iso": "ISO 4183",
+     "description_zh": "普通和窄 V 带轮（基准宽度制）轮槽截面尺寸：按槽型（Y、Z、A、B、C、D、E 和 SPZ、SPA、SPB、SPC）给出基准宽度 bd、基准线上槽深 ha、下槽深 hf、槽间距 e 及偏差、槽边距 f、最小轮缘厚 δ、圆角 r2、最小基准直径，以及轮槽角 φ（32°/34°/36°/38°）对应的基准直径范围。用于 V 带轮建模和校核。",
+     "description_en": "Groove sections of classical and narrow V-belt pulleys (datum width system) by groove type (Y, Z, A, B, C, D, E; SPZ, SPA, SPB, SPC): datum width bd, depths above and below the datum line, groove pitch e with tolerance, edge distance f, minimum rim thickness, fillet r2, minimum datum diameter and the datum diameter ranges for groove angles 32/34/36/38 deg. Used to model and check V-belt pulleys.",
+     "title": "Belt drives - Pulleys and V-ribbed pulleys - Groove sections (datum system)", "title_zh": "带传动 普通和窄 V 带轮 轮槽截面尺寸（基准宽度制）",
+     "family": "v_belt_pulley", "pages": [808], "table": "轮槽截面尺寸（表 14-1-9，摘自 GB/T 10412—2002）", "vol": 3,
+     "columns": {"designation": "groove type", "narrow": "narrow (SP) section", "bd": "datum width, mm", "ha_min": "groove depth above datum, min, mm",
+                 "hf_min": "groove depth below datum, min, mm", "e": "groove pitch, mm", "e_tol": "pitch tolerance ±, mm", "f_min": "edge distance, min, mm",
+                 "delta_min": "rim thickness, min, mm", "r2_min": "fillet, min, mm", "r2_max": "fillet, max, mm", "dd_min": "minimum datum diameter, mm",
+                 "phi_limits": "groove angle (deg) -> datum diameter range as printed"},
+     "extract": v_pulley_grooves},
+    {"id": "GB/T 10412 diameters", "year": 2002, "iso": None, "key": "designation", "vol": 3,
+     "description_zh": "普通和窄 V 带轮（基准宽度制）基准直径系列（表 14-1-10）：每个基准直径 dd 标出可用的槽型。带“+”的只适用于普通 V 带，带“·”的普通 V 带和窄 V 带都适用，未标的不推荐。用于把带轮直径取到标准值。",
+     "description_en": "Datum diameter series of classical and narrow V-belt pulleys (table 14-1-10): for each datum diameter dd, the groove types it is used with (true when marked; narrow SP grooves only where marked for both). Used to round a pulley diameter to a standard value.",
+     "title": "V-belt pulleys - Datum diameter series", "title_zh": "普通和窄 V 带轮 基准直径系列",
+     "family": "v_belt_pulley", "pages": [809], "table": "普通和窄 V 带轮（基准宽度制）直径系列（表 14-1-10）",
+     "columns": {"designation": "datum diameter dd", "dd": "datum diameter, mm", **{g: f"recommended for {g} grooves" for g in V_GROOVES}},
+     "extract": v_pulley_diameters},
+]

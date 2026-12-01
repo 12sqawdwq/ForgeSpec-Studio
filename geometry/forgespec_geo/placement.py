@@ -9,6 +9,7 @@ two face normals oppose. Nuts and washers are placed on the axis of the screw th
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any
 
@@ -203,7 +204,12 @@ def place(design: dict[str, Any], shapes: dict[str, Any]) -> tuple[list[Placed],
             targets = [locs[(p_iid, pc)] * frame_loc(f) for pc in range(inst[p_iid]["qty"]) if (p_iid, pc) in locs for f in targets_local]
             if not targets:
                 continue
-            if mate["type"] == "mesh":
+            if mate["type"] == "belt":
+                # b sits at the centre distance (offset) from a, in a's groove plane, towards angle
+                ang, s = math.radians(float(mate.get("angle") or 0)), 1 if placed_end is a else -1
+                c = float(mate.get("offset") or 0)
+                j = Location((s * c * math.cos(ang), s * c * math.sin(ang), 0))
+            elif mate["type"] == "mesh":
                 j = gears.mesh_joint(resolve_family(p_part.get("family") or ""), values(p_part), resolve_family(u_part.get("family") or ""), values(u_part), float(mate.get("angle") or 0))
             else:
                 j = joint_loc(mate, placed_end is a, src_type)
