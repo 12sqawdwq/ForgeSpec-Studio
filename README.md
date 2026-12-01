@@ -8,7 +8,7 @@
 
 ## What it does
 
-- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, V-belt pulleys and belts, chain sprockets and roller chains, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
+- **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, V-belt pulleys and belts, chain sprockets and roller chains, synchronous belt pulleys and belts, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
 - **Asks before it guesses.** When a required dimension is missing or two dimensions conflict, it asks up to 3 questions with a recommended answer each. It does not build until every required parameter is known.
 - **Checks its own work.** Valid solids, size against parameters, interference between parts, screw against hole and counterbore, screw length against clamp thickness, fastener counts, BOM.
 - **Exports** STEP, GLB, STL, a 2D drawing sheet (SVG: three views, isometric view, overall dimensions, parts list, title block) and a JSON report with the source of every value: user, standard, derived, default or missing.
@@ -53,6 +53,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 **V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°, datum length Ld0), and the belt is swept along the pitch line inside the grooves.
 
 ![V-belt pulleys and drives: A and SPB pulleys, A drive, SPZ three-belt drive](docs/images/gallery/belt-drives.png)
+
+**Synchronous belt pulleys and drives** (transmission): trapezoidal MXL to XXH (GB/T 11616/11361) and arc-tooth 3M to 20M (JB/T 7512). Pitch diameter z·pb/π and outside diameter d − 2δ match the handbook's printed pulley tables; pulley widths come from table 14-1-61 by belt width. A `belt` mate between two timing pulleys is checked against table 14-1-65 (centre distance range, whole number of belt teeth, at least 6 teeth in mesh), and the toothed belt sits in the grooves. Groove and tooth forms are simplified (no fillets); flanges are not modelled.
+
+![Synchronous belt pulleys and drives: L and 8M pulleys, 5M and XL drives](docs/images/gallery/timing-drives.png)
 
 **Roller chain sprockets and drives** (transmission): chains from GB/T 1243 (30 chain numbers, simplex to triplex); sprocket pitch, tip and root diameters and tooth width from table 14-2-11. Two sprockets joined by a `chain` mate sit at the given centre distance; the chain check applies table 14-2-2 (teeth 17 to 114, centre distance range, even link count, wrap angle). The chain is rollers and plates with the rollers in the tooth spaces; the tooth space is a seating arc with straight flanks, a simplification of the standard's arc profile.
 

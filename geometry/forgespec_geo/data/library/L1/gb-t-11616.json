@@ -1,0 +1,509 @@
+{
+ "description": {
+  "zh": "同步带与同步带轮（周节制梯形齿 MXL–XXH，GB/T 11616/11361；圆弧齿 3M–20M，JB/T 7512）：按型号给出节距、带齿形（齿形角、齿根厚、齿高、圆角）、带高、标准带宽，带轮齿槽（槽底宽、槽深、槽半角或槽圆弧半径、圆角）、两倍节顶距 2δ 和各带宽对应的带轮宽度。带轮节径 d = z·pb/π，外径 d0 = d − 2δ。",
+  "en": "Synchronous belts and pulleys (trapezoidal MXL to XXH, GB/T 11616/11361; arc tooth 3M to 20M, JB/T 7512) by type: pitch, belt tooth (angle, root thickness, height, radii), belt height, standard widths; pulley groove (bottom width, depth, half angle or arc radius, radii), twice the pitch line differential 2delta and pulley width per belt width. Pitch diameter d = z pb / pi, outside diameter d0 = d - 2 delta."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 844–857 页「同步带齿形与齿宽（表 14-1-51）、带轮齿廓（表 14-1-57、14-1-58）、带轮宽度（表 14-1-61）」，手册注明摘自 GB/T 11616—2013，对应 ISO 5296。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 844–857, table \"同步带齿形与齿宽（表 14-1-51）、带轮齿廓（表 14-1-57、14-1-58）、带轮宽度（表 14-1-61）\", which the handbook cites as GB/T 11616—2013 (ISO counterpart: ISO 5296). Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 11616",
+ "layer": "L1",
+ "title": "Synchronous belt drives - Belts and pulleys",
+ "title_zh": "同步带传动 带和带轮",
+ "year": 2013,
+ "iso": "ISO 5296",
+ "family": "timing_pulley",
+ "key": "designation",
+ "columns": {
+  "designation": "belt type",
+  "system": "trapezoidal or arc",
+  "pb": "pitch, mm",
+  "two_beta": "belt tooth angle, deg",
+  "s": "belt tooth root thickness, mm",
+  "ht": "belt tooth height, mm",
+  "rr": "root radius, mm",
+  "ra": "tip radius, mm",
+  "hs": "belt height, mm",
+  "widths": "standard belt widths, mm",
+  "width_codes": "width codes",
+  "pulley_bw": "groove bottom width (trapezoidal), mm",
+  "pulley_hg": "groove depth, mm",
+  "pulley_phi": "groove half angle (trapezoidal), deg",
+  "pulley_rb": "groove bottom radius, mm",
+  "pulley_rt": "groove tip radius, mm",
+  "pulley_R": "groove arc radius (arc tooth), mm",
+  "pulley_sg": "groove width (arc tooth), mm",
+  "two_delta": "twice the pitch line differential, mm",
+  "pulley_width": "belt width -> pulley width without flanges b''f, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   844,
+   845,
+   849,
+   850,
+   851,
+   857
+  ],
+  "table": "同步带齿形与齿宽（表 14-1-51）、带轮齿廓（表 14-1-57、14-1-58）、带轮宽度（表 14-1-61）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "MXL",
+   "system": "trapezoidal",
+   "pb": 2.032,
+   "two_beta": 40.0,
+   "s": 1.14,
+   "ht": 0.51,
+   "rr": 0.13,
+   "ra": 0.13,
+   "hs": 1.14,
+   "widths": [
+    3.2,
+    4.8,
+    6.4
+   ],
+   "width_codes": [
+    "012",
+    "019",
+    "025"
+   ],
+   "pulley_bw": 0.84,
+   "pulley_hg": 0.69,
+   "pulley_phi": 20.0,
+   "pulley_rb": 0.25,
+   "pulley_rt": 0.13,
+   "two_delta": 0.508,
+   "pulley_width": {
+    "3.2": 5.6,
+    "4.8": 7.1,
+    "6.4": 8.9
+   }
+  },
+  {
+   "designation": "XXL",
+   "system": "trapezoidal",
+   "pb": 3.175,
+   "two_beta": 50.0,
+   "s": 1.73,
+   "ht": 0.76,
+   "rr": 0.2,
+   "ra": 0.3,
+   "hs": 1.52,
+   "widths": [
+    3.2,
+    4.8,
+    6.4
+   ],
+   "width_codes": [
+    "012",
+    "019",
+    "025"
+   ],
+   "pulley_bw": 0.96,
+   "pulley_hg": 0.84,
+   "pulley_phi": 25.0,
+   "pulley_rb": 0.35,
+   "pulley_rt": 0.3,
+   "two_delta": 0.508,
+   "pulley_width": {
+    "3.2": 5.6,
+    "4.8": 7.1,
+    "6.4": 8.9
+   }
+  },
+  {
+   "designation": "XL",
+   "system": "trapezoidal",
+   "pb": 5.08,
+   "two_beta": 50.0,
+   "s": 2.57,
+   "ht": 1.27,
+   "rr": 0.38,
+   "ra": 0.38,
+   "hs": 2.3,
+   "widths": [
+    6.4,
+    7.9,
+    9.5
+   ],
+   "width_codes": [
+    "025",
+    "031",
+    "037"
+   ],
+   "pulley_bw": 1.32,
+   "pulley_hg": 1.65,
+   "pulley_phi": 25.0,
+   "pulley_rb": 0.41,
+   "pulley_rt": 0.64,
+   "two_delta": 0.508,
+   "pulley_width": {
+    "6.4": 8.9,
+    "7.9": 10.4,
+    "9.5": 12.2
+   }
+  },
+  {
+   "designation": "L",
+   "system": "trapezoidal",
+   "pb": 9.525,
+   "two_beta": 40.0,
+   "s": 4.65,
+   "ht": 1.91,
+   "rr": 0.51,
+   "ra": 0.51,
+   "hs": 3.6,
+   "widths": [
+    12.7,
+    19.1,
+    25.4
+   ],
+   "width_codes": [
+    "050",
+    "075",
+    "100"
+   ],
+   "pulley_bw": 3.05,
+   "pulley_hg": 2.67,
+   "pulley_phi": 20.0,
+   "pulley_rb": 1.19,
+   "pulley_rt": 1.17,
+   "two_delta": 0.762,
+   "pulley_width": {
+    "12.7": 17.0,
+    "19.1": 23.3,
+    "25.4": 29.7
+   }
+  },
+  {
+   "designation": "H",
+   "system": "trapezoidal",
+   "pb": 12.7,
+   "two_beta": 40.0,
+   "s": 6.12,
+   "ht": 2.29,
+   "rr": 1.02,
+   "ra": 1.02,
+   "hs": 4.3,
+   "widths": [
+    19.1,
+    25.4,
+    38.1,
+    50.8,
+    76.2
+   ],
+   "width_codes": [
+    "075",
+    "100",
+    "150",
+    "200",
+    "300"
+   ],
+   "pulley_bw": 4.19,
+   "pulley_hg": 3.05,
+   "pulley_phi": 20.0,
+   "pulley_rb": 1.6,
+   "pulley_rt": 1.6,
+   "two_delta": 1.372,
+   "pulley_width": {
+    "19.1": 24.8,
+    "25.4": 31.2,
+    "38.1": 43.9,
+    "50.8": 57.3,
+    "76.2": 83.5
+   }
+  },
+  {
+   "designation": "XH",
+   "system": "trapezoidal",
+   "pb": 22.225,
+   "two_beta": 40.0,
+   "s": 12.57,
+   "ht": 6.35,
+   "rr": 1.57,
+   "ra": 1.19,
+   "hs": 11.2,
+   "widths": [
+    50.8,
+    76.2,
+    101.6
+   ],
+   "width_codes": [
+    "200",
+    "300",
+    "400"
+   ],
+   "pulley_bw": 7.9,
+   "pulley_hg": 7.14,
+   "pulley_phi": 20.0,
+   "pulley_rb": 1.98,
+   "pulley_rt": 2.39,
+   "two_delta": 2.794,
+   "pulley_width": {
+    "50.8": 62.6,
+    "76.2": 89.8,
+    "101.6": 116.7
+   }
+  },
+  {
+   "designation": "XXH",
+   "system": "trapezoidal",
+   "pb": 31.75,
+   "two_beta": 40.0,
+   "s": 19.05,
+   "ht": 9.53,
+   "rr": 2.29,
+   "ra": 1.52,
+   "hs": 15.7,
+   "widths": [
+    50.8,
+    76.2,
+    101.6,
+    127.0
+   ],
+   "width_codes": [
+    "200",
+    "300",
+    "400",
+    "500"
+   ],
+   "pulley_bw": 12.17,
+   "pulley_hg": 10.31,
+   "pulley_phi": 20.0,
+   "pulley_rb": 3.96,
+   "pulley_rt": 3.18,
+   "two_delta": 3.048,
+   "pulley_width": {
+    "50.8": 64.1,
+    "76.2": 91.3,
+    "101.6": 118.2,
+    "127": 145.2
+   }
+  },
+  {
+   "designation": "3M",
+   "system": "arc",
+   "pb": 3.0,
+   "two_beta": 14.0,
+   "s": 1.78,
+   "ht": 1.22,
+   "rr": 0.27,
+   "ra": 0.87,
+   "hs": 2.4,
+   "widths": [
+    6.0,
+    9.0,
+    15.0
+   ],
+   "width_codes": [
+    "6",
+    "9",
+    "15"
+   ],
+   "pulley_hg": 1.28,
+   "pulley_R": 0.91,
+   "pulley_rt": 0.305,
+   "pulley_sg": 1.9,
+   "two_delta": 0.762,
+   "pulley_width": {
+    "6": 11.0,
+    "9": 14.0,
+    "15": 20.0
+   }
+  },
+  {
+   "designation": "5M",
+   "system": "arc",
+   "pb": 5.0,
+   "two_beta": 14.0,
+   "s": 3.05,
+   "ht": 2.06,
+   "rr": 0.42000000000000004,
+   "ra": 1.49,
+   "hs": 3.8,
+   "widths": [
+    9.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    40.0
+   ],
+   "width_codes": [
+    "9",
+    "15",
+    "20",
+    "25",
+    "30",
+    "40"
+   ],
+   "pulley_hg": 2.16,
+   "pulley_R": 1.56,
+   "pulley_rt": 0.5,
+   "pulley_sg": 3.25,
+   "two_delta": 1.144,
+   "pulley_width": {
+    "9": 14.0,
+    "15": 20.0,
+    "20": 25.0,
+    "25": 30.0,
+    "30": 35.0,
+    "40": 45.0
+   }
+  },
+  {
+   "designation": "8M",
+   "system": "arc",
+   "pb": 8.0,
+   "two_beta": 14.0,
+   "s": 5.15,
+   "ht": 3.38,
+   "rr": 0.7,
+   "ra": 2.46,
+   "hs": 6.0,
+   "widths": [
+    20.0,
+    25.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    70.0,
+    85.0
+   ],
+   "width_codes": [
+    "20",
+    "25",
+    "30",
+    "40",
+    "50",
+    "60",
+    "70",
+    "85"
+   ],
+   "pulley_hg": 3.54,
+   "pulley_R": 2.57,
+   "pulley_rt": 0.81,
+   "pulley_sg": 5.35,
+   "two_delta": 1.372,
+   "pulley_width": {
+    "20": 28.0,
+    "25": 33.0,
+    "30": 38.0,
+    "40": 48.0,
+    "50": 59.0,
+    "60": 69.0,
+    "70": 79.0,
+    "85": 95.0
+   }
+  },
+  {
+   "designation": "14M",
+   "system": "arc",
+   "pb": 14.0,
+   "two_beta": 14.0,
+   "s": 9.4,
+   "ht": 6.02,
+   "rr": 1.275,
+   "ra": 4.5,
+   "hs": 10.0,
+   "widths": [
+    30.0,
+    40.0,
+    55.0,
+    85.0,
+    100.0,
+    115.0,
+    130.0,
+    150.0,
+    170.0
+   ],
+   "width_codes": [
+    "30",
+    "40",
+    "55",
+    "85",
+    "100",
+    "115",
+    "130",
+    "150",
+    "170"
+   ],
+   "pulley_hg": 6.2,
+   "pulley_R": 4.65,
+   "pulley_rt": 1.4300000000000002,
+   "pulley_sg": 9.8,
+   "two_delta": 2.794,
+   "pulley_width": {
+    "30": 40.0,
+    "40": 50.0,
+    "55": 66.0,
+    "70": 81.0,
+    "85": 97.0,
+    "100": 112.0,
+    "115": 128.0,
+    "130": 143.0,
+    "150": 163.0,
+    "170": 183.0
+   }
+  },
+  {
+   "designation": "20M",
+   "system": "arc",
+   "pb": 20.0,
+   "two_beta": 14.0,
+   "s": 14.0,
+   "ht": 8.4,
+   "rr": 1.89,
+   "ra": 6.5,
+   "hs": 13.2,
+   "widths": [
+    70.0,
+    85.0,
+    100.0,
+    115.0,
+    130.0,
+    150.0,
+    170.0,
+    230.0,
+    290.0,
+    340.0
+   ],
+   "width_codes": [
+    "70",
+    "85",
+    "100",
+    "115",
+    "130",
+    "150",
+    "170",
+    "230",
+    "290",
+    "340"
+   ],
+   "pulley_hg": 8.6,
+   "pulley_R": 6.84,
+   "pulley_rt": 2.1,
+   "pulley_sg": 14.8,
+   "two_delta": 4.32,
+   "pulley_width": {
+    "70": 85.0,
+    "85": 102.0,
+    "100": 117.0,
+    "115": 134.0,
+    "130": 150.0,
+    "150": 172.0,
+    "170": 192.0,
+    "230": 254.0,
+    "290": 314.0,
+    "340": 364.0
+   }
+  }
+ ]
+}

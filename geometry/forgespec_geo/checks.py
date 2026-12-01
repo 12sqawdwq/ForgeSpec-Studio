@@ -268,8 +268,12 @@ def _belt_checks(design, parts, inst) -> list[dict[str, Any]]:
             continue
         pa, pb = (parts[inst[m[e]["instanceId"]]["partId"]] for e in ("a", "b"))
         cid = f"{m['id']}:belt"
-        if not all(resolve_family(p.get("family") or "") == "v_belt_pulley" for p in (pa, pb)):
-            out.append(_check(cid, "assembly", "fail", "a belt mate joins two v_belt_pulley parts"))
+        fams = {resolve_family(p.get("family") or "") for p in (pa, pb)}
+        if fams == {"timing_pulley"}:
+            out.append(_timing_check(cid, m, pa, pb, parts))
+            continue
+        if fams != {"v_belt_pulley"}:
+            out.append(_check(cid, "assembly", "fail", "a belt mate joins two v_belt_pulley or two timing_pulley parts"))
             continue
         va, vb = _values(pa), _values(pb)
         d1, d2, a = float(va["datum_diameter_mm"]), float(vb["datum_diameter_mm"]), float(m.get("offset") or 0)
@@ -298,6 +302,40 @@ def _belt_checks(design, parts, inst) -> list[dict[str, Any]]:
         status = "fail" if problems else "warn" if warns else "pass"
         out.append(_check(cid, "assembly", status, msg + ("; " + "; ".join(problems + warns) if problems or warns else "")))
     return out
+
+
+def _timing_check(cid, m, pa, pb, parts) -> dict[str, Any]:
+    """Synchronous belt drive (table 14-1-65): same belt type and width, 0.7 (d1 + d2) <= a <= 2 (d1 + d2),
+    a whole number of belt teeth, at least 6 teeth in mesh on the small pulley, a matching belt part."""
+    from . import timing as Tm
+    from .families import resolve_family
+
+    va, vb = _values(pa), _values(pb)
+    b = Tm.belt(va)
+    a = float(m.get("offset") or 0)
+    if b is None or a <= 0:
+        return _check(cid, "assembly", "fail", f"{pa['name']} ↔ {pb['name']}: belt mate needs the centre distance as offset and a standard belt type")
+    z1, z2 = int(va["teeth"]), int(vb["teeth"])
+    problems, warns = [], []
+    if str(va["belt_type"]).upper() != str(vb["belt_type"]).upper() or Tm._width(va, b) != Tm._width(vb, Tm.belt(vb) or b):
+        problems.append(f"belt types or widths differ: {va['belt_type']} and {vb['belt_type']}")
+    x = Tm.layout(b, z1, z2, a)
+    lo, hi = x["a_range"]
+    if not lo <= a <= hi:
+        problems.append(f"centre distance {S.fmt(a)} mm outside 0.7(d1+d2) .. 2(d1+d2) = {S.fmt(round(lo, 1))} .. {S.fmt(round(hi, 1))} mm")
+    if abs(x["teeth"] - round(x["teeth"])) > 0.02:
+        warns.append(f"belt would have {x['teeth']:.2f} teeth: pick a standard belt with a whole number and adjust the centre distance")
+    if x["in_mesh"] < 6:
+        problems.append(f"only {x['in_mesh']:.1f} teeth in mesh on the small pulley (at least 6)")
+    belt = next((q for q in parts.values() if resolve_family(q.get("family") or "") == "timing_belt"), None)
+    if belt:
+        bv = _values(belt)
+        if (str(bv.get("belt_type")).upper() != str(va["belt_type"]).upper() or {int(bv.get("drive_teeth") or 0), int(bv.get("driven_teeth") or 0)} != {z1, z2}
+                or abs(float(bv.get("centre_distance_mm") or 0) - a) > 1e-6 or abs(float(bv.get("direction_deg") or 0) - float(m.get("angle") or 0)) > 1e-6):
+            problems.append(f"belt {belt['name']} does not match the pulleys (type, teeth, centre distance or direction)")
+    msg = (f"{pa['name']} ↔ {pb['name']}: {b['designation']} z {z1}/{z2}, a {S.fmt(a)} mm, pitch length {x['Lp']:.1f} mm = {x['teeth']:.2f} teeth, "
+           f"{x['in_mesh']:.1f} teeth in mesh")
+    return _check(cid, "assembly", "fail" if problems else "warn" if warns else "pass", msg + ("; " + "; ".join(problems + warns) if problems or warns else ""))
 
 
 def _chain_checks(design, parts, inst) -> list[dict[str, Any]]:

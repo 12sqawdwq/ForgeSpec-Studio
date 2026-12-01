@@ -49,6 +49,15 @@ function beltDrive(t: string, d1: number, d2: number, a: number, z: number): Des
     ...belts.map((b, k): Mate => ["p1", b, "coaxial", { a: { instanceId: "p1", interface: "axis" }, b: { instanceId: b, interface: "axis" }, angle: 20, offset: (k - (z - 1) / 2) * pitch }])];
   return spec(`${t} belt drive`, parts, [["p1", "p1"], ["p2", "p2"], ...belts.map((b): [string, string] => [b, "belt"])], mates);
 }
+// Two timing pulleys joined by a belt mate and the toothed belt on them.
+function timingDrive(t: string, z1: number, z2: number, a: number, w: number): DesignSpec {
+  const parts = [custom("p1", "timing_pulley", { belt_type: t, teeth: z1, belt_width_mm: w, bore_diameter_mm: 8 }),
+    custom("p2", "timing_pulley", { belt_type: t, teeth: z2, belt_width_mm: w, bore_diameter_mm: 14 }),
+    custom("b", "timing_belt", { belt_type: t, drive_teeth: z1, driven_teeth: z2, centre_distance_mm: a, direction_deg: 20, belt_width_mm: w })];
+  const mates: Mate[] = [["p1", "p2", "belt", { a: { instanceId: "p1", interface: "axis" }, b: { instanceId: "p2", interface: "axis" }, offset: a, angle: 20 }],
+    ["p1", "b", "coaxial", { a: { instanceId: "p1", interface: "axis" }, b: { instanceId: "b", interface: "axis" } }]];
+  return spec(`${t} timing belt drive`, parts, undefined, mates);
+}
 // Two sprockets joined by a chain mate (offset = centre distance) and the chain on them.
 function chainDrive(cn: string, z1: number, z2: number, a: number, n: number): DesignSpec {
   const parts = [custom("s1", "sprocket", { chain_number: cn, teeth: z1, strands: n, bore_diameter_mm: 20 }),
@@ -151,6 +160,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "pulley-spb", label: "SPB pulley dd 400, 4 grooves, web", spec: one(custom("p", "v_belt_pulley", { groove_type: "SPB", datum_diameter_mm: 400, grooves: 4, bore_diameter_mm: 55 })) },
       { slug: "drive-a", label: "A drive 100 / 250, a = 400", spec: beltDrive("A", 100, 250, 400, 1) },
       { slug: "drive-spz", label: "SPZ 3-belt drive 112 / 315, a = 500", spec: beltDrive("SPZ", 112, 315, 500, 3) },
+    ],
+  },
+  {
+    category: "timing-drives", title: "Synchronous belt pulleys and drives (GB/T 11361, JB/T 7512)",
+    items: [
+      { slug: "pulley-l", label: "L pulley z 30, width 25.4", spec: one(custom("p", "timing_pulley", { belt_type: "L", teeth: 30, belt_width_mm: 25.4, bore_diameter_mm: 20 })) },
+      { slug: "pulley-8m", label: "8M pulley z 36, width 30", spec: one(custom("p", "timing_pulley", { belt_type: "8M", teeth: 36, belt_width_mm: 30, bore_diameter_mm: 30 })) },
+      { slug: "drive-5m", label: "5M drive 20 / 40, a = 150", spec: timingDrive("5M", 20, 40, 150, 15) },
+      { slug: "drive-xl", label: "XL drive 15 / 45, a = 160", spec: timingDrive("XL", 15, 45, 160, 9.5) },
     ],
   },
   {

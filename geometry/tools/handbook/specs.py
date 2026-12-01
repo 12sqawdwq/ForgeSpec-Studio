@@ -815,3 +815,124 @@ SPECS += [
         "extract": roller_chains,
     },
 ]
+
+
+INVENTORY = Path(__file__).resolve().parents[2] / "forgespec_geo" / "data" / "handbook"
+
+
+def _inventory_rows(table: str) -> list[list[list[str]]]:
+    """Printed rows of a handbook table from the inventory (first tier, cells as printed)."""
+    import json
+
+    f = next(INVENTORY.glob(f"*/{table}.json"))
+    b = json.loads(f.read_text(encoding="utf-8"))
+    return [r for s in b["segments"] for t in s.get("tables", []) for r in t["rows"]]
+
+
+def _cell(r, i) -> str:
+    return " ".join(r[i]).strip() if i < len(r) else ""
+
+
+def _nums(text: str) -> list[float]:
+    return [float(x) for x in re.findall(r"\d+(?:\.\d+)?", text)]
+
+
+TRAPEZOID = ("MXL", "XXL", "XL", "L", "H", "XH", "XXH")
+ARC = ("3M", "5M", "8M", "14M", "20M")
+
+
+def timing_belts(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Synchronous belts and pulleys, one row per belt type: belt tooth and widths (table 14-1-51),
+    pulley groove (14-1-57 straight-sided for the trapezoidal types, 14-1-58 for the arc-tooth
+    types), pulley widths (14-1-61). Merged cells print once: a blank 2beta takes the type above, a
+    blank tip radius equals the root radius."""
+    rows: dict[str, dict] = {}
+    issues: list[str] = []
+    belt = _inventory_rows("14-1-51")
+    beta = None
+    for i, r in enumerate(belt):
+        t = _cell(r, 1)
+        if t in TRAPEZOID:
+            beta = num(_cell(r, 3)) or beta
+            rr = num(_cell(r, 6))
+            widths = [num(_cell(r, j)) for j in range(13, len(r)) if num(_cell(r, j))]
+            codes = [_cell(belt[i + 1], j) for j in range(13, len(r)) if num(_cell(r, j))]
+            rows[t] = {"designation": t, "system": "trapezoidal", "pb": num(_cell(r, 2)), "two_beta": beta, "s": num(_cell(r, 4)),
+                       "ht": num(_cell(r, 5)), "rr": rr, "ra": num(_cell(r, 7)) or rr, "hs": num(_cell(r, 9)), "widths": widths, "width_codes": codes}
+        elif t in ARC:
+            beta = num(_cell(r, 4)) or beta
+            rr = _nums(_cell(r, 8))
+            widths = [num(_cell(r, j)) for j in range(13, len(r)) if num(_cell(r, j))]
+            rows[t] = {"designation": t, "system": "arc", "pb": num(_cell(r, 2)), "two_beta": beta, "s": num(_cell(r, 5)), "ht": num(_cell(r, 6)),
+                       "rr": sum(rr) / len(rr), "ra": num(_cell(r, 9)), "hs": num(_cell(r, 10)), "widths": widths, "width_codes": [f"{w:g}" for w in widths]}
+    # pulley grooves, straight-sided (14-1-57): columns follow the type header row of that block
+    cut = _inventory_rows("14-1-57")
+    head = next(k for k, r in enumerate(cut) if _cell(r, 0).startswith("直") or (_cell(r, 1) == "型号" and k > 0))
+    types = {_cell(cut[head], j): j for j in range(2, len(cut[head])) if _cell(cut[head], j) in TRAPEZOID}
+    phi = None
+    for j_t, j in sorted(types.items(), key=lambda x: x[1]):
+        get = lambda name: next(_cell(r, j) for r in cut[head:] if _cell(r, 1).startswith(name))  # noqa: E731
+        phi = (_nums(get("齿槽半角")) or [phi])[0]
+        g = rows[j_t]
+        g.update({"pulley_bw": _nums(get("齿槽底宽"))[0], "pulley_hg": _nums(get("齿槽深"))[0], "pulley_phi": phi,
+                  "pulley_rb": _nums(get("齿根圆角"))[0], "pulley_rt": _nums(get("齿顶圆角"))[0]})
+    two_delta = [_nums(_cell(r, j)) for r in cut[head:] if _cell(r, 1).startswith("两倍节顶距") for j in sorted(types.values())]
+    last = None
+    for (t, _), v in zip(sorted(types.items(), key=lambda x: x[1]), two_delta):
+        last = v[0] if v else last  # merged: XXL and XL share MXL's 0.508
+        rows[t]["two_delta"] = last
+    arc = _inventory_rows("14-1-58")[1]
+    cols = [_cell(arc, j).split() for j in range(2, 10)]
+    for k, t in enumerate(cols[0]):
+        rt = _nums(cols[4][k].replace("~", " "))  # columns: type, pb, hg, R, rt, s, 2delta, 2beta
+        rows[t].update({"pulley_hg": float(cols[2][k]), "pulley_R": float(cols[3][k]), "pulley_rt": sum(rt) / 2,
+                        "pulley_sg": float(cols[5][k]), "two_delta": float(cols[6][k])})
+    # pulley widths (14-1-61): b''f (no flange) by width, two type blocks per printed line
+    for r in _inventory_rows("14-1-61"):
+        for j0 in (2, 10):
+            t = _cell(r, j0)
+            if t in TRAPEZOID:
+                nominal, bff = _nums(_cell(r, j0 + 2)), _nums(_cell(r, j0 + 5))
+                if nominal and len(nominal) == len(bff):
+                    rows[t]["pulley_width"] = dict(zip([f"{w:g}" for w in nominal], bff))
+            elif t in ARC:
+                nominal, bff = _nums(_cell(r, j0 + 1)), _nums(_cell(r, j0 + 6))
+                if nominal and len(nominal) == len(bff):
+                    rows[t]["pulley_width"] = dict(zip([f"{w:g}" for w in nominal], bff))
+    out = []
+    for t in (*TRAPEZOID, *ARC):
+        r = rows.get(t)
+        if r is None:
+            issues.append(f"{t}: not found")
+            continue
+        missing = [k for k in ("pb", "s", "ht", "hs", "pulley_hg", "two_delta", "pulley_width") if not r.get(k)]
+        problems = [f"missing {missing}"] if missing else []
+        if not missing and not (r["ht"] < r["hs"] and r["s"] < r["pb"] and r["pulley_hg"] > r["ht"] * 0.9):
+            problems.append("ht < hs, s < pb and groove depth ~ tooth height do not hold")
+        if not missing and not {f"{w:g}" for w in r["widths"]} <= set(r["pulley_width"]):
+            problems.append(f"belt widths {r['widths']} without a pulley width in {sorted(r['pulley_width'])}")
+        if problems:
+            r["status"] = "unverified"
+            issues.append(f"{t}: " + "; ".join(problems))
+        out.append(r)
+    return out, issues
+
+
+SPECS += [
+    {
+        "id": "GB/T 11616", "year": 2013, "iso": "ISO 5296",
+        "description_zh": "同步带与同步带轮（周节制梯形齿 MXL–XXH，GB/T 11616/11361；圆弧齿 3M–20M，JB/T 7512）：按型号给出节距、带齿形（齿形角、齿根厚、齿高、圆角）、带高、标准带宽，带轮齿槽（槽底宽、槽深、槽半角或槽圆弧半径、圆角）、两倍节顶距 2δ 和各带宽对应的带轮宽度。带轮节径 d = z·pb/π，外径 d0 = d − 2δ。",
+        "description_en": "Synchronous belts and pulleys (trapezoidal MXL to XXH, GB/T 11616/11361; arc tooth 3M to 20M, JB/T 7512) by type: pitch, belt tooth (angle, root thickness, height, radii), belt height, standard widths; pulley groove (bottom width, depth, half angle or arc radius, radii), twice the pitch line differential 2delta and pulley width per belt width. Pitch diameter d = z pb / pi, outside diameter d0 = d - 2 delta.",
+        "title": "Synchronous belt drives - Belts and pulleys", "title_zh": "同步带传动 带和带轮",
+        "family": "timing_pulley", "key": "designation", "vol": 3, "pages": [844, 845, 849, 850, 851, 857],
+        "table": "同步带齿形与齿宽（表 14-1-51）、带轮齿廓（表 14-1-57、14-1-58）、带轮宽度（表 14-1-61）",
+        "columns": {"designation": "belt type", "system": "trapezoidal or arc", "pb": "pitch, mm", "two_beta": "belt tooth angle, deg",
+                    "s": "belt tooth root thickness, mm", "ht": "belt tooth height, mm", "rr": "root radius, mm", "ra": "tip radius, mm",
+                    "hs": "belt height, mm", "widths": "standard belt widths, mm", "width_codes": "width codes",
+                    "pulley_bw": "groove bottom width (trapezoidal), mm", "pulley_hg": "groove depth, mm", "pulley_phi": "groove half angle (trapezoidal), deg",
+                    "pulley_rb": "groove bottom radius, mm", "pulley_rt": "groove tip radius, mm", "pulley_R": "groove arc radius (arc tooth), mm",
+                    "pulley_sg": "groove width (arc tooth), mm", "two_delta": "twice the pitch line differential, mm",
+                    "pulley_width": "belt width -> pulley width without flanges b''f, mm"},
+        "extract": timing_belts,
+    },
+]
