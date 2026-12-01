@@ -62,7 +62,7 @@ export function parseReview(text: string): VisionReview {
 }
 
 /** One image and one instruction; returns the reply text. */
-async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: string, opts: { json?: boolean; signal?: AbortSignal } = {}): Promise<string> {
+async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal } = {}): Promise<string> {
   const res = await fetch(cfg.url, {
     method: "POST",
     signal: opts.signal ?? AbortSignal.timeout(90_000),
@@ -71,6 +71,8 @@ async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: 
       model: cfg.model,
       temperature: 0,
       ...(opts.json ? { response_format: { type: "json_object" } } : {}),
+      // DashScope's switch for Qwen's reasoning; reading an image does not need it and is about 6x faster without.
+      ...(opts.think === false ? { enable_thinking: false } : {}),
       messages: [{
         role: "user",
         content: [
@@ -121,7 +123,8 @@ export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: str
     `{"kind": one of ${OBSERVED_KINDS.join("|")},\n` +
     ` "view": {"value": one of ${OBSERVED_VIEWS.join("|")}, "confidence": 0..1},\n` +
     ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "what it is and its pattern, in a few words"}],\n` +
-    ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout}],\n' +
+    ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout, "measures": "for a dimension, what its arrows or leader span, e.g. overall length, overall width, thickness (side view), flange plate thickness, hub height, hole edge distance"}],\n' +
+    "In a top view the horizontal extent is the length and the vertical one the width; height or thickness only comes from a side or front view.\n" +
     ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", "box": [x1,y1,x2,y2], "lengthMm": known length if any}],\n` +
     ' "summary": "one sentence"}\n' +
     "Use empty arrays when there is nothing of a kind. Give every visible feature instance its own entry with a tight box around that one instance: " +
@@ -170,7 +173,7 @@ export function parseObservation(text: string, size: { width: number; height: nu
     })),
     texts: list(raw.texts, "texts").map((t, i) => {
       if (typeof t?.text !== "string" || !t.text.trim()) throw new Error(`texts[${i}].text must be a string`);
-      return { text: t.text.trim(), box: box(t.box, `texts[${i}].box`), dimension: t.dimension === true };
+      return { text: t.text.trim(), box: box(t.box, `texts[${i}].box`), dimension: t.dimension === true, ...(t.measures ? { measures: String(t.measures) } : {}) };
     }),
     scaleRefs: list(raw.scaleRefs, "scaleRefs").map((r, i) => ({
       kind: oneOf(r?.kind, SCALE_KINDS, `scaleRefs[${i}].kind`),
@@ -184,14 +187,30 @@ export function parseObservation(text: string, size: { width: number; height: nu
 
 export async function observeImage(cfg: VisionConfig, image: ImageRef, data: Uint8Array, brief: string, signal?: AbortSignal): Promise<ImageObservation> {
   const size = imageSize(data, image.mime);
-  return parseObservation(await ask(cfg, data, image.mime, observePrompt(image, brief), { json: true, signal }), size, cfg.model);
+  const once = async (think: boolean, fix?: string) => {
+    const prompt = observePrompt(image, brief) + (fix ? `\n\nYour previous reply was rejected (${fix}). Reply with one JSON object with exactly the keys above.` : "");
+    const reply = await ask(cfg, data, image.mime, prompt, { json: true, think, signal: signal ?? AbortSignal.timeout(think ? 150_000 : 60_000) });
+    return parseObservation(reply, size, cfg.model);
+  };
+  // Now and then the model answers "[]" or a flat array, or stalls. Each retry is a different request
+  // (the reason, then reasoning on), so a cached or repeated bad answer does not come back; a third
+  // failure is final.
+  let reason = "";
+  for (const think of [false, false, true]) {
+    try {
+      return await once(think, reason || undefined);
+    } catch (err) {
+      reason = (err instanceof Error ? err.message : String(err)).slice(0, 160);
+    }
+  }
+  throw new Error(reason);
 }
 
 /** One line for the transcript and the main model's state digest. */
 export function describeObservation(name: string, o: ImageObservation): string {
   const parts = [`${name}: ${o.kind}, ${o.view.value} view (${o.view.confidence.toFixed(2)}), ${o.width}x${o.height}px`];
   if (o.features.length) parts.push(`features ${o.features.map((f) => `${f.kind}${f.note ? ` (${f.note})` : ""}`).join(", ")}`);
-  if (o.texts.length) parts.push(`text ${o.texts.map((t) => `${t.dimension ? "dim " : ""}"${t.text}"`).join(", ")}`);
+  if (o.texts.length) parts.push(`text ${o.texts.map((t) => `${t.dimension ? "dim " : ""}"${t.text}"${t.measures ? ` = ${t.measures}` : ""}`).join(", ")}`);
   if (o.scaleRefs.length) parts.push(`scale ${o.scaleRefs.map((r) => `${r.kind} ${r.description}${r.lengthMm ? ` = ${r.lengthMm} mm` : ""}`).join(", ")}`);
   if (o.summary) parts.push(o.summary);
   return parts.join("; ");

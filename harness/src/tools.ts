@@ -20,7 +20,7 @@ export function result(summary: string, data: unknown, extra: Partial<AgentToolR
 
 const paramSchema = obj(
   {
-    name: str("e.g. length_mm, width_mm, height_mm, thickness_mm, hole_pattern (corners|bolt_circle|none), hole_size (M6), hole_type (clearance|counterbore|tapped), hole_count, bolt_circle_diameter_mm, edge_distance_mm"),
+    name: str("e.g. length_mm, width_mm, height_mm, thickness_mm, hole_pattern (corners|bolt_circle|none), hole_size (M6), hole_type (clearance|counterbore|tapped), hole_count, bolt_circle_diameter_mm, edge_distance_mm, clearance_diameter_mm (a drawn hole Ø such as 6×Ø11; the analysis then recommends hole_size)"),
     value: scalar,
     unit: str(),
     source: { type: "string", enum: ["user", "default"], description: "user = stated in the brief; default = a typical value you propose for an unstated size" },
