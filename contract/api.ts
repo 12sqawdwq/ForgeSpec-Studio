@@ -130,13 +130,90 @@ export interface BuildResult {
   bboxMm?: [number, number, number];
 }
 
-export type Phase = "decompose" | "parametrize" | "clarify" | "build" | "check" | "done" | "error";
+// "observe" runs before decompose, and again after images are added, only in sessions with images.
+export type Phase = "observe" | "decompose" | "parametrize" | "clarify" | "build" | "check" | "done" | "error";
 
 export interface TranscriptEntry {
   role: "user" | "assistant" | "tool";
   text: string;
   tool?: string;
+  images?: string[]; // ImageRef ids attached with this entry (user entries that brought images)
   at: string; // ISO time
+}
+
+export type ImageMime = "image/png" | "image/jpeg" | "image/webp";
+export type ImageRole = "front" | "side" | "top" | "detail" | "photo" | "sketch" | "drawing";
+
+export const IMAGE_MIMES: readonly ImageMime[] = ["image/png", "image/jpeg", "image/webp"];
+export const IMAGE_ROLES: readonly ImageRole[] = ["front", "side", "top", "detail", "photo", "sketch", "drawing"];
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // per image, decoded
+export const MAX_IMAGES_PER_SESSION = 8; // over the session's lifetime, not per request
+
+/** An image stored with a session; the file is served at /api/sessions/:id/images/:imageId. */
+export interface ImageRef {
+  id: string;
+  name: string; // file name as uploaded
+  mime: ImageMime; // from the file's magic bytes
+  bytes: number;
+  role?: ImageRole; // what the image shows, when the user said so
+}
+
+/** An image in a request body. */
+export interface ImageUpload {
+  name: string;
+  mime: ImageMime; // declared type; must match the magic bytes
+  data: string; // base64, no data: URL prefix
+  role?: ImageRole;
+}
+
+/** The image type from its magic bytes, or undefined for anything that is not PNG, JPEG or WebP. */
+export function sniffImageMime(b: Uint8Array): ImageMime | undefined {
+  const at = (i: number, ...xs: number[]) => xs.every((x, j) => b[i + j] === x);
+  if (at(0, 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return "image/png";
+  if (at(0, 0xff, 0xd8, 0xff)) return "image/jpeg";
+  if (at(0, 0x52, 0x49, 0x46, 0x46) && at(8, 0x57, 0x45, 0x42, 0x50)) return "image/webp"; // "RIFF" .... "WEBP"
+  return undefined;
+}
+
+export interface CheckedImage {
+  name: string;
+  mime: ImageMime;
+  role?: ImageRole;
+  data: Uint8Array; // decoded
+}
+
+export type ImageCheck =
+  | { ok: true; images: CheckedImage[] }
+  | { ok: false; status: 400 | 413 | 415; error: string; image?: string };
+
+/** Validates a request's images against the limits above; `existing` is the session's image count. */
+export function checkImageUploads(raw: unknown, existing = 0): ImageCheck {
+  if (raw === undefined) return { ok: true, images: [] };
+  if (!Array.isArray(raw)) return { ok: false, status: 400, error: "images must be an array" };
+  if (existing + raw.length > MAX_IMAGES_PER_SESSION)
+    return { ok: false, status: 400, error: `at most ${MAX_IMAGES_PER_SESSION} images per session (${existing} already, ${raw.length} sent)` };
+  const images: CheckedImage[] = [];
+  for (const item of raw) {
+    const name = typeof item?.name === "string" && item.name.trim() ? item.name.trim().slice(0, 200) : "";
+    if (!name || typeof item?.data !== "string") return { ok: false, status: 400, error: "each image needs a name and base64 data", image: name || undefined };
+    if (item.role !== undefined && !IMAGE_ROLES.includes(item.role))
+      return { ok: false, status: 400, error: `${name}: role must be one of ${IMAGE_ROLES.join(", ")}`, image: name };
+    if (!IMAGE_MIMES.includes(item.mime)) return { ok: false, status: 415, error: `${name}: type ${item.mime} is not PNG, JPEG or WebP`, image: name };
+    if (item.data.length > Math.ceil(MAX_IMAGE_BYTES / 3) * 4 + 4) return { ok: false, status: 413, error: `${name}: larger than ${MAX_IMAGE_BYTES} bytes`, image: name };
+    let bin: string;
+    try {
+      bin = atob(item.data);
+    } catch {
+      return { ok: false, status: 400, error: `${name}: data is not valid base64`, image: name };
+    }
+    if (bin.length > MAX_IMAGE_BYTES) return { ok: false, status: 413, error: `${name}: larger than ${MAX_IMAGE_BYTES} bytes`, image: name };
+    const data = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const mime = sniffImageMime(data);
+    if (!mime) return { ok: false, status: 415, error: `${name}: content is not a PNG, JPEG or WebP image`, image: name };
+    if (mime !== item.mime) return { ok: false, status: 415, error: `${name}: declared ${item.mime} but the content is ${mime}`, image: name };
+    images.push({ name, mime, data, ...(item.role ? { role: item.role } : {}) });
+  }
+  return { ok: true, images };
 }
 
 export interface SessionState {
@@ -145,6 +222,7 @@ export interface SessionState {
   phase: Phase;
   running: boolean; // the agent is working; UI disables inputs that would race it
   model: string; // e.g. "deepseek/deepseek-flash"
+  images: ImageRef[]; // in upload order; empty for sessions without images
   design: DesignSpec | null;
   gaps: Gap[];
   questions: Question[]; // open questions only
@@ -163,7 +241,12 @@ export interface TokenUsage {
 }
 
 // REST
-// POST /api/sessions                       body { prompt: string }                         -> SessionState
+// POST /api/sessions                       body { prompt: string; images?: ImageUpload[] } -> SessionState
+// POST /api/sessions/:id/images            body { images: ImageUpload[]; text?: string }    -> 202  (add images in a later turn; reruns observe, then parametrize)
+// GET  /api/sessions/:id/images/:imageId                                                      -> image file with its mime type
+//   Image errors: 400 malformed or more than MAX_IMAGES_PER_SESSION in the session, 413 larger than MAX_IMAGE_BYTES,
+//   415 not PNG/JPEG/WebP or the magic bytes do not match the declared mime, 409 while the session is running.
+//   The error body is { error: string; image?: string } with the offending image's name. Nothing is stored on error.
 // GET  /api/sessions                                                                          -> { sessions: { id, prompt, phase, updatedAt }[] }
 // GET  /api/sessions/:id                                                                      -> SessionState
 // POST /api/sessions/:id/answers           body { answers: { questionId: string; value: string }[]; acceptRecommended?: boolean } -> 202

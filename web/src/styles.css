@@ -1272,6 +1272,10 @@ a {
 .step-label {
   white-space: nowrap;
 }
+/* Six steps (with observe) do not fit equal widths once a badge shows; size them to content. */
+.stepper[data-steps="6"] .step {
+  flex: 1 1 auto;
+}
 .step-line {
   flex: 1;
   height: 1px;
@@ -1336,6 +1340,8 @@ a {
   color: var(--warn);
 }
 .step-badge {
+  flex: none;
+  white-space: nowrap;
   height: 18px;
   padding: 0 7px;
   border-radius: 999px;

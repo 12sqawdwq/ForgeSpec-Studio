@@ -634,7 +634,7 @@ export class DesignSession {
 }
 
 export function newState(id: string, prompt: string, model: string): SessionState {
-  return { id, prompt, phase: "decompose", running: false, model, design: null as DesignSpec | null, gaps: [], questions: [], build: null, transcript: [] };
+  return { id, prompt, phase: "decompose", running: false, model, images: [], design: null as DesignSpec | null, gaps: [], questions: [], build: null, transcript: [] };
 }
 
 export function newInternal(): Internal {

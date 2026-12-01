@@ -2,7 +2,7 @@
 // Enabled by default in `pnpm dev`; set FORGESPEC_MOCK=0 to proxy /api to the real harness.
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Connect, Plugin } from "vite";
-import type { SessionEvent, SessionState, TranscriptEntry } from "../../contract/api";
+import { checkImageUploads, type CheckedImage, type ImageRef, type SessionEvent, type SessionState, type TranscriptEntry } from "../../contract/api";
 import { buildGlb, buildStl } from "./glb.ts";
 import {
   analyzeGaps,
@@ -28,6 +28,7 @@ interface Session {
   speed: number;
   updatedAt: string;
   clients: Set<ServerResponse>;
+  files: Map<string, Uint8Array>; // image id -> bytes
 }
 
 export interface MockOptions {
@@ -51,8 +52,22 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
     s.updatedAt = now();
     send(s, { type: "state", state: s.state });
   }
-  function say(s: Session, role: TranscriptEntry["role"], txt: string, tool?: string) {
-    s.state.transcript.push({ role, text: txt, tool, at: now() });
+  function say(s: Session, role: TranscriptEntry["role"], txt: string, tool?: string, images?: string[]) {
+    s.state.transcript.push({ role, text: txt, tool, ...(images?.length ? { images } : {}), at: now() });
+  }
+  function store(s: Session, images: CheckedImage[]): ImageRef[] {
+    return images.map((img) => {
+      const ref: ImageRef = { id: `img${(seq++).toString(36)}`, name: img.name, mime: img.mime, bytes: img.data.length, ...(img.role ? { role: img.role } : {}) };
+      s.files.set(ref.id, img.data);
+      s.state.images.push(ref);
+      return ref;
+    });
+  }
+  // Like the harness: records the images and calls no model (the vision step is not wired yet).
+  async function observe(s: Session, added: ImageRef[]) {
+    phase(s, "observe", true);
+    const names = added.map((i) => (i.role ? `${i.name} (${i.role})` : i.name)).join(", ");
+    await tool(s, "observe", text[s.lang].tObserve(added.length, names), 500);
   }
   async function stream(s: Session, txt: string) {
     const parts = txt.match(/.{1,6}/gsu) ?? [];
@@ -79,6 +94,7 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
   async function runDecompose(s: Session) {
     const t = text[s.lang];
     const design = initialDesign(s.lang, s.state.prompt);
+    if (s.state.phase !== "decompose") phase(s, "decompose", true);
     await sleep(s, 400);
     await stream(s, t.say1);
     if (s.state.prompt.includes("#fail")) {
@@ -147,7 +163,7 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
     });
   }
 
-  function createSession(prompt: string): Session {
+  function createSession(prompt: string, images: CheckedImage[] = []): Session {
     const id = `s${Date.now().toString(36)}${(seq++).toString(36)}`;
     const s: Session = {
       lang: detectLang(prompt),
@@ -155,12 +171,14 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
       speed,
       updatedAt: now(),
       clients: new Set(),
+      files: new Map(),
       state: {
         id,
         prompt,
         phase: "decompose",
         running: true,
         model: MODEL,
+        images: [],
         design: null,
         gaps: [],
         questions: [],
@@ -168,6 +186,8 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
         transcript: [{ role: "user", text: prompt, at: now() }],
       },
     };
+    const refs = store(s, images);
+    if (refs.length) s.state.transcript[0].images = refs.map((i) => i.id);
     sessions.set(id, s);
     return s;
   }
@@ -199,6 +219,22 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
     for (const v of bad) await stream(s, t.sayBadAnswer(v));
     if (!bad.length) await stream(s, t.sayAnswered);
     await afterParams(s, true);
+  }
+
+  // Added images: observe again, then back to parametrize (decompose before a design exists); text gets a reply.
+  async function addImages(s: Session, images: CheckedImage[], txt: string) {
+    s.state.running = true;
+    const added = store(s, images);
+    say(s, "user", txt || text[s.lang].imagesAdded(added.length), undefined, added.map((i) => i.id));
+    await observe(s, added);
+    s.state.questions = [];
+    s.state.error = undefined;
+    phase(s, s.state.design ? "parametrize" : "decompose", !!txt);
+    if (txt) {
+      await sleep(s, 300);
+      await stream(s, text[s.lang].sayMessage(txt));
+      phase(s, s.state.phase, false);
+    }
   }
 
   async function changeParam(s: Session, partId: string, name: string, value: number | string) {
@@ -261,9 +297,14 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
         const body = await readBody(req);
         const prompt = String(body.prompt ?? "").trim();
         if (!prompt) return json(res, 400, { error: "prompt is required" });
-        const s = createSession(prompt);
+        const checked = checkImageUploads(body.images);
+        if (!checked.ok) return json(res, checked.status, { error: checked.error, image: checked.image });
+        const s = createSession(prompt, checked.images);
         json(res, 200, s.state);
-        guard(s, () => runDecompose(s));
+        guard(s, async () => {
+          if (s.state.images.length) await observe(s, s.state.images);
+          await runDecompose(s);
+        });
         return;
       }
     }
@@ -288,6 +329,16 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
         s.clients.delete(res);
       });
       return;
+    }
+
+    if (action === "images" && method === "GET") {
+      const ref = s.state.images.find((i) => i.id === parts[3]);
+      const data = ref && s.files.get(ref.id);
+      if (!ref || !data || parts.length !== 4) return json(res, 404, { error: "image not found" });
+      res.setHeader("content-type", ref.mime);
+      res.setHeader("x-content-type-options", "nosniff");
+      res.setHeader("cache-control", "private, max-age=31536000, immutable");
+      return res.end(data);
     }
 
     if (action === "artifacts" && method === "GET") {
@@ -321,6 +372,14 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
     if (s.state.running) return json(res, 409, { error: "session is running" });
     const body = await readBody(req);
 
+    if (action === "images") {
+      const checked = checkImageUploads(body.images, s.state.images.length);
+      if (!checked.ok) return json(res, checked.status, { error: checked.error, image: checked.image });
+      if (!checked.images.length) return json(res, 400, { error: "images is required" });
+      json(res, 202, {});
+      guard(s, () => addImages(s, checked.images, String(body.text ?? "").trim()));
+      return;
+    }
     if (action === "answers") {
       if (!s.state.questions.length) return json(res, 409, { error: "no open questions" });
       json(res, 202, {});

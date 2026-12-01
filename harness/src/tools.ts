@@ -287,6 +287,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
 }
 
 export const PHASE_TOOLS: Record<Phase, string[]> = {
+  observe: [],
   decompose: ["lookup_standard", "decompose"],
   parametrize: ["lookup_standard", "decompose", "set_params", "analyze_gaps"],
   clarify: ["ask_user"],
