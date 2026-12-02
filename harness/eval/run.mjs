@@ -57,7 +57,14 @@ async function runSession(sc, run) {
       image: scoreImage(sc.truth, s), required: (s.gaps ?? []).filter(g => g.required).map(g => ({ id: g.id, ruleId: g.ruleId })),
     });
     rounds++;
-    await post(`/api/sessions/${s.id}/answers`, { answers: [], acceptRecommended: true });
+    // Recommended values never close an image gap; a user has to accept the modeled shape explicitly.
+    // The driver does that where the question offers it and records it, so scoring can discount it.
+    const answers = qs.flatMap((q) => {
+      const accept = q.options?.find((o) => o.accepts);
+      return accept ? [{ questionId: q.id, value: accept.value }] : [];
+    });
+    if (answers.length) (rec.acceptedIllustrative ??= []).push(...qs.filter((q) => answers.some((a) => a.questionId === q.id)).flatMap((q) => q.gapIds));
+    await post(`/api/sessions/${s.id}/answers`, { answers, acceptRecommended: true });
     s = await settle(s.id, deadline);
   }
   const tools = (s.transcript ?? []).filter((t) => t.role === "tool");

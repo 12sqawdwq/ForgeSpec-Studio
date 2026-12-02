@@ -94,7 +94,7 @@ if (imageRuns.length) {
     const errors = i.dimensions.map(d => d.errorMm).filter(Number.isFinite);
     const samples = i.dimensions.flatMap(d => d.samples).map(s => s.errorMm);
     const scale = i.dimensions.length ? `${errors.length ? Math.max(...errors).toFixed(3) : 'missing'} (${errors.length}/${i.dimensions.length})` : `unscaled; no measurement: ${i.noMeasuredScale ?? 'unknown'}`;
-    lines.push(`| ${r.id}#${r.run} | ${r.style} | ${r.built ? 'yes' : 'no'}; ${r.checksPassed}/${r.checks} | ${i.partsFound}/${i.partsExpected} (${i.partsProposed}) | ${ratio(i.features, 'match')} | ${ratio(i.standards, 'match')} | ${i.mate ?? 'n/a'} / ${i.interference ?? 'not checked'} | ${ratio(i.callouts, 'read')} | ${scale} | ${samples.length ? Math.max(...samples).toFixed(3) : 'no samples'} | ${i.views.map(v => v.verdict).join(', ') || 'insufficient'} | ${r.usage?.costUsd?.toFixed(4) ?? 'unknown'} |`);
+    lines.push(`| ${r.id}#${r.run} | ${r.style}${r.acceptedIllustrative ? ` (${r.acceptedIllustrative.length} accepted illustrative)` : ''} | ${r.built ? 'yes' : 'no'}; ${r.checksPassed}/${r.checks} | ${i.partsFound}/${i.partsExpected} (${i.partsProposed}) | ${ratio(i.features, 'match')} | ${ratio(i.standards, 'match')} | ${i.mate ?? 'n/a'} / ${i.interference ?? 'not checked'} | ${ratio(i.callouts, 'read')} | ${scale} | ${samples.length ? Math.max(...samples).toFixed(3) : 'no samples'} | ${i.views.map(v => v.verdict).join(', ') || 'insufficient'} | ${r.usage?.costUsd?.toFixed(4) ?? 'unknown'} |`);
   }
 }
 const gated = rows.filter((r) => r.acceptance);
