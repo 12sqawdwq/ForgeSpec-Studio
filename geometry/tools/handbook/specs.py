@@ -2832,3 +2832,95 @@ SPECS += [{**_OCR, "id": "JB/T 7175.3", "year": 1996, "vol": 2, "pages": [1347],
     "family": "linear_guide", "table": "8-3-11", "key": "designation",
     "columns": {"designation": "size code as printed", "H": "assembled height, mm", "W": "carriage side to near rail side, mm", "C": "carriage transverse hole span, mm", "L": "carriage longitudinal hole span, mm", "M": "carriage mounting thread", "phi": "alternative carriage clearance hole, mm", "B": "rail width, mm", "F": "rail hole pitch, mm", "d": "rail hole diameter, mm"},
     "extract": linear_guide_mounting}]
+
+
+def cylinder_series(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 2348 bores (table 21-1-3) and rods (21-1-4), keyed 'bore 63' / 'rod 36'; each series rises."""
+    rows, issues = [], []
+    for caption, kind in (("21-1-3", "bore"), ("21-1-4", "rod")):
+        values = [(c["value"], c.get("preferred", True)) for _, c in _ocr_rows(caption, "GB/T 2348—1993")]
+        for i, (v, preferred) in enumerate(values):
+            r = {"designation": f"{kind} {v:g}", "kind": kind, "value": v, "preferred": preferred}
+            rows.append(_flag(r, i == 0 or v > values[i - 1][0], issues, f"{kind} series rising"))
+    return rows, issues
+
+
+def stroke_series(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 2349 strokes by priority (tables 21-1-5, -6, -7); a stroke appears in one table only."""
+    rows, issues, seen = [], [], set()
+    for priority, caption in enumerate(("21-1-5", "21-1-6", "21-1-7"), 1):
+        for _, c in _ocr_rows(caption, "GB/T 2349—1980"):
+            r = {"designation": f"{c['value']:g}", "value": c["value"], "priority": priority}
+            rows.append(_flag(r, c["value"] not in seen, issues, "stroke unique across the priority tables"))
+            seen.add(c["value"])
+    return rows, issues
+
+
+def hydraulic_ports(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 2878.1 ports (table 21-6-24): d2 wide > d2 narrow > d4 > d5 > d1, d3 < minor diameter, L4 < L2."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("21-6-24", "GB/T 2878.1—2011"):
+        r = {"designation": c["thread"], **{k: c[k] for k in ("d2_wide", "d2_narrow", "d3", "d4", "d5", "L1", "L2", "L3", "L4", "Z")}}
+        d1, pitch = _metric(c["thread"])
+        r["d1"], r["P"] = d1, pitch
+        ok = r["d2_wide"] > r["d2_narrow"] > r["d4"] > r["d5"] > d1 and (r["d3"] is None or r["d3"] < d1 - pitch) and (r["L2"] is None or r["L4"] < r["L2"])
+        rows.append(_flag(r, ok, issues, "d2 wide > d2 narrow > d4 > d5 > d1, d3 < d1 - P and L4 < L2"))
+    return rows, issues
+
+
+def tie_rod_cylinders(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Tables 21-6-94 (SD basic) and 21-6-98 (CA/CB) by bore. The columns both print must agree;
+    FP + PJ + PL = HL, W + HL = ZJ and ZJ + FL = XD; rods C < B < bore; tie rods inside the cap and
+    their thread size never falling as the bore rises."""
+    sd = {c["bore"]: c for _, c in _ocr_rows("21-6-94", None)}
+    eye = {c["bore"]: c for _, c in _ocr_rows("21-6-98", None)}
+    rows, issues = [], []
+    dds = [_metric(s["DD"])[0] for s in sd.values()]
+    for i, (bore, s) in enumerate(sd.items()):
+        e = eye[bore]
+        r = {"designation": f"{bore:g}", **{k: s[k] for k in ("bore", "MM_B", "KK_B", "A_B", "MM_C", "KK_C", "A_C", "BB", "DD", "E", "EE_01", "EE_02", "FP", "HL", "PJ", "PL", "TG", "W", "ZJ")},
+             **{k: e[k] for k in ("CD", "EW", "FL", "L", "MR", "XD", "CB", "UB")}}
+        dd = dds[i]
+        same = all(s[k] == e[k] for k in ("MM_B", "KK_B", "A_B", "MM_C", "KK_C", "A_C", "E", "EE_01", "EE_02", "FP", "W"))
+        ok = (same and s["FP"] + s["PJ"] + s["PL"] == s["HL"] and s["W"] + s["HL"] == s["ZJ"] and s["ZJ"] + e["FL"] == e["XD"]
+              and (s["MM_C"] or 0) < s["MM_B"] < bore and s["TG"] + dd < s["E"] and e["FL"] > e["MR"] and dd <= min(dds[i + 1:], default=dd))
+        rows.append(_flag(r, ok, issues, "tables 21-6-94/98 agree, FP+PJ+PL=HL, W+HL=ZJ, ZJ+FL=XD, rods C<B<bore, TG+DD<E, FL>MR, tie-rod size not above every larger bore's"))
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 2348", "year": 1993, "vol": 5, "pages": [30], "iso": "ISO 3320", "table": "21-1-3, 21-1-4",
+     "title": "Fluid power - Cylinder bores and piston rod diameters", "title_zh": "液压气动系统及元件 缸内径及活塞杆外径",
+     "description_zh": "表21-1-3缸内径8~500（括号内为非优先值）与表21-1-4活塞杆外径4~360，按「bore 63」「rod 36」查。",
+     "description_en": "Cylinder bores 8..500 (table 21-1-3, bracketed values non-preferred) and piston rod diameters 4..360 (table 21-1-4), keyed 'bore 63' or 'rod 36'.",
+     "family": "hydraulic_cylinder", "key": "designation",
+     "columns": {"designation": "'bore D' or 'rod d'", "kind": "bore or rod", "value": "diameter, mm", "preferred": "false for bracketed bores"},
+     "extract": cylinder_series},
+    {**_OCR, "id": "GB/T 2349", "year": 1980, "vol": 5, "pages": [30], "iso": None, "table": "21-1-5, 21-1-6, 21-1-7",
+     "title": "Fluid power - Cylinder piston strokes", "title_zh": "液压气动系统及元件 缸活塞行程",
+     "description_zh": "表21-1-5~21-1-7活塞行程系列25~4000，priority 为选用优先次序 1~3；超过 4000 按 R10/R40。",
+     "description_en": "Piston strokes 25..4000 from tables 21-1-5..21-1-7 with priority 1..3 in that order; above 4000 the R10/R40 series applies.",
+     "family": "hydraulic_cylinder", "key": "designation",
+     "columns": {"designation": "stroke as text", "value": "stroke, mm", "priority": "1 (table 21-1-5), 2 (21-1-6) or 3 (21-1-7)"},
+     "extract": stroke_series},
+    {**_OCR, "id": "GB/T 2878.1", "year": 2011, "vol": 5, "pages": [331], "iso": "ISO 6149-1", "table": "21-6-24",
+     "title": "Hydraulic fluid power - Ports with ISO 261 metric threads and O-ring sealing", "title_zh": "液压传动连接 带米制螺纹和O形圈密封的油口",
+     "description_zh": "表21-6-24全部14种油口螺纹 M8×1~M60×2：凸台平面直径 d2（宽/窄）、钻孔参考径 d3、d4、O形圈锥口 d5、L1~L4 与锥角 Z。",
+     "description_en": "All 14 port threads M8x1..M60x2 of table 21-6-24: spot-face diameter d2 (wide/narrow), reference drill d3, d4, O-ring chamfer d5, depths L1..L4 and angle Z.",
+     "family": "hydraulic_port", "key": "designation",
+     "columns": {"designation": "thread d1 x P", "d1": "thread diameter, mm", "P": "pitch, mm", "d2_wide": "spot face with identification ridge, min, mm", "d2_narrow": "spot face without ridge, min, mm",
+                 "d3": "drill, reference, mm (none for M20x1.5)", "d4": "mm", "d5": "O-ring chamfer diameter +0.1, mm", "L1": "chamfer depth +0.4, mm", "L2": "full thread depth, min, mm",
+                 "L3": "spot face depth, max, mm", "L4": "mm, min", "Z": "chamfer angle, degrees"},
+     "extract": hydraulic_ports},
+    {**_OCR, "id": "Tie-rod hydraulic cylinder", "no_standard": True, "year": None, "iso": None, "vol": 5, "pages": [392, 395], "table": "21-6-94, 21-6-98",
+     "title": "Light tie-rod hydraulic cylinders, basic SD and CA/CB cap mountings", "title_zh": "轻型拉杆式液压缸 SD 基本型及 CA/CB 耳环安装外形尺寸",
+     "description_zh": "手册第21篇7.5节武汉产 WYX01 系列（额定 7/14MPa）缸径 32~250 共 14 行：B/C 型杆径 MM、杆端螺纹 KK 与长 A、拉杆螺纹 DD 及伸出 BB、端盖方 E、拉杆孔距 TG、油口 EE、FP/PJ/PL/HL/W/ZJ 轴向尺寸，以及单耳环 CD/EW/FL/MR/XD 与双耳环 CB/UB。缸筒壁厚、端盖厚度和活塞宽度未给出。",
+     "description_en": "The 14 bores 32..250 of the WYX01 light tie-rod series (7/14 MPa) in handbook section 21-7.5: B/C rod MM, rod thread KK and length A, tie-rod thread DD and projection BB, square cap E, tie-rod pitch TG, ports EE, axial FP/PJ/PL/HL/W/ZJ, single eye CD/EW/FL/MR/XD and clevis CB/UB. Tube wall, cap thicknesses and piston width are not given.",
+     "family": "hydraulic_cylinder", "key": "designation",
+     "columns": {"designation": "bore as text", "bore": "mm", "MM_B": "B (heavy) rod, mm", "KK_B": "B rod thread", "A_B": "B rod thread length, mm", "MM_C": "C (standard) rod, mm", "KK_C": "C rod thread", "A_C": "C rod thread length, mm",
+                 "BB": "tie-rod projection at the cap end, mm", "DD": "tie-rod thread", "E": "square cap side, mm", "EE_01": "pipe-thread port", "EE_02": "metric port", "FP": "head face to head port centre, mm",
+                 "HL": "cap faces apart, mm + stroke", "PJ": "port centres apart, mm + stroke", "PL": "cap-end port centre to rear face, mm", "TG": "tie-rod square pitch, mm", "W": "head face to rod shoulder, mm",
+                 "ZJ": "rod shoulder to rear face, mm + stroke", "CD": "eye pin bore H9, mm", "EW": "eye width, mm", "FL": "rear face to pin centre, mm", "L": "eye swing clearance, mm", "MR": "eye end radius, mm",
+                 "XD": "rod shoulder to pin centre, mm + stroke", "CB": "clevis gap, mm", "UB": "clevis width, mm"},
+     "extract": tie_rod_cylinders},
+]

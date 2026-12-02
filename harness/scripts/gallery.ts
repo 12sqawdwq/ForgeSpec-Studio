@@ -124,6 +124,8 @@ function lipCap(): DesignSpec {
 const groove = { a: { instanceId: "g", interface: "groove" }, b: { instanceId: "o", interface: "axis" } };
 const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")], ["c", "s2", "coincident", seat("shaft_b", "s2", "bottom")]];
 
+const CYL = { bore_mm: 80, rod_mm: 45, stroke_mm: 200, mounting: "CA", tube_wall_mm: 7.5, head_cap_mm: 75, cap_end_mm: 40, o_ring_section_mm: "3.55", extension_mm: 100 };
+
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
   {
     category: "fasteners", title: "Standard fasteners and connectors",
@@ -347,6 +349,16 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
         custom("n", "ball_nut", { designation: "1605", length_mm: 30 }),
         custom("f", "bearing_pair", { bearing: "7001C", arrangement: "face_to_face" }), std("b", "GB/T 276", "6301"),
       ], undefined, [slide(at("s", "groove_start", "n", "axis", "coaxial"), 60), at("s", "fixed_end", "f", "axis", "coaxial"), at("s", "support_end", "b", "axis", "coaxial")]) },
+    ],
+  },
+  {
+    category: "hydraulic-cylinders", title: "Tie-rod hydraulic cylinders (handbook tables 21-6-94/98)",
+    items: [
+      { slug: "sd", label: "Bore 80, rod 45, stroke 200, SD basic", spec: one(custom("c", "hydraulic_cylinder", { ...CYL, mounting: "SD", extension_mm: 0 })) },
+      { slug: "ca", label: "CA eye mounting, extended 100", spec: one(custom("c", "hydraulic_cylinder", CYL)) },
+      { slug: "sealed", label: "O-rings 73x3.55 piston, 45x3.55 rod", spec: spec("Sealed cylinder", [
+        custom("c", "hydraulic_cylinder", CYL), std("op", "GB/T 3452.1", "73x3.55"), std("or", "GB/T 3452.1", "45x3.55")],
+        undefined, [at("c", "piston_groove", "op", "axis", "coaxial"), at("c", "rod_groove", "or", "axis", "coaxial")]) },
     ],
   },
   {

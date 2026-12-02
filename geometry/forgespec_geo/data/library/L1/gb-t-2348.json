@@ -1,0 +1,408 @@
+{
+ "description": {
+  "zh": "表21-1-3缸内径8~500（括号内为非优先值）与表21-1-4活塞杆外径4~360，按「bore 63」「rod 36」查。",
+  "en": "Cylinder bores 8..500 (table 21-1-3, bracketed values non-preferred) and piston rod diameters 4..360 (table 21-1-4), keyed 'bore 63' or 'rod 36'."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 30 页「21-1-3, 21-1-4」，手册注明摘自 GB/T 2348—1993，对应 ISO 3320。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 30, table \"21-1-3, 21-1-4\", which the handbook cites as GB/T 2348—1993 (ISO counterpart: ISO 3320). The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 2348",
+ "layer": "L1",
+ "title": "Fluid power - Cylinder bores and piston rod diameters",
+ "title_zh": "液压气动系统及元件 缸内径及活塞杆外径",
+ "year": 1993,
+ "iso": "ISO 3320",
+ "family": "hydraulic_cylinder",
+ "key": "designation",
+ "columns": {
+  "designation": "'bore D' or 'rod d'",
+  "kind": "bore or rod",
+  "value": "diameter, mm",
+  "preferred": "false for bracketed bores"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 5,
+  "pages": [
+   30
+  ],
+  "table": "21-1-3, 21-1-4"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "bore 8",
+   "kind": "bore",
+   "value": 8,
+   "preferred": true
+  },
+  {
+   "designation": "bore 10",
+   "kind": "bore",
+   "value": 10,
+   "preferred": true
+  },
+  {
+   "designation": "bore 12",
+   "kind": "bore",
+   "value": 12,
+   "preferred": true
+  },
+  {
+   "designation": "bore 16",
+   "kind": "bore",
+   "value": 16,
+   "preferred": true
+  },
+  {
+   "designation": "bore 20",
+   "kind": "bore",
+   "value": 20,
+   "preferred": true
+  },
+  {
+   "designation": "bore 25",
+   "kind": "bore",
+   "value": 25,
+   "preferred": true
+  },
+  {
+   "designation": "bore 32",
+   "kind": "bore",
+   "value": 32,
+   "preferred": true
+  },
+  {
+   "designation": "bore 40",
+   "kind": "bore",
+   "value": 40,
+   "preferred": true
+  },
+  {
+   "designation": "bore 50",
+   "kind": "bore",
+   "value": 50,
+   "preferred": true
+  },
+  {
+   "designation": "bore 63",
+   "kind": "bore",
+   "value": 63,
+   "preferred": true
+  },
+  {
+   "designation": "bore 80",
+   "kind": "bore",
+   "value": 80,
+   "preferred": true
+  },
+  {
+   "designation": "bore 90",
+   "kind": "bore",
+   "value": 90,
+   "preferred": false
+  },
+  {
+   "designation": "bore 100",
+   "kind": "bore",
+   "value": 100,
+   "preferred": true
+  },
+  {
+   "designation": "bore 110",
+   "kind": "bore",
+   "value": 110,
+   "preferred": false
+  },
+  {
+   "designation": "bore 125",
+   "kind": "bore",
+   "value": 125,
+   "preferred": true
+  },
+  {
+   "designation": "bore 140",
+   "kind": "bore",
+   "value": 140,
+   "preferred": false
+  },
+  {
+   "designation": "bore 160",
+   "kind": "bore",
+   "value": 160,
+   "preferred": true
+  },
+  {
+   "designation": "bore 180",
+   "kind": "bore",
+   "value": 180,
+   "preferred": false
+  },
+  {
+   "designation": "bore 200",
+   "kind": "bore",
+   "value": 200,
+   "preferred": true
+  },
+  {
+   "designation": "bore 220",
+   "kind": "bore",
+   "value": 220,
+   "preferred": false
+  },
+  {
+   "designation": "bore 250",
+   "kind": "bore",
+   "value": 250,
+   "preferred": true
+  },
+  {
+   "designation": "bore 280",
+   "kind": "bore",
+   "value": 280,
+   "preferred": false
+  },
+  {
+   "designation": "bore 320",
+   "kind": "bore",
+   "value": 320,
+   "preferred": true
+  },
+  {
+   "designation": "bore 360",
+   "kind": "bore",
+   "value": 360,
+   "preferred": false
+  },
+  {
+   "designation": "bore 400",
+   "kind": "bore",
+   "value": 400,
+   "preferred": true
+  },
+  {
+   "designation": "bore 450",
+   "kind": "bore",
+   "value": 450,
+   "preferred": false
+  },
+  {
+   "designation": "bore 500",
+   "kind": "bore",
+   "value": 500,
+   "preferred": true
+  },
+  {
+   "designation": "rod 4",
+   "kind": "rod",
+   "value": 4,
+   "preferred": true
+  },
+  {
+   "designation": "rod 5",
+   "kind": "rod",
+   "value": 5,
+   "preferred": true
+  },
+  {
+   "designation": "rod 6",
+   "kind": "rod",
+   "value": 6,
+   "preferred": true
+  },
+  {
+   "designation": "rod 8",
+   "kind": "rod",
+   "value": 8,
+   "preferred": true
+  },
+  {
+   "designation": "rod 10",
+   "kind": "rod",
+   "value": 10,
+   "preferred": true
+  },
+  {
+   "designation": "rod 12",
+   "kind": "rod",
+   "value": 12,
+   "preferred": true
+  },
+  {
+   "designation": "rod 14",
+   "kind": "rod",
+   "value": 14,
+   "preferred": true
+  },
+  {
+   "designation": "rod 16",
+   "kind": "rod",
+   "value": 16,
+   "preferred": true
+  },
+  {
+   "designation": "rod 18",
+   "kind": "rod",
+   "value": 18,
+   "preferred": true
+  },
+  {
+   "designation": "rod 20",
+   "kind": "rod",
+   "value": 20,
+   "preferred": true
+  },
+  {
+   "designation": "rod 22",
+   "kind": "rod",
+   "value": 22,
+   "preferred": true
+  },
+  {
+   "designation": "rod 25",
+   "kind": "rod",
+   "value": 25,
+   "preferred": true
+  },
+  {
+   "designation": "rod 28",
+   "kind": "rod",
+   "value": 28,
+   "preferred": true
+  },
+  {
+   "designation": "rod 32",
+   "kind": "rod",
+   "value": 32,
+   "preferred": true
+  },
+  {
+   "designation": "rod 36",
+   "kind": "rod",
+   "value": 36,
+   "preferred": true
+  },
+  {
+   "designation": "rod 40",
+   "kind": "rod",
+   "value": 40,
+   "preferred": true
+  },
+  {
+   "designation": "rod 45",
+   "kind": "rod",
+   "value": 45,
+   "preferred": true
+  },
+  {
+   "designation": "rod 50",
+   "kind": "rod",
+   "value": 50,
+   "preferred": true
+  },
+  {
+   "designation": "rod 56",
+   "kind": "rod",
+   "value": 56,
+   "preferred": true
+  },
+  {
+   "designation": "rod 63",
+   "kind": "rod",
+   "value": 63,
+   "preferred": true
+  },
+  {
+   "designation": "rod 70",
+   "kind": "rod",
+   "value": 70,
+   "preferred": true
+  },
+  {
+   "designation": "rod 80",
+   "kind": "rod",
+   "value": 80,
+   "preferred": true
+  },
+  {
+   "designation": "rod 90",
+   "kind": "rod",
+   "value": 90,
+   "preferred": true
+  },
+  {
+   "designation": "rod 100",
+   "kind": "rod",
+   "value": 100,
+   "preferred": true
+  },
+  {
+   "designation": "rod 110",
+   "kind": "rod",
+   "value": 110,
+   "preferred": true
+  },
+  {
+   "designation": "rod 125",
+   "kind": "rod",
+   "value": 125,
+   "preferred": true
+  },
+  {
+   "designation": "rod 140",
+   "kind": "rod",
+   "value": 140,
+   "preferred": true
+  },
+  {
+   "designation": "rod 160",
+   "kind": "rod",
+   "value": 160,
+   "preferred": true
+  },
+  {
+   "designation": "rod 180",
+   "kind": "rod",
+   "value": 180,
+   "preferred": true
+  },
+  {
+   "designation": "rod 200",
+   "kind": "rod",
+   "value": 200,
+   "preferred": true
+  },
+  {
+   "designation": "rod 220",
+   "kind": "rod",
+   "value": 220,
+   "preferred": true
+  },
+  {
+   "designation": "rod 250",
+   "kind": "rod",
+   "value": 250,
+   "preferred": true
+  },
+  {
+   "designation": "rod 280",
+   "kind": "rod",
+   "value": 280,
+   "preferred": true
+  },
+  {
+   "designation": "rod 320",
+   "kind": "rod",
+   "value": 320,
+   "preferred": true
+  },
+  {
+   "designation": "rod 360",
+   "kind": "rod",
+   "value": 360,
+   "preferred": true
+  }
+ ]
+}

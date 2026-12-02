@@ -210,3 +210,15 @@ def test_linear_guide_mounting_values_from_page_1347():
     r = L.get("JB/T 7175.3", "65")
     assert [r[k] for k in ("H", "W", "C", "L", "B", "F", "d")] == [90, 53.5, 142, 110, 63, 150, 18]
     assert len(L.rows("JB/T 7175.3")) == 7
+
+
+def test_hydraulic_cylinder_values_from_volume_5_page_images():
+    assert L.get("GB/T 2348", "bore 63")["preferred"] and not L.get("GB/T 2348", "bore 90")["preferred"]
+    assert L.get("GB/T 2348", "rod 36")["value"] == 36
+    assert L.get("GB/T 2349", "200")["priority"] == 1 and L.get("GB/T 2349", "220")["priority"] == 2
+    p = L.get("GB/T 2878.1", "M22x1.5")
+    assert [p[k] for k in ("d2_wide", "d2_narrow", "d3", "d4", "d5", "L1", "L2", "L3", "L4", "Z")] == [33, 29, 14, 27.5, 23.8, 2.4, 18, 2, 15.5, 15]
+    r = L.get("Tie-rod hydraulic cylinder", "80")
+    assert [r[k] for k in ("MM_B", "MM_C", "DD", "E", "TG", "HL", "ZJ", "FL", "XD", "CD", "EE_02")] == [45, 35, "M16x1.5", 110, 81, 184, 219, 72, 291, 31.5, "M22x1.5"]
+    assert L.get("Tie-rod hydraulic cylinder", "63")["status"] == "unverified"
+    assert len(L.rows("Tie-rod hydraulic cylinder")) == 14

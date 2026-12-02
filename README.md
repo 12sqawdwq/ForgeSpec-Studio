@@ -98,6 +98,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![1605 screw, flanged nut and screw with fixed and support bearings](docs/images/gallery/ball-screws.png)
 
+**Hydraulic cylinders**: `hydraulic_cylinder` builds the handbook's light tie-rod series (tables 21-6-94/98, bores 32–250) with GB/T 2349 strokes, GB/T 2878.1 ports, SD or CA eye mounting and GB/T 3452.3 piston and rod O-ring grooves. Rod, tie rods, cap square, ports and eye come from the tables; tube wall and cap thicknesses are user inputs. Mate O-rings to `piston_groove`/`rod_groove` for the seal check. Bore 63 is printed with an out-of-sequence tie-rod thread and stays unverified. The gallery uses wall 7.5, head 75 and cap end 40 mm as demonstration inputs. [Coverage](docs/handbook-coverage.md#hydraulic-cylinders).
+
+![Bore 80 tie-rod cylinder, CA eye mounting, and a cylinder with seated O-rings](docs/images/gallery/hydraulic-cylinders.png)
+
 **Linear guides and carriages**: `linear_rail` and `linear_carriage` use exact JB/T 7175.3 sizes 20–65. The table supplies rail width, hole pitch and carriage mounting dimensions; rail height, carriage overall length and bottom clearance remain explicit user inputs. Mate `slide` interfaces with `prismatic` and the carriage `mount` to a plate. Checks cover matching sizes, travel limits and parallel rails. Simplified rectangular rails and U-section carriages omit rolling elements and returns. The gallery uses demonstration height 18, carriage length 70, bottom clearance 4 and rail spacing 150 mm. [Coverage](docs/handbook-coverage.md#linear-guides-and-carriages).
 
 ![Size 20 rail, carriage and two rails with four carriages](docs/images/gallery/linear-guides.png)

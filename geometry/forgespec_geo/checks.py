@@ -105,6 +105,15 @@ def run_checks(job) -> list[dict[str, Any]]:
             checker = ball_screws.screw_checks if part["family"] == "ball_screw" else ball_screws.nut_checks
             for name, passed, message in checker(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
+        if part.get("family") == "hydraulic_cylinder":
+            from . import hydraulics
+
+            for name, passed, message in hydraulics.part_checks(_values(part)):
+                out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
+            solids = shape.solids()
+            overlap = sum(_overlap(a, b) for i, a in enumerate(solids) for b in solids[i + 1:])
+            out.append(_check(f"{pid}:no_interference", "part", "pass" if overlap < 1e-4 else "fail",
+                              f"Cylinder caps, tube, piston, rod and tie rods overlap {overlap:g} mm³; touching faces permitted", pid))
         if part.get("family") in ("trapezoidal_screw", "trapezoidal_nut"):
             from . import lead_screws
 
@@ -349,12 +358,19 @@ def _seal_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, An
     for m in design["assembly"]["mates"]:
         ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
         ring = next((p for _, p in ends if p["kind"] == "standard" and p["standard"]["standard"] == "GB/T 3452.1"), None)
-        gland = next(((e, p) for e, p in ends if p["kind"] == "custom" and e["interface"] == "groove"
-                      and resolve_family(p.get("family") or "") in ("o_ring_piston", "o_ring_rod_gland")), None)
+        gland = next(((e, p) for e, p in ends if p["kind"] == "custom" and (
+            e["interface"] == "groove" and resolve_family(p.get("family") or "") in ("o_ring_piston", "o_ring_rod_gland")
+            or e["interface"] in ("piston_groove", "rod_groove") and p.get("family") == "hydraulic_cylinder")), None)
         if ring is None or gland is None:
             continue
         seated.add(frozenset(e["instanceId"] for e, _ in ends))
         rv, gv = _values(ring), _values(gland[1])
+        family = resolve_family(gland[1].get("family") or "")
+        if family == "hydraulic_cylinder":
+            from . import hydraulics
+
+            gv = hydraulics.gland_values(gv, gland[0]["interface"])
+            family = gv["family"]
         d1, d2 = rv.get("inner_diameter_mm"), rv.get("cross_section_mm")
         t, gd = gv.get("groove_depth_mm"), gv.get("groove_diameter_mm")
         cid, name = f"{m['id']}:seal", f"{ring['name']} in {gland[1]['name']}"
@@ -367,7 +383,7 @@ def _seal_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, An
         squeeze = (d2 - t) / d2
         if not SQUEEZE[0] <= squeeze <= SQUEEZE[1]:
             problems.append(f"squeeze {squeeze:.0%} outside {SQUEEZE[0]:.0%}-{SQUEEZE[1]:.0%}")
-        if resolve_family(gland[1].get("family")) == "o_ring_piston":
+        if family == "o_ring_piston":
             stretch = gd / d1 - 1
             if stretch < 0:
                 problems.append(f"inside diameter {S.fmt(d1)} mm is larger than the groove {S.fmt(gd)} mm: the ring sits loose")

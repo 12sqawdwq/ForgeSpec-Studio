@@ -90,3 +90,15 @@ Table 8-3-11 (volume 2, PDF p1347, JB/T 7175.3—1996) supplies all seven sizes 
 Simplifications: rectangular rail, U-section carriage, 0.1 mm channel side/top clearance, no raceways, balls, returns, seals or load ratings. The rail pattern is centred at standard pitch with at least one hole diameter of end margin (engineering assumption); holes are plain because counterbore dimensions are absent. Rail screw size is the largest standard clearance fit; the carriage uses the table's threaded variant, while its alternate clearance-hole data remain available.
 
 P08-linear-guide is partial: the exact size 20 and 600 mm rails work with four carriages, but rail height, carriage length/clearance, their positions, rail spacing and plate thickness are missing. P13-ballscrew-module remains partial for the same missing guide geometry and its other unresolved inputs.
+
+## Hydraulic cylinders
+
+Volume 5 page 30 supplies GB/T 2348 bores (table 21-1-3, bracketed values non-preferred) and rods (21-1-4) and the three GB/T 2349 stroke priority tables (21-1-5..7). Page 331 supplies all 14 GB/T 2878.1 metric O-ring ports (table 21-6-24). Pages 392 and 395 supply the light tie-rod series of section 7.5 (tables 21-6-94 SD basic and 21-6-98 CA/CB), which the handbook prints without a standard number. Transcriptions are `ocr/v5-p30.json`, `v5-p331.json`, `v5-p392.json` and `v5-p395.json`.
+
+The extractor cross-checks every column both cylinder tables print and the chains FP+PJ+PL=HL, W+HL=ZJ and ZJ+FL=XD. Bore 63 prints tie-rod thread M20×1.25 between M10×1.25 (50) and M16×1.5 (80); the row is kept as printed and marked unverified, so it is never used, without claiming a misprint.
+
+`hydraulic_cylinder` takes bore, the bore's B or C rod, a GB/T 2349 stroke, mounting SD or CA and the user dimensions tube wall, head and cap-end thickness (the tables omit them). The piston width is HL − head − cap end, so the piston reaches the head exactly at the stroke. Rod thread KK/A, tie rods DD/TG/BB, cap square E, ports EE (02 column, metric), and the CA eye CD/EW/FL/MR come from the tables; strokes, rods and bores outside them raise conflicts with options. Piston and rod O-ring grooves reuse the GB/T 3452.3 glands; O-rings mated coaxial to `piston_groove`/`rod_groove` are judged by the seal check. Part checks: `seal_groove_from_standard`, `stroke_reachable`, `ports_open`, `tie_rods_clear` and internal `no_interference`.
+
+Simplifications: plain thread bores without thread form, tie rods flush at the head without nuts, tube butting on the caps without spigots, no cushions, throttle valves, guide rings or wipers. Engineering assumptions: 0.1 mm radial running clearance, tie-rod holes DD+1, port feed drillings midway between rod bore and cylinder bore and narrowed below d3 where the annulus requires (note 2 of table 21-6-24 allows a different connecting drilling). Clevis CB and the separate rod-end pieces (table 21-6-102) are not generated.
+
+P21-hydraulic-cylinder is partial: bore 63 is unverified and rod 36 is not a B/C rod of that bore, so the brief raises conflicts; wall and cap thicknesses are missing; guide rings are not modelled.
