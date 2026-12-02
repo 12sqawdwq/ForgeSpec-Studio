@@ -604,8 +604,10 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
                 pb.put(spec.name, spec.label, _coerce(spec.kind, typical[spec.name]), "default", spec.unit, "typical reverse-survey estimate", False)
                 continue
             pb.put(spec.name, spec.label, None, "missing", spec.unit, required=True)
-            # Options also see stated params the family derives later, e.g. clearance_diameter_mm for hole_size.
-            question = _missing_question(ctx, part, spec, {**{k: p.value for k, p in pb.user.items()}, **pb.values})
+            options_values = pb.values
+            if spec.name == "hole_size" and "clearance_diameter_mm" in pb.user:
+                options_values = {**pb.values, "clearance_diameter_mm": pb.user["clearance_diameter_mm"].value}
+            question = _missing_question(ctx, part, spec, options_values)
             ctx.gap(part.id, spec.name, "missing", f"{part.name} 缺少必填参数：{spec.label}", True, question)
 
     if fam.hole_interfaces:
