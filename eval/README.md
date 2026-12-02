@@ -10,6 +10,8 @@
 
 Database tier, no model and no API key: `cd geometry && uv run pytest tests/test_handbook_suite.py`.
 
+The database tier also audits the O-ring, V-belt and tapered-pair support labels against exact dimensions in the installed families and standards. A nearby size is partial support, not permission to change the brief. Other labels remain catalogue judgments.
+
 End to end through the harness: `cd harness && node eval/run.mjs ../eval/handbook-suite.jsonl out.json` (`ONLY=id1,id2` selects cases). The run uses the configured model API.
 
 Standard values in `expect` are review references from the published standards. The evaluator does not interpret free text as an executable threshold or promote a `support` label to an engineering result.
