@@ -53,12 +53,15 @@ jobs:
           CONC: "2"
         run: |
           node eval/run.mjs ../eval/handbook-suite.jsonl results.json
-          node eval/summarize.mjs results.json | tee -a "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
+          node eval/summarize.mjs --record results.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: handbook-suite-results
           path: |
             harness/results.json
+            harness/eval/results/history.csv
+            harness/eval/BASELINE.md
             /tmp/geometry.log
             /tmp/harness.log

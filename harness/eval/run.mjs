@@ -4,6 +4,7 @@
 //   REPEAT=2 ONLY=H1-reducer,H4-bench-vise CONC=4 node eval/run.mjs eval/heldout.json out.json
 // Answers every clarify round with the recommended options. Summarize with eval/summarize.mjs.
 import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { reconcile } from "./acceptance.mjs";
 
 const BASE = process.env.HARNESS ?? "http://127.0.0.1:8787";
@@ -70,6 +71,7 @@ async function runSession(sc, run) {
     ...rec,
     outcome,
     pass: outcome === "pass",
+    built: Boolean(s.build),
     workflowComplete: s.phase === "done",
     acceptance,
     ms: Date.now() - t0,
@@ -101,6 +103,9 @@ const jobs = scenarios.filter((s) => !only || only.has(s.id)).flatMap((sc) => Ar
 // Interleave scenarios so a slow one does not hold all the concurrency slots.
 jobs.sort((a, b) => a[1] - b[1]);
 const results = [];
+const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const { model } = await get("/api/health");
+if (!model) throw Error("Harness did not report a model");
 let next = 0;
 const save = () => writeFileSync(outPath, JSON.stringify([...results].sort((a, b) => a.id.localeCompare(b.id) || a.run - b.run), null, 1));
 await Promise.all(Array.from({ length: CONC }, async () => {
@@ -113,6 +118,7 @@ await Promise.all(Array.from({ length: CONC }, async () => {
       r = { id: sc.id, run, outcome: "driver_crash", detail: String(e) };
     }
     r.workflowComplete ??= false;
+    Object.assign(r, { commit, model, part: sc.part });
     r.acceptance ??= reconcile(sc, { caseId: sc.id, evidence: [] });
     results.push(r);
     save();

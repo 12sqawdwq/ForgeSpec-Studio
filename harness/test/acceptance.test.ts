@@ -21,6 +21,7 @@ test('completed sessions are reconciled against the same frozen requirements, in
   const input = join(dir, 'cases.json'), output = join(dir, 'out.json');
   await writeFile(input, JSON.stringify(scenarios));
   const server = createServer(async (req, res) => {
+    if (req.url === '/api/health') return res.end(JSON.stringify({ model: 'fixture/model' }));
     if (req.method === 'POST') {
       let body = '';
       for await (const chunk of req) body += chunk;
@@ -42,6 +43,8 @@ test('completed sessions are reconciled against the same frozen requirements, in
   const rows = JSON.parse(await readFile(output, 'utf8'));
   const reports = new Map<string, typeof rows[number]['acceptance']>();
   for (const row of rows) {
+    assert.equal(row.model, 'fixture/model');
+    assert.match(row.commit, /^[a-f0-9]{40}$/);
     assert.equal(row.workflowComplete, true);
     assert.equal(row.pass, true);
     reports.set(row.id, row.acceptance);

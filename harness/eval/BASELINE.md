@@ -2,7 +2,7 @@
 
 Command: `REPEAT=3 node eval/run.mjs eval/heldout.json eval/results/baseline-heldout.json`, then `node eval/summarize.mjs eval/results/baseline-heldout.json`. A session passes when it ends in phase `done` with zero failing checks. Every clarify round is answered with the recommended options.
 
-The run was cut short. The DeepSeek account ran out of balance (HTTP 402) during the third round. Four sessions that hit the 402 are excluded, and three in-flight sessions (H2#3, H4#3, H7#2) were never recorded. That leaves 17 valid sessions. The tuned (engine/turbofan, `eval/tuned.json`) and dev (`eval/dev.json`) baselines have not run yet: both need a funded key.
+The run was cut short. The DeepSeek account ran out of balance (HTTP 402) during the third round. Four sessions that hit the 402 are excluded, and three in-flight sessions (H2#3, H4#3, H7#2) were never recorded. That leaves 17 valid sessions. The later tuned run on 82e5c9c (engine/turbofan, `eval/tuned.json`) passed 5/6 with deepseek/deepseek-flash; its raw results are in `results/baseline-tuned.json`. The incomplete held-out run is not a trend baseline.
 
 ## Root causes behind the failing checks
 
@@ -80,3 +80,9 @@ Failing checks and errors per session:
 - H8-quadcopter#2 (checks_fail, 21 tool calls): assembly:interference: bottom_plate ∩ leg_screws#1 = 14.24 mm³; bottom_plate ∩ leg_screws#2 = 14.24 mm³; bottom_plate ∩ leg_screws#3 = 14.24 mm³; bottom_plate ∩ leg_screws#4 = 14.24 mm³; bottom_plate ∩ leg_screws#5 = 14.24 mm³; bottom_plate ∩ 
 
 Excluded 4 session(s) the model provider failed: H5-planetary#3 H6-xy-stage#3 H7-air-compressor#3 H8-quadcopter#3
+
+## Metric history
+
+| commit | model | cohort | sessions | scored | core_match | rounds | build_rate | check_rate | tools | usd |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 82e5c9c7f97aebb333a78bf89c0053ece8ed69fe | deepseek/deepseek-flash | 088a71324f35b63f | 6 | 5 | 1 | 2 | 1 | 0.996441 | 12.666667 | 0.03746 |
