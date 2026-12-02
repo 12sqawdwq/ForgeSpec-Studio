@@ -288,6 +288,8 @@ Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm
 
 To capture a failed or user-reported session without calling a model, run `node harness/eval/capture.mjs <sessionId>` and follow the [regression review and replay instructions](harness/README.md#capture-and-replay-a-regression).
 
+The [handbook catalogue and evaluation instructions](eval/README.md) distinguish exact support from alternatives and describe how to record a commit/model metric baseline without running another session.
+
 To check a fixed case against independently declared requirements offline, run `node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-observed.json`. See the [evidence format and assembly coverage matrix](eval/README.md#fixed-case-engineering-acceptance). A completed workflow alone does not establish an engineering pass.
 
 ## Status

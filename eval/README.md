@@ -10,9 +10,15 @@
 
 Database tier, no model and no API key: `cd geometry && uv run pytest tests/test_handbook_suite.py`.
 
+The database tier also audits the O-ring, V-belt and tapered-pair support labels against exact dimensions in the installed families and standards. A nearby size is partial support, not permission to change the brief. Other labels remain catalogue judgments.
+
 End to end through the harness: `cd harness && node eval/run.mjs ../eval/handbook-suite.jsonl out.json` (`ONLY=id1,id2` selects cases). The run uses the configured model API.
 
 Standard values in `expect` are review references from the published standards. The evaluator does not interpret free text as an executable threshold or promote a `support` label to an engineering result.
+
+From `harness`, `node eval/summarize.mjs --record results.json` appends one batch row to `eval/results/history.csv` and regenerates the trend in `eval/BASELINE.md`. Run the driver and harness from the same clean revision. The gate compares the last reviewed row with the same model and case IDs/repetitions. A new cohort has no comparison. Review and commit both files from the workflow artifact to promote a baseline; CI never pushes them. Do not promote an incomplete run or compare changed prompts under reused IDs.
+
+`core_match` is the fraction of scored sessions containing all independently listed core part families in `core-families.json`; extra families and quantities are not scored. Unlabelled cases are excluded, not failures or successes. `build_rate` counts sessions with a build (non-null bbox for the historical tuned run); `check_rate` is passing checks divided by executed checks, including warnings in the denominator. Neither is an engineering acceptance rate. `rounds`, `tools` and `usd` are session means; cost is reported model list cost, not an invoice. Missing measurements are blank, not zero. Provider failures invalidate the gate. A rate loss over 10 percentage points, a mean increase over 25%, or loss of a previously measured metric fails the comparison.
 
 ## Fixed-case engineering acceptance
 

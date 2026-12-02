@@ -1,0 +1,7 @@
+{
+  "P08-taper-roller-pair": ["bearing_pair", "shaft"],
+  "P11-oring-groove": ["o_ring_piston"],
+  "P14-v-belt-drive": ["v_belt_pulley", "v_belt"],
+  "E1-inline4-detailed": ["engine_block", "main_bearing_cap", "oil_pan", "cylinder_head", "camshaft", "valve_cover", "crankshaft", "flywheel", "connecting_rod", "piston", "piston_pin"],
+  "E2-inline4-concept": ["engine_block", "main_bearing_cap", "oil_pan", "cylinder_head", "camshaft", "valve_cover", "crankshaft", "flywheel", "connecting_rod", "piston", "piston_pin"]
+}

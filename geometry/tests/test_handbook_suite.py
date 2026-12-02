@@ -7,6 +7,8 @@ from pathlib import Path
 import pytest
 
 from forgespec_geo import standards_db as S
+from forgespec_geo import belts, library, seals
+from forgespec_geo.families import FAMILIES
 
 SUITE = Path(__file__).resolve().parents[2] / "eval" / "handbook-suite.jsonl"
 CASES = [json.loads(line) for line in SUITE.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -33,3 +35,14 @@ def test_database_finds_the_source_tables(con, case):
         assert hits, f"{case['id']}: nothing found for {q['q']}"
         if "table" in q:
             assert q["table"] in hits, f"{case['id']}: {q['q']} does not find table {q['table']}"
+
+
+def test_reviewed_support_matches_exact_case_dimensions():
+    status = {c["id"]: c["support"] for c in CASES}
+    assert {"o_ring_piston", "v_belt", "v_belt_pulley", "bearing_pair"} <= FAMILIES.keys()
+    ring = seals.gland("o_ring_piston", dict(bore_diameter_mm=80, o_ring_section_mm=3.55, service="static"))["ring"]
+    assert status["P11-oring-groove"] == ("supported" if ring and ring["d1"] == 75 else "partial")
+    belt = belts.drive_design("A", 100, 250, 500)
+    assert status["P14-v-belt-drive"] == ("supported" if abs(belt["a_std"] - 500) <= 0.5 else "partial")
+    pair = library.get("GB/T 297", "30208")
+    assert (pair["d"], pair["D"]) == (40, 80) and status["P08-taper-roller-pair"] == "supported"

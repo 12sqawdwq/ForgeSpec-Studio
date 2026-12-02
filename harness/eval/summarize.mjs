@@ -1,8 +1,10 @@
 // Summarizes eval/run.mjs output: per-scenario pass rate, tool calls, and failure modes.
 // Usage: node eval/summarize.mjs eval/results/a.json [eval/results/b.json ...]   (Markdown to stdout)
 import { readFileSync } from "node:fs";
+import { recordHistory } from "./history.mjs";
 
-const files = process.argv.slice(2);
+const record = process.argv[2] === "--record";
+const files = process.argv.slice(record ? 3 : 2);
 if (!files.length) throw new Error("usage: node eval/summarize.mjs <results.json>...");
 const all = files.flatMap((f) => JSON.parse(readFileSync(f, "utf8")));
 // Sessions the model provider failed (no balance, rate limits) say nothing about the harness.
@@ -117,3 +119,9 @@ for (const r of rows.filter((x) => !x.pass)) {
 }
 if (infra.length) lines.push("", `Excluded ${infra.length} session(s) the model provider failed: ${infra.map((r) => `${r.id}#${r.run}`).join(" ")}`);
 console.log(lines.join("\n"));
+if (record) {
+  if (!all.length || all.some(r => r.commit !== all[0].commit || r.model !== all[0].model)) throw Error("record one commit and model at a time");
+  const { comparison, failures } = recordHistory(all, rows, all[0].commit, all[0].model, new URL("./", import.meta.url));
+  console.log(`Metric gate: ${comparison}. ${failures.join("; ")}`);
+  if (failures.length) process.exitCode = 1;
+}
