@@ -1,5 +1,5 @@
 // HTTP client for the internal geometry service (geometry/forgespec_geo/server.py).
-import type { Check, DesignSpec, Gap, ImageRef, Question } from "../../contract/api.ts";
+import type { AcceptanceProbe, BuildResult, Check, DesignSpec, Gap, ImageRef, Question } from "../../contract/api.ts";
 
 export interface Analysis {
   design: DesignSpec;
@@ -63,6 +63,10 @@ export class GeometryClient {
   }
   check(jobId: string) {
     return this.serial(() => this.call<{ checks: Check[] }>("/check", { method: "POST", body: JSON.stringify({ jobId }) }));
+  }
+  measure(jobId: string, probes: AcceptanceProbe[]) {
+    return this.serial(() => this.call<{ evidence: NonNullable<BuildResult["acceptanceEvidence"]>["evidence"] }>(
+      `/jobs/${encodeURIComponent(jobId)}/measure`, { method: "POST", body: JSON.stringify({ probes }) }));
   }
   inputView(jobId: string, camera: { azimuth: number; elevation: number; roll: number }, alpha_input?: string) {
     return this.serial(() => this.call<{ png: string; silhouette: { iou: number; inputHoles: number; renderHoles: number } | null }>(

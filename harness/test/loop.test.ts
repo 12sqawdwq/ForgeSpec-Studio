@@ -107,11 +107,18 @@ test("mounting block: clarify with recommended answers, then build with passing 
     fauxAssistantMessage(fauxText("完成：4 x M6x20，检查全部通过。")),
   ]);
 
-  const created = (await (await app.request("/api/sessions", json({ prompt: "生成一个 100x60x20mm 安装块，四角 M6 沉孔" }))).json()) as SessionState;
+  // An eval driver sends what to measure, never the expected value; the model does not see it.
+  const screws = { standard: "ISO 4762" }, base = { family: "block" };
+  const acceptance = { caseId: "block", probes: [
+    { requirementId: "edge", measure: { kind: "edgeDistance", part: screws, from: base, axis: "x", index: 1 } },
+    { requirementId: "fit", measure: { kind: "check", suffix: ":fit", part: screws } },
+  ] };
+  const created = (await (await app.request("/api/sessions", json({ prompt: "生成一个 100x60x20mm 安装块，四角 M6 沉孔", acceptance }))).json()) as SessionState;
   await idle();
   let s = (await (await app.request(`/api/sessions/${created.id}`)).json()) as SessionState;
 
   assert.match(shapedContext, /harness state/);
+  assert.doesNotMatch(shapedContext, /edgeDistance|ISO 4762"/);
   assert.equal(s.phase, "clarify");
   assert.deepEqual(s.gaps.filter((g) => g.required).map((g) => g.id).sort(), GAPS);
   const block = s.design!.parts.find((p) => p.id === "block")!;
@@ -137,6 +144,21 @@ test("mounting block: clarify with recommended answers, then build with passing 
   assert.ok(s.build && s.build.checks.length > 5);
   assert.deepEqual(s.build.checks.filter((c) => c.status !== "pass"), []);
   assert.equal(faux.getPendingResponseCount(), 0);
+  const observed = (b: SessionState["build"]) => b?.acceptanceEvidence?.evidence.map((e) => "observed" in e ? [e.requirementId, e.observed, e.source.split(" ")[0]] : [e.requirementId, e.missing]);
+  const first = s.build.jobId;
+  assert.deepEqual(observed(s.build), [["edge", 10, first], ["fit", "pass", first]]);
+
+  // Evidence belongs to the job it measured: a changed design drops it until the next build measures again.
+  assert.equal((await app.request(`/api/sessions/${s.id}/params`, json({ partId: "block", name: "edge_distance_mm", value: 15 }))).status, 202);
+  s = (await (await app.request(`/api/sessions/${s.id}`)).json()) as SessionState;
+  assert.equal(s.build?.jobId, first);
+  assert.equal(s.build?.acceptanceEvidence, undefined);
+  assert.equal((await app.request(`/api/sessions/${s.id}/build`, { method: "POST" })).status, 202);
+  await idle();
+  s = (await (await app.request(`/api/sessions/${s.id}`)).json()) as SessionState;
+  assert.ok(s.build && s.build.jobId !== first);
+  assert.deepEqual(observed(s.build), [["edge", 15, s.build.jobId], ["fit", "pass", s.build.jobId]]);
+  assert.equal((await app.request(`/api/sessions/${s.id}/build`, json({ acceptance: { caseId: "x", probes: [{ requirementId: "edge", measure: {}, expected: 10 }] } }))).status, 400);
 
   const glb = await app.request(s.build.artifacts.glb);
   assert.equal(glb.status, 200);

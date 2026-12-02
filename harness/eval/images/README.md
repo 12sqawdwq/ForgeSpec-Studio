@@ -23,15 +23,18 @@ For a new live failure, start with `node eval/capture.mjs SESSION_ID --class 'ch
 
 Each case in `cases.json` declares `requirements` for the shared gate in `harness/eval/acceptance.mjs`. Only `block-sketch` shows more than one part, so it carries 14 relationships with values taken from the sketch callouts, not from the build: block extents 100 × 60 × 20, four screws, each screw axis 10 mm from the nearest end and side face, screw fit and no interference, each ±0.01 mm. The other five cases show a single part and mark their one relationship `notApplicable` with the reason. The gate never passes a case with zero required relationships, so those cases stay at engineering pass false; their dimensions are scored by the image truth table instead.
 
-`block-sketch-design.json` is the design the live image session built at 079f341 (job `8cb7ad8beda0`): image observation, decomposition with evidence and recommended answers produced it, so the nominal case went through the real image path. `block-evidence.py` emits observations only; measured extents come from the exported STEP solids and screw positions from the placed nodes. From `geometry/`:
+Each block-sketch requirement also has a `measure` probe: what to measure (a placed solid's extent, a screw count, a screw axis's distance to the base solid's faces, or a pass/fail check), selected by part family or standard rather than by the model's part ids. `eval/run.mjs` sends only the requirement ids and probes with the new session; expected values stay in the manifest. After each check the harness asks geometry (`POST /jobs/:id/measure`) to measure that job and returns the result as `build.acceptanceEvidence`, with the job id in each source. Any re-analysis or refused build clears it, so a changed design never shows the previous job's evidence. A probe that cannot be measured is reported as missing.
+
+Replay without model or vision calls: the saved image session (`e16b1a43`, built at 079f341) on a copy of the session database, harness with `FORGESPEC_VISION=off`, real geometry service. `POST /api/sessions/:id/build` accepts the same `acceptance` field for a saved session. Nominal: new job, 14/14 proven. After `POST /params` sets `edge_distance_mm` 15, evidence is gone until the rebuild; the new job's valid, interference-free solids contradict all eight edge distances. A clone of that session with the mates removed is refused (409, unlocated screws) and keeps no evidence, so all 14 stay unverified instead of inheriting the previous job's proof.
+
+A live `ONLY=block-sketch` run with these probes (session `c94dc4b2`, $0.014) passed the legacy check gate but built only the block: extents 3/3 and interference proven, screw count contradicted (0 of 4), edge distances and fit unverified because no screw was placed; engineering pass false, 5/14 relationships tested.
+
+`block-sketch-design.json` is the design the saved session `e16b1a43` built (job `8cb7ad8beda0`). From `geometry/`, `block-evidence.py` runs the same probes without the harness:
 
 ```sh
-PYTHONPATH=. uv run --frozen python ../harness/eval/images/block-evidence.py nominal --job 8cb7ad8beda0 > /tmp/live.json   # the live job, if present
-PYTHONPATH=. uv run --frozen python ../harness/eval/images/block-evidence.py wrong-edge > /tmp/wrong.json             # valid solids, holes at 15 mm
+PYTHONPATH=. uv run --frozen python ../harness/eval/images/block-evidence.py wrong-edge > /tmp/wrong.json   # also nominal, missing-mate
 node ../harness/eval/acceptance.mjs <(jq '.[]|select(.id=="block-sketch")' ../harness/eval/images/cases.json) /tmp/wrong.json
 ```
-
-Results at 16f1eb5 plus this change: the live job and the rebuilt nominal prove 14/14; `wrong-edge` builds valid, interference-free solids that pass every CAD check but contradicts all eight edge distances; `missing-mate` is refused by the build (unlocated screws), so all 14 stay unverified rather than passing. The live harness does not yet attach `build.acceptanceEvidence`, so `eval/run.mjs` still reports these requirements as unverified for live sessions.
 
 ## End-to-end run
 

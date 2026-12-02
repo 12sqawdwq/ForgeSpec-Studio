@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from . import library as L
 from . import rules as RL
 from . import standards as S
+from .acceptance import measure
 from .analysis import analyze
 from .build import build, check, job_file
 from .families import catalog
@@ -78,6 +79,20 @@ async def check_endpoint(body: dict[str, Any] = Body(...)):
     if checks is None:
         raise HTTPException(404, "unknown job")
     return {"jobId": body.get("jobId"), "checks": checks}
+
+
+@app.post("/jobs/{job_id}/measure")
+async def measure_endpoint(job_id: str, body: dict[str, Any] = Body(...)):
+    probes = body.get("probes")
+    if not job_id.isalnum():
+        raise HTTPException(404, "unknown job")
+    if not isinstance(probes, list) or not all(isinstance(p, dict) for p in probes):
+        raise HTTPException(400, "probes must be a list of objects")
+    async with _lock:
+        evidence = await asyncio.to_thread(measure, job_id, probes)
+    if evidence is None:
+        raise HTTPException(404, "unknown job")
+    return {"jobId": job_id, "evidence": evidence}
 
 
 class ViewRequest(BaseModel):

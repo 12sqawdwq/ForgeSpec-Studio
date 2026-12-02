@@ -42,7 +42,10 @@ async function runSession(sc, run) {
   const deadline = t0 + TIMEOUT_MS;
   const rec = { id: sc.id, run, style: sc.style, revision };
   const images = sc.image ? [{ name: 'input' + (sc.image.endsWith('.jpg') ? '.jpg' : '.png'), mime: sc.image.endsWith('.jpg') ? 'image/jpeg' : 'image/png', data: readFileSync(resolve(dirname(setPath), sc.image)).toString('base64') }] : undefined;
-  const res = await post("/api/sessions", { prompt: sc.prompt, images });
+  // Only what to measure goes to the harness; expected values stay in the manifest for reconcile().
+  const probes = (sc.requirements ?? []).filter((r) => r.measure).map((r) => ({ requirementId: r.id, measure: r.measure }));
+  const measuring = probes.length ? { caseId: sc.id, probes } : undefined;
+  const res = await post("/api/sessions", { prompt: sc.prompt, images, acceptance: measuring });
   if (!res.ok) return { ...rec, outcome: "create_failed", detail: await res.text() };
   let s = await res.json();
   rec.sessionId = s.id;

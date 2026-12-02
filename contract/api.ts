@@ -157,6 +157,20 @@ export interface BuildResult {
   bboxMm?: [number, number, number];
 }
 
+/** What to measure for one requirement of a reviewer-owned acceptance manifest; never the expected value.
+ * A part selector matches a part's family or standard designation (e.g. { standard: "ISO 4762" }). */
+export interface AcceptanceProbe {
+  requirementId: string;
+  measure:
+    | { kind: "count"; part: PartSelector }
+    | { kind: "extent"; part: PartSelector; axis: "x" | "y" | "z" }
+    | { kind: "edgeDistance"; part: PartSelector; from: PartSelector; axis: "x" | "y" | "z"; index: number }
+    | { kind: "check"; id: string }
+    | { kind: "check"; suffix: string; part: PartSelector };
+}
+export type PartSelector = { family?: string; standard?: string };
+export interface AcceptanceRequest { caseId: string; probes: AcceptanceProbe[] }
+
 // "observe" runs before decompose, and again after images are added, only in sessions with images.
 export type Phase = "observe" | "decompose" | "parametrize" | "clarify" | "build" | "check" | "done" | "error";
 
@@ -311,7 +325,9 @@ export interface TokenUsage {
 }
 
 // REST
-// POST /api/sessions                       body { prompt: string; images?: ImageUpload[] } -> SessionState  (prompt may be empty when images are sent)
+// POST /api/sessions                       body { prompt: string; images?: ImageUpload[]; acceptance?: AcceptanceRequest } -> SessionState  (prompt may be empty when images are sent)
+//   acceptance is for evaluation drivers: after each check, build.acceptanceEvidence measures the current job for those probes.
+//   It is not shown to the model. POST /api/sessions/:id/build accepts the same field for replaying a saved session.
 // POST /api/sessions/:id/images            body { images: ImageUpload[]; text?: string }    -> 202  (add images in a later turn; reruns observe, then parametrize)
 // GET  /api/sessions/:id/images/:imageId                                                      -> image file with its mime type
 //   Image errors: 400 malformed or more than MAX_IMAGES_PER_SESSION in the session, 413 larger than MAX_IMAGE_BYTES,

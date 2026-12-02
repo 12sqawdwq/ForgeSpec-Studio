@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { streamSSE } from "hono/streaming";
-import { checkImageUploads, MAX_IMAGE_BYTES, MAX_IMAGES_PER_SESSION, type SessionEvent } from "../../contract/api.ts";
+import { type AcceptanceRequest, checkImageUploads, MAX_IMAGE_BYTES, MAX_IMAGES_PER_SESSION, type SessionEvent } from "../../contract/api.ts";
 import { parseStandardBrief } from "./fastpath.ts";
 import { type Deps, DesignSession, newInternal, newState } from "./loop.ts";
 
@@ -16,6 +16,16 @@ const pendingObservation = (s: DesignSession) => s.state.images.some((i) => !i.o
 const observationConflict = { error: "all images must be observed before continuing the design" };
 
 export const imagesOnlyPrompt = (n: number) => `按附图（${n} 张）反求这个零件`;
+
+const acceptanceError = "acceptance must be { caseId: string; probes: { requirementId: string; measure: object }[] }";
+/** undefined when absent, null when malformed. Probes carry what to measure, never expected values. */
+function acceptanceRequest(v: unknown): AcceptanceRequest | undefined | null {
+  if (v === undefined) return undefined;
+  const a = v as AcceptanceRequest;
+  const ok = typeof a?.caseId === "string" && a.caseId.length > 0 && Array.isArray(a.probes) &&
+    a.probes.every((p) => typeof p?.requirementId === "string" && p.measure !== null && typeof p.measure === "object" && !("expected" in p));
+  return ok ? { caseId: a.caseId, probes: a.probes.map(({ requirementId, measure }) => ({ requirementId, measure })) } : null;
+}
 
 export function createApp(deps: Deps) {
   const sessions = new Map<string, DesignSession>();
@@ -74,12 +84,14 @@ export function createApp(deps: Deps) {
 
   app.post("/api/sessions", imageBodyLimit, async (c) => {
     const body = await c.req.json().catch(() => ({}));
+    const acceptance = acceptanceRequest(body?.acceptance);
+    if (acceptance === null) return c.json({ error: acceptanceError }, 400);
     const checked = checkImageUploads(body?.images);
     if (!checked.ok) return c.json({ error: checked.error, image: checked.image }, checked.status);
     // A session may start from images alone; the brief then asks for the part they show.
     const prompt = String(body?.prompt ?? "").trim() || (checked.images.length ? imagesOnlyPrompt(checked.images.length) : "");
     if (!prompt) return c.json({ error: "prompt or images are required" }, 400);
-    const s = new DesignSession(deps, newState(randomUUID(), prompt, deps.model.name), newInternal());
+    const s = new DesignSession(deps, newState(randomUUID(), prompt, deps.model.name), { ...newInternal(), ...(acceptance ? { acceptance } : {}) });
     s.state.images = deps.store.addImages(s.state.id, checked.images);
     sessions.set(s.state.id, s);
     s.state.running = true;
@@ -164,6 +176,9 @@ export function createApp(deps: Deps) {
     if (pendingObservation(s)) return c.json(observationConflict, 409);
     if (s.state.running) return c.json({ error: "session is running" }, 409);
     if (!s.state.design) return c.json({ gaps: [], error: "no design yet" }, 409);
+    const acceptance = acceptanceRequest((await c.req.json().catch(() => ({})))?.acceptance);
+    if (acceptance === null) return c.json({ error: acceptanceError }, 400);
+    if (acceptance) s.internal.acceptance = acceptance;
     await s.reanalyze();
     const gaps = s.state.gaps.filter((g) => g.required);
     if (gaps.length) return c.json({ gaps }, 409);

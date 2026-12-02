@@ -1,6 +1,7 @@
 // One design session: phase state machine, gate, context shaping, event bridge and run driver.
 import { Agent, type AgentEvent, type AgentMessage, type AgentTool } from "@earendil-works/pi-agent-core";
 import type {
+  AcceptanceRequest,
   BuildResult,
   Check,
   CheckedImage,
@@ -29,6 +30,7 @@ export interface Internal {
   structureErrors?: string[]; // errors from the last analysis; gaps are not computed while they exist
   answerCounts?: Record<string, number>; // gap id -> times the user answered it
   imageAnswers?: Record<string, string>;
+  acceptance?: AcceptanceRequest; // evaluation probes; never shown to the model
   repairRounds?: number; // failed checks sent back to the model in the current run
   toolCalls?: number; // tool calls in the current run, capped by MAX_TOOL_CALLS
 }
@@ -248,6 +250,7 @@ export class DesignSession {
   }
 
   applyAnalysis(a: Analysis) {
+    this.dropAcceptanceEvidence();
     this.state.design = a.design;
     this.state.gaps = a.gaps;
     this.internal.suggestions = a.questions.filter(q => !q.gapIds.some(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id))).map((q) => ({ ...q, ...this.questionRegions(q.gapIds) }));
@@ -256,7 +259,13 @@ export class DesignSession {
     this.emitState();
   }
 
+  /** Evidence describes the job it measured; once the design is analyzed again it may no longer match. */
+  private dropAcceptanceEvidence() {
+    if (this.state.build) delete this.state.build.acceptanceEvidence;
+  }
+
   async reanalyze(images?: ImageRef[], affectedPartIds?: string[]): Promise<Analysis> {
+    this.dropAcceptanceEvidence();
     const a = await this.geo.analyze(this.state.design, images, affectedPartIds);
     if (!a.errors.length) {
       this.internal.structureErrors = [];
@@ -331,7 +340,10 @@ export class DesignSession {
     const required = this.state.gaps.filter((g) => g.required);
     if (required.length) return { ok: false, errors: [`build refused: required gaps remain: ${required.map((g) => g.id).join(", ")}`] };
     const out = await this.geo.build(this.state.design);
-    if (!out.ok) return out;
+    if (!out.ok) {
+      this.dropAcceptanceEvidence();
+      return out;
+    }
     if (out.design) this.state.design = out.design;
     const base = `/api/sessions/${this.state.id}/artifacts/${out.jobId}`;
     this.state.build = {
@@ -356,6 +368,7 @@ export class DesignSession {
     for (const image of this.state.images) checks.push(...await this.inputChecks(b.jobId, image));
     if (this.state.images.length) this.deps.store.saveReviewedChecks(b.jobId, checks);
     b.checks = checks;
+    if (this.internal.acceptance) b.acceptanceEvidence = await this.acceptanceEvidence(b.jobId, this.internal.acceptance);
     const failed = checks.filter((c) => c.status === "fail");
     if (failed.length && this.inAgentRun && rounds < MAX_REPAIR_ROUNDS) {
       // Back to parametrize with the failures; the model repairs, then code rebuilds and re-checks.
@@ -366,6 +379,16 @@ export class DesignSession {
       this.setPhase("done");
     }
     return checks;
+  }
+
+  private async acceptanceEvidence(jobId: string, { caseId, probes }: AcceptanceRequest): Promise<BuildResult["acceptanceEvidence"]> {
+    try {
+      return { caseId, evidence: (await this.geo.measure(jobId, probes)).evidence };
+    } catch (err) {
+      // Fallback: a failed measurement leaves every requirement unverified instead of dropping it.
+      const missing = `measurement of ${jobId} failed: ${err instanceof Error ? err.message : String(err)}`;
+      return { caseId, evidence: probes.map((p) => ({ requirementId: p.requirementId, missing })) };
+    }
   }
 
   private async inputChecks(jobId: string, image: ImageRef): Promise<Check[]> {
