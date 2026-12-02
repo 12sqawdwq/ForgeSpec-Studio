@@ -509,6 +509,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "workshop", title: "Hand controls and machined features",
+    items: [
+      {slug:"wheel", tilt:95, label:"160 mm keyed wheel, M10 x 80 grip", spec:one({...custom("w","handwheel",{diameter_mm:160,bore_diameter_mm:16}),material:"HT200"})},
+      {slug:"knob", tilt:125, label:"M6 knob, knurl envelope only", spec:one({...custom("k","knurled_knob",{diameter_mm:30,height_mm:20,module_mm:0.3,thread:"M6"}),material:"aluminium"})},
+      {slug:"table", tilt:70, label:"Three 14 mm through T-slots", spec:one({...custom("t","t_slot_table",{length_mm:400,width_mm:250,height_mm:60,slot_count:3,slot_width_mm:14,pitch_mm:80}),material:"HT250"})},
+      {slug:"shaft", tilt:100, label:"C1 shaft, B2.5 centres", spec:one({...custom("s","shaft_ends",{left_length_mm:60,middle_length_mm:100,right_length_mm:80,left_diameter_mm:30,middle_diameter_mm:40,right_diameter_mm:35,chamfer_mm:1,center_diameter_mm:2.5}),material:"45 steel"})},
+    ],
+  },
+  {
     category: "structural", title: "Custom structural parts",
     items: [
       { slug: "block", label: "Block, 4x M6 counterbore", spec: one(custom("p", "block", { length_mm: 100, width_mm: 60, height_mm: 20, hole_pattern: "corners", hole_size: "M6", hole_type: "counterbore", edge_distance_mm: 10 })) },

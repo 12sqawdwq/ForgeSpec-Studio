@@ -3258,3 +3258,35 @@ SPECS.append({**_OCR, 'id': 'Geneva ratios', 'vol': 1, 'pages': [1806], 'table':
               'columns': {'designation': 'slot count', 'slots': 'radial slots', 'lambda': 'r/a', 'zeta': 'R/a'}, 'extract': geneva_ratios})
 
 SPECS.extend(hoisting_specs(_ocr_rows, _flag))
+
+def workshop_rows(_, spec):
+    caption, std = spec['table'].split(',')[0], spec['cites'].split(' and ')[0]
+    rows, issues = [], []
+    for page, r in _ocr_rows(caption, std):
+        if caption == '10-1-22':
+            if page != 1587:
+                continue
+            r.update(next(c for p, c in _ocr_rows(caption, std) if p == 1588 and c['D'] == r['D']))
+            r.update(next(c for _, c in _ocr_rows('10-1-5', 'JB/T 7270.5') if c['thread'] == r['thread'] and c['L'] == r['handle_L']))
+            ok = r['d'] < r['d2'] < r['d3'] < r['D2'] < r['D1'] < r['D'] and r['l'] <= r['B'] < r['H']
+        elif caption == '1-5-14':
+            ok = r['A'] < r['Bmin'] <= r['Bmax'] < min(r['pitches']) and r['Cmin'] <= r['Cmax'] < r['Hmin'] <= r['Hmax']
+        elif caption == '1-5-21':
+            ok = abs(r['P'] - math.pi*r['m']) < 0.00051 and abs(r['h'] - (0.785*r['m']-0.414*r['r'])) < 0.001
+        else:
+            ok = r['d'] < r['D1'] < r['D2'] and r['t'] > 0 and r['l2'] > 0
+        rows.append(_flag(dict(designation=str(r[spec['selector']]), **r), ok, issues, 'feature dimensions or mating series'))
+    return rows, issues
+
+
+for std, year, volume, pages, table, family, key, en, zh in [
+    ('GB/T 158',1996,1,[461],'1-5-14','t_slot_table','A','Selected through T-slot sections and pitches','工作台通槽截面与槽距选列'),
+    ('GB/T 6403.3',2008,1,[465],'1-5-21','knurled_knob','m','Knurl module, height, radius and pitch','滚花模数、高度、半径与节距'),
+    ('GB/T 145',2001,1,[458],'1-5-8','shaft_ends','d','Selected type B protected centre holes','B 型带护锥中心孔选列'),
+    ('JB/T 7273.3',1994,2,[1576,1587,1588],'10-1-22, 10-1-5','handwheel','D','Type B wheel and matching type A rotating grip, 16 x 160','B 型手轮与配套 A 型转动手柄，16×160'),
+]:
+    cites = std if family != 'handwheel' else 'JB/T 7273.3 and JB/T 7270.5'
+    cols = {k:k for _, row in _ocr_rows(table.split(',')[0],std) for k in row}
+    if family == 'handwheel':
+        cols.update({k:k for _, row in _ocr_rows('10-1-5','JB/T 7270.5') for k in row})
+    SPECS.append({**_OCR,'id':std,'cites':cites,'year':year,'vol':volume,'pages':pages,'table':table,'family':family,'selector':key,'title':en,'title_zh':zh,'description_en':en,'description_zh':zh,'columns':{'designation':key,**cols},'extract':workshop_rows})

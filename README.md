@@ -29,6 +29,12 @@ The `crane_hook` model uses the selected shank dimensions; its bow is a user-siz
 
 `cam_follower` builds the cam face from roller displacement, `geneva` sizes the wheel and crank from the selected slot count, and `four_bar` checks whether the specified input link can make a full turn. The gallery shows one pose per mechanism. The roller has no guide, the Geneva driver has no dwell lock, and the linkage has plain pins without retaining rings. Interference checks apply only to the displayed pose.
 
+### Hand controls and machined features
+
+![Keyed handwheel, plain knurl envelope, through T-slots and centre-drilled shaft](docs/images/gallery/workshop.png)
+
+`t_slot_table` cuts open T-slots with the selected GB/T 158 section and pitch. `handwheel` fits a keyed 16 mm bore and a separate M10 × 80 grip envelope to a 160 mm wheel; it does not model the rotating sleeve. `knurled_knob` reports the knurl dimensions and drills the M6 pilot without cutting the teeth or thread. `shaft_ends` cuts chamfers and protected B centres on a three-step shaft; shoulder reliefs and fillets are not modeled.
+
 ### External gear pump rotors (partial assembly)
 
 ![Two spur gears and their shafts in the workbench, without the pump housing](docs/images/gallery/pump-rotors.png)

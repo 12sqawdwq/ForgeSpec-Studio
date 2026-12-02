@@ -7,6 +7,7 @@ from itertools import combinations
 from typing import Any
 
 from . import standards as S
+from . import workshop
 from .families import FAMILIES, expected_bbox, hole_frames, hole_sets
 
 INTERFERENCE_TOL_MM3 = 0.01
@@ -116,6 +117,9 @@ def run_checks(job) -> list[dict[str, Any]]:
                 run = (top.bounding_box().size.X-bottom.bounding_box().size.X)/2
                 expected = bb.Z*limits('cast_shell')['draft_run_per_rise']
                 out.append(_check(f'{pid}:draft_applied','part','pass' if abs(run-expected)<1e-4 else 'fail',f'Outer top-to-bottom draft run {run:g} mm; expected {expected:g} mm',pid))
+        if part.get('family') in workshop.SERIES:
+            for name, passed, message in workshop.feature_checks(part['family'], _values(part), shape):
+                out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
         if part.get('material') == 'HT250':
             properties = next((r.get('materialProperties') for r in bom(design) if r['partId']==pid), None)
             out.append(_check(f"{pid}:material_from_standard", "part", "pass" if properties else "fail", 'Grey iron class density and separate-bar tensile minimum in BOM', pid))
