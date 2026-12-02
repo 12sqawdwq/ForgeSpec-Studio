@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       cases:
-        description: Comma-separated case ids; empty runs every case marked supported
+        description: 'all, supported (default), or comma-separated case IDs'
         default: ""
       repeat:
         description: Sessions per case
@@ -15,22 +15,21 @@ on:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     env:
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      ONLY: ${{ inputs.cases || 'supported' }}
+      REPEAT: ${{ inputs.repeat }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Pick cases
+      - name: Verify session plan
         run: |
-          if [ -n "${{ inputs.cases }}" ]; then ids="${{ inputs.cases }}"; else
-            ids=$(node -e 'const fs=require("fs");console.log(fs.readFileSync("eval/handbook-suite.jsonl","utf8").split("\n").filter(Boolean).map(JSON.parse).filter(c=>c.support==="supported").map(c=>c.id).join(","))')
-          fi
-          echo "ONLY=$ids" >> "$GITHUB_ENV"
-          echo "Cases: $ids"
+          node harness/eval/run.mjs --plan eval/handbook-suite.jsonl
+          test -n "$DEEPSEEK_API_KEY" || { echo 'DEEPSEEK_API_KEY is not configured'; exit 1; }
       - name: Start geometry service
         working-directory: geometry
         run: |
@@ -43,13 +42,12 @@ jobs:
           nohup npm start > /tmp/harness.log 2>&1 &
       - name: Wait for services
         run: |
-          for port in 8788 8787; do
-            for i in $(seq 90); do curl -s -o /dev/null "http://127.0.0.1:$port/" && break; sleep 2; done
+          for endpoint in 8788/health 8787/api/health; do
+            curl --fail --silent --show-error --retry 90 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$endpoint"
           done
       - name: Run suite
         working-directory: harness
         env:
-          REPEAT: ${{ inputs.repeat }}
           CONC: "2"
         run: |
           node eval/run.mjs ../eval/handbook-suite.jsonl results.json

@@ -290,6 +290,8 @@ To capture a failed or user-reported session without calling a model, run `node 
 
 The [handbook catalogue and evaluation instructions](eval/README.md) distinguish exact support from alternatives and describe how to record a commit/model metric baseline without running another session.
 
+Preview the full handbook run without a key: `ONLY=all REPEAT=1 node harness/eval/run.mjs --plan eval/handbook-suite.jsonl`.
+
 To check a fixed case against independently declared requirements offline, run `node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-observed.json`. See the [evidence format and assembly coverage matrix](eval/README.md#fixed-case-engineering-acceptance). A completed workflow alone does not establish an engineering pass.
 
 ## Status

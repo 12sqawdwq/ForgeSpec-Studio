@@ -11,8 +11,9 @@ import { scoreImage } from "./image-score.mjs";
 
 const BASE = process.env.HARNESS ?? "http://127.0.0.1:8787";
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-const [setPath, outPath] = process.argv.slice(2);
-if (!setPath || !outPath) throw new Error("usage: node eval/run.mjs <scenarios.json> <out.json>");
+const planOnly = process.argv[2] === "--plan";
+const [setPath, outPath] = process.argv.slice(planOnly ? 3 : 2);
+if (!setPath || (!planOnly && !outPath)) throw new Error("usage: node eval/run.mjs [--plan] <scenarios.json> [out.json]");
 const REPEAT = Number(process.env.REPEAT ?? 3);
 const CONC = Number(process.env.CONC ?? 4);
 const MAX_ROUNDS = 7;
@@ -118,8 +119,20 @@ async function runSession(sc, run) {
 
 const text = readFileSync(setPath, "utf8");
 const scenarios = setPath.endsWith(".jsonl") ? text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)) : JSON.parse(text);
-const only = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
-const jobs = scenarios.filter((s) => !only || only.has(s.id)).flatMap((sc) => Array.from({ length: Number(process.env.REPEAT ?? sc.repeat ?? REPEAT) }, (_, k) => [sc, k + 1]));
+const selection = process.env.ONLY || "all";
+const ids = new Set(selection.split(",").map(id => id.trim()));
+const selected = scenarios.filter(s => selection === "all" || (selection === "supported" ? s.support === "supported" : ids.has(s.id)));
+if (!selected.length || (!["all", "supported"].includes(selection) && selected.length !== ids.size)) throw Error("empty selection or unknown case ID");
+if (!Number.isSafeInteger(CONC) || CONC < 1) throw Error("invalid concurrency");
+const jobs = selected.flatMap(sc => {
+  const count = Number(process.env.REPEAT ?? sc.repeat ?? REPEAT);
+  if (!Number.isSafeInteger(count) || count < 1) throw Error("invalid repeat count");
+  return Array.from({ length: count }, (_, k) => [sc, k + 1]);
+});
+if (planOnly) {
+  console.log(JSON.stringify({ cases: selected.length, sessions: jobs.length, parts: new Set(selected.map(s => s.part).filter(Number.isInteger)).size, ids: selected.map(s => s.id) }));
+  process.exit(0);
+}
 // Interleave scenarios so a slow one does not hold all the concurrency slots.
 jobs.sort((a, b) => a[1] - b[1]);
 const results = [];
