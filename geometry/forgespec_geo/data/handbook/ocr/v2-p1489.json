@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1489, "method": "visual transcription",
+  "tables": [{"caption":"9-1-113","standard":"GB/T 10051.5—2010","columns":["hook_no","d1","d2","thread","d4","e3","f4","l2","l4","m","n"],
+    "notes":["Hook number 1.6, type I shank. Figure 9-1-13 on PDF pages 1488 and 1489: l4 reaches from shank tip to lowest inside seating point, not the bottom of the forging. l2 reaches the start of the d2 shoulder. m is nominal threaded length, not total shank length. The local outline and forged section are not specified by these shank dimensions."],
+    "rows":[["1.6",36,30,"M30",24.5,118,26,68,221,27,10]]}]
+}

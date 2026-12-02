@@ -90,6 +90,14 @@ def run_checks(job) -> list[dict[str, Any]]:
                 out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
             overlap = sum(_overlap(a,b) for a,b in combinations(shape.children,2))
             out.append(_check(f'{pid}:no_interference','part','pass' if overlap < INTERFERENCE_TOL_MM3 else 'fail', f'Displayed pose overlap {overlap:g} mm³',pid))
+        if part.get('family') in ('crane_hook','pulley_block','rope_drum','trough_idler'):
+            from .hoisting import part_checks
+
+            for name, passed, message in part_checks(part['family'], _values(part), shape):
+                out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
+            if part['family'] in ('pulley_block','trough_idler'):
+                overlap = sum(_overlap(a,b) for a,b in combinations(shape.children,2))
+                out.append(_check(f'{pid}:no_interference','part','pass' if overlap < INTERFERENCE_TOL_MM3 else 'fail',f'Internal overlap {overlap:g} mm³',pid))
         if part.get("family") in ("cast_shell", "bent_sheet", "plastic_cover"):
             from .process_parts import evaluated, limits
 

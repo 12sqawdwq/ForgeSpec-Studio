@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1484, "method": "visual transcription",
+  "tables": [{"caption":"9-1-104","standard":"GB/T 10051.1—2010","columns":["hook_no","strength","duty","capacity_t"],
+    "notes":["Selected hook number 1.6 only. Strength M uses data columns 5 to 10 under M3 to M8. The 2 t entry is column 7, not a number identifying the hook."],
+    "rows":[["1.6","M","M3",3.2],["1.6","M","M4",2.5],["1.6","M","M5",2],["1.6","M","M6",1.6],["1.6","M","M7",1.25],["1.6","M","M8",1]]}]
+}

@@ -367,6 +367,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "hoisting", title: "Hoisting reference geometry — not load certified",
+    items: [
+      { slug: "hook", label: "M30 shank, illustrative hook bow", spec: one(custom("h", "crane_hook", { designation: "1.6 M M5", capacity_t: 2, thread: "M30", stock_mm: 36, bend_radius_mm: 48 })) },
+      { slug: "block", label: "Cast sheave block for Ø12 rope", spec: one(custom("p", "pulley_block", { diameter_mm: 200, rope_mm: 12, side_gap_mm: 3, plate_mm: 6, bore_mm: 20, crossbeam_mm: 30 })) },
+      { slug: "drum", tilt: 125, label: "Ø400 drum, 16 mm helical pitch", spec: one(custom("d", "rope_drum", { diameter_mm: 400, rope_mm: 14, length_mm: 800, flange_diameter_mm: 460, flange_thickness_mm: 10 })) },
+      { slug: "idler", tilt: 95, label: "G404: three Ø108 × 315 rollers", spec: one(custom("i", "trough_idler", { designation: "G404", belt_width_mm: 800, diameter_mm: 108, base_face_offset_mm: 8 })) },
+    ],
+  },
+  {
     category: "planar", title: "Planar mechanisms in a single pose",
     items: [
       { slug: "cam", label: "Roller cam: 20 mm lift over 120°", spec: one(custom("c", "cam_follower", { base_radius_mm: 40, roller_radius_mm: 6, lift_mm: 20, rise_deg: 120, return_deg: 90, pressure_limit_deg: 30, thickness_mm: 8 })) },

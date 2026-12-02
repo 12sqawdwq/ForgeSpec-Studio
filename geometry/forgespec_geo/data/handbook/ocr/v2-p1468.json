@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1468, "method": "visual transcription",
+  "tables": [{"caption":"9-1-89","standard":"GB/T 27546—2011","columns":["rope_gt","rope_le","r","H","W","B_cast"],
+    "notes":["The >11 to 12 mm row shares H, W and cast rim B with >10 to 11, but has its own r. H spans the groove bottom to rim face. Do not use the rolled, welded or stamped rim widths."],
+    "rows":[[11,12,6.5,20,25,36]]}]
+}

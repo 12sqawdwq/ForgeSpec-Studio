@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1457, "method": "visual transcription",
+  "tables": [{"caption":"9-1-82","standard":"JB/T 9006—2014","columns":["rope_gt","rope_le","r","P1","H1_min","r1_min"],
+    "notes":["Standard groove only. For the 14 mm upper endpoint read the >13 to 14 row; r1_min=0.8 is the merged cell below the first 0.5 block. Deep-groove 19 mm pitch does not apply."],
+    "rows":[[13,14,7.5,16,5,0.8]]}]
+}

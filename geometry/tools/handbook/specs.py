@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 from extract import columns, expand, fill_down, grid, num, tol_units
+from hoisting_tables import specs as hoisting_specs
 
 
 def bearing_bore(designation: str) -> float | None:
@@ -3255,3 +3256,5 @@ SPECS.append({**_OCR, 'id': 'Geneva ratios', 'vol': 1, 'pages': [1806], 'table':
               'description_en': 'Crank and nominal wheel radii divided by centre distance for the eleven tabulated slot counts.',
               'description_zh': '表列十一种槽数对应的曲柄半径及槽轮名义半径与中心距之比。',
               'columns': {'designation': 'slot count', 'slots': 'radial slots', 'lambda': 'r/a', 'zeta': 'R/a'}, 'extract': geneva_ratios})
+
+SPECS.extend(hoisting_specs(_ocr_rows, _flag))

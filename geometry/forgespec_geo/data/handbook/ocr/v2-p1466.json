@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1466, "method": "visual transcription",
+  "tables": [{"caption":"9-1-88","standard":"GB/T 27546—2011","columns":["rope_gt","rope_le","diameters"],
+    "notes":["Read the bold stepped boundary and the header on the same page. For >11 to 12 mm the left edge starts at the boundary before 125 and the right edge ends after 400. These are common matches, not the only permissible engineering combinations. In the cast-sheave section on page 1467, D ends at the groove bottom; D1 reaches the outer rim."],
+    "rows":[[11,12,[125,140,160,180,200,225,250,280,315,355,400]]]}]
+}

@@ -17,6 +17,12 @@
 
 ## Screenshots
 
+### Hoisting and conveyor parts
+
+![Single hook, cast sheave block, grooved drum and three-roller trough in the workbench](docs/images/gallery/hoisting.png)
+
+The `crane_hook` model uses the selected shank dimensions; its bow is a user-sized approximation. `pulley_block` and `rope_drum` use the groove-bottom diameter, not the rope centreline diameter. Supply the block structure and drum flange dimensions. `trough_idler` models three G404 rollers with shaft flats, without the frame or bearings. The centre and wing heights reference different base faces; supply their offset. These are reference models, not certified lifting equipment.
+
 ### Planar mechanisms
 
 ![Roller cam, external Geneva wheel and four-bar linkage in the workbench](docs/images/gallery/planar.png)
