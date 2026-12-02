@@ -267,7 +267,7 @@ Open the URL Vite prints and try:
 
 Plain `pnpm dev` runs the workbench against a built-in mock, without the backend.
 
-Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm test:e2e`. GitHub Actions runs them on every push (`.github/workflows/ci.yml`); the handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
+Tests: `cd geometry && uv run pytest`, `cd harness && npm run typecheck && npm test`, `cd web && pnpm test:e2e`. On pushes to `main` and on pull requests, [CI](.github/workflows/ci.yml) checks the gallery with the harness, runs CAD tests in parallel groups, runs standards tests separately and runs P17 acceptance with the harness. The web job checks types. The handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
 
 To capture a failed or user-reported session without calling a model, run `node harness/eval/capture.mjs <sessionId>` and follow the [regression review and replay instructions](harness/README.md#capture-and-replay-a-regression).
 
