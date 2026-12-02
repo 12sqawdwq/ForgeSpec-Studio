@@ -182,7 +182,17 @@ export interface ImageObservation {
   view: { value: ObservedView; confidence: number }; // confidence 0..1
   features: { kind: FeatureKind; box: PixelBox; note?: string }[];
   texts: { text: string; box: PixelBox; dimension: boolean; measures?: string }[]; // text and dimension callouts as printed; measures says what a dimension spans
-  scaleRefs: { kind: ScaleKind; description: string; box?: PixelBox; lengthMm?: number }[]; // candidate scale references
+  scaleRefs: {
+    kind: ScaleKind;
+    description: string;
+    box?: PixelBox; // physical span, not the printed label; original-image pixels
+    axis?: "x" | "y";
+    planar?: boolean; // true only for a front-on reference in the measured object's plane
+    lengthMm?: number;
+    standard?: string;
+    designation?: string;
+    field?: string;
+  }[];
   summary: string; // one sentence
 }
 
@@ -275,6 +285,7 @@ export interface TokenUsage {
 //   Image errors: 400 malformed or more than MAX_IMAGES_PER_SESSION in the session, 413 larger than MAX_IMAGE_BYTES,
 //   415 not PNG/JPEG/WebP or the magic bytes do not match the declared mime, 409 while the session is running.
 //   The error body is { error: string; image?: string } with the offending image's name. Nothing is stored on error.
+//   After upload, a pending or failed observation blocks messages, answers, params and builds (409).
 // GET  /api/sessions                                                                          -> { sessions: { id, prompt, phase, updatedAt }[] }
 // GET  /api/sessions/:id                                                                      -> SessionState
 // POST /api/sessions/:id/answers           body { answers: { questionId: string; value: string }[]; acceptRecommended?: boolean } -> 202

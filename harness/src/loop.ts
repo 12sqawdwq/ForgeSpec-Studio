@@ -399,22 +399,16 @@ export class DesignSession {
   // ---- run driver ------------------------------------------------------------------------
   /** Reads each image with the vision model into a structured observation, one transcript entry per
    * image. A failed call or an unparsable reply throws: the session ends in error instead of guessing. */
-  async observe(images: ImageRef[]) {
+  async observe(images: ImageRef[], brief = this.state.prompt) {
     this.setPhase("observe");
     const vision = this.deps.vision;
-    if (!vision) {
-      // Fallback: without a vision model the images are only recorded, and the digest says so.
-      const summary = `recorded ${images.length} image(s): ${images.map((i) => (i.role ? `${i.name} (${i.role})` : i.name)).join(", ")}; no vision model configured`;
-      this.emit({ type: "tool", name: "observe", status: "start" });
-      this.log({ role: "tool", tool: "observe", text: `observe: ${summary}` });
-      this.emit({ type: "tool", name: "observe", status: "end", summary });
-      this.emitState();
-      return;
-    }
     // The calls run in parallel (each takes tens of seconds); results are logged in upload order.
     this.emit({ type: "tool", name: "observe", status: "start" });
     const results = await Promise.allSettled(
-      images.map((image) => observeImage(vision, image, this.deps.store.imageFile(this.state.id, image.id)!.data, this.state.prompt)),
+      images.map(async (image) => {
+        if (!vision) throw new Error("no vision model configured");
+        return observeImage(vision, image, this.deps.store.imageFile(this.state.id, image.id)!.data, brief);
+      }),
     );
     const errors: string[] = [];
     results.forEach((r, i) => {
@@ -442,7 +436,7 @@ export class DesignSession {
       const added = this.deps.store.addImages(this.state.id, images);
       this.state.images.push(...added);
       this.log({ role: "user", text: text || `added ${added.length} image(s)`, images: added.map((i) => i.id) });
-      await this.observe(added);
+      await this.observe(this.state.images.filter((image) => !image.observation), [this.state.prompt, text].filter(Boolean).join("\n"));
       this.state.questions = [];
       this.state.error = undefined;
       this.internal.checkRounds = 0;

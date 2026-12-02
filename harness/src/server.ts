@@ -12,6 +12,9 @@ const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json|drawing\.svg)$/;
 const IMAGE_BODY_LIMIT = Math.ceil((MAX_IMAGES_PER_SESSION * MAX_IMAGE_BYTES * 4) / 3) + 1024 * 1024;
 const GEOMETRY_FILE: Record<string, string> = { glb: "model.glb", step: "model.step", stl: "model.stl", "report.json": "report.json", "drawing.svg": "drawing.svg" };
 
+const pendingObservation = (s: DesignSession) => s.state.images.some((i) => !i.observation);
+const observationConflict = { error: "all images must be observed before continuing the design" };
+
 export const imagesOnlyPrompt = (n: number) => `按附图（${n} 张）反求这个零件`;
 
 export function createApp(deps: Deps) {
@@ -102,6 +105,7 @@ export function createApp(deps: Deps) {
     const s = get(c.req.param("id"));
     if (!s) return c.json({ error: "not found" }, 404);
     const body = await c.req.json().catch(() => ({}));
+    if (pendingObservation(s)) return c.json(observationConflict, 409);
     track(s.answer(Array.isArray(body?.answers) ? body.answers : [], Boolean(body?.acceptRecommended)));
     return c.body(null, 202);
   });
@@ -110,6 +114,7 @@ export function createApp(deps: Deps) {
     const s = get(c.req.param("id"));
     if (!s) return c.json({ error: "not found" }, 404);
     const text = String((await c.req.json().catch(() => ({})))?.text ?? "").trim();
+    if (pendingObservation(s)) return c.json(observationConflict, 409);
     if (!text) return c.json({ error: "text is required" }, 400);
     track(s.message(text));
     return c.body(null, 202);
@@ -118,8 +123,8 @@ export function createApp(deps: Deps) {
   app.post("/api/sessions/:id/images", imageBodyLimit, async (c) => {
     const s = get(c.req.param("id"));
     if (!s) return c.json({ error: "not found" }, 404);
-    if (s.state.running) return c.json({ error: "session is running" }, 409);
     const body = await c.req.json().catch(() => ({}));
+    if (s.state.running) return c.json({ error: "session is running" }, 409);
     const checked = checkImageUploads(body?.images, s.state.images.length);
     if (!checked.ok) return c.json({ error: checked.error, image: checked.image }, checked.status);
     if (!checked.images.length) return c.json({ error: "images is required" }, 400);
@@ -146,6 +151,7 @@ export function createApp(deps: Deps) {
     const s = get(c.req.param("id"));
     if (!s) return c.json({ error: "not found" }, 404);
     const body = await c.req.json().catch(() => ({}));
+    if (pendingObservation(s)) return c.json(observationConflict, 409);
     if (!body?.partId || !body?.name || body?.value === undefined) return c.json({ error: "partId, name and value are required" }, 400);
     const errors = await s.setParam(String(body.partId), String(body.name), body.value);
     return errors.length ? c.json({ error: errors.join("; ") }, 400) : c.body(null, 202);
@@ -154,6 +160,7 @@ export function createApp(deps: Deps) {
   app.post("/api/sessions/:id/build", async (c) => {
     const s = get(c.req.param("id"));
     if (!s) return c.json({ error: "not found" }, 404);
+    if (pendingObservation(s)) return c.json(observationConflict, 409);
     if (!s.state.design) return c.json({ gaps: [], error: "no design yet" }, 409);
     await s.reanalyze();
     const gaps = s.state.gaps.filter((g) => g.required);

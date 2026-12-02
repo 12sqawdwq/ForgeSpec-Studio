@@ -8,6 +8,7 @@
 
 ## What it does
 
+- **Reads reference images before designing.** Drop or paste up to eight PNG, JPEG or WebP images (8 MiB each) with the brief or in a later turn. With `DASHSCOPE_API_KEY` configured, Qwen reads each view separately. If any observation fails, the images remain available but design cannot continue with unread evidence.
 - **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, V-belt pulleys and belts, chain sprockets and roller chains, synchronous belt pulleys and belts, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
 - **Asks before it guesses.** When a required dimension is missing or two dimensions conflict, it asks up to 3 questions with a recommended answer each. It does not build until every required parameter is known.
 - **Checks its own work.** Valid solids, size against parameters, interference between parts, screw against hole and counterbore, screw length against clamp thickness, fastener counts, BOM.

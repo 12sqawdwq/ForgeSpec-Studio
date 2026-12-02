@@ -33,7 +33,7 @@ test("imageSize reads PNG, JPEG and WebP headers", () => {
 });
 
 test("parseObservation is strict: wrong enums, boxes outside 0-1000 and missing confidence throw", () => {
-  const ok = { kind: "photo", view: { value: "isometric", confidence: 0.5 }, summary: "s" };
+  const ok = { kind: "photo", view: { value: "isometric", confidence: 0.5 }, features: [], texts: [], scaleRefs: [], summary: "s" };
   const size = { width: 200, height: 100 };
   const o = parseObservation("```json\n" + JSON.stringify({ ...ok, scaleRefs: [{ kind: "coin", description: "1 yuan", box: [0, 0, 500, 1000] }] }) + "\n```", size, "m");
   assert.deepEqual([o.features, o.texts, o.scaleRefs[0].box], [[], [], [0, 0, 100, 100]]);
@@ -41,4 +41,10 @@ test("parseObservation is strict: wrong enums, boxes outside 0-1000 and missing 
   assert.throws(() => parseObservation(JSON.stringify({ ...ok, features: [{ kind: "hole", box: [0, 0, 1200, 10] }] }), size, "m"), /features\[0\].box/);
   assert.throws(() => parseObservation(JSON.stringify({ ...ok, view: { value: "top" } }), size, "m"), /confidence/);
   assert.throws(() => parseObservation("no json here", size, "m"), /not JSON/);
+  const ref = { kind: "standard_part", description: "bearing bore", lengthMm: 25, axis: "x", planar: false, standard: "ISO 15", designation: "6205", field: "bore", box: [100, 400, 600, 400] };
+  assert.deepEqual(parseObservation(JSON.stringify({ ...ok, scaleRefs: [ref] }), size, "m").scaleRefs, [{ ...ref, box: [20, 40, 120, 40] }]);
+  for (const patch of [{ features: undefined }, { view: { value: "top", confidence: null } }, { scaleRefs: [{ ...ref, planar: "true" }] }, { scaleRefs: [{ ...ref, axis: "z" }] }, { scaleRefs: [{ ...ref, field: 3 }] }, { texts: [{ text: "80", dimension: "true", box: [1, 2, 400, 200] }] }]) {
+    assert.throws(() => parseObservation(JSON.stringify({ ...ok, ...patch }), size, "m"));
+  }
+  assert.throws(() => parseObservation(JSON.stringify([ok]), size, "m"));
 });

@@ -344,7 +344,9 @@ const jpeg = (n = 64) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), B
 const upload = (name: string, mime: string, data: Buffer, role?: string) => ({ name, mime, data: data.toString("base64"), ...(role ? { role } : {}) });
 
 test("images: stored per session, observed before decompose, served, kept out of the model's context, and added later", async () => {
-  const { app, idle, faux, sessions, store, deps } = setup("images.db");
+  const content = JSON.stringify({ kind: "drawing", view: { value: "unknown", confidence: 0 }, features: [], texts: [], scaleRefs: [], summary: "Unlabelled view." });
+  const url = `data:application/json,${encodeURIComponent(JSON.stringify({ choices: [{ message: { content } }] }))}`;
+  const { app, idle, faux, sessions, store, deps } = setup("images.db", { url, key: "test", model: "fixture" });
   let context = "";
   faux.setResponses([
     (ctx) => {
@@ -354,17 +356,18 @@ test("images: stored per session, observed before decompose, served, kept out of
     call("analyze_gaps"),
     call("ask_user", { questions: GAPS.map((id) => ({ gapIds: [id], text: id })) }),
   ]);
-  const front = png(300);
-  const created = (await (await app.request("/api/sessions", json({ prompt: "按照照片做一个安装块", images: [upload("front.png", "image/png", front, "front"), upload("side.jpg", "image/jpeg", jpeg())] }))).json()) as SessionState;
-  assert.deepEqual(created.images.map((i) => [i.name, i.mime, i.bytes, i.role]), [["front.png", "image/png", 308, "front"], ["side.jpg", "image/jpeg", 68, undefined]]);
+  const front = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png"));
+  const side = readFileSync(join(import.meta.dirname, "../../web/public/library/structural--shaft.webp"));
+  const created = (await (await app.request("/api/sessions", json({ prompt: "按照照片做一个安装块", images: [upload("front.png", "image/png", front, "front"), upload("side.webp", "image/webp", side)] }))).json()) as SessionState;
+  assert.deepEqual(created.images.map((i) => [i.name, i.mime, i.bytes, i.role]), [["front.png", "image/png", front.length, "front"], ["side.webp", "image/webp", side.length, undefined]]);
   await idle();
   const s = sessions.get(created.id)!;
   assert.equal(s.state.phase, "clarify");
   const ids = s.state.images.map((i) => i.id);
-  assert.deepEqual(s.state.transcript.slice(0, 3).map((t) => [t.role, t.tool, t.images]), [["user", undefined, ids], ["tool", "observe", undefined], ["tool", "decompose", undefined]]);
+  assert.deepEqual(s.state.transcript.slice(0, 4).map((t) => [t.role, t.tool, t.images]), [["user", undefined, ids], ["tool", "observe", undefined], ["tool", "observe", undefined], ["tool", "decompose", undefined]]);
   assert.equal(s.state.transcript.filter((t) => t.role === "user").length, 1);
-  // The main model sees names and roles only, never image content.
-  assert.match(context, /- front.png \(user says front\): not observed \(no vision model\)\\n- side.jpg: not observed/);
+  assert.match(context, /front.png \(user says front\): drawing, unknown view/);
+  assert.match(context, /side.webp: drawing, unknown view/);
   assert.doesNotMatch(context, /"type":"image"|image_url/);
   assert.ok(!context.includes(front.toString("base64").slice(0, 40)));
 
@@ -416,11 +419,11 @@ test("images: stored per session, observed before decompose, served, kept out of
   const added = s.state.images[2];
   assert.deepEqual([s.state.images.length, added.name, added.role], [3, "detail.png", "detail"]);
   assert.deepEqual(s.state.transcript.slice(-2).map((t) => [t.role, t.tool, t.images]), [["user", undefined, [added.id]], ["tool", "observe", undefined]]);
-  assert.match(s.state.transcript.at(-1)!.text, /observe: recorded 1 image\(s\): detail.png \(detail\)/);
+  assert.match(s.state.transcript.at(-1)!.text, /observe: detail.png: drawing/);
 
   // With text, the agent runs on it; the text is logged once, with the images.
   faux.setResponses([call("analyze_gaps"), call("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔心距边？" }] })]);
-  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("top.jpg", "image/jpeg", jpeg(), "top")], text: "俯视图在这里" }))).status, 202);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("top.webp", "image/webp", side, "top")], text: "俯视图在这里" }))).status, 202);
   await idle();
   assert.equal(faux.state.callCount, calls + 2);
   assert.equal(s.state.phase, "clarify");
@@ -496,7 +499,22 @@ test("observe: each image goes to the vision model, its observation reaches the 
     assert.equal(s.state.phase, "error");
     assert.match(s.state.error ?? "", /observe bad.png: reply is not JSON/);
     assert.equal(s.state.images[1].observation, undefined);
+    for (const route of ["messages", "answers", "params", "build"]) {
+      const res = await app.request(`/api/sessions/${s.state.id}/${route}`, json({ text: "continue" }));
+      assert.equal(res.status, 409, route);
+    }
   } finally {
     server.close();
   }
+});
+
+test("an image upload without vision is retained but cannot trigger geometry", async () => {
+  const { app, idle } = setup("no-vision.db");
+  const created = await (await app.request("/api/sessions", json({ prompt: "M6 螺母", images: [upload("a.png", "image/png", png())] }))).json() as SessionState;
+  await idle();
+  const s = await (await app.request(`/api/sessions/${created.id}`)).json() as SessionState;
+  assert.equal(s.phase, "error");
+  assert.match(s.error ?? "", /a.png: no vision model configured/);
+  assert.equal(s.design, null);
+  assert.equal((await app.request(`/api/sessions/${s.id}/images/${s.images[0].id}`)).status, 200);
 });

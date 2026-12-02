@@ -83,7 +83,11 @@ test("images: pick with roles and errors -> strip and full view -> add more in t
 
   // Follow-up box: an image and a note go through the add-images endpoint, then observe again.
   await page.locator(".activity-bar").click();
-  await page.locator(".activity [data-testid=image-input]").setInputFiles([webp]);
+  await page.locator(".activity").evaluate((el, b64) => {
+    const dt = new DataTransfer();
+    dt.items.add(new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], "shaft.webp", { type: "image/webp" }));
+    el.dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }));
+  }, webp.buffer.toString("base64"));
   await page.getByLabel("View: shaft.webp").selectOption("top");
   await page.getByPlaceholder("Add a note for the agent…").fill("Top view attached");
   await page.getByRole("button", { name: "Send" }).click();

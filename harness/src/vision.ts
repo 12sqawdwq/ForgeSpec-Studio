@@ -125,11 +125,12 @@ export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: str
     ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "what it is and its pattern, in a few words"}],\n` +
     ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout, "measures": "for a dimension, what its arrows or leader span, e.g. overall length, overall width, thickness (side view), flange plate thickness, hub height, hole edge distance"}],\n' +
     "In a top view the horizontal extent is the length and the vertical one the width; height or thickness only comes from a side or front view.\n" +
-    ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", "box": [x1,y1,x2,y2], "lengthMm": known length if any}],\n` +
+    ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", optional: box, axis, planar, lengthMm, standard, designation, field}],\n` +
     ' "summary": "one sentence"}\n' +
+    "For a scale reference, box encloses the physical span of known length (e.g. between two ruler ticks or extension lines), not its text. If you cannot locate that span, omit box. axis is x or y along that span. Set planar true only for a front-on reference in the same plane as the measured feature. For an identified standard part, include only evidenced standard, designation and field (the measured dimension); lookup happens later. Omit unknown optional fields.\n" +
     "Use empty arrays when there is nothing of a kind. Give every visible feature instance its own entry with a tight box around that one instance: " +
     "a pattern of 4 holes is 4 entries, never one box around the pattern; say in note which pattern it belongs to. " +
-    "List only instances you can see; do not add hidden ones to complete a pattern. Call a hole through only if you can see through it; otherwise say blind or recess in note.";
+    "List only instances you can see; do not add hidden ones to complete a pattern. If depth is not visible, leave it unknown rather than calling a hole through or blind. A scale reference is a candidate: omit lengthMm unless the actual length is legible or unambiguous.";
 }
 
 /** Strictly parses an observation; throws on anything it would otherwise have to guess. */
@@ -137,7 +138,7 @@ export function parseObservation(text: string, size: { width: number; height: nu
   const body = text.replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "");
   let raw: any;
   try {
-    raw = JSON.parse(body.slice(Math.max(0, body.indexOf("{")), body.lastIndexOf("}") + 1));
+    raw = JSON.parse(body);
   } catch {
     throw new Error(`reply is not JSON: ${text.slice(0, 120)}`);
   }
@@ -146,21 +147,24 @@ export function parseObservation(text: string, size: { width: number; height: nu
     return value as T;
   };
   const list = (value: unknown, what: string): any[] => {
-    if (value === undefined) return [];
     if (!Array.isArray(value)) throw new Error(`${what} must be an array`);
     return value;
   };
-  const box = (value: unknown, what: string): PixelBox => {
+  const label = (value: unknown, what: string): string => {
+    if (typeof value !== "string" || !value.trim()) throw new Error(`${what} must be a nonempty string`);
+    return value.trim();
+  };
+  const box = (value: unknown, what: string, span = false): PixelBox => {
     // Qwen's grounding format sometimes nests the box once: [[x1, y1, x2, y2]].
     const b = Array.isArray(value) && value.length === 1 && Array.isArray(value[0]) ? value[0] : value;
     if (!Array.isArray(b) || b.length !== 4 || !b.every((n) => typeof n === "number" && n >= 0 && n <= 1000) || b[2] < b[0] || b[3] < b[1])
       throw new Error(`${what} must be [x1, y1, x2, y2] within 0-1000, got ${JSON.stringify(value)}`);
-    const sx = size.width / 1000;
-    const sy = size.height / 1000;
-    return [Math.round(b[0] * sx), Math.round(b[1] * sy), Math.round(b[2] * sx), Math.round(b[3] * sy)];
+    const px: PixelBox = [Math.round(b[0] * size.width / 1000), Math.round(b[1] * size.height / 1000), Math.round(b[2] * size.width / 1000), Math.round(b[3] * size.height / 1000)];
+    if (span ? px[0] === px[2] && px[1] === px[3] : px[0] === px[2] || px[1] === px[3]) throw new Error(`${what} has no measurable extent`);
+    return px;
   };
-  const confidence = Number(raw.view?.confidence);
-  if (!(confidence >= 0 && confidence <= 1)) throw new Error(`view.confidence must be 0..1, got ${JSON.stringify(raw.view?.confidence)}`);
+  const confidence = raw?.view?.confidence;
+  if (typeof confidence !== "number" || !(confidence >= 0 && confidence <= 1)) throw new Error(`view.confidence must be 0..1, got ${JSON.stringify(confidence)}`);
   return {
     model,
     ...size,
@@ -169,19 +173,30 @@ export function parseObservation(text: string, size: { width: number; height: nu
     features: list(raw.features, "features").map((f, i) => ({
       kind: oneOf(f?.kind, FEATURE_KINDS, `features[${i}].kind`),
       box: box(f?.box, `features[${i}].box`),
-      ...(f?.note ? { note: String(f.note) } : {}),
+      ...(f.note !== undefined ? { note: label(f.note, `features[${i}].note`) } : {}),
     })),
     texts: list(raw.texts, "texts").map((t, i) => {
       if (typeof t?.text !== "string" || !t.text.trim()) throw new Error(`texts[${i}].text must be a string`);
-      return { text: t.text.trim(), box: box(t.box, `texts[${i}].box`), dimension: t.dimension === true, ...(t.measures ? { measures: String(t.measures) } : {}) };
+      if (typeof t.dimension !== "boolean") throw new Error(`texts[${i}].dimension must be a boolean`);
+      return { text: t.text.trim(), box: box(t.box, `texts[${i}].box`), dimension: t.dimension, ...(t.measures !== undefined ? { measures: label(t.measures, `texts[${i}].measures`) } : {}) };
     }),
-    scaleRefs: list(raw.scaleRefs, "scaleRefs").map((r, i) => ({
-      kind: oneOf(r?.kind, SCALE_KINDS, `scaleRefs[${i}].kind`),
-      description: String(r?.description ?? ""),
-      ...(r?.box != null ? { box: box(r.box, `scaleRefs[${i}].box`) } : {}),
-      ...(typeof r?.lengthMm === "number" && r.lengthMm > 0 ? { lengthMm: r.lengthMm } : {}),
-    })),
-    summary: String(raw.summary ?? ""),
+    scaleRefs: list(raw.scaleRefs, "scaleRefs").map((r, i) => {
+      const path = `scaleRefs[${i}]`;
+      if (r?.lengthMm !== undefined && !(Number.isFinite(r.lengthMm) && r.lengthMm > 0)) throw new Error(`${path}.lengthMm must be positive`);
+      if (r?.planar !== undefined && typeof r.planar !== "boolean") throw new Error(`${path}.planar must be a boolean`);
+      return {
+        kind: oneOf(r?.kind, SCALE_KINDS, `${path}.kind`),
+        description: label(r?.description, `${path}.description`),
+        ...(r.box !== undefined ? { box: box(r.box, `${path}.box`, true) } : {}),
+        ...(r.axis !== undefined ? { axis: oneOf(r.axis, ["x", "y"] as const, `${path}.axis`) } : {}),
+        ...(r.planar !== undefined ? { planar: r.planar } : {}),
+        ...(r.lengthMm !== undefined ? { lengthMm: r.lengthMm } : {}),
+        ...(r.standard !== undefined ? { standard: label(r.standard, `${path}.standard`) } : {}),
+        ...(r.designation !== undefined ? { designation: label(r.designation, `${path}.designation`) } : {}),
+        ...(r.field !== undefined ? { field: label(r.field, `${path}.field`) } : {}),
+      };
+    }),
+    summary: label(raw.summary, "summary"),
   };
 }
 
