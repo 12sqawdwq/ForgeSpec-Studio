@@ -14,6 +14,8 @@ The database tier also audits the O-ring, V-belt and tapered-pair support labels
 
 End to end through the harness: `cd harness && node eval/run.mjs ../eval/handbook-suite.jsonl out.json` (`ONLY=id1,id2` selects cases). The run uses the configured model API.
 
+For #40, preview the exact full batch offline: `ONLY=all REPEAT=1 node harness/eval/run.mjs --plan eval/handbook-suite.jsonl`. This exits before any service request. Only after funding and dispatch approval, use `cases=all`, `repeat=1` in `eval.yml`; blank selects supported cases only. The summary gives raw pass/evaluated by handbook part, separate provider errors and failure evidence by case/session. A partial artifact from an interrupted workflow is not a full-suite result.
+
 Standard values in `expect` are review references from the published standards. The evaluator does not interpret free text as an executable threshold or promote a `support` label to an engineering result.
 
 From `harness`, `node eval/summarize.mjs --record results.json` appends one batch row to `eval/results/history.csv` and regenerates the trend in `eval/BASELINE.md`. Run the driver and harness from the same clean revision. The gate compares the last reviewed row with the same model and case IDs/repetitions. A new cohort has no comparison. Review and commit both files from the workflow artifact to promote a baseline; CI never pushes them. Do not promote an incomplete run or compare changed prompts under reused IDs.

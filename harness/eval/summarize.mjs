@@ -85,6 +85,12 @@ if (used.length) {
 lines.push("", `**Total: ${total}/${rows.length} sessions pass (${((100 * total) / rows.length).toFixed(0)}%); scenarios with at least one pass: ${[...byScenario.values()].filter((rs) => rs.some((r) => r.pass)).length}/${byScenario.size}.**`);
 
 const modeCount = new Map();
+const parts = [...new Set(all.map(r => r.part).filter(Number.isInteger))].sort((a, b) => a - b);
+if (parts.length) lines.push("", "| handbook part | pass / evaluated | provider errors |", "|---|---|---|");
+for (const part of parts) {
+  const group = rows.filter(r => r.part === part);
+  lines.push(`| ${part} | ${group.filter(r => r.pass).length}/${group.length} | ${infra.filter(r => r.part === part).length} |`);
+}
 const gated = rows.filter((r) => r.acceptance);
 if (gated.length) {
   const coverage = (field) => gated.reduce((n, r) => n + r.acceptance.coverage[field], 0);
@@ -97,7 +103,7 @@ for (const [m, where] of [...modeCount].sort((a, b) => b[1].length - a[1].length
 lines.push("", "Failing checks and errors per session:", "");
 for (const r of rows.filter((x) => !x.pass)) {
   const detail = [
-    r.error ? `error: ${r.error.slice(0, 300)}` : "",
+    (r.error || r.detail || "").slice(0, 300),
     ...(r.failing ?? []).map((c) => `${c.id}: ${c.message.slice(0, 220)}`),
     ...(r.openRequired ?? []).map((g) => `open gap ${g.slice(0, 200)}`),
   ].filter(Boolean);
