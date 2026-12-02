@@ -4,6 +4,7 @@
 //   REPEAT=2 ONLY=H1-reducer,H4-bench-vise CONC=4 node eval/run.mjs eval/heldout.json out.json
 // Answers every clarify round with the recommended options. Summarize with eval/summarize.mjs.
 import { readFileSync, writeFileSync } from "node:fs";
+import { reconcile } from "./acceptance.mjs";
 
 const BASE = process.env.HARNESS ?? "http://127.0.0.1:8787";
 const [setPath, outPath] = process.argv.slice(2);
@@ -63,10 +64,14 @@ async function runSession(sc, run) {
   else if (!s.build) outcome = "no_build";
   else if (failing.length) outcome = "checks_fail";
   else outcome = "pass";
+  const acceptance = reconcile(sc, s.build?.acceptanceEvidence ?? { caseId: sc.id, evidence: [] });
+  acceptance.engineeringPass &&= outcome === "pass" && !(s.gaps ?? []).some((g) => g.required);
   return {
     ...rec,
     outcome,
     pass: outcome === "pass",
+    workflowComplete: s.phase === "done",
+    acceptance,
     ms: Date.now() - t0,
     phase: s.phase,
     error: s.error ?? null,
@@ -107,6 +112,8 @@ await Promise.all(Array.from({ length: CONC }, async () => {
     } catch (e) {
       r = { id: sc.id, run, outcome: "driver_crash", detail: String(e) };
     }
+    r.workflowComplete ??= false;
+    r.acceptance ??= reconcile(sc, { caseId: sc.id, evidence: [] });
     results.push(r);
     save();
     process.stdout.write(`${new Date().toISOString().slice(11, 19)} ${sc.id}#${run} ${r.outcome} tools=${r.toolCalls ?? "-"} fail=${r.failing?.length ?? "-"} ${Math.round((r.ms ?? 0) / 1000)}s\n`);

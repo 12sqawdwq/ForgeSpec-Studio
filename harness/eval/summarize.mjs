@@ -83,6 +83,11 @@ if (used.length) {
 lines.push("", `**Total: ${total}/${rows.length} sessions pass (${((100 * total) / rows.length).toFixed(0)}%); scenarios with at least one pass: ${[...byScenario.values()].filter((rs) => rs.some((r) => r.pass)).length}/${byScenario.size}.**`);
 
 const modeCount = new Map();
+const gated = rows.filter((r) => r.acceptance);
+if (gated.length) {
+  const coverage = (field) => gated.reduce((n, r) => n + r.acceptance.coverage[field], 0);
+  lines.push("", `Workflow completed: ${gated.filter((r) => r.workflowComplete).length}/${gated.length}; engineering pass: ${gated.filter((r) => r.acceptance.engineeringPass).length}/${gated.length}; required relationships tested: ${coverage("tested")}/${coverage("required")}.`);
+}
 for (const r of rows) for (const m of modes(r)) modeCount.set(m, [...(modeCount.get(m) ?? []), `${r.id}#${r.run}`]);
 lines.push("", "| failure mode | sessions | where |", "|---|---|---|");
 for (const [m, where] of [...modeCount].sort((a, b) => b[1].length - a[1].length)) lines.push(`| ${m} | ${where.length} | ${where.join(" ")} |`);
