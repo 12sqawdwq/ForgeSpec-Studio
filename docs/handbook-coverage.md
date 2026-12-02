@@ -136,6 +136,24 @@ Engineering assumptions: channel level at half the height unless given, bolt thr
 
 P21-manifold is supported (ISO size 03 on 120×100×80; the handbook's stack-valve "规格 03" of table 21-7-145 means ISO 4401-05, also buildable). P22-servo-valve-base is partial: the handbook gives only vendor servo-valve outlines, and the ISO 4401-03 block provides P/T/A/B and 4×M5 but no seal grooves.
 
+### P21 mounting and external port acceptance
+
+The #146 fixture adds a dimensioned mating diagram, not a second valve solid. F1 is at (−20.25, 15.5, 80) mm on the block; the drawing axes are +X, −Y, −Z. The four M5 pilot holes and four Ø6 port rims must match within 0.001 mm (nominal CAD comparison, not a machining tolerance). The valve datum and block face must coincide with opposing normals. The independent functional assignment is P → supply, T → reservoir, A → cylinder cap, B → cylinder rod. Neither the side chosen for a drilling nor the hose assignment comes from ISO 4401.
+
+From the repository root, export one manifest and three evidence packets, then run the shared #144 gate:
+
+```sh
+out=$(mktemp -d)
+PYTHONPATH=geometry geometry/.venv/bin/python geometry/tools/p21_acceptance.py "$out"
+node harness/eval/acceptance.mjs "$out/case.json" "$out/positive.json"
+node harness/eval/acceptance.mjs "$out/case.json" "$out/crossed.json"
+node harness/eval/acceptance.mjs "$out/case.json" "$out/missing.json"
+```
+
+All three controls measure the same final solid. Subtracting it from the stock exposes connected cavities: each working cavity must contain exactly one face port, one side exit and no bolt bore. The shortest distance between separate cavities is 7.559 mm. The positive case proves ten relationships. Swapping only the external −Y/+Y hookup contradicts P and T (10/10 tested); withholding the labels on the dimensioned mating drawing leaves all four destinations unverified (6/10 tested). Both controls exit 1. An unscaled drawing needs a dimension or calibration; an unknown seal-facing side needs an oriented datum or section. Neither can establish the functional map.
+
+The measured web and sealing plane are geometry, not pressure or leak tests. Seal selection, installation, cleaning, pressure testing and leak testing require separate process evidence. No valve body, screw preload, seal groove or complete hydraulic circuit is verified here (#23, #106, #109, #122, #143).
+
 ## Hydraulic tanks
 
 Volume 5 page 31 supplies the JB/T 7938 nominal capacities (table 21-1-9) and the GB/T 2351 tube series (table 21-1-10). Page 776 supplies the EF breathers (table 21-8-189) and page 753 the threaded TF suction filters (table 21-8-157); both are vendor series printed without a standard number. Transcriptions: `ocr/v5-p31.json`, `v5-p776.json`, `v5-p753.json`. The extractor checks the breather basket < screw circle < flange with room for the screw, and the filter's diagonal flange bolts clear its body. EF a/b/c are read from the figure as basket, screw circle and flange diameters.

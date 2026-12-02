@@ -54,3 +54,32 @@ def test_side_ports_on_a_shared_face_must_not_overlap():
     # size 05 sends A and B to the same face 20.6 mm apart: M22x1.5 bores (d1 22) would merge, M14x1.5 fit
     assert gaps(analyze(design([block(size="05", side_port="M22x1.5")])), "min_wall_mm")
     assert analyze(design([block(size="05", side_port="M14x1.5")]))["ready"]
+
+
+def test_p21_evidence_follows_the_cavity_and_the_external_hookup():
+    from build123d import Box, Pos
+    from tools.p21_acceptance import DIAGRAM, HOOKUP, measure
+
+    body = generate('valve_manifold', dict(size='03', length_mm=120, width_mm=100, height_mm=80))
+    assert body.is_valid and len(body.solids()) == 1
+
+    def observations(shape=body, hookup=HOOKUP, diagram=DIAGRAM, **kwargs):
+        return {e['requirementId']: e for e in measure(shape, hookup, diagram, **kwargs)['evidence']}
+
+    positive = observations()
+    assert positive['web']['observed'] == pytest.approx(7.55913, abs=0.00001)
+    assert [positive[p]['observed'] for p in 'PTAB'] == ['supply', 'reservoir', 'cylinder cap', 'cylinder rod']
+    crossed = observations(hookup={**HOOKUP, '-Y': 'reservoir', '+Y': 'supply'})
+    assert [p for p in positive if positive[p] != crossed[p]] == ['P', 'T']
+    assert [crossed[p]['observed'] for p in 'PT'] == ['reservoir', 'supply']
+    missing = observations(diagram=None)
+    assert {p for p in missing if 'missing' in missing[p]} == set('PTAB')
+    for kwargs, key in [({'scaled': False}, 'fasteners'), ({'oriented': False}, 'normal')]:
+        incomplete = observations(**kwargs)
+        assert 'missing' in incomplete[key] and 'missing' in incomplete['P']
+        assert incomplete['isolation']['observed'] is True
+
+    # A plug between the unchanged P inlet and outlet defeats a name- or rim-only trace.
+    plugged = observations(body + Pos(1.25, -30, 40) * Box(8, 2, 8))
+    assert plugged['fasteners'] == positive['fasteners'] and plugged['openings'] == positive['openings']
+    assert plugged['P']['observed'] == 'disconnected' and plugged['isolation']['observed'] is False
