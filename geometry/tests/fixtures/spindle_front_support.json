@@ -1,0 +1,8 @@
+{
+  "name":"Spindle front journal and bearing pack only",
+  "parts":[
+    {"id":"journal","name":"Front journal","kind":"custom","family":"shaft","material":"steel","params":[{"name":"diameter_mm","value":50,"source":"default"},{"name":"length_mm","value":100,"source":"default"}]},
+    {"id":"pack","name":"7010C back-to-back pair with spacers and locking hardware","kind":"custom","family":"bearing_pair","material":"steel","params":[{"name":"bearing","value":"7010C","source":"user"},{"name":"arrangement","value":"back_to_back","source":"user"},{"name":"spacer_mm","value":10,"source":"default"},{"name":"lock_nut","value":"yes","source":"user"}]}
+  ],
+  "assembly":{"id":"front_support","name":"Front support","instances":[{"id":"journal","partId":"journal","qty":1},{"id":"bearings","partId":"pack","qty":1}],"mates":[{"id":"front_seat","type":"coaxial","a":{"instanceId":"journal","interface":"axis"},"b":{"instanceId":"bearings","interface":"axis"},"offset":20}]}
+}

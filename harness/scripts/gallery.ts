@@ -2,7 +2,7 @@
 // (FORGESPEC_MOCK=0, proxied here) renders each with the real geometry service. No model calls:
 // every item is a fixed DesignSpec that goes through analyze -> build -> check like a user build.
 // Writes <out>/manifest.json: [{ category, slug, label, sessionId, ok, failed }].
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { serve } from "@hono/node-server";
 import type { DesignSpec } from "../../contract/api.ts";
@@ -131,6 +131,12 @@ const GRIP = { cup_diameter_mm: 40, cup_count: 4, plate_length_mm: 300, plate_wi
 const TANK = { capacity_l: 100, length_mm: 650, width_mm: 450, height_mm: 500, wall_mm: 5, baffle_height_mm: 260, suction_filter: "TF-40", breather: "EF1-25", return_pipe_od_mm: 25, level_gauge_length_mm: 160 };
 
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
+  {
+    category: "unit-supports", title: "Hub and spindle: partial assemblies",
+    items: [["hub_mount_interface", "Hub mount only: four M12 screws"], ["spindle_front_support", "Spindle front only: 7010C O pair"]].map(([slug, label]) => ({
+      slug, label, spec: JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/${slug}.json`, import.meta.url), "utf8")),
+    })),
+  },
   {
     category: "fasteners", title: "Standard fasteners and connectors",
     items: [
