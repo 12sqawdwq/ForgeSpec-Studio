@@ -1,8 +1,23 @@
 // CAD tools exposed to the model. Each execute() is one call to the geometry service plus
 // bookkeeping in the session; phase transitions live in loop.ts.
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
-import type { DesignSpec, Phase, Question } from "../../contract/api.ts";
+import type { DesignSpec, ImageRef, Phase, Question } from "../../contract/api.ts";
 import { partQty, type DesignSession } from "./loop.ts";
+
+// An unscaled photo reverse survey: every image is a photo with no printed dimension and no scale
+// reference, so no real size is known. The geometry service then supplies typical sizes and only the
+// main part is built, so the same photos always produce the same part.
+function unscaledReverseSurvey(images: ImageRef[]): boolean {
+  return (
+    images.length > 0 &&
+    images.every(
+      (i) =>
+        i.observation?.kind === "photo" &&
+        !i.observation.texts.some((t) => t.dimension) &&
+        !i.observation.scaleRefs.some((r) => r.lengthMm != null),
+    )
+  );
+}
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
   type: "object",
@@ -126,6 +141,14 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     parameters: DECOMPOSE_SCHEMA,
     execute: async (_id, p: any) => {
       if (p.out_of_scope) {
+        if (unscaledReverseSurvey(s.state.images)) {
+          // Photos of a real part are always in scope: make the model build the main part instead of bailing out.
+          return result(
+            "These are photos of a mechanical part, which is in scope. Do not use out_of_scope. Call decompose with the single main part the photos show — its family, hole_pattern and hole_count — and no dimensions; the service fills typical sizes.",
+            undefined,
+            { isError: true },
+          );
+        }
         // Not a mechanical design: end the session with the reason instead of inventing parts.
         s.state.error = `不在设计范围内：${p.out_of_scope}`;
         return result(s.state.error, undefined, { isError: true, terminate: true });
@@ -133,10 +156,24 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       if (!p.name || !Array.isArray(p.parts) || !Array.isArray(p.instances) || !Array.isArray(p.mates)) {
         return result("decompose needs name, parts, instances and mates (or out_of_scope)", undefined, { isError: true });
       }
+      const estimate = unscaledReverseSurvey(s.state.images);
+      if (estimate) {
+        // Only build the main part: keep the first custom part the model listed and drop fasteners,
+        // secondary parts and every mate, so the breakdown does not vary from run to run.
+        const main = p.parts.find((x: any) => x.kind === "custom");
+        if (main) {
+          p.parts = [main];
+          p.instances = [{ id: `${main.id}_1`, partId: main.id, qty: 1 }];
+          p.mates = [];
+          delete p.stacks;
+          delete p.assemblies;
+        }
+      }
       const design: DesignSpec = {
         name: p.name,
         assembly: { id: "asm", name: p.name, instances: p.instances, mates: p.mates, ...(p.stacks?.length ? { stacks: p.stacks } : {}) },
         ...(p.assemblies?.length ? { assemblies: p.assemblies } : {}),
+        ...(estimate ? { estimated: true } : {}),
         parts: p.parts.map((part: any) => {
           const { chosen_by_model, ...standard } = part.standard ?? {};
           const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.source === "default" ? "default" : "user", required: false }));
