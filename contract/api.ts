@@ -1,7 +1,20 @@
 // Shared HTTP + SSE contract between the web workbench (web/) and the harness service (harness/).
 // Both sides import or copy this file verbatim. Change it only through the integration owner.
 
-export type ParamSource = "user" | "standard" | "derived" | "default" | "missing";
+export type ParamSource = "user" | "standard" | "derived" | "measured" | "default" | "missing";
+
+export interface SurveySample {
+  imageId: string;
+  box: PixelBox;
+  axis: "x" | "y";
+  scaleRef: string;
+  scaleBox: PixelBox;
+  scaleAxis: "x" | "y";
+  lengthMm: number;
+  valueMm: number;
+  uncertaintyMm: number;
+  lowConfidence: boolean;
+}
 
 export interface Param {
   name: string; // stable key, e.g. "edge_distance_mm"
@@ -9,6 +22,7 @@ export interface Param {
   value: number | string | null;
   unit?: string; // "mm", "deg", ...
   source: ParamSource;
+  measurement?: { samples: SurveySample[]; uncertaintyMm?: number };
   rule?: string; // required when source is "derived" or "standard", e.g. "ISO 273 medium: M6 -> 6.6"
   required: boolean;
 }

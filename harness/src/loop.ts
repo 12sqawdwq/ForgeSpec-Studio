@@ -229,8 +229,8 @@ export class DesignSession {
     this.emitState();
   }
 
-  async reanalyze(): Promise<Analysis> {
-    const a = await this.geo.analyze(this.state.design);
+  async reanalyze(images?: ImageRef[], affectedPartIds?: string[]): Promise<Analysis> {
+    const a = await this.geo.analyze(this.state.design, images, affectedPartIds);
     if (!a.errors.length) {
       this.internal.structureErrors = [];
       this.applyAnalysis(a);

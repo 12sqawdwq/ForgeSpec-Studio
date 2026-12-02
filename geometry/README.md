@@ -24,12 +24,18 @@ uv run pytest -q             # rule and build tests
 | GET | `/families` | | custom family param schemas |
 | GET | `/rules` | | rule catalogue from `forgespec_geo/data/rules/*.json`: id, layer, kind, basis |
 | GET | `/library` | `?standard=&key=` | standards library: catalogue, one standard with its rows, or one row by key |
-| POST | `/analyze` | `{ design }` | `{ design, gaps, questions, errors, warnings, ready }` |
+| POST | `/analyze` | `{ design, images?, affectedPartIds? }` | `{ design, gaps, questions, errors, warnings, ready }` |
 | POST | `/build` | `{ design, jobId? }` | `{ ok, jobId, bboxMm, files, bom, notes, design }`, or 409 `{ gaps, errors }` while required gaps remain |
 | POST | `/check` | `{ jobId }` | `{ checks }` (also written into `report.json`) |
 | GET | `/jobs/{jobId}/files/{name}` | | `model.glb`, `model.step`, `model.stl`, `report.json` |
 
 `design` is the `DesignSpec` from `contract/api.ts`. `/analyze` recomputes every param that is not `user`: standard dimensions come from `forgespec_geo/data/standards.json`, derived params carry their rule (for example `ISO 273 medium: M6 -> 6.6`), and missing required params become gaps with suggested questions.
+
+For an image measurement, put `{ imageId, box, axis }` in `Param.evidence` and send the corresponding `ImageRef` in `images`. Both the feature and the scale reference need an axis (`x` or `y`) and a box around the physical span in original pixels. A printed label's text box is not a scale. The reference supplies `lengthMm`, or for a `standard_part`, `standard`, `designation` and the dimension `field` to look up. For example, ISO 4017 M6 `width_across_flats` supplies 10 mm even if the observation suggests another length.
+
+`Param.measurement.samples` records each image, both spans, the scale and the pixel error in mm. The error allows one pixel of rounding on each span; it does not bound lens distortion or a misidentified feature. Orthographic views use the ratio directly. Other views require a front-facing, coplanar reference (`planar: true`) or raise `survey.uncertain`. The service intersects the sample intervals. Disjoint intervals raise `survey.conflict`; a half-width above the greater of 0.5 mm and 5% of the value also requires confirmation. These are screening thresholds, not manufacturing tolerances. A unique compatible standard or preferred value is `derived` with its rule. A pitch shared by two chain designations does not pick either chain. Builds and repeat analyses reuse the saved samples without needing the image files.
+
+When a view is added, append its regions to the affected parameters' evidence. Send the normalized design with just the new `images` and their `affectedPartIds`. Only those parts refresh their pixel samples. Existing samples from other images stay with their regions, and the usual assembly rules still run on the whole design.
 
 ## Rules
 
@@ -43,7 +49,7 @@ uv run pytest -q             # rule and build tests
 - Limits: lengths 0.1–5000 mm, thicknesses and walls up to 500 mm, counts per family (for example 2–120 blades, 1–16 cylinders); values outside raise a required conflict.
 - Screw length: clamp length (all clamped parts, minus the counterbore) plus thread engagement (1.0d steel, 1.25d cast iron, 2.0d aluminium), or plus washers + nut + 2P for through bolts (nut fastened to the same part or mated to the screw), rounded up to the next preferred length.
 - Quantities: screws get one per hole of the head-side part; nuts and washers follow their screws. The model's count is replaced and reported in `warnings`.
-- Sources: a model-picked standard size (size param with source `default`) and model-proposed dimensions (source `default`) stay defaults and raise one assumption gap per part. A design with `estimated: true` (an unscaled photo reverse survey) ignores every `_mm` value and `hole_size` the model sent and fills each missing required param from `TYPICAL_SIZES` in `families.py` (source `default`), so it needs no questions and repeated runs give the same part.
+- Sources: model-proposed sizes are `default`. A design with `estimated: true` can use `TYPICAL_SIZES` for missing dimensions in an unscaled photo. These values remain `default`, never `measured`. User-supplied dimensions take precedence.
 - Checks: valid BRep, bbox vs params, interference between placed bodies, screw/hole/counterbore fit, screw length, through-bolt length recomputed from the design, screw count vs holes, BOM vs placed bodies.
 
 ## Placement

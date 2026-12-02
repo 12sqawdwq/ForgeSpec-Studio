@@ -1,5 +1,5 @@
 // HTTP client for the internal geometry service (geometry/forgespec_geo/server.py).
-import type { Check, DesignSpec, Gap, Question } from "../../contract/api.ts";
+import type { Check, DesignSpec, Gap, ImageRef, Question } from "../../contract/api.ts";
 
 export interface Analysis {
   design: DesignSpec;
@@ -47,8 +47,8 @@ export class GeometryClient {
   families() {
     return this.call<{ families: unknown[] }>("/families");
   }
-  analyze(design: unknown) {
-    return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design }) });
+  analyze(design: unknown, images?: ImageRef[], affectedPartIds?: string[]) {
+    return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design, images, affectedPartIds }) });
   }
   // The service runs one build or check at a time. Queue them here, so a request is only sent when the
   // service is free and never waits in its queue past fetch's 5-minute response timeout.

@@ -14,7 +14,7 @@ function unscaledReverseSurvey(images: ImageRef[]): boolean {
       (i) =>
         i.observation?.kind === "photo" &&
         !i.observation.texts.some((t) => t.dimension) &&
-        !i.observation.scaleRefs.some((r) => r.lengthMm != null),
+        !i.observation.scaleRefs.some((r) => r.lengthMm != null || (r.kind === "standard_part" && r.box != null)),
     )
   );
 }
@@ -182,7 +182,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
         }),
       };
-      const a = await s.geo.analyze(design);
+      const a = await s.geo.analyze(design, s.state.images);
       if (a.errors.length) return result(`decomposition rejected: ${a.errors.join("; ")}`, undefined, { isError: true });
       s.applyAnalysis(a);
       s.setPhase("parametrize");

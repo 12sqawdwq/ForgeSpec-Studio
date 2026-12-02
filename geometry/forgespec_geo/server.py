@@ -57,7 +57,7 @@ def library_endpoint(standard: str | None = None, key: str | None = None) -> dic
 
 @app.post("/analyze")
 def analyze_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
-    return analyze(body.get("design") or {})
+    return analyze(body.get("design") or {}, body.get("images"), body.get("affectedPartIds"))
 
 
 @app.post("/build")

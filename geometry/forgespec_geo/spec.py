@@ -6,11 +6,29 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-ParamSource = Literal["user", "standard", "derived", "default", "missing"]
+ParamSource = Literal["user", "standard", "derived", "measured", "default", "missing"]
 
 
 class _Model(BaseModel):
     model_config = ConfigDict(extra="ignore")
+
+
+class SurveySample(_Model):
+    imageId: str
+    box: tuple[float, float, float, float]
+    axis: Literal["x", "y"]
+    scaleRef: str
+    scaleBox: tuple[float, float, float, float]
+    scaleAxis: Literal["x", "y"]
+    lengthMm: float = Field(gt=0, allow_inf_nan=False)
+    valueMm: float = Field(gt=0, allow_inf_nan=False)
+    uncertaintyMm: float = Field(gt=0, allow_inf_nan=False)
+    lowConfidence: bool
+
+
+class Measurement(_Model):
+    samples: list[SurveySample]
+    uncertaintyMm: float | None = None
 
 
 class Param(_Model):
@@ -19,6 +37,8 @@ class Param(_Model):
     value: float | int | str | None = None
     unit: str | None = None
     source: ParamSource = "user"
+    evidence: list[dict] | None = None
+    measurement: Measurement | None = None
     rule: str | None = None
     required: bool = False
 
