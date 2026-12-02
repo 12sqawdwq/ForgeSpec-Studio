@@ -12,6 +12,11 @@ export function grounded(e: ImageEvidence, images: ImageRef[]): boolean {
   return e.axis && text ? false : text || o.features.some(f => sameBox(e.box, f.box));
 }
 
+/** The regions a plan may cite, so a rejection names valid boxes instead of leaving the model to invent one. */
+function observedRegions(images: ImageRef[]): string {
+  return images.filter(i => i.observation).map(i => `${i.id}: features ${i.observation!.features.map(f => `${f.kind} [${f.box}]`).join(", ") || "none"}; texts ${i.observation!.texts.map(t => `"${t.text}" [${t.box}]`).join(", ") || "none"}`).join(" | ");
+}
+
 export function applyImageEvidence(design: DesignSpec, newImages: ImageRef[]): string[] {
   const changed = new Set<string>();
   for (const image of newImages) for (const f of image.observation?.features ?? []) {
@@ -30,12 +35,16 @@ export function applyImageEvidence(design: DesignSpec, newImages: ImageRef[]): s
   return [...changed];
 }
 
+/** An explicit request for the main body alone. */
+export const BODY_ONLY = /(?:只|仅)(?:建模?|做|还原|保留)[^。；，\n]{0,18}(?:主体|块体)|\b(?:main )?body only\b|\bonly (?:the )?(?:main )?body\b/i;
+
 /** fasteners: each fastener standard with its aliases, e.g. ["ISO 4762", "GB/T 70.1", "DIN 912"]. */
 export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: string, fasteners: string[][] = []): string | undefined {
   const observed = images.some(i => i.observation);
-  // A hole callout that names a fastener standard states the fastener the holes are for. The plan must
-  // include it or say why not; a callout without a fastener standard adds nothing.
-  for (const o of images.map(i => i.observation)) {
+  // A hole callout that names a fastener standard says which fastener the holes fit, not that it is delivered.
+  // The plan includes it or asks through an imageGap on that callout; a body-only brief or a callout without
+  // a fastener standard adds nothing.
+  for (const o of BODY_ONLY.test(brief) ? [] : images.map(i => i.observation)) {
     if (!o?.features.some(f => f.kind === "hole")) continue;
     for (const t of o.texts) {
       const named = fasteners.find(names => names.some(n => t.text.toLowerCase().includes(n.toLowerCase())));
@@ -43,11 +52,11 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
       const mentions = (s?: string) => named.some(n => (s ?? "").toLowerCase().includes(n.toLowerCase()));
       const included = design.parts.some(p => mentions(p.standard?.standard));
       const excluded = (design.imageGaps ?? []).some(g => mentions(g.message) && g.evidence?.some(e => sameBox(e.box, t.box)));
-      if (!included && !excluded) return `The callout "${t.text}" names ${named[0]} fasteners for the observed holes. Include them as a standard part, quantity per the callout, fastened to those holes; or, if they are outside the requested scope, add an imageGap citing this callout box that says why.`;
+      if (!included && !excluded) return `The callout "${t.text}" sizes the holes for ${named[0]} fasteners; that alone does not put them in the delivery. Include them (quantity per the callout, fastened to those holes) only when the brief or drawing asks for the assembly; otherwise add an imageGap citing this callout box that asks whether the ${named[0]} fasteners are delivered.`;
     }
   }
   for (const part of design.parts) {
-    if (observed && !part.evidence?.length) return `Cite the observed boxes for ${part.id}, or move it to imageGaps if it cannot be identified.`;
+    if (observed && !part.evidence?.length) return `Cite the observed boxes for ${part.id} on the part itself, or move it to imageGaps if it cannot be identified. Observed regions: ${observedRegions(images)}`;
     if (observed && part.standard) {
       const designation = part.standard.designation.toLowerCase();
       const labels = [brief, ...images.flatMap(i => i.observation?.texts.map(t => t.text) ?? [])];
@@ -63,6 +72,6 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
   if (observed && mates.some(m => !m.evidence?.length)) return "Cite the interface evidence for each image-based mate; use a part-specific imageGap instead if its location is not visible.";
   const regions = [...design.parts, ...design.parts.flatMap(x => x.params), ...mates, ...(design.imageGaps ?? [])];
   for (const r of regions) for (const e of r.evidence ?? []) {
-    if (!grounded(e, images)) return `Invalid evidence ${e.imageId}:${e.box}. Copy an observed box verbatim; axis requires a physical feature box.`;
+    if (!grounded(e, images)) return `Invalid evidence ${e.imageId}:${e.box}${e.axis ? ` axis ${e.axis}` : ""}. Copy one of the observed boxes verbatim; a printed dimension cites its text box without axis, and an axis span may only cite a feature box. Drop the entry if no observed box fits; do not draw one. Observed regions: ${observedRegions(images)}`;
   }
 }

@@ -72,7 +72,7 @@ test("corresponding spans augment one parameter across views; text boxes locate 
   assert.equal(imagePlanError(design, views, ""), undefined);
 });
 
-test("a hole callout naming a fastener standard needs that fastener or a stated exclusion; a plain hole callout adds none", () => {
+test("a hole callout naming a fastener standard needs that fastener or a question about it, unless the brief asks for the body alone", () => {
   const block = { id: "block", name: "block", family: "block", kind: "custom" as const, interfaces: [], params: [], evidence: [{ imageId: "sketch", box: [10, 10, 90, 50] as [number, number, number, number] }] };
   const screw = { id: "screw", name: "screw", family: "socket_head_cap_screw", kind: "standard" as const, standard: { standard: "ISO 4762", designation: "M6" }, interfaces: [], params: [], evidence: [{ imageId: "sketch", box: [10, 10, 90, 50] as [number, number, number, number] }] };
   const sketch = (callout: string): ImageRef[] => [{ id: "sketch", name: "s", bytes: 1, mime: "image/png", observation: parseObservation(JSON.stringify({
@@ -82,12 +82,33 @@ test("a hole callout naming a fastener standard needs that fastener or a stated 
   const plan = (parts: DesignSpec["parts"], imageGaps?: DesignSpec["imageGaps"]): DesignSpec => ({ name: "b", assembly: { id: "a", name: "a", instances: [], mates: [] }, parts, ...(imageGaps ? { imageGaps } : {}) });
   const fasteners = [["ISO 4762", "GB/T 70.1", "DIN 912"]];
   const named = sketch("4×M6 counterbored (DIN 912)");
-  assert.match(imagePlanError(plan([block]), named, "", fasteners)!, /names ISO 4762 fasteners/);
+  assert.match(imagePlanError(plan([block]), named, "", fasteners)!, /sizes the holes for ISO 4762 fasteners.*asks whether/);
+  assert.equal(imagePlanError(plan([block]), named, "只做块体，不要螺钉", fasteners), undefined);
+  assert.equal(imagePlanError(plan([block]), named, "model the main body only", fasteners), undefined);
   assert.equal(imagePlanError(plan([block, screw]), named, "", fasteners), undefined);
-  const why = { id: "screws", message: "ISO 4762 screws are supplied by the customer", evidence: [{ imageId: "sketch", box: [50, 0, 90, 5] as [number, number, number, number] }] };
+  const why = { id: "screws", message: "Are the ISO 4762 screws part of the delivery, or only the block?", evidence: [{ imageId: "sketch", box: [50, 0, 90, 5] as [number, number, number, number] }] };
   assert.equal(imagePlanError(plan([block], [why]), named, "", fasteners), undefined);
-  assert.match(imagePlanError(plan([block], [{ ...why, evidence: [] }]), named, "", fasteners)!, /names ISO 4762/);
+  assert.match(imagePlanError(plan([block], [{ ...why, evidence: [] }]), named, "", fasteners)!, /sizes the holes for ISO 4762/);
   // Control: the same block with a hole callout that names no fastener stays a single part.
   assert.equal(imagePlanError(plan([block]), sketch("4×Ø6.6 thru, counterbore Ø11×6.5"), "", fasteners), undefined);
   assert.equal(imagePlanError(plan([block]), sketch("4×M6 counterbored"), "", fasteners), undefined);
+});
+
+test("an empty measures on a text is absent; a missing view confidence still rejects the observation", () => {
+  const size = { width: 100, height: 100 };
+  const base = { kind: "sketch", view: { value: "top", confidence: 0.6 }, features: [], scaleRefs: [], summary: "Block.",
+    texts: [{ text: "hand sketch, MOUNTING BLOCK", dimension: false, measures: "", box: [0, 0, 500, 50] }] };
+  assert.deepEqual(parseObservation(JSON.stringify(base), size, "m").texts.map((t) => Object.hasOwn(t, "measures")), [false]);
+  assert.throws(() => parseObservation(JSON.stringify({ ...base, view: { value: "top" } }), size, "m"), /view.confidence/);
+});
+
+test("an invalid evidence box is rejected with the observed regions to choose from", () => {
+  const images: ImageRef[] = [{ id: "s", name: "s", bytes: 1, mime: "image/png", observation: parseObservation(JSON.stringify({
+    kind: "sketch", view: { value: "top", confidence: 1 }, features: [{ kind: "body", box: [100, 100, 900, 500] }],
+    texts: [{ text: "100", dimension: true, measures: "overall length", box: [400, 0, 500, 50] }], scaleRefs: [], summary: "Block.",
+  }), { width: 1000, height: 1000 }, "fixture") }];
+  const plan: DesignSpec = { name: "b", assembly: { id: "a", name: "a", instances: [], mates: [] }, parts: [{ id: "block", name: "block", family: "block", kind: "custom", interfaces: [],
+    evidence: [{ imageId: "s", box: [100, 100, 900, 500] }],
+    params: [{ name: "length_mm", label: "L", value: 100, source: "user", required: false, evidence: [{ imageId: "s", box: [400, 0, 500, 50] }, { imageId: "s", box: [100, 60, 900, 70], axis: "x" }] }] }] };
+  assert.match(imagePlanError(plan, images, "")!, /Invalid evidence s:100,60,900,70 axis x\..*text box without axis.*Observed regions: s: features body \[100,100,900,500\]; texts "100" \[400,0,500,50\]/);
 });

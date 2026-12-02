@@ -2,8 +2,8 @@
 // bookkeeping in the session; phase transitions live in loop.ts.
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { DesignSpec, ImageRef, Phase, Question } from "../../contract/api.ts";
-import { partQty, type DesignSession } from "./loop.ts";
-import { imagePlanError } from "./evidence.ts";
+import { MAX_SAME_PLAN_REJECTIONS, partQty, type DesignSession } from "./loop.ts";
+import { BODY_ONLY, imagePlanError } from "./evidence.ts";
 
 // Scale controls size estimates, not assembly scope.
 function unscaledReverseSurvey(images: ImageRef[]): boolean {
@@ -175,7 +175,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       }
       const estimate = unscaledReverseSurvey(s.state.images);
       const brief = s.state.transcript.filter(t => t.role === "user").map(t => t.text).join("\n") || s.state.prompt;
-      if (s.state.images.length && p.parts.length > 1 && !p.bodyOnlyId && /(?:只|仅)(?:建模?|做|还原|保留)[^。；，\n]{0,18}主体|\b(?:main )?body only\b|\bonly (?:the )?(?:main )?body\b/i.test(brief)) {
+      if (s.state.images.length && p.parts.length > 1 && !p.bodyOnlyId && BODY_ONLY.test(brief)) {
         return result("The user requested only the body. Select the evidenced body using bodyOnlyId; do not include separate components.", undefined, { isError: true });
       }
       if (p.bodyOnlyId) {
@@ -198,7 +198,15 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
         }),
       };
       const error = imagePlanError(design, s.state.images, brief, s.state.images.length ? await fastenerStandards(s) : []);
-      if (error) return result(error, undefined, { isError: true });
+      if (error) {
+        const count = s.internal.planRejection?.text === error ? s.internal.planRejection.count + 1 : 1;
+        s.internal.planRejection = { text: error, count };
+        if (count < MAX_SAME_PLAN_REJECTIONS) return result(error, undefined, { isError: true });
+        // Stop instead of guessing a region or inventing a measurement; the user can add a view or state the value.
+        s.state.error = `图像证据无法核对（同一问题连续 ${count} 次）：${error}`;
+        return result(s.state.error, undefined, { isError: true, terminate: true });
+      }
+      delete s.internal.planRejection;
       if (s.state.images.length) for (const part of design.parts) {
         const previous = s.state.design?.parts.find(old => old.id === part.id && old.kind === "custom" && old.family === part.family);
         for (const confirmed of previous?.params ?? []) {

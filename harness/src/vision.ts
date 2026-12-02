@@ -207,7 +207,7 @@ export function parseObservation(text: string, size: { width: number; height: nu
     texts: list(raw.texts, "texts").map((t, i) => {
       if (typeof t?.text !== "string" || !t.text.trim()) throw new Error(`texts[${i}].text must be a string`);
       if (typeof t.dimension !== "boolean") throw new Error(`texts[${i}].dimension must be a boolean`);
-      return { text: t.text.trim(), box: box(t.box, `texts[${i}].box`), dimension: t.dimension, ...(t.measures !== undefined ? { measures: label(t.measures, `texts[${i}].measures`) } : {}) };
+      return { text: t.text.trim(), box: box(t.box, `texts[${i}].box`), dimension: t.dimension, ...(t.measures !== undefined && !(typeof t.measures === "string" && !t.measures.trim()) ? { measures: label(t.measures, `texts[${i}].measures`) } : {}) };
     }),
     scaleRefs: list(raw.scaleRefs, "scaleRefs").map((r, i) => {
       const path = `scaleRefs[${i}]`;

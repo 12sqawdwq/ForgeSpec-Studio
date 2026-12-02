@@ -90,6 +90,30 @@ test("unscaled views retain the selected stepped body or the evidenced assembly 
   }
 });
 
+test("the same image-plan rejection five times in a row ends the run instead of guessing a box", async () => {
+  const { deps } = setup("plan-repeat.db");
+  const state = newState("plan-repeat", "按附图反求", "faux/test");
+  state.images.push({ id: "s", name: "s", mime: "image/png", bytes: 100, observation: {
+    model: "fixture", kind: "sketch", width: 1500, height: 900, view: { value: "top", confidence: 1 }, scaleRefs: [], summary: "Block",
+    features: [{ kind: "body", box: [114, 139, 525, 367] }], texts: [{ text: "100", dimension: true, measures: "overall length", box: [290, 77, 320, 104] }],
+  } });
+  const s = new DesignSession(deps, state, newInternal());
+  const decompose = createTools(s).decompose!;
+  const plan = (box: number[]) => ({ name: "Block", parts: [{ id: "block", name: "Block", kind: "custom", family: "block", evidence: [{ imageId: "s", box: [114, 139, 525, 367] }],
+    params: [{ name: "length_mm", value: 100, evidence: [{ imageId: "s", box: [290, 77, 320, 104] }, { imageId: "s", box, axis: "x" }] }] }],
+    instances: [{ id: "block", partId: "block", qty: 1 }], mates: [] });
+  const drawn = [119, 88, 524, 92]; // the dimension line, which observation did not report
+  const outcomes = [];
+  for (const box of [drawn, drawn, drawn, drawn, [120, 86, 525, 95], drawn, drawn, drawn, drawn, drawn]) {
+    const r: any = await decompose.execute("plan", plan(box));
+    outcomes.push(r.terminate ? "stop" : r.isError ? "retry" : "ok");
+    if (r.terminate) break;
+  }
+  assert.deepEqual(outcomes, [...Array(9).fill("retry"), "stop"]); // the different box resets the count
+  assert.match(state.error ?? "", /连续 5 次.*119,88,524,92 axis x.*Observed regions: s: features body \[114,139,525,367\]/);
+  assert.equal(state.design, null);
+});
+
 test("mounting block: clarify with recommended answers, then build with passing checks", async () => {
   const { faux, app, idle, deps } = setup("e2e.db");
   let shapedContext = "";

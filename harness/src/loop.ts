@@ -31,6 +31,7 @@ export interface Internal {
   answerCounts?: Record<string, number>; // gap id -> times the user answered it
   imageAnswers?: Record<string, string>;
   acceptance?: AcceptanceRequest; // evaluation probes; never shown to the model
+  planRejection?: { text: string; count: number }; // the last image-plan rejection and how many times in a row
   repairRounds?: number; // failed checks sent back to the model in the current run
   toolCalls?: number; // tool calls in the current run, capped by MAX_TOOL_CALLS
 }
@@ -46,6 +47,8 @@ const MAX_QUESTIONS = 3;
 const MAX_REPAIR_ROUNDS = 2;
 // A full engine takes about 30 calls; past this the model is going in circles, so code takes over.
 export const MAX_TOOL_CALLS = 48;
+/** The same image-plan rejection this many times in a row ends the run instead of retrying a box the model cannot correct. */
+export const MAX_SAME_PLAN_REJECTIONS = 5;
 const now = () => new Date().toISOString();
 
 const STRUCTURE_GAP = "assembly:structure:";
