@@ -15,6 +15,13 @@ def test_every_file_loads_with_unique_keys():
         assert (s["status"] == "unverified") == bool(s["issues"]), s["id"]
 
 
+def test_spring_series_matches_page_523():
+    assert L.get("Helical spring series", "compression_coils")["values"][20:28] == [9, 9.5, 10, 10.5, 11.5, 12.5, 13.5, 14.5]
+    assert L.get("Helical spring series", "extension_coils")["values"][-4:] == [70, 80, 90, 110]
+    assert 16 in L.get("Helical spring series", "mean_diameter")["values"]
+    assert 16 not in L.get("Helical spring series", "mean_diameter")["secondary"]
+
+
 @pytest.mark.parametrize(
     "std,key,expected",
     [
@@ -59,6 +66,9 @@ def test_every_file_loads_with_unique_keys():
         ("JB/T 7941.2", "10", {"d0": "M16x1.5", "D": 22, "S": 21, "H": 15, "engagement_min": 8}),
         ("JB/ZQ 4444", "M16x1.5", {"d1": 21, "l": 12, "L": 15, "S": 8, "t_min": 7.5}),
         ("Gearbox drain plug", "G1/2", {"D": 30, "D1": 25.4, "S": 22, "h": 13, "L": 15}),
+        ("Helical spring calculation", "2x16", {"rate_per_turn": 38.6, "mandrel_max": 12, "sleeve_min": 20, "initial_tension": 14.7}),
+        ("Helical spring calculation", "1.6x12", {"limit_load": 101.33, "deflection_per_turn": 2.706, "rate_per_turn": 37.5}),
+        ("Helical spring calculation", "2x14", {"deflection_per_turn": 1.923, "status": "unverified"}),
         ("GB/T 10412", "A", {"bd": 11, "ha_min": 2.75, "hf_min": 8.7, "e": 15, "f_min": 9, "dd_min": 75}),
         ("GB/T 10412", "SPB", {"bd": 14, "hf_min": 14, "e": 19, "dd_min": 140}),
         ("GB/T 1243", "08A", {"p": 12.7, "d1": 7.92, "b1": 7.85, "pt": 14.38, "Q1_kN": 13.8}),

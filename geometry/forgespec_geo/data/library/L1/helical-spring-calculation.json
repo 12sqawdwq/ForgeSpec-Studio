@@ -1,0 +1,261 @@
+{
+ "description": {
+  "zh": "表12-2-19选录线径1.6和2 mm的完整区块。按线径和中径给出单圈刚度、导杆上限、套筒下限和初拉力。2x14的变形量与载荷/刚度不一致，保留未核实。不能宣称GB/T 2089产品或许用载荷认证。",
+  "en": "Complete d=1.6 and 2 mm blocks of table 12-2-19: single-turn rate, mandrel/sleeve limits and initial tension. The 2x14 deflection disagrees with load/rate and remains unverified. Not GB/T 2089 product certification or a load rating for arbitrary materials."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 528 页「12-2-19 (d=1.6, 2 mm subset)」，手册未注明标准号。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 528, table \"12-2-19 (d=1.6, 2 mm subset)\", for which the handbook prints no standard number. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "Helical spring calculation",
+ "layer": "L1",
+ "title": "Helical spring calculation parameters (curated subset)",
+ "title_zh": "压缩、拉伸弹簧计算参数（选录）",
+ "year": null,
+ "iso": null,
+ "family": "helical_spring",
+ "key": "designation",
+ "columns": {
+  "designation": "d x D",
+  "d": "wire mm",
+  "D": "mean diameter mm",
+  "allowable_stress": "reference MPa",
+  "limit_load": "reference N",
+  "deflection_per_turn": "mm",
+  "rate_per_turn": "N/mm",
+  "mandrel_max": "mm",
+  "sleeve_min": "mm",
+  "initial_tension": "reference N or null"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   528
+  ],
+  "table": "12-2-19 (d=1.6, 2 mm subset)"
+ },
+ "status": "unverified",
+ "issues": [
+  "2x14: mandrel/body/sleeve order and fj = Pj / single-turn rate does not hold"
+ ],
+ "rows": [
+  {
+   "d": 1.6,
+   "D": 8,
+   "allowable_stress": 905,
+   "limit_load": 138.82,
+   "deflection_per_turn": 1.098,
+   "rate_per_turn": 126,
+   "mandrel_max": 5.4,
+   "sleeve_min": 10.6,
+   "initial_tension": 24.1,
+   "designation": "1.6x8"
+  },
+  {
+   "d": 1.6,
+   "D": 9,
+   "allowable_stress": 905,
+   "limit_load": 127.12,
+   "deflection_per_turn": 1.432,
+   "rate_per_turn": 88.8,
+   "mandrel_max": 6.4,
+   "sleeve_min": 11.6,
+   "initial_tension": 19.1,
+   "designation": "1.6x9"
+  },
+  {
+   "d": 1.6,
+   "D": 10,
+   "allowable_stress": 905,
+   "limit_load": 117.32,
+   "deflection_per_turn": 1.812,
+   "rate_per_turn": 64.7,
+   "mandrel_max": 7.4,
+   "sleeve_min": 12.6,
+   "initial_tension": 15.4,
+   "designation": "1.6x10"
+  },
+  {
+   "d": 1.6,
+   "D": 12,
+   "allowable_stress": 905,
+   "limit_load": 101.33,
+   "deflection_per_turn": 2.706,
+   "rate_per_turn": 37.5,
+   "mandrel_max": 8.4,
+   "sleeve_min": 15.6,
+   "initial_tension": 10.7,
+   "designation": "1.6x12"
+  },
+  {
+   "d": 1.6,
+   "D": 14,
+   "allowable_stress": 905,
+   "limit_load": 89.12,
+   "deflection_per_turn": 3.778,
+   "rate_per_turn": 23.6,
+   "mandrel_max": 10.4,
+   "sleeve_min": 17.6,
+   "initial_tension": 7.87,
+   "designation": "1.6x14"
+  },
+  {
+   "d": 1.6,
+   "D": 16,
+   "allowable_stress": 905,
+   "limit_load": 79.46,
+   "deflection_per_turn": 5.029,
+   "rate_per_turn": 15.8,
+   "mandrel_max": 12.4,
+   "sleeve_min": 19.6,
+   "initial_tension": 6.03,
+   "designation": "1.6x16"
+  },
+  {
+   "d": 1.6,
+   "D": 18,
+   "allowable_stress": 905,
+   "limit_load": 71.69,
+   "deflection_per_turn": 6.461,
+   "rate_per_turn": 11.1,
+   "mandrel_max": 14.4,
+   "sleeve_min": 21.6,
+   "initial_tension": 4.77,
+   "designation": "1.6x18"
+  },
+  {
+   "d": 1.6,
+   "D": 20,
+   "allowable_stress": 905,
+   "limit_load": 65.33,
+   "deflection_per_turn": 8.076,
+   "rate_per_turn": 8.09,
+   "mandrel_max": 15.4,
+   "sleeve_min": 23.6,
+   "initial_tension": null,
+   "designation": "1.6x20"
+  },
+  {
+   "d": 1.6,
+   "D": 22,
+   "allowable_stress": 905,
+   "limit_load": 59.94,
+   "deflection_per_turn": 9.864,
+   "rate_per_turn": 6.08,
+   "mandrel_max": 17.4,
+   "sleeve_min": 26.6,
+   "initial_tension": null,
+   "designation": "1.6x22"
+  },
+  {
+   "d": 2,
+   "D": 10,
+   "allowable_stress": 855,
+   "limit_load": 204.88,
+   "deflection_per_turn": 1.297,
+   "rate_per_turn": 158,
+   "mandrel_max": 7,
+   "sleeve_min": 13,
+   "initial_tension": 37.7,
+   "designation": "2x10"
+  },
+  {
+   "d": 2,
+   "D": 12,
+   "allowable_stress": 855,
+   "limit_load": 178.61,
+   "deflection_per_turn": 1.954,
+   "rate_per_turn": 91.4,
+   "mandrel_max": 8,
+   "sleeve_min": 16,
+   "initial_tension": 26.2,
+   "designation": "2x12"
+  },
+  {
+   "d": 2,
+   "D": 14,
+   "allowable_stress": 855,
+   "limit_load": 158.2,
+   "deflection_per_turn": 1.923,
+   "rate_per_turn": 57.6,
+   "mandrel_max": 10,
+   "sleeve_min": 18,
+   "initial_tension": 19.2,
+   "designation": "2x14",
+   "status": "unverified"
+  },
+  {
+   "d": 2,
+   "D": 16,
+   "allowable_stress": 855,
+   "limit_load": 141.8,
+   "deflection_per_turn": 3.676,
+   "rate_per_turn": 38.6,
+   "mandrel_max": 12,
+   "sleeve_min": 20,
+   "initial_tension": 14.7,
+   "designation": "2x16"
+  },
+  {
+   "d": 2,
+   "D": 18,
+   "allowable_stress": 855,
+   "limit_load": 128.4,
+   "deflection_per_turn": 4.74,
+   "rate_per_turn": 27.1,
+   "mandrel_max": 14,
+   "sleeve_min": 22,
+   "initial_tension": 11.6,
+   "designation": "2x18"
+  },
+  {
+   "d": 2,
+   "D": 20,
+   "allowable_stress": 855,
+   "limit_load": 117.29,
+   "deflection_per_turn": 5.939,
+   "rate_per_turn": 19.8,
+   "mandrel_max": 15,
+   "sleeve_min": 25,
+   "initial_tension": 9.42,
+   "designation": "2x20"
+  },
+  {
+   "d": 2,
+   "D": 22,
+   "allowable_stress": 855,
+   "limit_load": 107.96,
+   "deflection_per_turn": 7.275,
+   "rate_per_turn": 14.9,
+   "mandrel_max": 17,
+   "sleeve_min": 27,
+   "initial_tension": 7.79,
+   "designation": "2x22"
+  },
+  {
+   "d": 2,
+   "D": 25,
+   "allowable_stress": 855,
+   "limit_load": 96.41,
+   "deflection_per_turn": 9.542,
+   "rate_per_turn": 10.1,
+   "mandrel_max": 20,
+   "sleeve_min": 30,
+   "initial_tension": null,
+   "designation": "2x25"
+  },
+  {
+   "d": 2,
+   "D": 28,
+   "allowable_stress": 855,
+   "limit_load": 87.05,
+   "deflection_per_turn": 12.1,
+   "rate_per_turn": 7.2,
+   "mandrel_max": 23,
+   "sleeve_min": 33,
+   "initial_tension": null,
+   "designation": "2x28"
+  }
+ ]
+}

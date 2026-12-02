@@ -2619,3 +2619,40 @@ SPECS += [
                  "f1": "groove depth, mm", "x": "mm", "mass_per_1000_kg": "kg per 1000"},
      "extract": socket_plugs},
 ]
+
+
+def spring_series(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for caption in ("12-2-9", "12-2-10", "12-2-11", "12-2-12"):
+        for _, r in _ocr_rows(caption, None):
+            r["table"] = caption
+            rows.append(_flag(r, r["values"] == sorted(set(r["values"])) and min(r["values"]) > 0,
+                              issues, "positive unique ascending series"))
+    return rows, issues
+
+
+def spring_calculation(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("12-2-19", None):
+        r["designation"] = f"{r['d']:g}x{r['D']:g}"
+        ok = (r["mandrel_max"] < r["D"] - r["d"] < r["D"] + r["d"] < r["sleeve_min"]
+              and abs(r["limit_load"] / r["rate_per_turn"] - r["deflection_per_turn"]) < 0.03)
+        rows.append(_flag(r, ok, issues, "mandrel/body/sleeve order and fj = Pj / single-turn rate"))
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "Helical spring series", "no_standard": True, "vol": 3, "pages": [523],
+     "title": "Helical spring dimensional series", "title_zh": "圆柱螺旋弹簧尺寸系列", "family": "helical_spring",
+     "description_zh": "压缩、拉伸及扭转弹簧的中径系列，以及压缩/拉伸有效圈数和压缩自由高度系列；不是完整产品规格。",
+     "description_en": "Mean diameter series for helical springs, compression/extension active turns and compression free heights; not complete product designations.",
+     "table": "12-2-9..12-2-12", "columns": {"designation": "series", "values": "published values", "secondary": "second-choice diameters", "table": "source table"},
+     "extract": spring_series},
+    {**_OCR, "id": "Helical spring calculation", "no_standard": True, "vol": 3, "pages": [528],
+     "title": "Helical spring calculation parameters (curated subset)", "title_zh": "压缩、拉伸弹簧计算参数（选录）", "family": "helical_spring",
+     "description_zh": "表12-2-19选录线径1.6和2 mm的完整区块。按线径和中径给出单圈刚度、导杆上限、套筒下限和初拉力。2x14的变形量与载荷/刚度不一致，保留未核实。不能宣称GB/T 2089产品或许用载荷认证。",
+     "description_en": "Complete d=1.6 and 2 mm blocks of table 12-2-19: single-turn rate, mandrel/sleeve limits and initial tension. The 2x14 deflection disagrees with load/rate and remains unverified. Not GB/T 2089 product certification or a load rating for arbitrary materials.",
+     "table": "12-2-19 (d=1.6, 2 mm subset)",
+     "columns": {"designation": "d x D", "d": "wire mm", "D": "mean diameter mm", "allowable_stress": "reference MPa", "limit_load": "reference N", "deflection_per_turn": "mm", "rate_per_turn": "N/mm", "mandrel_max": "mm", "sleeve_min": "mm", "initial_tension": "reference N or null"},
+     "extract": spring_calculation},
+]

@@ -1,0 +1,32 @@
+{
+ "volume": 3,
+ "page": 528,
+ "method": "vision transcription, checked against the handbook page image",
+ "tables": [{
+  "caption": "12-2-19", "standard": null, "continued": true,
+  "title": "Helical spring calculation table, curated d=1.6 and d=2 blocks",
+  "columns": ["d", "D", "allowable_stress", "limit_load", "deflection_per_turn", "rate_per_turn", "mandrel_max", "sleeve_min", "initial_tension"],
+  "units": {"d": "mm", "D": "mm", "allowable_stress": "MPa", "limit_load": "N", "deflection_per_turn": "mm", "rate_per_turn": "N/mm", "mandrel_max": "mm", "sleeve_min": "mm", "initial_tension": "N"},
+  "notes": ["Printed page 12-22. Deliberate subset: complete d=1.6 and d=2 blocks only; all 18 rows checked against the image. Merged allowable stresses repeated. Dash means no published initial tension. The 2x14 row prints fj=1.923, inconsistent with Pj/rate=2.7465; retain it unverified, without asserting a misprint. These are calculation parameters, not complete GB/T 2089 product designations or load certification."],
+  "rows": [
+   [1.6,8,905,138.82,1.098,126,5.4,10.6,24.1],
+   [1.6,9,905,127.12,1.432,88.8,6.4,11.6,19.1],
+   [1.6,10,905,117.32,1.812,64.7,7.4,12.6,15.4],
+   [1.6,12,905,101.33,2.706,37.5,8.4,15.6,10.7],
+   [1.6,14,905,89.12,3.778,23.6,10.4,17.6,7.87],
+   [1.6,16,905,79.46,5.029,15.8,12.4,19.6,6.03],
+   [1.6,18,905,71.69,6.461,11.1,14.4,21.6,4.77],
+   [1.6,20,905,65.33,8.076,8.09,15.4,23.6,null],
+   [1.6,22,905,59.94,9.864,6.08,17.4,26.6,null],
+   [2,10,855,204.88,1.297,158,7,13,37.7],
+   [2,12,855,178.61,1.954,91.4,8,16,26.2],
+   [2,14,855,158.20,1.923,57.6,10,18,19.2],
+   [2,16,855,141.80,3.676,38.6,12,20,14.7],
+   [2,18,855,128.40,4.740,27.1,14,22,11.6],
+   [2,20,855,117.29,5.939,19.8,15,25,9.42],
+   [2,22,855,107.96,7.275,14.9,17,27,7.79],
+   [2,25,855,96.41,9.542,10.1,20,30,null],
+   [2,28,855,87.05,12.10,7.20,23,33,null]
+  ]
+ }]
+}

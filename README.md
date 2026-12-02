@@ -86,6 +86,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Lubrication accessories: drain plug, circular sight gauge, grease cup and housing ports](docs/images/gallery/lubrication.png)
 
+**Helical springs**: `helical_spring` builds compression springs with closed ground ends, extension springs with round hooks, and torsion springs with tangent legs. Supply `spring_type`, `wire_diameter_mm`, `mean_diameter_mm`, `active_coils`, plus `free_length_mm` for compression or `leg_length_mm` for torsion. For example, compression 2/16/8 with free length 40 mm has a theoretical solid height of 19 mm. Table mode checks exact reviewed handbook dimensions; explicit `dimension_mode: custom` preserves other dimensions without borrowed load ratings. Checks cover spring index, working/free/solid length and guide clearance. [Coverage and simplifications](docs/handbook-coverage.md#spring-data-and-geometry) explain why the two P12 helical cases remain partial.
+
+![Compression, extension and torsion springs rendered in the workbench](docs/images/gallery/helical-springs.png)
+
 **V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°), rounds the datum length to the nearest standard length of table 14-1-22 and gives the centre distance for it, and, when the belt part has power and speed, sizes the number of belts from the ratings P1 (tables 14-1-18/19), Kα and KL. Classical belts are rated at i = 1, leaving out the ratio increment, which is conservative. The belt is swept along the pitch line inside the grooves.
 
 ![V-belt pulleys and drives: A and SPB pulleys, A drive, SPZ three-belt drive](docs/images/gallery/belt-drives.png)

@@ -312,6 +312,14 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "helical-springs", title: "Helical springs (Handbook 6th ed., part 12)",
+    items: [
+      { slug: "compression", label: "2 x 16, 8 active turns, ground ends", spec: one(custom("s", "helical_spring", { wire_diameter_mm: 2, mean_diameter_mm: 16, active_coils: 8, free_length_mm: 40 })) },
+      { slug: "extension", label: "Custom 1.5 x 12, round hooks", spec: one(custom("s", "helical_spring", { spring_type: "extension", dimension_mode: "custom", wire_diameter_mm: 1.5, mean_diameter_mm: 12, active_coils: 8 })) },
+      { slug: "torsion", label: "2 x 20, 4 turns, 30 mm tangent legs", spec: one(custom("s", "helical_spring", { spring_type: "torsion", wire_diameter_mm: 2, mean_diameter_mm: 20, active_coils: 4, leg_length_mm: 30 })) },
+    ],
+  },
+  {
     category: "belt-drives", title: "V-belt pulleys and belt drives (GB/T 10412, GB/T 11544)",
     items: [
       { slug: "pulley-a", label: "A pulley dd 100, 2 grooves", spec: one(custom("p", "v_belt_pulley", { groove_type: "A", datum_diameter_mm: 100, grooves: 2, bore_diameter_mm: 24 })) },

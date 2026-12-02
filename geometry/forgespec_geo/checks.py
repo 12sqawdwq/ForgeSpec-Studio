@@ -83,6 +83,11 @@ def run_checks(job) -> list[dict[str, Any]]:
         fmt = lambda xs: " x ".join(f"{x:.2f}" for x in xs)  # noqa: E731 - local formatter
         out.append(_check(f"{pid}:bbox", "part", "pass" if ok else "fail",
                           f"bbox {fmt(actual)} vs params {fmt(expected)}", pid))
+        if part.get("family") == "helical_spring":
+            from . import springs
+
+            for name, passed, message in springs.part_checks(_values(part)):
+                out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
 
     # Interference between placed copies; screws in tapped holes are expected to overlap.
     tapped_pairs = set()
@@ -108,6 +113,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _fit_checks(parts)
     out += _end_cap_checks(design, parts, inst)
     out += _lube_checks(design, parts, inst)
+    out += _spring_mate_checks(design, parts, inst)
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -695,6 +701,37 @@ def _end_cap_checks(design, parts, inst) -> list[dict[str, Any]]:
         msg = (f"{seal['standard']['designation']} in {cap['name']}: seat Ø{S.fmt(x['seat_d'])} x {S.fmt(x['seat_depth'])} deep, shaft Ø{S.fmt(x['d'])}"
                f" ({seals.LIP} a_min {S.fmt(x['seal']['a_min'])})")
         out.append(_check(f"{m['id']}:seal_bore_fit", "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else ""), cap["id"]))
+    return out
+
+
+def _spring_mate_checks(design, parts, inst) -> list[dict[str, Any]]:
+    from . import springs
+
+    out = []
+    for mate in design["assembly"]["mates"]:
+        if mate["type"] != "coaxial":
+            continue
+        ends = [(mate[e], parts[inst[mate[e]["instanceId"]]["partId"]]) for e in ("a", "b")]
+        spring = next(((e, p) for e, p in ends if p.get("family") == "helical_spring"), None)
+        shaft = next((p for _, p in ends if p.get("family") == "shaft"), None)
+        if spring is None or shaft is None:
+            continue
+        end, part = spring
+        v, sv = _values(part), _values(shaft)
+        d, D, _, _, _, _ = springs.dimensions(v)
+        bore = D - d
+        row = springs.spring_row(v)
+        if end["interface"] == "axis":
+            maximum = row["mandrel_max"] if row and v["spring_type"] != "torsion" else bore
+        elif end["interface"].startswith("hook_"):
+            maximum = D - 2 * d  # engineering clearance for the simplified open hook
+        else:
+            continue
+        diameter = float(sv["diameter_mm"])
+        passed = diameter <= maximum if maximum < bore else diameter < maximum
+        out.append(_check(f"{mate['id']}:guide_clearance", "assembly", "pass" if passed else "fail",
+                          f"Shaft {diameter:g} mm; {end['interface']} limit {maximum:g} mm; "
+                          "unloaded clearance only, torsional contraction not certified", part["id"]))
     return out
 
 

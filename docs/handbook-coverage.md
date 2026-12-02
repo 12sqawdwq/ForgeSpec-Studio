@@ -36,3 +36,17 @@ Cells read `raw files / candidate tables`. Historical page-based library counts 
 | 第22篇  液压控制 | 5 / 5 | 6 / 6 |  | 41 / 41 | 3 / 3 | 161 / 161 | 121 / 121 |
 | 第23篇  气压传动 | 17 / 17 | 34 / 34 |  | 27 / 27 | 15 / 15 | 93 / 93 | 135 / 135 |
 | **Total** | **2092 / 2093** | **343 / 343** | **399 / 399** | **1048 / 1050** | **118 / 118** | **1202 / 1203** | **839 / 840** |
+
+## Spring data and geometry
+
+Only the Machinery Design Handbook, sixth edition, volume 3 is used. Page numbers here are PDF page indices. Page-image transcriptions live in `geometry/forgespec_geo/data/handbook/ocr/`; runtime uses the curated L1 JSON, not those transcriptions or raw handbook grids.
+
+Helical springs use tables 12-2-9 through 12-2-12 (p523: complete mean-diameter, active-turn and free-height series) and the complete d=1.6 and d=2 blocks of table 12-2-19 (p528: 18 rows). Every transcribed row was checked against the page image. Row 2x14 retains the printed single-turn deflection 1.923 and is unverified because it disagrees with load/rate; this is not a confirmed misprint. No GB/T 2089 attribution is added to tables that do not print it. The implementation is handbook-based geometry, not a complete GB/T 2089 catalogue or GB/T 1239 manufacturing certification.
+
+`helical_spring` table mode requires an exact verified d/D pair and the applicable active-turn/free-height series. User dimensions retain user provenance; separate table values carry standard provenance. Custom mode retains user dimensions and supplies no table load rating. Missing compression free height or active turns are required gaps. `working_length_mm` checks compression installation without changing the unloaded geometry. `axis` mates coaxially to a guide shaft; ground `bottom`/`top` seats, extension `hook_a`/`hook_b` and torsion `leg_a`/`leg_b` provide attachment frames. Guide checks compare the actual mating shaft with the published mandrel limit for compression/extension table parts, otherwise with unloaded clearance.
+
+Geometric simplifications: circular wire, ideal support-turn pitch transitions, planar open round hooks, a 0.01d extension coil gap to avoid tangent self-contact, and straight torsion legs tangent to the helix including its axial slope. Compression uses one closed ground support turn per end and Hb=(n+1.5)d (table 12-2-14, p524). Extension theoretical free length follows LII H0=(n+1)d+2D (table 12-2-25, p544); the model's hook and clearance envelope is approximate. Torsion uses the handbook's 0.5 mm gap (table 12-2-29, p550). Engineering limits: spring index 4..22 follows the tabulated manufacturing-tolerance range; supported active turns are limited to 2..110. Hook-pin clearance is conservative for the simplified opening. Stress, fatigue, buckling, initial tension, loaded shape and torsional bore contraction are not certified.
+
+Ground-end compression and aligned-hook extension geometry currently require whole active turns, including in custom mode. Fractional turns remain in the source series but raise a modelling conflict; torsion supports fractional turns. This is a geometric limitation, not a handbook restriction.
+
+P12-compression-spring remains partial because free height is missing and there is no complete standard-product certification. P12-extension-torsion remains partial because turns are missing and 1.5/12 is outside the curated calculation subset; it can be built only as an explicitly custom spring, never silently replaced with 1.6/12.
