@@ -122,7 +122,8 @@ export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: str
     "Reply with JSON only:\n" +
     `{"kind": one of ${OBSERVED_KINDS.join("|")},\n` +
     ` "view": {"value": one of ${OBSERVED_VIEWS.join("|")}, "confidence": 0..1},\n` +
-    ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "what it is and its pattern, in a few words"}],\n` +
+    ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "which body, feature or pattern this is"}],\n` +
+    "Include body silhouettes, shoulders and mounting ears. Use other for unidentified shapes. When the brief lists candidate part and param IDs, tag matching features with partId and optionally param; add axis (x or y) only if that box spans the target physical dimension.\n" +
     ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout, "measures": "for a dimension, what its arrows or leader span, e.g. overall length, overall width, thickness (side view), flange plate thickness, hub height, hole edge distance"}],\n' +
     "In a top view the horizontal extent is the length and the vertical one the width; height or thickness only comes from a side or front view.\n" +
     ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", optional: box, axis, planar, lengthMm, standard, designation, field}],\n` +
@@ -174,6 +175,9 @@ export function parseObservation(text: string, size: { width: number; height: nu
       kind: oneOf(f?.kind, FEATURE_KINDS, `features[${i}].kind`),
       box: box(f?.box, `features[${i}].box`),
       ...(f.note !== undefined ? { note: label(f.note, `features[${i}].note`) } : {}),
+      ...(typeof f.partId === "string" ? { partId: f.partId } : {}),
+      ...(typeof f.param === "string" ? { param: f.param } : {}),
+      ...(f.axis !== undefined ? { axis: oneOf(f.axis, ["x", "y"] as const, "axis") } : {}),
     })),
     texts: list(raw.texts, "texts").map((t, i) => {
       if (typeof t?.text !== "string" || !t.text.trim()) throw new Error(`texts[${i}].text must be a string`);

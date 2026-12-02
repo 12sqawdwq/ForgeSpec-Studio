@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { DesignSpec, ImageRef } from "../../contract/api.ts";
+import { applyImageEvidence, imagePlanError } from "../src/evidence.ts";
 import { imageSize, parseObservation, parseReview, reviewPrompt } from "../src/vision.ts";
 
 test("parseReview strips code fences and needs issues to fail", () => {
@@ -47,4 +49,25 @@ test("parseObservation is strict: wrong enums, boxes outside 0-1000 and missing 
     assert.throws(() => parseObservation(JSON.stringify({ ...ok, ...patch }), size, "m"));
   }
   assert.throws(() => parseObservation(JSON.stringify([ok]), size, "m"));
+});
+
+test("corresponding spans augment one parameter across views; text boxes locate but cannot measure", () => {
+  const design: DesignSpec = { name: "hub", assembly: { id: "a", name: "a", instances: [], mates: [] }, parts: [{
+    id: "hub", name: "hub", family: "flange", kind: "custom", interfaces: [], params: [{ name: "hub_diameter_mm", label: "D", source: "missing", value: null, required: true }],
+  }] };
+  const views: ImageRef[] = ["front", "side"].map((id, i) => ({ id, name: id, bytes: 10, mime: "image/jpeg", observation: parseObservation(JSON.stringify({
+    kind: "photo", view: { value: id, confidence: 1 }, features: [{ kind: "boss", partId: "hub", param: "hub_diameter_mm", axis: i ? "y" : "x", box: [100, 200, 500, 400] }],
+    texts: [{ text: "Ø40", dimension: true, box: [520, 100, 620, 200] }], scaleRefs: [], summary: "Hub diameter.",
+  }), { width: 200 + i * 100, height: 100 }, "fixture") }));
+  assert.deepEqual(applyImageEvidence(design, views), ["hub"]);
+  assert.deepEqual(applyImageEvidence(design, views), []);
+  const param = design.parts[0].params[0];
+  assert.deepEqual(param.evidence, [{ imageId: "front", box: [20, 20, 100, 40], axis: "x" }, { imageId: "side", box: [30, 20, 150, 40], axis: "y" }]);
+  assert.equal(imagePlanError(design, views, ""), undefined);
+  param.value = 40;
+  assert.match(imagePlanError(design, views, "")!, /pixel span/);
+  param.evidence!.push({ imageId: "front", box: [104,10,124,20], axis: "x" });
+  assert.match(imagePlanError(design, views, "")!, /Invalid evidence/);
+  delete param.evidence!.at(-1)!.axis;
+  assert.equal(imagePlanError(design, views, ""), undefined);
 });

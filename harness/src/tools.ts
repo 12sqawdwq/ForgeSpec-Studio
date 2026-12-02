@@ -3,10 +3,9 @@
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import type { DesignSpec, ImageRef, Phase, Question } from "../../contract/api.ts";
 import { partQty, type DesignSession } from "./loop.ts";
+import { imagePlanError } from "./evidence.ts";
 
-// An unscaled photo reverse survey: every image is a photo with no printed dimension and no scale
-// reference, so no real size is known. The geometry service then supplies typical sizes and only the
-// main part is built, so the same photos always produce the same part.
+// Scale controls size estimates, not assembly scope.
 function unscaledReverseSurvey(images: ImageRef[]): boolean {
   return (
     images.length > 0 &&
@@ -27,6 +26,7 @@ const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
 });
 const str = (description?: string) => ({ type: "string", ...(description ? { description } : {}) });
 const scalar = { anyOf: [{ type: "number" }, { type: "string" }] };
+const evidence = { type: "array", minItems: 1, items: obj({ imageId: str(), box: { type: "array", items: { type: "integer" }, minItems: 4, maxItems: 4 }, axis: { enum: ["x", "y"], description: "Only for a param's physical span, never a text box" } }, ["imageId", "box"]) };
 
 export function result(summary: string, data: unknown, extra: Partial<AgentToolResult<unknown>> = {}): AgentToolResult<unknown> {
   const text = data === undefined ? summary : `${summary}\n${JSON.stringify(data)}`;
@@ -36,9 +36,10 @@ export function result(summary: string, data: unknown, extra: Partial<AgentToolR
 const paramSchema = obj(
   {
     name: str("e.g. length_mm, width_mm, height_mm, thickness_mm, hole_pattern (corners|bolt_circle|none), hole_size (M6), hole_type (clearance|counterbore|tapped), hole_count, bolt_circle_diameter_mm, edge_distance_mm, clearance_diameter_mm (a drawn hole Ø such as 6×Ø11; the analysis then recommends hole_size)"),
-    value: scalar,
+    value: { anyOf: [...scalar.anyOf, { type: "null" }] },
+    evidence,
     unit: str(),
-    source: { type: "string", enum: ["user", "default"], description: "user = stated in the brief; default = a typical value you propose for an unstated size" },
+    source: { enum: ["user", "default", "missing"], description: "Pixel span only: missing, value null. Printed callout: stated value." },
   },
   ["name", "value"],
 );
@@ -48,6 +49,7 @@ const MATES_SCHEMA = {
   items: obj(
     {
       id: str(),
+      evidence: { ...evidence, description: "For image plans, cite the visible interface supporting this mate. Coaxial outlines do not establish contact or axial location; omit an unconfirmed mate and add a part-specific imageGap." },
       a: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
       b: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
       type: { type: "string", enum: ["coaxial", "coincident", "fastened", "revolute", "prismatic", "mesh", "belt", "chain"] },
@@ -78,11 +80,14 @@ const DECOMPOSE_SCHEMA = obj(
   {
     out_of_scope: str("only when the brief is not a mechanical part or assembly (a character, a story, software...): say why, and send nothing else"),
     name: str("design name"),
+    bodyOnlyId: str("Only if the user explicitly requests the main body alone: ID of the body identified across the views"),
+    imageGaps: { type: "array", description: "Unresolved shapes or interfaces inside the requested scope. Do not block on excluded components or absence of absolute scale alone.", items: obj({ id: str("stable feature key"), partId: str(), message: str(), evidence }, ["id", "message", "evidence"]) },
     parts: {
       type: "array",
       items: obj(
         {
           id: str(),
+          evidence,
           name: str("display name in the user's language"),
           kind: { type: "string", enum: ["standard", "custom"] },
           family: str(
@@ -100,7 +105,7 @@ const DECOMPOSE_SCHEMA = obj(
           function: str(),
           process: str(),
           material: str("only if the user stated it"),
-          params: { type: "array", items: paramSchema, description: "only values stated in the brief" },
+          params: { type: "array", items: paramSchema, description: "Stated or observed parameters; collect corresponding features across views under one parameter" },
         },
         ["id", "name", "kind"],
       ),
@@ -144,7 +149,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
         if (unscaledReverseSurvey(s.state.images)) {
           // Photos of a real part are always in scope: make the model build the main part instead of bailing out.
           return result(
-            "These are photos of a mechanical part, which is in scope. Do not use out_of_scope. Call decompose with the single main part the photos show — its family, hole_pattern and hole_count — and no dimensions; the service fills typical sizes.",
+            "Describe identifiable parts and mates within the requested scope. Put shapes or interfaces you cannot map in imageGaps rather than substituting another shape.",
             undefined,
             { isError: true },
           );
@@ -157,31 +162,31 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
         return result("decompose needs name, parts, instances and mates (or out_of_scope)", undefined, { isError: true });
       }
       const estimate = unscaledReverseSurvey(s.state.images);
-      if (estimate) {
-        // Only build the main part: keep the first custom part the model listed and drop fasteners,
-        // secondary parts and every mate, so the breakdown does not vary from run to run.
-        const main = p.parts.find((x: any) => x.kind === "custom");
-        if (main) {
-          p.parts = [main];
-          p.instances = [{ id: `${main.id}_1`, partId: main.id, qty: 1 }];
-          p.mates = [];
-          delete p.stacks;
-          delete p.assemblies;
-        }
+      const brief = s.state.transcript.filter(t => t.role === "user").map(t => t.text).join("\n") || s.state.prompt;
+      if (s.state.images.length && p.parts.length > 1 && !p.bodyOnlyId && /(?:只|仅)(?:建模?|做|还原|保留)[^。；，\n]{0,18}主体|\b(?:main )?body only\b|\bonly (?:the )?(?:main )?body\b/i.test(brief)) {
+        return result("The user requested only the body. Select the evidenced body using bodyOnlyId; do not include separate components.", undefined, { isError: true });
+      }
+      if (p.bodyOnlyId) {
+        const main = p.parts.find((x: any) => x.id === p.bodyOnlyId && x.evidence?.length);
+        if (!main) return result("bodyOnlyId must identify a part with image evidence", undefined, { isError: true });
+        p = { ...p, parts: [main], instances: [{ id: `${main.id}_1`, partId: main.id, qty: 1 }], mates: [], assemblies: [], stacks: [], imageGaps: p.imageGaps?.filter((g: any) => !g.partId || g.partId === main.id) };
       }
       const design: DesignSpec = {
         name: p.name,
         assembly: { id: "asm", name: p.name, instances: p.instances, mates: p.mates, ...(p.stacks?.length ? { stacks: p.stacks } : {}) },
         ...(p.assemblies?.length ? { assemblies: p.assemblies } : {}),
         ...(estimate ? { estimated: true } : {}),
+        ...(p.imageGaps?.length ? { imageGaps: p.imageGaps } : {}),
         parts: p.parts.map((part: any) => {
           const { chosen_by_model, ...standard } = part.standard ?? {};
-          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.source === "default" ? "default" : "user", required: false }));
+          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.value === null ? "missing" : x.source ?? "user", required: false, ...(x.evidence ? { evidence: x.evidence } : {}) }));
           // A size the model picked stays a default: the analysis flags it as an assumption to confirm.
           if (chosen_by_model) params.push({ name: "size", label: "size", value: standard.designation, source: "default", required: false });
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
         }),
       };
+      const error = imagePlanError(design, s.state.images, brief);
+      if (error) return result(error, undefined, { isError: true });
       const a = await s.geo.analyze(design, s.state.images);
       if (a.errors.length) return result(`decomposition rejected: ${a.errors.join("; ")}`, undefined, { isError: true });
       s.applyAnalysis(a);

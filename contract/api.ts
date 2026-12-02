@@ -17,6 +17,7 @@ export interface SurveySample {
 }
 
 export interface Param {
+  evidence?: ImageEvidence[];
   name: string; // stable key, e.g. "edge_distance_mm"
   label: string; // display label, e.g. "孔心距边"
   value: number | string | null;
@@ -41,6 +42,7 @@ export interface PartInterface {
 }
 
 export interface PartDef {
+  evidence?: ImageEvidence[];
   id: string;
   name: string;
   kind: "standard" | "custom";
@@ -54,6 +56,7 @@ export interface PartDef {
 }
 
 export interface Mate {
+  evidence?: ImageEvidence[];
   id: string;
   a: { instanceId: string; interface: string };
   b: { instanceId: string; interface: string };
@@ -97,6 +100,7 @@ export interface Assembly {
 }
 
 export interface DesignSpec {
+  imageGaps?: { id: string; partId?: string; message: string; evidence: ImageEvidence[] }[];
   name: string;
   assembly: Assembly;
   assemblies?: Assembly[]; // subassembly definitions, at most 3 levels deep
@@ -105,6 +109,7 @@ export interface DesignSpec {
 }
 
 export interface Gap {
+  evidence?: ImageEvidence[];
   id: string;
   partId?: string;
   param?: string;
@@ -177,14 +182,20 @@ export interface ImageRef {
 /** [x1, y1, x2, y2] in pixels of the original image, origin top left. */
 export type PixelBox = [number, number, number, number];
 
+export interface ImageEvidence {
+  imageId: string;
+  box: PixelBox;
+  axis?: "x" | "y"; // target feature spans this dimension; never set on callout text
+}
+
 export type ObservedKind = "photo" | "sketch" | "drawing" | "cad_screenshot";
 export type ObservedView = "front" | "side" | "top" | "isometric" | "unknown";
-export type FeatureKind = "hole" | "boss" | "slot" | "fillet" | "thread" | "teeth" | "fastener";
+export type FeatureKind = typeof FEATURE_KINDS[number];
 export type ScaleKind = "ruler" | "coin" | "standard_part" | "stated_dimension";
 
 export const OBSERVED_KINDS: readonly ObservedKind[] = ["photo", "sketch", "drawing", "cad_screenshot"];
 export const OBSERVED_VIEWS: readonly ObservedView[] = ["front", "side", "top", "isometric", "unknown"];
-export const FEATURE_KINDS: readonly FeatureKind[] = ["hole", "boss", "slot", "fillet", "thread", "teeth", "fastener"];
+export const FEATURE_KINDS = ["hole", "boss", "slot", "fillet", "thread", "teeth", "fastener", "body", "step", "lug", "other"] as const;
 export const SCALE_KINDS: readonly ScaleKind[] = ["ruler", "coin", "standard_part", "stated_dimension"];
 
 /** What a vision model read from one image, before any geometry. */
@@ -194,7 +205,7 @@ export interface ImageObservation {
   height: number;
   kind: ObservedKind;
   view: { value: ObservedView; confidence: number }; // confidence 0..1
-  features: { kind: FeatureKind; box: PixelBox; note?: string }[];
+  features: { kind: FeatureKind; box: PixelBox; note?: string; partId?: string; param?: string; axis?: "x" | "y" }[];
   texts: { text: string; box: PixelBox; dimension: boolean; measures?: string }[]; // text and dimension callouts as printed; measures says what a dimension spans
   scaleRefs: {
     kind: ScaleKind;

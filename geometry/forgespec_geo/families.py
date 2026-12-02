@@ -139,8 +139,9 @@ FLANGE_PARAMS = [
     ParamSpec("bore_diameter_mm", "中心孔直径", required=True),
     *_hole_specs("bolt_circle", ("none", "bolt_circle", "match")),
     ParamSpec("bolt_circle_diameter_mm", "孔分布圆直径", required=_pcd_required, options=_pcd_options),
-    ParamSpec("hub_diameter_mm", "凸台直径", default=0),
-    ParamSpec("hub_height_mm", "凸台高度", default=0),
+    ParamSpec("hub_profile", "凸台形状", unit=None, kind="str", choices=("raised", "plain")),
+    ParamSpec("hub_diameter_mm", "凸台直径", default=0, required=lambda v: v.get("hub_profile") == "raised"),
+    ParamSpec("hub_height_mm", "凸台高度", default=0, required=lambda v: v.get("hub_profile") == "raised"),
 ]
 
 SHAFT_PARAMS = [
@@ -184,7 +185,7 @@ for _name, _m in M.specs(ParamSpec).items():
 TYPICAL_SIZES: dict[str, dict[str, Any]] = {
     "block": {"length_mm": 100, "width_mm": 60, "height_mm": 20, "edge_distance_mm": 10, "bolt_circle_diameter_mm": 70, "hole_size": "M6", "hole_count": 4},
     "plate": {"length_mm": 100, "width_mm": 60, "thickness_mm": 10, "edge_distance_mm": 10, "bolt_circle_diameter_mm": 70, "hole_size": "M6", "hole_count": 4},
-    "flange": {"outer_diameter_mm": 120, "thickness_mm": 16, "bore_diameter_mm": 40, "bolt_circle_diameter_mm": 90, "hole_size": "M10", "hole_count": 6},
+    "flange": {"outer_diameter_mm": 120, "thickness_mm": 16, "bore_diameter_mm": 40, "bolt_circle_diameter_mm": 90, "hole_size": "M10", "hole_count": 6, "hub_diameter_mm": 64, "hub_height_mm": 20},
     "shaft": {"diameter_mm": 30, "length_mm": 60},
     "spacer": {"outer_diameter_mm": 50, "inner_diameter_mm": 30, "length_mm": 20},
     "bracket": {"width_mm": 60, "base_length_mm": 80, "height_mm": 60, "thickness_mm": 8, "edge_distance_mm": 15, "hole_size": "M6", "holes_per_leg": 2},

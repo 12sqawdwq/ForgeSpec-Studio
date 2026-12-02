@@ -57,6 +57,7 @@ class PartInterface(_Model):
 
 
 class PartDef(_Model):
+    evidence: list[dict] | None = None
     id: str
     name: str
     kind: Literal["standard", "custom"]
@@ -75,6 +76,7 @@ class MateEnd(_Model):
 
 
 class Mate(_Model):
+    evidence: list[dict] | None = None
     id: str
     a: MateEnd
     b: MateEnd
@@ -117,7 +119,15 @@ class Assembly(_Model):
     ports: list[Port] = Field(default_factory=list)
 
 
+class ImageGap(_Model):
+    id: str
+    partId: str | None = None
+    message: str
+    evidence: list[dict]
+
+
 class DesignSpec(_Model):
+    imageGaps: list[ImageGap] | None = None
     name: str = "design"
     assembly: Assembly = Field(default_factory=Assembly)
     assemblies: list[Assembly] = Field(default_factory=list)  # subassembly definitions
@@ -126,6 +136,7 @@ class DesignSpec(_Model):
 
 
 class Gap(_Model):
+    evidence: list[dict] | None = None
     id: str
     partId: str | None = None
     param: str | None = None

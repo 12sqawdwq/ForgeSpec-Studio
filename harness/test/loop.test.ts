@@ -11,7 +11,8 @@ import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@ear
 import type { SessionState } from "../../contract/api.ts";
 import { parseStandardBrief } from "../src/fastpath.ts";
 import { GeometryClient } from "../src/geometry.ts";
-import { MAX_TOOL_CALLS } from "../src/loop.ts";
+import { DesignSession, MAX_TOOL_CALLS, newInternal, newState } from "../src/loop.ts";
+import { createTools } from "../src/tools.ts";
 import { createApp } from "../src/server.ts";
 import { Store } from "../src/store.ts";
 import type { VisionConfig } from "../src/vision.ts";
@@ -60,6 +61,34 @@ const BLOCK_DECOMPOSITION = {
   mates: [{ id: "m1", a: { instanceId: "screws", interface: "head_seat" }, b: { instanceId: "block", interface: "holes" }, type: "fastened" }],
 };
 const GAPS = ["block:edge_distance_mm:missing", "screw:thread_into:missing"];
+
+test("unscaled views retain the selected stepped body or the evidenced assembly and its unresolved lug", async () => {
+  const { deps } = setup("scope.db");
+  for (const bodyOnly of [true, false]) {
+    const state = newState(`scope-${bodyOnly}`, bodyOnly ? "Body only" : "Whole assembly", "faux/test");
+    for (const view of ["front", "side"] as const) state.images.push({ id: view, name: view, mime: "image/jpeg", bytes: 100, observation: {
+      model: "fixture", kind: "photo", width: 240, height: 180, view: { value: view, confidence: 1 }, texts: [], scaleRefs: [], summary: "Stepped hub with a journal and an unidentified ear",
+      features: [{ kind: "body", box: [20, 10, 120, 115] }, { kind: "lug", box: [5, 30, 21, 48] }, { kind: "body", box: [72, 64, 90, 92] }],
+    } });
+    const s = new DesignSession(deps, state, newInternal());
+    const evidence = state.images.map(i => ({ imageId: i.id, box: i.observation!.features[0].box }));
+    const lug = [{ imageId: "side", box: [5, 30, 21, 48] }];
+    const mate = { id: "seat", type: "coaxial", a: { instanceId: "journal", interface: "axis" }, b: { instanceId: "rim", interface: "bore" }, evidence };
+    await createTools(s).decompose!.execute("survey", { name: "Hub", ...(bodyOnly ? { bodyOnlyId: "rim" } : {}), parts: [
+      { id: "journal", name: "Journal", kind: "custom", family: "shaft", evidence: [{ imageId: "side", box: [72, 64, 90, 92] }] },
+      { id: "rim", name: "Stepped rim", kind: "custom", family: "flange", evidence, params: [{ name: "hub_profile", value: "raised", evidence }] },
+    ], instances: ["journal", "rim"].map(id => ({ id, partId: id, qty: 1 })), mates: [mate], imageGaps: [{ id: "ear", partId: "rim", message: "The mounting ear is not represented; exclude it or supply its profile?", evidence: lug }] });
+    assert.deepEqual(state.design?.parts.map(p => p.id), bodyOnly ? ["rim"] : ["journal", "rim"]);
+    assert.deepEqual(state.design.assembly.mates, bodyOnly ? [] : [mate]);
+    assert.deepEqual(state.design.assembly.instances.map(i => i.partId), bodyOnly ? ["rim"] : ["journal", "rim"]);
+    const rim = state.design.parts.find(p => p.id === "rim")!;
+    assert.deepEqual(rim.evidence, evidence);
+    assert.equal(state.design.estimated, true);
+    assert.ok(Number(rim.params.find(p => p.name === "hub_height_mm")!.value) > 0);
+    assert.deepEqual(state.gaps.find(g => g.ruleId === "image.unresolved")?.evidence, lug);
+    assert.equal((await deps.geo.build(state.design)).ok, false);
+  }
+});
 
 test("mounting block: clarify with recommended answers, then build with passing checks", async () => {
   const { faux, app, idle, deps } = setup("e2e.db");
@@ -344,17 +373,18 @@ const jpeg = (n = 64) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), B
 const upload = (name: string, mime: string, data: Buffer, role?: string) => ({ name, mime, data: data.toString("base64"), ...(role ? { role } : {}) });
 
 test("images: stored per session, observed before decompose, served, kept out of the model's context, and added later", async () => {
-  const content = JSON.stringify({ kind: "drawing", view: { value: "unknown", confidence: 0 }, features: [], texts: [], scaleRefs: [], summary: "Unlabelled view." });
+  const content = JSON.stringify({ kind: "drawing", view: { value: "unknown", confidence: 0 }, features: [{kind: "body", box: [0,0,1000,1000]}], texts: [], scaleRefs: [], summary: "Block outline." });
   const url = `data:application/json,${encodeURIComponent(JSON.stringify({ choices: [{ message: { content } }] }))}`;
   const { app, idle, faux, sessions, store, deps } = setup("images.db", { url, key: "test", model: "fixture" });
   let context = "";
   faux.setResponses([
     (ctx) => {
       context = JSON.stringify(ctx.messages);
-      return call("decompose", BLOCK_DECOMPOSITION);
+      const imageId = /imageId=([^ ]+)/.exec(context)![1];
+      return call("decompose", {name: "Block", parts: [{id: "block", name: "Block", family: "block", kind: "custom", evidence: [{imageId, box: [0,0,1296,391]}]}], instances: [{id: "block", partId: "block", qty: 1}], mates: []});
     },
     call("analyze_gaps"),
-    call("ask_user", { questions: GAPS.map((id) => ({ gapIds: [id], text: id })) }),
+    call("ask_user", { questions: [{gapIds: ["block:length_mm:missing"], text: "长度？"}] }),
   ]);
   const front = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png"));
   const side = readFileSync(join(import.meta.dirname, "../../web/public/library/structural--shaft.webp"));
@@ -366,8 +396,8 @@ test("images: stored per session, observed before decompose, served, kept out of
   const ids = s.state.images.map((i) => i.id);
   assert.deepEqual(s.state.transcript.slice(0, 4).map((t) => [t.role, t.tool, t.images]), [["user", undefined, ids], ["tool", "observe", undefined], ["tool", "observe", undefined], ["tool", "decompose", undefined]]);
   assert.equal(s.state.transcript.filter((t) => t.role === "user").length, 1);
-  assert.match(context, /front.png \(user says front\): drawing, unknown view/);
-  assert.match(context, /side.webp: drawing, unknown view/);
+  assert.ok(context.includes(`front.png (user says front): imageId=${ids[0]}`));
+  assert.ok(context.includes(`side.webp: imageId=${ids[1]}`));
   assert.doesNotMatch(context, /"type":"image"|image_url/);
   assert.ok(!context.includes(front.toString("base64").slice(0, 40)));
 
@@ -415,14 +445,14 @@ test("images: stored per session, observed before decompose, served, kept out of
   assert.equal(faux.state.callCount, calls);
   assert.equal(s.state.phase, "clarify");
   assert.equal(s.state.running, false);
-  assert.deepEqual(s.state.questions.flatMap((q) => q.gapIds).sort(), GAPS);
+  assert.deepEqual(s.state.questions.flatMap((q) => q.gapIds).sort(), ["block:height_mm:missing", "block:length_mm:missing", "block:width_mm:missing"]);
   const added = s.state.images[2];
   assert.deepEqual([s.state.images.length, added.name, added.role], [3, "detail.png", "detail"]);
   assert.deepEqual(s.state.transcript.slice(-2).map((t) => [t.role, t.tool, t.images]), [["user", undefined, [added.id]], ["tool", "observe", undefined]]);
   assert.match(s.state.transcript.at(-1)!.text, /observe: detail.png: drawing/);
 
   // With text, the agent runs on it; the text is logged once, with the images.
-  faux.setResponses([call("analyze_gaps"), call("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔心距边？" }] })]);
+  faux.setResponses([call("analyze_gaps"), call("ask_user", { questions: [{ gapIds: ["block:length_mm:missing"], text: "长度？" }] })]);
   assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("top.webp", "image/webp", side, "top")], text: "俯视图在这里" }))).status, 202);
   await idle();
   assert.equal(faux.state.callCount, calls + 2);
@@ -470,10 +500,11 @@ test("observe: each image goes to the vision model, its observation reaches the 
     faux.setResponses([
       (ctx) => {
         context = JSON.stringify(ctx.messages);
-        return call("decompose", BLOCK_DECOMPOSITION);
+        const imageId = /imageId=([^ ]+)/.exec(context)![1];
+        return call("decompose", { name: "Flange", parts: [{ id: "disc", name: "Flange", kind: "custom", family: "flange", evidence: [{ imageId, box: [130,78,389,156] }] }], instances: [{ id: "disc", partId: "disc", qty: 1 }], mates: [] });
       },
       call("analyze_gaps"),
-      call("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔心距边？" }] }),
+      call("ask_user", { questions: [{ gapIds: ["disc:thickness_mm:missing"], text: "厚度？" }] }),
     ]);
     const image = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png")); // 1296x391
     const created = (await (await app.request("/api/sessions", json({ prompt: "法兰", images: [upload("front.png", "image/png", image, "front")] }))).json()) as SessionState;
@@ -490,7 +521,8 @@ test("observe: each image goes to the vision model, its observation reaches the 
     assert.deepEqual(o.texts, [{ text: "Ø90", box: [648, 0, 778, 39], dimension: true }]);
     assert.match(s.state.transcript.find((t) => t.tool === "observe")!.text, /front.png: drawing, front view \(0.80\), 1296x391px; features hole \(4x through\); text dim "Ø90"/);
     // The main model gets the observation as text, not the image.
-    assert.match(context, /front.png \(user says front\): drawing, front view/);
+    assert.ok(context.includes(`front.png (user says front): imageId=${s.state.images[0].id}`));
+    assert.ok(context.includes("[130,78,389,156]"));
     assert.ok(!context.includes(image.toString("base64").slice(0, 40)));
 
     // An unparsable reply on a later image fails the step instead of guessing.

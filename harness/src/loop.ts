@@ -189,7 +189,7 @@ export class DesignSession {
     if (this.state.images.length) {
       const label = (i: ImageRef) => (i.role ? `${i.name} (user says ${i.role})` : i.name);
       lines.push(`images from the user (printed dimensions are the user's values; a drawn hole Ø is clearance_diameter_mm; sizes come only from printed dimensions or scale references):`);
-      for (const i of this.state.images) lines.push(`- ${i.observation ? describeObservation(label(i), i.observation) : `${label(i)}: not observed (no vision model)`}`);
+      for (const i of this.state.images) lines.push(`- ${label(i)}: ${i.observation ? `imageId=${i.id} ${JSON.stringify(i.observation)}` : "not observed (no vision model)"}`);
     }
     lines.push(this.state.design ? `design: ${this.designSummary()}` : "design: none yet");
     lines.push(`gaps: ${this.gapSummary()}`);

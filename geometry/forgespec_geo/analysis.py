@@ -203,6 +203,12 @@ def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part
                 original = evidence.get((part.id, p.name))
                 if original:
                     p.evidence, p.measurement = original.evidence, original.measurement
+    for item in design.imageGaps or []:
+        gid = f"image:{item.id}"
+        ctx.gaps.append(Gap(id=gid, partId=item.partId, kind="missing", message=item.message,
+                            required=True, ruleId="image.unresolved", evidence=item.evidence))
+        ctx.questions.append(Question(id=f"q:{gid}", gapIds=[gid], partId=item.partId, text=item.message,
+                                      why="A shape or interface cannot be identified from the available views."))
     ready = not ctx.errors and not any(g.required for g in ctx.gaps)
     extra: dict[str, Any] = {}
     if flat:
@@ -260,7 +266,7 @@ def _validate_structure(ctx: Ctx) -> None:
                 continue
             part.family = fam
             ctx.families[part.id] = fam
-    if not d.assembly.instances:
+    if not d.assembly.instances and (d.parts or not d.imageGaps):
         ctx.errors.append("assembly.instances is empty: add one instance per part")
     for inst in d.assembly.instances:
         if inst.id in ctx.inst_part:
@@ -1510,7 +1516,9 @@ def _check_locating(ctx: Ctx) -> None:
         for nxt in adj[todo.pop()] - seen:
             seen.add(nxt)
             todo.append(nxt)
-    missing = [i.id for i in instances if i.id not in seen]
+    # A cited unresolved part is already blocked from building; do not demand an invented mate.
+    unresolved = {g.partId for g in ctx.design.imageGaps or []}
+    missing = [i.id for i in instances if i.id not in seen and i.partId not in unresolved]
     if missing:
         ctx.errors.append(f"instances {', '.join(missing)} are not located: no mate chain connects them to the root instance '{root}'. {LOCATING_HINT}")
     _check_shared_positions(ctx)
