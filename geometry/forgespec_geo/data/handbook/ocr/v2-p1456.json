@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1456, "method": "visual transcription",
+  "tables": [{"caption":"9-1-81","standard":"JB/T 9006—2014","columns":["diameters"],
+    "notes":["All four printed rows, read left to right. In the standard groove drawing on this page D references the groove bottom, H1 the radial difference to the crest and P1 the axial distance between grooves; none is the wire centreline diameter D1."],
+    "rows":[[[200,250,280,315,355,400,450,500,560]],[[630,710,800,900,1000,1120,1250,1320,1400]],[[1500,1600,1700,1800,1900,2000,2120,2240,2360]],[[2500,2650,2800,3000,3150,3350,3550,3750,4000]]]}]
+}

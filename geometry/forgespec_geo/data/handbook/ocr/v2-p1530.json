@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1530, "method": "visual transcription",
+  "tables": [{"caption":"9-2-10","standard":"GB/T 10595—2009","columns":["B","diameters","lengths","d1","b","n","m"],
+    "notes":["B800 is the first row of the d1=25, b=18 block but the last row of the n=10 block. m=4 spans the table. l spans the roller body only; the nominal shaft extension is n+m on each end. Cross-check the G404 trough assembly on page 1531 for the 315 mm body, not 465 or 950."],
+    "rows":[[800,[89,108,133],[315,465,950],25,18,10,4]]}]
+}

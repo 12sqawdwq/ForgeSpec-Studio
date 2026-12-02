@@ -7,6 +7,7 @@ from itertools import combinations
 from typing import Any
 
 from . import standards as S
+from . import workshop
 from .families import FAMILIES, expected_bbox, hole_frames, hole_sets
 
 INTERFERENCE_TOL_MM3 = 0.01
@@ -83,6 +84,12 @@ def run_checks(job) -> list[dict[str, Any]]:
         fmt = lambda xs: " x ".join(f"{x:.2f}" for x in xs)  # noqa: E731 - local formatter
         out.append(_check(f"{pid}:bbox", "part", "pass" if ok else "fail",
                           f"bbox {fmt(actual)} vs params {fmt(expected)}", pid))
+        if part.get('family') in ('y2_motor_frame', 'rubber_isolator'):
+            from .mounts import part_checks
+
+            copies = sum(i.get('qty', 1) for i in inst.values() if i.get('partId') == pid)
+            for name, status, message in part_checks(part['family'], _values(part), shape, copies):
+                out.append(_check(f'{pid}:{name}', 'part', status, message, pid))
         if part.get('family') in ('geneva','cam_follower','four_bar'):
             from .planar import motion_checks
 
@@ -90,6 +97,21 @@ def run_checks(job) -> list[dict[str, Any]]:
                 out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
             overlap = sum(_overlap(a,b) for a,b in combinations(shape.children,2))
             out.append(_check(f'{pid}:no_interference','part','pass' if overlap < INTERFERENCE_TOL_MM3 else 'fail', f'Displayed pose overlap {overlap:g} mm³',pid))
+        if part.get('family') in ('disc_brake','shoe_brake','jaw_clutch'):
+            from .brakes import part_checks
+
+            for name, passed, message in part_checks(part['family'], _values(part), shape):
+                out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
+            overlap = sum(_overlap(a,b) for a,b in combinations(shape.children,2))
+            out.append(_check(f'{pid}:no_interference','part','pass' if overlap < INTERFERENCE_TOL_MM3 else 'fail',f'Displayed pose overlap {overlap:g} mm³',pid))
+        if part.get('family') in ('crane_hook','pulley_block','rope_drum','trough_idler'):
+            from .hoisting import part_checks
+
+            for name, passed, message in part_checks(part['family'], _values(part), shape):
+                out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
+            if part['family'] in ('pulley_block','trough_idler'):
+                overlap = sum(_overlap(a,b) for a,b in combinations(shape.children,2))
+                out.append(_check(f'{pid}:no_interference','part','pass' if overlap < INTERFERENCE_TOL_MM3 else 'fail',f'Internal overlap {overlap:g} mm³',pid))
         if part.get("family") in ("cast_shell", "bent_sheet", "plastic_cover"):
             from .process_parts import evaluated, limits
 
@@ -102,6 +124,9 @@ def run_checks(job) -> list[dict[str, Any]]:
                 run = (top.bounding_box().size.X-bottom.bounding_box().size.X)/2
                 expected = bb.Z*limits('cast_shell')['draft_run_per_rise']
                 out.append(_check(f'{pid}:draft_applied','part','pass' if abs(run-expected)<1e-4 else 'fail',f'Outer top-to-bottom draft run {run:g} mm; expected {expected:g} mm',pid))
+        if part.get('family') in workshop.SERIES:
+            for name, passed, message in workshop.feature_checks(part['family'], _values(part), shape):
+                out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
         if part.get('material') == 'HT250':
             properties = next((r.get('materialProperties') for r in bom(design) if r['partId']==pid), None)
             out.append(_check(f"{pid}:material_from_standard", "part", "pass" if properties else "fail", 'Grey iron class density and separate-bar tensile minimum in BOM', pid))
@@ -844,14 +869,18 @@ def _lube_checks(design, parts, inst) -> list[dict[str, Any]]:
         ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
         fam = lambda p: resolve_family(p.get("family") or "") if p["kind"] == "custom" else None  # noqa: E731 - local lookup
         fit = next((p for _, p in ends if fam(p) == "lube_fitting"), None)
-        wall = next(((e, p) for e, p in ends if fam(p) == "housing_wall" and e["interface"] in lubrication.PORT_PARAMS), None)
+        wall = next(((e, p) for e, p in ends if fam(p) in ("housing_wall", "p17_split_case") and e["interface"] in lubrication.PORT_PARAMS), None)
         if fit is None or wall is None:
             continue
         fv = _values(fit)
         if lubrication.fitting_row(fv) is None:
             out.append(_check(f"{m['id']}:thread_hole_size", "assembly", "fail", f"{fit['name']}: no table row for thread {fv.get('thread')}", fit["id"]))
             continue
-        problems, msg = lubrication.port_problems(fv, _values(wall[1]), wall[0]["interface"])
+        wv = _values(wall[1])
+        if fam(wall[1]) == "p17_split_case":
+            from .reducers import OIL_PORTS
+            wv = OIL_PORTS if wv["half"] == "base" else {"thickness_mm": 0}
+        problems, msg = lubrication.port_problems(fv, wv, wall[0]["interface"])
         out.append(_check(f"{m['id']}:thread_hole_size", "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else ""), fit["id"]))
     return out
 

@@ -1,7 +1,7 @@
 # Evaluation sets
 
 - `catalog.jsonl`: single-part acceptance catalog (standard and custom parts).
-- `handbook-suite.jsonl`: 82 3D modelling cases covering all 23 parts of the Machinery Design Handbook (6th ed.), at three levels: part, subassembly and assembly. Each case has:
+- `handbook-suite.jsonl`: 83 catalogued 3D modelling cases covering all 23 parts of the Machinery Design Handbook (6th ed.), at three levels: part, subassembly and assembly. Each case has:
   - `prompt` and `style`: the brief sent to the harness (same fields as `harness/eval/*.json`);
   - `part`: handbook part number (篇);
   - `db`: search terms that must find the handbook tables the case takes its values from; `table` pins one expected table number;
@@ -12,4 +12,37 @@ Database tier, no model and no API key: `cd geometry && uv run pytest tests/test
 
 End to end through the harness: `cd harness && node eval/run.mjs ../eval/handbook-suite.jsonl out.json` (`ONLY=id1,id2` selects cases). The run uses the configured model API.
 
-Standard values in `expect` were written from the published standards, independently of the extraction, so a wrong lookup fails the case.
+Standard values in `expect` are review references from the published standards. The evaluator does not interpret free text as an executable threshold or promote a `support` label to an engineering result.
+
+## Fixed-case engineering acceptance
+
+Freeze a manifest before generating the model. Give each required relationship a stable `id`, `target` (part/interface), `condition` (pose or operating condition), `unit`, `basis` (drawing, standard, user answer or explicit fixture assumption), and `expected`. Use `{ "min": 9.9, "max": 10.1 }` for an inclusive interval, or `{ "equals": "P" }` for an exact string, boolean or finite number. For a required but unknown input, test the presence of a confirmed input or mapping and record what is missing; never invent a nominal threshold. Split independent obligations into separate IDs. Do not derive the list from built parts, emitted mates, or checks that succeeded.
+
+For each actual run, record observations from the final artifact at the declared target and condition, not generator settings. Supply a packet with `caseId` and `evidence`: one row per executed requirement with `requirementId`, `observed`, the matching `unit` and `source` (identify the run/artifact and how it was measured). A packet belongs to one build; never reuse a successful packet across replays. The gate compares supplied measurements; it cannot authenticate their origin. If an inspection ran and found a required stop absent, report `observed: false`; if the inspection did not run, omit its row. If input is missing, use `{ "requirementId": "…", "missing": "Which side is the locating end?" }`. Only the manifest author can declare `notApplicable`, with a nonempty reason instead of a criterion. Duplicate or foreign IDs are invalid.
+
+From the repository root (Node 24.2+; no model, service or dependency install):
+
+```
+node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-observed.json
+node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-missing.json
+```
+
+The synthetic observation yields `proven`, `coverage: {"tested":1,"required":1}`, `engineeringPass: true` (exit 0). Missing evidence yields `unverified`, reason `no executed evidence`, coverage 0/1 and `engineeringPass: false` (exit 1). A measured mismatch is `contradicted`: it counts as tested but cannot pass. `not_applicable` does not enter the denominator. Empty, all-inapplicable, partial and missing-support cases cannot pass. This example proves no real assembly.
+
+`harness/eval/run.mjs` uses the same manifest fields on a scenario and the same packet under `build.acceptanceEvidence`. Without a packet it reports unverified requirements. `workflowComplete` records phase `done`, `pass` retains the legacy build/check outcome, and `acceptance` reports the relationships, observations and coverage. A live engineering pass also requires the legacy pass and no open required gaps. Historical results without the gate are excluded from its metrics. Replay packets from fixed-case checkers with the CLI; supplying a packet does not require calling the model. The catalogue (#39), model runs (#40), failure replays (#100) and per-commit metrics (#101) remain distinct.
+
+### Assembly coverage matrix
+
+These are scoped requirements or named deferrals, **not** nine implemented checkers. #144 supplies reconciliation; #145, #146 and #143 supply their own domain measurements and run evidence. Deferred design, process or certification work is not a geometric pass (#122).
+
+| Review category | Fixed-case obligation or explicit dependency | What would distinguish a failure or an unknown |
+| --- | --- | --- |
+| Datums and retained degrees of freedom | #146: compare oriented mating-face frames and port centres against the independent valve drawing. General DOF analysis deferred (#107/#109). | A reversed face can keep the same hole count. |
+| Location versus clamping | P17 housing location and six cross-split clamp paths need separate inspection; deferred to #35/#122 outside the #145 gear/support slice. | A coincident bolt count provides no evidence of pin engagement or clamp path. |
+| Axial retention and thermal travel | #145: measure available travel of the specified floating ring in its cold installed pose. | Cold contact at both ends contradicts required free travel. Thermal suitability needs operating inputs. |
+| Fits and tolerance stacks | Worst-case end-cover closure requires signed limit dimensions; defer to #131/#122. | Positive nominal clearance alone leaves the worst-case chain unverified. |
+| Motion and power path | #145: measure gear-face overlap and shaft spacing; evaluate signed ratio with the input and sign convention frozen. | Axial displacement can remove overlap without changing the ratio. Load capacity is outside scope. |
+| Stroke and clearance | Continuous swept clearance and stroke checks deferred to #112/#122; neither fixed static pose proves a sweep. | Endpoint clearance cannot exclude a mid-stroke obstruction. |
+| Insertion/removal and tool access | Defer insertion-order and tool-envelope evidence to #134/#135. | A valid final solid does not show that the part or tool can reach it. |
+| Seals, lubrication and functional ports | #146: trace face-to-side passages and compare external destinations to a separate P/T/A/B map. | Swapped P/T destinations can retain identical solids and mounting holes. This is not a pressure test. |
+| Missing evidence and clarification | #143: link visible measurements to the image or user answer and identify unobservable hidden fits. #146: require the mating map. | Missing scale, section or destination stays unverified; a recommendation is not a measurement. |

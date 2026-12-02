@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from . import library
+from . import keyways, library
 from .mechanisms import DOWN, PX, UP, Frame, val
 
 Values = dict[str, Any]
@@ -90,7 +90,9 @@ def spur_gen(v: Values):
         body = _filleted(lambda r: HelicalGear(_m(v), z, PRESSURE_ANGLE, hand * beta, b, root_fillet=r), _m(v))
     else:
         body = _filleted(lambda r: SpurGear(_m(v), z, PRESSURE_ANGLE, b, root_fillet=r), _m(v))
-    return body - Cylinder(_bore(v, 0.3 * pitch_diameter("spur_gear", v)) / 2, b)
+    bore = _bore(v, 0.3 * pitch_diameter("spur_gear", v))
+    body -= Cylinder(bore / 2, b)
+    return keyways.cut(body, bore, -b / 2, b) if v.get("keyway") == keyways.STANDARD else body
 
 
 def spur_bbox(v: Values):
@@ -235,11 +237,13 @@ def worm_gen(v: Values):
     worm = Worm(_m(v), int(v.get("starts") or 1), float(v.get("diameter_factor") or 10), float(v["length_mm"]),
                 hand=v.get("hand") or "right")
     shaft = val(v, "shaft_diameter_mm", 0)
-    return worm + Cylinder(shaft / 2, float(v["length_mm"]) + 4 * shaft) if shaft else worm
+    return worm + Cylinder(shaft / 2, val(v, "shaft_length_mm", float(v["length_mm"]) + 4 * shaft)) if shaft else worm
 
 
 def worm_bbox(v: Values):
-    return None, None, float(v["length_mm"])
+    length = float(v["length_mm"])
+    shaft = val(v, "shaft_diameter_mm", 0)
+    return None, None, max(length, val(v, "shaft_length_mm", length + 4 * shaft)) if shaft else length
 
 
 def wheel_gen(v: Values):
@@ -249,7 +253,9 @@ def wheel_gen(v: Values):
     b = float(v["face_width_mm"])
     wheel = WormWheel(_m(v), int(v["teeth"]), b, starts=int(v.get("starts") or 1),
                       diametral_quotient=float(v.get("diameter_factor") or 10), hand=v.get("hand") or "right")
-    return wheel - Cylinder(_bore(v, 0.3 * pitch_diameter("worm_wheel", v)) / 2, 2 * b)
+    bore = _bore(v, 0.3 * pitch_diameter("worm_wheel", v))
+    body = wheel - Cylinder(bore / 2, 2 * b)
+    return keyways.cut(body, bore, -b, 2 * b) if v.get("keyway") == keyways.STANDARD else body
 
 
 # ---- straight bevel --------------------------------------------------------------------------
@@ -341,10 +347,11 @@ def bevel_bbox(v: Values):
 def specs(P, M) -> dict[str, Any]:
     common = [P("module_mm", "模数", required=True, options=module_options), P("teeth", "齿数", None, "int", required=True)]
     bore = P("bore_diameter_mm", "轴孔直径")
+    keyway = P("keyway", "Hub keyway", None, "str", default="none", choices=keyways.CHOICES)
     return {
         "spur_gear": M("Spur or helical gear (GB/T 1356 basic rack)", [
             *common, P("face_width_mm", "齿宽", required=True), P("helix_angle_deg", "螺旋角", "deg", default=0),
-            P("hand", "旋向", None, "str", default="right", choices=("right", "left")), bore],
+            P("hand", "旋向", None, "str", default="right", choices=("right", "left")), bore, keyway],
             spur_frames, spur_gen, spur_bbox,
             "axis / pitch (centre, mesh another gear here), bore, top, bottom; helix_angle > 0 makes it helical, mating pair opposite hand"),
         "internal_gear": M("Internal (ring) gear", [
@@ -360,12 +367,13 @@ def specs(P, M) -> dict[str, Any]:
         "worm": M("Cylindrical worm (ZI)", [
             P("module_mm", "模数", required=True, options=module_options), P("starts", "头数", None, "int", default=1),
             P("diameter_factor", "直径系数 q", None, default=10), P("length_mm", "螺纹长度", required=True),
-            P("hand", "旋向", None, "str", default="right", choices=("right", "left")), P("shaft_diameter_mm", "轴径")],
+            P("hand", "旋向", None, "str", default="right", choices=("right", "left")), P("shaft_diameter_mm", "轴径"),
+            P("shaft_length_mm", "Overall shaft length")],
             worm_frames, worm_gen, worm_bbox, "axis / pitch (centre, along the worm): mesh a worm_wheel here"),
         "worm_wheel": M("Worm wheel", [
             *common, P("face_width_mm", "齿宽", required=True), P("starts", "蜗杆头数", None, "int", default=1),
             P("diameter_factor", "蜗杆直径系数 q", None, default=10),
-            P("hand", "旋向", None, "str", default="right", choices=("right", "left")), bore],
+            P("hand", "旋向", None, "str", default="right", choices=("right", "left")), bore, keyway],
             spur_frames, wheel_gen, spur_bbox, "axis / pitch (centre), bore, top, bottom"),
         "bevel_gear": M("Straight bevel gear (shaft angle 90 deg)", [
             *common, P("face_width_mm", "齿宽", required=True), P("mate_teeth", "配对齿轮齿数", None, "int", required=True), bore],

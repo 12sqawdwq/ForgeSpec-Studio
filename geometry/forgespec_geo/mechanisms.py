@@ -426,15 +426,20 @@ class Mechanism:
 
 
 def specs(ParamSpec) -> dict[str, Mechanism]:
-    from . import hub_exterior, planar, process_parts, sections
+    from . import brakes, hoisting, hub_exterior, mounts, planar, process_parts, reducers, sections, workshop
     from . import arrangements, ball_screws, belts, hydraulics, pneumatics, piping, lead_screws, linear_guides, manifolds, tanks, plain, slewing, chains, couplings, engine, fasteners, fits, gears, housings, lubrication, rivets, seals, springs, timing
 
     P = ParamSpec
     return {**engine.specs(P, Mechanism), **gears.specs(P, Mechanism), **couplings.specs(P, Mechanism), **seals.specs(P, Mechanism), **belts.specs(P, Mechanism), **chains.specs(P, Mechanism), **timing.specs(P, Mechanism), **housings.specs(P, Mechanism), **arrangements.specs(P, Mechanism), **plain.specs(P, Mechanism), **slewing.specs(P, Mechanism), **fasteners.specs(P, Mechanism), **rivets.specs(P, Mechanism), **fits.specs(P, Mechanism), **lubrication.specs(P, Mechanism), **springs.specs(P, Mechanism), **lead_screws.specs(P, Mechanism), **ball_screws.specs(P, Mechanism), **linear_guides.specs(P, Mechanism), **hydraulics.specs(P, Mechanism), **pneumatics.specs(P, Mechanism), **piping.specs(P, Mechanism), **manifolds.specs(P, Mechanism), **tanks.specs(P, Mechanism), **{
         **sections.specs(P, Mechanism),
         **hub_exterior.specs(P, Mechanism),
+        **mounts.specs(P, Mechanism),
+        **workshop.specs(P, Mechanism),
         **process_parts.specs(P, Mechanism),
         **planar.specs(P, Mechanism),
+        **hoisting.specs(P, Mechanism),
+        **brakes.specs(P, Mechanism),
+        **reducers.specs(P, Mechanism),
         "casing": Mechanism("Revolved casing / nacelle", [
             P("length_mm", "长度", required=True), P("inlet_diameter_mm", "进口直径", required=True),
             P("outlet_diameter_mm", "出口直径", required=True), P("max_diameter_mm", "最大直径"), P("wall_mm", "壁厚", default=3)],

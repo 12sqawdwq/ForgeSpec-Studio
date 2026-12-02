@@ -97,6 +97,11 @@ if (imageRuns.length) {
     lines.push(`| ${r.id}#${r.run} | ${r.style} | ${r.built ? 'yes' : 'no'}; ${r.checksPassed}/${r.checks} | ${i.partsFound}/${i.partsExpected} (${i.partsProposed}) | ${ratio(i.features, 'match')} | ${ratio(i.standards, 'match')} | ${i.mate ?? 'n/a'} / ${i.interference ?? 'not checked'} | ${ratio(i.callouts, 'read')} | ${scale} | ${samples.length ? Math.max(...samples).toFixed(3) : 'no samples'} | ${i.views.map(v => v.verdict).join(', ') || 'insufficient'} | ${r.usage?.costUsd?.toFixed(4) ?? 'unknown'} |`);
   }
 }
+const gated = rows.filter((r) => r.acceptance);
+if (gated.length) {
+  const coverage = (field) => gated.reduce((n, r) => n + r.acceptance.coverage[field], 0);
+  lines.push("", `Workflow completed: ${gated.filter((r) => r.workflowComplete).length}/${gated.length}; engineering pass: ${gated.filter((r) => r.acceptance.engineeringPass).length}/${gated.length}; required relationships tested: ${coverage("tested")}/${coverage("required")}.`);
+}
 for (const r of rows) for (const m of modes(r)) modeCount.set(m, [...(modeCount.get(m) ?? []), `${r.id}#${r.run}`]);
 lines.push("", "| failure mode | sessions | where |", "|---|---|---|");
 for (const [m, where] of [...modeCount].sort((a, b) => b[1].length - a[1].length)) lines.push(`| ${m} | ${where.length} | ${where.join(" ")} |`);

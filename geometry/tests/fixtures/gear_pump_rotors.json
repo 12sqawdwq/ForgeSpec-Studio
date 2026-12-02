@@ -1,0 +1,13 @@
+{
+  "name":"External gear pump rotors (housing and supports not included)",
+  "parts":[
+    {"id":"gear","name":"Pump gear","kind":"custom","family":"spur_gear","material":"steel","params":[{"name":"module_mm","value":3,"source":"user"},{"name":"teeth","value":12,"source":"user"},{"name":"face_width_mm","value":18,"source":"default"},{"name":"bore_diameter_mm","value":16,"source":"default"}]},
+    {"id":"input","name":"Drive shaft","kind":"custom","family":"shaft","material":"steel","params":[{"name":"diameter_mm","value":16,"source":"default"},{"name":"length_mm","value":92,"source":"default"}]},
+    {"id":"idler","name":"Idler shaft","kind":"custom","family":"shaft","material":"steel","params":[{"name":"diameter_mm","value":16,"source":"default"},{"name":"length_mm","value":60,"source":"default"}]}
+  ],
+  "assembly":{"id":"pump_rotors","name":"Rotor pair","instances":[{"id":"driving","partId":"gear","qty":1},{"id":"driven","partId":"gear","qty":1},{"id":"input","partId":"input","qty":1},{"id":"idler","partId":"idler","qty":1}],"mates":[
+    {"id":"gear_mesh","type":"mesh","a":{"instanceId":"driving","interface":"pitch"},"b":{"instanceId":"driven","interface":"pitch"}},
+    {"id":"input_bore","type":"coaxial","a":{"instanceId":"driving","interface":"bore"},"b":{"instanceId":"input","interface":"axis"},"offset":-30},
+    {"id":"idler_bore","type":"coaxial","a":{"instanceId":"driven","interface":"bore"},"b":{"instanceId":"idler","interface":"axis"},"offset":-30}
+  ]}
+}

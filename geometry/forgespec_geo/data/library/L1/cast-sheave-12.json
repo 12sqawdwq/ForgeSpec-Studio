@@ -1,0 +1,151 @@
+{
+ "description": {
+  "zh": "钢丝绳直径大于11至12毫米铸造滑轮匹配与绳槽",
+  "en": "Common cast sheave matches for rope over 11 through 12 mm"
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1466–1468 页「9-1-88, 9-1-89」，手册注明摘自 GB/T 27546—2011。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1466–1468, table \"9-1-88, 9-1-89\", which the handbook cites as GB/T 27546—2011. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "Cast sheave 12",
+ "layer": "L1",
+ "title": "Common cast sheave matches for rope over 11 through 12 mm",
+ "title_zh": "钢丝绳直径大于11至12毫米铸造滑轮匹配与绳槽",
+ "year": 2011,
+ "iso": null,
+ "family": "pulley_block",
+ "key": "designation",
+ "columns": {
+  "designation": "D, mm",
+  "D": "groove bottom diameter, mm",
+  "rope_gt": "exclusive, mm",
+  "rope_le": "inclusive, mm",
+  "r": "root radius, mm",
+  "H": "groove depth, mm",
+  "W": "groove mouth, mm",
+  "B_cast": "cast rim width, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   1466,
+   1468
+  ],
+  "table": "9-1-88, 9-1-89"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "125",
+   "D": 125
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "140",
+   "D": 140
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "160",
+   "D": 160
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "180",
+   "D": 180
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "200",
+   "D": 200
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "225",
+   "D": 225
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "250",
+   "D": 250
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "280",
+   "D": 280
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "315",
+   "D": 315
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "355",
+   "D": 355
+  },
+  {
+   "rope_gt": 11,
+   "rope_le": 12,
+   "r": 6.5,
+   "H": 20,
+   "W": 25,
+   "B_cast": 36,
+   "designation": "400",
+   "D": 400
+  }
+ ]
+}

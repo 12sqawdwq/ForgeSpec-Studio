@@ -1,0 +1,6 @@
+{
+  "volume": 2, "page": 1531, "method": "visual transcription",
+  "tables": [{"caption":"9-2-11","standard":"GB/T 10595—2009","columns":["designation","drawing","B","D","L","angle_deg","C","H","H1","H2"],
+    "notes":["Main series 80C414, not retained GP2103 on the same page. C and H2 terminate at outer upper roller corners. H1 ends at the centre roller axis; its lower arrow lands on a different base face than H2. Do not subtract H1 from H2 without an independently supplied face offset."],
+    "rows":[["G404","80C414",800,108,315,35,855,270,146,383]]}]
+}

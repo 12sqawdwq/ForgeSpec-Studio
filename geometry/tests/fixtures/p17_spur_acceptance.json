@@ -1,0 +1,24 @@
+{
+  "id": "P17-one-stage-reducer", "support": "partial",
+  "requirements": [
+    {"id":"axis-angle","target":"input/output shaft journals","condition":"cold","unit":"deg","basis":"P17 parallel axes; numerical allowance only","expected":{"min":0,"max":0.001}},
+    {"id":"centres","target":"shaft journal axes","condition":"cold","unit":"mm","basis":"2.5(20+80)/2","expected":{"min":124.999,"max":125.001}},
+    {"id":"face-overlap","target":"pinion/wheel active face bands","condition":"cold","unit":"mm","basis":"fixture: both 20 mm faces centred on Y=0","expected":{"min":19.999,"max":20.001}},
+    {"id":"ideal-ratio","target":"wheel/input ideal angular speed","condition":"external mesh; +Y right hand for both","unit":"rev/rev","basis":"20-tooth driver, 80-tooth driven","expected":{"equals":-0.25}},
+    {"id":"clamp-paths","target":"lid/base split joint","condition":"cold seated screws","unit":"paths","basis":"fixture: six separate screw locations","expected":{"equals":6}},
+    {"id":"keyed-hubs","target":"pinion and wheel keyed hubs","condition":"cold","unit":"joints","basis":"fixture: shaft-key-hub flank engagement at both shafts","expected":{"equals":2}},
+    {"id":"input-fixed-travel","target":"input -Y outer ring","condition":"cold packed end","unit":"mm","basis":"fixture fixed end","expected":{"min":-0.001,"max":0.001}},
+    {"id":"output-fixed-travel","target":"output -Y outer ring","condition":"cold packed end","unit":"mm","basis":"fixture fixed end","expected":{"min":-0.001,"max":0.001}},
+    {"id":"input-float-travel","target":"input +Y outer ring","condition":"cold floating end","unit":"mm","basis":"fixture: 41-23-17","expected":{"min":0.999,"max":1.001}},
+    {"id":"output-float-travel","target":"output +Y outer ring","condition":"cold floating end","unit":"mm","basis":"fixture: symmetric 1 mm travel","expected":{"min":0.999,"max":1.001}},
+    {"id":"chain-stop","target":"input +Y first stop","condition":"cold nominal","unit":"mm","basis":"fixture: outer stop Y=41","expected":{"min":40.999,"max":41.001}},
+    {"id":"chain-shoulder","target":"input +Y shoulder term","condition":"cold nominal","unit":"mm","basis":"fixture: subtract shoulder Y=23","expected":{"min":-23.001,"max":-22.999}},
+    {"id":"chain-width","target":"input +Y outer ring term","condition":"cold nominal","unit":"mm","basis":"fixture: subtract 6207 width","expected":{"min":-17.001,"max":-16.999}},
+    {"id":"tolerance-stack","target":"worst-case floating travel","condition":"manufactured limits","unit":"verified","basis":"no production limits for shoulder, cap and ring","expected":{"equals":true}},
+    {"id":"thermal-travel","target":"input/output float","condition":"service temperatures","unit":"verified","basis":"no temperature envelope","expected":{"equals":true}},
+    {"id":"preload","target":"split joint and end caps","condition":"tightened","unit":"verified","basis":"no preload or cap fastening evidence","expected":{"equals":true}},
+    {"id":"tool-access","target":"socket and end-cap insertion","condition":"assembly and withdrawal","unit":"verified","basis":"no tool or swept insertion envelope","expected":{"equals":true}},
+    {"id":"cycle","target":"gear and housing clearance","condition":"full revolution","unit":"verified","basis":"one cold pose is insufficient","expected":{"equals":true}},
+    {"id":"capacity","target":"keys, teeth, bearings","condition":"rated service duty","unit":"verified","basis":"no duty, loads, strength or life calculation","expected":{"equals":true}}
+  ]
+}

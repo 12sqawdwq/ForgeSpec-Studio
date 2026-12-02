@@ -130,7 +130,35 @@ const PNEU = { bore_mm: 50, rod_mm: 20, stroke_mm: 100, mounting: "MF1" };
 const GRIP = { cup_diameter_mm: 40, cup_count: 4, plate_length_mm: 300, plate_width_mm: 200, plate_thickness_mm: 12, holder_thread: "M10", holder_diameter_mm: 20, holder_length_mm: 40, cup_height_mm: 20, payload_kg: 2 };
 const TANK = { capacity_l: 100, length_mm: 650, width_mm: 450, height_mm: 500, wall_mm: 5, baffle_height_mm: 260, suction_filter: "TF-40", breather: "EF1-25", return_pipe_od_mm: 25, level_gauge_length_mm: 160 };
 
+function p17(slug: string, lidOff = false): DesignSpec {
+  const d: DesignSpec = JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/p17_${slug}.json`, import.meta.url), "utf8"));
+  if (lidOff) {
+    const removed = new Set(["lid", "vent", "bolts"]);
+    d.parts = d.parts.filter(p => !removed.has(p.id));
+    d.assembly.instances = d.assembly.instances.filter(i => !removed.has(i.id));
+    d.assembly.mates = d.assembly.mates.filter(m => !removed.has(m.a.instanceId) && !removed.has(m.b.instanceId));
+  }
+  return d;
+}
+
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
+  {
+    category: "p17-reducers", title: "P17 fixed-input reducer assemblies",
+    items: [["spur", "Spur: 125 mm, four 6207 bearings"], ["worm", "Worm below wheel: 100 mm, 40:1"]].map(([slug, label]) => ({
+      slug, label, spec: p17(slug),
+    })),
+  },
+  {
+    category: "p17-open", title: "P17 transmissions with lids removed",
+    items: [["spur", "Parallel shafts: 20 / 80 teeth"], ["worm", "Crossed axes: single-start worm / 40 teeth"]].map(([slug, label]) => ({
+      slug, label, spec: p17(slug, true), tilt: 90,
+    })),
+  },
+  {
+    category: "pump-rotors", title: "Pump rotors only",
+    items: [{ slug: "rotors", label: "Two 12-tooth gears on separate shafts",
+      spec: JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/gear_pump_rotors.json", import.meta.url), "utf8")) }],
+  },
   {
     category: "unit-supports", title: "Hub and spindle: partial assemblies",
     items: [["hub_mount_interface", "Hub mount only: four M12 screws"], ["spindle_front_support", "Spindle front only: 7010C O pair"]].map(([slug, label]) => ({
@@ -362,11 +390,35 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "brakes", title: "Brakes and clutches: static reference geometry",
+    items: [
+      { slug: "shoe", tilt: 75, label: "YWZ4-200/E23: closed shoes", spec: one(custom("b", "shoe_brake", { diameter_mm: 200, stock_mm: 14, shoe_angle_deg: 70, spring_turns: 12, thruster_x_mm: 240 })) },
+      { slug: "jaw", tilt: 65, label: "Five jaws, Ø40 sliding keyed hub", spec: one(custom("j", "jaw_clutch", { bore_mm: 40, teeth: 5, hub_length_mm: 16 })) },
+      { slug: "disc", tilt: 95, label: "QPWZ8-2: mounting flange and hub", spec: one(custom("d", "disc_brake", { designation: "QPWZ8-2" })) },
+    ],
+  },
+  {
+    category: "hoisting", title: "Hoisting reference geometry — not load certified",
+    items: [
+      { slug: "hook", label: "M30 shank, illustrative hook bow", spec: one(custom("h", "crane_hook", { designation: "1.6 M M5", capacity_t: 2, thread: "M30", stock_mm: 36, bend_radius_mm: 48 })) },
+      { slug: "block", label: "Cast sheave block for Ø12 rope", spec: one(custom("p", "pulley_block", { diameter_mm: 200, rope_mm: 12, side_gap_mm: 3, plate_mm: 6, bore_mm: 20, crossbeam_mm: 30 })) },
+      { slug: "drum", tilt: 125, label: "Ø400 drum, 16 mm helical pitch", spec: one(custom("d", "rope_drum", { diameter_mm: 400, rope_mm: 14, length_mm: 800, flange_diameter_mm: 460, flange_thickness_mm: 10 })) },
+      { slug: "idler", tilt: 95, label: "G404: three Ø108 × 315 rollers", spec: one(custom("i", "trough_idler", { designation: "G404", belt_width_mm: 800, diameter_mm: 108, base_face_offset_mm: 8 })) },
+    ],
+  },
+  {
     category: "planar", title: "Planar mechanisms in a single pose",
     items: [
       { slug: "cam", label: "Roller cam: 20 mm lift over 120°", spec: one(custom("c", "cam_follower", { base_radius_mm: 40, roller_radius_mm: 6, lift_mm: 20, rise_deg: 120, return_deg: 90, pressure_limit_deg: 30, thickness_mm: 8 })) },
       { slug: "geneva", tilt: 165, label: "Geneva: four slots and a single-pin driver", spec: one(custom("g", "geneva", { slots: 4, center_distance_mm: 80, pin_radius_mm: 4, thickness_mm: 6 })) },
       { slug: "four-bar", label: "Four-bar: 200 mm ground, four Ø10 pins", spec: one(custom("l", "four_bar", { ground_mm: 200, crank_mm: 60, coupler_mm: 180, rocker_mm: 150, pin_diameter_mm: 10, link_width_mm: 18, thickness_mm: 6 })) },
+    ],
+  },
+  {
+    category: "motor-mounts", title: "Mounting interfaces (schematic bodies)",
+    items: [
+      {slug:"motor",tilt:110,label:"Y2-132M-4 B3 | four foot holes",spec:one(custom("frame","y2_motor_frame",{designation:"Y2-132M-4",foot_thickness_mm:12}))},
+      {slug:"isolator",tilt:65,label:"JG | plain sleeve, not a tapped mount",spec:one(custom("mount","rubber_isolator",{designation:"JG"}))},
     ],
   },
   {
@@ -485,6 +537,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "sprocket-duplex", label: "12A duplex sprocket z 25", spec: one(custom("p", "sprocket", { chain_number: "12A", teeth: 25, strands: 2, bore_diameter_mm: 35 })) },
       { slug: "drive-08a", label: "08A drive 17 / 34, a = 40 p", spec: chainDrive("08A", 17, 34, 508, 1) },
       { slug: "drive-10a-duplex", label: "10A duplex drive 19 / 38, a = 35 p", spec: chainDrive("10A", 19, 38, 555.6, 2) },
+    ],
+  },
+  {
+    category: "workshop", title: "Hand controls and machined features",
+    items: [
+      {slug:"wheel", tilt:95, label:"160 mm keyed wheel, M10 x 80 grip", spec:one({...custom("w","handwheel",{diameter_mm:160,bore_diameter_mm:16}),material:"HT200"})},
+      {slug:"knob", tilt:125, label:"M6 knob, knurl envelope only", spec:one({...custom("k","knurled_knob",{diameter_mm:30,height_mm:20,module_mm:0.3,thread:"M6"}),material:"aluminium"})},
+      {slug:"table", tilt:70, label:"Three 14 mm through T-slots", spec:one({...custom("t","t_slot_table",{length_mm:400,width_mm:250,height_mm:60,slot_count:3,slot_width_mm:14,pitch_mm:80}),material:"HT250"})},
+      {slug:"shaft", tilt:100, label:"C1 shaft, B2.5 centres", spec:one({...custom("s","shaft_ends",{left_length_mm:60,middle_length_mm:100,right_length_mm:80,left_diameter_mm:30,middle_diameter_mm:40,right_diameter_mm:35,chamfer_mm:1,center_diameter_mm:2.5}),material:"45 steel"})},
     ],
   },
   {

@@ -1,0 +1,8 @@
+{
+ "id":"Y2 B3", "layer":"L1", "family":"y2_motor_frame", "title":"Four-pole Y2 B3 foot and shaft interfaces", "title_zh":"Y2 四极电机机座号与底脚、轴伸尺寸", "key":"designation",
+ "description":{"zh":"132S、132M 四极机座的公称安装尺寸；不用于电机选型。","en":"Nominal installation dimensions only, for the two reviewed four-pole frames."},
+ "source_note":{"zh":"按第六版第4卷第595页表18-1-31页图逐行核实；132S 的 B=140，132M 的 B=178。","en":"Checked against the page image: A, C, D, E, F, G, H, K and AB span both rows; B and L differ. Nominals only."},
+ "source":{"volume":4,"pages":[595],"table":"18-1-31"},"status":"checked","issues":[],
+ "columns":{"designation":"Reviewed model","A":"Transverse pitch, mm","B":"Axial pitch, mm","C":"Shoulder to front holes, mm","D":"Shaft diameter, mm","E":"Shaft extension, mm","F":"Keyseat width, mm","G":"Shaft underside to keyseat floor, mm","H":"Centre height, mm","K":"Foot hole diameter, mm","AB":"Foot overall width, mm","L":"Overall length, mm"},
+ "rows":[{"designation":"Y2-132S-4","A":216,"B":140,"C":89,"D":38,"E":80,"F":10,"G":33,"H":132,"K":12,"AB":270,"L":470},{"designation":"Y2-132M-4","A":216,"B":178,"C":89,"D":38,"E":80,"F":10,"G":33,"H":132,"K":12,"AB":270,"L":510}]
+}

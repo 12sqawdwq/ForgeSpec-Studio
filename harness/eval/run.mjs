@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { reconcile } from "./acceptance.mjs";
 import { scoreImage } from "./image-score.mjs";
 
 const BASE = process.env.HARNESS ?? "http://127.0.0.1:8787";
@@ -71,6 +72,8 @@ async function runSession(sc, run) {
   else if (!s.build) outcome = "no_build";
   else if (failing.length) outcome = "checks_fail";
   else outcome = "pass";
+  const acceptance = reconcile(sc, s.build?.acceptanceEvidence ?? { caseId: sc.id, evidence: [] });
+  acceptance.engineeringPass &&= outcome === "pass" && !(s.gaps ?? []).some((g) => g.required);
   return {
     ...rec,
     model: s.model,
@@ -79,6 +82,8 @@ async function runSession(sc, run) {
     ...(sc.truth ? { image: scoreImage(sc.truth, s), visionModels: (s.images ?? []).map(i => i.observation?.model ?? null) } : {}),
     outcome,
     pass: outcome === "pass",
+    workflowComplete: s.phase === "done",
+    acceptance,
     ms: Date.now() - t0,
     phase: s.phase,
     error: s.error ?? null,
@@ -119,6 +124,8 @@ await Promise.all(Array.from({ length: CONC }, async () => {
     } catch (e) {
       r = { id: sc.id, run, outcome: "driver_crash", detail: String(e) };
     }
+    r.workflowComplete ??= false;
+    r.acceptance ??= reconcile(sc, { caseId: sc.id, evidence: [] });
     results.push(r);
     save();
     process.stdout.write(`${new Date().toISOString().slice(11, 19)} ${sc.id}#${run} ${r.outcome} tools=${r.toolCalls ?? "-"} fail=${r.failing?.length ?? "-"} ${Math.round((r.ms ?? 0) / 1000)}s\n`);

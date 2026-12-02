@@ -150,6 +150,10 @@ export interface BuildResult {
   jobId: string;
   artifacts: { glb: string; step: string; stl?: string; report: string; drawing?: string; source?: string }; // URLs under /api/sessions/:id/artifacts/
   checks: Check[];
+  acceptanceEvidence?: {
+    caseId: string;
+    evidence: ({ requirementId: string; observed: number | string | boolean; unit: string; source: string } | { requirementId: string; missing: string })[];
+  };
   bboxMm?: [number, number, number];
 }
 

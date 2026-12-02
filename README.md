@@ -34,17 +34,59 @@ Compare a [screw beside a ruler](harness/eval/images/ruler.png) with [the same s
 
 ## Screenshots
 
+### Fixed-input P17 reducers
+
+![Split-case spur and worm reducer fixtures in the workbench](docs/images/gallery/p17-reducers.png)
+
+The [spur fixture](geometry/tests/fixtures/p17_spur.json) uses 20/80 teeth at module 2.5, 125 mm centres and four 6207 bearings. The [worm fixture](geometry/tests/fixtures/p17_worm.json) places a single-start worm 100 mm below the 40-tooth wheel, with a keyed Ø40 output shaft. Both check the assembled pose with the housing closed. They do not model end-cap screws or axial retention and do not select a drive from power, speed or torque.
+
+![Open P17 cases: the spur gear pair on parallel shafts and the worm wheel above its input shaft](docs/images/gallery/p17-open.png)
+
+The workbench builds these views from the same fixtures with the lid, vent and six case bolts removed. On the left both spur gears are visible; on the right the wheel hides the worm below it. These views show the layout, not backlash or axial retention.
+
+The separate [cold spur acceptance controls](docs/p17-cold-review.md) measure exported STEP geometry against a reviewer manifest, including an intentionally trapped bearing and disengaged teeth. All controls retain partial engineering status.
+
+### Brakes and clutches
+
+![Closed drum brake, engaged jaw clutch and disc brake mounting geometry in the workbench](docs/images/gallery/brakes.png)
+
+`shoe_brake` shows a Ø200 YWZ4 wheel, shoes, arms, spring and simplified Ed23/5 thruster in the closed pose. `jaw_clutch` engages two five-tooth halves on a Ø40 bore, with a guide key in the sliding hub. `disc_brake` models the mounting flange and shaft hub of three handbook examples, not the friction pack. These models check static fit, not braking torque or engagement under load.
+
+### Hoisting and conveyor parts
+
+![Single hook, cast sheave block, grooved drum and three-roller trough in the workbench](docs/images/gallery/hoisting.png)
+
+The `crane_hook` model uses the selected shank dimensions; its bow is a user-sized approximation. `pulley_block` and `rope_drum` use the groove-bottom diameter, not the rope centreline diameter. Supply the block structure and drum flange dimensions. `trough_idler` models three G404 rollers with shaft flats, without the frame or bearings. The centre and wing heights reference different base faces; supply their offset. These are reference models, not certified lifting equipment.
+
 ### Planar mechanisms
 
 ![Roller cam, external Geneva wheel and four-bar linkage in the workbench](docs/images/gallery/planar.png)
 
 `cam_follower` builds the cam face from roller displacement, `geneva` sizes the wheel and crank from the selected slot count, and `four_bar` checks whether the specified input link can make a full turn. The gallery shows one pose per mechanism. The roller has no guide, the Geneva driver has no dwell lock, and the linkage has plain pins without retaining rings. Interference checks apply only to the displayed pose.
 
+### Hand controls and machined features
+
+![Keyed handwheel, plain knurl envelope, through T-slots and centre-drilled shaft](docs/images/gallery/workshop.png)
+
+`t_slot_table` cuts open T-slots with the selected GB/T 158 section and pitch. `handwheel` fits a keyed 16 mm bore and a separate M10 × 80 grip envelope to a 160 mm wheel; it does not model the rotating sleeve. `knurled_knob` reports the knurl dimensions and drills the M6 pilot without cutting the teeth or thread. `shaft_ends` cuts chamfers and protected B centres on a three-step shaft; shoulder reliefs and fillets are not modeled.
+
+### External gear pump rotors (partial assembly)
+
+![Two spur gears and their shafts in the workbench, without the pump housing](docs/images/gallery/pump-rotors.png)
+
+The rotor fixture places two module 3, 12-tooth gears on separate shafts at a nominal centre distance of 36 mm. All four bodies clear the static interference check. The mesh check reports a tooth-thickness allowance, not measured backlash. Face width, bore and shaft lengths are fixture assumptions. This does not verify the pump body and covers, six M8 screws, two locating pins, plain bearings or input shaft seal.
+
 ### Hub and spindle interfaces (partial assemblies)
 
 ![Hub mounting flange and spindle front bearing pack, not complete units](docs/images/gallery/unit-supports.png)
 
 The hub fixture checks four M12 mounting screws in clearance holes on an illustrative 120 mm pitch circle. The knuckle, flanged bearing races, five M12×1.5 wheel studs, seals and ABS encoder are not included. The spindle fixture seats a 7010C back-to-back pack on a nominal Ø50 journal. With a 10 mm spacer, the distance between the front pair’s load centres is 43.4 mm (10 + 2 × 16.7); this is not the distance to the rear bearing. The bearing pair, spacers and locking hardware are represented by one BOM item. The nominal fit does not establish preload, tolerances or load capacity. The rear NN3008 support, drawbar collet and pulley are not included.
+
+### Motor and isolator mounting interfaces
+
+For motor and isolator mounting interfaces, see the [checked dimensions and mate datums](docs/handbook-coverage.md#motor-and-isolator-mounts). Use `y2_motor_frame` with a reviewed designation and measured foot thickness, or `rubber_isolator` with designation `JG` for a plain sleeve. Neither selects a motor or approves an isolator load.
+
+![Y2 B3 foot pattern and JG sleeve envelope in the workbench](docs/images/gallery/motor-mounts.png)
 
 ### Manufacturing rules and material properties
 
@@ -145,6 +187,8 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 **Valve manifolds**: `valve_manifold` puts an ISO 4401 (GB/T 8099) mounting surface from the handbook's stack valve figures (sizes 03, 05, 05-II) on a block of user dimensions. Each port is drilled down and met by one straight side channel; `channels_min_wall` reports the thinnest wall, and an undersized block raises a conflict. Optional GB/T 2878.1 side ports. No O-ring counterbores or valve body. [Coverage](docs/handbook-coverage.md#valve-manifolds).
 
+The [P21 offline acceptance fixture](docs/handbook-coverage.md#p21-mounting-and-external-port-acceptance) traces each face port through the finished block to its external destination. A valid mount does not excuse crossed P/T connections or a missing port diagram.
+
 ![ISO 4401-03 manifold 120x100x80, size 05 and 05-II blocks with side ports](docs/images/gallery/valve-manifolds.png)
 
 **Hydraulic cylinders**: `hydraulic_cylinder` builds the handbook's light tie-rod series (tables 21-6-94/98, bores 32–250) with GB/T 2349 strokes, GB/T 2878.1 ports, SD or CA eye mounting and GB/T 3452.3 piston and rod O-ring grooves. Rod, tie rods, cap square, ports and eye come from the tables; tube wall and cap thicknesses are user inputs. Mate O-rings to `piston_groove`/`rod_groove` for the seal check. Bore 63 is printed with an out-of-sequence tie-rod thread and stays unverified. The gallery uses wall 7.5, head 75 and cap end 40 mm as demonstration inputs. [Coverage](docs/handbook-coverage.md#hydraulic-cylinders).
@@ -243,6 +287,8 @@ Plain `pnpm dev` runs the workbench against a built-in mock, without the backend
 Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm test:e2e`. GitHub Actions runs them on every push (`.github/workflows/ci.yml`); the handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
 
 To capture a failed or user-reported session without calling a model, run `node harness/eval/capture.mjs <sessionId>` and follow the [regression review and replay instructions](harness/README.md#capture-and-replay-a-regression).
+
+To check a fixed case against independently declared requirements offline, run `node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-observed.json`. See the [evidence format and assembly coverage matrix](eval/README.md#fixed-case-engineering-acceptance). A completed workflow alone does not establish an engineering pass.
 
 ## Status
 
