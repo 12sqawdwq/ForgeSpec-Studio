@@ -88,6 +88,16 @@ def run_checks(job) -> list[dict[str, Any]]:
 
             for name, passed, message in springs.part_checks(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
+        if part.get("family") in ("disc_spring", "leaf_spring"):
+            from . import stacked_springs
+
+            checker = stacked_springs.disc_checks if part["family"] == "disc_spring" else stacked_springs.leaf_checks
+            for name, passed, message in checker(_values(part)):
+                out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
+            solids = shape.solids()
+            overlap = sum(_overlap(a, b) for i, a in enumerate(solids) for b in solids[i + 1:])
+            out.append(_check(f"{pid}:no_interference", "part", "pass" if overlap < 1e-4 else "fail",
+                              f"Internal spring pack overlap {overlap:g} mm³; touching surfaces permitted", pid))
 
     # Interference between placed copies; screws in tapped holes are expected to overlap.
     tapped_pairs = set()
@@ -705,19 +715,31 @@ def _end_cap_checks(design, parts, inst) -> list[dict[str, Any]]:
 
 
 def _spring_mate_checks(design, parts, inst) -> list[dict[str, Any]]:
-    from . import springs
+    from . import springs, stacked_springs
 
     out = []
     for mate in design["assembly"]["mates"]:
         if mate["type"] != "coaxial":
             continue
         ends = [(mate[e], parts[inst[mate[e]["instanceId"]]["partId"]]) for e in ("a", "b")]
-        spring = next(((e, p) for e, p in ends if p.get("family") == "helical_spring"), None)
+        spring = next(((e, p) for e, p in ends if p.get("family") in ("helical_spring", "disc_spring", "leaf_spring")), None)
         shaft = next((p for _, p in ends if p.get("family") == "shaft"), None)
         if spring is None or shaft is None:
             continue
         end, part = spring
         v, sv = _values(part), _values(shaft)
+        if part["family"] in ("disc_spring", "leaf_spring"):
+            if part["family"] == "disc_spring" and end["interface"] == "axis":
+                bore = stacked_springs.disc_row(v)["d"]
+                maximum = bore - stacked_springs.guide_clearance(bore)
+            elif part["family"] == "leaf_spring" and end["interface"].startswith("eye_"):
+                maximum = float(v["eye_bore_mm"])
+            else:
+                continue
+            diameter = float(sv["diameter_mm"])
+            out.append(_check(f"{mate['id']}:guide_clearance", "assembly", "pass" if diameter <= maximum + 1e-9 else "fail",
+                              f"Shaft {diameter:g} <= limit {maximum:g} mm; disc clearance assumes diametral difference; leaf eye nominal fit only", part["id"]))
+            continue
         d, D, _, _, _, _ = springs.dimensions(v)
         bore = D - d
         row = springs.spring_row(v)

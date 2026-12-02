@@ -157,3 +157,17 @@ def test_catalogue_counts_rows():
     cat = {s["id"]: s for s in L.catalogue()}
     assert cat["GB/T 276"]["rows"] > 200
     assert L.standard("GB/T 276")["source"]["volume"] == 2
+
+
+def test_disc_and_leaf_values_checked_against_page_images():
+    # Vol. 3 page images 583 (12-6-2), 590 (12-6-8), 617 (12-11-1).
+    a50 = L.get("GB/T 1972", "A50")
+    assert {k: a50[k] for k in ("D", "d", "t", "h0", "H0", "P", "f")} == {
+        "D": 50, "d": 25.4, "t": 3, "h0": 1.1, "H0": 4.1, "P": 12000, "f": 0.83}
+    assert L.get("GB/T 1972", "A8")["P"] == 210
+    assert L.get("GB/T 1972", "A112")["H0"] == 8.5
+    assert len(L.rows("GB/T 1972")) == 22
+    assert L.get("Disc spring guide clearance", "26")["clearance"] == 0.4
+    assert L.get("Leaf spring sections", "60")["thicknesses"] == [5, 6, 7, 8, 9, 10, 11, 12, 13, 16]
+    assert L.get("Leaf spring sections", "45")["thicknesses"] == [5, 6, 11]
+    assert L.get("Leaf spring sections", "150")["thicknesses"] == [16, 20, 25, 30]

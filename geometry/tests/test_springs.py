@@ -87,3 +87,77 @@ def test_mated_guide_uses_table_limit_not_only_nominal_bore(diameter, status):
     assert built["ok"], built
     checks = {c["id"]: c for c in check(built["jobId"])}
     assert checks["m:guide_clearance"]["status"] == status
+
+
+def stacked(family, **params):
+    return {"id": "s", "name": family, "kind": "custom", "family": family, "material": "spring steel",
+            "params": [{"name": k, "value": v, "source": "user"} for k, v in params.items()]}
+
+
+@pytest.mark.parametrize("groups,nested,height", [(6, 1, 24.6), (1, 6, 19.1), (3, 2, 21.3)])
+def test_disc_stack_counts_height_and_no_internal_overlap(groups, nested, height):
+    built = build(design(stacked("disc_spring", designation="A50", series_groups=groups, parallel_count=nested)))
+    assert built["ok"], built
+    shape = JOBS[built["jobId"]].shapes["s"]
+    assert len(shape.solids()) == groups * nested
+    assert shape.bounding_box().size.Z == pytest.approx(height)
+    checks = check(built["jobId"])
+    assert not [c for c in checks if c["status"] == "fail"], checks
+
+
+@pytest.mark.parametrize("params,field", [({"designation": "B50"}, "designation"),
+    ({"inner_diameter_mm": 25}, "inner_diameter_mm"), ({"series_groups": 1.5}, "series_groups")])
+def test_disc_selection_conflicts_preserve_request(params, field):
+    values = {"designation": "A50", **params}
+    result = analyze(design(stacked("disc_spring", **values)))
+    assert not result["ready"]
+    assert any(g["param"] == field and g["required"] for g in result["gaps"])
+
+
+@pytest.mark.parametrize("diameter,status", [(25, "pass"), (25.1, "fail")])
+def test_disc_guide_checks_actual_mated_shaft(diameter, status):
+    spec = design(stacked("disc_spring", designation="A50", series_groups=6))
+    guide = stacked("shaft", diameter_mm=diameter, length_mm=30)
+    guide["id"] = "g"
+    spec["parts"].append(guide)
+    spec["assembly"]["instances"].append({"id": "g", "partId": "g", "qty": 1})
+    spec["assembly"]["mates"].append({"id": "m", "type": "coaxial", "a": {"instanceId": "s", "interface": "axis"},
+                                        "b": {"instanceId": "g", "interface": "axis"}})
+    built = build(spec)
+    assert built["ok"], built
+    assert next(c for c in check(built["jobId"]) if c["id"] == "m:guide_clearance")["status"] == status
+
+
+LEAF = dict(length_mm=1000, width_mm=60, thickness_mm=7, camber_mm=80, eye_bore_mm=30,
+            leaf_step_mm=160, bolt_diameter_mm=10, leaf_count=5)
+
+
+def test_leaf_pack_has_five_leaves_eyes_bolt_and_no_interference():
+    built = build(design(stacked("leaf_spring", **LEAF)))
+    assert built["ok"], built
+    shape = JOBS[built["jobId"]].shapes["s"]
+    assert len(shape.solids()) == 6  # five leaves plus the centre bolt
+    assert shape.bounding_box().size.X > 1040
+    checks = check(built["jobId"])
+    assert not [c for c in checks if c["status"] == "fail"], checks
+    analyzed = analyze(design(stacked("leaf_spring", **LEAF)))
+    values = {p["name"]: p for p in analyzed["design"]["parts"][0]["params"]}
+    assert values["length_mm"]["source"] == "user"
+    assert values["table_thickness_mm"]["source"] == "standard"
+    assert values["table_thickness_mm"]["value"] == 7
+
+
+def test_leaf_custom_section_does_not_borrow_standard_properties():
+    values = {**LEAF, "width_mm": 61}
+    table = analyze(design(stacked("leaf_spring", **values)))
+    assert not table["ready"]
+    custom = analyze(design(stacked("leaf_spring", **values, dimension_mode="custom")))
+    assert custom["ready"], custom
+    assert not [p for p in custom["design"]["parts"][0]["params"] if p["source"] == "standard"]
+
+
+def test_leaf_missing_camber_is_not_silently_inferred():
+    values = {k: v for k, v in LEAF.items() if k != "camber_mm"}
+    result = analyze(design(stacked("leaf_spring", **values)))
+    assert not result["ready"]
+    assert any(g["param"] == "camber_mm" and g["required"] for g in result["gaps"])

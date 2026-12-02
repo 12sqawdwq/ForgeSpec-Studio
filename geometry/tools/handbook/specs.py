@@ -2641,7 +2641,40 @@ def spring_calculation(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str
     return rows, issues
 
 
+def disc_dimensions(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("12-6-2", "GB/T 1972"):
+        r["designation"] = f"A{r['D']:g}"
+        rows.append(_flag(r, r["D"] > r["d"] > 0 and abs(r["H0"] - r["t"] - r["h0"]) < 1e-8
+                          and abs(r["f"] - 0.75 * r["h0"]) <= 0.006, issues, "diameters, H0=t+h0 and f=0.75h0 rounded"))
+    return rows, issues
+
+
+def spring_sections(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows(spec["table"], None):
+        ok = (r["thicknesses"] == sorted(set(r["thicknesses"])) and min(r["thicknesses"]) > 0
+              if "thicknesses" in r else r["upper_inclusive"] > r["lower_exclusive"] >= 0 and r["clearance"] > 0)
+        rows.append(_flag(r, ok, issues, "positive section series or ordered clearance range"))
+    return rows, issues
+
+
 SPECS += [
+    {**_OCR, "id": "GB/T 1972", "year": 2005, "vol": 3, "pages": [583],
+     "title": "Disc springs, series A, categories 1 and 2", "title_zh": "A系列碟形弹簧（类别1和2）", "family": "disc_spring",
+     "description_zh": "表12-6-2全部22行无支承面A系列，D8至112；不含类别3及B/C系列。P为约0.75h0处的参考载荷，不是疲劳认证。",
+     "description_en": "All 22 series A category 1/2 rows without bearing flats, D8..112; excludes category 3 and B/C. P is reference load at approximately 0.75h0, not fatigue certification.",
+     "table": "12-6-2", "columns": {"designation":"A + D", "D":"outside mm", "d":"inside mm", "t":"thickness mm", "h0":"cone height mm", "H0":"free height mm", "P":"reference N", "f":"reference deflection mm"}, "extract": disc_dimensions},
+    {**_OCR, "id": "Disc spring guide clearance", "no_standard": True, "vol": 3, "pages": [590],
+     "title": "Disc spring guide clearances", "title_zh": "碟簧导向间隙", "family": "disc_spring",
+     "description_zh": "表12-6-8内外导向推荐间隙；原文未注明径向或直径，模型按直径差解释是工程假设。",
+     "description_en": "Table 12-6-8 recommended guide clearance. Treating the unspecified clearance convention as a diametral difference is an explicit engineering assumption.",
+     "table":"12-6-8", "columns":{"designation":"upper bound", "lower_exclusive":"mm", "upper_inclusive":"mm", "clearance":"mm"}, "extract":spring_sections},
+    {**_OCR, "id":"Leaf spring sections", "no_standard":True, "vol":3, "pages":[617],
+     "title":"Rectangular leaf spring sections", "title_zh":"矩形板弹簧截面系列", "family":"leaf_spring",
+     "description_zh":"表12-11-1全部8种宽度的允许板厚；只规定截面，主片长、弧高、卷耳和副片长度需用户定义。",
+     "description_en":"All eight widths and permitted thicknesses in table 12-11-1. Section data only; length, camber, eyes and graduated leaf lengths require user definition.",
+     "table":"12-11-1", "columns":{"designation":"width", "width":"mm", "thicknesses":"permitted mm"}, "extract":spring_sections},
     {**_OCR, "id": "Helical spring series", "no_standard": True, "vol": 3, "pages": [523],
      "title": "Helical spring dimensional series", "title_zh": "圆柱螺旋弹簧尺寸系列", "family": "helical_spring",
      "description_zh": "压缩、拉伸及扭转弹簧的中径系列，以及压缩/拉伸有效圈数和压缩自由高度系列；不是完整产品规格。",

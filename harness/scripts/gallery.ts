@@ -320,6 +320,18 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "stacked-springs", title: "Disc stacks and custom leaf springs (Handbook 6th ed.)",
+    items: [
+      { slug: "disc", label: "GB/T 1972 A50, single disc", spec: one(custom("s", "disc_spring", { designation: "A50" })) },
+      { slug: "series", label: "A50, six alternating discs, guide 25 mm", spec: spec("Disc stack on guide", [
+        custom("s", "disc_spring", { designation: "A50", series_groups: 6 }),
+        custom("g", "shaft", { diameter_mm: 25, length_mm: 35 }),
+      ], undefined, [["s", "g", "coaxial", { a: { instanceId: "s", interface: "axis" }, b: { instanceId: "g", interface: "axis" } }]]) },
+      { slug: "parallel", label: "A50, three pairs (3 series x 2 parallel)", spec: one(custom("s", "disc_spring", { designation: "A50", series_groups: 3, parallel_count: 2 })) },
+      { slug: "leaf", label: "5 leaves, 1000 x 60 x 7; custom camber 80", spec: one(custom("s", "leaf_spring", { length_mm: 1000, width_mm: 60, thickness_mm: 7, leaf_count: 5, camber_mm: 80, eye_bore_mm: 30, leaf_step_mm: 160, bolt_diameter_mm: 10 })) },
+    ],
+  },
+  {
     category: "belt-drives", title: "V-belt pulleys and belt drives (GB/T 10412, GB/T 11544)",
     items: [
       { slug: "pulley-a", label: "A pulley dd 100, 2 grooves", spec: one(custom("p", "v_belt_pulley", { groove_type: "A", datum_diameter_mm: 100, grooves: 2, bore_diameter_mm: 24 })) },

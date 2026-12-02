@@ -176,7 +176,9 @@ def part_checks(v):
 
 
 def specs(P, M) -> dict[str, Any]:
-    return {"helical_spring": M("Helical compression, extension or torsion spring", [
+    from . import stacked_springs
+
+    return {**stacked_springs.specs(P, M), "helical_spring": M("Helical compression, extension or torsion spring", [
         P("spring_type", "Spring type", None, "str", default="compression", choices=("compression", "extension", "torsion")),
         P("dimension_mode", "Dimensions", None, "str", default="table", choices=("table", "custom")),
         P("wire_diameter_mm", "Wire diameter", required=True, options=lambda v: [("1.6 mm", "1.6", False), ("2 mm", "2", False)]),

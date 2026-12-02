@@ -1,0 +1,8 @@
+{
+ "volume":3, "page":617,
+ "method":"vision transcription, every marked width/thickness cell checked against page image",
+ "tables":[{"caption":"12-11-1", "standard":null, "title":"Rectangular leaf spring section series",
+ "columns":["designation","width","thicknesses"], "units":{"width":"mm","thicknesses":"mm"},
+ "notes":["Printed page 12-111. Circles indicate available combinations; blank cells are not selections. This specifies sections only, not complete automotive spring geometry or rated loads."],
+ "rows":[["45",45,[5,6,11]],["50",50,[5,6,7,8,9,10,11,12,13]],["60",60,[5,6,7,8,9,10,11,12,13,16]],["70",70,[6,7,8,9,10,11,12,13,14,16,18,20,22]],["80",80,[7,8,9,10,11,12,13,14,16,18,20]],["90",90,[9,10,11,12,13,14,16,18,20,22,25]],["100",100,[11,12,13,14,16,18,20,22,25]],["150",150,[16,20,25,30]]]}]
+}
