@@ -171,3 +171,19 @@ def test_disc_and_leaf_values_checked_against_page_images():
     assert L.get("Leaf spring sections", "60")["thicknesses"] == [5, 6, 7, 8, 9, 10, 11, 12, 13, 16]
     assert L.get("Leaf spring sections", "45")["thicknesses"] == [5, 6, 11]
     assert L.get("Leaf spring sections", "150")["thicknesses"] == [16, 20, 25, 30]
+
+
+def test_trapezoidal_values_checked_against_page_images():
+    # Vol. 2 page images 46-47 (tables 6-1-7, 6-1-8) and 50 (6-1-11).
+    pick = lambda r: {k: r[k] for k in ("d2", "D4", "d3", "D1")}  # noqa: E731 - local selector
+    assert pick(L.get("GB/T 5796.3", "Tr24x5")) == {"d2": 21.5, "D4": 24.5, "d3": 18.5, "D1": 19}
+    assert pick(L.get("GB/T 5796.3", "Tr20x4")) == {"d2": 18, "D4": 20.5, "d3": 15.5, "D1": 16}
+    assert pick(L.get("GB/T 5796.3", "Tr300x44")) == {"d2": 278, "D4": 302, "d3": 254, "D1": 256}
+    assert L.get("GB/T 5796.3", "Tr22x5")["series"] == 2
+    assert len(L.rows("GB/T 5796.3")) == 155
+    printed = L.get("GB/T 5796.3", "Tr36x3")
+    assert printed["D4"] == 26.5 and printed["status"] == "unverified"
+    assert {k: L.get("GB/T 5796.1", "5")[k] for k in ("ac", "h3")} == {"ac": 0.25, "h3": 2.75}
+    assert L.get("GB/T 5796.1", "44")["h3"] == 23
+    e = L.get("Trapezoidal thread engagement", "11.2-22.4/4")
+    assert (e["N_over"], e["N_upto"], e["L_over"]) == (15, 43, 43)

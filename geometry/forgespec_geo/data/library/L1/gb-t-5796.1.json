@@ -1,0 +1,214 @@
+{
+ "description": {
+  "zh": "表6-1-7全部22种螺距（1.5~44 mm）的最大实体牙型：牙顶间隙ac、牙高H4=h3、圆角R1max和R2max。牙型角30°。",
+  "en": "All 22 pitches (1.5..44 mm) of table 6-1-7, the maximum material profile: crest clearance ac, thread height H4 = h3 and root radii R1max, R2max. Flank angle 30 degrees."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 46 页「6-1-7」，手册注明摘自 GB/T 5796.1—2005。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 46, table \"6-1-7\", which the handbook cites as GB/T 5796.1—2005. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 5796.1",
+ "layer": "L1",
+ "title": "Trapezoidal screw threads - Basic profile",
+ "title_zh": "梯形螺纹 牙型",
+ "year": 2005,
+ "iso": null,
+ "family": "trapezoidal_screw",
+ "key": "designation",
+ "columns": {
+  "designation": "pitch P",
+  "P": "pitch, mm",
+  "ac": "crest clearance, mm",
+  "h3": "external thread height = H4, mm",
+  "R1max": "mm",
+  "R2max": "mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   46
+  ],
+  "table": "6-1-7"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "P": 1.5,
+   "ac": 0.15,
+   "h3": 0.9,
+   "R1max": 0.075,
+   "R2max": 0.15,
+   "designation": "1.5"
+  },
+  {
+   "P": 2,
+   "ac": 0.25,
+   "h3": 1.25,
+   "R1max": 0.125,
+   "R2max": 0.25,
+   "designation": "2"
+  },
+  {
+   "P": 3,
+   "ac": 0.25,
+   "h3": 1.75,
+   "R1max": 0.125,
+   "R2max": 0.25,
+   "designation": "3"
+  },
+  {
+   "P": 4,
+   "ac": 0.25,
+   "h3": 2.25,
+   "R1max": 0.125,
+   "R2max": 0.25,
+   "designation": "4"
+  },
+  {
+   "P": 5,
+   "ac": 0.25,
+   "h3": 2.75,
+   "R1max": 0.125,
+   "R2max": 0.25,
+   "designation": "5"
+  },
+  {
+   "P": 6,
+   "ac": 0.5,
+   "h3": 3.5,
+   "R1max": 0.25,
+   "R2max": 0.5,
+   "designation": "6"
+  },
+  {
+   "P": 7,
+   "ac": 0.5,
+   "h3": 4,
+   "R1max": 0.25,
+   "R2max": 0.5,
+   "designation": "7"
+  },
+  {
+   "P": 8,
+   "ac": 0.5,
+   "h3": 4.5,
+   "R1max": 0.25,
+   "R2max": 0.5,
+   "designation": "8"
+  },
+  {
+   "P": 9,
+   "ac": 0.5,
+   "h3": 5,
+   "R1max": 0.25,
+   "R2max": 0.5,
+   "designation": "9"
+  },
+  {
+   "P": 10,
+   "ac": 0.5,
+   "h3": 5.5,
+   "R1max": 0.25,
+   "R2max": 0.5,
+   "designation": "10"
+  },
+  {
+   "P": 12,
+   "ac": 0.5,
+   "h3": 6.5,
+   "R1max": 0.25,
+   "R2max": 0.5,
+   "designation": "12"
+  },
+  {
+   "P": 14,
+   "ac": 1,
+   "h3": 8,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "14"
+  },
+  {
+   "P": 16,
+   "ac": 1,
+   "h3": 9,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "16"
+  },
+  {
+   "P": 18,
+   "ac": 1,
+   "h3": 10,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "18"
+  },
+  {
+   "P": 20,
+   "ac": 1,
+   "h3": 11,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "20"
+  },
+  {
+   "P": 22,
+   "ac": 1,
+   "h3": 12,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "22"
+  },
+  {
+   "P": 24,
+   "ac": 1,
+   "h3": 13,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "24"
+  },
+  {
+   "P": 28,
+   "ac": 1,
+   "h3": 15,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "28"
+  },
+  {
+   "P": 32,
+   "ac": 1,
+   "h3": 17,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "32"
+  },
+  {
+   "P": 36,
+   "ac": 1,
+   "h3": 19,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "36"
+  },
+  {
+   "P": 40,
+   "ac": 1,
+   "h3": 21,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "40"
+  },
+  {
+   "P": 44,
+   "ac": 1,
+   "h3": 23,
+   "R1max": 0.5,
+   "R2max": 1,
+   "designation": "44"
+  }
+ ]
+}

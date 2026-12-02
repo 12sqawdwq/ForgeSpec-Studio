@@ -45,6 +45,8 @@ function rackDrive(): DesignSpec {
 }
 // Named-interface mates and instance quantities for the fastener joints.
 const at = (a: string, ai: string, b: string, bi: string, type: string): Mate => [a, b, type, { a: { instanceId: a, interface: ai }, b: { instanceId: b, interface: bi } }];
+// A nut placed along a lead screw: offset from the screw's end, a whole number of pitches from the thread start.
+const slide = ([a, b, type, extra]: Mate, offset: number): Mate => [a, b, type, { ...extra, offset }];
 function withQty(d: DesignSpec, qty: Record<string, number>): DesignSpec {
   for (const i of d.assembly.instances) i.qty = qty[i.id] ?? i.qty;
   return d;
@@ -317,6 +319,22 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "compression", label: "2 x 16, 8 active turns, ground ends", spec: one(custom("s", "helical_spring", { wire_diameter_mm: 2, mean_diameter_mm: 16, active_coils: 8, free_length_mm: 40 })) },
       { slug: "extension", label: "Custom 1.5 x 12, round hooks", spec: one(custom("s", "helical_spring", { spring_type: "extension", dimension_mode: "custom", wire_diameter_mm: 1.5, mean_diameter_mm: 12, active_coils: 8 })) },
       { slug: "torsion", label: "2 x 20, 4 turns, 30 mm tangent legs", spec: one(custom("s", "helical_spring", { spring_type: "torsion", wire_diameter_mm: 2, mean_diameter_mm: 20, active_coils: 4, leg_length_mm: 30 })) },
+    ],
+  },
+  {
+    category: "lead-screws", title: "Trapezoidal screws and nuts (GB/T 5796.3, GB/T 7810 supports)",
+    items: [
+      { slug: "screw", label: "Tr24x5 screw, 120 mm, 17 mm journals", spec: one(custom("s", "trapezoidal_screw", { thread: "Tr24x5", length_mm: 120, journal_diameter_mm: 17, journal_length_mm: 20 })) },
+      { slug: "nut", label: "Tr24x5 bronze nut, H 48 (psi 2.2), OD 40", spec: one({ ...custom("n", "trapezoidal_nut", { thread: "Tr24x5", length_mm: 48, outer_diameter_mm: 40 }), material: "bronze" }) },
+      { slug: "drive", label: "Tr24x5 x 400 on two UCP 203 units, stroke 250", spec: spec("Lead screw drive", [
+        custom("s", "trapezoidal_screw", { thread: "Tr24x5", length_mm: 400, journal_diameter_mm: 17, journal_length_mm: 40, stroke_mm: 250 }),
+        { ...custom("n", "trapezoidal_nut", { thread: "Tr24x5", length_mm: 48, outer_diameter_mm: 40 }), material: "bronze" },
+        custom("u1", "bearing_unit", { bore_diameter_mm: 17 }), custom("u2", "bearing_unit", { bore_diameter_mm: 17 }),
+      ], undefined, [slide(at("s", "axis", "n", "axis", "coaxial"), 150), at("s", "end_a", "u1", "axis", "coaxial"), at("s", "end_b", "u2", "axis", "coaxial")]) },
+      { slug: "vise-screw", label: "Tr20x4 vise screw and nut", spec: spec("Vise screw", [
+        custom("s", "trapezoidal_screw", { thread: "Tr20x4", length_mm: 250, journal_diameter_mm: 15, journal_length_mm: 25, stroke_mm: 150 }),
+        { ...custom("n", "trapezoidal_nut", { thread: "Tr20x4", length_mm: 36, outer_diameter_mm: 36 }), material: "bronze" },
+      ], undefined, [slide(at("s", "axis", "n", "axis", "coaxial"), 105)]) },
     ],
   },
   {

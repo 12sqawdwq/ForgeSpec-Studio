@@ -90,6 +90,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Compression, extension and torsion springs rendered in the workbench](docs/images/gallery/helical-springs.png)
 
+**Trapezoidal screws and nuts**: `trapezoidal_screw` and `trapezoidal_nut` take every thread dimension from GB/T 5796.3 by `thread` (for example `Tr24x5`); a combination outside table 6-1-8, or one of the four rows the handbook prints inconsistently, raises a conflict instead of a nearby size. Screw length, plain journals (below d3) and the nut's length and outside diameter are user dimensions, with nut lengths offered from ψ = H/d2. Checks cover the thread, the nut's engagement group, thread turns, thread match, helix phase, nut position and stroke, and journals against GB/T 7810 bearing unit bores. The gallery's nut sizes (H 48, Ø40; H 36, Ø36) are demonstration inputs. [Coverage and simplifications](docs/handbook-coverage.md#trapezoidal-screws-and-nuts).
+
+![GB/T 5796 Tr24x5 screw and nut, a lead screw on two UCP 203 units, Tr20x4 vise screw](docs/images/gallery/lead-screws.png)
+
 **Disc and leaf springs**: `disc_spring` selects reviewed GB/T 1972 series A category 1/2 discs by `designation` (for example `A50`). `series_groups: 6, parallel_count: 1` builds six opposing discs; `series_groups: 3, parallel_count: 2` builds three opposing pairs of nested discs. Checks cover stack arrangement, free/solid height, internal interference and the clearance of the mated guide shaft. `leaf_spring` takes its width and thickness from the handbook section series and needs explicit eye-to-eye chord, camber, eye bore, leaf count, chord reduction per leaf and centre-bolt diameter. The gallery's 1000 mm, 5-leaf, 60×7 pack uses camber 80, eye bore 30, reduction 160 and bolt 10 mm as demonstration inputs, not handbook recommendations. [Coverage and simplifications](docs/handbook-coverage.md#disc-stacks-and-leaf-packs).
 
 ![GB/T 1972 A50 disc, six opposing discs on a guide, three nested pairs and a five-leaf pack](docs/images/gallery/stacked-springs.png)

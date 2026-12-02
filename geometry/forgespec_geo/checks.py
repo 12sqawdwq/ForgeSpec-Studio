@@ -99,6 +99,13 @@ def run_checks(job) -> list[dict[str, Any]]:
             out.append(_check(f"{pid}:no_interference", "part", "pass" if overlap < 1e-4 else "fail",
                               f"Internal spring pack overlap {overlap:g} mm³; touching surfaces permitted", pid))
 
+        if part.get("family") in ("trapezoidal_screw", "trapezoidal_nut"):
+            from . import lead_screws
+
+            checker = lead_screws.screw_checks if part["family"] == "trapezoidal_screw" else lead_screws.nut_checks
+            for name, passed, message in checker(_values(part)):
+                out.append(_check(f"{pid}:{name}", "part", "warn" if passed is None else "pass" if passed else "fail", message, pid))
+
     # Interference between placed copies; screws in tapped holes are expected to overlap.
     tapped_pairs = set()
     links = []
@@ -124,6 +131,8 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _end_cap_checks(design, parts, inst)
     out += _lube_checks(design, parts, inst)
     out += _spring_mate_checks(design, parts, inst)
+    screwed, screw_checks = _lead_screw_checks(design, parts, inst)
+    out += screw_checks
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -136,8 +145,8 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _plain_bearing_checks(design, parts, inst)
     out += _chain_checks(design, parts, inst)
     for p, q in combinations(job.placed, 2):
-        if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated | threaded | pinned:
-            continue  # tapped threads overlap by design; an O-ring in its groove is squeezed (seal check); a taper pin seats in its reamed hole
+        if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated | threaded | pinned | screwed:
+            continue  # tapped threads and lead screw nuts overlap by design; an O-ring in its groove is squeezed (seal check); a taper pin seats in its reamed hole
         b1, b2 = p.shape.bounding_box(), q.shape.bounding_box()
         if b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z:
             continue
@@ -877,3 +886,60 @@ def _through_bolt_checks(design: dict[str, Any], parts: dict[str, Any], inst: di
         out.append(_check(f"{sid}:through_bolt", "assembly", "pass" if ok else "fail",
                           f"{des} through bolt {'fits' if ok else 'too short'}: {S.fmt(length)} mm vs {rule}", inst[sid]["partId"]))
     return out
+
+
+def _lead_screw_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, Any]]]:
+    """Per coaxial mate of a trapezoidal screw: with its nut, the same GB/T 5796 thread, the nut on the
+    threaded length, the helix phase (mate angle against offset) and the nut's travel against stroke_mm.
+    The pair's flanks touch and OCC booleans on helical faces are unreliable, so the pair skips the
+    interference check. At a journal
+    (end_a / end_b) in a bearing unit, the journal against the unit's bore."""
+    from . import housings, lead_screws
+    from .families import resolve_family
+
+    pairs, out = set(), []
+    for m in design["assembly"]["mates"]:
+        if m["type"] != "coaxial":
+            continue
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        fam = {id(p): resolve_family(p.get("family") or "") if p["kind"] == "custom" else None for _, p in ends}
+        screw = next(((e, p) for e, p in ends if fam[id(p)] == "trapezoidal_screw"), None)
+        other = next(((e, p) for e, p in ends if screw and p is not screw[1]), None)
+        if screw is None or other is None or lead_screws.thread_row(_values(screw[1])) is None:
+            continue
+        (se, sp), (oe, op) = screw, other
+        sv, ov = _values(sp), _values(op)
+        if fam[id(op)] == "trapezoidal_nut":
+            pairs.add(frozenset((se["instanceId"], oe["instanceId"])))
+            a, b = lead_screws.designation(sv["thread"]), lead_screws.designation(ov.get("thread"))
+            out.append(_check(f"{m['id']}:thread_match", "assembly", "pass" if a == b else "fail",
+                              f"screw {a} / nut {b}" + ("" if a == b else ": threads differ"), op["id"]))
+            if b == a and ov.get("length_mm") is not None:
+                sign = 1 if m["a"]["instanceId"] == se["instanceId"] else -1
+                z = sign * float(m.get("offset") or 0)
+                ang = sign * float(m.get("angle") or 0)
+                origin = (lead_screws.screw_frames(sv)[se["interface"]][1][0].origin[2] + z
+                          - lead_screws.nut_frames(ov)[oe["interface"]][1][0].origin[2])
+                start, H = float(sv.get("journal_length_mm") or 0), float(ov["length_mm"])
+                pitch = lead_screws.thread_row(sv)["P"]
+                end = float(sv["length_mm"]) - start
+                out.append(_check(f"{m['id']}:nut_on_thread", "assembly", "pass" if start - 1e-9 <= origin and origin + H <= end + 1e-9 else "fail",
+                                  f"nut {S.fmt(origin)}..{S.fmt(origin + H)} on threaded length {S.fmt(start)}..{S.fmt(end)} mm", op["id"]))
+                need = ((origin - start) / pitch * 360) % 360
+                miss = (need - ang) % 360
+                out.append(_check(f"{m['id']}:thread_phase", "assembly", "pass" if min(miss, 360 - miss) < 0.5 else "fail",
+                                  f"nut {S.fmt(origin - start)} mm from the thread start needs mate angle {S.fmt(round(need, 3))}° (mod 360) to engage; "
+                                  f"got {S.fmt(ang)}°", op["id"]))
+            if sv.get("stroke_mm") is not None and ov.get("length_mm") is not None:
+                travel = lead_screws._thread_length(sv) - float(ov["length_mm"])
+                stroke = float(sv["stroke_mm"])
+                out.append(_check(f"{m['id']}:stroke_reachable", "assembly", "pass" if stroke <= travel + 1e-9 else "fail",
+                                  f"stroke {S.fmt(stroke)} <= nut travel {S.fmt(travel)} mm (threaded length {S.fmt(lead_screws._thread_length(sv))} - nut {S.fmt(float(ov['length_mm']))})", sp["id"]))
+        elif se["interface"] in ("end_a", "end_b") and fam[id(op)] == "bearing_unit" and housings.unit_row(ov):
+            bore = housings.unit_row(ov)["d"]
+            journal = sv.get("journal_diameter_mm")
+            ok = journal is not None and abs(float(journal) - bore) < 1e-9
+            out.append(_check(f"{m['id']}:coaxial", "assembly", "pass" if ok else "fail",
+                              f"journal Ø{S.fmt(float(journal)) if journal is not None else 'none'} in {housings.unit_row(ov)['designation']} bore Ø{S.fmt(bore)}"
+                              + ("" if ok else ": the journal must equal the insert bearing bore"), sp["id"]))
+    return pairs, out

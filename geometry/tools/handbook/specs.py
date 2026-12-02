@@ -2689,3 +2689,56 @@ SPECS += [
      "columns": {"designation": "d x D", "d": "wire mm", "D": "mean diameter mm", "allowable_stress": "reference MPa", "limit_load": "reference N", "deflection_per_turn": "mm", "rate_per_turn": "N/mm", "mandrel_max": "mm", "sleeve_min": "mm", "initial_tension": "reference N or null"},
      "extract": spring_calculation},
 ]
+
+
+def trapezoidal_profile(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("6-1-7", "GB/T 5796.1—2005"):
+        r["designation"] = f"{r['P']:g}"
+        rows.append(_flag(r, 0 < r["ac"] < r["h3"] and abs(r["h3"] - 0.5 * r["P"] - r["ac"]) < 1e-9 and r["R1max"] == r["ac"] / 2 and r["R2max"] == r["ac"],
+                          issues, "h3 = 0.5P + ac, R1max = ac/2, R2max = ac"))
+    return rows, issues
+
+
+def trapezoidal_dimensions(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    ac = {r["P"]: (r["ac"], r["h3"]) for _, r in _ocr_rows("6-1-7", "GB/T 5796.1—2005")}
+    for _, r in _ocr_rows("6-1-8", "GB/T 5796.3—2005"):
+        r["designation"] = f"Tr{r['d']:g}x{r['P']:g}"
+        a, h3 = ac[r["P"]]
+        ok = all(abs(x - y) < 1e-9 for x, y in ((r["d2"], r["d"] - 0.5 * r["P"]), (r["D4"], r["d"] + 2 * a), (r["d3"], r["d"] - 2 * h3), (r["D1"], r["d"] - r["P"])))
+        rows.append(_flag(r, ok, issues, "d2 = d - 0.5P, D4 = d + 2ac, d3 = d - 2h3, D1 = d - P (table 6-1-7)"))
+    return rows, issues
+
+
+def trapezoidal_engagement(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("6-1-11", None):
+        r["designation"] = f"{r['d_over']:g}-{r['d_upto']:g}/{r['P']:g}"
+        rows.append(_flag(r, r["d_upto"] > r["d_over"] and 0 < r["N_over"] < r["N_upto"] == r["L_over"], issues, "N_over < N_upto = L_over"))
+    return rows, issues
+
+
+_TR = {**_OCR, "vol": 2, "family": "trapezoidal_screw"}
+SPECS += [
+    {**_TR, "id": "GB/T 5796.1", "year": 2005, "pages": [46], "title": "Trapezoidal screw threads - Basic profile", "title_zh": "梯形螺纹 牙型",
+     "description_zh": "表6-1-7全部22种螺距（1.5~44 mm）的最大实体牙型：牙顶间隙ac、牙高H4=h3、圆角R1max和R2max。牙型角30°。",
+     "description_en": "All 22 pitches (1.5..44 mm) of table 6-1-7, the maximum material profile: crest clearance ac, thread height H4 = h3 and root radii R1max, R2max. Flank angle 30 degrees.",
+     "table": "6-1-7", "key": "designation",
+     "columns": {"designation": "pitch P", "P": "pitch, mm", "ac": "crest clearance, mm", "h3": "external thread height = H4, mm", "R1max": "mm", "R2max": "mm"},
+     "extract": trapezoidal_profile},
+    {**_TR, "id": "GB/T 5796.3", "year": 2005, "pages": [46, 47], "title": "Trapezoidal screw threads - Basic dimensions", "title_zh": "梯形螺纹 基本尺寸",
+     "description_zh": "表6-1-8全部155个直径/螺距组合（Tr8×1.5~Tr300×44）：中径d2=D2、内螺纹大径D4、外螺纹小径d3和内螺纹小径D1，以及第一/第二直径系列。d=36的3行D4和Tr140×6的d3与牙型公式不符，保留原印数值并标为unverified，不使用。",
+     "description_en": "All 155 diameter/pitch combinations of table 6-1-8 (Tr8x1.5..Tr300x44): pitch diameter d2 = D2, internal major D4, external minor d3, internal minor D1 and the first/second diameter series. The three d=36 rows (D4) and Tr140x6 (d3) disagree with the profile formulas; they are kept as printed, marked unverified and not used.",
+     "table": "6-1-8", "key": "designation",
+     "columns": {"designation": "Tr d x P", "d": "nominal (major) diameter, mm", "series": "1 first choice, 2 second choice", "P": "pitch, mm", "d2": "pitch diameter = D2, mm",
+                 "D4": "internal thread major diameter, mm", "d3": "external thread minor diameter, mm", "D1": "internal thread minor diameter, mm"},
+     "extract": trapezoidal_dimensions},
+    {**_TR, "id": "Trapezoidal thread engagement", "no_standard": True, "year": None, "pages": [50], "title": "Trapezoidal thread lengths of engagement", "title_zh": "梯形螺纹旋合长度",
+     "description_zh": "表6-1-11全部45行：按公称直径范围和螺距给出N组旋合长度（N_over<l≤N_upto）和L组（l>L_over）。该节（1.6.2）摘自GB/T 5796.4—2005，表本身未注明标准号。90~180 P=18 的L组印为>800而N组≤300，标为unverified。",
+     "description_en": "All 45 rows of table 6-1-11: by diameter range and pitch, normal (N: N_over < l <= N_upto) and long (L: l > L_over) lengths of engagement. The section (1.6.2) cites GB/T 5796.4-2005; the table itself prints no standard. The 90..180 P=18 row prints L > 800 while N <= 300 and is marked unverified.",
+     "table": "6-1-11", "key": "designation",
+     "columns": {"designation": "d_over-d_upto/P", "d_over": "diameter over, mm", "d_upto": "diameter up to and including, mm", "P": "pitch, mm",
+                 "N_over": "group N lower bound (exclusive), mm", "N_upto": "group N upper bound, mm", "L_over": "group L lower bound (exclusive), mm"},
+     "extract": trapezoidal_engagement},
+]
