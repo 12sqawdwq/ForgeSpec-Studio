@@ -123,6 +123,8 @@ export interface QuestionOption {
   label: string;
   value: string;
   recommended?: boolean;
+  /** Image-gap questions only: choosing this option accepts the modeled shape, so the gap stops blocking the build. */
+  accepts?: boolean;
 }
 
 export interface Question {

@@ -4,6 +4,8 @@ Node + TypeScript service that runs the design loop for the web workbench. It im
 
 ## Run
 
+Image clarification answers are stored by gap ID with the session. Both model questions and fallback suggestions skip answered IDs; an answer alone does not clear a geometry gap.
+
 Start the geometry service first (see `geometry/README.md`), then:
 
 ```sh

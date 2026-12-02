@@ -8,6 +8,12 @@
 
 ## What it does
 
+For a four-ear wheel hub, the geometry service can build an exterior reference envelope for comparison with photographs. It does not model the bearing internals or establish a fit.
+
+A visible round top cover and four wheel studs can be modeled separately from the metal hub body without guessing connector contacts or thread specifications.
+
+Answers about image features carry across planning rounds. If the planner cannot apply an answer, the unresolved feature still blocks the build rather than prompting for the same decision again.
+
 - **Reads reference images before designing.** Drop or paste up to eight PNG, JPEG or WebP images (8 MiB each) with the brief or in a later turn. With `DASHSCOPE_API_KEY` configured, Qwen reads each view separately. If any observation fails, the images remain available but design cannot continue with unread evidence.
 - **Plans from multiple views.** With a vision model configured, upload views of the same object and specify whether you need the body alone or the assembly. Parts and parameters cite original-image regions. Without a scale, sizes may be illustrative; unidentified shapes and interfaces remain gaps rather than modeled parts.
 - **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, V-belt pulleys and belts, chain sprockets and roller chains, synchronous belt pulleys and belts, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.

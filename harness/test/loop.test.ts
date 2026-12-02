@@ -302,7 +302,7 @@ async function clarifySession(db: string) {
 }
 
 test("a recommended dimension cannot authorize dropping an unmapped shape", async () => {
-  const { s, app } = await clarifySession("plan-gap.db");
+  const { s, app, faux } = await clarifySession("plan-gap.db");
   s.state.design!.imageGaps = [{ id: "ears", message: "Four mounting ears are not represented by the flange family.", evidence: [] }];
   const analysis = await s.reanalyze();
   s.recordQuestions(analysis.questions.map((q) => q.gapIds.includes("image:ears")
@@ -312,6 +312,31 @@ test("a recommended dimension cannot authorize dropping an unmapped shape", asyn
   assert.equal(s.state.questions[0].options.some((o) => o.recommended), false);
   assert.equal(s.state.running, false);
   assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, {method: "POST"})).status, 409);
+  faux.setResponses([call("analyze_gaps"), call("ask_user", { questions: [{ gapIds: ["image:ears"], text: "Exclude ears again?" }] }), fauxAssistantMessage(fauxText("Unable to revise this geometry."))]);
+  await s.answer([{ questionId: s.state.questions[0].id, value: "exclude" }]);
+  assert.deepEqual(s.state.questions, []);
+  assert.match(s.state.error ?? "", /image:ears/);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, {method: "POST"})).status, 409);
+});
+
+test("choosing an option that accepts the modeled shape clears that image gap without another planning round", async () => {
+  const { s, app } = await clarifySession("plan-accept.db");
+  s.state.design!.imageGaps = [
+    { id: "ears", partId: "block", message: "Ear thickness is not dimensioned.", evidence: [] },
+    { id: "socket", partId: "block", message: "Socket height is hidden.", evidence: [] },
+  ];
+  await s.reanalyze();
+  s.recordQuestions([
+    { gapIds: ["image:ears"], text: "Ears?", options: [{ label: "Illustrative", value: "ok", accepts: true }, { label: "I will add a view", value: "view" }] },
+    { gapIds: ["image:socket"], text: "Socket?", options: [{ label: "Illustrative", value: "ok", accepts: true }, { label: "I will add a view", value: "view" }] },
+  ]);
+  const [ears, socket] = s.state.questions;
+  await s.answer([{ questionId: ears.id, value: "ok" }, { questionId: socket.id, value: "view" }]);
+  assert.deepEqual(s.state.design!.imageGaps?.map((g) => g.id), ["socket"]);
+  assert.ok(!s.state.gaps.some((g) => g.id === "image:ears"));
+  assert.ok(s.state.gaps.some((g) => g.id === "image:socket" && g.required));
+  assert.match(s.state.design!.parts.find((p) => p.id === "block")!.function ?? "", /Ear thickness/);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, { method: "POST" })).status, 409);
 });
 
 test("a structural analysis error replaces stale gaps and goes back to the model, not to the user", async () => {

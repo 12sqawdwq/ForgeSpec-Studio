@@ -28,6 +28,7 @@ export interface Internal {
   checkRounds: number;
   structureErrors?: string[]; // errors from the last analysis; gaps are not computed while they exist
   answerCounts?: Record<string, number>; // gap id -> times the user answered it
+  imageAnswers?: Record<string, string>;
   repairRounds?: number; // failed checks sent back to the model in the current run
   toolCalls?: number; // tool calls in the current run, capped by MAX_TOOL_CALLS
 }
@@ -140,6 +141,8 @@ export class DesignSession {
       const bad = qs.flatMap((q) => (q.gapIds ?? []) as string[]).filter((id) => !known.has(id));
       if (bad.length) return { block: true, reason: `unknown gap ids ${bad.join(", ")}; use ids returned by analyze_gaps: ${[...known].join(", ")}` };
       const ids: string[] = qs.flatMap((q) => q.gapIds ?? []);
+      const answered = ids.filter(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id));
+      if (answered.length) return { block: true, reason: `Apply the recorded image decisions for ${answered.join(", ")} instead of asking again. Keep unsupported geometry blocked.` };
       if (ids.some((id) => id.startsWith(STRUCTURE_GAP)))
         return { block: true, reason: "structural errors are not questions for the user; fix the assembly with decompose in parametrize" };
       const stuck = new Set(this.stuckGaps().map((g) => g.id));
@@ -198,6 +201,7 @@ export class DesignSession {
     }
     lines.push(this.state.design ? `design: ${this.designSummary()}` : "design: none yet");
     lines.push(`gaps: ${this.gapSummary()}`);
+    if (this.internal.imageAnswers) lines.push(`User decisions on image gaps (not measurements): ${JSON.stringify(this.internal.imageAnswers)}`);
     if (this.state.questions.length) lines.push(`open questions: ${this.state.questions.map((q) => q.id).join(", ")}`);
     if (this.state.build) lines.push(`build ${this.state.build.jobId}: ${this.state.build.checks.filter((c) => c.status === "fail").length} failing checks`);
     return lines.join("\n");
@@ -246,7 +250,7 @@ export class DesignSession {
   applyAnalysis(a: Analysis) {
     this.state.design = a.design;
     this.state.gaps = a.gaps;
-    this.internal.suggestions = a.questions.map((q) => ({ ...q, ...this.questionRegions(q.gapIds) }));
+    this.internal.suggestions = a.questions.filter(q => !q.gapIds.some(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id))).map((q) => ({ ...q, ...this.questionRegions(q.gapIds) }));
     const open = new Set(a.gaps.filter((g) => g.required).map((g) => g.id));
     this.state.questions = this.state.questions.filter((q) => q.gapIds.some((id) => open.has(id)));
     this.emitState();
@@ -308,7 +312,7 @@ export class DesignSession {
       const sug = q.gapIds.length === 1 ? byGap.get(q.gapIds[0]) : undefined;
       // Option values are written back as params, so the analysis' options win when it has them.
       let options = (sug?.options.length ? sug.options : q.options ?? []).map((o: any) => ({ label: String(o.label), value: String(o.value), ...(o.recommended ? { recommended: true } : {}) }));
-      if (this.isPlanQuestion(q.gapIds)) options = options.map(({ label, value }: Question["options"][number]) => ({ label, value }));
+      if (this.isPlanQuestion(q.gapIds)) options = (q.options ?? []).map((o: any) => ({ label: String(o.label), value: String(o.value), ...(o.accepts ? { accepts: true } : {}) }));
       else if (options.length && !options.some((o: any) => o.recommended)) {
         const rec = sug?.options.find((o) => o.recommended)?.value;
         options = options.map((o: any, j: number) => ((rec ? o.value === rec : j === 0) ? { ...o, recommended: true } : o));
@@ -589,6 +593,7 @@ export class DesignSession {
         if (!required.size) this.setPhase("build");
         else {
           this.state.questions = this.internal.suggestions.filter((q) => q.gapIds.some((id) => required.has(id))).slice(0, MAX_QUESTIONS);
+          if (!this.state.questions.length) return void (this.state.error = `无法将已确认的选择应用到模型：${this.gapSummary()}`);
           this.log({ role: "tool", tool: "ask_user", text: `ask_user: asked ${this.state.questions.length} suggested question(s) (harness fallback)` });
         }
       } else if (phase === "build") {
@@ -621,6 +626,19 @@ export class DesignSession {
       if (value === undefined) continue;
       const label = q.options.find((o) => o.value === value)?.label ?? value;
       if (this.isPlanQuestion(q.gapIds)) {
+        for (const id of q.gapIds) (this.internal.imageAnswers ??= {})[id] = `${q.text} -> ${label}`;
+        if (q.options.find((o) => o.value === value)?.accepts && this.state.design) {
+          // The user accepted the modeled shape: drop the gap here instead of relying on the model to re-plan.
+          const ids = new Set(q.gapIds.map((id) => id.replace(/^image:/, "")));
+          const accepted = (this.state.design.imageGaps ?? []).filter((g) => ids.has(g.id));
+          this.state.design.imageGaps = (this.state.design.imageGaps ?? []).filter((g) => !ids.has(g.id));
+          for (const g of accepted) {
+            const part = this.state.design.parts.find((p) => p.id === g.partId);
+            if (part) part.function = `${part.function ?? ""} User accepted as illustrative: ${g.message} -> ${label}`.trim();
+          }
+          lines.push(`${q.text} -> ${label}`);
+          continue;
+        }
         planAnswers.push(`${q.gapIds.join(", ")}: ${q.text} -> ${label}`);
         continue;
       }

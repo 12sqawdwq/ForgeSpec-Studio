@@ -17,6 +17,12 @@ uv run pytest -q             # rule and build tests
 
 ## API
 
+The `four_ear_hub_envelope` family describes the outside of a wheel flange and its four-ear mounting housing as a single reference solid. Supply `outer_diameter_mm`; `wheel_pitch_ratio` and `ear_pitch_ratio` are the respective pitch diameters divided by that diameter, and `neck_height_ratio` sets the exposed neck height on the same scale. Its axis and wheel face locate the envelope, not individual bearing races. The profile and access-hole pattern are illustrative; studs and the cover are not part of this solid.
+
+For a visible round cover with an upright connector, mate the `hub_socket_cover` part's `mount` to the body's `cover_seat`. `cover_diameter_mm` scales the exterior; the connector shell has an open mouth but no inferred pins.
+
+Mate four `wheel_stud_envelope` instances by `head_seat` to `stud_seats`, using the body's flange diameter as `flange_diameter_mm`. The heads seat on the pads; the smooth shanks project through the wheel face. Neither thread pitch nor press fit is inferred.
+
 | Method | Path | Body / query | Returns |
 |---|---|---|---|
 | GET | `/health` | | standards and families |

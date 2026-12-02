@@ -187,6 +187,15 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       };
       const error = imagePlanError(design, s.state.images, brief);
       if (error) return result(error, undefined, { isError: true });
+      if (s.state.images.length) for (const part of design.parts) {
+        const previous = s.state.design?.parts.find(old => old.id === part.id && old.kind === "custom" && old.family === part.family);
+        for (const confirmed of previous?.params ?? []) {
+          if (confirmed.source !== "user" || confirmed.value === null) continue;
+          const replacement = part.params.find(param => param.name === confirmed.name);
+          if (!replacement) part.params.push(confirmed);
+          else if (replacement.value === null || replacement.source !== "user") Object.assign(replacement, confirmed);
+        }
+      }
       const a = await s.geo.analyze(design, s.state.images);
       if (a.errors.length) return result(`decomposition rejected: ${a.errors.join("; ")}`, undefined, { isError: true });
       s.applyAnalysis(a);
@@ -273,7 +282,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
               gapIds: { type: "array", items: str(), minItems: 1 },
               text: str(),
               why: str(),
-              options: { type: "array", items: obj({ label: str(), value: str(), recommended: { type: "boolean" } }, ["label", "value"]) },
+              options: { type: "array", items: obj({ label: str(), value: str(), recommended: { type: "boolean" }, accepts: { type: "boolean", description: "Image gaps only: true when this option accepts the shape as modeled (illustrative proportions, exclusion or simplification), so the gap no longer blocks the build. Leave unset for options that ask for more views or measurements." } }, ["label", "value"]) },
             },
             ["gapIds", "text"],
           ),
