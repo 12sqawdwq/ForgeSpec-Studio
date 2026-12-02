@@ -83,6 +83,13 @@ def run_checks(job) -> list[dict[str, Any]]:
         fmt = lambda xs: " x ".join(f"{x:.2f}" for x in xs)  # noqa: E731 - local formatter
         out.append(_check(f"{pid}:bbox", "part", "pass" if ok else "fail",
                           f"bbox {fmt(actual)} vs params {fmt(expected)}", pid))
+        if part.get('family') in ('geneva','cam_follower','four_bar'):
+            from .planar import motion_checks
+
+            for name, passed, message in motion_checks(part['family'], _values(part), shape):
+                out.append(_check(f'{pid}:{name}', 'part', 'pass' if passed else 'fail', message, pid))
+            overlap = sum(_overlap(a,b) for a,b in combinations(shape.children,2))
+            out.append(_check(f'{pid}:no_interference','part','pass' if overlap < INTERFERENCE_TOL_MM3 else 'fail', f'Displayed pose overlap {overlap:g} mm³',pid))
         if part.get("family") in ("cast_shell", "bent_sheet", "plastic_cover"):
             from .process_parts import evaluated, limits
 

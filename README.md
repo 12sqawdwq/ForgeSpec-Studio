@@ -17,6 +17,12 @@
 
 ## Screenshots
 
+### Planar mechanisms
+
+![Roller cam, external Geneva wheel and four-bar linkage in the workbench](docs/images/gallery/planar.png)
+
+`cam_follower` builds the cam face from roller displacement, `geneva` sizes the wheel and crank from the selected slot count, and `four_bar` checks whether the specified input link can make a full turn. The gallery shows one pose per mechanism. The roller has no guide, the Geneva driver has no dwell lock, and the linkage has plain pins without retaining rings. Interference checks apply only to the displayed pose.
+
 ### Hub and spindle interfaces (partial assemblies)
 
 ![Hub mounting flange and spindle front bearing pack, not complete units](docs/images/gallery/unit-supports.png)

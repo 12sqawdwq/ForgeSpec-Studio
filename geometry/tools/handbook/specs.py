@@ -3239,3 +3239,19 @@ SPECS += [
                  "S2_forged": "elbow body width, forged, min, mm", "S2_machined": "elbow body width, machined, max, mm"},
      "extract": compression_fittings},
 ]
+
+
+def geneva_ratios(_pdf_dir, spec):
+    rows, issues = [], []
+    for _, c in _ocr_rows("4-2-70", None):
+        beta = math.pi / c['slots']
+        ok = abs(c['lambda'] - math.sin(beta)) < 5.1e-6 and abs(c['zeta'] - math.cos(beta)) < 5.1e-6
+        rows.append(_flag({'designation': str(c['slots']), **c}, ok, issues, 'ratios agree with table 4-2-69'))
+    return rows, issues
+
+
+SPECS.append({**_OCR, 'id': 'Geneva ratios', 'vol': 1, 'pages': [1806], 'table': '4-2-70',
+              'no_standard': True, 'family': 'geneva', 'title': 'External Geneva wheel ratios', 'title_zh': '外槽轮几何参数',
+              'description_en': 'Crank and nominal wheel radii divided by centre distance for the eleven tabulated slot counts.',
+              'description_zh': '表列十一种槽数对应的曲柄半径及槽轮名义半径与中心距之比。',
+              'columns': {'designation': 'slot count', 'slots': 'radial slots', 'lambda': 'r/a', 'zeta': 'R/a'}, 'extract': geneva_ratios})

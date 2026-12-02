@@ -1,0 +1,102 @@
+{
+ "description": {
+  "zh": "表列十一种槽数对应的曲柄半径及槽轮名义半径与中心距之比。",
+  "en": "Crank and nominal wheel radii divided by centre distance for the eleven tabulated slot counts."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 1 卷第 1806 页「4-2-70」，手册未注明标准号。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 1, p. 1806, table \"4-2-70\", for which the handbook prints no standard number. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "Geneva ratios",
+ "layer": "L1",
+ "title": "External Geneva wheel ratios",
+ "title_zh": "外槽轮几何参数",
+ "year": null,
+ "iso": null,
+ "family": "geneva",
+ "key": "designation",
+ "columns": {
+  "designation": "slot count",
+  "slots": "radial slots",
+  "lambda": "r/a",
+  "zeta": "R/a"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 1,
+  "pages": [
+   1806
+  ],
+  "table": "4-2-70"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "3",
+   "slots": 3,
+   "lambda": 0.86603,
+   "zeta": 0.5
+  },
+  {
+   "designation": "4",
+   "slots": 4,
+   "lambda": 0.70711,
+   "zeta": 0.70711
+  },
+  {
+   "designation": "5",
+   "slots": 5,
+   "lambda": 0.58779,
+   "zeta": 0.80902
+  },
+  {
+   "designation": "6",
+   "slots": 6,
+   "lambda": 0.5,
+   "zeta": 0.86603
+  },
+  {
+   "designation": "7",
+   "slots": 7,
+   "lambda": 0.43388,
+   "zeta": 0.90097
+  },
+  {
+   "designation": "8",
+   "slots": 8,
+   "lambda": 0.38268,
+   "zeta": 0.92388
+  },
+  {
+   "designation": "9",
+   "slots": 9,
+   "lambda": 0.34202,
+   "zeta": 0.93969
+  },
+  {
+   "designation": "10",
+   "slots": 10,
+   "lambda": 0.30902,
+   "zeta": 0.95106
+  },
+  {
+   "designation": "12",
+   "slots": 12,
+   "lambda": 0.25882,
+   "zeta": 0.96593
+  },
+  {
+   "designation": "15",
+   "slots": 15,
+   "lambda": 0.20791,
+   "zeta": 0.97815
+  },
+  {
+   "designation": "18",
+   "slots": 18,
+   "lambda": 0.17365,
+   "zeta": 0.98481
+  }
+ ]
+}

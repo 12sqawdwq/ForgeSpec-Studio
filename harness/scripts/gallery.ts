@@ -362,6 +362,14 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "planar", title: "Planar mechanisms in a single pose",
+    items: [
+      { slug: "cam", label: "Roller cam: 20 mm lift over 120°", spec: one(custom("c", "cam_follower", { base_radius_mm: 40, roller_radius_mm: 6, lift_mm: 20, rise_deg: 120, return_deg: 90, pressure_limit_deg: 30, thickness_mm: 8 })) },
+      { slug: "geneva", tilt: 165, label: "Geneva: four slots and a single-pin driver", spec: one(custom("g", "geneva", { slots: 4, center_distance_mm: 80, pin_radius_mm: 4, thickness_mm: 6 })) },
+      { slug: "four-bar", label: "Four-bar: 200 mm ground, four Ø10 pins", spec: one(custom("l", "four_bar", { ground_mm: 200, crank_mm: 60, coupler_mm: 180, rocker_mm: 150, pin_diameter_mm: 10, link_width_mm: 18, thickness_mm: 6 })) },
+    ],
+  },
+  {
     category: "process-parts", title: "Manufacturing rules and material assignment",
     items: [
       {slug:"casting", tilt:185,label:"Sand cast aluminium (not die cast)",spec:one({...custom("shell","cast_shell",{process:"sand_aluminium",length_mm:150,width_mm:100,height_mm:60,radius_mm:3}),material:"aluminium"})},
