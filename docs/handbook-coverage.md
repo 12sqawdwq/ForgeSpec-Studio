@@ -102,3 +102,13 @@ The extractor cross-checks every column both cylinder tables print and the chain
 Simplifications: plain thread bores without thread form, tie rods flush at the head without nuts, tube butting on the caps without spigots, no cushions, throttle valves, guide rings or wipers. Engineering assumptions: 0.1 mm radial running clearance, tie-rod holes DD+1, port feed drillings midway between rod bore and cylinder bore and narrowed below d3 where the annulus requires (note 2 of table 21-6-24 allows a different connecting drilling). Clevis CB and the separate rod-end pieces (table 21-6-102) are not generated.
 
 P21-hydraulic-cylinder is partial: bore 63 is unverified and rod 36 is not a B/C rod of that bore, so the brief raises conflicts; wall and cap thicknesses are missing; guide rings are not modelled.
+
+## Valve manifolds
+
+Volume 5 page 572 (section 21-7 4.3) prints the stack valve mounting surfaces to GB/T 8099 and ISO 4401 as dimensioned figures rather than a table; table 21-7-149 itself only lists vendor outline sizes. Figures (b) φ6 (ISO size 03), (g) φ10 type I (05) and (c) φ10 type II with T_B (05-II) are transcribed in `ocr/v5-p572.json`. The extractor checks every port lies inside the bolt rectangle and clears the other ports, and that the bolt spans and the A/B row agree with the independently printed DCG mounting faces ISO 4401-AB-03 and AC-05 on page 486 (`ocr/v5-p486.json`). The φ5, φ16, φ20 and φ32 figures are not transcribed.
+
+`valve_manifold` centres the face on the top of a block of user length, width and height. Each port is drilled down to the channel level and met by a straight channel from one side face; the routing per size is fixed in `manifolds.ROUTES` so channels never cross. `channels_min_wall` measures the wall between every pair of drillings and to every face they do not open on; values below the limit raise a conflict naming the dimension to change. Bolt holes are tapped `bolt_holes` for fastener mates.
+
+Engineering assumptions: channel level at half the height unless given, bolt thread depth 2d (not printed), minimum wall 2 mm unless given. Simplifications: plain thread bores, no port O-ring counterbores (not printed), no valve body.
+
+P21-manifold is supported (ISO size 03 on 120×100×80; the handbook's stack-valve "规格 03" of table 21-7-145 means ISO 4401-05, also buildable). P22-servo-valve-base is partial: the handbook gives only vendor servo-valve outlines, and the ISO 4401-03 block provides P/T/A/B and 4×M5 but no seal grooves.

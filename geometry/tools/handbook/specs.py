@@ -2924,3 +2924,44 @@ SPECS += [
                  "XD": "rod shoulder to pin centre, mm + stroke", "CB": "clevis gap, mm", "UB": "clevis width, mm"},
      "extract": tie_rod_cylinders},
 ]
+
+
+def valve_mounting_surfaces(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Stack valve mounting surfaces (handbook section 21-7 4.3, figures b, g, c). Every port lies
+    inside the bolt rectangle, ports clear each other by 1 mm, and the bolt spans and A/B row agree
+    with the independently printed DCG mounting faces on page 486."""
+    feats = [c for _, c in _ocr_rows("21-7-149 figure", "GB/T 8099; ISO 4401")]
+    faces = {c["size"]: c for _, c in _ocr_rows("21-7-35/36 mounting faces", "ISO 4401")}
+    rows, issues = [], []
+    for c in feats:
+        same = [o for o in feats if o["size"] == c["size"]]
+        bolts = [o for o in same if o["kind"] == "bolt"]
+        ok = True
+        if c["kind"] == "port":
+            xs, ys = [b["x"] for b in bolts], [b["y"] for b in bolts]
+            ok = min(xs) < c["x"] < max(xs) and min(ys) < c["y"] < max(ys)
+            ok &= all(math.dist((c["x"], c["y"]), (o["x"], o["y"])) >= (c["d"] + o["d"]) / 2 + 1 for o in same if o["kind"] == "port" and o is not c)
+        face = faces.get(c["size"].split("-")[0])
+        f1 = next(b for b in bolts if b["feature"] == "F1")
+        f2 = next(b for b in bolts if b["feature"] == "F2")
+        f3 = next(b for b in bolts if b["feature"] == "F3")
+        f4 = next(b for b in bolts if b["feature"] == "F4")
+        ok &= face is not None and f2["x"] - f1["x"] == face["bolt_x"] and f4["y"] - f1["y"] == face["bolt_y_left"] and f3["y"] - f2["y"] == face["bolt_y_right"]
+        if face and c["feature"] in ("A", "B") and face["port_row_y"] is not None:
+            ok &= c["y"] == face["port_row_y"]
+        if face and c["kind"] == "port" and face["port_d"] is not None:
+            ok &= c["d"] == face["port_d"]
+        r = {"designation": f"{c['size']} {c['feature']}", **c}
+        rows.append(_flag(r, ok, issues, "port inside the bolt rectangle and 1 mm clear of other ports; bolt spans and A/B row as printed on p486"))
+    return rows, issues
+
+
+SPECS += [{**_OCR, "id": "ISO 4401", "cites": "GB/T 8099 and ISO 4401", "year": None, "iso": None, "vol": 5, "pages": [572, 486], "table": "21-7-149 (section 4.3 figures b, g, c)",
+    "title": "Hydraulic fluid power - Four-port directional valve mounting surfaces", "title_zh": "液压叠加阀安装面（四油口方向阀安装面）",
+    "description_zh": "手册第21篇4.3节液压叠加阀安装面图（按 GB/T 8099 与 ISO 4401）：规格03（φ6通径，图b）、05（φ10 I型，图g）和05-II（φ10 II型带 T_B，图c）的油口 P/T/A/B 及螺钉孔 F1~F4 坐标、油口直径和螺纹。原点为左上螺钉 F1，y 向下。螺纹孔深未注出；φ5、φ16、φ20、φ32 图未录入。",
+    "description_en": "Stack valve mounting surface drawings of handbook section 21-4.3 (to GB/T 8099 and ISO 4401): port P/T/A/B and bolt F1..F4 coordinates, port diameters and bolt threads for size 03 (phi6 bore, figure b), 05 (phi10 type I, figure g) and 05-II (phi10 type II with T_B, figure c). Origin at bolt F1, y printed downward. Bolt thread depths are not printed; the phi5, phi16, phi20 and phi32 figures are not transcribed.",
+    "family": "valve_manifold", "key": "designation",
+    "columns": {"designation": "'size feature', such as '03 P'", "size": "03, 05 or 05-II", "nominal_bore": "nominal bore of the figure, mm", "feature": "port P/T/A/B/TB or bolt F1..F4",
+                "kind": "port or bolt", "x": "from F1, mm", "y": "from F1, printed downward, mm", "d": "port diameter, mm, or bolt thread"},
+    "extract": valve_mounting_surfaces}]
+

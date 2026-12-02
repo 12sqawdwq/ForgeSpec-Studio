@@ -98,6 +98,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![1605 screw, flanged nut and screw with fixed and support bearings](docs/images/gallery/ball-screws.png)
 
+**Valve manifolds**: `valve_manifold` puts an ISO 4401 (GB/T 8099) mounting surface from the handbook's stack valve figures (sizes 03, 05, 05-II) on a block of user dimensions. Each port is drilled down and met by one straight side channel; `channels_min_wall` reports the thinnest wall, and an undersized block raises a conflict. Optional GB/T 2878.1 side ports. No O-ring counterbores or valve body. [Coverage](docs/handbook-coverage.md#valve-manifolds).
+
+![ISO 4401-03 manifold 120x100x80, size 05 and 05-II blocks with side ports](docs/images/gallery/valve-manifolds.png)
+
 **Hydraulic cylinders**: `hydraulic_cylinder` builds the handbook's light tie-rod series (tables 21-6-94/98, bores 32–250) with GB/T 2349 strokes, GB/T 2878.1 ports, SD or CA eye mounting and GB/T 3452.3 piston and rod O-ring grooves. Rod, tie rods, cap square, ports and eye come from the tables; tube wall and cap thicknesses are user inputs. Mate O-rings to `piston_groove`/`rod_groove` for the seal check. Bore 63 is printed with an out-of-sequence tie-rod thread and stays unverified. The gallery uses wall 7.5, head 75 and cap end 40 mm as demonstration inputs. [Coverage](docs/handbook-coverage.md#hydraulic-cylinders).
 
 ![Bore 80 tie-rod cylinder, CA eye mounting, and a cylinder with seated O-rings](docs/images/gallery/hydraulic-cylinders.png)

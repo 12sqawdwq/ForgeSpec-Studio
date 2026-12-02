@@ -222,3 +222,12 @@ def test_hydraulic_cylinder_values_from_volume_5_page_images():
     assert [r[k] for k in ("MM_B", "MM_C", "DD", "E", "TG", "HL", "ZJ", "FL", "XD", "CD", "EE_02")] == [45, 35, "M16x1.5", 110, 81, 184, 219, 72, 291, 31.5, "M22x1.5"]
     assert L.get("Tie-rod hydraulic cylinder", "63")["status"] == "unverified"
     assert len(L.rows("Tie-rod hydraulic cylinder")) == 14
+
+
+def test_iso_4401_faces_from_page_572():
+    r = L.get("ISO 4401", "03 P")
+    assert (r["x"], r["y"], r["d"]) == (21.5, 25.9, 6)
+    assert (L.get("ISO 4401", "03 F2")["y"], L.get("ISO 4401", "03 F3")["y"]) == (-0.75, 31.75)
+    assert (L.get("ISO 4401", "05 T")["x"], L.get("ISO 4401", "05 T")["y"]) == (3.2, 32.5)
+    assert L.get("ISO 4401", "05-II TB")["x"] == 50.8 and L.get("ISO 4401", "05 F3")["d"] == "M6"
+    assert len(L.rows("ISO 4401")) == 25

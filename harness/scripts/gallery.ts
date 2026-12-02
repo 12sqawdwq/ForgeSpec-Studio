@@ -352,6 +352,14 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "valve-manifolds", title: "Valve manifolds with ISO 4401 mounting surfaces (handbook 21-7 4.3)",
+    items: [
+      { slug: "size-03", label: "ISO 4401-03, 120 x 100 x 80", spec: one(custom("m", "valve_manifold", { size: "03", length_mm: 120, width_mm: 100, height_mm: 80 })) },
+      { slug: "size-05", label: "Size 05, side ports M14x1.5", spec: one(custom("m", "valve_manifold", { size: "05", length_mm: 120, width_mm: 100, height_mm: 80, side_port: "M14x1.5" })) },
+      { slug: "size-05-ii", label: "Size 05-II with T_B", spec: one(custom("m", "valve_manifold", { size: "05-II", length_mm: 120, width_mm: 100, height_mm: 80, side_port: "M14x1.5" })) },
+    ],
+  },
+  {
     category: "hydraulic-cylinders", title: "Tie-rod hydraulic cylinders (handbook tables 21-6-94/98)",
     items: [
       { slug: "sd", label: "Bore 80, rod 45, stroke 200, SD basic", spec: one(custom("c", "hydraulic_cylinder", { ...CYL, mounting: "SD", extension_mm: 0 })) },

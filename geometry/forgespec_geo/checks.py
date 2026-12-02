@@ -105,6 +105,11 @@ def run_checks(job) -> list[dict[str, Any]]:
             checker = ball_screws.screw_checks if part["family"] == "ball_screw" else ball_screws.nut_checks
             for name, passed, message in checker(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
+        if part.get("family") == "valve_manifold":
+            from . import manifolds
+
+            for name, passed, message in manifolds.part_checks(_values(part)):
+                out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
         if part.get("family") == "hydraulic_cylinder":
             from . import hydraulics
 
