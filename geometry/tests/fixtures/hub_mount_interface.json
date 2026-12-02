@@ -1,0 +1,16 @@
+{
+  "name": "Hub mounting interface only (illustrative flange dimensions)",
+  "parts": [
+    {"id":"mount","name":"Mounting flange","kind":"custom","family":"flange","material":"steel","params":[
+      {"name":"outer_diameter_mm","value":150,"source":"default"},
+      {"name":"thickness_mm","value":12,"source":"default"},
+      {"name":"bore_diameter_mm","value":80,"source":"default"},
+      {"name":"hole_pattern","value":"bolt_circle","source":"default"},
+      {"name":"hole_count","value":4,"source":"user"},
+      {"name":"hole_size","value":"M12","source":"user"},
+      {"name":"bolt_circle_diameter_mm","value":120,"source":"default"}]},
+    {"id":"bolt","name":"Mounting screw","kind":"standard","standard":{"standard":"ISO 4762","designation":"M12"},"params":[{"name":"thread_into","value":"steel","source":"default"}]}
+  ],
+  "assembly":{"id":"mounting_interface","name":"Four-bolt interface","instances":[{"id":"flange","partId":"mount","qty":1},{"id":"mount_bolts","partId":"bolt","qty":4}],"mates":[
+    {"id":"mount_joint","type":"fastened","a":{"instanceId":"flange","interface":"holes"},"b":{"instanceId":"mount_bolts","interface":"thread"}}]}
+}

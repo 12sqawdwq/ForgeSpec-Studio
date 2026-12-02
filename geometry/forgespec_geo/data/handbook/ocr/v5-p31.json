@@ -1,0 +1,95 @@
+{
+ "volume": 5,
+ "page": 31,
+ "method": "Vision transcription from the page image; every row checked directly against the printed table.",
+ "tables": [
+  {
+   "caption": "21-1-9",
+   "standard": "JB/T 7938—2010",
+   "title": "Hydraulic power unit tank nominal capacities, L",
+   "columns": [
+    "value"
+   ],
+   "notes": [
+    "Above 6300 L the R10 series of GB/T 321—2005 applies."
+   ],
+   "rows": [
+    [
+     2.5
+    ],
+    [
+     4.0
+    ],
+    [
+     6.3
+    ],
+    [
+     10
+    ],
+    [
+     16
+    ],
+    [
+     25
+    ],
+    [
+     40
+    ],
+    [
+     63
+    ],
+    [
+     100
+    ],
+    [
+     160
+    ],
+    [
+     250
+    ],
+    [
+     315
+    ],
+    [
+     400
+    ],
+    [
+     500
+    ],
+    [
+     630
+    ],
+    [
+     800
+    ],
+    [
+     1000
+    ],
+    [
+     1250
+    ],
+    [
+     1600
+    ],
+    [
+     2000
+    ],
+    [
+     2500
+    ],
+    [
+     3150
+    ],
+    [
+     4000
+    ],
+    [
+     5000
+    ],
+    [
+     6300
+    ]
+   ]
+  }
+ ]
+}

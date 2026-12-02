@@ -1,0 +1,7 @@
+Vol. 1, PDF page 31, table 1-1-4: grey cast iron 7.25 t/m³ at 20 °C (material class, not grade specific).
+Page 1216, table 3-1-32: HT250, separate cast specimen minimum Rm 250 N/mm². Casting body values depend on section; not used here.
+Page 242, table 1-2-5: sand mould, <=200x200, aluminium alloy: 3 mm. No pressure die casting column.
+Page 246, table 1-2-12: nonferrous castings 1:100; printed approximate angle 30 minutes. Use the ratio for geometry.
+Page 267, table 1-3-13: hole edge to free edge A >=1.5t, min 0.8 mm.
+Page 268, table 1-3-14: 08,10 steel, annealed/normalized across and along grain: 0.5t, 1.0t; cold hardened: 1.0t, 1.5t. Table 1-3-15: bend centre to hole edge >=2t.
+Page 720, table 1-9-7: wall 2A, rib base A, height <=3A. Table 1-9-9, 2<d<=3 mm: raised blind hole b2 >=1.25 mm, h1 >=1 mm; sketch shows radial boss wall b2, bottom ligament h1. Not a screw/pilot matching table.

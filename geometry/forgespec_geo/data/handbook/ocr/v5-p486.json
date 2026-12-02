@@ -1,0 +1,42 @@
+{
+ "volume": 5,
+ "page": 486,
+ "method": "Vision transcription from the page image; every dimension read from the printed drawing.",
+ "tables": [
+  {
+   "caption": "21-7-35/36 mounting faces",
+   "standard": "ISO 4401",
+   "title": "DCG valve mounting faces ISO 4401-AB-03-4-A and ISO 4401-AC-05-4-A, printed spans used as an independent check",
+   "columns": [
+    "size",
+    "bolt_x",
+    "bolt_y_left",
+    "bolt_y_right",
+    "port_row_y",
+    "port_d"
+   ],
+   "notes": [
+    "AB-03: bolts 40.5 apart, 31 on one side and 32.5 on the other (31.75 + 0.75), the A/B row at 15.5; port diameter not printed for this face (None).",
+    "AC-05: bolts 54 x 46, phi11 ports; the 12 printed belongs to the P row distance from the valve edge and is not used."
+   ],
+   "rows": [
+    [
+     "03",
+     40.5,
+     31,
+     32.5,
+     15.5,
+     null
+    ],
+    [
+     "05",
+     54,
+     46,
+     46,
+     null,
+     11
+    ]
+   ]
+  }
+ ]
+}

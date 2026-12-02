@@ -1,0 +1,147 @@
+{
+ "description": {
+  "zh": "表21-8-189 EF1-25~EF8-120 共 8 种：加油与空气流量、滤网深 A、盖高 B、滤网径 a、螺钉分布圆 b、法兰径 c 与 4 只螺钉。a/b/c 的含义按图示解读。厂商产品系列。",
+  "en": "The eight EF breathers EF1-25..EF8-120 of table 21-8-189: fill and air flows, basket depth A, cap height B, basket diameter a, screw circle b, flange diameter c and four screws (a/b/c read from the figure). Vendor series."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 776 页「21-8-189」，手册未注明标准号。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 776, table \"21-8-189\", for which the handbook prints no standard number. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "EF air breather",
+ "layer": "L1",
+ "title": "EF series hydraulic air breathers",
+ "title_zh": "EF 系列液压空气滤清器",
+ "year": null,
+ "iso": null,
+ "family": "hydraulic_tank",
+ "key": "designation",
+ "columns": {
+  "designation": "type",
+  "fill_flow": "L/min",
+  "air_flow": "L/min",
+  "oil_filter_area": "cm2",
+  "A": "basket depth below the flange, mm",
+  "B": "cap height above the flange, mm",
+  "a": "basket diameter, mm",
+  "b": "screw circle, mm",
+  "c": "flange diameter, mm",
+  "screw": "4 screws",
+  "air_rating": "air filter rating, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 5,
+  "pages": [
+   776
+  ],
+  "table": "21-8-189"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "EF1-25",
+   "fill_flow": 9,
+   "air_flow": 65,
+   "oil_filter_area": 80,
+   "A": 80,
+   "B": 45,
+   "a": 39,
+   "b": 51,
+   "c": 64,
+   "screw": "M4x10",
+   "air_rating": 0.279
+  },
+  {
+   "designation": "EF2-32",
+   "fill_flow": 14,
+   "air_flow": 105,
+   "oil_filter_area": 120,
+   "A": 100,
+   "B": 50,
+   "a": 47,
+   "b": 59,
+   "c": 70,
+   "screw": "M4x10",
+   "air_rating": 0.279
+  },
+  {
+   "designation": "EF3-40",
+   "fill_flow": 21,
+   "air_flow": 170,
+   "oil_filter_area": 180,
+   "A": 120,
+   "B": 55,
+   "a": 55,
+   "b": 66.5,
+   "c": 80,
+   "screw": "M5x14",
+   "air_rating": 0.279
+  },
+  {
+   "designation": "EF4-50",
+   "fill_flow": 32,
+   "air_flow": 260,
+   "oil_filter_area": 270,
+   "A": 150,
+   "B": 59,
+   "a": 66,
+   "b": 82,
+   "c": 92,
+   "screw": "M6x14",
+   "air_rating": 0.105
+  },
+  {
+   "designation": "EF5-65",
+   "fill_flow": 47,
+   "air_flow": 450,
+   "oil_filter_area": 400,
+   "A": 190,
+   "B": 70,
+   "a": 81,
+   "b": 102,
+   "c": 120,
+   "screw": "M8x16",
+   "air_rating": 0.105
+  },
+  {
+   "designation": "EF6-80",
+   "fill_flow": 70,
+   "air_flow": 675,
+   "oil_filter_area": 600,
+   "A": 220,
+   "B": 80,
+   "a": 96,
+   "b": 120,
+   "c": 140,
+   "screw": "M8x16",
+   "air_rating": 0.105
+  },
+  {
+   "designation": "EF7-100",
+   "fill_flow": 110,
+   "air_flow": 1055,
+   "oil_filter_area": 942,
+   "A": 274,
+   "B": 88,
+   "a": 118,
+   "b": 140,
+   "c": 160,
+   "screw": "M8x20",
+   "air_rating": 0.105
+  },
+  {
+   "designation": "EF8-120",
+   "fill_flow": 160,
+   "air_flow": 1512,
+   "oil_filter_area": 1370,
+   "A": 333,
+   "B": 98,
+   "a": 138,
+   "b": 160,
+   "c": 180,
+   "screw": "M8x20",
+   "air_rating": 0.105
+  }
+ ]
+}

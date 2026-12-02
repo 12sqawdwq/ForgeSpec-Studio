@@ -1,0 +1,9 @@
+{
+ "volume": 3, "page": 590,
+ "method": "vision transcription, all eight ranges checked against page image",
+ "tables": [{"caption":"12-6-8", "standard":null, "title":"Disc spring guide clearance",
+ "columns":["designation","lower_exclusive","upper_inclusive","clearance"],
+ "units":{"lower_exclusive":"mm","upper_inclusive":"mm","clearance":"mm"},
+ "notes":["Printed page 12-84. d for inner guidance, D for outer guidance. The column says clearance without specifying radial or diametral convention; the model explicitly treats it as a diametral difference, an engineering assumption, not a certified fit."],
+ "rows":[["16",0,16,0.2],["20",16,20,0.3],["26",20,26,0.4],["31.5",26,31.5,0.5],["50",31.5,50,0.6],["80",50,80,0.8],["140",80,140,1],["250",140,250,1.6]]}]
+}

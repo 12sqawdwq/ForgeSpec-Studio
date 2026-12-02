@@ -17,6 +17,30 @@
 
 ## Screenshots
 
+### Planar mechanisms
+
+![Roller cam, external Geneva wheel and four-bar linkage in the workbench](docs/images/gallery/planar.png)
+
+`cam_follower` builds the cam face from roller displacement, `geneva` sizes the wheel and crank from the selected slot count, and `four_bar` checks whether the specified input link can make a full turn. The gallery shows one pose per mechanism. The roller has no guide, the Geneva driver has no dwell lock, and the linkage has plain pins without retaining rings. Interference checks apply only to the displayed pose.
+
+### Hub and spindle interfaces (partial assemblies)
+
+![Hub mounting flange and spindle front bearing pack, not complete units](docs/images/gallery/unit-supports.png)
+
+The hub fixture checks four M12 mounting screws in clearance holes on an illustrative 120 mm pitch circle. The knuckle, flanged bearing races, five M12×1.5 wheel studs, seals and ABS encoder are not included. The spindle fixture seats a 7010C back-to-back pack on a nominal Ø50 journal. With a 10 mm spacer, the distance between the front pair’s load centres is 43.4 mm (10 + 2 × 16.7); this is not the distance to the rear bearing. The bearing pair, spacers and locking hardware are represented by one BOM item. The nominal fit does not establish preload, tolerances or load capacity. The rear NN3008 support, drawbar collet and pulley are not included.
+
+### Manufacturing rules and material properties
+
+![Sand-cast housing, bent bracket, ABS cover and HT250 blank](docs/images/gallery/process-parts.png)
+
+For a 160 × 90 × 80 mm unmachined blank, set the block material to `HT250`. The build and exported JSON report include `bom[].materialProperties`: grey-iron class density at 20 °C and minimum tensile strength of a separately cast bar. For formed parts, `cast_shell` checks sand-cast aluminium wall and draft; `bent_sheet` checks the inner bend radius and hole edge clearance; `plastic_cover` checks the wall, rib and blind boss proportions. The casting is rounded in plan only. The cover has one straight rib and four plain pilots, with no rib draft, root fillet or self-tapping threads.
+
+### Steel sections and welded frames
+
+![Angle frame, perforated channel and square-tube stand in the workbench](docs/images/gallery/steel-sections.png)
+
+Use `angle_frame` for a four-piece mitred frame, `steel_profile` for a straight channel with a centered row of web holes, and `tube_frame` for a stand with a top plate and four levelling feet. Supply plate thickness, exposed stem length, stem diameter, pad diameter and pad thickness. Corners are sharp; contacting faces represent welds, and plain stems represent adjustable screws. The foot insert is simplified to a plate one tube wall thick. These checks do not establish weld or foot load capacity.
+
 These and the gallery below use the workbench's Night theme. The Appearance menu in the top bar also switches between five type-led looks, each with its own animated ASCII backdrop: Paper (Instrument Serif), Greige (Instrument Sans), Graphite (Geist), Cobalt (Plus Jakarta Sans) and Coral (Cal Sans).
 
 | | |
@@ -34,6 +58,18 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Standard fasteners: ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, DIN 6885, DIN 471](docs/images/gallery/fasteners.png)
 
+**Studs, pins, anchor bolts, countersunk and set screws**: a stud_joint is a GB/T 897-900 double end stud with its GB/T 6170 nut and GB/T 97.1 washer; the screw-in length bm follows the tapped part's material (d steel, 1.25d cast iron, 2d aluminium), and the check requires that engagement, the clamp with washer, nut and 2P, and a thread b that reaches below the washer. GB/T 117 taper pins sit in the pin_holes of two plates or blocks and must lie on their common axis. An anchor_bolt is a GB/T 799 hooked bolt whose exposed length (L3 = 2d, or 1.5P..5P beyond double nuts), base hole and minimum embedment come from the handbook's installation tables 1-12-4, 1-12-5 and 1-12-8. GB/T 68 and GB/T 70.3 countersunk screws sit flush in 90° countersinks, and GB/T 71, 73, 74, 75, 77 and 78 set screws take their points and lengths from the tables. Nuts (ISO 4032) and washers (ISO 7089) now read GB/T 6170 and GB/T 97.1. Threads are plain cylinders, taper pin holes are drawn straight at d, and the anchor hook is a half torus of the printed bend D.
+
+![Fastener joints: GB/T 898 studs in cast iron, GB/T 117 taper pins, GB/T 799 anchor bolts with one and two nuts, GB/T 70.3 countersunk screws, GB/T 75 set screw](docs/images/gallery/fastener-joints.png)
+
+**Riveted lap joints**: a riveted_lap is two lapped sheets with one row of rivet holes, and a rivet is a GB/T 12618.1 open end blind rivet or a GB/T 867 half round head solid rivet. Holes come from the blind rivet's own table or from GB/T 152.1 (fine assembly). Pitch and edge distances are checked against GB/T 152.1 table 6-2-2: multiples of d0 and of the thinner sheet for steel, and the note 3 minima for aluminium. A blind rivet's length is the one whose recommended grip range holds both sheets; a solid rivet's length is l = Σδ + 1.4d (1.12Σδ for steel). Rivets are drawn before setting, without the formed head or the mandrel.
+
+![Riveted lap joints: GB/T 12618.1 blind rivets in 3 mm and 2 mm aluminium, GB/T 867 solid rivets in steel, a single blind rivet](docs/images/gallery/rivets.png)
+
+**Fits and rectangular splines**: a fitted_pair is a shaft with a hub or bush on it and an ISO fit such as H7/s6. The limit deviations of holes H and shafts a..u come from GB/T 1800.2; h is derived from the GB/T 1800.1 IT values. The pair reports the limit clearance or interference, and the check confirms that a clearance fit never interferes (clearance_positive) and that an interference fit always interferes (interference_designed). A spline_joint is a GB/T 1144 rectangular spline shaft and hub of the light or medium series. Its d, D and B zones follow the use and assembly type in table 6-3-43, and their fits come from GB/T 1800.2. Both are drawn at nominal size, and the spline has no run-out, chamfer or fillet.
+
+![Fits and splines: Ø60 H7/s6 ring, Ø40 H7/g6 bush, GB/T 1144 6x26x30x6 and 10x72x82x12 splines](docs/images/gallery/fits-splines.png)
+
 **Rolling bearings**: deep groove, angular contact, self-aligning ball, cylindrical roller, spherical roller, single, double and four-row tapered roller, and thrust ball bearings (GB/T 276, 292, 281, 283, 288, 297, 299, 300, 301), sized from handbook tables (garbled pages transcribed from page images). Modelled with rings and rolling elements inside the standard envelope; element size and count are illustrative where the table does not give them, and cages and seals are not modelled.
 
 ![Rolling bearings: deep groove 6205, angular contact 7206C, thrust 51208](docs/images/gallery/bearings.png)
@@ -46,9 +82,17 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Bearing arrangements: 30208 pair X and O, 7008C O pair with spacers, M40x1.5 round nut and tab washer](docs/images/gallery/arrangements.png)
 
-**Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. The bevel tooth form is approximate.
+**Plain bearings**: a plain_bearing is a JB/T 2560 HZ solid plummer block (15 sizes) with its JB/ZQ 4613 type B bronze bush (29 bushes) chosen by journal diameter; bush wall, length, oil hole, centre height, bolt holes and the oil cup thread come from the tables, and a bush length or wall that the table does not give is a conflict. The check requires running clearance in the H8 bore, a bush that fills the housing and an open oil path from the oil cup to the bore. Spherical plain bearings come from GB/T 9163 (146 GE, GEG, GEEW/GEEM bearings). The housing body is a simplified shape and the oil groove is not modelled.
 
-![Involute gears: spur, helical, NGW planetary, rack and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
+![Plain bearings: HZ050 with its bush, HZ030 on a shaft, GE30ES](docs/images/gallery/plain-bearings.png)
+
+**Slewing bearings**: a slewing_bearing is a JB/T 2300 slewing ring (300 designations: 01 single-row four-point contact ball and 13 three-row roller, gearless, external or internal gear) chosen by designation or by series, raceway diameter, gear and module; the bolt circles, hole count and bolt size of both rings, height and the x = +0.5 ring gear (tip De with the tip reduction of note 4) come from the table, and a value the table does not give is a conflict. A pinion meshes the ring gear with the `mesh` mate, moved out by the profile shift. The rings are plain annuli; raceway, rolling elements, seals and lubrication holes are not modelled.
+
+![Slewing bearings: 011.30.500 with a pinion, 013.40.900, 130.25.500](docs/images/gallery/slewing-bearings.png)
+
+**Involute gears**: placed by the `mesh` mate at the nominal centre distance, in phase, with mesh and backlash checks. Bevel gears take the GB/T 12368 module series and the GB/T 12369 tooth form on the back cone (Tredgold virtual gear at the large end, ruled to the small end). A rack with screw_size gets tapped holes in its bottom face (GB/T 196 thread, 1.5 d deep, hole_spacing_mm apart; the spacing has no handbook table) for screws from below.
+
+![Involute gears: spur, helical, NGW planetary, rack on M6 screws and pinion, worm pair, bevel pair](docs/images/gallery/gears.png)
 
 **Shaft couplings**: rigid flange (GB/T 5843, GY1–GY13), pin and bush (GB/T 4323, LT1–LT13) and jaw couplings with a spider (GB/T 5272, LM1–LM14); the two halves can take different bores of one size. The handbook has no dimension table for LX pin couplings (GB/T 5014). Size, hole length, diameters and gap come from the tables by shaft bore and torque; a bore the standard does not list is a conflict with standard options. Flange couplings are bolted with GB/T 27 fitted bolts in reamed holes (hole = shank ds); the bolt size passes the handbook's shear check for fitted bolts (table 6-1-63, τ ≤ σs/2.5 at the nominal torque), and the bolt length follows from both flanges plus the nut. GB/T 5843 gives no bolt layout, so the bolt circle (midway between hub and rim) and the minimum bolt size (d ≥ 0.06 D) are simplifications, as is the pin layout of LT couplings. Coupling, pulley and sprocket bores carry a GB/T 1095 hub keyway (width b, depth t2 by bore diameter) unless `keyway` is `none`.
 
@@ -57,6 +101,54 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 **O-rings and glands**: O-rings (GB/T 3452.1, 483 sizes) are standard parts; piston and rod glands take groove width and depth from GB/T 3452.3 by section and service (hydraulic, pneumatic, static) and report the matching O-ring. A seated O-ring is judged by a seal check (section, squeeze, stretch) instead of the interference check, because it is squeezed by design.
 
 ![O-rings and glands: O-ring, piston, rod gland, pneumatic piston](docs/images/gallery/seals.png)
+
+**Sealed bearing end caps**: a seal_end_cap is a through end cap for a bearing housing. Its housing bore, bolt circle, boss face and cap bolts come from table 17-1-10, and its seal from one of three tables: a GB/T 13871.1 rotary shaft lip seal (94 sizes, seat D deep a_min), a felt ring groove (table 11-5-3) or JB/ZQ 4245 labyrinth grooves (R, t, n, bore d + 1). Lip seals are standard parts mated to the cap's seal_seat. The checks compare the seat or grooves with the table (seal_from_standard, groove_from_standard) and the seated lip seal with the seat and shaft (seal_bore_fit). Simplified: the flange is 1.2 d4 thick, labyrinth grooves are semicircles without the oil return slot, and the felt ring is reported but not drawn.
+
+![Sealed end caps: lip seal cap with 4 M6 screws, felt ring cap, labyrinth cap, GB/T 13871.1 lip seal](docs/images/gallery/end-caps.png)
+
+**Lubrication accessories**: `lube_fitting` selects a metric JB/ZQ 4444 drain plug, JB/T 7941.2 circular sight gauge or JB/T 7940.3 screw-cap grease cup by thread, sight diameter or capacity. Mate its `axis` coaxial to a `housing_wall`'s `drain_port`, `gauge_port` or `cup_port`; `thread_hole_size` checks the thread and pitch, port purpose and engagement (the gauge's published 8 mm minimum; four pitches for plugs and cups, an engineering assumption). Tables 11-1-2, 11-1-5 and 17-1-15 are available as L1 data; press-fit gauges, nipples and G-thread plugs are data only. The requested M16 rod gauge remains unsupported: a circular sight gauge is not a substitute. Simplified: external threads and ports use major-diameter cylinders, seal rings are omitted, the sight window is a 1 mm recess and grease cups use a cylindrical cap, including type B whose actual cap is hexagonal.
+
+![Lubrication accessories: drain plug, circular sight gauge, grease cup and housing ports](docs/images/gallery/lubrication.png)
+
+**Helical springs**: `helical_spring` builds compression springs with closed ground ends, extension springs with round hooks, and torsion springs with tangent legs. Supply `spring_type`, `wire_diameter_mm`, `mean_diameter_mm`, `active_coils`, plus `free_length_mm` for compression or `leg_length_mm` for torsion. For example, compression 2/16/8 with free length 40 mm has a theoretical solid height of 19 mm. Table mode checks exact reviewed handbook dimensions; explicit `dimension_mode: custom` preserves other dimensions without borrowed load ratings. Checks cover spring index, working/free/solid length and guide clearance. [Coverage and simplifications](docs/handbook-coverage.md#spring-data-and-geometry) explain why the two P12 helical cases remain partial.
+
+![Compression, extension and torsion springs rendered in the workbench](docs/images/gallery/helical-springs.png)
+
+**Trapezoidal screws and nuts**: `trapezoidal_screw` and `trapezoidal_nut` take every thread dimension from GB/T 5796.3 by `thread` (for example `Tr24x5`); a combination outside table 6-1-8, or one of the four rows the handbook prints inconsistently, raises a conflict instead of a nearby size. Screw length, plain journals (below d3) and the nut's length and outside diameter are user dimensions, with nut lengths offered from ψ = H/d2. Checks cover the thread, the nut's engagement group, thread turns, thread match, helix phase, nut position and stroke, and journals against GB/T 7810 bearing unit bores. The gallery's nut sizes (H 48, Ø40; H 36, Ø36) are demonstration inputs. [Coverage and simplifications](docs/handbook-coverage.md#trapezoidal-screws-and-nuts).
+
+![GB/T 5796 Tr24x5 screw and nut, a lead screw on two UCP 203 units, Tr20x4 vise screw](docs/images/gallery/lead-screws.png)
+
+**Ball screws and bearing ends**: `ball_screw` takes an exact GB/T 17587.2 `designation` (e.g. `1605`) and `thread_length_mm`; `ball_nut` takes the designation and user-supplied `length_mm`. JB/T 9893 supplies the nut flange and holes, JB/T 3162 the DF and support journals. Mate a face-to-face `bearing_pair` to `fixed_end` and the reported deep-groove bearing to `support_end`; checks cover fit, nut position and stroke. Simplified grooves and nuts omit balls/returns, and the GB/T 292 pair is a geometric substitute for the recommended 60° bearings. Support housings and load certification are not included. [Coverage](docs/handbook-coverage.md#ball-screws-and-bearing-ends).
+
+![1605 screw, flanged nut and screw with fixed and support bearings](docs/images/gallery/ball-screws.png)
+
+**Hydraulic tanks**: `hydraulic_tank` builds a JB/T 7938 capacity tank with a baffle, a TF suction filter through the end wall, an EF breather, a GB/T 2351 return pipe and a level gauge, and checks the handbook's tank rules (2D/3D suction and return distances, 150 mm floor clearance) and the oil volume below the level. Box dimensions, wall, baffle and gauge are user inputs; the gallery uses 650×450×500, wall 5, baffle 260 and gauge 160 mm. [Coverage](docs/handbook-coverage.md#hydraulic-tanks).
+
+![100 L and 250 L tanks: EF breather, return pipe, level gauge and legs; the TF filter sits on the far end wall](docs/images/gallery/hydraulic-tanks.png)
+
+**Valve manifolds**: `valve_manifold` puts an ISO 4401 (GB/T 8099) mounting surface from the handbook's stack valve figures (sizes 03, 05, 05-II) on a block of user dimensions. Each port is drilled down and met by one straight side channel; `channels_min_wall` reports the thinnest wall, and an undersized block raises a conflict. Optional GB/T 2878.1 side ports. No O-ring counterbores or valve body. [Coverage](docs/handbook-coverage.md#valve-manifolds).
+
+![ISO 4401-03 manifold 120x100x80, size 05 and 05-II blocks with side ports](docs/images/gallery/valve-manifolds.png)
+
+**Hydraulic cylinders**: `hydraulic_cylinder` builds the handbook's light tie-rod series (tables 21-6-94/98, bores 32–250) with GB/T 2349 strokes, GB/T 2878.1 ports, SD or CA eye mounting and GB/T 3452.3 piston and rod O-ring grooves. Rod, tie rods, cap square, ports and eye come from the tables; tube wall and cap thicknesses are user inputs. Mate O-rings to `piston_groove`/`rod_groove` for the seal check. Bore 63 is printed with an out-of-sequence tie-rod thread and stays unverified. The gallery uses wall 7.5, head 75 and cap end 40 mm as demonstration inputs. [Coverage](docs/handbook-coverage.md#hydraulic-cylinders).
+
+![Bore 80 tie-rod cylinder, CA eye mounting, and a cylinder with seated O-rings](docs/images/gallery/hydraulic-cylinders.png)
+
+**Pneumatic cylinders and vacuum grippers**: `pneumatic_cylinder` builds ISO 15552 cylinders, bores 32–125, from handbook tables 23-4-96/97/98 with GB/T 2349 strokes, GB/T 7307 G ports and an optional MF1/MF2 flange whose `frame_holes` take bolts; `mount_from_standard` compares the built flange-to-rod-shoulder distance with W or ZF. Optional pneumatic O-ring grooves. `vacuum_gripper` puts the handbook's standard round cups (Ø20–50, p1648) on a plate with threaded holders, washers and nuts, and checks the fastener count, cup clearance and the table 23-7-9 holding force. Cup height, holder size and plate thickness are user inputs. [Coverage](docs/handbook-coverage.md#pneumatic-cylinders-and-vacuum-grippers).
+
+![ISO 15552 bore 50 cylinders with MF1 and MF2 flanges, and a four-cup vacuum gripper](docs/images/gallery/pneumatics.png)
+
+**Pipe flanges and fittings**: `pipe_flange_joint` builds a pair of GB/T 9116 slip-on flanges with hub (PN10/PN16, DN10–600, handbook tables 10-2-64/65), with raised faces from table 10-2-40 and a 3 mm gasket. Bolts fastened to `bolt_holes` are checked for fit, length and alignment. The handbook prints no dimension table for GB/T 9119 plate flanges, so those raise a conflict. `compression_fitting` builds GB/T 3737 straight couplings and GB/T 3740 elbows (series LL/L/S, tube OD 4–42, tables 21-8-28/29). [Coverage](docs/handbook-coverage.md#pipe-flanges-and-fittings).
+
+![DN50 PN16 flange pair with M16 bolts, and OD 12 compression straight coupling and elbow](docs/images/gallery/piping.png)
+
+**Linear guides and carriages**: `linear_rail` and `linear_carriage` use exact JB/T 7175.3 sizes 20–65. The table supplies rail width, hole pitch and carriage mounting dimensions; rail height, carriage overall length and bottom clearance remain explicit user inputs. Mate `slide` interfaces with `prismatic` and the carriage `mount` to a plate. Checks cover matching sizes, travel limits and parallel rails. Simplified rectangular rails and U-section carriages omit rolling elements and returns. The gallery uses demonstration height 18, carriage length 70, bottom clearance 4 and rail spacing 150 mm. [Coverage](docs/handbook-coverage.md#linear-guides-and-carriages).
+
+![Size 20 rail, carriage and two rails with four carriages](docs/images/gallery/linear-guides.png)
+
+**Disc and leaf springs**: `disc_spring` selects reviewed GB/T 1972 series A category 1/2 discs by `designation` (for example `A50`). `series_groups: 6, parallel_count: 1` builds six opposing discs; `series_groups: 3, parallel_count: 2` builds three opposing pairs of nested discs. Checks cover stack arrangement, free/solid height, internal interference and the clearance of the mated guide shaft. `leaf_spring` takes its width and thickness from the handbook section series and needs explicit eye-to-eye chord, camber, eye bore, leaf count, chord reduction per leaf and centre-bolt diameter. The gallery's 1000 mm, 5-leaf, 60×7 pack uses camber 80, eye bore 30, reduction 160 and bolt 10 mm as demonstration inputs, not handbook recommendations. [Coverage and simplifications](docs/handbook-coverage.md#disc-stacks-and-leaf-packs).
+
+![GB/T 1972 A50 disc, six opposing discs on a guide, three nested pairs and a five-leaf pack](docs/images/gallery/stacked-springs.png)
 
 **V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°), rounds the datum length to the nearest standard length of table 14-1-22 and gives the centre distance for it, and, when the belt part has power and speed, sizes the number of belts from the ratings P1 (tables 14-1-18/19), Kα and KL. Classical belts are rated at i = 1, leaving out the ratio increment, which is conservative. The belt is swept along the pitch line inside the grooves.
 
@@ -132,6 +224,8 @@ Open the URL Vite prints and try:
 Plain `pnpm dev` runs the workbench against a built-in mock, without the backend.
 
 Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm test:e2e`. GitHub Actions runs them on every push (`.github/workflows/ci.yml`); the handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
+
+To capture a failed or user-reported session without calling a model, run `node harness/eval/capture.mjs <sessionId>` and follow the [regression review and replay instructions](harness/README.md#capture-and-replay-a-regression).
 
 ## Status
 

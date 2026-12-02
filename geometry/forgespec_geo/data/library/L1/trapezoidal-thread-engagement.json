@@ -1,0 +1,447 @@
+{
+ "description": {
+  "zh": "表6-1-11全部45行：按公称直径范围和螺距给出N组旋合长度（N_over<l≤N_upto）和L组（l>L_over）。该节（1.6.2）摘自GB/T 5796.4—2005，表本身未注明标准号。90~180 P=18 的L组印为>800而N组≤300，标为unverified。",
+  "en": "All 45 rows of table 6-1-11: by diameter range and pitch, normal (N: N_over < l <= N_upto) and long (L: l > L_over) lengths of engagement. The section (1.6.2) cites GB/T 5796.4-2005; the table itself prints no standard. The 90..180 P=18 row prints L > 800 while N <= 300 and is marked unverified."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 50 页「6-1-11」，手册未注明标准号。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 50, table \"6-1-11\", for which the handbook prints no standard number. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "Trapezoidal thread engagement",
+ "layer": "L1",
+ "title": "Trapezoidal thread lengths of engagement",
+ "title_zh": "梯形螺纹旋合长度",
+ "year": null,
+ "iso": null,
+ "family": "trapezoidal_screw",
+ "key": "designation",
+ "columns": {
+  "designation": "d_over-d_upto/P",
+  "d_over": "diameter over, mm",
+  "d_upto": "diameter up to and including, mm",
+  "P": "pitch, mm",
+  "N_over": "group N lower bound (exclusive), mm",
+  "N_upto": "group N upper bound, mm",
+  "L_over": "group L lower bound (exclusive), mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   50
+  ],
+  "table": "6-1-11"
+ },
+ "status": "unverified",
+ "issues": [
+  "90-180/18: N_over < N_upto = L_over does not hold"
+ ],
+ "rows": [
+  {
+   "d_over": 5.6,
+   "d_upto": 11.2,
+   "P": 1.5,
+   "N_over": 5,
+   "N_upto": 15,
+   "L_over": 15,
+   "designation": "5.6-11.2/1.5"
+  },
+  {
+   "d_over": 5.6,
+   "d_upto": 11.2,
+   "P": 2,
+   "N_over": 6,
+   "N_upto": 19,
+   "L_over": 19,
+   "designation": "5.6-11.2/2"
+  },
+  {
+   "d_over": 5.6,
+   "d_upto": 11.2,
+   "P": 3,
+   "N_over": 10,
+   "N_upto": 28,
+   "L_over": 28,
+   "designation": "5.6-11.2/3"
+  },
+  {
+   "d_over": 11.2,
+   "d_upto": 22.4,
+   "P": 2,
+   "N_over": 8,
+   "N_upto": 24,
+   "L_over": 24,
+   "designation": "11.2-22.4/2"
+  },
+  {
+   "d_over": 11.2,
+   "d_upto": 22.4,
+   "P": 3,
+   "N_over": 11,
+   "N_upto": 32,
+   "L_over": 32,
+   "designation": "11.2-22.4/3"
+  },
+  {
+   "d_over": 11.2,
+   "d_upto": 22.4,
+   "P": 4,
+   "N_over": 15,
+   "N_upto": 43,
+   "L_over": 43,
+   "designation": "11.2-22.4/4"
+  },
+  {
+   "d_over": 11.2,
+   "d_upto": 22.4,
+   "P": 5,
+   "N_over": 18,
+   "N_upto": 53,
+   "L_over": 53,
+   "designation": "11.2-22.4/5"
+  },
+  {
+   "d_over": 11.2,
+   "d_upto": 22.4,
+   "P": 8,
+   "N_over": 30,
+   "N_upto": 85,
+   "L_over": 85,
+   "designation": "11.2-22.4/8"
+  },
+  {
+   "d_over": 22.4,
+   "d_upto": 45,
+   "P": 3,
+   "N_over": 12,
+   "N_upto": 36,
+   "L_over": 36,
+   "designation": "22.4-45/3"
+  },
+  {
+   "d_over": 22.4,
+   "d_upto": 45,
+   "P": 5,
+   "N_over": 21,
+   "N_upto": 63,
+   "L_over": 63,
+   "designation": "22.4-45/5"
+  },
+  {
+   "d_over": 22.4,
+   "d_upto": 45,
+   "P": 6,
+   "N_over": 25,
+   "N_upto": 75,
+   "L_over": 75,
+   "designation": "22.4-45/6"
+  },
+  {
+   "d_over": 22.4,
+   "d_upto": 45,
+   "P": 7,
+   "N_over": 30,
+   "N_upto": 85,
+   "L_over": 85,
+   "designation": "22.4-45/7"
+  },
+  {
+   "d_over": 22.4,
+   "d_upto": 45,
+   "P": 8,
+   "N_over": 34,
+   "N_upto": 100,
+   "L_over": 100,
+   "designation": "22.4-45/8"
+  },
+  {
+   "d_over": 22.4,
+   "d_upto": 45,
+   "P": 10,
+   "N_over": 42,
+   "N_upto": 125,
+   "L_over": 125,
+   "designation": "22.4-45/10"
+  },
+  {
+   "d_over": 22.4,
+   "d_upto": 45,
+   "P": 12,
+   "N_over": 50,
+   "N_upto": 150,
+   "L_over": 150,
+   "designation": "22.4-45/12"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 3,
+   "N_over": 15,
+   "N_upto": 45,
+   "L_over": 45,
+   "designation": "45-90/3"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 4,
+   "N_over": 19,
+   "N_upto": 56,
+   "L_over": 56,
+   "designation": "45-90/4"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 8,
+   "N_over": 38,
+   "N_upto": 118,
+   "L_over": 118,
+   "designation": "45-90/8"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 9,
+   "N_over": 43,
+   "N_upto": 132,
+   "L_over": 132,
+   "designation": "45-90/9"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 10,
+   "N_over": 50,
+   "N_upto": 140,
+   "L_over": 140,
+   "designation": "45-90/10"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 12,
+   "N_over": 60,
+   "N_upto": 170,
+   "L_over": 170,
+   "designation": "45-90/12"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 14,
+   "N_over": 67,
+   "N_upto": 200,
+   "L_over": 200,
+   "designation": "45-90/14"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 16,
+   "N_over": 75,
+   "N_upto": 236,
+   "L_over": 236,
+   "designation": "45-90/16"
+  },
+  {
+   "d_over": 45,
+   "d_upto": 90,
+   "P": 18,
+   "N_over": 85,
+   "N_upto": 265,
+   "L_over": 265,
+   "designation": "45-90/18"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 4,
+   "N_over": 24,
+   "N_upto": 71,
+   "L_over": 71,
+   "designation": "90-180/4"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 6,
+   "N_over": 36,
+   "N_upto": 106,
+   "L_over": 106,
+   "designation": "90-180/6"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 8,
+   "N_over": 45,
+   "N_upto": 132,
+   "L_over": 132,
+   "designation": "90-180/8"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 12,
+   "N_over": 67,
+   "N_upto": 200,
+   "L_over": 200,
+   "designation": "90-180/12"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 14,
+   "N_over": 75,
+   "N_upto": 236,
+   "L_over": 236,
+   "designation": "90-180/14"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 16,
+   "N_over": 90,
+   "N_upto": 265,
+   "L_over": 265,
+   "designation": "90-180/16"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 18,
+   "N_over": 100,
+   "N_upto": 300,
+   "L_over": 800,
+   "designation": "90-180/18",
+   "status": "unverified"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 20,
+   "N_over": 112,
+   "N_upto": 335,
+   "L_over": 335,
+   "designation": "90-180/20"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 22,
+   "N_over": 118,
+   "N_upto": 355,
+   "L_over": 355,
+   "designation": "90-180/22"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 24,
+   "N_over": 132,
+   "N_upto": 400,
+   "L_over": 400,
+   "designation": "90-180/24"
+  },
+  {
+   "d_over": 90,
+   "d_upto": 180,
+   "P": 28,
+   "N_over": 150,
+   "N_upto": 450,
+   "L_over": 450,
+   "designation": "90-180/28"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 8,
+   "N_over": 50,
+   "N_upto": 150,
+   "L_over": 150,
+   "designation": "180-355/8"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 12,
+   "N_over": 75,
+   "N_upto": 224,
+   "L_over": 224,
+   "designation": "180-355/12"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 18,
+   "N_over": 112,
+   "N_upto": 335,
+   "L_over": 335,
+   "designation": "180-355/18"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 20,
+   "N_over": 125,
+   "N_upto": 375,
+   "L_over": 375,
+   "designation": "180-355/20"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 22,
+   "N_over": 140,
+   "N_upto": 425,
+   "L_over": 425,
+   "designation": "180-355/22"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 24,
+   "N_over": 150,
+   "N_upto": 450,
+   "L_over": 450,
+   "designation": "180-355/24"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 32,
+   "N_over": 200,
+   "N_upto": 600,
+   "L_over": 600,
+   "designation": "180-355/32"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 36,
+   "N_over": 224,
+   "N_upto": 670,
+   "L_over": 670,
+   "designation": "180-355/36"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 40,
+   "N_over": 250,
+   "N_upto": 750,
+   "L_over": 750,
+   "designation": "180-355/40"
+  },
+  {
+   "d_over": 180,
+   "d_upto": 355,
+   "P": 44,
+   "N_over": 280,
+   "N_upto": 850,
+   "L_over": 850,
+   "designation": "180-355/44"
+  }
+ ]
+}

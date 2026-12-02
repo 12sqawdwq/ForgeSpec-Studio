@@ -1,0 +1,276 @@
+{
+ "description": {
+  "zh": "表13-1-26全部21行（d0 16~63，DF/TFT/QFC三种轴承组合）固定端轴端尺寸：轴承轴颈d、锁紧螺纹M、驱动轴颈d1、轴颈长L1、螺纹长L2、轴端全长L。d0=25 QFC行L-L1-L2与同径其他组合不符，标为unverified。键槽及轴端头部型式未收录。",
+  "en": "All 21 rows of table 13-1-26 (d0 16..63, bearing combinations DF/TFT/QFC): bearing journal d, lock-nut thread M, drive journal d1, journal length L1, thread length L2 and overall end length L. The d0=25 QFC row disagrees with the other combinations on L - L1 - L2 and is unverified. Keyway and drive-head forms are not included."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 757–758 页「13-1-26」，手册注明摘自 JB/T 3162—2011。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 757–758, table \"13-1-26\", which the handbook cites as JB/T 3162—2011. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "JB/T 3162 fixed end",
+ "layer": "L1",
+ "title": "Ball screws - Fixed shaft ends",
+ "title_zh": "滚珠丝杠副 固定式轴端",
+ "year": 2011,
+ "iso": null,
+ "family": "ball_screw",
+ "key": "designation",
+ "columns": {
+  "designation": "d0-combination, e.g. 16-DF",
+  "d0": "nominal diameter, mm",
+  "combination": "DF, TFT or QFC (table 13-1-27)",
+  "d": "bearing journal, mm",
+  "M": "lock-nut thread",
+  "d1": "drive journal, mm",
+  "L1": "bearing journal length, mm",
+  "L2": "thread length, mm",
+  "L": "overall shaft end length, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   757,
+   758
+  ],
+  "table": "13-1-26"
+ },
+ "status": "unverified",
+ "issues": [
+  "25-QFC: d1 < d < d0 and drive end L - L1 - L2 equal to the other combinations of this d0 does not hold"
+ ],
+ "rows": [
+  {
+   "d0": 16,
+   "combination": "DF",
+   "d": 12,
+   "M": "M12x1",
+   "d1": 10,
+   "L1": 44,
+   "L2": 14,
+   "L": 82,
+   "designation": "16-DF"
+  },
+  {
+   "d0": 16,
+   "combination": "TFT",
+   "d": 12,
+   "M": "M12x1",
+   "d1": 10,
+   "L1": 54,
+   "L2": 14,
+   "L": 92,
+   "designation": "16-TFT"
+  },
+  {
+   "d0": 16,
+   "combination": "QFC",
+   "d": 12,
+   "M": "M12x1",
+   "d1": 10,
+   "L1": 64,
+   "L2": 14,
+   "L": 102,
+   "designation": "16-QFC"
+  },
+  {
+   "d0": 20,
+   "combination": "DF",
+   "d": 15,
+   "M": "M15x1",
+   "d1": 12,
+   "L1": 50,
+   "L2": 16,
+   "L": 99,
+   "designation": "20-DF"
+  },
+  {
+   "d0": 20,
+   "combination": "TFT",
+   "d": 15,
+   "M": "M15x1",
+   "d1": 12,
+   "L1": 61,
+   "L2": 16,
+   "L": 110,
+   "designation": "20-TFT"
+  },
+  {
+   "d0": 20,
+   "combination": "QFC",
+   "d": 15,
+   "M": "M15x1",
+   "d1": 12,
+   "L1": 72,
+   "L2": 16,
+   "L": 121,
+   "designation": "20-QFC"
+  },
+  {
+   "d0": 25,
+   "combination": "DF",
+   "d": 17,
+   "M": "M17x1",
+   "d1": 14,
+   "L1": 52,
+   "L2": 16,
+   "L": 105,
+   "designation": "25-DF"
+  },
+  {
+   "d0": 25,
+   "combination": "TFT",
+   "d": 17,
+   "M": "M17x1",
+   "d1": 14,
+   "L1": 64,
+   "L2": 16,
+   "L": 117,
+   "designation": "25-TFT"
+  },
+  {
+   "d0": 25,
+   "combination": "QFC",
+   "d": 17,
+   "M": "M17x1",
+   "d1": 14,
+   "L1": 80,
+   "L2": 16,
+   "L": 129,
+   "designation": "25-QFC",
+   "status": "unverified"
+  },
+  {
+   "d0": 32,
+   "combination": "DF",
+   "d": 20,
+   "M": "M20x1",
+   "d1": 18,
+   "L1": 58,
+   "L2": 24,
+   "L": 123,
+   "designation": "32-DF"
+  },
+  {
+   "d0": 32,
+   "combination": "TFT",
+   "d": 20,
+   "M": "M20x1",
+   "d1": 18,
+   "L1": 73,
+   "L2": 24,
+   "L": 138,
+   "designation": "32-TFT"
+  },
+  {
+   "d0": 32,
+   "combination": "QFC",
+   "d": 20,
+   "M": "M20x1",
+   "d1": 18,
+   "L1": 88,
+   "L2": 24,
+   "L": 153,
+   "designation": "32-QFC"
+  },
+  {
+   "d0": 40,
+   "combination": "DF",
+   "d": 30,
+   "M": "M30x1.5",
+   "d1": 28,
+   "L1": 69,
+   "L2": 30,
+   "L": 160,
+   "designation": "40-DF"
+  },
+  {
+   "d0": 40,
+   "combination": "TFT",
+   "d": 30,
+   "M": "M30x1.5",
+   "d1": 28,
+   "L1": 88,
+   "L2": 30,
+   "L": 179,
+   "designation": "40-TFT"
+  },
+  {
+   "d0": 40,
+   "combination": "QFC",
+   "d": 30,
+   "M": "M30x1.5",
+   "d1": 28,
+   "L1": 107,
+   "L2": 30,
+   "L": 198,
+   "designation": "40-QFC"
+  },
+  {
+   "d0": 50,
+   "combination": "DF",
+   "d": 35,
+   "M": "M35x1.5",
+   "d1": 30,
+   "L1": 73,
+   "L2": 32,
+   "L": 186,
+   "designation": "50-DF"
+  },
+  {
+   "d0": 50,
+   "combination": "TFT",
+   "d": 35,
+   "M": "M35x1.5",
+   "d1": 30,
+   "L1": 94,
+   "L2": 32,
+   "L": 207,
+   "designation": "50-TFT"
+  },
+  {
+   "d0": 50,
+   "combination": "QFC",
+   "d": 35,
+   "M": "M35x1.5",
+   "d1": 30,
+   "L1": 115,
+   "L2": 32,
+   "L": 228,
+   "designation": "50-QFC"
+  },
+  {
+   "d0": 63,
+   "combination": "DF",
+   "d": 50,
+   "M": "M50x1.5",
+   "d1": 45,
+   "L1": 89,
+   "L2": 36,
+   "L": 236,
+   "designation": "63-DF"
+  },
+  {
+   "d0": 63,
+   "combination": "TFT",
+   "d": 50,
+   "M": "M50x1.5",
+   "d1": 45,
+   "L1": 116,
+   "L2": 36,
+   "L": 263,
+   "designation": "63-TFT"
+  },
+  {
+   "d0": 63,
+   "combination": "QFC",
+   "d": 50,
+   "M": "M50x1.5",
+   "d1": 45,
+   "L1": 143,
+   "L2": 36,
+   "L": 290,
+   "designation": "63-QFC"
+  }
+ ]
+}

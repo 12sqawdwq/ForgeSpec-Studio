@@ -1,0 +1,7 @@
+{
+  "volume": 1, "page": 1806, "method": "visual transcription",
+  "tables": [{"caption": "4-2-70", "standard": null, "continued": false,
+    "title": "槽轮机构主要参数表", "columns": ["slots", "lambda", "zeta"],
+    "notes": ["All printed slot counts. Crank radius and nominal wheel radius are ratios to centre distance."],
+    "rows": [[3,0.86603,0.50000],[4,0.70711,0.70711],[5,0.58779,0.80902],[6,0.50000,0.86603],[7,0.43388,0.90097],[8,0.38268,0.92388],[9,0.34202,0.93969],[10,0.30902,0.95106],[12,0.25882,0.96593],[15,0.20791,0.97815],[18,0.17365,0.98481]]}]
+}

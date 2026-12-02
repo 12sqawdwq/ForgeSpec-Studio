@@ -1,0 +1,66 @@
+{
+ "description": {
+  "zh": "直通式压注油杯（JB/T 7940.1）：按连接螺纹 d（M6、M8×1、M10×1）给出总高 H、h、h1、六角对边 S 和钢球直径。用于脂润滑点的注油嘴。",
+  "en": "Straight grease nipples (JB/T 7940.1): overall height H, h, h1, hexagon S and ball diameter by thread d (M6, M8x1, M10x1). Grease points."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 29 页「油杯基本型式与尺寸（表 11-1-2，摘自 JB/T 7940.1—1995）」，手册注明摘自 JB/T 7940.1—1995。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 29, table \"油杯基本型式与尺寸（表 11-1-2，摘自 JB/T 7940.1—1995）\", which the handbook cites as JB/T 7940.1—1995. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "JB/T 7940.1",
+ "layer": "L1",
+ "title": "Straight grease nipples",
+ "title_zh": "直通式压注油杯",
+ "year": 1995,
+ "iso": null,
+ "family": "lube_fitting",
+ "key": "designation",
+ "columns": {
+  "designation": "thread d",
+  "d": "thread",
+  "H": "overall height, mm",
+  "h": "height above the thread end, mm",
+  "h1": "hexagon top, mm",
+  "S": "hexagon across flats, mm",
+  "ball": "ball diameter (GB/T 308.1), mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   29
+  ],
+  "table": "油杯基本型式与尺寸（表 11-1-2，摘自 JB/T 7940.1—1995）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "M6",
+   "d": "M6",
+   "H": 13.0,
+   "h": 8.0,
+   "h1": 6.0,
+   "S": 8.0,
+   "ball": 3.0
+  },
+  {
+   "designation": "M8x1",
+   "d": "M8x1",
+   "H": 16.0,
+   "h": 9.0,
+   "h1": 6.5,
+   "S": 10.0,
+   "ball": 3.0
+  },
+  {
+   "designation": "M10x1",
+   "d": "M10x1",
+   "H": 18.0,
+   "h": 10.0,
+   "h1": 7.0,
+   "S": 11.0,
+   "ball": 3.0
+  }
+ ]
+}

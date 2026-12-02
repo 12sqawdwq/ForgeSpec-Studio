@@ -3,6 +3,7 @@ stacked column values into rows, with checks that mark a table unverified when t
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 
@@ -1450,3 +1451,1807 @@ SPECS += [
         "extract": tab_washers,
     },
 ]
+
+
+def _txt(v: str):
+    return None if v in ("", "—", "-") else num(v.strip("()"))
+
+
+def plain_housings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 2560 HZ solid plummer blocks with a bush (table 8-1-9) from the vision transcription."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["8-1-9"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            r = {"designation": c["型号"], **{k: _txt(c[k]) for k in ("d", "D", "R", "B", "b", "L", "L1", "H", "h", "H1", "d1", "C")},
+                 "oil_cup_thread": c["d2"].replace("×", "x"), "mass_kg": _txt(c["W"])}
+            if not (r["d"] < r["D"] and r["L1"] < r["L"] and r["h"] < r["H"] and r["designation"] == f"HZ{int(r['d']):03d}"):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {r['designation']}: d < D, L1 < L, h < H do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def solid_bushes(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/ZQ 4613 solid copper alloy bushes (table 8-1-20): A plain, B with oil hole and groove (fits the
+    JB/T 2560 housings), C flanged; lengths B1..B3 (A, C) and B4 (B)."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["8-1-20"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            d = _txt(c["d"])
+            r = {"designation": f"{d:g}", "d": d, "avoid": c["d"].startswith("("), "D": _txt(c["D"]), "D1": _txt(c["D1"]),
+                 "lengths": [x for x in (_txt(c[f"B_{k}"]) for k in (1, 2, 3)) if x], "B_oil": _txt(c["B_4"]),
+                 "oil_hole_d1": _txt(c["d1"]), "flange_l1": _txt(c["l1"]), "flange_l2": _txt(c["l2(h12)"]), "groove_t": _txt(c["t"]),
+                 "groove_b": _txt(c["b"]), "C": _txt(c["C"]), "C1": _txt(c["C1"])}
+            if not (d < r["D"] < r["D1"] and r["lengths"] == sorted(r["lengths"])):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {c['d']}: d < D < D1 and rising lengths do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def spherical_plain(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Lubricated radial spherical plain bearings GE..E/ES, GEG, GEEW/GEEM (table 8-1-61, three pages):
+    one row per designation, the -2RS sealed one sharing the open one's dimensions."""
+    rows, issues, seen = [], [], set()
+    for page, t in _ocr_tables(["8-1-61"]):
+        cols = t["columns"]
+        for raw in t["rows"]:
+            c = dict(zip(cols, raw))
+            base = {_RENAME.get(k, k): _txt(c[k]) for k in cols if k not in ("型号", "型号_2RS", "系列")}
+            base["alpha_deg"] = base.pop("α")
+            for k in ("型号", "型号_2RS"):
+                code = re.sub(r"\s+", "", c.get(k) or "")
+                if not code or code in seen:
+                    continue
+                seen.add(code)
+                r = {"designation": code, "sealed": code.endswith("-2RS"), **base}
+                if not (r["d"] < r["dk"] < r["D"] and r["C"] < r["B"]):
+                    r["status"] = "unverified"
+                    issues.append(f"p{page} {code}: d < dk < D and C < B do not hold")
+                rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "JB/T 2560", "year": 2007, "iso": None,
+     "description_zh": "整体有衬正滑动轴承座（JB/T 2560，HZ 系列）：按轴承内径给出轴套外径 D、座宽 B、底座宽 b、总长 L、地脚螺栓孔距 L1、中心高 h、高 H、底座厚 H1、螺栓孔 d1、油杯螺纹 d2 和倒角 C。配 JB/ZQ 4613 B 型轴套。用于低速、轻载轴的整体滑动轴承支承建模。",
+     "description_en": "Solid plummer blocks for plain bearings with a bush (JB/T 2560, HZ series): bush outside diameter D, width B, base width b, length L, bolt spacing L1, centre height h, height H, base thickness H1, bolt hole d1, oil cup thread d2 and chamfer C by bore. Takes a JB/ZQ 4613 type B bush. Used to model solid plain bearing supports of slow, lightly loaded shafts.",
+     "title": "Solid plummer blocks for plain bearings with bush", "title_zh": "整体有衬正滑动轴承座",
+     "family": "plain_bearing", "pages": [849], "table": "整体有衬正滑动轴承（表 8-1-9，摘自 JB/T 2560—2007）",
+     "columns": {"designation": "HZ + bore", "d": "bore (H8), mm", "D": "bush outside diameter = housing bore, mm", "R": "boss radius, mm", "B": "housing width, mm",
+                 "b": "base width, mm", "L": "length, mm", "L1": "bolt spacing, mm", "H": "height, mm", "h": "centre height (h12), mm", "H1": "base thickness, mm",
+                 "d1": "bolt hole, mm", "oil_cup_thread": "oil cup thread d2", "C": "chamfer, mm", "mass_kg": "mass, kg"},
+     "extract": plain_housings},
+    {**_OCR, "id": "JB/ZQ 4613", "year": 2006, "iso": None,
+     "description_zh": "整体轴套（JB/ZQ 4613，ZCuAl10Fe3）：按内径给出外径 D、法兰径 D1、A/C 型长度 B1~B3、B 型（带油孔油槽，配 JB/T 2560 轴承座）长度 B4、油孔 d1、法兰 l1/l2、油槽 t/b 和倒角。括号内尺寸尽量不选用。用于滑动轴承轴套选型和建模。",
+     "description_en": "Solid bushes (JB/ZQ 4613, ZCuAl10Fe3): outside diameter D, flange diameter D1, lengths B1..B3 of types A and C, length B4 of type B (oil hole and groove, fits JB/T 2560 housings), oil hole d1, flange l1/l2, groove t/b and chamfers by bore. Sizes in brackets are to be avoided. Used to select and model plain bearing bushes.",
+     "title": "Solid bushes", "title_zh": "整体轴套", "family": "plain_bearing", "pages": [859],
+     "table": "整体轴套尺寸（表 8-1-20，摘自 JB/ZQ 4613—2006）",
+     "columns": {"designation": "bore d", "d": "bore, mm", "avoid": "printed in brackets (avoid)", "D": "outside diameter, mm", "D1": "flange diameter (C), mm",
+                 "lengths": "lengths B1..B3 (A, C), mm", "B_oil": "length B4 (B, with oil hole), mm", "oil_hole_d1": "oil hole (B), mm", "flange_l1": "flange l1 (C), mm",
+                 "flange_l2": "flange thickness l2 (C, h12), mm", "groove_t": "oil groove depth, mm", "groove_b": "oil groove width (B), mm", "C": "chamfer, mm", "C1": "chamfer C1 (B), mm"},
+     "extract": solid_bushes},
+    {**_OCR, "id": "GB/T 9163", "year": 2001, "iso": None,
+     "description_zh": "润滑型向心关节轴承（GB/T 9163，GE…E/ES 正常系列、GEG 加宽系列、GEEW/GEEM 系列，-2RS 带密封）：按型号给出 d、D、内圈宽 B、外圈宽 C、球径 dk、d1、倒角、额定动/静载荷、倾斜角 α、质量和安装尺寸。手册 3.10.5 节注明 GB/T 9161~9164—2001 规定关节轴承外形尺寸。用于连杆、液压缸耳环等摆动支点。",
+     "description_en": "Lubricated radial spherical plain bearings (GB/T 9163: GE..E/ES normal series, GEG wide series, GEEW/GEEM, -2RS sealed): d, D, inner ring width B, outer ring width C, sphere diameter dk, d1, chamfers, dynamic and static ratings, tilt angle alpha, mass and mounting dimensions by designation. The handbook's section 3.10.5 cites GB/T 9161..9164-2001 for spherical plain bearing dimensions. Used for oscillating pivots such as links and cylinder eyes.",
+     "title": "Spherical plain bearings - Radial", "title_zh": "向心关节轴承", "family": "spherical_plain_bearing", "pages": [890, 891, 892],
+     "table": "润滑型向心关节轴承（表 8-1-61）",
+     "columns": {"designation": "bearing code", "sealed": "-2RS", "d": "bore, mm", "D": "outside diameter, mm", "B": "inner ring width, mm", "C": "outer ring width, mm",
+                 "dk": "sphere diameter, mm", "d1": "inner ring shoulder, mm", "rs_min": "chamfer, mm", "r1s_min": "chamfer, mm", "Cr_kN": "dynamic rating, kN",
+                 "C0r_kN": "static rating, kN", "alpha_deg": "tilt angle, deg", "mass_kg": "mass, kg", "da_max": "shaft shoulder max, mm", "da_min": "shaft shoulder min, mm",
+                 "Da_max": "housing shoulder max, mm", "Da_min": "housing shoulder min, mm", "Db_max": "mm", "Db_min": "mm", "ra_max": "mm", "rb_max": "mm"},
+     "extract": spherical_plain},
+]
+
+
+_SLEWING = {"8-2-132": "01", "8-2-133": "13"}
+_SLEWING_GEAR = {"型号_无齿式": "none", "型号_外齿式": "external", "型号_内齿式": "internal"}
+
+
+def slewing_bearings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 2300 slewing bearings: single-row four-point contact ball (01 series, table 8-2-132) and
+    three-row roller (13 series, table 8-2-133), from the vision transcriptions. Each printed line names
+    a gearless, an external and an internal designation; each becomes one row, the gearless one once."""
+    rows, issues, seen = [], [], set()
+    for table, series in _SLEWING.items():
+        for page, t in _ocr_tables([table]):
+            for raw in t["rows"]:
+                c = dict(zip(t["columns"], raw))
+                hole, bolt = re.fullmatch(r"(\d+(?:\.\d+)?) \((M\d+)\)", c["φ"]).groups()
+                base = {"series": series, "curve": c["承载曲线图编号"],
+                        **{k: _txt(c[k]) for k in ("D", "d", "H", "D1", "D2", "n", "n1", "H1", "h", "b", "x")},
+                        "hole_d": float(hole), "bolt_size": bolt, "D3": _txt(c.get("D3", "")), "d1": _txt(c.get("d1", "")),
+                        "mass_kg": _txt(c["W"])}
+                for col, gear in _SLEWING_GEAR.items():
+                    code = re.sub(r"\s+", "", c[col])
+                    if code in seen:
+                        continue
+                    seen.add(code)
+                    prefix, mid, dl = code.split(".")
+                    r = {"designation": code, "gear": gear, "DL": float(dl), **base}
+                    if gear == "none":
+                        r.update({"m": None, "De": None, "z": None, "Z_1e4N": None, "T_1e4N": None})
+                    else:
+                        side = "外齿" if gear == "external" else "内齿"
+                        r.update({"m": _txt(c["m"]), "De": _txt(c[f"De_{side}"]), "z": _txt(c[f"z_{side}"]),
+                                  "Z_1e4N": _txt(c["Z"]), "T_1e4N": _txt(c["T"])})
+                    problems = []
+                    D, d, DL = r["D"], r["d"], r["DL"]
+                    if not (prefix[:2] == series and d < r["D2"] < DL < r["D1"] < D):
+                        problems.append("series prefix, d < D2 < DL < D1 < D")
+                    if series == "01" and not (d < r["d1"] < DL < r["D3"] < r["D1"]):
+                        problems.append("d < d1 < DL < D3 < D1")
+                    if not (r["H1"] < r["H"] and r["h"] < r["H"] and r["b"] <= r["H"] < D):
+                        problems.append("H1 < H, h < H, b <= H < D")
+                    if gear == "external" and not (abs(r["De"] - r["m"] * (r["z"] + 2.8)) < 0.01 and r["De"] > D and r["Z_1e4N"] < r["T_1e4N"]):
+                        problems.append("external De = m(z + 2.8) > D")
+                    if gear == "internal" and not (abs(r["De"] - r["m"] * (r["z"] - 0.6)) < 0.01 and r["De"] < d and r["Z_1e4N"] < r["T_1e4N"]):
+                        problems.append("internal De = m(z - 0.6) < d")
+                    if problems:
+                        r["status"] = "unverified"
+                        issues.append(f"p{page} {code}: " + "; ".join(problems) + " do not hold")
+                    rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "JB/T 2300", "year": 2011, "iso": None,
+     "description_zh": "回转支承（JB/T 2300）：单排四点接触球式（01 系列，无齿式 010、外齿式 011/012、内齿式 013/014）和三排滚柱式（13 系列，130~134）。按型号（滚道中心径 DL）给出外径 D、内径 d、高 H、内外圈安装螺栓孔分布圆 D1/D2、孔数 n 与孔径 φ（及螺栓规格）、结构尺寸 D3/d1/H1/h、齿宽 b、变位系数 x、模数 m、齿顶圆 De、齿数 z、齿轮圆周力和质量。用于起重机、挖掘机、转台的回转支承选型和建模。",
+     "description_en": "Slewing bearings (JB/T 2300): single-row four-point contact ball (01 series: gearless 010, external gear 011/012, internal gear 013/014) and three-row roller (13 series, 130..134). By designation (raceway diameter DL): outside diameter D, bore d, height H, outer and inner ring bolt circles D1/D2, hole count n and hole diameter phi (with the bolt size), ring dimensions D3/d1/H1/h, face width b, profile shift x, module m, tip diameter De, teeth z, tooth tangential force and mass. Used to select and model slewing rings of cranes, excavators and turntables.",
+     "title": "Slewing bearings", "title_zh": "回转支承", "family": "slewing_bearing", "pages": [1311, 1312, 1313, 1314, 1315, 1316],
+     "table": "单排四点接触球式回转支承（表 8-2-132）、三排滚柱式回转支承（表 8-2-133）",
+     "columns": {"designation": "type.load group.DL, e.g. 011.30.500", "gear": "none | external | internal", "DL": "raceway centre diameter, mm",
+                 "series": "01 single-row ball | 13 three-row roller", "curve": "load curve number", "D": "outside diameter, mm", "d": "bore, mm",
+                 "H": "overall height, mm", "D1": "outer ring bolt circle, mm", "D2": "inner ring bolt circle, mm", "n": "bolt holes per ring",
+                 "hole_d": "bolt hole diameter phi, mm", "bolt_size": "bolt thread printed under phi", "n1": "lubrication holes", "D3": "outer ring inner diameter (01), mm",
+                 "d1": "inner ring outer diameter (01), mm", "H1": "ring height, mm", "h": "step between the rings, mm", "b": "face width, mm",
+                 "x": "radial profile shift coefficient", "m": "module, mm", "De": "tip diameter, mm", "z": "teeth", "Z_1e4N": "tangential force, normalized, 10^4 N",
+                 "T_1e4N": "tangential force, quenched and tempered, 10^4 N", "mass_kg": "mass, kg"},
+     "extract": slewing_bearings},
+]
+
+
+def bevel_modules(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 12368 standard modules of bevel gears (table 15-3-5), read from the text layer between the
+    caption and table 15-3-6; the series must rise."""
+    from extract import page_text  # noqa: PLC0415 - sits next to this file
+
+    text = page_text(pdf_dir, 3, 1217)
+    body = text[text.index("GB/T12368"):text.index("表15-3-6")]
+    mods = [float(x) for x in re.findall(r"^\s*(\d+(?:\.\d+)?)\s*$", body.split("mm", 1)[1], re.M)]
+    issues = [] if mods == sorted(set(mods)) and len(mods) == 39 else [f"p1217: {len(mods)} modules, not a rising series of 39"]
+    return [{"designation": f"{m:g}", "module": m} for m in mods], issues
+
+
+def bevel_tooth_form(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 12369 basic tooth form of straight and helical bevel gears (row of table 15-3-2)."""
+    from extract import page_text  # noqa: PLC0415 - sits next to this file
+
+    m = re.search(r"GB/T12369—\s*1990\s*(\d+)°\s*(\d+(?:\.\d+)?)\s*(\d+(?:\.\d+)?)", page_text(pdf_dir, 3, 1213))
+    if not m:
+        return [], ["p1213: GB/T 12369 row not found"]
+    alpha, ha, c = (float(x) for x in m.groups())
+    issues = [] if (alpha, ha) == (20.0, 1.0) and 0 < c < 0.5 else [f"p1213: alpha {alpha}, ha* {ha}, c* {c} out of range"]
+    return [{"designation": "GB/T 12369", "alpha_deg": alpha, "ha_star": ha, "c_star": c}], issues
+
+
+SPECS += [
+    {"id": "GB/T 12368", "year": 1990, "iso": None, "key": "designation", "vol": 3, "pages": [1217],
+     "description_zh": "锥齿轮模数（GB/T 12368）：直齿、斜齿和曲线齿锥齿轮大端端面模数的标准系列 1~50 mm。锥齿轮选模数时取此系列，不在系列内的模数作为冲突提示。",
+     "description_en": "Bevel gear modules (GB/T 12368): the standard series of large-end transverse modules of straight, helical and spiral bevel gears, 1 to 50 mm. Bevel gear modules are taken from this series; any other module is raised as a conflict.",
+     "title": "Bevel gears - Modules", "title_zh": "锥齿轮模数", "family": "bevel_gear", "table": "标准系列模数（表 15-3-5，GB/T 12368—1990）",
+     "columns": {"designation": "module, e.g. 3", "module": "large-end module, mm"}, "extract": bevel_modules},
+    {"id": "GB/T 12369", "year": 1990, "iso": None, "key": "designation", "vol": 3, "pages": [1213],
+     "description_zh": "直齿及斜齿锥齿轮基本齿廓（GB/T 12369）：齿形角 α、齿顶高系数 ha*、顶隙系数 c*。锥齿轮按大端背锥上的当量齿轮用此齿廓生成齿形。",
+     "description_en": "Basic tooth profile of straight and helical bevel gears (GB/T 12369): pressure angle alpha, addendum coefficient ha* and clearance coefficient c*. The bevel tooth is generated with this profile on the virtual gear of the large-end back cone.",
+     "title": "Straight bevel gears - Basic rack tooth profile", "title_zh": "直齿及斜齿锥齿轮基本齿廓", "family": "bevel_gear",
+     "table": "锥齿轮的常用齿形制（表 15-3-2）", "columns": {"designation": "standard", "alpha_deg": "pressure angle, deg", "ha_star": "addendum coefficient",
+                                                     "c_star": "clearance coefficient"}, "extract": bevel_tooth_form},
+]
+
+
+def _coarse_pitch() -> dict[str, float]:
+    import json
+
+    return {r["designation"]: r["pitch"] for r in json.loads((INVENTORY.parent / "library" / "L1" / "gb-t-196.json").read_text())["rows"] if r.get("coarse")}
+
+
+def _size_cols(rows_t: list, start: int = 1) -> list[int]:
+    """Cell indexes of the sizes in a ruled table whose first row prints the thread sizes; other rows
+    leave the same cells empty where the sizes row does."""
+    return [j for j in range(start, len(rows_t[0])) if _cell(rows_t[0], j)]
+
+
+def _span(text: str) -> tuple[float, float] | None:
+    m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)\s*", text or "")
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def _series(text: str) -> tuple[list[float], list[float]]:
+    """A printed l series: all values, and the ones printed in brackets (to be avoided)."""
+    vals = [v.strip() for v in re.split(r"[,，]", text) if v.strip()]
+    return [float(v.strip("()（）")) for v in vals], [float(v.strip("()（）")) for v in vals if v.startswith(("(", "（"))]
+
+
+STUD_LEFT = [12, 14, 16, 18, 20, 22, 25, 28, 30, 32, 35, 38, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130]
+STUD_RIGHT = [140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 280, 300]
+STUD_AVOID = [14, 18, 22, 28, 32, 38, 55, 65, 75, 85, 95]
+
+
+def _stud_cells(text: str, series: list[int]) -> list[tuple[float, float | None]]:
+    out = []
+    for part in filter(None, (p.strip() for p in text.split(";"))):
+        span, b = part.split(":")
+        lo, hi = _span(span) or (float(span), float(span))
+        out += [(float(l), _txt(b)) for l in series if lo <= l <= hi]
+    return out
+
+
+def studs(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 897-900 double end studs (table 6-1-105) from the vision transcription: screw-in length bm
+    per standard and the nut end thread length b for every length of the staircase. A length row inside
+    a size's range with an empty cell (130 for M12 and up) takes the b printed above the right rule
+    (note 1: lengths of the right series read the b above the right thick rule)."""
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-1-105"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            size = c["螺纹规格d"].strip("()")
+            d = float(size[1:])
+            right = _stud_cells(c["b_右l系列"], STUD_RIGHT)
+            pairs = [(l, b if b is not None else (right[0][1] if right else None)) for l, b in _stud_cells(c["b_左l系列"], STUD_LEFT)] + right
+            r = {"designation": size, "d": d, "pitch": coarse.get(size), "avoid": c["螺纹规格d"].startswith("("),
+                 **{f"bm_{n}": _txt(c[f"bm_GB/T{n}"]) for n in (897, 898, 899, 900)},
+                 "lengths": [l for l, _ in pairs], "b": [b for _, b in pairs], "avoid_lengths": [l for l, _ in pairs if l in STUD_AVOID]}
+            ok = (r["pitch"] and all(b is not None and b < l for l, b in pairs) and r["b"] == sorted(r["b"]) and r["bm_900"] == 2 * d
+                  and r["bm_899"] is not None and abs(r["bm_899"] - 1.5 * d) <= 1 and r["bm_897"] in (None, d)
+                  and (r["bm_898"] is None or abs(r["bm_898"] - 1.25 * d) <= 0.5))
+            if not ok:
+                r["status"] = "unverified"
+                issues.append(f"p{page} {size}: coarse pitch, b < l rising with l and bm = 1d / 1.25d / 1.5d / 2d do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+_NUT_SIZES = "6-1-135"
+
+
+def _nuts(m_col: str, e_col: str, dw_col: str, sizes: tuple[str, ...] | None = None) -> tuple[list[dict], list[str]]:
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for page, t in _ocr_tables([_NUT_SIZES]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            size = c["螺纹规格D"].strip("()")
+            if _txt(c[m_col]) is None or (sizes and size not in sizes):
+                continue
+            r = {"designation": size, "d": float(size[1:]), "pitch": coarse.get(size), "avoid": c["螺纹规格D"].startswith("("),
+                 "s": _txt(c["s"]), "e_min": _txt(c[e_col]), "dw_min": _txt(c[dw_col]), "m": _txt(c[m_col])}
+            if not (r["pitch"] and r["dw_min"] < r["s"] < r["e_min"] and 0 < r["m"] < 1.2 * r["d"] + 1):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {size}: dw < s < e, m < 1.2 d + 1 and a coarse pitch do not hold")
+            rows.append(r)
+    ms = [r["m"] for r in rows]
+    if ms != sorted(ms):
+        issues.append("m does not rise with the size")
+    return rows, issues
+
+
+def hex_nuts(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 6170 style 1 hexagon nuts (table 6-1-135, the GB/T 6170 / 6172.1 columns marked ②)."""
+    return _nuts("m_GB/T6170", "e_②", "dw_②")
+
+
+def thin_nuts(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 6172.1 thin hexagon nuts (table 6-1-135: m of the GB/T 6172.1 / 6174 row, e and dw marked ②)."""
+    return _nuts("m_GB/T6172.1_GB/T6174", "e_②", "dw_②")
+
+
+def taper_pins(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 117 taper pins, taper 1:50 (table 6-3-3): small end d (h10), end radius a, length range and
+    the l series; the large end is d + l / 50."""
+    rows_t = _inventory_rows("6-3-3")
+    by = {_cell(r, 0): r for r in rows_t}
+    cols = _size_cols(rows_t, 2)
+    series, avoid = _series(_cell(by["l系列"], 2))
+    rows, issues = [], []
+    for j in cols:
+        d, a, span = num(_cell(rows_t[0], j)), num(_cell(by["a≈"], j)), _span(_cell(by["商品规格l"], j).replace(" ", ""))
+        if span is None:
+            issues.append(f"d {d:g}: no length range")
+            continue
+        r = {"designation": f"{d:g}", "d": d, "a": a, "lengths": [l for l in series if span[0] <= l <= span[1]]}
+        if not (0 < a < d / 4 and r["lengths"] and r["lengths"][0] == span[0] and r["lengths"][-1] == span[1]):
+            r["status"] = "unverified"
+            issues.append(f"d {d:g}: a < d/4 and a length range on the l series do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def anchor_bolts(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 799 anchor bolts (table 6-1-99): thread length b, bend D, hook height h, developed length
+    l1 = l + k, length range on the l series."""
+    rows_t = _inventory_rows("6-1-99")
+    sizes = [(j, _cell(rows_t[0], j)) for j in _size_cols(rows_t)]
+    vals = [r for r in rows_t[1][1:] if r]
+    series, _ = _series(_cell(rows_t[2], 1))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for (_, size), v in zip(sizes, vals):
+        b, bend, h, l1, lo, hi = v[0], v[1], v[2], v[3], v[4], v[5]
+        lo_hi = (num(lo.rstrip("~")), num(hi))
+        d = float(size[1:])
+        r = {"designation": size, "d": d, "pitch": coarse.get(size), "b_min": num(b), "D": num(bend), "h": num(h),
+             "l1_extra": num(l1.replace("l+", "")), "lengths": [l for l in series if lo_hi[0] <= l <= lo_hi[1]]}
+        if not (r["pitch"] and d < r["b_min"] < r["lengths"][0] and r["h"] > r["D"] and r["lengths"] and r["lengths"][-1] == lo_hi[1]):
+            r["status"] = "unverified"
+            issues.append(f"{size}: d < b < l, h > D and a length range on the l series do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def anchor_installation(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Anchor bolt installation by thread size (tables 1-12-4, 1-12-5, 1-12-8): base hole D > d, the
+    exposed length above the base L3 = 2d and thread length L0 = 3d for one nut and washer, the bolt end
+    beyond the nuts 1.5P..5P for two nuts, and the minimum embedment of hooked and anchor plate bolts."""
+    rows, issues = [], []
+    holes = {raw[0]: _txt(raw[1]) for _, t in _ocr_tables(["1-12-4"]) for raw in t["rows"]}
+    embed = [(_span(raw[0]), raw[1], raw[2]) for _, t in _ocr_tables(["1-12-8"]) for raw in t["rows"]]
+    exposed = [raw[1] for _, t in _ocr_tables(["1-12-5"]) for raw in t["rows"]]
+    if not (exposed and "L3 ≈ 2d" in exposed[0] and "L0 ≈ 3d" in exposed[0] and "(1.5~5)P" in exposed[1]):
+        issues.append("table 1-12-5: exposed length rules not found")
+
+    def rng(text: str) -> list[float] | None:
+        sp = _span(text)
+        return [sp[0], sp[1]] if sp else ([float(text)] * 2 if _txt(text) else None)
+
+    for size, D in holes.items():
+        d = float(size[1:])
+        e = next(((rng(hk), rng(an)) for sp, hk, an in embed if sp and sp[0] <= d <= sp[1]), (None, None))
+        r = {"designation": size, "d": d, "base_hole_D": D, "L3": 2 * d, "L0": 3 * d, "L2_min_P": 1.5, "L2_max_P": 5.0,
+             "embed_hooked": e[0], "embed_anchor_plate": e[1]}
+        if not (D > d):
+            r["status"] = "unverified"
+            issues.append(f"{size}: base hole D > d does not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def countersunk_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 68 slotted countersunk head screws (table 6-1-114, the GB/T 68 / GB/T 69 block): head dk, k,
+    slot n and t, length range. Table 6-1-114 prints no l series, so the lengths are the printed range
+    ends plus the l series of table 6-1-111 (same technical conditions) between them."""
+    rows_t = _inventory_rows("6-1-114")
+    series, _ = _series(_cell(next(r for r in _inventory_rows("6-1-111") if _cell(r, 0) == "l系列"), 2))
+    coarse = _coarse_pitch()
+    cols = _size_cols(rows_t, 3)
+    head = next(r for r in rows_t if "GB/T68" in _cell(r, 0) and "d (最大)" in _cell(r, 1))
+    tcell = next(r for r in rows_t if "GB/T68" in _cell(r, 2) and "t" in _cell(r, 1))
+    lens = next(r for r in rows_t if "f≈" in _cell(r, 1))
+    general = rows_t[1]
+    rows, issues = [], []
+    for k, j in enumerate(cols):
+        size = _cell(rows_t[0], j).strip("()")
+        a, b, n = (num(x) for x in general[j])
+        dk, kk, rr = (num(x) for x in head[j])
+        t68, _ = (num(x) for x in tcell[j])
+        f, span = num(lens[j][0]), _span(lens[j][1])
+        r = {"designation": size, "d": float(size[1:]), "pitch": coarse.get(size), "avoid": _cell(rows_t[0], j).startswith("("),
+             "dk": dk, "k": kk, "r_max": rr, "n": n, "t_min": t68, "b_min": b, "a_max": a, "f": f,
+             "lengths": sorted({span[0], span[1], *(l for l in series if span[0] < l < span[1])})}
+        if not (r["pitch"] and r["d"] < dk < 2.2 * r["d"] and t68 < kk < dk and n < r["d"]):
+            r["status"] = "unverified"
+            issues.append(f"{size}: d < dk < 2.2 d and t < k do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def socket_countersunk_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 70.3 hexagon socket countersunk head screws (table 6-1-116, second block): b, ds, dk, k, t,
+    e, s and length range on the l series printed below."""
+    rows_t = _inventory_rows("6-1-116")
+    k0 = next(i for i, r in enumerate(rows_t) if i > 0 and _cell(r, 0) == "螺纹规格d")
+    sizes_row, block = rows_t[k0], rows_t[k0 + 1]
+    series, _ = _series(_cell(next(r for r in rows_t[k0:] if _cell(r, 0) == "l系列"), 2))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for j in _size_cols([sizes_row], 2):
+        size = _cell(sizes_row, j).strip("()")
+        v = block[j]
+        b, ds, dk, kk, t, e, s, span = *(num(x) for x in v[:7]), _span(v[7])
+        r = {"designation": size, "d": float(size[1:]), "pitch": coarse.get(size), "avoid": _cell(sizes_row, j).startswith("("),
+             "b": b, "ds_max": ds, "dk": dk, "k": kk, "t_min": t, "e_min": e, "s": s,
+             "lengths": [l for l in series if span[0] <= l <= span[1]]}
+        if not (r["pitch"] and ds == r["d"] and r["d"] < dk and t < kk and s < e and r["lengths"] and r["lengths"][0] == span[0] and r["lengths"][-1] == span[1]):
+            r["status"] = "unverified"
+            issues.append(f"{size}: ds = d < dk, t < k, s < e and the length range do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def slotted_set_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 71/72/73/74/75 slotted set screws (table 6-1-117): slot n, t, point diameters d1, d2, dz, dt,
+    dp, dog length z (GB/T 75 long dog, GB/T 72) and the length range per standard on the l series."""
+    rows_t = _inventory_rows("6-1-117")
+    by = {_cell(r, 0): r for r in rows_t}
+    pts = next(r for r in rows_t if _cell(r, 0).startswith("n(公称)"))
+    zrow, lrow = by["z"], next(r for r in rows_t if _cell(r, 0).startswith("商品规格"))
+    series, _ = _series(_cell(by["l系列"], 2))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for j in _size_cols(rows_t, 2):
+        size = _cell(rows_t[0], j)
+        n, t, d1, d2, dz, dt, dp = (_txt(x) for x in pts[j])
+        z75, z72 = (_txt(x) for x in zrow[j])
+        spans = dict(zip((71, 72, 73, 74, 75), (_span(x) for x in lrow[j])))
+        r = {"designation": size, "d": float(size[1:]), "pitch": num(_cell(rows_t[1], j)), "n": n, "t_max": t, "d1": d1, "d2": d2, "dz_max": dz,
+             "dt_max": dt, "dp_max": dp, "z_75": z75, "z_72": z72,
+             **{f"lengths_{k}": [l for l in series if sp[0] <= l <= sp[1]] if sp else [] for k, sp in spans.items()}}
+        if not (r["pitch"] == coarse.get(size) and dp < r["d"] and n < dp and t < r["d"] and all(not sp or r[f"lengths_{k}"][-1] == sp[1] for k, sp in spans.items())):
+            r["status"] = "unverified"
+            issues.append(f"{size}: pitch, n < dp < d and the length ranges do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+def socket_set_screws(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 77/78/79/80 hexagon socket set screws (table 6-1-118): point diameters dp, dt, dz, socket e
+    and s, dog length z (short GB/T 79 ... long) and the length range per standard on the l series. The
+    socket depth t is drawn but not printed."""
+    rows_t = _inventory_rows("6-1-118")
+    by = {_cell(r, 0): r for r in rows_t}
+    pts = next(r for r in rows_t if "p" in _cell(r, 0) and "s(公称)" in _cell(r, 0))
+    zrow = by["z(最大)"]
+    lrows = {int(re.sub(r"\D", "", _cell(r, 1))): r for r in rows_t if re.fullmatch(r"GB/T\s*(77|78|79|80)", _cell(r, 1))}
+    series, _ = _series(_cell(by["l系列"], 2))
+    coarse = _coarse_pitch()
+    rows, issues = [], []
+    for j in _size_cols(rows_t, 2):
+        size = _cell(rows_t[0], j)
+        dp, dt, dz, e, s = (_txt(x) for x in pts[j])
+        zs, zl = (_txt(x) for x in zrow[j])
+        r = {"designation": size, "d": float(size[1:]), "pitch": num(_cell(rows_t[1], j)), "dp_max": dp, "dt_max": dt, "dz_max": dz, "e_min": e, "s": s,
+             "z_short": zs, "z_long": zl}
+        for k, lr in lrows.items():
+            sp = _span(_cell(lr, j))
+            r[f"lengths_{k}"] = [l for l in series if sp[0] <= l <= sp[1]] if sp else []
+        if not (r["pitch"] == coarse.get(size) and s < e and dp < r["d"] and zs < zl and all(r[f"lengths_{k}"] for k in lrows)):
+            r["status"] = "unverified"
+            issues.append(f"{size}: pitch, s < e, dp < d, z short < long and the length ranges do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+_THREADED = {"designation": "thread size", "d": "thread diameter, mm", "pitch": "coarse pitch (GB/T 196), mm", "avoid": "printed in brackets (avoid)"}
+
+SPECS += [
+    {**_OCR, "id": "GB/T 897", "year": 1988, "iso": None, "pages": [130],
+     "description_zh": "双头螺柱（GB/T 897 bm=1d、GB/T 898 bm=1.25d、GB/T 899 bm=1.5d、GB/T 900 bm=2d）：按螺纹规格给出四种拧入端长度 bm，以及每个公称长度 l 的旋螺母端螺纹长度 b。bm=d 一般用于钢对钢，bm=(1.25~1.5)d 用于钢对铸铁，bm=2d 用于钢对铝合金（表注 5）。用于螺柱连接的拧入深度、长度和螺纹长度选型。",
+     "description_en": "Double end studs (GB/T 897 bm = 1d, GB/T 898 bm = 1.25d, GB/T 899 bm = 1.5d, GB/T 900 bm = 2d): the four screw-in lengths bm by thread size, and the nut end thread length b for each nominal length l. bm = d is for steel into steel, (1.25..1.5)d into cast iron and 2d into aluminium alloy (note 5). Used to choose the screw-in length, length and thread length of stud joints.",
+     "title": "Double end studs", "title_zh": "双头螺柱", "family": "stud_joint",
+     "table": "双头螺柱（表 6-1-105，摘自 GB/T 897~900—1988）",
+     "columns": {**_THREADED, "bm_897": "screw-in length bm = 1d (GB/T 897), mm", "bm_898": "bm = 1.25d (GB/T 898), mm", "bm_899": "bm = 1.5d (GB/T 899), mm",
+                 "bm_900": "bm = 2d (GB/T 900), mm", "lengths": "nominal lengths l (from the screw-in end shoulder to the nut end), mm",
+                 "b": "nut end thread length for each length (same order), mm; the 130 row of M12 and up takes the b above the right rule (note 1)",
+                 "avoid_lengths": "lengths printed in brackets"},
+     "extract": studs},
+    {**_OCR, "id": "GB/T 6170", "year": 2000, "iso": "ISO 4032", "pages": [157],
+     "description_zh": "1 型六角螺母（GB/T 6170，A/B 级）：按螺纹规格给出对边 s、对角 e、支承面直径 dw 和螺母高度 m。螺栓、螺柱、地脚螺栓连接的标准螺母。",
+     "description_en": "Hexagon nuts, style 1 (GB/T 6170, grades A and B): width across flats s, width across corners e, bearing face diameter dw and nut height m by thread size. The standard nut of bolted, stud and anchor bolt joints.",
+     "title": "Hexagon nuts, style 1", "title_zh": "1 型六角螺母", "family": "hex_nut",
+     "table": "表 6-1-135（摘自 GB/T 41、GB/T 6170、GB/T 6172.1、GB/T 6174—2000）",
+     "columns": {**_THREADED, "s": "width across flats, mm", "e_min": "width across corners min, mm", "dw_min": "bearing face diameter min, mm", "m": "height max, mm"},
+     "extract": hex_nuts},
+    {**_OCR, "id": "GB/T 6172.1", "year": 2000, "iso": "ISO 4035", "pages": [157],
+     "description_zh": "六角薄螺母（GB/T 6172.1）：按螺纹规格给出 s、e、dw 和薄螺母高度 m。用作防松的锁紧螺母（如地脚螺栓的双螺母）。",
+     "description_en": "Thin hexagon nuts (GB/T 6172.1): s, e, dw and the thin nut height m by thread size. Used as lock nuts, as in the double nuts of anchor bolts.",
+     "title": "Hexagon thin nuts", "title_zh": "六角薄螺母", "family": "hex_nut",
+     "table": "表 6-1-135（摘自 GB/T 41、GB/T 6170、GB/T 6172.1、GB/T 6174—2000）",
+     "columns": {**_THREADED, "s": "width across flats, mm", "e_min": "width across corners min, mm", "dw_min": "bearing face diameter min, mm", "m": "height max, mm"},
+     "extract": thin_nuts},
+    {"id": "GB/T 117", "year": 2000, "iso": "ISO 2339", "key": "designation", "vol": 2, "pages": [243],
+     "description_zh": "圆锥销（GB/T 117，锥度 1:50，A 型磨削）：按小端直径 d（h10）给出端部倒圆 a、商品长度范围与 l 系列。大端直径为 d + l/50。用于两零件的定位，可多次拆装。",
+     "description_en": "Taper pins (GB/T 117, taper 1:50, type A ground): end radius a, length range and the l series by small end diameter d (h10). The large end is d + l/50. Used to locate two parts on each other, removable many times.",
+     "title": "Taper pins", "title_zh": "圆锥销", "family": "taper_pin", "table": "圆锥销（表 6-3-3，摘自 GB/T 117—2000）",
+     "columns": {"designation": "small end diameter d", "d": "small end diameter (h10), mm", "a": "end radius, mm", "lengths": "lengths of the l series within the range, mm"},
+     "extract": taper_pins},
+    {"id": "GB/T 799", "year": 1988, "iso": None, "key": "designation", "vol": 2, "pages": [124],
+     "description_zh": "地脚螺栓（GB/T 799，弯钩式）：按螺纹规格给出螺纹长度 b、弯钩内径 D、钩高 h、展开长度 l1 = l + 常数和商品长度。与基础浇筑在一起，固定设备底座。",
+     "description_en": "Anchor bolts (GB/T 799, hooked): thread length b, bend diameter D, hook height h, developed length l1 = l + constant and the commercial lengths by thread size. Cast into the foundation to hold machine bases down.",
+     "title": "Anchor bolts", "title_zh": "地脚螺栓", "family": "anchor_bolt", "table": "地脚螺栓（表 6-1-99，摘自 GB/T 799—1988）",
+     "columns": {**{k: v for k, v in _THREADED.items() if k != "avoid"}, "b_min": "thread length min, mm", "D": "hook bend diameter, mm", "h": "hook height, mm",
+                 "l1_extra": "developed length l1 = l + this, mm", "lengths": "lengths of the l series within the range, mm"},
+     "extract": anchor_bolts},
+    {**_OCR, "id": "Anchor bolt installation", "year": None, "vol": 1, "pages": [779, 781],
+     "description_zh": "地脚螺栓安装尺寸（手册第 1 卷第 12 章）：按螺纹规格给出设备底座地脚螺栓孔径 D（d < D，表 1-12-4）、一个螺母一个垫圈时底座上方外露长度 L3 ≈ 2d 与螺纹长度 L0 ≈ 3d、双螺母时螺栓端部外露 L2 ≈ (1.5~5)P（表 1-12-5），以及弯钩式和锚定式的最小埋入深度（表 1-12-8，100 号混凝土）。用于地脚螺栓长度与外露长度的校核。",
+     "description_en": "Anchor bolt installation (handbook vol. 1, chapter 12) by thread size: base hole D in the machine base (d < D, table 1-12-4), the exposed length above the base L3 = 2d and thread length L0 = 3d with one nut and washer, the bolt end beyond double nuts L2 = (1.5..5)P (table 1-12-5), and the minimum embedment of hooked and anchor plate bolts (table 1-12-8, grade 100 concrete). Used to check anchor bolt length and exposed length.",
+     "title": "Anchor bolts - Installation", "title_zh": "地脚螺栓安装尺寸", "family": "anchor_bolt",
+     "table": "地脚螺栓的种类和选用（表 1-12-4）、地脚螺栓的外露长度（表 1-12-5）、地脚螺栓埋入深度（表 1-12-8）",
+     "columns": {"designation": "thread size", "d": "thread diameter, mm", "base_hole_D": "bolt hole in the machine base, mm", "L3": "exposed length above the base (one nut, one washer) = 2d, mm",
+                 "L0": "thread length = 3d, mm", "L2_min_P": "bolt end beyond double nuts, min, pitches", "L2_max_P": "bolt end beyond double nuts, max, pitches",
+                 "embed_hooked": "minimum embedment of a hooked bolt [low, high], mm; null when table 1-12-8 has none",
+                 "embed_anchor_plate": "minimum embedment with an anchor plate [low, high], mm"},
+     "extract": anchor_installation},
+    {"id": "GB/T 68", "year": 2000, "iso": "ISO 2009", "key": "designation", "vol": 2, "pages": [135, 138],
+     "description_zh": "开槽沉头螺钉（GB/T 68，90° 沉头）：按螺纹规格给出头部直径 dk、头高 k、槽宽 n、槽深 t、螺纹长度 b 和长度。表 6-1-114 未印 l 系列，长度取本表长度范围端点与表 6-1-111（技术条件相同）的 l 系列中位于范围内的值。头部沉入 90° 锥形沉孔，与零件表面平齐。",
+     "description_en": "Slotted countersunk head screws (GB/T 68, 90 degree head): head diameter dk, head height k, slot n and t, thread length b and lengths by thread size. Table 6-1-114 prints no l series: the lengths are the printed range ends plus the values of the l series of table 6-1-111 (same technical conditions) between them. The head sinks flush into a 90 degree countersink.",
+     "title": "Slotted countersunk head screws", "title_zh": "开槽沉头螺钉", "family": "countersunk_screw",
+     "table": "开槽圆柱头、盘头、沉头、半沉头螺钉（表 6-1-114，GB/T 68、GB/T 69—2000）；l 系列见表 6-1-111",
+     "columns": {**_THREADED, "dk": "head diameter max, mm", "k": "head height max, mm", "r_max": "fillet max, mm", "n": "slot width, mm", "t_min": "slot depth min (GB/T 68), mm",
+                 "b_min": "thread length min, mm", "a_max": "mm", "f": "mm", "lengths": "nominal lengths (overall, head included), mm"},
+     "extract": countersunk_screws},
+    {"id": "GB/T 70.3", "year": 2008, "iso": "ISO 10642", "key": "designation", "vol": 2, "pages": [141],
+     "description_zh": "内六角沉头螺钉（GB/T 70.3，头部 90°~92°）：按螺纹规格给出螺纹长度 b、头部直径 dk、头高 k、内六角对边 s 与深度 t 和长度系列。头部沉入锥形沉孔，与零件表面平齐。",
+     "description_en": "Hexagon socket countersunk head screws (GB/T 70.3, head 90..92 degrees): thread length b, head diameter dk, head height k, socket s and depth t, and the lengths by thread size. The head sinks flush into a countersink.",
+     "title": "Hexagon socket countersunk head screws", "title_zh": "内六角沉头螺钉", "family": "countersunk_screw",
+     "table": "内六角平圆头螺钉、内六角沉头螺钉（表 6-1-116，摘自 GB/T 70.2、GB/T 70.3—2008）",
+     "columns": {**_THREADED, "b": "thread length (reference), mm", "ds_max": "shank diameter max, mm", "dk": "head diameter max, mm", "k": "head height max, mm",
+                 "t_min": "socket depth min, mm", "e_min": "socket across corners min, mm", "s": "socket across flats, mm", "lengths": "nominal lengths (overall), mm"},
+     "extract": socket_countersunk_screws},
+    {"id": "GB/T 71", "year": 1985, "iso": None, "key": "designation", "vol": 2, "pages": [142],
+     "description_zh": "开槽紧定螺钉（GB/T 71 锥端、GB/T 72 锥端定位、GB/T 73 平端、GB/T 74 凹端、GB/T 75 长圆柱端）：按螺纹规格给出槽宽 n、槽深 t、端部直径 dt/dp/dz/d1/d2、圆柱端长 z 与各标准的长度。拧入轮毂螺纹孔，端部顶紧轴面。",
+     "description_en": "Slotted set screws (GB/T 71 cone point, GB/T 72 cone point for locating, GB/T 73 flat point, GB/T 74 cup point, GB/T 75 long dog point): slot n and t, point diameters dt, dp, dz, d1, d2, dog length z and the lengths of each standard by thread size. Screwed into a tapped hub hole, the point bears on the shaft.",
+     "title": "Slotted set screws", "title_zh": "开槽紧定螺钉", "family": "set_screw", "table": "开槽紧定螺钉（表 6-1-117，摘自 GB/T 71~75）",
+     "columns": {**{k: v for k, v in _THREADED.items() if k != "avoid"}, "n": "slot width, mm", "t_max": "slot depth max, mm", "d1": "GB/T 72 point, mm", "d2": "GB/T 72 hole (recommended), mm",
+                 "dz_max": "cup point (GB/T 74), mm", "dt_max": "cone point tip (GB/T 71), mm", "dp_max": "flat or dog point (GB/T 73, 75), mm",
+                 "z_75": "dog length (GB/T 75), mm", "z_72": "point length (GB/T 72), mm", "lengths_71": "GB/T 71 lengths, mm", "lengths_72": "GB/T 72 lengths, mm",
+                 "lengths_73": "GB/T 73 lengths, mm", "lengths_74": "GB/T 74 lengths, mm", "lengths_75": "GB/T 75 lengths, mm"},
+     "extract": slotted_set_screws},
+    {"id": "GB/T 77", "year": 2007, "iso": "ISO 4026", "key": "designation", "vol": 2, "pages": [143],
+     "description_zh": "内六角紧定螺钉（GB/T 77 平端、GB/T 78 锥端、GB/T 79 圆柱端、GB/T 80 凹端）：按螺纹规格给出端部直径 dp/dt/dz、内六角对边 s 与对角 e、圆柱端长 z 与各标准的长度。表中未印内六角深度 t。",
+     "description_en": "Hexagon socket set screws (GB/T 77 flat point, GB/T 78 cone point, GB/T 79 dog point, GB/T 80 cup point): point diameters dp, dt, dz, socket s and e, dog length z and the lengths of each standard by thread size. The socket depth t is not printed.",
+     "title": "Hexagon socket set screws", "title_zh": "内六角紧定螺钉", "family": "set_screw", "table": "内六角紧定螺钉（表 6-1-118，摘自 GB/T 77~80—2007）",
+     "columns": {**{k: v for k, v in _THREADED.items() if k != "avoid"}, "dp_max": "flat or dog point, mm", "dt_max": "cone point tip, mm", "dz_max": "cup point, mm",
+                 "e_min": "socket across corners min, mm", "s": "socket across flats, mm", "z_short": "short dog, mm", "z_long": "long dog, mm",
+                 "lengths_77": "GB/T 77 lengths, mm", "lengths_78": "GB/T 78 lengths, mm", "lengths_79": "GB/T 79 lengths, mm", "lengths_80": "GB/T 80 lengths, mm"},
+     "extract": socket_set_screws},
+]
+
+
+def plain_washers(pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 97.1 plain washers, grade A (table 6-1-157, the middle column group): bore d1, outside d2 and
+    thickness h by thread size, preferred and non-preferred sizes."""
+    rows_t = _inventory_rows("6-1-157")
+    rows, issues = [], []
+    preferred = True
+    for r in rows_t[2:]:
+        if _cell(r, 0):
+            preferred = "非" not in _cell(r, 0)
+        for size, d1, d2, h in zip(r[1], r[5], r[6], r[7]):
+            if _txt(d1) is None:
+                continue
+            d = float(size)
+            row = {"designation": f"M{d:g}", "d": d, "preferred": preferred, "d1": num(d1), "d2": num(d2), "h": num(h)}
+            if not (d < row["d1"] < row["d2"] and 0 < row["h"] < row["d1"]):
+                row["status"] = "unverified"
+                issues.append(f"M{d:g}: d < d1 < d2 and h < d1 do not hold")
+            rows.append(row)
+    rows.sort(key=lambda x: x["d"])
+    return rows, issues
+
+
+SPECS += [
+    {"id": "GB/T 97.1", "year": 2002, "iso": "ISO 7089", "key": "designation", "vol": 2, "pages": [175],
+     "description_zh": "平垫圈 A 级（GB/T 97.1）：按螺纹规格给出内径 d1、外径 d2 和厚度 h，含优选与非优选尺寸。螺栓、螺柱和地脚螺栓连接的螺母下垫圈。",
+     "description_en": "Plain washers, grade A (GB/T 97.1): bore d1, outside diameter d2 and thickness h by thread size, preferred and non-preferred sizes. The washer under the nut of bolt, stud and anchor bolt joints.",
+     "title": "Plain washers - Normal series", "title_zh": "平垫圈 A 级", "family": "plain_washer",
+     "table": "平垫圈 C 级、平垫圈 A 级、平垫圈倒角型 A 级（表 6-1-157，摘自 GB/T 95、GB/T 97.1、GB/T 97.2—2002）",
+     "columns": {"designation": "thread size", "d": "thread diameter, mm", "preferred": "preferred size", "d1": "bore, mm", "d2": "outside diameter, mm", "h": "thickness, mm"},
+     "extract": plain_washers},
+]
+
+
+def rivet_holes(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 152.1 rivet holes (table 6-2-4): hole d0 for fine assembly (d 0.6..16) and coarse assembly
+    (d 10..36) by rivet diameter d."""
+    rows_t = _inventory_rows("6-2-4")
+    blocks = [(rows_t[0], rows_t[1], None), (rows_t[2], rows_t[3], rows_t[4])]
+    rows, issues = [], []
+    for d_row, fine_row, coarse_row in blocks:
+        for j in range(3, len(d_row)):
+            d = _txt(_cell(d_row, j))
+            if d is None:
+                continue
+            r = {"designation": f"{d:g}", "d": d, "d0_fine": _txt(_cell(fine_row, j)), "d0_coarse": _txt(_cell(coarse_row, j)) if coarse_row else None}
+            if not all(x is None or x > d for x in (r["d0_fine"], r["d0_coarse"])) or (r["d0_fine"] or r["d0_coarse"]) is None:
+                r["status"] = "unverified"
+                issues.append(f"d {d:g}: d0 > d does not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def _multiple(text: str, unit: str) -> float | None:
+    m = re.search(rf"(\d+(?:\.\d+)?)\s*{unit}", text)
+    return float(m.group(1)) if m else None
+
+
+def rivet_spacing(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 152.1 rivet pitch and edge distances (table 6-2-2) as multiples of the hole d0 and of the
+    thinner plate δ, plus note 3's recommendation for non-ferrous or mixed materials (multiples of the
+    rivet d)."""
+    names = {"外排": "pitch_outer", "中间排 构件受压": "pitch_middle_compression", "中间排 构件受拉": "pitch_middle_tension",
+             "平行于载荷的方向 e1": "edge_e1", "垂直于载荷的方向 e2 切割边": "edge_e2_sheared", "垂直于载荷的方向 e2 轧制边": "edge_e2_rolled"}
+    rows, issues = [], []
+    for _, t in _ocr_tables(["6-2-2"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            mn = c["最小允许距离"]
+            r = {"designation": names[c["位置与方向"]], "basis": "d0", "max_d0": _multiple(c["最大允许距离（取两者的小值）"], "d0"),
+                 "max_delta": _multiple(c["最大允许距离（取两者的小值）"], "δ"),
+                 "min_chain": _multiple(mn.split("；")[0], "d0"), "min_staggered": _multiple(mn.split("；")[-1], "d0")}
+            if not (r["max_d0"] and r["max_delta"] and r["min_chain"] and r["min_chain"] <= r["min_staggered"] < r["max_d0"]):
+                r["status"] = "unverified"
+                issues.append(f"{r['designation']}: min < max does not hold")
+            rows.append(r)
+        note = next((n for n in t["notes"] if n.startswith("3.")), "")
+        m = re.search(r"d = 1\.5δ\+2mm；间距 t = \(2\.5~3\)d；边距 e1 ≥ d，e2 ≥ \(1\.8~2\)d", note)
+        if not m:
+            issues.append("note 3: non-ferrous recommendation not found")
+            continue
+        rows += [{"designation": "nonferrous_pitch", "basis": "d", "min_chain": 2.5, "min_staggered": 2.5, "max_d0": None, "max_delta": None, "recommended_max": 3.0},
+                 {"designation": "nonferrous_edge_e1", "basis": "d", "min_chain": 1.0, "min_staggered": 1.0, "max_d0": None, "max_delta": None},
+                 {"designation": "nonferrous_edge_e2", "basis": "d", "min_chain": 1.8, "min_staggered": 1.8, "max_d0": None, "max_delta": None, "recommended_max": 2.0},
+                 {"designation": "nonferrous_diameter", "basis": "δ", "factor": 1.5, "plus_mm": 2.0}]
+    return rows, issues
+
+
+def solid_rivets(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 867 half round head rivets (table 6-2-12, vision transcription of the rotated page): head
+    dk, k, R and the lengths of the l series within the printed range; d 2..10 are commercial sizes."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-2-12"]):
+        series, _ = _series(next(n for n in t["notes"] if n.startswith("l 系列")).split(":", 1)[1])
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            d = float(c["d 公称"].strip("()"))
+            span = _span(c["GB/T 867 l"])
+            r = {"designation": f"{d:g}", "d": d, "avoid": c["d 公称"].startswith("("), "commercial": 2 <= d <= 10,
+                 "dk": _txt(c["GB/T 867 dk max"]), "k": _txt(c["GB/T 867 k max"]), "R": _txt(c["GB/T 867 R≈"]), "r": _txt(c["r"]),
+                 "lengths": [l for l in series if span and span[0] <= l <= span[1]]}
+            if not (span and r["lengths"] and r["lengths"][0] == span[0] and r["lengths"][-1] == span[1] and d < r["dk"] and r["k"] < r["dk"] / 2 + 1e-9):
+                r["status"] = "unverified"
+                issues.append(f"p{page} d {d:g}: d < dk, k <= dk/2 and a length range on the l series do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def blind_rivets(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 12618.1 open end blind rivets with dome head (table 6-2-16, vision transcription): body d,
+    head dk and k, mandrel dm and p, blind side length b = l_max + x, hole, the recommended grip range for
+    every length, and the grade 10 / 11 shear and tensile loads."""
+    rows, issues = [], []
+    tables = [t for _, t in _ocr_tables(["6-2-16"])]
+    body, grip, loads = tables
+    groups = [c.removeprefix("d=").split(", ") for c in grip["columns"][2:]]
+    load = {r[0]: [num(x) for x in r[1:]] for r in loads["rows"]}
+    for raw in body["rows"]:
+        c = dict(zip(body["columns"], raw))
+        size = c["d 公称"]
+        d = float(size)
+        g = next(i for i, grp in enumerate(groups) if size in grp)
+        cells = [(num(gr[0]), num(gr[1]), _span(gr[2 + g])) for gr in grip["rows"]]
+        hole_max, hole_min = (num(x) for x in c["铆钉孔直径(最大/最小)"].split("/"))
+        r = {"designation": f"{d:g}", "d": d, "d_max": num(c["d max"]), "d_min": num(c["d min"]), "dk_max": num(c["dk max"]), "dk_min": num(c["dk min"]),
+             "k_max": num(c["k max"]), "dm_max": num(c["钉芯 dm max"]), "p_min": num(c["钉芯 p min"]),
+             "b_extra": num(c["盲区长度 b max"].removeprefix("l_max+")), "hole_max": hole_max, "hole_min": hole_min,
+             "lengths": [l for l, _, sp in cells if sp], "l_max": [lm for _, lm, sp in cells if sp], "grip": [list(sp) for _, _, sp in cells if sp],
+             "shear_10_N": load[size][0], "tensile_10_N": load[size][1], "shear_11_N": load[size][2], "tensile_11_N": load[size][3],
+             "mandrel_break_max_N": load[size][4], "countersunk_12617": d not in (6.0, 6.4)}
+        ok = (abs(r["d_max"] - (d + 0.08)) < 1e-6 and abs(r["d_min"] - (d - 0.15)) < 1e-6 and abs(r["dk_max"] - round(2.1 * d, 1)) <= 0.05
+              and -0.05 <= r["k_max"] - 0.415 * d < 0.1 and r["d_max"] < r["hole_min"] < r["hole_max"] and r["dm_max"] < d
+              and all(lo < hi <= l for l, (lo, hi) in zip(r["lengths"], r["grip"])) and r["grip"] == sorted(r["grip"]))
+        if not ok:
+            r["status"] = "unverified"
+            issues.append(f"d {d:g}: note 3 (d +0.08/-0.15, dk 2.1d, k 0.415d rounded up to 0.1), d < hole, grip below l and rising do not hold")
+        rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {"id": "GB/T 152.1", "year": 1988, "iso": None, "key": "designation", "vol": 2, "pages": [218],
+     "description_zh": "铆钉用通孔直径（GB/T 152.1）：按铆钉公称直径 d 给出精装配（d 0.6~16）和粗装配（d 10~36）的钉孔直径 d0。实心铆钉连接的钉孔尺寸。",
+     "description_en": "Rivet holes (GB/T 152.1): hole diameter d0 for fine assembly (d 0.6..16) and coarse assembly (d 10..36) by nominal rivet diameter d. The hole size of solid rivet joints.",
+     "title": "Rivets - Clearance holes", "title_zh": "铆钉用通孔直径", "family": "riveted_lap", "table": "铆钉用通孔直径（表 6-2-4，摘自 GB/T 152.1—1988）",
+     "columns": {"designation": "rivet diameter d", "d": "rivet diameter, mm", "d0_fine": "hole for fine assembly, mm", "d0_coarse": "hole for coarse assembly, mm"},
+     "extract": rivet_holes},
+    {**_OCR, "id": "Rivet spacing", "year": 1988, "iso": None, "pages": [217],
+     "description_zh": "铆钉孔间距（GB/T 152.1，表 6-2-2）：间距 t 与边距 e1（平行于载荷）、e2（垂直于载荷，切割边/轧制边）的最小与最大允许值，按钉孔直径 d0 与较薄板厚 δ 的倍数给出（最大值取两者小值）；另含表注 3 对有色金属或异种材料铆缝的推荐（d = 1.5δ+2，t = (2.5~3)d，e1 ≥ d，e2 ≥ (1.8~2)d）。用于铆缝排列的校核。",
+     "description_en": "Rivet pitch and edge distances (GB/T 152.1, table 6-2-2): minimum and maximum pitch t and edge distances e1 (along the load) and e2 (across the load, sheared or rolled edge) as multiples of the hole d0 and of the thinner plate δ (the maximum is the smaller of the two), plus note 3's recommendation for non-ferrous or mixed materials (d = 1.5δ + 2, t = (2.5..3)d, e1 >= d, e2 >= (1.8..2)d). Used to check rivet layouts.",
+     "title": "Rivets - Pitch and edge distances", "title_zh": "铆钉孔间距", "family": "riveted_lap", "table": "铆钉孔间距（表 6-2-2，摘自 GB/T 152.1—1988）",
+     "columns": {"designation": "rule", "basis": "the diameter the multiples refer to: d0 (hole) or d (rivet); δ for the diameter rule",
+                 "min_chain": "minimum, chain rows, multiple of the basis", "min_staggered": "minimum, staggered rows, multiple of the basis",
+                 "max_d0": "maximum, multiple of d0", "max_delta": "maximum, multiple of the thinner plate δ (the smaller maximum applies)",
+                 "recommended_max": "upper end of note 3's recommended range, multiple of d", "factor": "d = factor δ + plus_mm", "plus_mm": "mm"},
+     "extract": rivet_spacing},
+    {**_OCR, "id": "GB/T 867", "year": 1986, "iso": None, "pages": [225],
+     "description_zh": "半圆头铆钉（GB/T 867）：按公称直径 d 给出头部直径 dk、头高 k、球半径 R、过渡圆角 r 与 l 系列中的长度；d = 2~10 为商品规格。冷铆实心铆钉，钉孔按 GB/T 152.1，长度按 l = ∑δ + 1.4d（有色金属）或 1.12∑δ + 1.4d（钢）。",
+     "description_en": "Half round head rivets (GB/T 867): head diameter dk, head height k, head radius R, fillet r and the lengths of the l series by nominal diameter d; d 2..10 are commercial sizes. Cold driven solid rivets; holes after GB/T 152.1, length l = Σδ + 1.4d (non-ferrous) or 1.12Σδ + 1.4d (steel).",
+     "title": "Half round head rivets", "title_zh": "半圆头铆钉", "family": "riveted_lap", "table": "半圆头铆钉、沉头铆钉（表 6-2-12，摘自 GB/T 867、GB/T 869—1986）",
+     "columns": {"designation": "nominal diameter d", "d": "shank diameter, mm", "avoid": "printed in brackets", "commercial": "commercial size (note 1)",
+                 "dk": "head diameter max, mm", "k": "head height max, mm", "R": "head radius, mm", "r": "fillet under the head max, mm",
+                 "lengths": "lengths of the l series within the printed range, mm"},
+     "extract": solid_rivets},
+    {**_OCR, "id": "GB/T 12618.1", "year": 2006, "iso": "ISO 15977", "pages": [228],
+     "description_zh": "开口型平圆头抽芯铆钉（GB/T 12618.1，10、11 级铝合金钉体，钢钉芯）：按公称直径给出钉体 d、头部 dk 和 k、钉芯 dm 和 p、盲区长度 b、铆钉孔直径、每个长度的推荐铆接范围（铆接厚度），以及剪切、拉力和钉芯断裂载荷。用于薄板单面铆接的选型与校核。GB/T 12617.1 开口型沉头抽芯铆钉同表（无 d 6、6.4）。",
+     "description_en": "Open end blind rivets with dome head (GB/T 12618.1, aluminium alloy body grades 10 and 11, steel mandrel): body d, head dk and k, mandrel dm and p, blind side length b, rivet hole, the recommended grip range for every length, and shear, tensile and mandrel break loads by nominal diameter. Used to choose and check one-side riveting of sheets. GB/T 12617.1 countersunk blind rivets share the table (no d 6, 6.4).",
+     "title": "Open end blind rivets with break pull mandrel and protruding head", "title_zh": "开口型平圆头抽芯铆钉", "family": "riveted_lap",
+     "table": "开口型沉头抽芯铆钉、开口型平圆头抽芯铆钉（表 6-2-16，摘自 GB/T 12617.1、GB/T 12618.1—2006）",
+     "columns": {"designation": "nominal diameter d", "d": "nominal diameter, mm", "d_max": "body diameter max, mm", "d_min": "body diameter min, mm",
+                 "dk_max": "head diameter max, mm", "dk_min": "head diameter min, mm", "k_max": "head height max, mm", "dm_max": "mandrel diameter max, mm",
+                 "p_min": "mandrel length min, mm", "b_extra": "blind side length b max = l_max + b_extra, mm", "hole_max": "rivet hole max, mm", "hole_min": "rivet hole min, mm",
+                 "lengths": "nominal lengths l (= min), mm", "l_max": "l max for each length, mm", "grip": "recommended grip [min, max] for each length, mm",
+                 "shear_10_N": "grade 10 shear load min, N", "tensile_10_N": "grade 10 tensile load min, N", "shear_11_N": "grade 11 shear load min, N",
+                 "tensile_11_N": "grade 11 tensile load min, N", "mandrel_break_max_N": "mandrel break load max, N", "countersunk_12617": "GB/T 12617.1 has this size (note 1)"},
+     "extract": blind_rivets},
+]
+
+
+def _deviation_tables(tables: list[str]) -> dict[str, list[list[float]]]:
+    """Limit deviation tables of GB/T 1800.2 (handbook vol. 1, 2.6): a header row names the deviation
+    letters (a letter covers the columns up to the next one), the next row the grades; data rows are
+    'over, to' then [upper, lower] per column. Deviations are in µm; columns at or right of a 'mm'
+    unit cell (the H table from IT12 on) are converted. Returns zone -> [[over, to, upper, lower], ...]."""
+    out: dict[str, list[list[float]]] = {}
+    for table in tables:
+        letters: dict[int, str] = {}
+        grades: dict[int, str] = {}
+        mm_from = None
+        for r in _inventory_rows(table):
+            first = _cell(r, 0)
+            if first.startswith("公称尺寸"):
+                starts = [i for i in range(len(r)) if _cell(r, i).startswith("公称尺寸")]
+                letters, cur = {}, None
+                for i in range(len(r)):
+                    if i in starts:
+                        cur = None
+                    elif re.fullmatch(r"[A-Za-z]{1,2}", _cell(r, i)):
+                        cur = _cell(r, i)
+                    if cur:
+                        letters[i] = cur
+                mm_from, grades = None, {}
+                continue
+            if first in ("", "大于") and not grades and any(_cell(r, i).isdigit() for i in letters):
+                grades = {i: _cell(r, i) for i in letters if _cell(r, i).isdigit()}
+                continue
+            mm = [i for i in range(len(r)) if _cell(r, i) == "mm"]
+            if mm:
+                mm_from = mm[0]
+                continue
+            for i, g in grades.items():
+                left = max(k for k in range(i) if k not in letters)
+                over, to = _cell(r, left - 1), _cell(r, left)
+                if not re.fullmatch(r"\d+", to) or not re.fullmatch(r"—|\d+", over) or len(r[i]) != 2:
+                    continue
+                try:
+                    up, lo = (float(x.replace("−", "-")) for x in r[i])
+                except ValueError:
+                    continue
+                scale = 1000.0 if mm_from is not None and i >= mm_from else 1.0
+                out.setdefault(f"{letters[i]}{g}", []).append([0.0 if over == "—" else float(over), float(to), up * scale, lo * scale])
+    return out
+
+
+def limit_deviations(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 1800.2 limit deviations of hole H and shafts a..u (handbook tables 2-2-16, 2-2-27..2-2-31,
+    2-2-34..2-2-39), one row per tolerance zone with its size ranges. Shaft h (tables 2-2-32/33 are not
+    in the inventory) is derived from GB/T 1800.1: es = 0, ei = -IT (the definition of h; labelled).
+    Every range is checked: upper - lower equals the GB/T 1800.1 IT value of its grade."""
+    import json
+
+    it = json.loads((Path(__file__).resolve().parents[2] / "forgespec_geo" / "data" / "library" / "L1" / "gb-t-1800.1.json").read_text(encoding="utf-8"))["rows"]
+
+    def it_um(over: float, to: float, grade: str) -> float | None:
+        row = next((x for x in it if x["over_mm"] <= over and to <= x["to_mm"]), None)
+        return row.get(f"IT{grade}_um") if row else None
+
+    zones = _deviation_tables(["2-2-16", "2-2-27", "2-2-28", "2-2-29", "2-2-30", "2-2-31", "2-2-34", "2-2-35", "2-2-36", "2-2-37", "2-2-38", "2-2-39"])
+    for g in range(1, 19):
+        zones[f"h{g}"] = [[x["over_mm"], x["to_mm"], 0.0, -x[f"IT{g}_um"]] for x in it if x.get(f"IT{g}_um") is not None and x["to_mm"] <= 3150]
+    rows, issues = [], []
+    for zone in sorted(zones, key=lambda z: (z[0].islower(), z.rstrip("0123456789"), int(re.sub(r"\D", "", z)))):
+        m = re.fullmatch(r"([A-Za-z]+)(\d+)", zone)
+        ranges = sorted(zones[zone])
+        bad = [f"{o:g}-{t:g}" for o, t, up, lo in ranges if it_um(o, t, m.group(2)) is None or abs((up - lo) - it_um(o, t, m.group(2))) > 1e-6]
+        r = {"designation": zone, "letter": m.group(1), "grade": int(m.group(2)), "kind": "hole" if zone[0].isupper() else "shaft",
+             "derived": zone[0] == "h", "ranges": ranges}
+        if bad:
+            r["status"] = "unverified"
+            issues.append(f"{zone}: upper - lower != IT{m.group(2)} for {', '.join(bad[:4])} as printed (checked on the page image: a 1 µm misprint)")
+        rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {"id": "GB/T 1800.2", "year": 2009, "iso": "ISO 286-2", "key": "designation", "vol": 1, "pages": [976, 989, 990, 991, 992, 993, 997, 998, 999, 1000, 1001, 1002],
+     "description_zh": "孔与轴的极限偏差（GB/T 1800.2）：按公差带代号（孔 H，轴 a~u）给出各公称尺寸段的上、下极限偏差（µm）。轴 h 由 GB/T 1800.1 标准公差推得（es = 0，ei = −IT）。用于计算配合的极限间隙或过盈（间隙配合、过渡配合、过盈配合）。",
+     "description_en": "Limit deviations of holes and shafts (GB/T 1800.2): upper and lower deviations (µm) per nominal size range for tolerance zones of hole H and shafts a..u. Shaft h is derived from the GB/T 1800.1 standard tolerances (es = 0, ei = -IT). Used to compute the limit clearances or interferences of a fit (clearance, transition, interference).",
+     "title": "Limits and fits - Limit deviations of holes and shafts", "title_zh": "孔与轴的极限偏差", "family": "fitted_pair",
+     "table": "孔与轴的极限偏差数值（表 2-2-16、2-2-27~2-2-31、2-2-34~2-2-39，摘自 GB/T 1800.2—2009）",
+     "columns": {"designation": "tolerance zone, e.g. H7, s6", "letter": "fundamental deviation", "grade": "IT grade", "kind": "hole or shaft",
+                 "derived": "h zones derived from GB/T 1800.1 (es = 0, ei = -IT)", "ranges": "[over mm, to mm, upper µm, lower µm] per size range"},
+     "extract": limit_deviations},
+]
+
+
+def rect_splines(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 1144 rectangular splines (table 6-3-40, vision transcription): one row per size of the light
+    and medium series with N, minor d, major D, key width B, chamfer C, fillet r and the reference d1, a."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-3-40"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            for series, zh in (("light", "轻系列"), ("medium", "中系列")):
+                spec_ = c[f"{zh} 规格 N×d×D×B"]
+                if spec_ == "—":
+                    continue
+                n, d, D, B = (float(x) for x in spec_.split("×"))
+                r = {"designation": spec_.replace("×", "x"), "series": series, "N": int(n), "d": d, "D": D, "B": B,
+                     "C": num(c[f"{zh} C"]), "r": num(c[f"{zh} r"]), "d1_min": _txt(c[f"{zh} d1(最小)"]), "a_min": _txt(c[f"{zh} a(最小)"])}
+                ok = (d == float(c["小径 d"]) and d < D and B < d and r["r"] < r["C"] and n in (6, 8, 10)
+                      and (r["d1_min"] is None or r["d1_min"] < d) and n * B < math.pi * d)
+                if not ok:
+                    r["status"] = "unverified"
+                    issues.append(f"p{page} {spec_}: d < D, B < d, r < C, N in 6/8/10, d1 < d and N B < pi d do not hold")
+                rows.append(r)
+    return rows, issues
+
+
+def spline_tolerances(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 1144 tolerance zones (table 6-3-43, vision transcription) by use and assembly type."""
+    uses = {"一般用": "general", "精密传动用": "precision"}
+    types = {"滑动": "sliding", "紧滑动": "close_sliding", "固定": "fixed"}
+    rows, issues = [], []
+    for page, t in _ocr_tables(["6-3-43"]):
+        for raw in t["rows"]:
+            c = dict(zip(t["columns"], raw))
+            key = f"{uses[c['用途']]}/{types[c['装配型式']]}" + ("" if c["用途"] == "一般用" else f"/{c['内花键 d']}")
+            r = {"designation": key, "use": uses[c["用途"]], "fit_type": types[c["装配型式"]], "hole_d": c["内花键 d"], "hole_D": c["内花键 D"],
+                 "hole_B": c["内花键 B 拉削后不热处理"].split(",")[-1], "hole_B_hardened": c["内花键 B 拉削后热处理"].split(",")[-1],
+                 "shaft_d": c["外花键 d"], "shaft_D": c["外花键 D"], "shaft_B": c["外花键 B"]}
+            if not (r["hole_d"][0] == "H" and r["shaft_d"][0] in "fgh" and r["shaft_D"] == "a11"):
+                r["status"] = "unverified"
+                issues.append(f"{key}: hole H, shaft f/g/h and D a11 do not hold")
+            rows.append(r)
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 1144", "year": 2001, "iso": "ISO 14", "pages": [278],
+     "description_zh": "矩形花键基本尺寸系列（GB/T 1144，小径定心）：轻系列与中系列的规格 N×d×D×B（键数、小径、大径、键宽）、倒角 C、圆角 r 和参考尺寸 d1、a。用于花键轴与花键毂的建模和标记。",
+     "description_en": "Rectangular splines (GB/T 1144, minor diameter centring): light and medium series sizes N x d x D x B (keys, minor diameter, major diameter, key width), chamfer C, fillet r and the reference d1 and a. Used to model and designate spline shafts and hubs.",
+     "title": "Straight-sided splines - Dimensions", "title_zh": "矩形花键基本尺寸系列", "family": "spline_joint",
+     "table": "矩形花键基本尺寸系列（表 6-3-40，摘自 GB/T 1144—2001）",
+     "columns": {"designation": "N x d x D x B, e.g. 6x26x30x6", "series": "light or medium", "N": "number of keys", "d": "minor diameter, mm", "D": "major diameter, mm",
+                 "B": "key width, mm", "C": "chamfer, mm", "r": "fillet, mm", "d1_min": "reference d1 min, mm", "a_min": "reference a min, mm"},
+     "extract": rect_splines},
+    {**_OCR, "id": "GB/T 1144 tolerances", "year": 2001, "iso": None, "pages": [280],
+     "description_zh": "矩形花键的尺寸公差带（GB/T 1144，表 6-3-43）：一般用与精密传动用的内、外花键小径 d、大径 D、键（槽）宽 B 的公差带，按装配型式（滑动、紧滑动、固定）。用于花键副的配合标记和间隙计算。",
+     "description_en": "Tolerance zones of rectangular splines (GB/T 1144, table 6-3-43): zones of the minor diameter d, major diameter D and key (slot) width B of hub and shaft for general and precision use by assembly type (sliding, close sliding, fixed). Used for the spline pair's fit designation and clearances.",
+     "title": "Straight-sided splines - Tolerance zones", "title_zh": "矩形花键的尺寸公差带", "family": "spline_joint",
+     "table": "矩形花键的尺寸公差带和表面粗糙度 Ra（表 6-3-43）",
+     "columns": {"designation": "use/fit_type[/hub d zone]", "use": "general or precision", "fit_type": "sliding, close_sliding or fixed", "hole_d": "hub minor diameter zone",
+                 "hole_D": "hub major diameter zone", "hole_B": "hub slot width zone, broached and not heat treated (precision: H9 unless the key side clearance is controlled, note 1)",
+                 "hole_B_hardened": "hub slot width zone after heat treatment", "shaft_d": "shaft minor diameter zone", "shaft_D": "shaft major diameter zone", "shaft_B": "shaft key width zone"},
+     "extract": spline_tolerances},
+]
+
+
+def lip_seals(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 13871.1 rotary shaft lip seals (table 11-5-18, vision transcription): seal d1 x D x b with the
+    shaft lead-in (d1 - d2 max) and housing bore depth a, chamfer c and corner radius r. The bore depth
+    exceeds the seal width by 0.9 mm up to b 10 and by 1.2 mm from b 12, which every row must show."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["11-5-18"]):
+        for raw in t["rows"]:
+            d1_txt, D, b, lead, a, c, r_max = raw
+            d1 = float(d1_txt.strip("()"))
+            c_lo, c_hi = _range(c)
+            r = {"designation": f"{d1:g}x{float(D):g}x{float(b):g}", "d1": d1, "D": float(D), "b": float(b),
+                 "avoid": d1_txt.startswith("("), "lead_in_max": float(lead), "a_min": float(a), "c_min": c_lo, "c_max": c_hi, "r_max": float(r_max)}
+            extra = r["a_min"] - r["b"]
+            if not (d1 < r["D"] and r["b"] in (7, 8, 10, 12, 15, 20) and abs(extra - (0.9 if r["b"] <= 10 else 1.2)) < 1e-6 and r["lead_in_max"] < r["D"] - d1):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {r['designation']}: d1 < D, b in the series, a = b + 0.9 (b <= 10) or b + 1.2 and lead-in < D - d1 do not hold")
+            rows.append(r)
+    prev = None
+    for r in rows:
+        if prev and (r["d1"] < prev["d1"] or r["b"] < prev["b"] or r["lead_in_max"] < prev["lead_in_max"]):
+            issues.append(f"{r['designation']}: d1, b and d1 - d2 must not fall along the table")
+        prev = r
+    return rows, issues
+
+
+def felt_rings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Felt ring seals and their grooves (table 11-5-3, vision transcription), keyed by shaft d. The ring
+    (D, d1, B) is squeezed into the groove (D0, d0, b): every row must show D - D0 and B - b of 1 or 2 mm,
+    d - d1 of 1 or 2 mm (the ring grips the shaft) and d0 - d of 1 to 3 mm (the cap clears it)."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["11-5-3"]):
+        for raw in t["rows"]:
+            d, D, d1, B, mass, D0, d0, b, steel, iron = raw
+            r = {"designation": f"{float(d):g}", "d": float(d), "D": float(D), "d1": float(d1), "B": float(B), "mass_kg": float(mass),
+                 "D0": float(D0), "d0": float(d0), "b": float(b), "delta_steel_min": num(steel), "delta_cast_iron_min": num(iron)}
+            if not (1 <= r["D"] - r["D0"] <= 2 and 1 <= r["B"] - r["b"] <= 2 and 1 <= r["d"] - r["d1"] <= 2 and 1 <= r["d0"] - r["d"] <= 3):
+                r["status"] = "unverified"
+                issues.append(f"p{page} d {d}: D - D0, B - b, d - d1 in 1..2 and d0 - d in 1..3 do not hold"
+                              + (f" (d - d1 = {r['d'] - r['d1']:g} where every other row has 1 or 2: a misprinted d1)" if r["d"] - r["d1"] > 2 else ""))
+            rows.append(r)
+    return rows, issues
+
+
+def labyrinth_grooves(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/ZQ 4245 labyrinth grooves (table 11-4-15, vision transcription) by shaft range: groove radius R,
+    pitch t, slot width b; bore d1 = d + 1 and length a_min = n t + R are formulas of every row. The
+    printed pitch is three groove radii in every row."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["11-4-15"]):
+        for raw in t["rows"]:
+            rng, R, pitch, b, *_ = raw
+            m = re.fullmatch(r">?(\d+)(?:~(\d+))?", rng)
+            over = float(m.group(1)) if rng.startswith(">") else None
+            lo = float(m.group(1))
+            r = {"designation": rng, "d_min": lo if over is None else None, "d_over": over, "d_to": float(m.group(2)) if m.group(2) else None,
+                 "R": float(R), "t": float(pitch), "b": float(b), "n_min": 2, "n_max": 4, "n_usual": 3}
+            if abs(r["t"] - 3 * r["R"]) > 1e-6:
+                r["status"] = "unverified"
+                issues.append(f"p{page} {rng}: t = 3R does not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def cap_flanges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Bearing housing boss face sizes (table 17-1-10, vision transcription) by housing bore D: cap bolt
+    circle D1, boss face D2, cap bolt d4 and count n1. Every column must rise with D, and the bolt holes
+    must clear the bore and the rim: D1 - D >= 2 d4 and D2 - D1 >= 1.8 d4."""
+    rows, issues = [], []
+    prev = None
+    for page, t in _ocr_tables(["17-1-10"]):
+        for D, D1, D2, d4, n in t["rows"]:
+            r = {"designation": f"{float(D):g}", "D": float(D), "D1": float(D1), "D2": float(D2), "d4": d4, "n1": int(n)}
+            size = float(d4[1:])
+            ok = r["D1"] - r["D"] >= 2 * size and r["D2"] - r["D1"] >= 1.8 * size
+            if prev and not (r["D"] > prev["D"] and r["D1"] > prev["D1"] and r["D2"] > prev["D2"] and size >= float(prev["d4"][1:]) and r["n1"] >= prev["n1"]):
+                ok = False
+            if not ok:
+                r["status"] = "unverified"
+                issues.append(f"p{page} D {D}: D1 - D >= 2 d4, D2 - D1 >= 1.8 d4 and rising columns do not hold")
+            rows.append(r)
+            prev = r
+    return rows, issues
+
+
+_SEAL_OCR = {**_OCR, "vol": 3}
+SPECS += [
+    {**_SEAL_OCR, "id": "GB/T 13871.1", "year": 2007, "iso": None, "pages": [416, 417],
+     "description_zh": "密封元件为弹性体材料的旋转轴唇形密封圈（油封）基本尺寸（GB/T 13871.1）：密封圈内径 d1（与轴公称直径相同）、外径 D、宽度 b，轴导入倒角的直径差 d1−d2，腔体内孔深度 a、倒角长 c 和圆角 r。按“d1×D×b”查，括号内的为国内补充规格。用于轴承透盖、箱体孔内的油封选型和孔深校核（工作压力 ≤ 0.05 MPa）。",
+     "description_en": "Rotary shaft lip seals with elastomeric sealing elements (GB/T 13871.1): seal bore d1 (the shaft's nominal diameter), outside diameter D and width b, the shaft lead-in diameter difference d1 - d2, and the housing bore depth a, chamfer c and corner radius r, keyed by d1 x D x b; sizes in brackets are domestic additions. Used to choose the seal of a through end cap or housing bore and check the bore depth (pressure up to 0.05 MPa).",
+     "title": "Rotary shaft lip-type seals incorporating elastomeric sealing elements - Nominal dimensions and tolerances", "title_zh": "旋转轴唇形密封圈 基本尺寸",
+     "family": "lip_seal", "table": "旋转轴唇形密封圈基本尺寸（表 11-5-18，摘自 GB/T 13871.1—2007）",
+     "columns": {"designation": "d1 x D x b, e.g. 40x62x8", "d1": "seal bore = nominal shaft diameter, mm", "D": "outside diameter = housing bore, mm", "b": "width, mm",
+                 "avoid": "printed in brackets: a domestic addition (note 1)", "lead_in_max": "shaft lead-in d1 - d2 max, mm (also the minimum radius of a rounded lead-in, note 5)",
+                 "a_min": "housing bore depth min, mm", "c_min": "housing bore chamfer length min, mm", "c_max": "housing bore chamfer length max, mm", "r_max": "housing bore corner radius max, mm"},
+     "extract": lip_seals},
+    {**_SEAL_OCR, "id": "Felt ring seal", "no_standard": True, "year": None, "iso": None, "pages": [385],
+     "description_zh": "毡圈油封及槽尺寸（表 11-5-3）：按轴径 d（f9）给出毡圈外径 D、内径 d1、宽度 B 和质量，以及端盖梯形槽的 D0、d0、b 和槽处最小壁厚 δ（钢、铸铁端盖）。毡圈压入槽中，外径和宽度比槽大 1~2 mm，内径比轴小 1~2 mm。用于线速度小于 5 m/s 的脂润滑轴承端盖密封。手册该表未注明标准号。",
+     "description_en": "Felt ring seals and grooves (table 11-5-3): by shaft diameter d (f9), the felt ring's outside diameter D, bore d1, width B and mass, and the cap's trapezoidal groove D0, d0, b with the minimum wall δ at the groove for steel and cast iron caps. The ring is squeezed into the groove: D and B 1-2 mm over the groove, d1 1-2 mm under the shaft. For end caps of grease-lubricated bearings below 5 m/s. The handbook prints no standard number for the table.",
+     "title": "Felt ring seals and grooves", "title_zh": "毡圈油封及槽", "family": "seal_end_cap", "table": "毡圈油封及槽尺寸（表 11-5-3）",
+     "columns": {"designation": "shaft diameter d", "d": "shaft diameter (f9), mm", "D": "ring outside diameter, mm", "d1": "ring bore, mm", "B": "ring width, mm", "mass_kg": "ring mass, kg",
+                 "D0": "groove outside diameter (+0.5/0), mm", "d0": "cap bore at the groove (+0.1/0), mm", "b": "groove width at D0, mm (flanks 14° included, opening toward the shaft)",
+                 "delta_steel_min": "minimum cap wall δ at the groove, steel cap, mm (not printed for d 25..40)", "delta_cast_iron_min": "the same for a cast iron cap, mm"},
+     "extract": felt_rings},
+    {**_SEAL_OCR, "id": "JB/ZQ 4245", "year": 2006, "iso": None, "pages": [299],
+     "description_zh": "迷宫式密封槽（JB/ZQ 4245）：按轴径范围给出槽底圆半径 R、槽距 t、回油槽宽 b；端盖孔径 d1 = d + 1，迷宫段长度 a ≥ nt + R，槽数 n 一般 2~4、常用 3。用于轴承透盖的非接触迷宫密封。",
+     "description_en": "Labyrinth seal grooves (JB/ZQ 4245): by shaft range, groove bottom radius R, pitch t and oil return slot width b; cap bore d1 = d + 1, labyrinth length a >= n t + R, n usually 2 to 4, commonly 3. For non-contact labyrinth seals in through end caps.",
+     "title": "Labyrinth seal grooves", "title_zh": "迷宫式密封槽", "family": "seal_end_cap", "key": "designation",
+     "table": "迷宫式密封槽（表 11-4-15，摘自 JB/ZQ 4245—2006）",
+     "columns": {"designation": "shaft range as printed", "d_min": "shaft diameter from, mm (first row)", "d_over": "shaft diameter over, mm", "d_to": "shaft diameter up to, mm (null: no upper limit)",
+                 "R": "groove radius, mm", "t": "groove pitch, mm", "b": "oil return slot width, mm", "n_min": "fewest grooves", "n_max": "most grooves", "n_usual": "usual number of grooves"},
+     "extract": labyrinth_grooves},
+    {**_SEAL_OCR, "id": "Bearing cap flange", "no_standard": True, "year": None, "iso": None, "vol": 4, "pages": [129],
+     "description_zh": "轴承座凸缘端面尺寸（表 17-1-10）：按轴承座孔径（轴承外径）D 给出轴承盖螺栓分布圆 D1、轴承座凸缘端面直径 D2、轴承盖螺栓 d4 及其数目 n1。减速器箱体表 17-1-5 规定轴承盖螺栓和分布圆按此表选取。",
+     "description_en": "Bearing housing boss faces (table 17-1-10): by housing bore (bearing outside diameter) D, the bearing cap bolt circle D1, the boss face diameter D2, the cap bolt d4 and its count n1. Gearbox table 17-1-5 takes the cap bolts and bolt circle from this table.",
+     "title": "Bearing housing boss face and cap bolts", "title_zh": "轴承座凸缘端面尺寸", "family": "seal_end_cap", "table": "轴承座凸缘端面尺寸（表 17-1-10）",
+     "columns": {"designation": "housing bore D", "D": "housing bore = bearing outside diameter, mm", "D1": "cap bolt circle, mm", "D2": "boss face diameter, mm", "d4": "cap bolt thread", "n1": "number of cap bolts"},
+     "extract": cap_flanges},
+]
+
+
+def _thread_key(text: str) -> str:
+    return text.replace("×", "x").replace(" ", "")
+
+
+def _ocr_rows(caption: str, standard: str | None):
+    """(page, column -> cell) of the transcribed tables with this caption and printed standard."""
+    for page, t in _ocr_tables([caption]):
+        if t.get("standard") == standard:
+            for raw in t["rows"]:
+                yield page, dict(zip(t["columns"], raw))
+
+
+def _metric(thread: str) -> tuple[float, float] | None:
+    m = re.fullmatch(r"M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)", thread)
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def _flag(r: dict, ok: bool, issues: list[str], what: str) -> dict:
+    if not ok:
+        r["status"] = "unverified"
+        issues.append(f"{r['designation']}: {what} does not hold")
+    return r
+
+
+def grease_nipples(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7940.1 straight grease nipples (table 11-1-2, vision transcription): h1 < h < H and the
+    hexagon S over the thread."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("11-1-2", "JB/T 7940.1—1995"):
+        r = {"designation": _thread_key(c["d"]), "d": _thread_key(c["d"]), "H": float(c["H"]), "h": float(c["h"]), "h1": float(c["h1"]),
+             "S": float(c["S 基本尺寸"]), "ball": float(c["钢球"])}
+        size = float(re.match(r"M(\d+)", r["d"]).group(1))
+        rows.append(_flag(r, r["h1"] < r["h"] < r["H"] and r["S"] > size, issues, "h1 < h < H and S > d"))
+    return rows, issues
+
+
+def oil_cups(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7940.3 screw-cap oil cups (table 11-1-2, vision transcription) keyed by minimum capacity.
+    Every row must show H < h, Lmax >= h + l (the cap unscrewed stays over the thread), S under the cap
+    and D rising with the capacity."""
+    rows, issues = [], []
+    prev = None
+    for _, c in _ocr_rows("11-1-2", "JB/T 7940.3—1995"):
+        r = {"designation": c["最小容量/cm3"], "capacity_cm3": float(c["最小容量/cm3"]), "d": _thread_key(c["d"]), "l": float(c["l"]),
+             "H": float(c["H"]), "h": float(c["h"]), "h1": float(c["h1"]), "d1": float(c["d1"]), "D_A": num(c["D A 型"]),
+             "D_B": float(c["D B 型"]), "L_max": float(c["Lmax"]), "S": float(c["S 基本尺寸"])}
+        ok = r["H"] < r["h"] and r["L_max"] >= r["h"] + r["l"] and r["S"] < min(x for x in (r["D_A"], r["D_B"]) if x)
+        if prev:
+            ok = ok and r["capacity_cm3"] > prev["capacity_cm3"] and r["D_B"] >= prev["D_B"]
+        rows.append(_flag(r, ok, issues, "H < h, Lmax >= h + l, S < D and rising capacity and D"))
+        prev = r
+    return rows, issues
+
+
+def press_gauges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7941.1 press-fit round oil gauges (table 11-1-5, vision transcription) keyed by sight hole d:
+    d <= d1 < d2 < d3 < D (window, fitted spigot, steps, head) and H < H1 on every row."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("11-1-5", "JB/T 7941.1—1995"):
+        r = {"designation": c["视孔 d"], "d": float(c["视孔 d"]), "D": float(c["D"]), "d1": float(c["d1"]), "d2": float(c["d2"]), "d3": float(c["d3"]),
+             "H": float(c["H"]), "H1": float(c["H1"]), "o_ring": None if c["O 形圈"] == "—" else c["O 形圈"].replace("×", "x")}
+        ok = r["d"] <= r["d1"] < r["d2"] < r["d3"] < r["D"] and r["H"] < r["H1"]
+        rows.append(_flag(r, ok, issues, f"d <= d1 < d2 < d3 < D (d3 {r['d3']:g}, D {r['D']:g}) and H < H1"))
+    return rows, issues
+
+
+def screw_gauges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7941.2 screw-in round oil gauges (table 11-1-5, vision transcription) keyed by sight hole d:
+    window d < d1 < thread d0 < hexagon S < head D and h < H on every row."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("11-1-5", "JB/T 7941.2—1995"):
+        thread = _thread_key(c["d0"])
+        r = {"designation": c["视孔 d"], "d": float(c["视孔 d"]), "d0": thread, "D": float(c["D"]), "d1": float(c["d1"]), "S": float(c["S"]),
+             "H": float(c["H"]), "H1": num(c["H1"]), "h": float(c["h"]), "engagement_min": 8.0}
+        ok = r["d"] < r["d1"] < _metric(thread)[0] < r["S"] < r["D"] and r["h"] < r["H"]
+        rows.append(_flag(r, ok, issues, "d < d1 < d0 < S < D and h < H"))
+    return rows, issues
+
+
+def hex_drain_plugs(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Gearbox drain plugs with a hexagon head (table 17-1-15, vision transcription) keyed by pipe thread:
+    the across-corners D1 must be 2S/sqrt(3) within 0.1 mm and S < D1 < D (flange)."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("17-1-15", None):
+        r = {"designation": c["d"], "d": c["d"], "D": float(c["D"]), "D1": float(c["D1"]), "S": float(c["S 公称尺寸"]), "h": float(c["h"]),
+             "L": float(c["L"]), "b": float(c["b"]), "b1": float(c["b1"]), "C": float(c["C"]), "d1": float(c["d1"]), "mass_kg": float(c["质量/kg"])}
+        ok = abs(r["D1"] - 2 * r["S"] / math.sqrt(3)) <= 0.1 and r["S"] < r["D1"] < r["D"] and r["b1"] < r["L"]
+        rows.append(_flag(r, ok, issues, "D1 = 2S/sqrt(3) and S < D1 < D"))
+    return rows, issues
+
+
+def socket_plugs(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/ZQ 4444 hexagon socket plugs (table 21-8-93, vision transcription): one row per thread a printed
+    row names (fine metric, 2 mm pitch metric, pipe). Metric rows must show the seal groove d3 within
+    0..0.35 mm over d, d2 under the minor diameter, the head d1 over d, S under d1, t and l under L."""
+    rows, issues = [], []
+    for page, c in _ocr_rows("21-8-93", "JB/ZQ 4444—2006"):
+        base = {"d1": float(c["d1 h14"]), "d2": float(c["d2 0/-0.2"]), "d3": float(c["d3 0/-0.3"]), "e_min": float(c["e ≥"]), "l": float(c["l ±0.2"]),
+                "L": float(c["L ≈"]), "S": float(c["S D12"]), "t_min": float(c["t ≥"]), "W_min": float(c["W ≥"]), "f1": float(c["f1 +0.3/0"]),
+                "x": float(c["x"]), "mass_per_1000_kg": float(c["每 1000 件质量/kg"])}
+        for col in ("d 米制螺纹", "d 米制螺纹 (2)", "d 管螺纹"):
+            if c[col] == "—":
+                continue
+            key = _thread_key(c[col])
+            m = _metric(key)
+            r = {"designation": key, "thread": "pipe" if m is None else "metric", "d": m[0] if m else None, "pitch": m[1] if m else None, **base}
+            ok = r["l"] < r["L"] and r["t_min"] < r["L"] and r["S"] < r["d1"]
+            if m:
+                ok = ok and r["d1"] > m[0] and 0 <= r["d3"] - m[0] <= 0.35 + 1e-9 and r["d2"] < m[0] - m[1]
+            rows.append(_flag(r, ok, issues, f"p{page}: d < d1, d3 - d in 0..0.35, d2 < d - P, S < d1 and l, t < L"))
+    return rows, issues
+
+
+_LUBE = {**_OCR, "vol": 3}
+SPECS += [
+    {**_LUBE, "id": "JB/T 7940.1", "year": 1995, "iso": None, "pages": [29],
+     "description_zh": "直通式压注油杯（JB/T 7940.1）：按连接螺纹 d（M6、M8×1、M10×1）给出总高 H、h、h1、六角对边 S 和钢球直径。用于脂润滑点的注油嘴。",
+     "description_en": "Straight grease nipples (JB/T 7940.1): overall height H, h, h1, hexagon S and ball diameter by thread d (M6, M8x1, M10x1). Grease points.",
+     "title": "Straight grease nipples", "title_zh": "直通式压注油杯", "family": "lube_fitting", "table": "油杯基本型式与尺寸（表 11-1-2，摘自 JB/T 7940.1—1995）",
+     "columns": {"designation": "thread d", "d": "thread", "H": "overall height, mm", "h": "height above the thread end, mm", "h1": "hexagon top, mm", "S": "hexagon across flats, mm", "ball": "ball diameter (GB/T 308.1), mm"},
+     "extract": grease_nipples},
+    {**_LUBE, "id": "JB/T 7940.3", "year": 1995, "iso": None, "pages": [29],
+     "description_zh": "旋盖式油杯（JB/T 7940.3）：按最小容量（1.5~200 cm³）给出连接螺纹 d 与螺纹长 l、盖高 H、总高 h、六角高 h1、油孔 d1、A 型（滚花盖）和 B 型（六角盖）盖径 D、最大长度 Lmax 与六角对边 S。200 cm³ 只有 B 型。用于脂润滑的轴承座、滑动轴承。",
+     "description_en": "Screw-cap grease cups (JB/T 7940.3): by minimum capacity (1.5..200 cm³), thread d and its length l, cap height H, overall height h, hexagon height h1, oil hole d1, cap diameter D for type A (knurled) and B (hexagon), maximum length Lmax and hexagon S. 200 cm³ comes in type B only. For grease-lubricated bearings.",
+     "title": "Screw-cap grease cups", "title_zh": "旋盖式油杯", "family": "lube_fitting", "table": "油杯基本型式与尺寸（表 11-1-2，摘自 JB/T 7940.3—1995）",
+     "columns": {"designation": "minimum capacity, cm³", "capacity_cm3": "minimum capacity, cm³", "d": "thread", "l": "thread length, mm", "H": "cap height, mm",
+                 "h": "height above the seat, mm", "h1": "hexagon height, mm", "d1": "oil hole, mm", "D_A": "cap diameter type A, mm (null: no type A)",
+                 "D_B": "cap diameter type B, mm", "L_max": "maximum length with the cap unscrewed, mm", "S": "hexagon across flats, mm"},
+     "extract": oil_cups},
+    {**_LUBE, "id": "JB/T 7941.1", "year": 1995, "iso": None, "pages": [32],
+     "description_zh": "压配式圆形油标（JB/T 7941.1）：按视孔 d 给出外径 D、与 H11 孔配合的 d1、d2、d3、A 型高 H、B 型高 H1 和 A 型用 O 形圈（GB/T 3452.1）。视孔 32 一行印 D 43 而 d3 为 45，未通过校验。",
+     "description_en": "Press-fit round oil gauges (JB/T 7941.1): by sight hole d, outside diameter D, d1 fitted in an H11 hole, d2, d3, height H (type A), H1 (type B) and the type A O-ring (GB/T 3452.1). The d 32 row prints D 43 under d3 45 and stays unverified.",
+     "title": "Press-fit round oil gauges", "title_zh": "压配式圆形油标", "family": "lube_fitting", "table": "标准油标的类型和尺寸（表 11-1-5，摘自 JB/T 7941.1—1995）",
+     "columns": {"designation": "sight hole d", "d": "sight hole, mm", "D": "head diameter, mm", "d1": "fitted diameter (hole H11), mm", "d2": "mm", "d3": "mm",
+                 "H": "height type A, mm", "H1": "height type B, mm", "o_ring": "type A O-ring d1 x d2 (GB/T 3452.1)"},
+     "extract": press_gauges},
+    {**_LUBE, "id": "JB/T 7941.2", "year": 1995, "iso": None, "pages": [33],
+     "description_zh": "旋入式圆形油标（JB/T 7941.2）：按视孔 d（10、20、32、50）给出连接螺纹 d0（M16×1.5~M60×2）、头部直径 D、d1、六角对边 S、A 型高 H、B 型高 H1、六角高 h；旋入深度至少 8 mm。手册该栏侧标印作 JB/T 7941.3，标记示例为 JB/T 7941.2。",
+     "description_en": "Screw-in round oil gauges (JB/T 7941.2): by sight hole d (10, 20, 32, 50), thread d0 (M16x1.5..M60x2), head diameter D, d1, hexagon S, height H (type A), H1 (type B) and hexagon height h; screwed in at least 8 mm. The handbook's side label reads JB/T 7941.3; its marking example cites JB/T 7941.2.",
+     "title": "Screw-in round oil gauges", "title_zh": "旋入式圆形油标", "family": "lube_fitting", "table": "标准油标的类型和尺寸（表 11-1-5，摘自 JB/T 7941.2—1995）",
+     "columns": {"designation": "sight hole d", "d": "sight hole, mm", "d0": "thread", "D": "head diameter, mm", "d1": "mm", "S": "hexagon across flats, mm",
+                 "H": "height above the seat type A, mm", "H1": "height type B, mm (null: no type B)", "h": "hexagon height, mm", "engagement_min": "minimum screw-in depth (figure: 8 min), mm"},
+     "extract": screw_gauges},
+    {**_LUBE, "id": "Gearbox drain plug", "no_standard": True, "year": None, "iso": None, "vol": 4, "pages": [131],
+     "description_zh": "减速器放油螺塞（表 17-1-15）：按管螺纹 d（G1/2、G1、G1-1/4、G1-3/4）给出凸缘直径 D、六角对角 D1、对边 S、六角高 h、螺纹长 L、b、退刀槽 b1、倒角 C、退刀槽径 d1 与质量；材料 Q235A·F，配皮圈或纸圈（表 11-5-1）。手册该表未注明标准号。",
+     "description_en": "Gearbox drain plugs with a hexagon head (table 17-1-15): by pipe thread d (G1/2, G1, G1-1/4, G1-3/4), flange D, across corners D1, across flats S, hexagon height h, thread length L, b, undercut b1, chamfer C, undercut diameter d1 and mass; Q235A-F, sealed with a leather or paper ring (table 11-5-1). The handbook prints no standard number for the table.",
+     "title": "Gearbox drain plugs", "title_zh": "减速器螺塞", "family": "lube_fitting", "table": "螺塞（表 17-1-15）",
+     "columns": {"designation": "pipe thread d", "d": "pipe thread", "D": "flange diameter, mm", "D1": "hexagon across corners, mm", "S": "hexagon across flats, mm",
+                 "h": "head height, mm", "L": "thread length, mm", "b": "mm", "b1": "undercut width, mm", "C": "chamfer, mm", "d1": "undercut diameter, mm", "mass_kg": "kg"},
+     "extract": hex_drain_plugs},
+    {**_LUBE, "id": "JB/ZQ 4444", "year": 2006, "iso": None, "vol": 5, "pages": [696, 697],
+     "description_zh": "内六角螺塞（JB/ZQ 4444，PN 31.5 MPa，表 21-8-93）：按螺纹（M8×1~M64×2 米制，G1/8A~G3A 管螺纹）给出头部直径 d1、密封槽 d2、d3、宽 W、深 f1、螺纹长 l、总长 L、内六角 S 与深 t、对角 e 和千件质量。用作油箱、减速器的放油螺塞。",
+     "description_en": "Hexagon socket plugs (JB/ZQ 4444, PN 31.5 MPa, table 21-8-93): by thread (metric M8x1..M64x2, pipe G1/8A..G3A), head diameter d1, port seal groove d2, d3, width W, depth f1, thread length l, overall length L, socket S and depth t, across corners e and mass per 1000. Used as drain plugs of tanks and gearboxes.",
+     "title": "Hexagon socket plugs", "title_zh": "内六角螺塞", "family": "lube_fitting", "table": "内六角螺塞（表 21-8-93，摘自 JB/ZQ 4444—2006）",
+     "columns": {"designation": "thread, e.g. M16x1.5 or G3/8A", "thread": "metric or pipe", "d": "metric major diameter, mm (null for pipe)", "pitch": "metric pitch, mm",
+                 "d1": "head diameter, mm", "d2": "seal groove inner diameter, mm", "d3": "seal groove outer diameter, mm", "e_min": "socket across corners min, mm",
+                 "l": "thread length, mm", "L": "overall length, mm", "S": "socket across flats, mm", "t_min": "socket depth min, mm", "W_min": "groove width min, mm",
+                 "f1": "groove depth, mm", "x": "mm", "mass_per_1000_kg": "kg per 1000"},
+     "extract": socket_plugs},
+]
+
+
+def spring_series(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for caption in ("12-2-9", "12-2-10", "12-2-11", "12-2-12"):
+        for _, r in _ocr_rows(caption, None):
+            r["table"] = caption
+            rows.append(_flag(r, r["values"] == sorted(set(r["values"])) and min(r["values"]) > 0,
+                              issues, "positive unique ascending series"))
+    return rows, issues
+
+
+def spring_calculation(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("12-2-19", None):
+        r["designation"] = f"{r['d']:g}x{r['D']:g}"
+        ok = (r["mandrel_max"] < r["D"] - r["d"] < r["D"] + r["d"] < r["sleeve_min"]
+              and abs(r["limit_load"] / r["rate_per_turn"] - r["deflection_per_turn"]) < 0.03)
+        rows.append(_flag(r, ok, issues, "mandrel/body/sleeve order and fj = Pj / single-turn rate"))
+    return rows, issues
+
+
+def disc_dimensions(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("12-6-2", "GB/T 1972"):
+        r["designation"] = f"A{r['D']:g}"
+        rows.append(_flag(r, r["D"] > r["d"] > 0 and abs(r["H0"] - r["t"] - r["h0"]) < 1e-8
+                          and abs(r["f"] - 0.75 * r["h0"]) <= 0.006, issues, "diameters, H0=t+h0 and f=0.75h0 rounded"))
+    return rows, issues
+
+
+def spring_sections(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows(spec["table"], None):
+        ok = (r["thicknesses"] == sorted(set(r["thicknesses"])) and min(r["thicknesses"]) > 0
+              if "thicknesses" in r else r["upper_inclusive"] > r["lower_exclusive"] >= 0 and r["clearance"] > 0)
+        rows.append(_flag(r, ok, issues, "positive section series or ordered clearance range"))
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 1972", "year": 2005, "vol": 3, "pages": [583],
+     "title": "Disc springs, series A, categories 1 and 2", "title_zh": "A系列碟形弹簧（类别1和2）", "family": "disc_spring",
+     "description_zh": "表12-6-2全部22行无支承面A系列，D8至112；不含类别3及B/C系列。P为约0.75h0处的参考载荷，不是疲劳认证。",
+     "description_en": "All 22 series A category 1/2 rows without bearing flats, D8..112; excludes category 3 and B/C. P is reference load at approximately 0.75h0, not fatigue certification.",
+     "table": "12-6-2", "columns": {"designation":"A + D", "D":"outside mm", "d":"inside mm", "t":"thickness mm", "h0":"cone height mm", "H0":"free height mm", "P":"reference N", "f":"reference deflection mm"}, "extract": disc_dimensions},
+    {**_OCR, "id": "Disc spring guide clearance", "no_standard": True, "vol": 3, "pages": [590],
+     "title": "Disc spring guide clearances", "title_zh": "碟簧导向间隙", "family": "disc_spring",
+     "description_zh": "表12-6-8内外导向推荐间隙；原文未注明径向或直径，模型按直径差解释是工程假设。",
+     "description_en": "Table 12-6-8 recommended guide clearance. Treating the unspecified clearance convention as a diametral difference is an explicit engineering assumption.",
+     "table":"12-6-8", "columns":{"designation":"upper bound", "lower_exclusive":"mm", "upper_inclusive":"mm", "clearance":"mm"}, "extract":spring_sections},
+    {**_OCR, "id":"Leaf spring sections", "no_standard":True, "vol":3, "pages":[617],
+     "title":"Rectangular leaf spring sections", "title_zh":"矩形板弹簧截面系列", "family":"leaf_spring",
+     "description_zh":"表12-11-1全部8种宽度的允许板厚；只规定截面，主片长、弧高、卷耳和副片长度需用户定义。",
+     "description_en":"All eight widths and permitted thicknesses in table 12-11-1. Section data only; length, camber, eyes and graduated leaf lengths require user definition.",
+     "table":"12-11-1", "columns":{"designation":"width", "width":"mm", "thicknesses":"permitted mm"}, "extract":spring_sections},
+    {**_OCR, "id": "Helical spring series", "no_standard": True, "vol": 3, "pages": [523],
+     "title": "Helical spring dimensional series", "title_zh": "圆柱螺旋弹簧尺寸系列", "family": "helical_spring",
+     "description_zh": "压缩、拉伸及扭转弹簧的中径系列，以及压缩/拉伸有效圈数和压缩自由高度系列；不是完整产品规格。",
+     "description_en": "Mean diameter series for helical springs, compression/extension active turns and compression free heights; not complete product designations.",
+     "table": "12-2-9..12-2-12", "columns": {"designation": "series", "values": "published values", "secondary": "second-choice diameters", "table": "source table"},
+     "extract": spring_series},
+    {**_OCR, "id": "Helical spring calculation", "no_standard": True, "vol": 3, "pages": [528],
+     "title": "Helical spring calculation parameters (curated subset)", "title_zh": "压缩、拉伸弹簧计算参数（选录）", "family": "helical_spring",
+     "description_zh": "表12-2-19选录线径1.6和2 mm的完整区块。按线径和中径给出单圈刚度、导杆上限、套筒下限和初拉力。2x14的变形量与载荷/刚度不一致，保留未核实。不能宣称GB/T 2089产品或许用载荷认证。",
+     "description_en": "Complete d=1.6 and 2 mm blocks of table 12-2-19: single-turn rate, mandrel/sleeve limits and initial tension. The 2x14 deflection disagrees with load/rate and remains unverified. Not GB/T 2089 product certification or a load rating for arbitrary materials.",
+     "table": "12-2-19 (d=1.6, 2 mm subset)",
+     "columns": {"designation": "d x D", "d": "wire mm", "D": "mean diameter mm", "allowable_stress": "reference MPa", "limit_load": "reference N", "deflection_per_turn": "mm", "rate_per_turn": "N/mm", "mandrel_max": "mm", "sleeve_min": "mm", "initial_tension": "reference N or null"},
+     "extract": spring_calculation},
+]
+
+
+def trapezoidal_profile(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("6-1-7", "GB/T 5796.1—2005"):
+        r["designation"] = f"{r['P']:g}"
+        rows.append(_flag(r, 0 < r["ac"] < r["h3"] and abs(r["h3"] - 0.5 * r["P"] - r["ac"]) < 1e-9 and r["R1max"] == r["ac"] / 2 and r["R2max"] == r["ac"],
+                          issues, "h3 = 0.5P + ac, R1max = ac/2, R2max = ac"))
+    return rows, issues
+
+
+def trapezoidal_dimensions(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    ac = {r["P"]: (r["ac"], r["h3"]) for _, r in _ocr_rows("6-1-7", "GB/T 5796.1—2005")}
+    for _, r in _ocr_rows("6-1-8", "GB/T 5796.3—2005"):
+        r["designation"] = f"Tr{r['d']:g}x{r['P']:g}"
+        a, h3 = ac[r["P"]]
+        ok = all(abs(x - y) < 1e-9 for x, y in ((r["d2"], r["d"] - 0.5 * r["P"]), (r["D4"], r["d"] + 2 * a), (r["d3"], r["d"] - 2 * h3), (r["D1"], r["d"] - r["P"])))
+        rows.append(_flag(r, ok, issues, "d2 = d - 0.5P, D4 = d + 2ac, d3 = d - 2h3, D1 = d - P (table 6-1-7)"))
+    return rows, issues
+
+
+def trapezoidal_engagement(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("6-1-11", None):
+        r["designation"] = f"{r['d_over']:g}-{r['d_upto']:g}/{r['P']:g}"
+        rows.append(_flag(r, r["d_upto"] > r["d_over"] and 0 < r["N_over"] < r["N_upto"] == r["L_over"], issues, "N_over < N_upto = L_over"))
+    return rows, issues
+
+
+_TR = {**_OCR, "vol": 2, "family": "trapezoidal_screw"}
+SPECS += [
+    {**_TR, "id": "GB/T 5796.1", "year": 2005, "pages": [46], "title": "Trapezoidal screw threads - Basic profile", "title_zh": "梯形螺纹 牙型",
+     "description_zh": "表6-1-7全部22种螺距（1.5~44 mm）的最大实体牙型：牙顶间隙ac、牙高H4=h3、圆角R1max和R2max。牙型角30°。",
+     "description_en": "All 22 pitches (1.5..44 mm) of table 6-1-7, the maximum material profile: crest clearance ac, thread height H4 = h3 and root radii R1max, R2max. Flank angle 30 degrees.",
+     "table": "6-1-7", "key": "designation",
+     "columns": {"designation": "pitch P", "P": "pitch, mm", "ac": "crest clearance, mm", "h3": "external thread height = H4, mm", "R1max": "mm", "R2max": "mm"},
+     "extract": trapezoidal_profile},
+    {**_TR, "id": "GB/T 5796.3", "year": 2005, "pages": [46, 47], "title": "Trapezoidal screw threads - Basic dimensions", "title_zh": "梯形螺纹 基本尺寸",
+     "description_zh": "表6-1-8全部155个直径/螺距组合（Tr8×1.5~Tr300×44）：中径d2=D2、内螺纹大径D4、外螺纹小径d3和内螺纹小径D1，以及第一/第二直径系列。d=36的3行D4和Tr140×6的d3与牙型公式不符，保留原印数值并标为unverified，不使用。",
+     "description_en": "All 155 diameter/pitch combinations of table 6-1-8 (Tr8x1.5..Tr300x44): pitch diameter d2 = D2, internal major D4, external minor d3, internal minor D1 and the first/second diameter series. The three d=36 rows (D4) and Tr140x6 (d3) disagree with the profile formulas; they are kept as printed, marked unverified and not used.",
+     "table": "6-1-8", "key": "designation",
+     "columns": {"designation": "Tr d x P", "d": "nominal (major) diameter, mm", "series": "1 first choice, 2 second choice", "P": "pitch, mm", "d2": "pitch diameter = D2, mm",
+                 "D4": "internal thread major diameter, mm", "d3": "external thread minor diameter, mm", "D1": "internal thread minor diameter, mm"},
+     "extract": trapezoidal_dimensions},
+    {**_TR, "id": "Trapezoidal thread engagement", "no_standard": True, "year": None, "pages": [50], "title": "Trapezoidal thread lengths of engagement", "title_zh": "梯形螺纹旋合长度",
+     "description_zh": "表6-1-11全部45行：按公称直径范围和螺距给出N组旋合长度（N_over<l≤N_upto）和L组（l>L_over）。该节（1.6.2）摘自GB/T 5796.4—2005，表本身未注明标准号。90~180 P=18 的L组印为>800而N组≤300，标为unverified。",
+     "description_en": "All 45 rows of table 6-1-11: by diameter range and pitch, normal (N: N_over < l <= N_upto) and long (L: l > L_over) lengths of engagement. The section (1.6.2) cites GB/T 5796.4-2005; the table itself prints no standard. The 90..180 P=18 row prints L > 800 while N <= 300 and is marked unverified.",
+     "table": "6-1-11", "key": "designation",
+     "columns": {"designation": "d_over-d_upto/P", "d_over": "diameter over, mm", "d_upto": "diameter up to and including, mm", "P": "pitch, mm",
+                 "N_over": "group N lower bound (exclusive), mm", "N_upto": "group N upper bound, mm", "L_over": "group L lower bound (exclusive), mm"},
+     "extract": trapezoidal_engagement},
+]
+
+
+def ball_screw_params(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    pref = {2.5, 5, 10, 20, 40}
+    rows, issues = [], []
+    for _, r in _ocr_rows("13-1-14", "GB/T 17587.2—1998"):
+        ok = r["d0"] > 0 and r["Ph0"] > 0 and bool(r["preferred"]) == (r["Ph0"] in pref)
+        rows.append(_flag(r, ok, issues, "positive d0/Ph0 and preferred iff lead in {2.5,5,10,20,40}"))
+    return rows, issues
+
+
+def ball_nut_mounting(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("13-1-15", "JB/T 9893—1999"):
+        ok = (r["D1"] < r["D4"] < r["D"] and 0 < r["D5"] < r["D6"] and r["h"] > 0 and r["B"] > 0
+              and r["designation"] == f"{r['d0']:g}{r['Ph0']:02.0f}")
+        rows.append(_flag(r, ok, issues, "D1 < D4 < D, D5 < D6, positive B/h, code = d0 + 2-digit Ph0"))
+    return rows, issues
+
+
+def ball_screw_supports(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("13-1-30", "JB/T 3162—2011"):
+        ok = 0 < r["d2"] < r["journal_d"] < r["d0"] and r["L1"] > 0 and r["m"] > 0
+        rows.append(_flag(r, ok, issues, "d2 < journal_d < d0 and positive L1/m"))
+    return rows, issues
+
+
+_BS = {**_OCR, "vol": 3, "family": "ball_screw"}
+SPECS += [
+    {**_BS, "id": "GB/T 17587.2", "year": 1998, "pages": [745], "title": "Ball screws - Nominal diameters and leads", "title_zh": "滚珠丝杠副 公称直径和公称导程",
+     "description_zh": "表13-1-14全部126个公称直径d0（6~200 mm）与公称导程Ph0（1~40 mm）的标准组合；带下划线的（导程2.5/5/10/20/40）为优先组合。超出该表的直径/导程组合视为非标准。",
+     "description_en": "All 126 standard combinations of nominal diameter d0 (6..200 mm) and nominal lead Ph0 (1..40 mm) in table 13-1-14; underlined leads (2.5/5/10/20/40) are the preferred combinations. A diameter/lead pair outside this table is non-standard.",
+     "table": "13-1-14", "key": "designation",
+     "columns": {"designation": "d0 x Ph0", "d0": "nominal diameter, mm", "Ph0": "nominal lead, mm", "preferred": "true for a preferred (underlined) combination"},
+     "extract": ball_screw_params},
+    {**_BS, "id": "JB/T 9893", "year": 1999, "pages": [746], "title": "Ball screws - Internal-circulation nut mounting dimensions", "title_zh": "滚珠丝杠副 内循环滚珠螺母安装连接尺寸",
+     "description_zh": "表13-1-15全部45个规格代号（1604~16020）内循环滚珠螺母的安装连接尺寸：定位止口D1、法兰外径D、螺栓分布圆D4、法兰厚B、螺栓孔D5、沉孔D6及深h（六孔）。只取非括号数值，不含括号内双螺母垫片预紧型。螺母全长未纳入标准，由用户给定。",
+     "description_en": "All 45 spec codes (1604..16020) of the internal-circulation ball nut mounting dimensions in table 13-1-15: pilot boss D1, flange OD D, bolt circle D4, flange thickness B, bolt hole D5, counterbore D6 and depth h (six holes). Only unparenthesized values are kept; the bracketed double-nut shim-preload variant is excluded. The nut body length is not in the standard and is a user dimension.",
+     "table": "13-1-15", "key": "designation",
+     "columns": {"designation": "spec code, e.g. 1605", "d0": "nominal diameter, mm", "Ph0": "nominal lead, mm", "D1": "pilot boss diameter, mm", "D": "flange outside diameter, mm", "D4": "bolt circle diameter, mm", "B": "flange thickness, mm", "D5": "bolt hole diameter, mm", "D6": "counterbore diameter, mm", "h": "counterbore depth, mm"},
+     "extract": ball_nut_mounting},
+    {**_BS, "id": "JB/T 3162 support end", "cites": "JB/T 3162", "year": 2011, "pages": [761], "title": "Ball screws - Articulated support shaft ends", "title_zh": "滚珠丝杠副 铰接式支承轴端",
+     "description_zh": "表13-1-30全部11行支承（铰接）轴端尺寸：按公称直径d0给出支承轴颈直径journal_d、挡圈槽径d2、轴颈长L1、挡圈槽宽m、槽外轴端最小余量n，以及推荐的深沟球轴承（手册荐用-2Z双防尘盖型，此处为GB/T 276等效代号）。d0=80、100各有两种轴颈/轴承可选。",
+     "description_en": "All 11 rows of the support (articulated) shaft end dimensions in table 13-1-30: by nominal diameter d0, the support journal diameter journal_d, retaining-ring groove diameter d2, journal length L1, groove width m, minimum axial end margin n and the recommended deep groove ball bearing (the handbook recommends the shielded -2Z variant; the code here is the GB/T 276 boundary-dimension equivalent). d0 80 and 100 each list two journal/bearing options.",
+     "table": "13-1-30", "key": "designation",
+     "columns": {"designation": "recommended GB/T 276 bearing code", "d0": "nominal diameter, mm", "journal_d": "support journal diameter, mm", "d2": "retaining-ring groove diameter, mm", "L1": "journal length, mm", "m": "retaining-ring groove width, mm", "n_min": "minimum axial end margin, mm"},
+     "extract": ball_screw_supports},
+]
+
+
+def ball_screw_fixed_ends(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    from collections import Counter
+
+    raw = [r for _, r in _ocr_rows("13-1-26", "JB/T 3162—2011")]
+    head = {d0: Counter(r["L"] - r["L1"] - r["L2"] for r in raw if r["d0"] == d0).most_common(1)[0][0] for d0 in {r["d0"] for r in raw}}
+    rows, issues = [], []
+    for r in raw:
+        r["designation"] = f"{r['d0']:g}-{r['combination']}"
+        ok = r["d1"] < r["d"] < r["d0"] and r["L"] - r["L1"] - r["L2"] == head[r["d0"]]
+        rows.append(_flag(r, ok, issues, "d1 < d < d0 and drive end L - L1 - L2 equal to the other combinations of this d0"))
+    return rows, issues
+
+
+SPECS += [
+    {**_BS, "id": "JB/T 3162 fixed end", "cites": "JB/T 3162", "year": 2011, "pages": [757, 758], "title": "Ball screws - Fixed shaft ends", "title_zh": "滚珠丝杠副 固定式轴端",
+     "description_zh": "表13-1-26全部21行（d0 16~63，DF/TFT/QFC三种轴承组合）固定端轴端尺寸：轴承轴颈d、锁紧螺纹M、驱动轴颈d1、轴颈长L1、螺纹长L2、轴端全长L。d0=25 QFC行L-L1-L2与同径其他组合不符，标为unverified。键槽及轴端头部型式未收录。",
+     "description_en": "All 21 rows of table 13-1-26 (d0 16..63, bearing combinations DF/TFT/QFC): bearing journal d, lock-nut thread M, drive journal d1, journal length L1, thread length L2 and overall end length L. The d0=25 QFC row disagrees with the other combinations on L - L1 - L2 and is unverified. Keyway and drive-head forms are not included.",
+     "table": "13-1-26", "key": "designation",
+     "columns": {"designation": "d0-combination, e.g. 16-DF", "d0": "nominal diameter, mm", "combination": "DF, TFT or QFC (table 13-1-27)", "d": "bearing journal, mm", "M": "lock-nut thread",
+                 "d1": "drive journal, mm", "L1": "bearing journal length, mm", "L2": "thread length, mm", "L": "overall shaft end length, mm"},
+     "extract": ball_screw_fixed_ends},
+]
+
+
+def linear_guide_mounting(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("8-3-11", "JB/T 7175.3—1996"):
+        ok = r["B"] < r["C"] < r["B"] + 2 * r["W"] and r["d"] < r["B"] and min(r["H"], r["L"], r["F"]) > 0
+        rows.append(_flag(r, ok, issues, "rail B < carriage hole span C < symmetric carriage width B+2W, d < B, positive H/L/F"))
+    return rows, issues
+
+
+SPECS += [{**_OCR, "id": "JB/T 7175.3", "year": 1996, "vol": 2, "pages": [1347],
+    "title": "Four-raceway rolling linear guides - Mounting dimensions", "title_zh": "四滚道滚动直线导轨副安装连接尺寸",
+    "description_zh": "表8-3-11全部7行（规格20~65）：装配高度H、滑块侧边距W、滑块横向及纵向孔距C/L、四孔螺纹M或光孔φ、导轨宽B、孔距F及孔径d。滑块全长、导轨高度和沉孔尺寸未给出，不借用相近产品尺寸。",
+    "description_en": "All seven rows (sizes 20..65) of table 8-3-11: assembled height H, carriage side overhang W, transverse/longitudinal hole spans C/L, four threaded M or clearance phi holes, rail width B, pitch F and hole diameter d. Carriage overall length, rail height and counterbore dimensions are not supplied.",
+    "family": "linear_guide", "table": "8-3-11", "key": "designation",
+    "columns": {"designation": "size code as printed", "H": "assembled height, mm", "W": "carriage side to near rail side, mm", "C": "carriage transverse hole span, mm", "L": "carriage longitudinal hole span, mm", "M": "carriage mounting thread", "phi": "alternative carriage clearance hole, mm", "B": "rail width, mm", "F": "rail hole pitch, mm", "d": "rail hole diameter, mm"},
+    "extract": linear_guide_mounting}]
+
+
+def cylinder_series(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 2348 bores (table 21-1-3) and rods (21-1-4), keyed 'bore 63' / 'rod 36'; each series rises."""
+    rows, issues = [], []
+    for caption, kind in (("21-1-3", "bore"), ("21-1-4", "rod")):
+        values = [(c["value"], c.get("preferred", True)) for _, c in _ocr_rows(caption, "GB/T 2348—1993")]
+        for i, (v, preferred) in enumerate(values):
+            r = {"designation": f"{kind} {v:g}", "kind": kind, "value": v, "preferred": preferred}
+            rows.append(_flag(r, i == 0 or v > values[i - 1][0], issues, f"{kind} series rising"))
+    return rows, issues
+
+
+def stroke_series(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 2349 strokes by priority (tables 21-1-5, -6, -7); a stroke appears in one table only."""
+    rows, issues, seen = [], [], set()
+    for priority, caption in enumerate(("21-1-5", "21-1-6", "21-1-7"), 1):
+        for _, c in _ocr_rows(caption, "GB/T 2349—1980"):
+            r = {"designation": f"{c['value']:g}", "value": c["value"], "priority": priority}
+            rows.append(_flag(r, c["value"] not in seen, issues, "stroke unique across the priority tables"))
+            seen.add(c["value"])
+    return rows, issues
+
+
+def hydraulic_ports(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 2878.1 ports (table 21-6-24): d2 wide > d2 narrow > d4 > d5 > d1, d3 < minor diameter, L4 < L2."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("21-6-24", "GB/T 2878.1—2011"):
+        r = {"designation": c["thread"], **{k: c[k] for k in ("d2_wide", "d2_narrow", "d3", "d4", "d5", "L1", "L2", "L3", "L4", "Z")}}
+        d1, pitch = _metric(c["thread"])
+        r["d1"], r["P"] = d1, pitch
+        ok = r["d2_wide"] > r["d2_narrow"] > r["d4"] > r["d5"] > d1 and (r["d3"] is None or r["d3"] < d1 - pitch) and (r["L2"] is None or r["L4"] < r["L2"])
+        rows.append(_flag(r, ok, issues, "d2 wide > d2 narrow > d4 > d5 > d1, d3 < d1 - P and L4 < L2"))
+    return rows, issues
+
+
+def tie_rod_cylinders(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Tables 21-6-94 (SD basic) and 21-6-98 (CA/CB) by bore. The columns both print must agree;
+    FP + PJ + PL = HL, W + HL = ZJ and ZJ + FL = XD; rods C < B < bore; tie rods inside the cap and
+    their thread size never falling as the bore rises."""
+    sd = {c["bore"]: c for _, c in _ocr_rows("21-6-94", None)}
+    eye = {c["bore"]: c for _, c in _ocr_rows("21-6-98", None)}
+    rows, issues = [], []
+    dds = [_metric(s["DD"])[0] for s in sd.values()]
+    for i, (bore, s) in enumerate(sd.items()):
+        e = eye[bore]
+        r = {"designation": f"{bore:g}", **{k: s[k] for k in ("bore", "MM_B", "KK_B", "A_B", "MM_C", "KK_C", "A_C", "BB", "DD", "E", "EE_01", "EE_02", "FP", "HL", "PJ", "PL", "TG", "W", "ZJ")},
+             **{k: e[k] for k in ("CD", "EW", "FL", "L", "MR", "XD", "CB", "UB")}}
+        dd = dds[i]
+        same = all(s[k] == e[k] for k in ("MM_B", "KK_B", "A_B", "MM_C", "KK_C", "A_C", "E", "EE_01", "EE_02", "FP", "W"))
+        ok = (same and s["FP"] + s["PJ"] + s["PL"] == s["HL"] and s["W"] + s["HL"] == s["ZJ"] and s["ZJ"] + e["FL"] == e["XD"]
+              and (s["MM_C"] or 0) < s["MM_B"] < bore and s["TG"] + dd < s["E"] and e["FL"] > e["MR"] and dd <= min(dds[i + 1:], default=dd))
+        rows.append(_flag(r, ok, issues, "tables 21-6-94/98 agree, FP+PJ+PL=HL, W+HL=ZJ, ZJ+FL=XD, rods C<B<bore, TG+DD<E, FL>MR, tie-rod size not above every larger bore's"))
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 2348", "year": 1993, "vol": 5, "pages": [30], "iso": "ISO 3320", "table": "21-1-3, 21-1-4",
+     "title": "Fluid power - Cylinder bores and piston rod diameters", "title_zh": "液压气动系统及元件 缸内径及活塞杆外径",
+     "description_zh": "表21-1-3缸内径8~500（括号内为非优先值）与表21-1-4活塞杆外径4~360，按「bore 63」「rod 36」查。",
+     "description_en": "Cylinder bores 8..500 (table 21-1-3, bracketed values non-preferred) and piston rod diameters 4..360 (table 21-1-4), keyed 'bore 63' or 'rod 36'.",
+     "family": "hydraulic_cylinder", "key": "designation",
+     "columns": {"designation": "'bore D' or 'rod d'", "kind": "bore or rod", "value": "diameter, mm", "preferred": "false for bracketed bores"},
+     "extract": cylinder_series},
+    {**_OCR, "id": "GB/T 2349", "year": 1980, "vol": 5, "pages": [30], "iso": None, "table": "21-1-5, 21-1-6, 21-1-7",
+     "title": "Fluid power - Cylinder piston strokes", "title_zh": "液压气动系统及元件 缸活塞行程",
+     "description_zh": "表21-1-5~21-1-7活塞行程系列25~4000，priority 为选用优先次序 1~3；超过 4000 按 R10/R40。",
+     "description_en": "Piston strokes 25..4000 from tables 21-1-5..21-1-7 with priority 1..3 in that order; above 4000 the R10/R40 series applies.",
+     "family": "hydraulic_cylinder", "key": "designation",
+     "columns": {"designation": "stroke as text", "value": "stroke, mm", "priority": "1 (table 21-1-5), 2 (21-1-6) or 3 (21-1-7)"},
+     "extract": stroke_series},
+    {**_OCR, "id": "GB/T 2878.1", "year": 2011, "vol": 5, "pages": [331], "iso": "ISO 6149-1", "table": "21-6-24",
+     "title": "Hydraulic fluid power - Ports with ISO 261 metric threads and O-ring sealing", "title_zh": "液压传动连接 带米制螺纹和O形圈密封的油口",
+     "description_zh": "表21-6-24全部14种油口螺纹 M8×1~M60×2：凸台平面直径 d2（宽/窄）、钻孔参考径 d3、d4、O形圈锥口 d5、L1~L4 与锥角 Z。",
+     "description_en": "All 14 port threads M8x1..M60x2 of table 21-6-24: spot-face diameter d2 (wide/narrow), reference drill d3, d4, O-ring chamfer d5, depths L1..L4 and angle Z.",
+     "family": "hydraulic_port", "key": "designation",
+     "columns": {"designation": "thread d1 x P", "d1": "thread diameter, mm", "P": "pitch, mm", "d2_wide": "spot face with identification ridge, min, mm", "d2_narrow": "spot face without ridge, min, mm",
+                 "d3": "drill, reference, mm (none for M20x1.5)", "d4": "mm", "d5": "O-ring chamfer diameter +0.1, mm", "L1": "chamfer depth +0.4, mm", "L2": "full thread depth, min, mm",
+                 "L3": "spot face depth, max, mm", "L4": "mm, min", "Z": "chamfer angle, degrees"},
+     "extract": hydraulic_ports},
+    {**_OCR, "id": "Tie-rod hydraulic cylinder", "no_standard": True, "year": None, "iso": None, "vol": 5, "pages": [392, 395], "table": "21-6-94, 21-6-98",
+     "title": "Light tie-rod hydraulic cylinders, basic SD and CA/CB cap mountings", "title_zh": "轻型拉杆式液压缸 SD 基本型及 CA/CB 耳环安装外形尺寸",
+     "description_zh": "手册第21篇7.5节武汉产 WYX01 系列（额定 7/14MPa）缸径 32~250 共 14 行：B/C 型杆径 MM、杆端螺纹 KK 与长 A、拉杆螺纹 DD 及伸出 BB、端盖方 E、拉杆孔距 TG、油口 EE、FP/PJ/PL/HL/W/ZJ 轴向尺寸，以及单耳环 CD/EW/FL/MR/XD 与双耳环 CB/UB。缸筒壁厚、端盖厚度和活塞宽度未给出。",
+     "description_en": "The 14 bores 32..250 of the WYX01 light tie-rod series (7/14 MPa) in handbook section 21-7.5: B/C rod MM, rod thread KK and length A, tie-rod thread DD and projection BB, square cap E, tie-rod pitch TG, ports EE, axial FP/PJ/PL/HL/W/ZJ, single eye CD/EW/FL/MR/XD and clevis CB/UB. Tube wall, cap thicknesses and piston width are not given.",
+     "family": "hydraulic_cylinder", "key": "designation",
+     "columns": {"designation": "bore as text", "bore": "mm", "MM_B": "B (heavy) rod, mm", "KK_B": "B rod thread", "A_B": "B rod thread length, mm", "MM_C": "C (standard) rod, mm", "KK_C": "C rod thread", "A_C": "C rod thread length, mm",
+                 "BB": "tie-rod projection at the cap end, mm", "DD": "tie-rod thread", "E": "square cap side, mm", "EE_01": "pipe-thread port", "EE_02": "metric port", "FP": "head face to head port centre, mm",
+                 "HL": "cap faces apart, mm + stroke", "PJ": "port centres apart, mm + stroke", "PL": "cap-end port centre to rear face, mm", "TG": "tie-rod square pitch, mm", "W": "head face to rod shoulder, mm",
+                 "ZJ": "rod shoulder to rear face, mm + stroke", "CD": "eye pin bore H9, mm", "EW": "eye width, mm", "FL": "rear face to pin centre, mm", "L": "eye swing clearance, mm", "MR": "eye end radius, mm",
+                 "XD": "rod shoulder to pin centre, mm + stroke", "CB": "clevis gap, mm", "UB": "clevis width, mm"},
+     "extract": tie_rod_cylinders},
+]
+
+
+def valve_mounting_surfaces(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Stack valve mounting surfaces (handbook section 21-7 4.3, figures b, g, c). Every port lies
+    inside the bolt rectangle, ports clear each other by 1 mm, and the bolt spans and A/B row agree
+    with the independently printed DCG mounting faces on page 486."""
+    feats = [c for _, c in _ocr_rows("21-7-149 figure", "GB/T 8099; ISO 4401")]
+    faces = {c["size"]: c for _, c in _ocr_rows("21-7-35/36 mounting faces", "ISO 4401")}
+    rows, issues = [], []
+    for c in feats:
+        same = [o for o in feats if o["size"] == c["size"]]
+        bolts = [o for o in same if o["kind"] == "bolt"]
+        ok = True
+        if c["kind"] == "port":
+            xs, ys = [b["x"] for b in bolts], [b["y"] for b in bolts]
+            ok = min(xs) < c["x"] < max(xs) and min(ys) < c["y"] < max(ys)
+            ok &= all(math.dist((c["x"], c["y"]), (o["x"], o["y"])) >= (c["d"] + o["d"]) / 2 + 1 for o in same if o["kind"] == "port" and o is not c)
+        face = faces.get(c["size"].split("-")[0])
+        f1 = next(b for b in bolts if b["feature"] == "F1")
+        f2 = next(b for b in bolts if b["feature"] == "F2")
+        f3 = next(b for b in bolts if b["feature"] == "F3")
+        f4 = next(b for b in bolts if b["feature"] == "F4")
+        ok &= face is not None and f2["x"] - f1["x"] == face["bolt_x"] and f4["y"] - f1["y"] == face["bolt_y_left"] and f3["y"] - f2["y"] == face["bolt_y_right"]
+        if face and c["feature"] in ("A", "B") and face["port_row_y"] is not None:
+            ok &= c["y"] == face["port_row_y"]
+        if face and c["kind"] == "port" and face["port_d"] is not None:
+            ok &= c["d"] == face["port_d"]
+        r = {"designation": f"{c['size']} {c['feature']}", **c}
+        rows.append(_flag(r, ok, issues, "port inside the bolt rectangle and 1 mm clear of other ports; bolt spans and A/B row as printed on p486"))
+    return rows, issues
+
+
+SPECS += [{**_OCR, "id": "ISO 4401", "cites": "GB/T 8099 and ISO 4401", "year": None, "iso": None, "vol": 5, "pages": [572, 486], "table": "21-7-149 (section 4.3 figures b, g, c)",
+    "title": "Hydraulic fluid power - Four-port directional valve mounting surfaces", "title_zh": "液压叠加阀安装面（四油口方向阀安装面）",
+    "description_zh": "手册第21篇4.3节液压叠加阀安装面图（按 GB/T 8099 与 ISO 4401）：规格03（φ6通径，图b）、05（φ10 I型，图g）和05-II（φ10 II型带 T_B，图c）的油口 P/T/A/B 及螺钉孔 F1~F4 坐标、油口直径和螺纹。原点为左上螺钉 F1，y 向下。螺纹孔深未注出；φ5、φ16、φ20、φ32 图未录入。",
+    "description_en": "Stack valve mounting surface drawings of handbook section 21-4.3 (to GB/T 8099 and ISO 4401): port P/T/A/B and bolt F1..F4 coordinates, port diameters and bolt threads for size 03 (phi6 bore, figure b), 05 (phi10 type I, figure g) and 05-II (phi10 type II with T_B, figure c). Origin at bolt F1, y printed downward. Bolt thread depths are not printed; the phi5, phi16, phi20 and phi32 figures are not transcribed.",
+    "family": "valve_manifold", "key": "designation",
+    "columns": {"designation": "'size feature', such as '03 P'", "size": "03, 05 or 05-II", "nominal_bore": "nominal bore of the figure, mm", "feature": "port P/T/A/B/TB or bolt F1..F4",
+                "kind": "port or bolt", "x": "from F1, mm", "y": "from F1, printed downward, mm", "d": "port diameter, mm, or bolt thread"},
+    "extract": valve_mounting_surfaces}]
+
+
+def tank_capacities(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7938 tank nominal capacities (table 21-1-9), rising."""
+    rows, issues, last = [], [], 0.0
+    for _, c in _ocr_rows("21-1-9", "JB/T 7938—2010"):
+        rows.append(_flag({"designation": f"{c['value']:g}", "value": c["value"]}, c["value"] > last, issues, "capacity series rising"))
+        last = c["value"]
+    return rows, issues
+
+
+def air_breathers(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """EF breathers (table 21-8-189): basket a < screw circle b < flange c, the screw fits between
+    basket and flange edge, the designation's bore is under the basket, and every size grows."""
+    rows, issues, prev = [], [], None
+    for _, c in _ocr_rows("21-8-189", None):
+        r = {**c}
+        d = float(re.match(r"M(\d+)", c["screw"]).group(1))
+        bore = float(c["designation"].split("-")[1])
+        ok = c["a"] < c["b"] < c["c"] and (c["b"] - c["a"]) / 2 > d / 2 and (c["c"] - c["b"]) / 2 > d / 2 and bore < c["a"]
+        ok &= prev is None or all(c[k] > prev[k] for k in ("A", "B", "a", "b", "c", "fill_flow", "air_flow"))
+        rows.append(_flag(r, ok, issues, "a < b < c with room for the screw, bore < a, sizes rising"))
+        prev = c
+    return rows, issues
+
+
+def suction_filters(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """TF threaded suction filters (table 21-8-157): bolt square B < flange A, the flange bolts clear
+    the body D on the diagonal, L3 < L1, H < L2 and the outlet thread under the body."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("21-8-157", None):
+        r = {**c}
+        d1 = _metric(c["M"])[0]
+        ok = c["B"] < c["A"] and c["B"] / math.sqrt(2) > c["D"] / 2 + c["d"] / 2 and c["L3"] < c["L1"] and c["H"] < c["L2"] and d1 < c["D"]
+        rows.append(_flag(r, ok, issues, "B < A, diagonal bolts clear D, L3 < L1, H < L2, M < D"))
+    return rows, issues
+
+
+_TANK = {**_OCR, "vol": 5, "key": "designation", "family": "hydraulic_tank"}
+SPECS += [
+    {**_TANK, "id": "JB/T 7938", "year": 2010, "iso": None, "pages": [31], "table": "21-1-9",
+     "title": "Hydraulic power units - Nominal tank capacities", "title_zh": "液压泵站油箱公称容量系列",
+     "description_zh": "表21-1-9液压泵站油箱公称容量 2.5~6300 L；超过 6300 L 按 GB/T 321 R10。",
+     "description_en": "Nominal hydraulic power unit tank capacities 2.5..6300 L of table 21-1-9; above 6300 L the R10 series applies.",
+     "columns": {"designation": "capacity as text", "value": "nominal capacity, L"}, "extract": tank_capacities},
+    {**_TANK, "id": "EF air breather", "no_standard": True, "year": None, "iso": None, "pages": [776], "table": "21-8-189",
+     "title": "EF series hydraulic air breathers", "title_zh": "EF 系列液压空气滤清器",
+     "description_zh": "表21-8-189 EF1-25~EF8-120 共 8 种：加油与空气流量、滤网深 A、盖高 B、滤网径 a、螺钉分布圆 b、法兰径 c 与 4 只螺钉。a/b/c 的含义按图示解读。厂商产品系列。",
+     "description_en": "The eight EF breathers EF1-25..EF8-120 of table 21-8-189: fill and air flows, basket depth A, cap height B, basket diameter a, screw circle b, flange diameter c and four screws (a/b/c read from the figure). Vendor series.",
+     "columns": {"designation": "type", "fill_flow": "L/min", "air_flow": "L/min", "oil_filter_area": "cm2", "A": "basket depth below the flange, mm", "B": "cap height above the flange, mm",
+                 "a": "basket diameter, mm", "b": "screw circle, mm", "c": "flange diameter, mm", "screw": "4 screws", "air_rating": "air filter rating, mm"},
+     "extract": air_breathers},
+    {**_TANK, "id": "TF suction filter", "no_standard": True, "year": None, "iso": None, "pages": [753], "table": "21-8-157",
+     "title": "TF (LXZ) suction filters, threaded outlet", "title_zh": "螺纹连接的 TF（LXZ）型吸油过滤器",
+     "description_zh": "表21-8-157 TF-25~TF-160 共 5 种：法兰下长 L1、法兰上高 L2、进油段 L3、出口高 H、出口螺纹 M、筒径 D、方法兰 A、螺孔方距 B、C1~C3 与 4×d。厂商产品系列。",
+     "description_en": "The five TF-25..TF-160 filters of table 21-8-157: length below the flange L1, head above it L2, inlet zone L3, outlet height H, outlet thread M, body D, square flange A, bolt square B, C1..C3 and 4 x d. Vendor series.",
+     "columns": {"designation": "type", "L1": "flange to bottom, mm", "L2": "flange to head top, mm", "L3": "inlet zone, mm", "H": "outlet height above the flange, mm", "M": "outlet thread",
+                 "D": "body diameter, mm", "A": "square flange, mm", "B": "bolt square, mm", "C1": "mm", "C2": "mm", "C3": "mm", "d": "flange holes, mm"},
+     "extract": suction_filters},
+]
+
+
+def _rows_by_bore(caption: str) -> dict[float, dict]:
+    return {c["bore"]: c for _, c in _ocr_rows(caption, "ISO 15552")}
+
+
+def iso15552_cylinders(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Table 23-4-96, single rod with its MF flange. Every column the double-rod continuation also
+    prints must agree with it; where they differ, the single-rod value is kept only if every
+    independent table printing that quantity agrees with it (TG: the flange table and table 23-4-97;
+    SW: C1 of table 23-4-97; B: flange centre hole D and table 23-4-97). Also ZM = 2 WH + l8,
+    W = WH - MF, ZF = WH + l8 + MF, flange TG and E equal the cylinder's, D = B, TG < E and R, TF
+    inside E, UF."""
+    flange, prof = _rows_by_bore("23-4-96 MF"), _rows_by_bore("23-4-97")
+    single, double = {}, {}
+    for _, t in _ocr_tables(["23-4-96"]):
+        target = single if "PL" in t["columns"] else double
+        target.update({r[0]: dict(zip(t["columns"], r)) for r in t["rows"]})
+    independent = {"TG": lambda b: [flange[b]["TG"]] + ([prof[b]["TG"]] if b in prof else []),
+                   "SW": lambda b: [prof[b]["C1"]] if b in prof else [],
+                   "B": lambda b: [flange[b]["D"]] + ([prof[b]["B"]] if b in prof else [])}
+    rows, issues = [], []
+    for bore, s in single.items():
+        d, f = double[bore], flange[bore]
+        r = {"designation": f"{bore:g}", **s, **{k: f[k] for k in ("D", "FB", "R", "MF", "TF", "UF", "L4", "W", "ZF")}, "flange_bolt": f["bolt"], "ZM": d["ZM"]}
+        notes = []
+        for k in ("A", "B", "BG", "E", "KK", "l2", "l3", "l8", "RT", "SW", "TG", "VD", "WH"):
+            if s[k] != d[k]:
+                others = independent.get(k, lambda b: [])(bore)
+                if others and all(o == s[k] for o in others):
+                    notes.append(f"double-rod rows print {k} {d[k]:g}; single-rod {s[k]:g} agrees with {len(others)} independent table(s)")
+                else:
+                    notes.append(f"{k}: single-rod {s[k]:g}, double-rod {d[k]:g}, independent {others}")
+                    r["status"] = "unverified"
+        if notes:
+            r["note"] = "; ".join(notes)
+        ok = (d["ZM"] == 2 * s["WH"] + s["l8"] and f["W"] == s["WH"] - f["MF"] and f["ZF"] == s["WH"] + s["l8"] + f["MF"]
+              and f["TG"] == s["TG"] and f["E"] == s["E"] and f["D"] == s["B"] and s["TG"] < s["E"] and f["R"] < f["E"] and f["TF"] < f["UF"])
+        _flag(r, ok and r.get("status") != "unverified", issues, "single/double rows agree or are resolved by an independent table, ZM = 2WH + l8, W = WH - MF, ZF = WH + l8 + MF, flange TG/E/D match")
+        rows.append(r)
+    return rows, issues
+
+
+def iso15552_profile_cylinders(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Table 23-4-97 single rod with the table 23-4-98 flange. The double-rod rows must agree except
+    ZM; where MM differs, the single-rod value is kept only if it is larger than both the rod thread
+    KK and the wrench flat C1 of the same row while the double-rod value is not. The ISO columns must
+    equal table 23-4-96 (AM = A, B, KK, TG, RT, VA, WH, L2 = l8, C1 = SW), the minima and maxima
+    must hold (BG, PL, VD at least, E at most), ZJ = WH + L2, and the flange FB, MF, R, TF, W, ZF
+    must equal table 23-4-96 with E and UF within its maxima."""
+    iso = {}
+    for _, t in _ocr_tables(["23-4-96"]):
+        if "PL" in t["columns"]:
+            iso.update({r[0]: dict(zip(t["columns"], r)) for r in t["rows"]})
+    iso_f = _rows_by_bore("23-4-96 MF")
+    double, f98 = _rows_by_bore("23-4-97 double"), _rows_by_bore("23-4-98 MF")
+    rows, issues = [], []
+    for bore, s in _rows_by_bore("23-4-97").items():
+        d, f, i, fi = double[bore], f98[bore], iso[bore], iso_f[bore]
+        r = {"designation": f"{bore:g}", **s, "ZM": d["ZM"], "flange_E": f["E"], "flange_UF": f["UF"]}
+        kk = _metric(s["KK"])[0]
+        ok = all(s[k] == d[k] for k in s if k != "MM")
+        if s["MM"] != d["MM"]:
+            ok &= s["MM"] > max(kk, s["C1"]) >= d["MM"]
+            r["note"] = (f"double-rod rows print MM {d['MM']:g}, which is not larger than the rod thread {s['KK']} and the wrench flat C1 {s['C1']:g} "
+                         f"of the same row; the single-rod MM {s['MM']:g} is used")
+        ok &= (s["AM"] == i["A"] and all(s[k] == i[k] for k in ("B", "KK", "TG", "RT", "VA", "WH")) and s["L2"] == i["l8"] and s["C1"] == i["SW"]
+               and s["BG"] >= i["BG"] and s["PL"] >= i["PL"] and s["VD"] >= i["VD"] and s["E"] <= i["E"] and s["ZJ"] == s["WH"] + s["L2"]
+               and all(f[k] == fi[k] for k in ("FB", "MF", "R", "TF", "W", "ZF")) and f["E"] <= fi["E"] and f["UF"] <= fi["UF"] and s["MM"] < bore)
+        rows.append(_flag(r, ok, issues, "single/double rows agree, ISO columns equal table 23-4-96, minima/maxima, ZJ = WH + L2, flange matches table 23-4-96"))
+    return rows, issues
+
+
+def pipe_threads(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 7307 (table 6-1-28): P = 25.4 / n, h = 0.640327 P, d2 = d - 0.640327 P and
+    d1 = d - 1.280654 P to the printed rounding, and d rising."""
+    rows, issues, last = [], [], 0.0
+    for _, c in _ocr_rows("6-1-28", "GB/T 7307—2001"):
+        p = 25.4 / c["n"]
+        r = {"designation": f"G{c['size']}", **{k: c[k] for k in ("size", "n", "P", "h", "r", "d", "d2", "d1")}}
+        ok = (abs(c["P"] - p) < 6e-4 and abs(c["h"] - 0.640327 * p) < 6e-4 and abs(c["d2"] - (c["d"] - 0.640327 * p)) < 1.5e-3
+              and abs(c["d1"] - (c["d"] - 1.280654 * p)) < 1.5e-3 and c["d"] > last)
+        rows.append(_flag(r, ok, issues, "P = 25.4/n, h, d2 and d1 from d and P, d rising"))
+        last = c["d"]
+    return rows, issues
+
+
+def vacuum_cups(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Standard round vacuum cups (p1648): effective diameter below the cup diameter, and effective
+    diameter, force, volume, workpiece radius and mass all rising with the cup."""
+    rows, issues, prev = [], [], None
+    for _, c in _ocr_rows("标准圆形吸盘的主要技术参数", None):
+        r = {"designation": f"{c['diameter']:g}", **{k: v for k, v in c.items() if k != "height_comp"}}
+        ok = c["effective_diameter"] < c["diameter"] and _metric(c["thread"]) is not None
+        ok &= prev is None or all(c[k] > prev[k] for k in ("diameter", "effective_diameter", "force_07", "volume", "min_radius", "mass"))
+        rows.append(_flag(r, ok, issues, "effective diameter < cup diameter, every column rising"))
+        prev = c
+    return rows, issues
+
+
+_PNEU = {**_OCR, "vol": 5, "key": "designation", "family": "pneumatic_cylinder"}
+SPECS += [
+    {**_PNEU, "id": "ISO 15552", "year": None, "iso": None, "pages": [1496, 1497], "table": "23-4-96",
+     "title": "Pneumatic fluid power - Cylinders with detachable mountings, bores 32 to 320 mm - Basic, mounting and accessories dimensions",
+     "title_zh": "ISO 15552 标准普通型气缸基本尺寸及前后法兰安装尺寸",
+     "description_zh": "表23-4-96 缸径 32~320 共 11 行单出杆基本尺寸 A、B、BG、E、KK、l2、l3、l8、PL、RT、SW、TG、VA、VD、WH，双出杆 ZM，以及 MF1/MF2 前后法兰 D、FB、R、MF、TF、UF、L4、螺钉、W、ZF。表中无活塞杆径和油口。",
+     "description_en": "The 11 bores 32..320 of table 23-4-96: single-rod A, B, BG, E, KK, l2, l3, l8, PL, RT, SW, TG, VA, VD, WH, double-rod ZM, and the MF1/MF2 flange D, FB, R, MF, TF, UF, L4, screws, W and ZF. The table gives no rod diameter and no ports.",
+     "columns": {"designation": "bore as text", "bore": "mm", "A": "rod thread length, mm", "B": "front spigot d11 (rear BA), mm", "BG": "mounting thread depth, min, mm", "E": "square cap, max, mm",
+                 "KK": "rod thread", "l2": "mm", "l3": "max, mm", "l8": "cap faces apart, mm + stroke", "PL": "port centre from the cap face, min, mm", "RT": "4 mounting threads per cap face",
+                 "SW": "rod wrench flat, mm", "TG": "mounting thread square pitch, mm", "VA": "rear spigot length, mm", "VD": "front spigot length, min, mm", "WH": "front face to rod shoulder, mm",
+                 "D": "flange centre hole H11, mm", "FB": "flange frame holes H13, mm", "R": "frame-hole pitch across E, mm", "MF": "flange thickness, mm", "TF": "frame-hole pitch along UF, mm",
+                 "UF": "flange length, max, mm", "L4": "screw counterbore depth, mm", "W": "front flange face to rod shoulder, mm", "ZF": "rod shoulder to rear flange face, mm + stroke",
+                 "flange_bolt": "cylinder screws", "ZM": "double rod: rod shoulders apart, mm + 2 strokes", "note": "how a single/double-rod disagreement was resolved"},
+     "extract": iso15552_cylinders},
+    {**_PNEU, "id": "ISO 15552 profile cylinder", "no_standard": True, "year": None, "iso": "ISO 15552", "pages": [1498, 1499], "table": "23-4-97, 23-4-98",
+     "title": "ISO 15552 profile cylinders, bores 32 to 125 mm, and their flange", "title_zh": "ISO 15552 标准型材气缸（φ32~125）及法兰连接件尺寸",
+     "description_zh": "表23-4-97 缸径 32~125 共 7 行型材气缸：活塞杆 MM、油口 EE（G 螺纹）、AM、B、BG、E、J2、J3、KK、L1、L2、L7、PL、RT、TG、VA、VD、WH、ZJ、扳手 C1~C3、双出杆 ZM，及表23-4-98 法兰实际宽 E 与长 UF。",
+     "description_en": "The seven bores 32..125 of table 23-4-97 profile cylinders: rod MM, G-thread ports EE, AM, B, BG, E, J2, J3, KK, L1, L2, L7, PL, RT, TG, VA, VD, WH, ZJ, wrench sizes C1..C3, double-rod ZM, and the actual flange width E and length UF of table 23-4-98.",
+     "columns": {"designation": "bore as text", "bore": "mm", "AM": "rod thread length, mm", "B": "front spigot d11, mm", "BG": "mounting thread depth, mm", "E": "square body, mm", "EE": "port thread (GB/T 7307 G)",
+                 "J2": "mm", "J3": "mm", "KK": "rod thread", "L1": "mm", "L2": "cap faces apart, mm + stroke", "L7": "mm", "MM": "rod diameter f8, mm", "PL": "port centre from the cap face, mm",
+                 "RT": "mounting thread", "TG": "mounting thread square pitch, mm", "VA": "rear spigot length, mm", "VD": "front spigot length, mm", "WH": "front face to rod shoulder, mm",
+                 "ZJ": "rear face to rod shoulder, mm + stroke", "C1": "rod wrench flat, mm", "C2": "rod-end nut, mm", "C3": "hexagon socket, mm", "ZM": "double rod, mm + 2 strokes",
+                 "flange_E": "flange width (table 23-4-98), mm", "flange_UF": "flange length (table 23-4-98), mm", "note": "how a single/double-rod disagreement was resolved"},
+     "extract": iso15552_profile_cylinders},
+    {**_OCR, "id": "GB/T 7307", "year": 2001, "vol": 2, "pages": [59], "iso": "ISO 228-1", "table": "6-1-28", "family": "pneumatic_cylinder",
+     "title": "55 degree non-sealing pipe threads", "title_zh": "55°非密封管螺纹",
+     "description_zh": "表6-1-28 尺寸代号 1/16~6 共 24 种 G 螺纹：每 25.4mm 牙数 n、螺距 P、牙高 h、圆弧半径 r、大径 d、中径 d2、小径 d1，按「G1/4」查。",
+     "description_en": "The 24 G threads 1/16..6 of table 6-1-28: threads per 25.4 mm n, pitch P, depth h, root radius r, major d, pitch d2 and minor d1 diameters, keyed 'G1/4'.",
+     "columns": {"designation": "G + size code", "size": "size code", "n": "threads per 25.4 mm", "P": "pitch, mm", "h": "thread depth, mm", "r": "root radius, mm",
+                 "d": "major diameter d = D, mm", "d2": "pitch diameter, mm", "d1": "minor diameter, mm"},
+     "extract": pipe_threads},
+    {**_OCR, "id": "Vacuum cup", "no_standard": True, "year": None, "iso": None, "vol": 5, "pages": [1648], "table": "标准圆形吸盘的主要技术参数", "family": "vacuum_gripper",
+     "title": "Standard round vacuum cups", "title_zh": "标准圆形真空吸盘主要技术参数",
+     "description_zh": "第23篇7章3.3节例1所附表：标准圆形吸盘直径 20~50 共 4 种的接口螺纹、有效吸盘直径、-0.7bar 下脱离力、吸盘容积、工件最小半径与质量。未给出吸盘高度等外形尺寸。厂商产品数据。",
+     "description_en": "The table after example 1 of section 23-7 3.3: four standard round cups Ø20..50 with connection thread, effective diameter, breakaway force at -0.7 bar, cup volume, smallest workpiece radius and mass. No cup height or outline is given. Vendor data.",
+     "columns": {"designation": "cup diameter as text", "diameter": "mm", "thread": "connection thread", "effective_diameter": "mm", "force_07": "breakaway force at -0.7 bar, N",
+                 "volume": "cup volume, cm3", "min_radius": "smallest workpiece radius R, mm", "mass": "g"},
+     "extract": vacuum_cups},
+]
+
+
+def raised_faces(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Table 10-2-40: raised face d rising with DN in every PN column, f1 never falling."""
+    rows, issues, prev = [], [], None
+    for _, c in _ocr_rows("10-2-40", None):
+        r = {"designation": f"DN{c['DN']}", **c}
+        ok = prev is None or (all(c[k] > prev[k] for k in c if k.startswith("d_")) and c["f1"] >= prev["f1"])
+        rows.append(_flag(r, ok, issues, "d rising with DN in every PN column, f1 not falling"))
+        prev = c
+    return rows, issues
+
+
+def slip_on_flanges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 9116 SO flanges (tables 10-2-64/65). The connection dimensions D, K, L, n and bolt must
+    equal the independent GB/T 9113 integral flange table of the same PN (10-2-43/44); the bore B
+    clears the pipe A in both series, the hub N clears B and stays inside the bolt holes (K - L > N),
+    the raised face d of table 10-2-40 lies between B and K - L, the clearance hole L exceeds the bolt
+    and the flange thickness C is below the height H."""
+    rf = {c["DN"]: c for _, c in _ocr_rows("10-2-40", None)}
+    rows, issues = [], []
+    for caption, integral_cap, pn in (("10-2-64", "10-2-43", 10), ("10-2-65", "10-2-44", 16)):
+        integral = {c["DN"]: c for _, c in _ocr_rows(integral_cap, "GB/T 9113—2010")}
+        for _, c in _ocr_rows(caption, "GB/T 9116—2010"):
+            i, d = integral[c["DN"]], rf[c["DN"]][f"d_PN{pn}"]
+            bolt = float(re.match(r"M(\d+)", c["bolt"]).group(1))
+            r = {"designation": f"DN{c['DN']} PN{pn}", "PN": pn, **c, "d": d, "f1": rf[c["DN"]]["f1"]}
+            ok = (all(c[k] == i[k] for k in ("D", "K", "L", "n", "bolt")) and c["B_I"] > c["A_I"] and c["B_II"] > c["A_II"]
+                  and c["N_I"] > c["B_I"] and c["N_II"] > c["B_II"] and c["K"] - c["L"] > max(c["N_I"], c["N_II"])
+                  and max(c["B_I"], c["B_II"]) < d < c["K"] - c["L"] and c["L"] > bolt and c["C"] < c["H"] and c["K"] < c["D"])
+            rows.append(_flag(r, ok, issues, "connection equals table 10-2-43/44, B > A, N > B, K - L > N, B < d < K - L, L > bolt, C < H"))
+    return rows, issues
+
+
+def compression_fittings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 3737 straight couplings and GB/T 3740 elbows (tables 21-8-28/29). Thread, bore d1 and
+    nut S must agree between the two independent tables for each series and tube; d1 < D0 < thread
+    < S; the nut span exceeds the body (L6c > L6, L7c > L7) and the references a3 < L6, a4 < L7, l5 < L7."""
+    straight = {(c["series"], c["D0"]): c for _, c in _ocr_rows("21-8-28", "GB/T 3737—2008")}
+    elbow = {(c["series"], c["D0"]): c for _, c in _ocr_rows("21-8-29", "GB/T 3740—2008")}
+    rows, issues = [], []
+    for key, s in straight.items():
+        e = elbow[key]
+        thread = _metric(s["D"])[0]
+        r = {"designation": f"{s['series']}{s['D0']:g}", **s, **{k: e[k] for k in ("L7", "L7c", "l5", "a4", "S2_forged", "S2_machined")}}
+        ok = (all(s[k] == e[k] for k in ("pmax", "D", "d1", "S")) and s["d1"] < s["D0"] < thread < s["S"]
+              and s["L6c"] > s["L6"] and e["L7c"] > e["L7"] and s["a3"] < s["L6"] and e["a4"] < e["L7"] and e["l5"] < e["L7"])
+        rows.append(_flag(r, ok, issues, "tables 21-8-28/29 agree on pmax, thread, d1 and S; d1 < D0 < thread < S; L6c > L6, L7c > L7; a3, a4, l5 inside"))
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 9116", "year": 2010, "iso": None, "vol": 2, "pages": [1640, 1642, 1656], "table": "10-2-64, 10-2-65 (with 10-2-40)", "family": "pipe_flange_joint",
+     "title": "Slip-on steel pipe flanges with hub, PN designated", "title_zh": "带颈平焊钢制管法兰（PN 系列）",
+     "description_zh": "表10-2-64/65 PN10、PN16 带颈平焊法兰 DN10~600：钢管外径 A（系列Ⅰ/Ⅱ）、法兰外径 D、螺栓孔中心圆 K、孔径 L、螺栓数 n 与规格、厚度 C、高度 H、颈部 N、r、内径 B（系列Ⅰ/Ⅱ），并附表10-2-40 突面直径 d 与高度 f1。按「DN50 PN16」查。",
+     "description_en": "PN10 and PN16 slip-on flanges with hub DN10..600 of tables 10-2-64/65: pipe OD A (series I/II), flange D, bolt circle K, hole L, bolt count n and thread, thickness C, height H, hub N, r and bore B (series I/II), with the raised face d and f1 of table 10-2-40. Keyed 'DN50 PN16'.",
+     "columns": {"designation": "'DN50 PN16'", "PN": "nominal pressure", "DN": "nominal size", "A_I": "pipe OD series I, mm", "A_II": "pipe OD series II, mm", "D": "flange OD, mm", "K": "bolt circle, mm",
+                 "L": "bolt hole, mm", "n": "bolt count", "bolt": "bolt thread", "C": "flange thickness including f1, mm", "H": "height including f1, mm", "N_I": "hub OD series I, mm",
+                 "N_II": "hub OD series II, mm", "r": "fillet, mm", "B_I": "bore series I, mm", "B_II": "bore series II, mm", "d": "raised face diameter (table 10-2-40), mm", "f1": "raised face height (table 10-2-40), mm"},
+     "extract": slip_on_flanges},
+    {**_OCR, "id": "GB/T 9112 raised face", "cites": "GB/T 9112", "year": 2010, "iso": None, "vol": 2, "pages": [1640], "table": "10-2-40", "family": "pipe_flange_joint",
+     "title": "PN flange sealing faces: raised face diameter and height", "title_zh": "用 PN 标记的法兰密封面尺寸（突面）",
+     "description_zh": "表10-2-40 DN10~600 各压力等级 PN2.5~≥PN40 的突面直径 d 与突面高度 f1，按「DN50」查。",
+     "description_en": "Raised face diameter d for PN2.5..>=PN40 and height f1 by DN10..600 from table 10-2-40, keyed 'DN50'.",
+     "columns": {"designation": "'DN50'", "DN": "nominal size", "d_PN2.5": "mm", "d_PN6": "mm", "d_PN10": "mm", "d_PN16": "mm", "d_PN25": "mm", "d_PN40": ">= PN40, mm", "f1": "raised face height, mm"},
+     "extract": raised_faces},
+    {**_OCR, "id": "GB/T 3737", "cites": "GB/T 3737 and GB/T 3740", "year": 2008, "iso": None, "vol": 5, "pages": [640, 641], "table": "21-8-28, 21-8-29", "family": "compression_fitting",
+     "title": "Compression straight couplings and equal elbows", "title_zh": "卡套式直通管接头与弯通管接头",
+     "description_zh": "表21-8-28（GB/T 3737 直通）与表21-8-29（GB/T 3740 弯通）LL、L、S 三个系列管子外径 4~42：最大工作压力、螺纹 D、通径 d1、L6、L6c、S、S1、a3、L7、L7c、l5、a4、S2。按「L12」查。",
+     "description_en": "Straight couplings (GB/T 3737, table 21-8-28) and equal elbows (GB/T 3740, table 21-8-29) of series LL, L and S for tube OD 4..42: max pressure, thread D, bore d1, L6, L6c, S, S1, a3, L7, L7c, l5, a4 and S2. Keyed 'L12'.",
+     "columns": {"designation": "series + tube OD", "series": "LL, L or S", "pmax": "max working pressure, MPa", "D0": "tube OD, mm", "D": "body thread", "d1": "bore, reference, mm",
+                 "L6": "straight body length, mm", "L6c": "straight length with nuts, approx., mm", "S": "nut across flats, mm", "S1": "body hexagon across flats, mm", "a3": "reference, mm",
+                 "L7": "elbow axis to body end, mm", "L7c": "elbow axis to nut end, approx., mm", "l5": "thread length, min, mm", "a4": "elbow axis to shoulder, reference, mm",
+                 "S2_forged": "elbow body width, forged, min, mm", "S2_machined": "elbow body width, machined, max, mm"},
+     "extract": compression_fittings},
+]
+
+
+def geneva_ratios(_pdf_dir, spec):
+    rows, issues = [], []
+    for _, c in _ocr_rows("4-2-70", None):
+        beta = math.pi / c['slots']
+        ok = abs(c['lambda'] - math.sin(beta)) < 5.1e-6 and abs(c['zeta'] - math.cos(beta)) < 5.1e-6
+        rows.append(_flag({'designation': str(c['slots']), **c}, ok, issues, 'ratios agree with table 4-2-69'))
+    return rows, issues
+
+
+SPECS.append({**_OCR, 'id': 'Geneva ratios', 'vol': 1, 'pages': [1806], 'table': '4-2-70',
+              'no_standard': True, 'family': 'geneva', 'title': 'External Geneva wheel ratios', 'title_zh': '外槽轮几何参数',
+              'description_en': 'Crank and nominal wheel radii divided by centre distance for the eleven tabulated slot counts.',
+              'description_zh': '表列十一种槽数对应的曲柄半径及槽轮名义半径与中心距之比。',
+              'columns': {'designation': 'slot count', 'slots': 'radial slots', 'lambda': 'r/a', 'zeta': 'R/a'}, 'extract': geneva_ratios})

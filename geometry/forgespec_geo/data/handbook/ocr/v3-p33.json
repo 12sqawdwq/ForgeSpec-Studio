@@ -1,0 +1,85 @@
+{
+ "volume": 3,
+ "page": 33,
+ "method": "vision transcription, checked against the handbook page image",
+ "tables": [
+  {
+   "caption": "11-1-5",
+   "continued": true,
+   "title": "旋入式圆形油标（JB/T 7941.2—1995）",
+   "standard": "JB/T 7941.2—1995",
+   "columns": [
+    "视孔 d",
+    "d0",
+    "D",
+    "d1",
+    "d1 极限偏差",
+    "S",
+    "H",
+    "H1",
+    "h"
+   ],
+   "units": {
+    "视孔 d": "mm",
+    "d0": "mm",
+    "D": "mm",
+    "d1": "mm",
+    "d1 极限偏差": "mm",
+    "S": "mm",
+    "H": "mm",
+    "H1": "mm",
+    "h": "mm"
+   },
+   "notes": [
+    "Page printed as 11-9 (续表). The page header reads JB/T 7941.3—1995 in the side label but the marking example cites JB/T 7941.2—1995 (旋入式圆形油标).",
+    "Figure: thread d0 enters the wall 8 mm (min); h is the hexagon S height, H the A type head height, H1 the B type."
+   ],
+   "rows": [
+    [
+     "10",
+     "M16×1.5",
+     "22",
+     "12",
+     "-0.050/-0.160",
+     "21",
+     "15",
+     "22",
+     "8"
+    ],
+    [
+     "20",
+     "M27×1.5",
+     "36",
+     "22",
+     "-0.065/-0.195",
+     "32",
+     "18",
+     "30",
+     "10"
+    ],
+    [
+     "32",
+     "M42×1.5",
+     "52",
+     "35",
+     "-0.080/-0.240",
+     "46",
+     "22",
+     "40",
+     "12"
+    ],
+    [
+     "50",
+     "M60×2",
+     "72",
+     "55",
+     "-0.100/-0.290",
+     "65",
+     "26",
+     "—",
+     "14"
+    ]
+   ]
+  }
+ ]
+}

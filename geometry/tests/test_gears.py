@@ -81,12 +81,30 @@ def test_rack_and_pinion():
     assert pos["pinion"][1] - pos["rack"][1] == pytest.approx(25, abs=1e-3)  # pitch radius above the pitch line
 
 
+def test_rack_fixed_by_m6_screws_from_below():
+    from test_assemblies import custom as c, design as d, std, gaps
+
+    rack = dict(module_mm=2, teeth=80, face_width_mm=20, height_mm=20, screw_size="M6")
+    spec = d([c("rack", "rack", **rack), c("pinion", "spur_gear", module_mm=2, teeth=25, face_width_mm=20), std("screw", "ISO 4762", "M6x10")],
+             [("rack", "rack", 1), ("pinion", "pinion", 1), ("screw", "screw", 5)],
+             [("rack", "pitch", "pinion", "pitch", "mesh", {}), ("screw", "thread", "rack", "holes", "fastened", {})])
+    p = {x["name"]: x["value"] for x in analyze(spec)["design"]["parts"][0]["params"]}
+    assert (p["hole_count"], p["hole_depth_mm"]) == (5, 9)  # 502.7 mm at 100 mm; 1.5 x 6
+    out = build(spec)
+    assert out["ok"] and failing(check(out["jobId"])) == []
+    low = d([c("rack", "rack", **{k: x for k, x in rack.items() if k != "height_mm"})], [("rack", "rack", 1)], [])
+    assert "rack:height_mm:conflict" in gaps(analyze(low))  # 3 m = 6 mm leaves no room under the roots
+
+
 def test_bevel_pair_crosses_at_90_degrees():
     d = design([custom("b20", "bevel_gear", module_mm=3, teeth=20, face_width_mm=15, mate_teeth=40),
                 custom("b40", "bevel_gear", module_mm=3, teeth=40, face_width_mm=15, mate_teeth=20)],
                [("pinion", "b20"), ("gear", "b40")], [("pinion", "gear", "mesh", {})])
     checks, _ = built(d)
-    assert failing(checks) == []
+    # back-cone teeth: nominal teeth touch without the overlap allowance the lofted form needed
+    assert failing(checks) == [] and [c for c in checks if c["status"] == "warn" and "bevel" in c["message"]] == []
+    off = design([custom("b", "bevel_gear", module_mm=2.4, teeth=20, face_width_mm=10, mate_teeth=40)], [("b", "b")], [])
+    assert [g["id"] for g in analyze(off)["gaps"] if g["required"]] == ["b:module_mm:conflict"]  # not in GB/T 12368
 
 
 def test_gears_with_different_modules_fail_the_mesh_check():

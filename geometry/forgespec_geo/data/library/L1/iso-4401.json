@@ -1,0 +1,291 @@
+{
+ "description": {
+  "zh": "手册第21篇4.3节液压叠加阀安装面图（按 GB/T 8099 与 ISO 4401）：规格03（φ6通径，图b）、05（φ10 I型，图g）和05-II（φ10 II型带 T_B，图c）的油口 P/T/A/B 及螺钉孔 F1~F4 坐标、油口直径和螺纹。原点为左上螺钉 F1，y 向下。螺纹孔深未注出；φ5、φ16、φ20、φ32 图未录入。",
+  "en": "Stack valve mounting surface drawings of handbook section 21-4.3 (to GB/T 8099 and ISO 4401): port P/T/A/B and bolt F1..F4 coordinates, port diameters and bolt threads for size 03 (phi6 bore, figure b), 05 (phi10 type I, figure g) and 05-II (phi10 type II with T_B, figure c). Origin at bolt F1, y printed downward. Bolt thread depths are not printed; the phi5, phi16, phi20 and phi32 figures are not transcribed."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 5 卷第 572–486 页「21-7-149 (section 4.3 figures b, g, c)」，手册注明摘自 GB/T 8099 and ISO 4401。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 5, p. 572–486, table \"21-7-149 (section 4.3 figures b, g, c)\", which the handbook cites as GB/T 8099 and ISO 4401. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "ISO 4401",
+ "layer": "L1",
+ "title": "Hydraulic fluid power - Four-port directional valve mounting surfaces",
+ "title_zh": "液压叠加阀安装面（四油口方向阀安装面）",
+ "year": null,
+ "iso": null,
+ "family": "valve_manifold",
+ "key": "designation",
+ "columns": {
+  "designation": "'size feature', such as '03 P'",
+  "size": "03, 05 or 05-II",
+  "nominal_bore": "nominal bore of the figure, mm",
+  "feature": "port P/T/A/B/TB or bolt F1..F4",
+  "kind": "port or bolt",
+  "x": "from F1, mm",
+  "y": "from F1, printed downward, mm",
+  "d": "port diameter, mm, or bolt thread"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 5,
+  "pages": [
+   572,
+   486
+  ],
+  "table": "21-7-149 (section 4.3 figures b, g, c)"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "03 A",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "A",
+   "kind": "port",
+   "x": 12.7,
+   "y": 15.5,
+   "d": 6
+  },
+  {
+   "designation": "03 B",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "B",
+   "kind": "port",
+   "x": 30.2,
+   "y": 15.5,
+   "d": 6
+  },
+  {
+   "designation": "03 P",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "P",
+   "kind": "port",
+   "x": 21.5,
+   "y": 25.9,
+   "d": 6
+  },
+  {
+   "designation": "03 T",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "T",
+   "kind": "port",
+   "x": 21.5,
+   "y": 5.1,
+   "d": 6
+  },
+  {
+   "designation": "03 F1",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "F1",
+   "kind": "bolt",
+   "x": 0,
+   "y": 0,
+   "d": "M5"
+  },
+  {
+   "designation": "03 F2",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "F2",
+   "kind": "bolt",
+   "x": 40.5,
+   "y": -0.75,
+   "d": "M5"
+  },
+  {
+   "designation": "03 F3",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "F3",
+   "kind": "bolt",
+   "x": 40.5,
+   "y": 31.75,
+   "d": "M5"
+  },
+  {
+   "designation": "03 F4",
+   "size": "03",
+   "nominal_bore": 6,
+   "feature": "F4",
+   "kind": "bolt",
+   "x": 0,
+   "y": 31,
+   "d": "M5"
+  },
+  {
+   "designation": "05 P",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "P",
+   "kind": "port",
+   "x": 27,
+   "y": 6.3,
+   "d": 11
+  },
+  {
+   "designation": "05 A",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "A",
+   "kind": "port",
+   "x": 16.7,
+   "y": 21.4,
+   "d": 11
+  },
+  {
+   "designation": "05 B",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "B",
+   "kind": "port",
+   "x": 37.3,
+   "y": 21.4,
+   "d": 11
+  },
+  {
+   "designation": "05 T",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "T",
+   "kind": "port",
+   "x": 3.2,
+   "y": 32.5,
+   "d": 11
+  },
+  {
+   "designation": "05 F1",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "F1",
+   "kind": "bolt",
+   "x": 0,
+   "y": 0,
+   "d": "M6"
+  },
+  {
+   "designation": "05 F2",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "F2",
+   "kind": "bolt",
+   "x": 54,
+   "y": 0,
+   "d": "M6"
+  },
+  {
+   "designation": "05 F3",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "F3",
+   "kind": "bolt",
+   "x": 54,
+   "y": 46,
+   "d": "M6"
+  },
+  {
+   "designation": "05 F4",
+   "size": "05",
+   "nominal_bore": 10,
+   "feature": "F4",
+   "kind": "bolt",
+   "x": 0,
+   "y": 46,
+   "d": "M6"
+  },
+  {
+   "designation": "05-II P",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "P",
+   "kind": "port",
+   "x": 27,
+   "y": 6.3,
+   "d": 11
+  },
+  {
+   "designation": "05-II A",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "A",
+   "kind": "port",
+   "x": 16.7,
+   "y": 21.4,
+   "d": 11
+  },
+  {
+   "designation": "05-II B",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "B",
+   "kind": "port",
+   "x": 37.3,
+   "y": 21.4,
+   "d": 11
+  },
+  {
+   "designation": "05-II T",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "T",
+   "kind": "port",
+   "x": 3.2,
+   "y": 32.5,
+   "d": 11
+  },
+  {
+   "designation": "05-II TB",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "TB",
+   "kind": "port",
+   "x": 50.8,
+   "y": 32.5,
+   "d": 11
+  },
+  {
+   "designation": "05-II F1",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "F1",
+   "kind": "bolt",
+   "x": 0,
+   "y": 0,
+   "d": "M6"
+  },
+  {
+   "designation": "05-II F2",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "F2",
+   "kind": "bolt",
+   "x": 54,
+   "y": 0,
+   "d": "M6"
+  },
+  {
+   "designation": "05-II F3",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "F3",
+   "kind": "bolt",
+   "x": 54,
+   "y": 46,
+   "d": "M6"
+  },
+  {
+   "designation": "05-II F4",
+   "size": "05-II",
+   "nominal_bore": 10,
+   "feature": "F4",
+   "kind": "bolt",
+   "x": 0,
+   "y": 46,
+   "d": "M6"
+  }
+ ]
+}

@@ -1,5 +1,22 @@
 # Review Brief: Mechanical CAD Standards Preparation
 
+## Which tables should a calculation or assembly use?
+
+[Table-use triage](l4-l5-triage.csv) indexes the sixth edition by printed table number and one-based PDF page. `cohort` preserves the original L4, L5 or unassigned priority selection; it is not a verdict on use. Join on `table` to [tables.csv](tables.csv) for the raw file or [unassigned.csv](unassigned.csv) for the priority decision.
+
+| Primary use | L4 | L5 | Priority | Total |
+|---|---:|---:|---:|---:|
+| Calculation coefficient | 714 | 26 | 31 | 771 |
+| Geometric rule | 171 | 17 | 43 | 231 |
+| Assembly scheme source | 28 | 37 | 43 | 108 |
+| Process / technical requirement | 33 | 21 | 43 | 97 |
+| Out of scope | 104 | 17 | 369 | 490 |
+| **Total** | **1,050** | **118** | **529** | **1,697** |
+
+For M14, start with the named calculation: the coefficient class includes formulas, allowable values and worked checks. Use geometric rules for shape, fit and clearance. For M15, scheme sources describe arrangements; process rows describe how to install, adjust or inspect them. Out of scope means no calculation or assembly use in this index: vendor product dimensions belong in a catalogue, while chemical bath recipes and control circuits are not mechanical assembly rules. Check units, conditions and individual values against the cited page before using them. These classifications do not validate extracted data.
+
+The L4 count includes 1,048 extracted tables and two failed extractions. In the [sixth-edition volumes](https://github.com/GEQfa/handbook-of-mechanical-design), volume 1 PDF p. 1832 (printed 4-180) discusses the mechanism; p. 1833 (4-181) has the landscape table **4-3-1**, with linkage diagrams and stroke, displacement and speed calculations. Volume 3 PDF p. 800 (13-74) references **13-2-5** inside a worked example. The table itself starts on p. 793 (13-67), comparing four friction-wheel drives; p. 794 (13-68) repeats the drive headings and continues with shaft loads and strength. Page 795 starts table 13-2-6. Both rows remain `failed`: locating a printed table does not create a usable extraction.
+
 ## Source repair update
 
 The tables below preserve the first editorial snapshot. For current counts use [summary.json](summary.json) and [issues.csv](issues.csv). A subsequent deterministic repair scanned all five volumes for exact table-number captions for 43 files with empty segments. Forty files were re-extracted at unique caption candidates; three ambiguous matches were retained unchanged. Files with empty segments fell from 43 to 7. See [source-repairs.csv](source-repairs.csv) for original and candidate pages. Unique caption matching is not source approval: isolated cross-references can still look like captions, and titles and standard citations require independent review after relocation.

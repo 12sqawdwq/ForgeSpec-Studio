@@ -1,0 +1,107 @@
+{
+ "volume": 5,
+ "page": 753,
+ "method": "Vision transcription from the page image; every row checked directly against the printed table.",
+ "tables": [
+  {
+   "caption": "21-8-157",
+   "standard": null,
+   "title": "TF (LXZ) suction filters with threaded outlet",
+   "columns": [
+    "designation",
+    "L1",
+    "L2",
+    "L3",
+    "H",
+    "M",
+    "D",
+    "A",
+    "B",
+    "C1",
+    "C2",
+    "C3",
+    "d"
+   ],
+   "notes": [
+    "Vendor series. L1 runs from the tank flange down to the bottom, L2 from the flange up to the head, L3 is the inlet zone at the bottom, H the outlet height above the flange; D body diameter, A square flange side, B bolt square, 4 x d flange holes. Merged cells are filled down as printed: L2/L3/H/D/A/B/C1/C2 shared by -25/-40 and by -63/-100, C3 28 for all, d 9 except -160 (11)."
+   ],
+   "rows": [
+    [
+     "TF-25",
+     93,
+     78,
+     36,
+     25,
+     "M22x1.5",
+     62,
+     80,
+     60,
+     45,
+     42,
+     28,
+     9
+    ],
+    [
+     "TF-40",
+     110,
+     78,
+     36,
+     25,
+     "M27x2",
+     62,
+     80,
+     60,
+     45,
+     42,
+     28,
+     9
+    ],
+    [
+     "TF-63",
+     138,
+     98,
+     40,
+     33,
+     "M33x2",
+     75,
+     90,
+     70.7,
+     54,
+     47,
+     28,
+     9
+    ],
+    [
+     "TF-100",
+     188,
+     98,
+     40,
+     33,
+     "M42x2",
+     75,
+     90,
+     70.7,
+     54,
+     47,
+     28,
+     9
+    ],
+    [
+     "TF-160",
+     200,
+     119,
+     53,
+     42,
+     "M48x2",
+     91,
+     105,
+     81.3,
+     62,
+     53.5,
+     28,
+     11
+    ]
+   ]
+  }
+ ]
+}

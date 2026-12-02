@@ -118,7 +118,7 @@ def frames(v: Values):
 
 
 def gen(v: Values):
-    from build123d import Align, Box, Cylinder, Pos, Rot
+    from build123d import Align, Box, Compound, Cylinder, Pos, Rot
 
     from .bearings import bearing_shape
 
@@ -131,22 +131,23 @@ def gen(v: Values):
         return Pos(0, 0, z) * (Cylinder(ro / 2, h, align=mn) - Cylinder(ri / 2, h, align=mn))
 
     one = bearing_shape(lay["std"], {"inner_diameter_mm": d, "outer_diameter_mm": D, "width_mm": w})
-    body = None
+    components = []
     for z0, flip in zip((0.0, w + s), lay["flip"]):
         # the generator puts the outer ring's back face (cup back face) at z = w; flipped, at z = 0
         b = Pos(0, 0, z0 + w) * Rot(180, 0, 0) * one if flip else Pos(0, 0, z0) * one
-        body = b if body is None else body + b
+        components.append(b)
     if s > 0:
-        body += ring(r["da_min"], d, s, w) + ring(D, r["Da_max"], s, w)
+        components.extend((ring(r["da_min"], d, s, w), ring(D, r["Da_max"], s, w)))
     if "nut" in lay:
         nut, washer, z = lay["nut"], lay["washer"], lay["pair_end"]
-        body += ring(washer["D1"], washer["d"], washer["S"], z)
+        components.append(ring(washer["D1"], washer["d"], washer["S"], z))
         z += washer["S"]
         n = ring(nut["dk"], nut["d"], nut["m"], z)
         for k in range(nut["slots"]):
             n -= Rot(0, 0, 360 * k / nut["slots"]) * Pos(nut["dk"] / 2, 0, z) * Box(2 * nut["t_min"], nut["h_min"], 2 * nut["m"], align=(Align.CENTER, Align.CENTER, Align.CENTER))
-        body += n
-    return body
+        components.append(n)
+    # Keep contacting hardware separate; fusing flipped bearing faces can create invalid BReps.
+    return Compound(children=components)
 
 
 def bbox(v: Values):

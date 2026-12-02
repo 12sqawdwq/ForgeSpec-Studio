@@ -129,11 +129,74 @@ def rack_frames(v: Values):
     # Pitch line along local X at y = 0, teeth pointing +Y; the face width runs along Z.
     length, b = rack_length(v), float(v["face_width_mm"])
     h = val(v, "height_mm", 3 * _m(v))
+    from .engine import hole_frames_of
+
     return {
         "pitch": ("axis", [Frame((0, 0, 0), UP, PX)]),
         "bottom": ("plane", [Frame((length / 2, -(h - ADDENDUM * _m(v)), 0), (0, -1, 0), PX)]),
         "top": ("plane", [Frame((length / 2, 0, b / 2), UP, PX)]),
+        **hole_frames_of(rack_holes(v)),
     }
+
+
+RACK_HOLE_DEPTH_D = 1.5  # thread engagement of a tapped hole in steel, in screw diameters
+
+
+def _rack_h(v: Values) -> float:
+    return val(v, "height_mm", 3 * _m(v))
+
+
+def _rack_screw_d(v: Values) -> float | None:
+    from . import standards as S
+
+    t = S.thread(str(v.get("screw_size") or "")) if v.get("screw_size") else None
+    return t["d"] if t else None
+
+
+def rack_holes(v: Values) -> dict:
+    """Tapped holes in the bottom face for screws from below (screw_size), on the centre line of the
+    face width, hole_spacing_mm apart and centred on the length. Their thread and depth come from
+    GB/T 196 (1.5 d engagement); the spacing is the user's (no handbook table gives one)."""
+    from .engine import HoleSet
+
+    d = _rack_screw_d(v)
+    if d is None:
+        return {}
+    length, step = rack_length(v), val(v, "hole_spacing_mm", 100)
+    n = max(2, int((length - 2 * d) // step) + 1)
+    bottom = -(_rack_h(v) - ADDENDUM * _m(v))
+    pts = [((length / 2 + (k - (n - 1) / 2) * step, bottom, 0.0), (0.0, 1.0, 0.0)) for k in range(n)]
+    return {"holes": HoleSet(pts, RACK_HOLE_DEPTH_D * d, str(v["screw_size"]), "tapped")}
+
+
+def rack_conflicts(v: Values) -> list[tuple[str, str, list]]:
+    """Screw thread outside GB/T 196 first choice, a rack too low for the tapped holes under the tooth
+    roots, or holes that do not fit the length."""
+    from . import standards as S
+
+    if not v.get("screw_size") or not v.get("module_mm") or not v.get("teeth"):
+        return []
+    d = _rack_screw_d(v)
+    if d is None:
+        return [("screw_size", f"GB/T 196 没有螺纹 {v['screw_size']}，需取标准规格", [(f"M{x}", f"M{x}", i == 0) for i, x in enumerate((6, 8, 5))])]
+    out = []
+    need = (ADDENDUM + DEDENDUM) * _m(v) + RACK_HOLE_DEPTH_D * d + 0.5 * d
+    if _rack_h(v) < need:
+        h = 5 * math.ceil(need / 5)
+        out.append(("height_mm", f"齿条高 {S.fmt(_rack_h(v))} mm 放不下 {v['screw_size']} 螺孔（齿根下需 {S.fmt(RACK_HOLE_DEPTH_D * d + 0.5 * d)} mm）",
+                    [(f"{h} mm", f"{h}", True)]))
+    if rack_length(v) < val(v, "hole_spacing_mm", 100) + 2 * d:
+        out.append(("hole_spacing_mm", f"齿条长 {S.fmt(round(rack_length(v), 1))} mm 放不下间距 {S.fmt(val(v, 'hole_spacing_mm', 100))} mm 的两个螺孔",
+                    [(f"{x} mm", f"{x}", i == 0) for i, x in enumerate(x for x in (50, 25) if x + 2 * d <= rack_length(v))]))
+    return out
+
+
+def rack_looked_up(v: Values) -> list[tuple]:
+    holes = rack_holes(v).get("holes") if v.get("module_mm") and v.get("teeth") else None
+    if holes is None:
+        return []
+    return [("hole_count", "螺孔数", len(holes.pts), None, f"rack length {rack_length(v):.1f} mm / hole_spacing_mm"),
+            ("hole_depth_mm", "螺孔深", RACK_HOLE_DEPTH_D * _rack_screw_d(v), "mm", "GB/T 196 thread, 1.5 d engagement")]
 
 
 def rack_gen(v: Values):
@@ -146,7 +209,12 @@ def rack_gen(v: Values):
                     align=(Align.MIN, Align.CENTER, Align.MAX))
     # bd_warehouse points the teeth along +Z with tips at z = 0 and the face width along Y; turn
     # the teeth to +Y and put the pitch line (one addendum below the tips) at y = 0.
-    return Location((0, ADDENDUM * m, 0)) * Location((0, 0, 0), (-90, 0, 0)) * rack
+    body = Location((0, ADDENDUM * m, 0)) * Location((0, 0, 0), (-90, 0, 0)) * rack
+    from .engine import drill
+
+    for holes in rack_holes(v).values():
+        body = drill(body, holes)
+    return body
 
 
 def rack_bbox(v: Values):
@@ -203,24 +271,67 @@ def bevel_frames(v: Values):
     }
 
 
-def bevel_gen(v: Values):
-    """Straight bevel gear. Simplification, labelled: the large-end involute profile is lofted to the
-    same profile scaled toward the apex instead of being generated on the back cone (Tredgold), so
-    every tooth section is the large-end tooth scaled by its cone distance; this is close for face
-    widths up to a third of the cone distance, the usual limit."""
-    from bd_warehouse.gear import SpurGear
-    from build123d import Align, Cylinder, Location, Pos, loft, scale
+def bevel_form() -> dict:
+    """GB/T 12369 basic tooth form (alpha, ha*, c*) from the standards library."""
+    return library.rows("GB/T 12369")[0]
 
+
+def bevel_module_conflicts(v: Values) -> list[tuple[str, str, list]]:
+    mods = [r["module"] for r in library.rows("GB/T 12368")]
+    if not v.get("module_mm") or float(v["module_mm"]) in mods:
+        return []
+    want = float(v["module_mm"])
+    near = sorted(mods, key=lambda m: abs(m - want))[:3]
+    return [("module_mm", f"GB/T 12368 锥齿轮大端模数系列没有 {want:g} mm", [(f"m{m:g}", f"{m:g}", i == 0) for i, m in enumerate(near)])]
+
+
+def _virtual_tooth(m: float, zv: float, ha: float, hf: float, alpha: float) -> list[tuple[float, float]]:
+    """One tooth of the virtual spur gear (Tredgold): (u, w) with u radial from the pitch circle and w
+    across, the tooth centred on w = 0, closed by a chord below the root so it sinks into the blank."""
+    al = math.radians(alpha)
+    rv, rb = m * zv / 2, m * zv / 2 * math.cos(al)
+    inv = lambda a: math.tan(a) - a  # noqa: E731 - local formula
+    half = math.pi / (2 * zv) + inv(al)
+    rf, ra = rv - hf, rv + ha
+    r0 = max(rb, rf)
+    side = [(r, half - inv(math.acos(min(1.0, rb / r)))) for r in (r0 + (ra - r0) * k / 8 for k in range(9))]
+    if rf < r0:
+        side.insert(0, (rf, side[0][1]))
+    right = [(r * math.cos(a) - rv, -r * math.sin(a)) for r, a in side]
+    sink = -hf - 0.5 * m
+    return [(sink, right[0][1]), *right, *[(u, -w) for u, w in reversed(right)], (sink, -right[0][1])]
+
+
+def bevel_gen(v: Values):
+    """Straight bevel gear with the back-cone tooth form: each tooth is the GB/T 12369 involute tooth of
+    the virtual spur gear (z / cos delta teeth, Tredgold) drawn in the plane that touches the back cone
+    along the tooth's centre line at the large end, ruled straight to the same section scaled toward
+    the apex at the small end, on a blank bounded by the root cone."""
+    from build123d import Align, Cylinder, Location, Plane, Polygon, Rot, Solid, Wire, revolve
+
+    f = bevel_form()
     m, z = _m(v), int(v["teeth"])
     delta = math.radians(cone_angle(v))
     r = m * z / 2
     cone = r / math.sin(delta)  # outer cone distance
+    apex = cone * math.cos(delta)
     b = min(float(v["face_width_mm"]), cone / 3)
     k = (cone - b) / cone
-    big = _filleted(lambda f: SpurGear(m, z, PRESSURE_ANGLE, 1, root_fillet=f, align=(Align.CENTER, Align.CENTER, Align.MIN)), m).faces().sort_by().first
-    small = Pos(0, 0, b * math.cos(delta)) * scale(big, (k, k, 1))
-    body = loft([big, small], ruled=True)
-    return body - Location((0, 0, -b)) * Cylinder(_bore(v, 0.3 * 2 * r) / 2, 4 * b)
+    ha, hf = f["ha_star"] * m, (f["ha_star"] + f["c_star"]) * m
+    cd, sd = math.cos(delta), math.sin(delta)
+
+    def section(scale: float) -> Wire:
+        pts = []
+        for u, w in _virtual_tooth(m, z / cd, ha, hf, f["alpha_deg"]):
+            x, y, zz = r + u * cd, w, u * sd
+            pts.append((scale * x, scale * y, apex - scale * (apex - zz)))
+        return Wire.make_polygon(pts, close=True)
+
+    tooth = Solid.make_loft([section(1.0), section(k)], ruled=True)
+    root = [(r - hf * cd, -hf * sd), (k * (r - hf * cd), apex - k * (apex + hf * sd))]
+    blank = revolve(Plane.XZ * Polygon((0, root[0][1]), root[0], root[1], (0, root[1][1]), align=None))
+    body = blank.fuse(*[Rot(0, 0, 360 * t / z) * tooth for t in range(z)]).clean()
+    return body - Location((0, 0, -b)) * Cylinder(_bore(v, 0.3 * 2 * r) / 2, 4 * b + apex, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
 
 def bevel_bbox(v: Values):
@@ -240,8 +351,12 @@ def specs(P, M) -> dict[str, Any]:
             *common, P("face_width_mm", "齿宽", required=True), P("outer_diameter_mm", "外径")],
             spur_frames, internal_gen, internal_bbox, "axis / pitch (centre): mesh planets or a pinion inside it"),
         "rack": M("Gear rack", [
-            *common, P("face_width_mm", "齿宽", required=True), P("height_mm", "齿条高度")],
-            rack_frames, rack_gen, rack_bbox, "pitch (pitch line along X from the left end), bottom (mounting face), top"),
+            *common, P("face_width_mm", "齿宽", required=True), P("height_mm", "齿条高度"),
+            P("screw_size", "固定螺钉", None, "str"), P("hole_spacing_mm", "螺孔间距", "mm", default=100)],
+            rack_frames, rack_gen, rack_bbox,
+            "pitch (pitch line along X from the left end), bottom (mounting face), top; with screw_size: holes (tapped GB/T 196, "
+            "1.5 d deep, in the bottom face every hole_spacing_mm): fasten screws from below",
+            holes=rack_holes, hole_names=("holes",), conflicts=rack_conflicts, looked_up=rack_looked_up),
         "worm": M("Cylindrical worm (ZI)", [
             P("module_mm", "模数", required=True, options=module_options), P("starts", "头数", None, "int", default=1),
             P("diameter_factor", "直径系数 q", None, default=10), P("length_mm", "螺纹长度", required=True),
@@ -254,7 +369,9 @@ def specs(P, M) -> dict[str, Any]:
             spur_frames, wheel_gen, spur_bbox, "axis / pitch (centre), bore, top, bottom"),
         "bevel_gear": M("Straight bevel gear (shaft angle 90 deg)", [
             *common, P("face_width_mm", "齿宽", required=True), P("mate_teeth", "配对齿轮齿数", None, "int", required=True), bore],
-            bevel_frames, bevel_gen, bevel_bbox, "axis (large end centre), pitch (cone apex): mesh the mating bevel gear here"),
+            bevel_frames, bevel_gen, bevel_bbox,
+            "axis (large end centre), pitch (cone apex): mesh the mating bevel gear here; GB/T 12368 module, GB/T 12369 back-cone tooth form",
+            conflicts=bevel_module_conflicts),
     }
 
 
@@ -267,11 +384,24 @@ def min_backlash(module: float, centre_distance: float) -> float:
     return 2 / 3 * (0.06 + 0.0005 * abs(centre_distance) + 0.03 * module)
 
 
+def as_gear(family: str, v: Values) -> tuple[str, Values]:
+    """A slewing bearing meshes as the spur or internal gear on its ring (JB/T 2300 table values)."""
+    if family == "slewing_bearing":
+        from .slewing import gear_view
+
+        return gear_view(v) or (family, v)
+    return family, v
+
+
 def mesh_joint(placed_family: str, pv: Values, free_family: str, fv: Values, angle: float):
     """Location of the free gear's pitch frame relative to the placed gear's pitch frame.
     `angle` turns the free gear's position about the placed gear's axis."""
     from build123d import Location
 
+    (placed_family, pv), (free_family, fv) = as_gear(placed_family, pv), as_gear(free_family, fv)
+    # A profile-shifted gear (slewing ring, x m) moves a zero-shift mate out by x m; the pair then has
+    # the backlash of a generating rack pulled out by the shift.
+    shift = float(pv.get("profile_shift_mm") or 0) + float(fv.get("profile_shift_mm") or 0)
     # Phase: bd_warehouse gears have a tooth centred on local +X, and a ring gear a tooth space
     # there; a rack has tooth spaces at x = k * pi * m from its left end.
     # Turning the free gear's position by `angle` also turns which part of the placed gear faces
@@ -309,13 +439,14 @@ def mesh_joint(placed_family: str, pv: Values, free_family: str, fv: Values, ang
         return Location((s - (int(fv["teeth"]) // 2) * pitch, -rp, 0))
     if "internal_gear" in (placed_family, free_family):
         # Pinion inside the ring: the ring's tooth space on +X takes the pinion's tooth on +X.
-        return turn * Location((rp - rf, 0, 0)) * Location((0, 0, 0), (0, 0, -angle * ratio))
-    return turn * Location((rp + rf, 0, 0)) * Location((0, 0, 0), (0, 0, 180 + half_tooth + angle * ratio))
+        return turn * Location((rp - rf + shift, 0, 0)) * Location((0, 0, 0), (0, 0, -angle * ratio))
+    return turn * Location((rp + rf + shift, 0, 0)) * Location((0, 0, 0), (0, 0, 180 + half_tooth + angle * ratio))
 
 
 def mesh_problems(fa: str, va: Values, fb: str, vb: Values) -> list[str]:
     """Why two gears cannot mesh: module, helix hand, ring smaller than the pinion, bevel pairing."""
     out = []
+    (fa, va), (fb, vb) = as_gear(fa, va), as_gear(fb, vb)
     if fa not in GEAR_FAMILIES or fb not in GEAR_FAMILIES:
         return [f"mesh needs two gears, got {fa} and {fb}"]
     if abs(float(va["module_mm"]) - float(vb["module_mm"])) > 1e-6:

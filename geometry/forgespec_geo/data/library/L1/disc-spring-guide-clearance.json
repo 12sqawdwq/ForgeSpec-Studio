@@ -1,0 +1,84 @@
+{
+ "description": {
+  "zh": "表12-6-8内外导向推荐间隙；原文未注明径向或直径，模型按直径差解释是工程假设。",
+  "en": "Table 12-6-8 recommended guide clearance. Treating the unspecified clearance convention as a diametral difference is an explicit engineering assumption."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 590 页「12-6-8」，手册未注明标准号。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 590, table \"12-6-8\", for which the handbook prints no standard number. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "Disc spring guide clearance",
+ "layer": "L1",
+ "title": "Disc spring guide clearances",
+ "title_zh": "碟簧导向间隙",
+ "year": null,
+ "iso": null,
+ "family": "disc_spring",
+ "key": "designation",
+ "columns": {
+  "designation": "upper bound",
+  "lower_exclusive": "mm",
+  "upper_inclusive": "mm",
+  "clearance": "mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   590
+  ],
+  "table": "12-6-8"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "16",
+   "lower_exclusive": 0,
+   "upper_inclusive": 16,
+   "clearance": 0.2
+  },
+  {
+   "designation": "20",
+   "lower_exclusive": 16,
+   "upper_inclusive": 20,
+   "clearance": 0.3
+  },
+  {
+   "designation": "26",
+   "lower_exclusive": 20,
+   "upper_inclusive": 26,
+   "clearance": 0.4
+  },
+  {
+   "designation": "31.5",
+   "lower_exclusive": 26,
+   "upper_inclusive": 31.5,
+   "clearance": 0.5
+  },
+  {
+   "designation": "50",
+   "lower_exclusive": 31.5,
+   "upper_inclusive": 50,
+   "clearance": 0.6
+  },
+  {
+   "designation": "80",
+   "lower_exclusive": 50,
+   "upper_inclusive": 80,
+   "clearance": 0.8
+  },
+  {
+   "designation": "140",
+   "lower_exclusive": 80,
+   "upper_inclusive": 140,
+   "clearance": 1
+  },
+  {
+   "designation": "250",
+   "lower_exclusive": 140,
+   "upper_inclusive": 250,
+   "clearance": 1.6
+  }
+ ]
+}

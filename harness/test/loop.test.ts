@@ -135,6 +135,34 @@ test("standard-part brief builds in code without calling the model", async () =>
   assert.deepEqual(s.build!.checks.filter((c) => c.status !== "pass"), []);
 });
 
+const regressions = JSON.parse(readFileSync(new URL("../eval/regression.json", import.meta.url), "utf8"));
+assert.ok(regressions.length, "no reviewed regression cases");
+for (const scenario of regressions) {
+  test(`offline regression: ${scenario.id}`, async () => {
+    assert.ok(scenario.id && scenario.expected && scenario.failureClass && scenario.model && Array.isArray(scenario.answers));
+    assert.ok(scenario.opposite || scenario.noOppositeReason, "include an opposite or explain why none applies");
+    for (const example of [scenario, ...(scenario.opposite ? [scenario.opposite] : [])]) {
+      assert.ok(example.expected && example.prompt);
+      const expected = example.fixture;
+      if (expected.route === "design-loop") {
+        assert.equal(parseStandardBrief(example.prompt), null, example.expected);
+      } else {
+        assert.equal(expected.route, "standard-build", "no offline replay for this fixture");
+        const { app, idle, faux } = setup(`${scenario.id}-standard.db`);
+        const created = await (await app.request("/api/sessions", json({ prompt: example.prompt }))).json();
+        await idle();
+        const s = await (await app.request(`/api/sessions/${created.id}`)).json() as SessionState;
+        assert.equal(faux.state.callCount, 0);
+        assert.equal(s.phase, "done", example.expected);
+        assert.ok(s.build?.jobId);
+        assert.deepEqual(s.build.checks.filter(c => c.status === "fail"), []);
+        assert.deepEqual(s.design?.parts.map(p => [p.standard?.standard, p.standard?.designation]), [[expected.standard, expected.designation]]);
+        assert.deepEqual(s.design?.assembly.instances.map(i => i.qty), [expected.qty]);
+      }
+    }
+  });
+}
+
 test("fast path only takes standard-part-only briefs", () => {
   assert.equal(parseStandardBrief("M8x30 内六角螺钉 12.9级 10个")?.assembly.instances[0].qty, 10);
   assert.equal(parseStandardBrief("M6 螺母")?.parts[0].standard?.standard, "ISO 4032");

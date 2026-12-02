@@ -1,0 +1,185 @@
+{
+ "volume": 3,
+ "page": 758,
+ "method": "vision transcription from the 300 dpi page image (table printed rotated), every cell read directly",
+ "tables": [
+  {
+   "caption": "13-1-26",
+   "standard": "JB/T 3162—2011",
+   "title": "Ball screw fixed shaft ends, d0 16..63",
+   "columns": [
+    "d0",
+    "combination",
+    "d",
+    "M",
+    "d1",
+    "L1",
+    "L2",
+    "L"
+   ],
+   "units": {
+    "d0": "mm",
+    "d": "mm",
+    "d1": "mm",
+    "L1": "mm",
+    "L2": "mm",
+    "L": "mm"
+   },
+   "notes": [
+    "Printed page 13-32. Fixed-end shaft end for nominal diameters 16..63 (section 2.6, cited from JB/T 3162—2011). d: bearing journal; M: lock-nut thread (6h or 6g); d1: drive journal; L1: journal length per bearing combination DF/TFT/QFC (table 13-1-27); L2: thread length; L: overall end length. Keyway, hexagon and square drive-head columns are not transcribed. Bearings recommended 7602xx/7603xx (JB/T 8564, 60 degree thrust angular contact). d0=25 QFC prints L1 80 with L 129; L-L1-L2 is 33 there but 37 for DF and TFT; kept as printed and flagged."
+   ],
+   "rows": [
+    [
+     25,
+     "DF",
+     17,
+     "M17x1",
+     14,
+     52,
+     16,
+     105
+    ],
+    [
+     25,
+     "TFT",
+     17,
+     "M17x1",
+     14,
+     64,
+     16,
+     117
+    ],
+    [
+     25,
+     "QFC",
+     17,
+     "M17x1",
+     14,
+     80,
+     16,
+     129
+    ],
+    [
+     32,
+     "DF",
+     20,
+     "M20x1",
+     18,
+     58,
+     24,
+     123
+    ],
+    [
+     32,
+     "TFT",
+     20,
+     "M20x1",
+     18,
+     73,
+     24,
+     138
+    ],
+    [
+     32,
+     "QFC",
+     20,
+     "M20x1",
+     18,
+     88,
+     24,
+     153
+    ],
+    [
+     40,
+     "DF",
+     30,
+     "M30x1.5",
+     28,
+     69,
+     30,
+     160
+    ],
+    [
+     40,
+     "TFT",
+     30,
+     "M30x1.5",
+     28,
+     88,
+     30,
+     179
+    ],
+    [
+     40,
+     "QFC",
+     30,
+     "M30x1.5",
+     28,
+     107,
+     30,
+     198
+    ],
+    [
+     50,
+     "DF",
+     35,
+     "M35x1.5",
+     30,
+     73,
+     32,
+     186
+    ],
+    [
+     50,
+     "TFT",
+     35,
+     "M35x1.5",
+     30,
+     94,
+     32,
+     207
+    ],
+    [
+     50,
+     "QFC",
+     35,
+     "M35x1.5",
+     30,
+     115,
+     32,
+     228
+    ],
+    [
+     63,
+     "DF",
+     50,
+     "M50x1.5",
+     45,
+     89,
+     36,
+     236
+    ],
+    [
+     63,
+     "TFT",
+     50,
+     "M50x1.5",
+     45,
+     116,
+     36,
+     263
+    ],
+    [
+     63,
+     "QFC",
+     50,
+     "M50x1.5",
+     45,
+     143,
+     36,
+     290
+    ]
+   ]
+  }
+ ]
+}

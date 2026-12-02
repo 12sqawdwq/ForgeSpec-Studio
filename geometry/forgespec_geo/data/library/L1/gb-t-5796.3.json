@@ -1,0 +1,1600 @@
+{
+ "description": {
+  "zh": "表6-1-8全部155个直径/螺距组合（Tr8×1.5~Tr300×44）：中径d2=D2、内螺纹大径D4、外螺纹小径d3和内螺纹小径D1，以及第一/第二直径系列。d=36的3行D4和Tr140×6的d3与牙型公式不符，保留原印数值并标为unverified，不使用。",
+  "en": "All 155 diameter/pitch combinations of table 6-1-8 (Tr8x1.5..Tr300x44): pitch diameter d2 = D2, internal major D4, external minor d3, internal minor D1 and the first/second diameter series. The three d=36 rows (D4) and Tr140x6 (d3) disagree with the profile formulas; they are kept as printed, marked unverified and not used."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 46–47 页「6-1-8」，手册注明摘自 GB/T 5796.3—2005。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 46–47, table \"6-1-8\", which the handbook cites as GB/T 5796.3—2005. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 5796.3",
+ "layer": "L1",
+ "title": "Trapezoidal screw threads - Basic dimensions",
+ "title_zh": "梯形螺纹 基本尺寸",
+ "year": 2005,
+ "iso": null,
+ "family": "trapezoidal_screw",
+ "key": "designation",
+ "columns": {
+  "designation": "Tr d x P",
+  "d": "nominal (major) diameter, mm",
+  "series": "1 first choice, 2 second choice",
+  "P": "pitch, mm",
+  "d2": "pitch diameter = D2, mm",
+  "D4": "internal thread major diameter, mm",
+  "d3": "external thread minor diameter, mm",
+  "D1": "internal thread minor diameter, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   46,
+   47
+  ],
+  "table": "6-1-8"
+ },
+ "status": "unverified",
+ "issues": [
+  "Tr36x3: d2 = d - 0.5P, D4 = d + 2ac, d3 = d - 2h3, D1 = d - P (table 6-1-7) does not hold",
+  "Tr36x6: d2 = d - 0.5P, D4 = d + 2ac, d3 = d - 2h3, D1 = d - P (table 6-1-7) does not hold",
+  "Tr36x10: d2 = d - 0.5P, D4 = d + 2ac, d3 = d - 2h3, D1 = d - P (table 6-1-7) does not hold",
+  "Tr140x6: d2 = d - 0.5P, D4 = d + 2ac, d3 = d - 2h3, D1 = d - P (table 6-1-7) does not hold"
+ ],
+ "rows": [
+  {
+   "d": 8,
+   "series": 1,
+   "P": 1.5,
+   "d2": 7.25,
+   "D4": 8.3,
+   "d3": 6.2,
+   "D1": 6.5,
+   "designation": "Tr8x1.5"
+  },
+  {
+   "d": 9,
+   "series": 2,
+   "P": 1.5,
+   "d2": 8.25,
+   "D4": 9.3,
+   "d3": 7.2,
+   "D1": 7.5,
+   "designation": "Tr9x1.5"
+  },
+  {
+   "d": 9,
+   "series": 2,
+   "P": 2,
+   "d2": 8,
+   "D4": 9.5,
+   "d3": 6.5,
+   "D1": 7,
+   "designation": "Tr9x2"
+  },
+  {
+   "d": 10,
+   "series": 1,
+   "P": 1.5,
+   "d2": 9.25,
+   "D4": 10.3,
+   "d3": 8.2,
+   "D1": 8.5,
+   "designation": "Tr10x1.5"
+  },
+  {
+   "d": 10,
+   "series": 1,
+   "P": 2,
+   "d2": 9,
+   "D4": 10.5,
+   "d3": 7.5,
+   "D1": 8,
+   "designation": "Tr10x2"
+  },
+  {
+   "d": 11,
+   "series": 2,
+   "P": 2,
+   "d2": 10,
+   "D4": 11.5,
+   "d3": 8.5,
+   "D1": 9,
+   "designation": "Tr11x2"
+  },
+  {
+   "d": 11,
+   "series": 2,
+   "P": 3,
+   "d2": 9.5,
+   "D4": 11.5,
+   "d3": 7.5,
+   "D1": 8,
+   "designation": "Tr11x3"
+  },
+  {
+   "d": 12,
+   "series": 1,
+   "P": 2,
+   "d2": 11,
+   "D4": 12.5,
+   "d3": 9.5,
+   "D1": 10,
+   "designation": "Tr12x2"
+  },
+  {
+   "d": 12,
+   "series": 1,
+   "P": 3,
+   "d2": 10.5,
+   "D4": 12.5,
+   "d3": 8.5,
+   "D1": 9,
+   "designation": "Tr12x3"
+  },
+  {
+   "d": 14,
+   "series": 2,
+   "P": 2,
+   "d2": 13,
+   "D4": 14.5,
+   "d3": 11.5,
+   "D1": 12,
+   "designation": "Tr14x2"
+  },
+  {
+   "d": 14,
+   "series": 2,
+   "P": 3,
+   "d2": 12.5,
+   "D4": 14.5,
+   "d3": 10.5,
+   "D1": 11,
+   "designation": "Tr14x3"
+  },
+  {
+   "d": 16,
+   "series": 1,
+   "P": 2,
+   "d2": 15,
+   "D4": 16.5,
+   "d3": 13.5,
+   "D1": 14,
+   "designation": "Tr16x2"
+  },
+  {
+   "d": 16,
+   "series": 1,
+   "P": 4,
+   "d2": 14,
+   "D4": 16.5,
+   "d3": 11.5,
+   "D1": 12,
+   "designation": "Tr16x4"
+  },
+  {
+   "d": 18,
+   "series": 2,
+   "P": 2,
+   "d2": 17,
+   "D4": 18.5,
+   "d3": 15.5,
+   "D1": 16,
+   "designation": "Tr18x2"
+  },
+  {
+   "d": 18,
+   "series": 2,
+   "P": 4,
+   "d2": 16,
+   "D4": 18.5,
+   "d3": 13.5,
+   "D1": 14,
+   "designation": "Tr18x4"
+  },
+  {
+   "d": 20,
+   "series": 1,
+   "P": 2,
+   "d2": 19,
+   "D4": 20.5,
+   "d3": 17.5,
+   "D1": 18,
+   "designation": "Tr20x2"
+  },
+  {
+   "d": 20,
+   "series": 1,
+   "P": 4,
+   "d2": 18,
+   "D4": 20.5,
+   "d3": 15.5,
+   "D1": 16,
+   "designation": "Tr20x4"
+  },
+  {
+   "d": 22,
+   "series": 2,
+   "P": 3,
+   "d2": 20.5,
+   "D4": 22.5,
+   "d3": 18.5,
+   "D1": 19,
+   "designation": "Tr22x3"
+  },
+  {
+   "d": 22,
+   "series": 2,
+   "P": 5,
+   "d2": 19.5,
+   "D4": 22.5,
+   "d3": 16.5,
+   "D1": 17,
+   "designation": "Tr22x5"
+  },
+  {
+   "d": 22,
+   "series": 2,
+   "P": 8,
+   "d2": 18,
+   "D4": 23,
+   "d3": 13,
+   "D1": 14,
+   "designation": "Tr22x8"
+  },
+  {
+   "d": 24,
+   "series": 1,
+   "P": 3,
+   "d2": 22.5,
+   "D4": 24.5,
+   "d3": 20.5,
+   "D1": 21,
+   "designation": "Tr24x3"
+  },
+  {
+   "d": 24,
+   "series": 1,
+   "P": 5,
+   "d2": 21.5,
+   "D4": 24.5,
+   "d3": 18.5,
+   "D1": 19,
+   "designation": "Tr24x5"
+  },
+  {
+   "d": 24,
+   "series": 1,
+   "P": 8,
+   "d2": 20,
+   "D4": 25,
+   "d3": 15,
+   "D1": 16,
+   "designation": "Tr24x8"
+  },
+  {
+   "d": 26,
+   "series": 2,
+   "P": 3,
+   "d2": 24.5,
+   "D4": 26.5,
+   "d3": 22.5,
+   "D1": 23,
+   "designation": "Tr26x3"
+  },
+  {
+   "d": 26,
+   "series": 2,
+   "P": 5,
+   "d2": 23.5,
+   "D4": 26.5,
+   "d3": 20.5,
+   "D1": 21,
+   "designation": "Tr26x5"
+  },
+  {
+   "d": 26,
+   "series": 2,
+   "P": 8,
+   "d2": 22,
+   "D4": 27,
+   "d3": 17,
+   "D1": 18,
+   "designation": "Tr26x8"
+  },
+  {
+   "d": 28,
+   "series": 1,
+   "P": 3,
+   "d2": 26.5,
+   "D4": 28.5,
+   "d3": 24.5,
+   "D1": 25,
+   "designation": "Tr28x3"
+  },
+  {
+   "d": 28,
+   "series": 1,
+   "P": 5,
+   "d2": 25.5,
+   "D4": 28.5,
+   "d3": 22.5,
+   "D1": 23,
+   "designation": "Tr28x5"
+  },
+  {
+   "d": 28,
+   "series": 1,
+   "P": 8,
+   "d2": 24,
+   "D4": 29,
+   "d3": 19,
+   "D1": 20,
+   "designation": "Tr28x8"
+  },
+  {
+   "d": 30,
+   "series": 2,
+   "P": 3,
+   "d2": 28.5,
+   "D4": 30.5,
+   "d3": 26.5,
+   "D1": 27,
+   "designation": "Tr30x3"
+  },
+  {
+   "d": 30,
+   "series": 2,
+   "P": 6,
+   "d2": 27,
+   "D4": 31,
+   "d3": 23,
+   "D1": 24,
+   "designation": "Tr30x6"
+  },
+  {
+   "d": 30,
+   "series": 2,
+   "P": 10,
+   "d2": 25,
+   "D4": 31,
+   "d3": 19,
+   "D1": 20,
+   "designation": "Tr30x10"
+  },
+  {
+   "d": 32,
+   "series": 1,
+   "P": 3,
+   "d2": 30.5,
+   "D4": 32.5,
+   "d3": 28.5,
+   "D1": 29,
+   "designation": "Tr32x3"
+  },
+  {
+   "d": 32,
+   "series": 1,
+   "P": 6,
+   "d2": 29,
+   "D4": 33,
+   "d3": 25,
+   "D1": 26,
+   "designation": "Tr32x6"
+  },
+  {
+   "d": 32,
+   "series": 1,
+   "P": 10,
+   "d2": 27,
+   "D4": 33,
+   "d3": 21,
+   "D1": 22,
+   "designation": "Tr32x10"
+  },
+  {
+   "d": 34,
+   "series": 2,
+   "P": 3,
+   "d2": 32.5,
+   "D4": 34.5,
+   "d3": 30.5,
+   "D1": 31,
+   "designation": "Tr34x3"
+  },
+  {
+   "d": 34,
+   "series": 2,
+   "P": 6,
+   "d2": 31,
+   "D4": 35,
+   "d3": 27,
+   "D1": 28,
+   "designation": "Tr34x6"
+  },
+  {
+   "d": 34,
+   "series": 2,
+   "P": 10,
+   "d2": 29,
+   "D4": 35,
+   "d3": 23,
+   "D1": 24,
+   "designation": "Tr34x10"
+  },
+  {
+   "d": 36,
+   "series": 1,
+   "P": 3,
+   "d2": 34.5,
+   "D4": 26.5,
+   "d3": 32.5,
+   "D1": 33,
+   "designation": "Tr36x3",
+   "status": "unverified"
+  },
+  {
+   "d": 36,
+   "series": 1,
+   "P": 6,
+   "d2": 33,
+   "D4": 27,
+   "d3": 29,
+   "D1": 30,
+   "designation": "Tr36x6",
+   "status": "unverified"
+  },
+  {
+   "d": 36,
+   "series": 1,
+   "P": 10,
+   "d2": 31,
+   "D4": 27,
+   "d3": 25,
+   "D1": 26,
+   "designation": "Tr36x10",
+   "status": "unverified"
+  },
+  {
+   "d": 38,
+   "series": 2,
+   "P": 3,
+   "d2": 36.5,
+   "D4": 38.5,
+   "d3": 34.5,
+   "D1": 35,
+   "designation": "Tr38x3"
+  },
+  {
+   "d": 38,
+   "series": 2,
+   "P": 7,
+   "d2": 34.5,
+   "D4": 39,
+   "d3": 30,
+   "D1": 31,
+   "designation": "Tr38x7"
+  },
+  {
+   "d": 38,
+   "series": 2,
+   "P": 10,
+   "d2": 33,
+   "D4": 39,
+   "d3": 27,
+   "D1": 28,
+   "designation": "Tr38x10"
+  },
+  {
+   "d": 40,
+   "series": 1,
+   "P": 3,
+   "d2": 38.5,
+   "D4": 40.5,
+   "d3": 36.5,
+   "D1": 37,
+   "designation": "Tr40x3"
+  },
+  {
+   "d": 40,
+   "series": 1,
+   "P": 7,
+   "d2": 36.5,
+   "D4": 41,
+   "d3": 32,
+   "D1": 33,
+   "designation": "Tr40x7"
+  },
+  {
+   "d": 40,
+   "series": 1,
+   "P": 10,
+   "d2": 35,
+   "D4": 41,
+   "d3": 29,
+   "D1": 30,
+   "designation": "Tr40x10"
+  },
+  {
+   "d": 42,
+   "series": 2,
+   "P": 3,
+   "d2": 40.5,
+   "D4": 42.5,
+   "d3": 38.5,
+   "D1": 39,
+   "designation": "Tr42x3"
+  },
+  {
+   "d": 42,
+   "series": 2,
+   "P": 7,
+   "d2": 38.5,
+   "D4": 43,
+   "d3": 34,
+   "D1": 35,
+   "designation": "Tr42x7"
+  },
+  {
+   "d": 42,
+   "series": 2,
+   "P": 10,
+   "d2": 37,
+   "D4": 43,
+   "d3": 31,
+   "D1": 32,
+   "designation": "Tr42x10"
+  },
+  {
+   "d": 44,
+   "series": 1,
+   "P": 3,
+   "d2": 42.5,
+   "D4": 44.5,
+   "d3": 40.5,
+   "D1": 41,
+   "designation": "Tr44x3"
+  },
+  {
+   "d": 44,
+   "series": 1,
+   "P": 7,
+   "d2": 40.5,
+   "D4": 45,
+   "d3": 36,
+   "D1": 37,
+   "designation": "Tr44x7"
+  },
+  {
+   "d": 44,
+   "series": 1,
+   "P": 12,
+   "d2": 38,
+   "D4": 45,
+   "d3": 31,
+   "D1": 32,
+   "designation": "Tr44x12"
+  },
+  {
+   "d": 46,
+   "series": 2,
+   "P": 3,
+   "d2": 44.5,
+   "D4": 46.5,
+   "d3": 42.5,
+   "D1": 43,
+   "designation": "Tr46x3"
+  },
+  {
+   "d": 46,
+   "series": 2,
+   "P": 8,
+   "d2": 42,
+   "D4": 47,
+   "d3": 37,
+   "D1": 38,
+   "designation": "Tr46x8"
+  },
+  {
+   "d": 46,
+   "series": 2,
+   "P": 12,
+   "d2": 40,
+   "D4": 47,
+   "d3": 33,
+   "D1": 34,
+   "designation": "Tr46x12"
+  },
+  {
+   "d": 48,
+   "series": 1,
+   "P": 3,
+   "d2": 46.5,
+   "D4": 48.5,
+   "d3": 44.5,
+   "D1": 45,
+   "designation": "Tr48x3"
+  },
+  {
+   "d": 48,
+   "series": 1,
+   "P": 8,
+   "d2": 44,
+   "D4": 49,
+   "d3": 39,
+   "D1": 40,
+   "designation": "Tr48x8"
+  },
+  {
+   "d": 48,
+   "series": 1,
+   "P": 12,
+   "d2": 42,
+   "D4": 49,
+   "d3": 35,
+   "D1": 36,
+   "designation": "Tr48x12"
+  },
+  {
+   "d": 50,
+   "series": 2,
+   "P": 3,
+   "d2": 48.5,
+   "D4": 50.5,
+   "d3": 46.5,
+   "D1": 47,
+   "designation": "Tr50x3"
+  },
+  {
+   "d": 50,
+   "series": 2,
+   "P": 8,
+   "d2": 46,
+   "D4": 51,
+   "d3": 41,
+   "D1": 42,
+   "designation": "Tr50x8"
+  },
+  {
+   "d": 50,
+   "series": 2,
+   "P": 12,
+   "d2": 44,
+   "D4": 51,
+   "d3": 37,
+   "D1": 38,
+   "designation": "Tr50x12"
+  },
+  {
+   "d": 52,
+   "series": 1,
+   "P": 3,
+   "d2": 50.5,
+   "D4": 52.5,
+   "d3": 48.5,
+   "D1": 49,
+   "designation": "Tr52x3"
+  },
+  {
+   "d": 52,
+   "series": 1,
+   "P": 8,
+   "d2": 48,
+   "D4": 53,
+   "d3": 43,
+   "D1": 44,
+   "designation": "Tr52x8"
+  },
+  {
+   "d": 52,
+   "series": 1,
+   "P": 12,
+   "d2": 46,
+   "D4": 53,
+   "d3": 39,
+   "D1": 40,
+   "designation": "Tr52x12"
+  },
+  {
+   "d": 55,
+   "series": 2,
+   "P": 3,
+   "d2": 53.5,
+   "D4": 55.5,
+   "d3": 51.5,
+   "D1": 52,
+   "designation": "Tr55x3"
+  },
+  {
+   "d": 55,
+   "series": 2,
+   "P": 9,
+   "d2": 50.5,
+   "D4": 56,
+   "d3": 45,
+   "D1": 46,
+   "designation": "Tr55x9"
+  },
+  {
+   "d": 55,
+   "series": 2,
+   "P": 14,
+   "d2": 48,
+   "D4": 57,
+   "d3": 39,
+   "D1": 41,
+   "designation": "Tr55x14"
+  },
+  {
+   "d": 60,
+   "series": 1,
+   "P": 3,
+   "d2": 58.5,
+   "D4": 60.5,
+   "d3": 56.5,
+   "D1": 57,
+   "designation": "Tr60x3"
+  },
+  {
+   "d": 60,
+   "series": 1,
+   "P": 9,
+   "d2": 55.5,
+   "D4": 61,
+   "d3": 50,
+   "D1": 51,
+   "designation": "Tr60x9"
+  },
+  {
+   "d": 60,
+   "series": 1,
+   "P": 14,
+   "d2": 53,
+   "D4": 62,
+   "d3": 44,
+   "D1": 46,
+   "designation": "Tr60x14"
+  },
+  {
+   "d": 65,
+   "series": 2,
+   "P": 4,
+   "d2": 63,
+   "D4": 65.5,
+   "d3": 60.5,
+   "D1": 61,
+   "designation": "Tr65x4"
+  },
+  {
+   "d": 65,
+   "series": 2,
+   "P": 10,
+   "d2": 60,
+   "D4": 66,
+   "d3": 54,
+   "D1": 55,
+   "designation": "Tr65x10"
+  },
+  {
+   "d": 65,
+   "series": 2,
+   "P": 16,
+   "d2": 57,
+   "D4": 67,
+   "d3": 47,
+   "D1": 49,
+   "designation": "Tr65x16"
+  },
+  {
+   "d": 70,
+   "series": 1,
+   "P": 4,
+   "d2": 68,
+   "D4": 70.5,
+   "d3": 65.5,
+   "D1": 66,
+   "designation": "Tr70x4"
+  },
+  {
+   "d": 70,
+   "series": 1,
+   "P": 10,
+   "d2": 65,
+   "D4": 71,
+   "d3": 59,
+   "D1": 60,
+   "designation": "Tr70x10"
+  },
+  {
+   "d": 70,
+   "series": 1,
+   "P": 16,
+   "d2": 62,
+   "D4": 72,
+   "d3": 52,
+   "D1": 54,
+   "designation": "Tr70x16"
+  },
+  {
+   "d": 75,
+   "series": 2,
+   "P": 4,
+   "d2": 73,
+   "D4": 75.5,
+   "d3": 70.5,
+   "D1": 71,
+   "designation": "Tr75x4"
+  },
+  {
+   "d": 75,
+   "series": 2,
+   "P": 10,
+   "d2": 70,
+   "D4": 76,
+   "d3": 64,
+   "D1": 65,
+   "designation": "Tr75x10"
+  },
+  {
+   "d": 75,
+   "series": 2,
+   "P": 16,
+   "d2": 67,
+   "D4": 77,
+   "d3": 57,
+   "D1": 59,
+   "designation": "Tr75x16"
+  },
+  {
+   "d": 80,
+   "series": 1,
+   "P": 4,
+   "d2": 78,
+   "D4": 80.5,
+   "d3": 75.5,
+   "D1": 76,
+   "designation": "Tr80x4"
+  },
+  {
+   "d": 80,
+   "series": 1,
+   "P": 10,
+   "d2": 75,
+   "D4": 81,
+   "d3": 69,
+   "D1": 70,
+   "designation": "Tr80x10"
+  },
+  {
+   "d": 80,
+   "series": 1,
+   "P": 16,
+   "d2": 72,
+   "D4": 82,
+   "d3": 62,
+   "D1": 64,
+   "designation": "Tr80x16"
+  },
+  {
+   "d": 85,
+   "series": 2,
+   "P": 4,
+   "d2": 83,
+   "D4": 85.5,
+   "d3": 80.5,
+   "D1": 81,
+   "designation": "Tr85x4"
+  },
+  {
+   "d": 85,
+   "series": 2,
+   "P": 12,
+   "d2": 79,
+   "D4": 86,
+   "d3": 72,
+   "D1": 73,
+   "designation": "Tr85x12"
+  },
+  {
+   "d": 85,
+   "series": 2,
+   "P": 18,
+   "d2": 76,
+   "D4": 87,
+   "d3": 65,
+   "D1": 67,
+   "designation": "Tr85x18"
+  },
+  {
+   "d": 90,
+   "series": 1,
+   "P": 4,
+   "d2": 88,
+   "D4": 90.5,
+   "d3": 85.5,
+   "D1": 86,
+   "designation": "Tr90x4"
+  },
+  {
+   "d": 90,
+   "series": 1,
+   "P": 12,
+   "d2": 84,
+   "D4": 91,
+   "d3": 77,
+   "D1": 78,
+   "designation": "Tr90x12"
+  },
+  {
+   "d": 90,
+   "series": 1,
+   "P": 18,
+   "d2": 81,
+   "D4": 92,
+   "d3": 70,
+   "D1": 72,
+   "designation": "Tr90x18"
+  },
+  {
+   "d": 95,
+   "series": 2,
+   "P": 4,
+   "d2": 93,
+   "D4": 95.5,
+   "d3": 90.5,
+   "D1": 91,
+   "designation": "Tr95x4"
+  },
+  {
+   "d": 95,
+   "series": 2,
+   "P": 12,
+   "d2": 89,
+   "D4": 96,
+   "d3": 82,
+   "D1": 83,
+   "designation": "Tr95x12"
+  },
+  {
+   "d": 95,
+   "series": 2,
+   "P": 18,
+   "d2": 86,
+   "D4": 97,
+   "d3": 75,
+   "D1": 77,
+   "designation": "Tr95x18"
+  },
+  {
+   "d": 100,
+   "series": 1,
+   "P": 4,
+   "d2": 98,
+   "D4": 100.5,
+   "d3": 95.5,
+   "D1": 96,
+   "designation": "Tr100x4"
+  },
+  {
+   "d": 100,
+   "series": 1,
+   "P": 12,
+   "d2": 94,
+   "D4": 101,
+   "d3": 87,
+   "D1": 88,
+   "designation": "Tr100x12"
+  },
+  {
+   "d": 100,
+   "series": 1,
+   "P": 20,
+   "d2": 90,
+   "D4": 102,
+   "d3": 78,
+   "D1": 80,
+   "designation": "Tr100x20"
+  },
+  {
+   "d": 110,
+   "series": 2,
+   "P": 4,
+   "d2": 108,
+   "D4": 110.5,
+   "d3": 105.5,
+   "D1": 106,
+   "designation": "Tr110x4"
+  },
+  {
+   "d": 110,
+   "series": 2,
+   "P": 12,
+   "d2": 104,
+   "D4": 111,
+   "d3": 97,
+   "D1": 98,
+   "designation": "Tr110x12"
+  },
+  {
+   "d": 110,
+   "series": 2,
+   "P": 20,
+   "d2": 100,
+   "D4": 112,
+   "d3": 88,
+   "D1": 90,
+   "designation": "Tr110x20"
+  },
+  {
+   "d": 120,
+   "series": 1,
+   "P": 6,
+   "d2": 117,
+   "D4": 121,
+   "d3": 113,
+   "D1": 114,
+   "designation": "Tr120x6"
+  },
+  {
+   "d": 120,
+   "series": 1,
+   "P": 14,
+   "d2": 113,
+   "D4": 122,
+   "d3": 104,
+   "D1": 106,
+   "designation": "Tr120x14"
+  },
+  {
+   "d": 120,
+   "series": 1,
+   "P": 22,
+   "d2": 109,
+   "D4": 122,
+   "d3": 96,
+   "D1": 98,
+   "designation": "Tr120x22"
+  },
+  {
+   "d": 130,
+   "series": 2,
+   "P": 6,
+   "d2": 127,
+   "D4": 131,
+   "d3": 123,
+   "D1": 124,
+   "designation": "Tr130x6"
+  },
+  {
+   "d": 130,
+   "series": 2,
+   "P": 14,
+   "d2": 123,
+   "D4": 132,
+   "d3": 114,
+   "D1": 116,
+   "designation": "Tr130x14"
+  },
+  {
+   "d": 130,
+   "series": 2,
+   "P": 22,
+   "d2": 119,
+   "D4": 132,
+   "d3": 106,
+   "D1": 108,
+   "designation": "Tr130x22"
+  },
+  {
+   "d": 140,
+   "series": 1,
+   "P": 6,
+   "d2": 137,
+   "D4": 141,
+   "d3": 153,
+   "D1": 134,
+   "designation": "Tr140x6",
+   "status": "unverified"
+  },
+  {
+   "d": 140,
+   "series": 1,
+   "P": 14,
+   "d2": 133,
+   "D4": 142,
+   "d3": 124,
+   "D1": 126,
+   "designation": "Tr140x14"
+  },
+  {
+   "d": 140,
+   "series": 1,
+   "P": 24,
+   "d2": 128,
+   "D4": 142,
+   "d3": 114,
+   "D1": 116,
+   "designation": "Tr140x24"
+  },
+  {
+   "d": 150,
+   "series": 2,
+   "P": 6,
+   "d2": 147,
+   "D4": 151,
+   "d3": 143,
+   "D1": 144,
+   "designation": "Tr150x6"
+  },
+  {
+   "d": 150,
+   "series": 2,
+   "P": 16,
+   "d2": 142,
+   "D4": 152,
+   "d3": 132,
+   "D1": 134,
+   "designation": "Tr150x16"
+  },
+  {
+   "d": 150,
+   "series": 2,
+   "P": 24,
+   "d2": 138,
+   "D4": 152,
+   "d3": 124,
+   "D1": 126,
+   "designation": "Tr150x24"
+  },
+  {
+   "d": 160,
+   "series": 1,
+   "P": 6,
+   "d2": 157,
+   "D4": 161,
+   "d3": 153,
+   "D1": 154,
+   "designation": "Tr160x6"
+  },
+  {
+   "d": 160,
+   "series": 1,
+   "P": 16,
+   "d2": 152,
+   "D4": 162,
+   "d3": 142,
+   "D1": 144,
+   "designation": "Tr160x16"
+  },
+  {
+   "d": 160,
+   "series": 1,
+   "P": 28,
+   "d2": 146,
+   "D4": 162,
+   "d3": 130,
+   "D1": 132,
+   "designation": "Tr160x28"
+  },
+  {
+   "d": 170,
+   "series": 2,
+   "P": 6,
+   "d2": 167,
+   "D4": 171,
+   "d3": 163,
+   "D1": 164,
+   "designation": "Tr170x6"
+  },
+  {
+   "d": 170,
+   "series": 2,
+   "P": 16,
+   "d2": 162,
+   "D4": 172,
+   "d3": 152,
+   "D1": 154,
+   "designation": "Tr170x16"
+  },
+  {
+   "d": 170,
+   "series": 2,
+   "P": 28,
+   "d2": 156,
+   "D4": 172,
+   "d3": 140,
+   "D1": 142,
+   "designation": "Tr170x28"
+  },
+  {
+   "d": 180,
+   "series": 1,
+   "P": 8,
+   "d2": 176,
+   "D4": 181,
+   "d3": 171,
+   "D1": 172,
+   "designation": "Tr180x8"
+  },
+  {
+   "d": 180,
+   "series": 1,
+   "P": 18,
+   "d2": 171,
+   "D4": 182,
+   "d3": 160,
+   "D1": 162,
+   "designation": "Tr180x18"
+  },
+  {
+   "d": 180,
+   "series": 1,
+   "P": 28,
+   "d2": 166,
+   "D4": 182,
+   "d3": 150,
+   "D1": 152,
+   "designation": "Tr180x28"
+  },
+  {
+   "d": 190,
+   "series": 2,
+   "P": 8,
+   "d2": 186,
+   "D4": 191,
+   "d3": 181,
+   "D1": 182,
+   "designation": "Tr190x8"
+  },
+  {
+   "d": 190,
+   "series": 2,
+   "P": 18,
+   "d2": 181,
+   "D4": 192,
+   "d3": 170,
+   "D1": 172,
+   "designation": "Tr190x18"
+  },
+  {
+   "d": 190,
+   "series": 2,
+   "P": 32,
+   "d2": 174,
+   "D4": 192,
+   "d3": 156,
+   "D1": 158,
+   "designation": "Tr190x32"
+  },
+  {
+   "d": 200,
+   "series": 1,
+   "P": 8,
+   "d2": 196,
+   "D4": 201,
+   "d3": 191,
+   "D1": 192,
+   "designation": "Tr200x8"
+  },
+  {
+   "d": 200,
+   "series": 1,
+   "P": 18,
+   "d2": 191,
+   "D4": 202,
+   "d3": 180,
+   "D1": 182,
+   "designation": "Tr200x18"
+  },
+  {
+   "d": 200,
+   "series": 1,
+   "P": 32,
+   "d2": 184,
+   "D4": 202,
+   "d3": 166,
+   "D1": 168,
+   "designation": "Tr200x32"
+  },
+  {
+   "d": 210,
+   "series": 2,
+   "P": 8,
+   "d2": 206,
+   "D4": 211,
+   "d3": 201,
+   "D1": 202,
+   "designation": "Tr210x8"
+  },
+  {
+   "d": 210,
+   "series": 2,
+   "P": 20,
+   "d2": 200,
+   "D4": 212,
+   "d3": 188,
+   "D1": 190,
+   "designation": "Tr210x20"
+  },
+  {
+   "d": 210,
+   "series": 2,
+   "P": 36,
+   "d2": 192,
+   "D4": 212,
+   "d3": 172,
+   "D1": 174,
+   "designation": "Tr210x36"
+  },
+  {
+   "d": 220,
+   "series": 1,
+   "P": 8,
+   "d2": 216,
+   "D4": 221,
+   "d3": 211,
+   "D1": 212,
+   "designation": "Tr220x8"
+  },
+  {
+   "d": 220,
+   "series": 1,
+   "P": 20,
+   "d2": 210,
+   "D4": 222,
+   "d3": 198,
+   "D1": 200,
+   "designation": "Tr220x20"
+  },
+  {
+   "d": 220,
+   "series": 1,
+   "P": 36,
+   "d2": 202,
+   "D4": 222,
+   "d3": 182,
+   "D1": 184,
+   "designation": "Tr220x36"
+  },
+  {
+   "d": 230,
+   "series": 2,
+   "P": 8,
+   "d2": 226,
+   "D4": 231,
+   "d3": 221,
+   "D1": 222,
+   "designation": "Tr230x8"
+  },
+  {
+   "d": 230,
+   "series": 2,
+   "P": 20,
+   "d2": 220,
+   "D4": 232,
+   "d3": 208,
+   "D1": 210,
+   "designation": "Tr230x20"
+  },
+  {
+   "d": 230,
+   "series": 2,
+   "P": 36,
+   "d2": 212,
+   "D4": 232,
+   "d3": 192,
+   "D1": 194,
+   "designation": "Tr230x36"
+  },
+  {
+   "d": 240,
+   "series": 1,
+   "P": 8,
+   "d2": 236,
+   "D4": 241,
+   "d3": 231,
+   "D1": 232,
+   "designation": "Tr240x8"
+  },
+  {
+   "d": 240,
+   "series": 1,
+   "P": 22,
+   "d2": 229,
+   "D4": 242,
+   "d3": 216,
+   "D1": 218,
+   "designation": "Tr240x22"
+  },
+  {
+   "d": 240,
+   "series": 1,
+   "P": 36,
+   "d2": 222,
+   "D4": 242,
+   "d3": 202,
+   "D1": 204,
+   "designation": "Tr240x36"
+  },
+  {
+   "d": 250,
+   "series": 2,
+   "P": 12,
+   "d2": 244,
+   "D4": 251,
+   "d3": 237,
+   "D1": 238,
+   "designation": "Tr250x12"
+  },
+  {
+   "d": 250,
+   "series": 2,
+   "P": 22,
+   "d2": 239,
+   "D4": 252,
+   "d3": 226,
+   "D1": 228,
+   "designation": "Tr250x22"
+  },
+  {
+   "d": 250,
+   "series": 2,
+   "P": 40,
+   "d2": 230,
+   "D4": 252,
+   "d3": 208,
+   "D1": 210,
+   "designation": "Tr250x40"
+  },
+  {
+   "d": 260,
+   "series": 1,
+   "P": 12,
+   "d2": 254,
+   "D4": 261,
+   "d3": 247,
+   "D1": 248,
+   "designation": "Tr260x12"
+  },
+  {
+   "d": 260,
+   "series": 1,
+   "P": 22,
+   "d2": 249,
+   "D4": 262,
+   "d3": 236,
+   "D1": 238,
+   "designation": "Tr260x22"
+  },
+  {
+   "d": 260,
+   "series": 1,
+   "P": 40,
+   "d2": 240,
+   "D4": 262,
+   "d3": 218,
+   "D1": 220,
+   "designation": "Tr260x40"
+  },
+  {
+   "d": 270,
+   "series": 2,
+   "P": 12,
+   "d2": 264,
+   "D4": 271,
+   "d3": 257,
+   "D1": 258,
+   "designation": "Tr270x12"
+  },
+  {
+   "d": 270,
+   "series": 2,
+   "P": 24,
+   "d2": 258,
+   "D4": 272,
+   "d3": 244,
+   "D1": 246,
+   "designation": "Tr270x24"
+  },
+  {
+   "d": 270,
+   "series": 2,
+   "P": 40,
+   "d2": 250,
+   "D4": 272,
+   "d3": 228,
+   "D1": 230,
+   "designation": "Tr270x40"
+  },
+  {
+   "d": 280,
+   "series": 1,
+   "P": 12,
+   "d2": 274,
+   "D4": 281,
+   "d3": 267,
+   "D1": 268,
+   "designation": "Tr280x12"
+  },
+  {
+   "d": 280,
+   "series": 1,
+   "P": 24,
+   "d2": 268,
+   "D4": 282,
+   "d3": 254,
+   "D1": 256,
+   "designation": "Tr280x24"
+  },
+  {
+   "d": 280,
+   "series": 1,
+   "P": 40,
+   "d2": 260,
+   "D4": 282,
+   "d3": 238,
+   "D1": 240,
+   "designation": "Tr280x40"
+  },
+  {
+   "d": 290,
+   "series": 2,
+   "P": 12,
+   "d2": 284,
+   "D4": 291,
+   "d3": 277,
+   "D1": 278,
+   "designation": "Tr290x12"
+  },
+  {
+   "d": 290,
+   "series": 2,
+   "P": 24,
+   "d2": 278,
+   "D4": 292,
+   "d3": 264,
+   "D1": 266,
+   "designation": "Tr290x24"
+  },
+  {
+   "d": 290,
+   "series": 2,
+   "P": 44,
+   "d2": 268,
+   "D4": 292,
+   "d3": 244,
+   "D1": 246,
+   "designation": "Tr290x44"
+  },
+  {
+   "d": 300,
+   "series": 1,
+   "P": 12,
+   "d2": 294,
+   "D4": 301,
+   "d3": 287,
+   "D1": 288,
+   "designation": "Tr300x12"
+  },
+  {
+   "d": 300,
+   "series": 1,
+   "P": 24,
+   "d2": 288,
+   "D4": 302,
+   "d3": 274,
+   "D1": 276,
+   "designation": "Tr300x24"
+  },
+  {
+   "d": 300,
+   "series": 1,
+   "P": 44,
+   "d2": 278,
+   "D4": 302,
+   "d3": 254,
+   "D1": 256,
+   "designation": "Tr300x44"
+  }
+ ]
+}

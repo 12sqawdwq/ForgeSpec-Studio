@@ -1,0 +1,16 @@
+[
+  {
+    "id": "assembly-mentions-cap-screws",
+    "prompt": "Mount a bracket on a base plate with four M6x20 socket head screws.",
+    "answers": [],
+    "model": "none (synthetic routing fixture)",
+    "failureClass": "standard part hijack",
+    "expected": "Keep the bracket and base in scope; do not build only screws.",
+    "fixture": { "route": "design-loop" },
+    "opposite": {
+      "prompt": "4 pcs M6x20 socket head screws",
+      "expected": "Build four ISO 4762 M6x20 screws without a model call.",
+      "fixture": { "route": "standard-build", "standard": "ISO 4762", "designation": "M6x20", "qty": 4 }
+    }
+  }
+]

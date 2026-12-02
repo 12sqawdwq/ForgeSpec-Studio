@@ -1,0 +1,262 @@
+{
+ "description": {
+  "zh": "平垫圈 A 级（GB/T 97.1）：按螺纹规格给出内径 d1、外径 d2 和厚度 h，含优选与非优选尺寸。螺栓、螺柱和地脚螺栓连接的螺母下垫圈。",
+  "en": "Plain washers, grade A (GB/T 97.1): bore d1, outside diameter d2 and thickness h by thread size, preferred and non-preferred sizes. The washer under the nut of bolt, stud and anchor bolt joints."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 175 页「平垫圈 C 级、平垫圈 A 级、平垫圈倒角型 A 级（表 6-1-157，摘自 GB/T 95、GB/T 97.1、GB/T 97.2—2002）」，手册注明摘自 GB/T 97.1—2002，对应 ISO 7089。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 175, table \"平垫圈 C 级、平垫圈 A 级、平垫圈倒角型 A 级（表 6-1-157，摘自 GB/T 95、GB/T 97.1、GB/T 97.2—2002）\", which the handbook cites as GB/T 97.1—2002 (ISO counterpart: ISO 7089). Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 97.1",
+ "layer": "L1",
+ "title": "Plain washers - Normal series",
+ "title_zh": "平垫圈 A 级",
+ "year": 2002,
+ "iso": "ISO 7089",
+ "family": "plain_washer",
+ "key": "designation",
+ "columns": {
+  "designation": "thread size",
+  "d": "thread diameter, mm",
+  "preferred": "preferred size",
+  "d1": "bore, mm",
+  "d2": "outside diameter, mm",
+  "h": "thickness, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   175
+  ],
+  "table": "平垫圈 C 级、平垫圈 A 级、平垫圈倒角型 A 级（表 6-1-157，摘自 GB/T 95、GB/T 97.1、GB/T 97.2—2002）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "M1.6",
+   "d": 1.6,
+   "preferred": true,
+   "d1": 1.7,
+   "d2": 4.0,
+   "h": 0.3
+  },
+  {
+   "designation": "M2",
+   "d": 2.0,
+   "preferred": true,
+   "d1": 2.2,
+   "d2": 5.0,
+   "h": 0.3
+  },
+  {
+   "designation": "M2.5",
+   "d": 2.5,
+   "preferred": true,
+   "d1": 2.7,
+   "d2": 6.0,
+   "h": 0.5
+  },
+  {
+   "designation": "M3",
+   "d": 3.0,
+   "preferred": true,
+   "d1": 3.2,
+   "d2": 7.0,
+   "h": 0.5
+  },
+  {
+   "designation": "M4",
+   "d": 4.0,
+   "preferred": true,
+   "d1": 4.3,
+   "d2": 9.0,
+   "h": 0.8
+  },
+  {
+   "designation": "M5",
+   "d": 5.0,
+   "preferred": true,
+   "d1": 5.3,
+   "d2": 10.0,
+   "h": 1.0
+  },
+  {
+   "designation": "M6",
+   "d": 6.0,
+   "preferred": true,
+   "d1": 6.4,
+   "d2": 12.0,
+   "h": 1.6
+  },
+  {
+   "designation": "M8",
+   "d": 8.0,
+   "preferred": true,
+   "d1": 8.4,
+   "d2": 16.0,
+   "h": 1.6
+  },
+  {
+   "designation": "M10",
+   "d": 10.0,
+   "preferred": true,
+   "d1": 10.5,
+   "d2": 20.0,
+   "h": 2.0
+  },
+  {
+   "designation": "M12",
+   "d": 12.0,
+   "preferred": true,
+   "d1": 13.0,
+   "d2": 24.0,
+   "h": 2.5
+  },
+  {
+   "designation": "M14",
+   "d": 14.0,
+   "preferred": false,
+   "d1": 15.0,
+   "d2": 28.0,
+   "h": 2.5
+  },
+  {
+   "designation": "M16",
+   "d": 16.0,
+   "preferred": true,
+   "d1": 17.0,
+   "d2": 30.0,
+   "h": 3.0
+  },
+  {
+   "designation": "M18",
+   "d": 18.0,
+   "preferred": false,
+   "d1": 19.0,
+   "d2": 34.0,
+   "h": 3.0
+  },
+  {
+   "designation": "M20",
+   "d": 20.0,
+   "preferred": true,
+   "d1": 21.0,
+   "d2": 37.0,
+   "h": 3.0
+  },
+  {
+   "designation": "M22",
+   "d": 22.0,
+   "preferred": false,
+   "d1": 23.0,
+   "d2": 39.0,
+   "h": 3.0
+  },
+  {
+   "designation": "M24",
+   "d": 24.0,
+   "preferred": true,
+   "d1": 25.0,
+   "d2": 44.0,
+   "h": 4.0
+  },
+  {
+   "designation": "M27",
+   "d": 27.0,
+   "preferred": false,
+   "d1": 28.0,
+   "d2": 50.0,
+   "h": 4.0
+  },
+  {
+   "designation": "M30",
+   "d": 30.0,
+   "preferred": true,
+   "d1": 31.0,
+   "d2": 56.0,
+   "h": 4.0
+  },
+  {
+   "designation": "M33",
+   "d": 33.0,
+   "preferred": false,
+   "d1": 34.0,
+   "d2": 60.0,
+   "h": 5.0
+  },
+  {
+   "designation": "M36",
+   "d": 36.0,
+   "preferred": true,
+   "d1": 37.0,
+   "d2": 66.0,
+   "h": 5.0
+  },
+  {
+   "designation": "M39",
+   "d": 39.0,
+   "preferred": false,
+   "d1": 42.0,
+   "d2": 72.0,
+   "h": 6.0
+  },
+  {
+   "designation": "M42",
+   "d": 42.0,
+   "preferred": true,
+   "d1": 45.0,
+   "d2": 78.0,
+   "h": 8.0
+  },
+  {
+   "designation": "M45",
+   "d": 45.0,
+   "preferred": false,
+   "d1": 48.0,
+   "d2": 85.0,
+   "h": 8.0
+  },
+  {
+   "designation": "M48",
+   "d": 48.0,
+   "preferred": true,
+   "d1": 52.0,
+   "d2": 92.0,
+   "h": 8.0
+  },
+  {
+   "designation": "M52",
+   "d": 52.0,
+   "preferred": false,
+   "d1": 56.0,
+   "d2": 98.0,
+   "h": 8.0
+  },
+  {
+   "designation": "M56",
+   "d": 56.0,
+   "preferred": true,
+   "d1": 62.0,
+   "d2": 105.0,
+   "h": 10.0
+  },
+  {
+   "designation": "M60",
+   "d": 60.0,
+   "preferred": false,
+   "d1": 66.0,
+   "d2": 110.0,
+   "h": 10.0
+  },
+  {
+   "designation": "M64",
+   "d": 64.0,
+   "preferred": true,
+   "d1": 70.0,
+   "d2": 115.0,
+   "h": 10.0
+  }
+ ]
+}

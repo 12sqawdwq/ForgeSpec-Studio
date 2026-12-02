@@ -579,54 +579,14 @@
     "10",
     "A2-70"
    ],
-   "sizes": {
-    "M3": {
-     "d": 3.0,
-     "pitch": 0.5,
-     "width_across_flats": 5.5,
-     "thickness": 2.4
-    },
-    "M4": {
-     "d": 4.0,
-     "pitch": 0.7,
-     "width_across_flats": 7,
-     "thickness": 3.2
-    },
-    "M5": {
-     "d": 5.0,
-     "pitch": 0.8,
-     "width_across_flats": 8,
-     "thickness": 4.7
-    },
-    "M6": {
-     "d": 6.0,
-     "pitch": 1.0,
-     "width_across_flats": 10,
-     "thickness": 5.2
-    },
-    "M8": {
-     "d": 8.0,
-     "pitch": 1.25,
-     "width_across_flats": 13,
-     "thickness": 6.8
-    },
-    "M10": {
-     "d": 10.0,
-     "pitch": 1.5,
-     "width_across_flats": 16,
-     "thickness": 8.4
-    },
-    "M12": {
-     "d": 12.0,
-     "pitch": 1.75,
-     "width_across_flats": 18,
-     "thickness": 10.8
-    },
-    "M16": {
-     "d": 16.0,
-     "pitch": 2.0,
-     "width_across_flats": 24,
-     "thickness": 14.8
+   "sizes": {},
+   "library": {
+    "standard": "GB/T 6170",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "width_across_flats": "s",
+     "thickness": "m"
     }
    }
   },
@@ -653,54 +613,14 @@
     "300 HV",
     "A2"
    ],
-   "sizes": {
-    "M3": {
-     "d": 3.0,
-     "inner_diameter": 3.2,
-     "outer_diameter": 7,
-     "thickness": 0.5
-    },
-    "M4": {
-     "d": 4.0,
-     "inner_diameter": 4.3,
-     "outer_diameter": 9,
-     "thickness": 0.8
-    },
-    "M5": {
-     "d": 5.0,
-     "inner_diameter": 5.3,
-     "outer_diameter": 10,
-     "thickness": 1.0
-    },
-    "M6": {
-     "d": 6.0,
-     "inner_diameter": 6.4,
-     "outer_diameter": 12,
-     "thickness": 1.6
-    },
-    "M8": {
-     "d": 8.0,
-     "inner_diameter": 8.4,
-     "outer_diameter": 16,
-     "thickness": 1.6
-    },
-    "M10": {
-     "d": 10.0,
-     "inner_diameter": 10.5,
-     "outer_diameter": 20,
-     "thickness": 2.0
-    },
-    "M12": {
-     "d": 12.0,
-     "inner_diameter": 13,
-     "outer_diameter": 24,
-     "thickness": 2.5
-    },
-    "M16": {
-     "d": 16.0,
-     "inner_diameter": 17,
-     "outer_diameter": 30,
-     "thickness": 3.0
+   "sizes": {},
+   "library": {
+    "standard": "GB/T 97.1",
+    "fields": {
+     "d": "d",
+     "inner_diameter": "d1",
+     "outer_diameter": "d2",
+     "thickness": "h"
     }
    }
   },
@@ -1044,6 +964,336 @@
     "fields": {
      "inner_diameter": "d1",
      "cross_section": "d2"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 13871.1": {
+   "title": "Rotary shaft lip seal",
+   "family": "lip_seal",
+   "kind": "lip_seal",
+   "aliases": [
+    "GB 13871",
+    "GB/T 13871",
+    "ISO 6194-1"
+   ],
+   "keywords": [
+    "lip seal",
+    "oil seal",
+    "shaft seal",
+    "油封",
+    "唇形密封圈",
+    "旋转轴唇形密封圈",
+    "骨架油封"
+   ],
+   "default_attributes": {
+    "material": "NBR"
+   },
+   "library": {
+    "standard": "GB/T 13871.1",
+    "fields": {
+     "inner_diameter": "d1",
+     "outer_diameter": "D",
+     "width": "b"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 117": {
+   "title": "Taper pin, 1:50",
+   "family": "taper_pin",
+   "kind": "pin",
+   "aliases": [
+    "ISO 2339"
+   ],
+   "keywords": [
+    "taper pin",
+    "圆锥销",
+    "锥销",
+    "定位销"
+   ],
+   "default_attributes": {
+    "material": "35 steel"
+   },
+   "library": {
+    "standard": "GB/T 117",
+    "fields": {
+     "diameter": "d",
+     "end_radius": "a"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 68": {
+   "title": "Slotted countersunk head screw",
+   "family": "countersunk_screw",
+   "kind": "screw",
+   "aliases": [
+    "ISO 2009"
+   ],
+   "keywords": [
+    "countersunk screw",
+    "flat head screw",
+    "沉头螺钉",
+    "开槽沉头螺钉"
+   ],
+   "default_attributes": {
+    "grade": "4.8"
+   },
+   "grades": [
+    "4.8",
+    "5.8"
+   ],
+   "library": {
+    "standard": "GB/T 68",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "head_diameter": "dk",
+     "head_height": "k",
+     "slot_width": "n",
+     "slot_depth": "t_min",
+     "lengths": "lengths"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 70.3": {
+   "title": "Hexagon socket countersunk head screw",
+   "family": "countersunk_screw",
+   "kind": "screw",
+   "aliases": [
+    "ISO 10642"
+   ],
+   "keywords": [
+    "countersunk socket screw",
+    "flat head socket screw",
+    "内六角沉头螺钉",
+    "沉头螺钉"
+   ],
+   "default_attributes": {
+    "grade": "8.8"
+   },
+   "grades": [
+    "8.8",
+    "10.9",
+    "12.9"
+   ],
+   "library": {
+    "standard": "GB/T 70.3",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "head_diameter": "dk",
+     "head_height": "k",
+     "socket_size": "s",
+     "socket_depth": "t_min",
+     "lengths": "lengths"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 71": {
+   "title": "Slotted set screw with cone point",
+   "family": "set_screw",
+   "kind": "screw",
+   "aliases": [],
+   "keywords": [
+    "set screw",
+    "grub screw",
+    "紧定螺钉",
+    "开槽紧定螺钉",
+    "锥端"
+   ],
+   "default_attributes": {
+    "grade": "14H",
+    "point": "cone"
+   },
+   "grades": [
+    "14H",
+    "22H",
+    "33H"
+   ],
+   "library": {
+    "standard": "GB/T 71",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "slot_width": "n",
+     "slot_depth": "t_max",
+     "point_diameter": "dt_max",
+     "lengths": "lengths_71"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 73": {
+   "title": "Slotted set screw with flat point",
+   "family": "set_screw",
+   "kind": "screw",
+   "aliases": [],
+   "keywords": [
+    "set screw",
+    "grub screw",
+    "紧定螺钉",
+    "开槽紧定螺钉",
+    "平端"
+   ],
+   "default_attributes": {
+    "grade": "14H",
+    "point": "flat"
+   },
+   "grades": [
+    "14H",
+    "22H",
+    "33H"
+   ],
+   "library": {
+    "standard": "GB/T 71",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "slot_width": "n",
+     "slot_depth": "t_max",
+     "point_diameter": "dp_max",
+     "lengths": "lengths_73"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 74": {
+   "title": "Slotted set screw with cup point",
+   "family": "set_screw",
+   "kind": "screw",
+   "aliases": [],
+   "keywords": [
+    "set screw",
+    "grub screw",
+    "紧定螺钉",
+    "开槽紧定螺钉",
+    "凹端"
+   ],
+   "default_attributes": {
+    "grade": "14H",
+    "point": "cup"
+   },
+   "grades": [
+    "14H",
+    "22H",
+    "33H"
+   ],
+   "library": {
+    "standard": "GB/T 71",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "slot_width": "n",
+     "slot_depth": "t_max",
+     "point_diameter": "dz_max",
+     "lengths": "lengths_74"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 75": {
+   "title": "Slotted set screw with long dog point",
+   "family": "set_screw",
+   "kind": "screw",
+   "aliases": [],
+   "keywords": [
+    "set screw",
+    "grub screw",
+    "紧定螺钉",
+    "开槽紧定螺钉",
+    "长圆柱端"
+   ],
+   "default_attributes": {
+    "grade": "14H",
+    "point": "dog"
+   },
+   "grades": [
+    "14H",
+    "22H",
+    "33H"
+   ],
+   "library": {
+    "standard": "GB/T 71",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "slot_width": "n",
+     "slot_depth": "t_max",
+     "point_diameter": "dp_max",
+     "lengths": "lengths_75",
+     "dog_length": "z_75"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 77": {
+   "title": "Hexagon socket set screw with flat point",
+   "family": "set_screw",
+   "kind": "screw",
+   "aliases": [
+    "ISO 4026"
+   ],
+   "keywords": [
+    "set screw",
+    "grub screw",
+    "socket set screw",
+    "紧定螺钉",
+    "内六角紧定螺钉",
+    "平端"
+   ],
+   "default_attributes": {
+    "grade": "45H",
+    "point": "flat"
+   },
+   "grades": [
+    "45H"
+   ],
+   "library": {
+    "standard": "GB/T 77",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "socket_size": "s",
+     "point_diameter": "dp_max",
+     "lengths": "lengths_77"
+    }
+   },
+   "sizes": {}
+  },
+  "GB/T 78": {
+   "title": "Hexagon socket set screw with cone point",
+   "family": "set_screw",
+   "kind": "screw",
+   "aliases": [
+    "ISO 4027"
+   ],
+   "keywords": [
+    "set screw",
+    "grub screw",
+    "socket set screw",
+    "紧定螺钉",
+    "内六角紧定螺钉",
+    "锥端"
+   ],
+   "default_attributes": {
+    "grade": "45H",
+    "point": "cone"
+   },
+   "grades": [
+    "45H"
+   ],
+   "library": {
+    "standard": "GB/T 77",
+    "fields": {
+     "d": "d",
+     "pitch": "pitch",
+     "socket_size": "s",
+     "point_diameter": "dt_max",
+     "lengths": "lengths_78"
     }
    },
    "sizes": {}

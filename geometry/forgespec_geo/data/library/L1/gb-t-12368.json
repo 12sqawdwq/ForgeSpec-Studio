@@ -1,0 +1,190 @@
+{
+ "description": {
+  "zh": "锥齿轮模数（GB/T 12368）：直齿、斜齿和曲线齿锥齿轮大端端面模数的标准系列 1~50 mm。锥齿轮选模数时取此系列，不在系列内的模数作为冲突提示。",
+  "en": "Bevel gear modules (GB/T 12368): the standard series of large-end transverse modules of straight, helical and spiral bevel gears, 1 to 50 mm. Bevel gear modules are taken from this series; any other module is raised as a conflict."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 1217 页「标准系列模数（表 15-3-5，GB/T 12368—1990）」，手册注明摘自 GB/T 12368—1990。由 geometry/tools/handbook/extract.py 自动提取并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 1217, table \"标准系列模数（表 15-3-5，GB/T 12368—1990）\", which the handbook cites as GB/T 12368—1990. Generated and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 12368",
+ "layer": "L1",
+ "title": "Bevel gears - Modules",
+ "title_zh": "锥齿轮模数",
+ "year": 1990,
+ "iso": null,
+ "family": "bevel_gear",
+ "key": "designation",
+ "columns": {
+  "designation": "module, e.g. 3",
+  "module": "large-end module, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   1217
+  ],
+  "table": "标准系列模数（表 15-3-5，GB/T 12368—1990）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "1",
+   "module": 1.0
+  },
+  {
+   "designation": "1.125",
+   "module": 1.125
+  },
+  {
+   "designation": "1.25",
+   "module": 1.25
+  },
+  {
+   "designation": "1.375",
+   "module": 1.375
+  },
+  {
+   "designation": "1.5",
+   "module": 1.5
+  },
+  {
+   "designation": "1.75",
+   "module": 1.75
+  },
+  {
+   "designation": "2",
+   "module": 2.0
+  },
+  {
+   "designation": "2.25",
+   "module": 2.25
+  },
+  {
+   "designation": "2.5",
+   "module": 2.5
+  },
+  {
+   "designation": "2.75",
+   "module": 2.75
+  },
+  {
+   "designation": "3",
+   "module": 3.0
+  },
+  {
+   "designation": "3.25",
+   "module": 3.25
+  },
+  {
+   "designation": "3.5",
+   "module": 3.5
+  },
+  {
+   "designation": "3.75",
+   "module": 3.75
+  },
+  {
+   "designation": "4",
+   "module": 4.0
+  },
+  {
+   "designation": "4.5",
+   "module": 4.5
+  },
+  {
+   "designation": "5",
+   "module": 5.0
+  },
+  {
+   "designation": "5.5",
+   "module": 5.5
+  },
+  {
+   "designation": "6",
+   "module": 6.0
+  },
+  {
+   "designation": "6.5",
+   "module": 6.5
+  },
+  {
+   "designation": "7",
+   "module": 7.0
+  },
+  {
+   "designation": "8",
+   "module": 8.0
+  },
+  {
+   "designation": "9",
+   "module": 9.0
+  },
+  {
+   "designation": "10",
+   "module": 10.0
+  },
+  {
+   "designation": "11",
+   "module": 11.0
+  },
+  {
+   "designation": "12",
+   "module": 12.0
+  },
+  {
+   "designation": "14",
+   "module": 14.0
+  },
+  {
+   "designation": "16",
+   "module": 16.0
+  },
+  {
+   "designation": "18",
+   "module": 18.0
+  },
+  {
+   "designation": "20",
+   "module": 20.0
+  },
+  {
+   "designation": "22",
+   "module": 22.0
+  },
+  {
+   "designation": "25",
+   "module": 25.0
+  },
+  {
+   "designation": "28",
+   "module": 28.0
+  },
+  {
+   "designation": "30",
+   "module": 30.0
+  },
+  {
+   "designation": "32",
+   "module": 32.0
+  },
+  {
+   "designation": "36",
+   "module": 36.0
+  },
+  {
+   "designation": "40",
+   "module": 40.0
+  },
+  {
+   "designation": "45",
+   "module": 45.0
+  },
+  {
+   "designation": "50",
+   "module": 50.0
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "volume": 5,
+ "page": 1648,
+ "method": "Vision transcription from the page image; every row checked directly against the printed table.",
+ "tables": [
+  {
+   "caption": "标准圆形吸盘的主要技术参数",
+   "standard": null,
+   "title": "Main data of standard round vacuum cups (worked example 1 of section 23-7 3.3)",
+   "columns": [
+    "diameter",
+    "thread",
+    "effective_diameter",
+    "force_07",
+    "volume",
+    "min_radius",
+    "height_comp",
+    "mass"
+   ],
+   "notes": [
+    "Untitled table at the end of example 1 (table 23-7-9 context); a vendor's cups, no standard number. force_07 is the breakaway force at -0.7 bar in N, volume in cm3, min_radius the smallest workpiece radius R in mm, height_comp the maximum height compensation (printed as a dash for all four), mass in g. The printed effective diameters are not proportional to the forces; transcribed as printed."
+   ],
+   "rows": [
+    [
+     20,
+     "M6x1",
+     17.6,
+     16.3,
+     0.318,
+     60,
+     null,
+     6
+    ],
+    [
+     30,
+     "M6x1",
+     18.4,
+     40.8,
+     0.867,
+     110,
+     null,
+     9
+    ],
+    [
+     40,
+     "M6x1",
+     26.5,
+     69.6,
+     1.566,
+     230,
+     null,
+     16
+    ],
+    [
+     50,
+     "M6x1",
+     33.3,
+     105.8,
+     2.387,
+     330,
+     null,
+     22
+    ]
+   ]
+  }
+ ]
+}

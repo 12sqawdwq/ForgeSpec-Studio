@@ -1,0 +1,132 @@
+{
+ "description": {
+  "zh": "压配式圆形油标（JB/T 7941.1）：按视孔 d 给出外径 D、与 H11 孔配合的 d1、d2、d3、A 型高 H、B 型高 H1 和 A 型用 O 形圈（GB/T 3452.1）。视孔 32 一行印 D 43 而 d3 为 45，未通过校验。",
+  "en": "Press-fit round oil gauges (JB/T 7941.1): by sight hole d, outside diameter D, d1 fitted in an H11 hole, d2, d3, height H (type A), H1 (type B) and the type A O-ring (GB/T 3452.1). The d 32 row prints D 43 under d3 45 and stays unverified."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 32 页「标准油标的类型和尺寸（表 11-1-5，摘自 JB/T 7941.1—1995）」，手册注明摘自 JB/T 7941.1—1995。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 32, table \"标准油标的类型和尺寸（表 11-1-5，摘自 JB/T 7941.1—1995）\", which the handbook cites as JB/T 7941.1—1995. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "JB/T 7941.1",
+ "layer": "L1",
+ "title": "Press-fit round oil gauges",
+ "title_zh": "压配式圆形油标",
+ "year": 1995,
+ "iso": null,
+ "family": "lube_fitting",
+ "key": "designation",
+ "columns": {
+  "designation": "sight hole d",
+  "d": "sight hole, mm",
+  "D": "head diameter, mm",
+  "d1": "fitted diameter (hole H11), mm",
+  "d2": "mm",
+  "d3": "mm",
+  "H": "height type A, mm",
+  "H1": "height type B, mm",
+  "o_ring": "type A O-ring d1 x d2 (GB/T 3452.1)"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   32
+  ],
+  "table": "标准油标的类型和尺寸（表 11-1-5，摘自 JB/T 7941.1—1995）"
+ },
+ "status": "unverified",
+ "issues": [
+  "32: d <= d1 < d2 < d3 < D (d3 45, D 43) and H < H1 does not hold"
+ ],
+ "rows": [
+  {
+   "designation": "12",
+   "d": 12.0,
+   "D": 22.0,
+   "d1": 12.0,
+   "d2": 17.0,
+   "d3": 20.0,
+   "H": 14.0,
+   "H1": 16.0,
+   "o_ring": "15x2.65"
+  },
+  {
+   "designation": "16",
+   "d": 16.0,
+   "D": 27.0,
+   "d1": 18.0,
+   "d2": 22.0,
+   "d3": 25.0,
+   "H": 14.0,
+   "H1": 16.0,
+   "o_ring": "20x2.65"
+  },
+  {
+   "designation": "20",
+   "d": 20.0,
+   "D": 34.0,
+   "d1": 22.0,
+   "d2": 28.0,
+   "d3": 32.0,
+   "H": 16.0,
+   "H1": 18.0,
+   "o_ring": "25x3.55"
+  },
+  {
+   "designation": "25",
+   "d": 25.0,
+   "D": 40.0,
+   "d1": 28.0,
+   "d2": 34.0,
+   "d3": 38.0,
+   "H": 16.0,
+   "H1": 18.0,
+   "o_ring": "31.5x3.55"
+  },
+  {
+   "designation": "32",
+   "d": 32.0,
+   "D": 43.0,
+   "d1": 35.0,
+   "d2": 41.0,
+   "d3": 45.0,
+   "H": 18.0,
+   "H1": 20.0,
+   "o_ring": "38.7x3.55",
+   "status": "unverified"
+  },
+  {
+   "designation": "40",
+   "d": 40.0,
+   "D": 58.0,
+   "d1": 45.0,
+   "d2": 51.0,
+   "d3": 55.0,
+   "H": 18.0,
+   "H1": 20.0,
+   "o_ring": "48.7x3.55"
+  },
+  {
+   "designation": "50",
+   "d": 50.0,
+   "D": 70.0,
+   "d1": 55.0,
+   "d2": 61.0,
+   "d3": 65.0,
+   "H": 22.0,
+   "H1": 24.0,
+   "o_ring": null
+  },
+  {
+   "designation": "65",
+   "d": 65.0,
+   "D": 85.0,
+   "d1": 70.0,
+   "d2": 76.0,
+   "d3": 80.0,
+   "H": 22.0,
+   "H1": 24.0,
+   "o_ring": null
+  }
+ ]
+}

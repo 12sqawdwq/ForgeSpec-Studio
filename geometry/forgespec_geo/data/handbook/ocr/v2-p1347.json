@@ -1,0 +1,21 @@
+{
+  "volume": 2,
+  "page": 1347,
+  "method": "Vision transcription from the page image; every row checked directly against table 8-3-11.",
+  "tables": [{
+    "caption": "8-3-11",
+    "standard": "JB/T 7175.3—1996",
+    "title": "Four-raceway rolling linear guide mounting dimensions",
+    "columns": ["designation", "H", "W", "C", "L", "M", "phi", "B", "F", "d"],
+    "notes": ["W is the distance from the carriage side to the near rail side. C and L are the transverse and longitudinal carriage hole spacings, not overall carriage dimensions. H is assembled height. B is rail width, F rail hole pitch, d rail hole diameter. Four carriage holes may be threaded M or clearance phi; the customer specifies the variant. Overall carriage length, rail height and counterbore dimensions are not supplied. The designation is retained as printed even when it differs from B."],
+    "rows": [
+      ["20", 30, 21.5, 53, 40, "M6", 6, 20, 60, 6],
+      ["25", 36, 23.5, 57, 45, "M8", 7, 23, 60, 7],
+      ["30", 42, 31, 72, 52, "M10", 9, 28, 80, 9],
+      ["35", 48, 33, 82, 62, "M10", 9, 34, 80, 9],
+      ["45", 60, 37.5, 100, 80, "M12", 11, 45, 105, 14],
+      ["55", 70, 43.5, 116, 95, "M14", 14, 53, 120, 16],
+      ["65", 90, 53.5, 142, 110, "M16", 16, 63, 150, 18]
+    ]
+  }]
+}

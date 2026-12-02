@@ -74,6 +74,12 @@ def standard_shape(part: dict[str, Any]):
         return HexHeadScrew(_std_size_string(size), float(v["length_mm"]), "iso4017", simple=True)
     if std == "GB/T 27":
         return reamed_bolt_shape(v)
+    if std in S.COUNTERSUNK_STANDARDS:
+        return countersunk_screw_shape(std, v)
+    if S.table()["standards"][std]["family"] == "set_screw":
+        return set_screw_shape(std, v)
+    if std == "GB/T 117":
+        return taper_pin_shape(v)
     if std == "ISO 4032":
         from bd_warehouse.fastener import HexNut
 
@@ -92,12 +98,28 @@ def standard_shape(part: dict[str, Any]):
 
         d1, d2 = float(v["inner_diameter_mm"]), float(v["cross_section_mm"])
         return Location((0, 0, d2 / 2)) * Torus((d1 + d2) / 2, d2 / 2)
+    if std == "GB/T 13871.1":
+        return lip_seal_shape(v)
     if std == "DIN 471":
         h = float(v.get("width_mm") or v.get("thickness_mm"))
         return Cylinder(float(v["outer_diameter_mm"]) / 2, h, align=mn) - Cylinder(float(v["inner_diameter_mm"]) / 2, h, align=mn)
     if std == "DIN 6885":
         return Box(float(v["length_mm"]), float(v["width_mm"]), float(v["height_mm"]), align=mn)
     raise KeyError(f"no generator for {std}")
+
+
+def lip_seal_shape(v: dict[str, Any]):
+    """GB/T 13871.1 lip seal sitting on z = 0, lip toward +Z. Simplified, labelled: one revolved
+    section (outer case a third of the wall, back web a quarter of b, a lip tapering to the shaft
+    diameter d1); the garter spring and metal insert are not drawn."""
+    from build123d import Axis, Polyline, make_face, revolve
+
+    d1, D, b = float(v["inner_diameter_mm"]), float(v["outer_diameter_mm"]), float(v["width_mm"])
+    ri, ro = d1 / 2, D / 2
+    w = ro - ri
+    pts = [(ro, 0.0), (ro, b), (ro - w / 3, b), (ro - w / 3, 0.25 * b), (ri + 0.3 * w, 0.25 * b),
+           (ri + 0.1 * w, 0.85 * b), (ri, 0.85 * b), (ri, 0.65 * b), (ri + 0.2 * w, 0.0)]
+    return revolve(make_face(Polyline(*[(r, 0, z) for r, z in pts], close=True)), Axis.Z, 360)
 
 
 def reamed_bolt_shape(v: dict[str, Any]):
@@ -115,6 +137,60 @@ def reamed_bolt_shape(v: dict[str, Any]):
     return head + Cylinder(ds / 2, shank, align=mx) + Location((0, 0, -shank)) * Cylinder(d / 2, length - shank, align=mx)
 
 
+def _drive(v: dict[str, Any], top_d: float):
+    """Slot n x t across the top face, or a hexagon socket s deep t (set screws print no t: depth s,
+    simplified); both cut down from z = 0."""
+    from build123d import RegularPolygon, extrude
+
+    mx = (Align.CENTER, Align.CENTER, Align.MAX)
+    if v.get("slot_width_mm"):
+        return Box(top_d + 1, float(v["slot_width_mm"]), float(v["slot_depth_mm"]), align=mx)
+    s = float(v["socket_size_mm"])
+    return Location((0, 0, -float(v.get("socket_depth_mm") or s))) * extrude(RegularPolygon(s / math.sqrt(3), 6), float(v.get("socket_depth_mm") or s))
+
+
+def countersunk_screw_shape(std: str, v: dict[str, Any]):
+    """GB/T 68 / GB/T 70.3 countersunk screw, head top at z = 0 and everything below it, so the head_seat
+    at z = 0 sits flush with the countersunk face. The head is a rim of dk up to k - (dk - d) / 2 deep,
+    then the 90 degree cone down to d; the nominal length includes the head. Simplified, labelled: the
+    thread is a plain d cylinder."""
+    from build123d import Cone
+
+    d, dk, k, length = (float(v[n]) for n in ("thread_d_mm", "head_diameter_mm", "head_height_mm", "length_mm"))
+    mx = (Align.CENTER, Align.CENTER, Align.MAX)
+    cone_h = (dk - d) / 2
+    rim = max(k - cone_h, 0.0)
+    cone = Cone(d / 2, dk / 2, cone_h, align=mx)  # bottom_radius is at -Z
+    head = Cylinder(dk / 2, rim, align=mx) + Location((0, 0, -rim)) * cone if rim else cone
+    body = head + Location((0, 0, -rim - cone_h)) * Cylinder(d / 2, length - rim - cone_h, align=mx)
+    return body - _drive(v, dk)
+
+
+def set_screw_shape(std: str, v: dict[str, Any]):
+    """Slotted (GB/T 71/73/74/75) or hexagon socket (GB/T 77/78) set screw, top face at z = 0, length l
+    down. Points from the table: cone to dt (71, 78), 45 degree chamfer to dp (73, 77), dog dp x z (75);
+    the cup point (74) is a chamfer to dz, its recess not modelled (simplified, labelled)."""
+    from build123d import Cone
+
+    d, length, pd = float(v["thread_d_mm"]), float(v["length_mm"]), float(v["point_diameter_mm"])
+    point = S.table()["standards"][std]["default_attributes"]["point"]
+    mx = (Align.CENTER, Align.CENTER, Align.MAX)
+    tip = float(v["dog_length_mm"]) if point == "dog" else (d - pd) / 2
+    body = Cylinder(d / 2, length - tip, align=mx)
+    end = Location((0, 0, -(length - tip)))
+    body += end * (Cylinder(pd / 2, tip, align=mx) if point == "dog" else Cone(pd / 2, d / 2, tip, align=mx))
+    return body - _drive(v, d)
+
+
+def taper_pin_shape(v: dict[str, Any]):
+    """GB/T 117 taper pin, taper 1:50: small end d at z = 0, large end d + l / 50 at z = l. Simplified,
+    labelled: the end radii a are not modelled."""
+    from build123d import Cone
+
+    d, length = float(v["diameter_mm"]), float(v["length_mm"])
+    return Cone(d / 2, (d + length / 50) / 2, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+
 def standard_expected_bbox(part: dict[str, Any]) -> tuple[float, float, float]:
     std = part["standard"]["standard"]
     v = _values(part)
@@ -126,6 +202,13 @@ def standard_expected_bbox(part: dict[str, Any]) -> tuple[float, float, float]:
     if std == "GB/T 27":
         s = v["width_across_flats_mm"]
         return 2 * s / math.sqrt(3), s, v["length_mm"] + v["head_height_mm"]
+    if std in S.COUNTERSUNK_STANDARDS:
+        return v["head_diameter_mm"], v["head_diameter_mm"], v["length_mm"]
+    if S.table()["standards"][std]["family"] == "set_screw":
+        return v["thread_d_mm"], v["thread_d_mm"], v["length_mm"]
+    if std == "GB/T 117":
+        big = v["diameter_mm"] + v["length_mm"] / 50
+        return big, big, v["length_mm"]
     if std == "ISO 4032":
         s = v["width_across_flats_mm"]
         return 2 * s / math.sqrt(3), s, v["thickness_mm"]
@@ -133,6 +216,8 @@ def standard_expected_bbox(part: dict[str, Any]) -> tuple[float, float, float]:
         return v["outer_diameter_mm"], v["outer_diameter_mm"], v["thickness_mm"]
     if std == "ISO 8734":
         return v["diameter_mm"], v["diameter_mm"], v["length_mm"]
+    if std == "GB/T 13871.1":
+        return v["outer_diameter_mm"], v["outer_diameter_mm"], v["width_mm"]
     if std == "GB/T 3452.1":
         od = v["inner_diameter_mm"] + 2 * v["cross_section_mm"]
         return od, od, v["cross_section_mm"]
@@ -260,6 +345,10 @@ def bom(design: dict[str, Any]) -> list[dict[str, Any]]:
         row = rows.setdefault(p["id"], {"partId": p["id"], "name": p["name"], "kind": p["kind"], "family": p["family"],
                                         "designation": part_label(p), "material": p.get("material"), "qty": 0, "instances": []})
         row["qty"] += i["qty"]
+        if p.get('material') == 'HT250':
+            from . import library
+
+            row['materialProperties'] = library.get('Grey iron', p['material'])
         row["instances"].append(i["id"])
         if i.get("group"):
             row.setdefault("groups", [])

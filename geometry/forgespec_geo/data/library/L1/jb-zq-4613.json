@@ -1,0 +1,626 @@
+{
+ "description": {
+  "zh": "整体轴套（JB/ZQ 4613，ZCuAl10Fe3）：按内径给出外径 D、法兰径 D1、A/C 型长度 B1~B3、B 型（带油孔油槽，配 JB/T 2560 轴承座）长度 B4、油孔 d1、法兰 l1/l2、油槽 t/b 和倒角。括号内尺寸尽量不选用。用于滑动轴承轴套选型和建模。",
+  "en": "Solid bushes (JB/ZQ 4613, ZCuAl10Fe3): outside diameter D, flange diameter D1, lengths B1..B3 of types A and C, length B4 of type B (oil hole and groove, fits JB/T 2560 housings), oil hole d1, flange l1/l2, groove t/b and chamfers by bore. Sizes in brackets are to be avoided. Used to select and model plain bearing bushes."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 859 页「整体轴套尺寸（表 8-1-20，摘自 JB/ZQ 4613—2006）」，手册注明摘自 JB/ZQ 4613—2006。该页 PDF 文字层为乱码，先按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 859, table \"整体轴套尺寸（表 8-1-20，摘自 JB/ZQ 4613—2006）\", which the handbook cites as JB/ZQ 4613—2006. The page's PDF text layer is garbled, so the table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "JB/ZQ 4613",
+ "layer": "L1",
+ "title": "Solid bushes",
+ "title_zh": "整体轴套",
+ "year": 2006,
+ "iso": null,
+ "family": "plain_bearing",
+ "key": "designation",
+ "columns": {
+  "designation": "bore d",
+  "d": "bore, mm",
+  "avoid": "printed in brackets (avoid)",
+  "D": "outside diameter, mm",
+  "D1": "flange diameter (C), mm",
+  "lengths": "lengths B1..B3 (A, C), mm",
+  "B_oil": "length B4 (B, with oil hole), mm",
+  "oil_hole_d1": "oil hole (B), mm",
+  "flange_l1": "flange l1 (C), mm",
+  "flange_l2": "flange thickness l2 (C, h12), mm",
+  "groove_t": "oil groove depth, mm",
+  "groove_b": "oil groove width (B), mm",
+  "C": "chamfer, mm",
+  "C1": "chamfer C1 (B), mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   859
+  ],
+  "table": "整体轴套尺寸（表 8-1-20，摘自 JB/ZQ 4613—2006）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "20",
+   "d": 20.0,
+   "avoid": false,
+   "D": 26.0,
+   "D1": 32.0,
+   "lengths": [
+    15.0,
+    20.0,
+    30.0
+   ],
+   "B_oil": 30.0,
+   "oil_hole_d1": 6.0,
+   "flange_l1": 1.5,
+   "flange_l2": 3.0,
+   "groove_t": 1.2,
+   "groove_b": 12.0,
+   "C": 0.5,
+   "C1": 1.0
+  },
+  {
+   "designation": "22",
+   "d": 22.0,
+   "avoid": false,
+   "D": 28.0,
+   "D1": 34.0,
+   "lengths": [
+    15.0,
+    20.0,
+    30.0
+   ],
+   "B_oil": 30.0,
+   "oil_hole_d1": 6.0,
+   "flange_l1": 1.5,
+   "flange_l2": 3.0,
+   "groove_t": 1.2,
+   "groove_b": 12.0,
+   "C": 0.5,
+   "C1": 1.0
+  },
+  {
+   "designation": "25",
+   "d": 25.0,
+   "avoid": false,
+   "D": 32.0,
+   "D1": 38.0,
+   "lengths": [
+    20.0,
+    30.0,
+    40.0
+   ],
+   "B_oil": 40.0,
+   "oil_hole_d1": 6.0,
+   "flange_l1": 1.5,
+   "flange_l2": 4.0,
+   "groove_t": 1.6,
+   "groove_b": 12.0,
+   "C": 0.5,
+   "C1": 1.0
+  },
+  {
+   "designation": "28",
+   "d": 28.0,
+   "avoid": false,
+   "D": 36.0,
+   "D1": 42.0,
+   "lengths": [
+    20.0,
+    30.0,
+    40.0
+   ],
+   "B_oil": 50.0,
+   "oil_hole_d1": 6.0,
+   "flange_l1": 1.5,
+   "flange_l2": 4.0,
+   "groove_t": 1.6,
+   "groove_b": 12.0,
+   "C": 0.5,
+   "C1": 1.0
+  },
+  {
+   "designation": "30",
+   "d": 30.0,
+   "avoid": false,
+   "D": 38.0,
+   "D1": 44.0,
+   "lengths": [
+    20.0,
+    30.0,
+    40.0
+   ],
+   "B_oil": 50.0,
+   "oil_hole_d1": 6.0,
+   "flange_l1": 2.0,
+   "flange_l2": 4.0,
+   "groove_t": 1.6,
+   "groove_b": 12.0,
+   "C": 0.5,
+   "C1": 1.0
+  },
+  {
+   "designation": "32",
+   "d": 32.0,
+   "avoid": false,
+   "D": 40.0,
+   "D1": 46.0,
+   "lengths": [
+    20.0,
+    30.0,
+    40.0
+   ],
+   "B_oil": 55.0,
+   "oil_hole_d1": 6.0,
+   "flange_l1": 2.0,
+   "flange_l2": 4.0,
+   "groove_t": 1.6,
+   "groove_b": 12.0,
+   "C": 0.8,
+   "C1": 1.0
+  },
+  {
+   "designation": "35",
+   "d": 35.0,
+   "avoid": false,
+   "D": 45.0,
+   "D1": 50.0,
+   "lengths": [
+    30.0,
+    40.0,
+    50.0
+   ],
+   "B_oil": 55.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 5.0,
+   "groove_t": 2.0,
+   "groove_b": 16.0,
+   "C": 0.8,
+   "C1": 1.5
+  },
+  {
+   "designation": "36",
+   "d": 36.0,
+   "avoid": true,
+   "D": 46.0,
+   "D1": 52.0,
+   "lengths": [
+    30.0,
+    40.0,
+    50.0
+   ],
+   "B_oil": 60.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 5.0,
+   "groove_t": 2.0,
+   "groove_b": 16.0,
+   "C": 0.8,
+   "C1": 1.5
+  },
+  {
+   "designation": "40",
+   "d": 40.0,
+   "avoid": false,
+   "D": 50.0,
+   "D1": 58.0,
+   "lengths": [
+    30.0,
+    40.0,
+    60.0
+   ],
+   "B_oil": 60.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 5.0,
+   "groove_t": 2.0,
+   "groove_b": 16.0,
+   "C": 0.8,
+   "C1": 1.5
+  },
+  {
+   "designation": "45",
+   "d": 45.0,
+   "avoid": false,
+   "D": 55.0,
+   "D1": 63.0,
+   "lengths": [
+    30.0,
+    40.0,
+    60.0
+   ],
+   "B_oil": 70.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 5.0,
+   "groove_t": 2.0,
+   "groove_b": 16.0,
+   "C": 0.8,
+   "C1": 1.5
+  },
+  {
+   "designation": "50",
+   "d": 50.0,
+   "avoid": false,
+   "D": 60.0,
+   "D1": 68.0,
+   "lengths": [
+    40.0,
+    50.0,
+    60.0
+   ],
+   "B_oil": 75.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 5.0,
+   "groove_t": 2.0,
+   "groove_b": 16.0,
+   "C": 0.8,
+   "C1": 1.5
+  },
+  {
+   "designation": "55",
+   "d": 55.0,
+   "avoid": false,
+   "D": 65.0,
+   "D1": 73.0,
+   "lengths": [
+    40.0,
+    50.0,
+    70.0
+   ],
+   "B_oil": 80.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 5.0,
+   "groove_t": 2.0,
+   "groove_b": 16.0,
+   "C": 0.8,
+   "C1": 1.5
+  },
+  {
+   "designation": "60",
+   "d": 60.0,
+   "avoid": false,
+   "D": 75.0,
+   "D1": 83.0,
+   "lengths": [
+    40.0,
+    60.0,
+    80.0
+   ],
+   "B_oil": 80.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 7.5,
+   "groove_t": 2.5,
+   "groove_b": 16.0,
+   "C": 0.8,
+   "C1": 1.5
+  },
+  {
+   "designation": "65",
+   "d": 65.0,
+   "avoid": false,
+   "D": 80.0,
+   "D1": 88.0,
+   "lengths": [
+    50.0,
+    60.0,
+    80.0
+   ],
+   "B_oil": 100.0,
+   "oil_hole_d1": 8.0,
+   "flange_l1": 2.0,
+   "flange_l2": 7.5,
+   "groove_t": 2.5,
+   "groove_b": 16.0,
+   "C": 1.0,
+   "C1": 1.5
+  },
+  {
+   "designation": "70",
+   "d": 70.0,
+   "avoid": false,
+   "D": 85.0,
+   "D1": 95.0,
+   "lengths": [
+    50.0,
+    70.0,
+    90.0
+   ],
+   "B_oil": 100.0,
+   "oil_hole_d1": 10.0,
+   "flange_l1": 2.0,
+   "flange_l2": 7.5,
+   "groove_t": 2.5,
+   "groove_b": 20.0,
+   "C": 1.0,
+   "C1": 1.5
+  },
+  {
+   "designation": "75",
+   "d": 75.0,
+   "avoid": false,
+   "D": 90.0,
+   "D1": 100.0,
+   "lengths": [
+    50.0,
+    70.0,
+    90.0
+   ],
+   "B_oil": 100.0,
+   "oil_hole_d1": 10.0,
+   "flange_l1": 3.0,
+   "flange_l2": 7.5,
+   "groove_t": 2.5,
+   "groove_b": 20.0,
+   "C": 1.0,
+   "C1": 1.5
+  },
+  {
+   "designation": "80",
+   "d": 80.0,
+   "avoid": false,
+   "D": 95.0,
+   "D1": 105.0,
+   "lengths": [
+    60.0,
+    80.0,
+    100.0
+   ],
+   "B_oil": 100.0,
+   "oil_hole_d1": 10.0,
+   "flange_l1": 3.0,
+   "flange_l2": 7.5,
+   "groove_t": 2.5,
+   "groove_b": 20.0,
+   "C": 1.0,
+   "C1": 1.5
+  },
+  {
+   "designation": "90",
+   "d": 90.0,
+   "avoid": false,
+   "D": 110.0,
+   "D1": 120.0,
+   "lengths": [
+    60.0,
+    80.0,
+    120.0
+   ],
+   "B_oil": 120.0,
+   "oil_hole_d1": 10.0,
+   "flange_l1": 3.0,
+   "flange_l2": 10.0,
+   "groove_t": 3.2,
+   "groove_b": 20.0,
+   "C": 1.0,
+   "C1": 1.5
+  },
+  {
+   "designation": "100",
+   "d": 100.0,
+   "avoid": false,
+   "D": 120.0,
+   "D1": 130.0,
+   "lengths": [
+    80.0,
+    100.0,
+    120.0
+   ],
+   "B_oil": 120.0,
+   "oil_hole_d1": 10.0,
+   "flange_l1": 3.0,
+   "flange_l2": 10.0,
+   "groove_t": 3.2,
+   "groove_b": 20.0,
+   "C": 1.0,
+   "C1": 1.5
+  },
+  {
+   "designation": "110",
+   "d": 110.0,
+   "avoid": false,
+   "D": 130.0,
+   "D1": 140.0,
+   "lengths": [
+    80.0,
+    100.0,
+    120.0
+   ],
+   "B_oil": 140.0,
+   "oil_hole_d1": 10.0,
+   "flange_l1": 3.0,
+   "flange_l2": 10.0,
+   "groove_t": 3.2,
+   "groove_b": 20.0,
+   "C": 1.0,
+   "C1": 1.5
+  },
+  {
+   "designation": "120",
+   "d": 120.0,
+   "avoid": false,
+   "D": 140.0,
+   "D1": 150.0,
+   "lengths": [
+    100.0,
+    120.0,
+    150.0
+   ],
+   "B_oil": 150.0,
+   "oil_hole_d1": 12.0,
+   "flange_l1": 3.0,
+   "flange_l2": 10.0,
+   "groove_t": 3.2,
+   "groove_b": 25.0,
+   "C": 1.0,
+   "C1": 2.0
+  },
+  {
+   "designation": "130",
+   "d": 130.0,
+   "avoid": false,
+   "D": 150.0,
+   "D1": 160.0,
+   "lengths": [
+    100.0,
+    120.0,
+    150.0
+   ],
+   "B_oil": 170.0,
+   "oil_hole_d1": 12.0,
+   "flange_l1": 4.0,
+   "flange_l2": 10.0,
+   "groove_t": 3.2,
+   "groove_b": 25.0,
+   "C": 2.0,
+   "C1": 2.0
+  },
+  {
+   "designation": "140",
+   "d": 140.0,
+   "avoid": false,
+   "D": 160.0,
+   "D1": 170.0,
+   "lengths": [
+    100.0,
+    150.0,
+    180.0
+   ],
+   "B_oil": 170.0,
+   "oil_hole_d1": 12.0,
+   "flange_l1": 4.0,
+   "flange_l2": 10.0,
+   "groove_t": 3.2,
+   "groove_b": 25.0,
+   "C": 2.0,
+   "C1": 2.0
+  },
+  {
+   "designation": "150",
+   "d": 150.0,
+   "avoid": false,
+   "D": 170.0,
+   "D1": 180.0,
+   "lengths": [
+    120.0,
+    150.0,
+    180.0
+   ],
+   "B_oil": null,
+   "oil_hole_d1": null,
+   "flange_l1": 4.0,
+   "flange_l2": 10.0,
+   "groove_t": 3.2,
+   "groove_b": null,
+   "C": 2.0,
+   "C1": null
+  },
+  {
+   "designation": "160",
+   "d": 160.0,
+   "avoid": false,
+   "D": 185.0,
+   "D1": 200.0,
+   "lengths": [
+    120.0,
+    150.0,
+    180.0
+   ],
+   "B_oil": null,
+   "oil_hole_d1": null,
+   "flange_l1": 4.0,
+   "flange_l2": 12.5,
+   "groove_t": 1.0,
+   "groove_b": null,
+   "C": 2.0,
+   "C1": null
+  },
+  {
+   "designation": "170",
+   "d": 170.0,
+   "avoid": false,
+   "D": 195.0,
+   "D1": 210.0,
+   "lengths": [
+    120.0,
+    180.0,
+    200.0
+   ],
+   "B_oil": null,
+   "oil_hole_d1": null,
+   "flange_l1": 4.0,
+   "flange_l2": 12.5,
+   "groove_t": 1.0,
+   "groove_b": null,
+   "C": 2.0,
+   "C1": null
+  },
+  {
+   "designation": "180",
+   "d": 180.0,
+   "avoid": false,
+   "D": 210.0,
+   "D1": 220.0,
+   "lengths": [
+    150.0,
+    180.0,
+    250.0
+   ],
+   "B_oil": null,
+   "oil_hole_d1": null,
+   "flange_l1": 4.0,
+   "flange_l2": 15.0,
+   "groove_t": 4.0,
+   "groove_b": null,
+   "C": 2.0,
+   "C1": null
+  },
+  {
+   "designation": "190",
+   "d": 190.0,
+   "avoid": false,
+   "D": 220.0,
+   "D1": 230.0,
+   "lengths": [
+    150.0,
+    180.0,
+    250.0
+   ],
+   "B_oil": null,
+   "oil_hole_d1": null,
+   "flange_l1": 4.0,
+   "flange_l2": 15.0,
+   "groove_t": 4.0,
+   "groove_b": null,
+   "C": 2.0,
+   "C1": null
+  },
+  {
+   "designation": "200",
+   "d": 200.0,
+   "avoid": false,
+   "D": 230.0,
+   "D1": 240.0,
+   "lengths": [
+    180.0,
+    200.0,
+    250.0
+   ],
+   "B_oil": null,
+   "oil_hole_d1": null,
+   "flange_l1": 4.0,
+   "flange_l2": 15.0,
+   "groove_t": 4.0,
+   "groove_b": null,
+   "C": 2.0,
+   "C1": null
+  }
+ ]
+}
