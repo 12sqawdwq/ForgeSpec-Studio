@@ -117,3 +117,30 @@ def test_a_screw_fastened_to_a_holed_face_goes_through_its_holes():
     r = analyze(design)
     assert r["errors"] == []
     assert r["design"]["assembly"]["mates"][0]["a"] == {"instanceId": "block_1", "interface": "holes"}
+
+
+def test_an_unscaled_photo_reverse_survey_fills_typical_sizes_and_ignores_guesses():
+    def p(name, value, source="user"):
+        return {"name": name, "label": name, "value": value, "source": source, "required": False}
+
+    def design(params, estimated):
+        d = {"name": "rev", "assembly": {"id": "asm", "name": "rev",
+             "instances": [{"id": "flange_1", "partId": "flange", "qty": 1}], "mates": []},
+             "parts": [{"id": "flange", "name": "法兰", "kind": "custom", "family": "flange", "interfaces": [], "params": params}]}
+        if estimated:
+            d["estimated"] = True
+        return d
+
+    base = [p("hole_pattern", "bolt_circle"), p("hole_count", 4)]
+    # estimate on: no required gaps, every dimension filled from the family typical, feature count kept.
+    r = analyze(design(base, True))
+    assert r["ready"] and not any(g["required"] for g in r["gaps"])
+    vals = {q["name"]: q.get("value") for q in r["design"]["parts"][0]["params"]}
+    assert vals["outer_diameter_mm"] == 120 and vals["thickness_mm"] == 16 and vals["bore_diameter_mm"] == 40
+    assert vals["bolt_circle_diameter_mm"] == 90 and vals["hole_size"] == "M10" and vals["hole_count"] == 4
+    # a dimension the model guessed is ignored, so the typical decides it.
+    r2 = analyze(design(base + [p("outer_diameter_mm", 999, "default"), p("hole_size", "M20", "default")], True))
+    vals2 = {q["name"]: q.get("value") for q in r2["design"]["parts"][0]["params"]}
+    assert vals2["outer_diameter_mm"] == 120 and vals2["hole_size"] == "M10"
+    # without the flag the missing dimensions are still required gaps (unchanged behaviour).
+    assert any(g["required"] for g in analyze(design(base, False))["gaps"])

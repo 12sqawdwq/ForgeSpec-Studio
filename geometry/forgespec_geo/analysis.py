@@ -20,7 +20,7 @@ from . import rules as RL
 from .rules import expr as rule_expr
 from .engine import crank_flange_inner_face
 from .engine import layout as engine_layout
-from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
+from .families import FAMILIES, TYPICAL_SIZES, hole_frames, hole_sets, interfaces, part_frames, resolve_family
 from .flatten import flatten, is_hierarchical
 from .spec import DesignSpec, Gap, Mate, MateEnd, Param, PartDef, Question, QuestionOption, dump
 
@@ -76,6 +76,7 @@ class Ctx:
     errors: list[str] = field(default_factory=list)
     on_axis: dict[str, str] = field(default_factory=dict)  # stack item instance -> instance it runs along
     warnings: list[str] = field(default_factory=list)
+    estimated: bool = False  # unscaled photo reverse survey: fill missing dimensions with family typicals
 
     def drop_gap(self, part_id: str, param: str) -> None:
         ids = {g.id for g in self.gaps if g.partId == part_id and g.param == param}
@@ -149,6 +150,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
 
     flat = flatten(design) if is_hierarchical(design) else None
     ctx = Ctx(design=flat.design if flat else design, parts={}, inst_part={}, inst_qty={})
+    ctx.estimated = bool(design.estimated)
     if flat:
         ctx.errors.extend(flat.errors)
         ctx.on_axis = flat.on_axis
@@ -561,6 +563,11 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
     fam_name = ctx.families[part.id]
     fam = FAMILIES[fam_name]
     pb = Params(part)
+    if ctx.estimated:
+        # An unscaled photo gives no real size, so ignore any dimension or hole thread the model
+        # guessed and let the family's typical values below decide them; feature counts and layout stay.
+        pb.user = {k: v for k, v in pb.user.items() if not (k.endswith("_mm") or k == "hole_size")}
+    typical = TYPICAL_SIZES.get(fam_name, {}) if ctx.estimated else {}
     known = {p.name for p in fam.params}
     for name in pb.user:
         if name not in known and name not in ("clearance_diameter_mm", "counterbore_diameter_mm", "counterbore_depth_mm"):
@@ -590,6 +597,11 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
                 ctx.gap(part.id, spec.name, "assumption", f"{part.name} 孔类型未指定，按通孔（{spec.default}）处理", False)
             continue
         if required:
+            if spec.name in typical:
+                # Reverse survey without scale: fill the required dimension with the family typical
+                # instead of asking, so the build proceeds and repeated runs match.
+                pb.put(spec.name, spec.label, _coerce(spec.kind, typical[spec.name]), "default", spec.unit, "typical reverse-survey estimate", False)
+                continue
             pb.put(spec.name, spec.label, None, "missing", spec.unit, required=True)
             # Options also see stated params the family derives later, e.g. clearance_diameter_mm for hole_size.
             question = _missing_question(ctx, part, spec, {**{k: p.value for k, p in pb.user.items()}, **pb.values})
@@ -1433,7 +1445,8 @@ def _default_param_assumptions(ctx: Ctx, part: PartDef) -> None:
     proposed = [p for p in part.params if p.source == "default" and p.value is not None and family_defaults.get(p.name) != p.value]
     if proposed:
         listed = ", ".join(f"{p.label or p.name} {S.fmt(float(p.value)) if isinstance(p.value, (int, float)) else p.value}" for p in proposed)
-        ctx.gap(part.id, "dimensions", "assumption", f"{part.name} 的 {len(proposed)} 个尺寸是模型按常见比例假设的：{listed}；可在参数面板修改", False)
+        source = "照片无比例尺，按常见比例估算" if ctx.estimated else "模型按常见比例假设"
+        ctx.gap(part.id, "dimensions", "assumption", f"{part.name} 的 {len(proposed)} 个尺寸{source}：{listed}；可在参数面板修改", False)
 
 
 BORE_PARAMS = {"blade_disk": "bore_diameter_mm", "wheel": "bore_diameter_mm", "spur_gear": "bore_diameter_mm",

@@ -176,6 +176,18 @@ FAMILIES: dict[str, Family] = {
 for _name, _m in M.specs(ParamSpec).items():
     FAMILIES[_name] = Family(_name, _m.title, _m.params, hole_interfaces=_m.hole_names, mechanism=_m)
 
+# One coherent set of typical sizes per base family, used only for an unscaled photo reverse survey
+# (DesignSpec.estimated). The service fills every missing required dimension from here instead of
+# asking, so the same photos always produce the same part. The user can change any of them afterwards.
+TYPICAL_SIZES: dict[str, dict[str, Any]] = {
+    "block": {"length_mm": 100, "width_mm": 60, "height_mm": 20, "edge_distance_mm": 10, "bolt_circle_diameter_mm": 70, "hole_size": "M6", "hole_count": 4},
+    "plate": {"length_mm": 100, "width_mm": 60, "thickness_mm": 10, "edge_distance_mm": 10, "bolt_circle_diameter_mm": 70, "hole_size": "M6", "hole_count": 4},
+    "flange": {"outer_diameter_mm": 120, "thickness_mm": 16, "bore_diameter_mm": 40, "bolt_circle_diameter_mm": 90, "hole_size": "M10", "hole_count": 6},
+    "shaft": {"diameter_mm": 30, "length_mm": 60},
+    "spacer": {"outer_diameter_mm": 50, "inner_diameter_mm": 30, "length_mm": 20},
+    "bracket": {"width_mm": 60, "base_length_mm": 80, "height_mm": 60, "thickness_mm": 8, "edge_distance_mm": 15, "hole_size": "M6", "holes_per_leg": 2},
+}
+
 FAMILY_ALIASES = {
     "mounting_block": "block",
     "box": "block",

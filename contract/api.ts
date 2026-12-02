@@ -87,6 +87,7 @@ export interface DesignSpec {
   assembly: Assembly;
   assemblies?: Assembly[]; // subassembly definitions, at most 3 levels deep
   parts: PartDef[];
+  estimated?: boolean; // an unscaled photo reverse survey: the geometry service fills every missing dimension with the family's typical sizes, so repeated runs give the same part
 }
 
 export interface Gap {

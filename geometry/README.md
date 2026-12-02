@@ -43,7 +43,7 @@ uv run pytest -q             # rule and build tests
 - Limits: lengths 0.1–5000 mm, thicknesses and walls up to 500 mm, counts per family (for example 2–120 blades, 1–16 cylinders); values outside raise a required conflict.
 - Screw length: clamp length (all clamped parts, minus the counterbore) plus thread engagement (1.0d steel, 1.25d cast iron, 2.0d aluminium), or plus washers + nut + 2P for through bolts (nut fastened to the same part or mated to the screw), rounded up to the next preferred length.
 - Quantities: screws get one per hole of the head-side part; nuts and washers follow their screws. The model's count is replaced and reported in `warnings`.
-- Sources: a model-picked standard size (size param with source `default`) and model-proposed dimensions (source `default`) stay defaults and raise one assumption gap per part.
+- Sources: a model-picked standard size (size param with source `default`) and model-proposed dimensions (source `default`) stay defaults and raise one assumption gap per part. A design with `estimated: true` (an unscaled photo reverse survey) ignores every `_mm` value and `hole_size` the model sent and fills each missing required param from `TYPICAL_SIZES` in `families.py` (source `default`), so it needs no questions and repeated runs give the same part.
 - Checks: valid BRep, bbox vs params, interference between placed bodies, screw/hole/counterbore fit, screw length, through-bolt length recomputed from the design, screw count vs holes, BOM vs placed bodies.
 
 ## Placement

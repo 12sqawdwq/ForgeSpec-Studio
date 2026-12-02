@@ -102,6 +102,7 @@ class DesignSpec(_Model):
     assembly: Assembly = Field(default_factory=Assembly)
     assemblies: list[Assembly] = Field(default_factory=list)  # subassembly definitions
     parts: list[PartDef] = Field(default_factory=list)
+    estimated: bool | None = None  # unscaled photo reverse survey: fill missing dimensions with family typicals
 
 
 class Gap(_Model):
