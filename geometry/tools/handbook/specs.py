@@ -2742,3 +2742,76 @@ SPECS += [
                  "N_over": "group N lower bound (exclusive), mm", "N_upto": "group N upper bound, mm", "L_over": "group L lower bound (exclusive), mm"},
      "extract": trapezoidal_engagement},
 ]
+
+
+def ball_screw_params(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    pref = {2.5, 5, 10, 20, 40}
+    rows, issues = [], []
+    for _, r in _ocr_rows("13-1-14", "GB/T 17587.2—1998"):
+        ok = r["d0"] > 0 and r["Ph0"] > 0 and bool(r["preferred"]) == (r["Ph0"] in pref)
+        rows.append(_flag(r, ok, issues, "positive d0/Ph0 and preferred iff lead in {2.5,5,10,20,40}"))
+    return rows, issues
+
+
+def ball_nut_mounting(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("13-1-15", "JB/T 9893—1999"):
+        ok = (r["D1"] < r["D4"] < r["D"] and 0 < r["D5"] < r["D6"] and r["h"] > 0 and r["B"] > 0
+              and r["designation"] == f"{r['d0']:g}{r['Ph0']:02.0f}")
+        rows.append(_flag(r, ok, issues, "D1 < D4 < D, D5 < D6, positive B/h, code = d0 + 2-digit Ph0"))
+    return rows, issues
+
+
+def ball_screw_supports(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("13-1-30", "JB/T 3162—2011"):
+        ok = 0 < r["d2"] < r["journal_d"] < r["d0"] and r["L1"] > 0 and r["m"] > 0
+        rows.append(_flag(r, ok, issues, "d2 < journal_d < d0 and positive L1/m"))
+    return rows, issues
+
+
+_BS = {**_OCR, "vol": 3, "family": "ball_screw"}
+SPECS += [
+    {**_BS, "id": "GB/T 17587.2", "year": 1998, "pages": [745], "title": "Ball screws - Nominal diameters and leads", "title_zh": "滚珠丝杠副 公称直径和公称导程",
+     "description_zh": "表13-1-14全部126个公称直径d0（6~200 mm）与公称导程Ph0（1~40 mm）的标准组合；带下划线的（导程2.5/5/10/20/40）为优先组合。超出该表的直径/导程组合视为非标准。",
+     "description_en": "All 126 standard combinations of nominal diameter d0 (6..200 mm) and nominal lead Ph0 (1..40 mm) in table 13-1-14; underlined leads (2.5/5/10/20/40) are the preferred combinations. A diameter/lead pair outside this table is non-standard.",
+     "table": "13-1-14", "key": "designation",
+     "columns": {"designation": "d0 x Ph0", "d0": "nominal diameter, mm", "Ph0": "nominal lead, mm", "preferred": "true for a preferred (underlined) combination"},
+     "extract": ball_screw_params},
+    {**_BS, "id": "JB/T 9893", "year": 1999, "pages": [746], "title": "Ball screws - Internal-circulation nut mounting dimensions", "title_zh": "滚珠丝杠副 内循环滚珠螺母安装连接尺寸",
+     "description_zh": "表13-1-15全部45个规格代号（1604~16020）内循环滚珠螺母的安装连接尺寸：定位止口D1、法兰外径D、螺栓分布圆D4、法兰厚B、螺栓孔D5、沉孔D6及深h（六孔）。只取非括号数值，不含括号内双螺母垫片预紧型。螺母全长未纳入标准，由用户给定。",
+     "description_en": "All 45 spec codes (1604..16020) of the internal-circulation ball nut mounting dimensions in table 13-1-15: pilot boss D1, flange OD D, bolt circle D4, flange thickness B, bolt hole D5, counterbore D6 and depth h (six holes). Only unparenthesized values are kept; the bracketed double-nut shim-preload variant is excluded. The nut body length is not in the standard and is a user dimension.",
+     "table": "13-1-15", "key": "designation",
+     "columns": {"designation": "spec code, e.g. 1605", "d0": "nominal diameter, mm", "Ph0": "nominal lead, mm", "D1": "pilot boss diameter, mm", "D": "flange outside diameter, mm", "D4": "bolt circle diameter, mm", "B": "flange thickness, mm", "D5": "bolt hole diameter, mm", "D6": "counterbore diameter, mm", "h": "counterbore depth, mm"},
+     "extract": ball_nut_mounting},
+    {**_BS, "id": "JB/T 3162 support end", "cites": "JB/T 3162", "year": 2011, "pages": [761], "title": "Ball screws - Articulated support shaft ends", "title_zh": "滚珠丝杠副 铰接式支承轴端",
+     "description_zh": "表13-1-30全部11行支承（铰接）轴端尺寸：按公称直径d0给出支承轴颈直径journal_d、挡圈槽径d2、轴颈长L1、挡圈槽宽m、槽外轴端最小余量n，以及推荐的深沟球轴承（手册荐用-2Z双防尘盖型，此处为GB/T 276等效代号）。d0=80、100各有两种轴颈/轴承可选。",
+     "description_en": "All 11 rows of the support (articulated) shaft end dimensions in table 13-1-30: by nominal diameter d0, the support journal diameter journal_d, retaining-ring groove diameter d2, journal length L1, groove width m, minimum axial end margin n and the recommended deep groove ball bearing (the handbook recommends the shielded -2Z variant; the code here is the GB/T 276 boundary-dimension equivalent). d0 80 and 100 each list two journal/bearing options.",
+     "table": "13-1-30", "key": "designation",
+     "columns": {"designation": "recommended GB/T 276 bearing code", "d0": "nominal diameter, mm", "journal_d": "support journal diameter, mm", "d2": "retaining-ring groove diameter, mm", "L1": "journal length, mm", "m": "retaining-ring groove width, mm", "n_min": "minimum axial end margin, mm"},
+     "extract": ball_screw_supports},
+]
+
+
+def ball_screw_fixed_ends(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    from collections import Counter
+
+    raw = [r for _, r in _ocr_rows("13-1-26", "JB/T 3162—2011")]
+    head = {d0: Counter(r["L"] - r["L1"] - r["L2"] for r in raw if r["d0"] == d0).most_common(1)[0][0] for d0 in {r["d0"] for r in raw}}
+    rows, issues = [], []
+    for r in raw:
+        r["designation"] = f"{r['d0']:g}-{r['combination']}"
+        ok = r["d1"] < r["d"] < r["d0"] and r["L"] - r["L1"] - r["L2"] == head[r["d0"]]
+        rows.append(_flag(r, ok, issues, "d1 < d < d0 and drive end L - L1 - L2 equal to the other combinations of this d0"))
+    return rows, issues
+
+
+SPECS += [
+    {**_BS, "id": "JB/T 3162 fixed end", "cites": "JB/T 3162", "year": 2011, "pages": [757, 758], "title": "Ball screws - Fixed shaft ends", "title_zh": "滚珠丝杠副 固定式轴端",
+     "description_zh": "表13-1-26全部21行（d0 16~63，DF/TFT/QFC三种轴承组合）固定端轴端尺寸：轴承轴颈d、锁紧螺纹M、驱动轴颈d1、轴颈长L1、螺纹长L2、轴端全长L。d0=25 QFC行L-L1-L2与同径其他组合不符，标为unverified。键槽及轴端头部型式未收录。",
+     "description_en": "All 21 rows of table 13-1-26 (d0 16..63, bearing combinations DF/TFT/QFC): bearing journal d, lock-nut thread M, drive journal d1, journal length L1, thread length L2 and overall end length L. The d0=25 QFC row disagrees with the other combinations on L - L1 - L2 and is unverified. Keyway and drive-head forms are not included.",
+     "table": "13-1-26", "key": "designation",
+     "columns": {"designation": "d0-combination, e.g. 16-DF", "d0": "nominal diameter, mm", "combination": "DF, TFT or QFC (table 13-1-27)", "d": "bearing journal, mm", "M": "lock-nut thread",
+                 "d1": "drive journal, mm", "L1": "bearing journal length, mm", "L2": "thread length, mm", "L": "overall shaft end length, mm"},
+     "extract": ball_screw_fixed_ends},
+]

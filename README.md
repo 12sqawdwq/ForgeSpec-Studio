@@ -94,6 +94,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![GB/T 5796 Tr24x5 screw and nut, a lead screw on two UCP 203 units, Tr20x4 vise screw](docs/images/gallery/lead-screws.png)
 
+**Ball screws and bearing ends**: `ball_screw` takes an exact GB/T 17587.2 `designation` (e.g. `1605`) and `thread_length_mm`; `ball_nut` takes the designation and user-supplied `length_mm`. JB/T 9893 supplies the nut flange and holes, JB/T 3162 the DF and support journals. Mate a face-to-face `bearing_pair` to `fixed_end` and the reported deep-groove bearing to `support_end`; checks cover fit, nut position and stroke. Simplified grooves and nuts omit balls/returns, and the GB/T 292 pair is a geometric substitute for the recommended 60° bearings. Support housings and load certification are not included. [Coverage](docs/handbook-coverage.md#ball-screws-and-bearing-ends).
+
+![1605 screw, flanged nut and screw with fixed and support bearings](docs/images/gallery/ball-screws.png)
+
 **Disc and leaf springs**: `disc_spring` selects reviewed GB/T 1972 series A category 1/2 discs by `designation` (for example `A50`). `series_groups: 6, parallel_count: 1` builds six opposing discs; `series_groups: 3, parallel_count: 2` builds three opposing pairs of nested discs. Checks cover stack arrangement, free/solid height, internal interference and the clearance of the mated guide shaft. `leaf_spring` takes its width and thickness from the handbook section series and needs explicit eye-to-eye chord, camber, eye bore, leaf count, chord reduction per leaf and centre-bolt diameter. The gallery's 1000 mm, 5-leaf, 60×7 pack uses camber 80, eye bore 30, reduction 160 and bolt 10 mm as demonstration inputs, not handbook recommendations. [Coverage and simplifications](docs/handbook-coverage.md#disc-stacks-and-leaf-packs).
 
 ![GB/T 1972 A50 disc, six opposing discs on a guide, three nested pairs and a five-leaf pack](docs/images/gallery/stacked-springs.png)

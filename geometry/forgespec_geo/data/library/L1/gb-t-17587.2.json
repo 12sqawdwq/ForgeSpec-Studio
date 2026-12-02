@@ -1,0 +1,792 @@
+{
+ "description": {
+  "zh": "表13-1-14全部126个公称直径d0（6~200 mm）与公称导程Ph0（1~40 mm）的标准组合；带下划线的（导程2.5/5/10/20/40）为优先组合。超出该表的直径/导程组合视为非标准。",
+  "en": "All 126 standard combinations of nominal diameter d0 (6..200 mm) and nominal lead Ph0 (1..40 mm) in table 13-1-14; underlined leads (2.5/5/10/20/40) are the preferred combinations. A diameter/lead pair outside this table is non-standard."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 745 页「13-1-14」，手册注明摘自 GB/T 17587.2—1998。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 745, table \"13-1-14\", which the handbook cites as GB/T 17587.2—1998. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 17587.2",
+ "layer": "L1",
+ "title": "Ball screws - Nominal diameters and leads",
+ "title_zh": "滚珠丝杠副 公称直径和公称导程",
+ "year": 1998,
+ "iso": null,
+ "family": "ball_screw",
+ "key": "designation",
+ "columns": {
+  "designation": "d0 x Ph0",
+  "d0": "nominal diameter, mm",
+  "Ph0": "nominal lead, mm",
+  "preferred": "true for a preferred (underlined) combination"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   745
+  ],
+  "table": "13-1-14"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "6x1",
+   "d0": 6,
+   "Ph0": 1,
+   "preferred": false
+  },
+  {
+   "designation": "6x2",
+   "d0": 6,
+   "Ph0": 2,
+   "preferred": false
+  },
+  {
+   "designation": "6x2.5",
+   "d0": 6,
+   "Ph0": 2.5,
+   "preferred": true
+  },
+  {
+   "designation": "8x1",
+   "d0": 8,
+   "Ph0": 1,
+   "preferred": false
+  },
+  {
+   "designation": "8x2",
+   "d0": 8,
+   "Ph0": 2,
+   "preferred": false
+  },
+  {
+   "designation": "8x2.5",
+   "d0": 8,
+   "Ph0": 2.5,
+   "preferred": true
+  },
+  {
+   "designation": "8x3",
+   "d0": 8,
+   "Ph0": 3,
+   "preferred": false
+  },
+  {
+   "designation": "10x1",
+   "d0": 10,
+   "Ph0": 1,
+   "preferred": false
+  },
+  {
+   "designation": "10x2",
+   "d0": 10,
+   "Ph0": 2,
+   "preferred": false
+  },
+  {
+   "designation": "10x2.5",
+   "d0": 10,
+   "Ph0": 2.5,
+   "preferred": true
+  },
+  {
+   "designation": "10x3",
+   "d0": 10,
+   "Ph0": 3,
+   "preferred": false
+  },
+  {
+   "designation": "10x4",
+   "d0": 10,
+   "Ph0": 4,
+   "preferred": false
+  },
+  {
+   "designation": "10x5",
+   "d0": 10,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "10x6",
+   "d0": 10,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "12x2",
+   "d0": 12,
+   "Ph0": 2,
+   "preferred": false
+  },
+  {
+   "designation": "12x2.5",
+   "d0": 12,
+   "Ph0": 2.5,
+   "preferred": true
+  },
+  {
+   "designation": "12x3",
+   "d0": 12,
+   "Ph0": 3,
+   "preferred": false
+  },
+  {
+   "designation": "12x4",
+   "d0": 12,
+   "Ph0": 4,
+   "preferred": false
+  },
+  {
+   "designation": "12x5",
+   "d0": 12,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "12x6",
+   "d0": 12,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "12x8",
+   "d0": 12,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "12x10",
+   "d0": 12,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "12x12",
+   "d0": 12,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "16x2",
+   "d0": 16,
+   "Ph0": 2,
+   "preferred": false
+  },
+  {
+   "designation": "16x2.5",
+   "d0": 16,
+   "Ph0": 2.5,
+   "preferred": true
+  },
+  {
+   "designation": "16x3",
+   "d0": 16,
+   "Ph0": 3,
+   "preferred": false
+  },
+  {
+   "designation": "16x4",
+   "d0": 16,
+   "Ph0": 4,
+   "preferred": false
+  },
+  {
+   "designation": "16x5",
+   "d0": 16,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "16x6",
+   "d0": 16,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "16x8",
+   "d0": 16,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "16x10",
+   "d0": 16,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "16x12",
+   "d0": 16,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "16x16",
+   "d0": 16,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "20x3",
+   "d0": 20,
+   "Ph0": 3,
+   "preferred": false
+  },
+  {
+   "designation": "20x4",
+   "d0": 20,
+   "Ph0": 4,
+   "preferred": false
+  },
+  {
+   "designation": "20x5",
+   "d0": 20,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "20x6",
+   "d0": 20,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "20x8",
+   "d0": 20,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "20x10",
+   "d0": 20,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "20x12",
+   "d0": 20,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "20x16",
+   "d0": 20,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "20x20",
+   "d0": 20,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "25x4",
+   "d0": 25,
+   "Ph0": 4,
+   "preferred": false
+  },
+  {
+   "designation": "25x5",
+   "d0": 25,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "25x6",
+   "d0": 25,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "25x8",
+   "d0": 25,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "25x10",
+   "d0": 25,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "25x12",
+   "d0": 25,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "25x16",
+   "d0": 25,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "25x20",
+   "d0": 25,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "25x25",
+   "d0": 25,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "32x4",
+   "d0": 32,
+   "Ph0": 4,
+   "preferred": false
+  },
+  {
+   "designation": "32x5",
+   "d0": 32,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "32x6",
+   "d0": 32,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "32x8",
+   "d0": 32,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "32x10",
+   "d0": 32,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "32x12",
+   "d0": 32,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "32x16",
+   "d0": 32,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "32x20",
+   "d0": 32,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "32x25",
+   "d0": 32,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "32x32",
+   "d0": 32,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "40x5",
+   "d0": 40,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "40x6",
+   "d0": 40,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "40x8",
+   "d0": 40,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "40x10",
+   "d0": 40,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "40x12",
+   "d0": 40,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "40x16",
+   "d0": 40,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "40x20",
+   "d0": 40,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "40x25",
+   "d0": 40,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "40x32",
+   "d0": 40,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "40x40",
+   "d0": 40,
+   "Ph0": 40,
+   "preferred": true
+  },
+  {
+   "designation": "50x5",
+   "d0": 50,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "50x6",
+   "d0": 50,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "50x8",
+   "d0": 50,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "50x10",
+   "d0": 50,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "50x12",
+   "d0": 50,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "50x16",
+   "d0": 50,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "50x20",
+   "d0": 50,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "50x25",
+   "d0": 50,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "50x32",
+   "d0": 50,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "50x40",
+   "d0": 50,
+   "Ph0": 40,
+   "preferred": true
+  },
+  {
+   "designation": "63x5",
+   "d0": 63,
+   "Ph0": 5,
+   "preferred": true
+  },
+  {
+   "designation": "63x6",
+   "d0": 63,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "63x8",
+   "d0": 63,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "63x10",
+   "d0": 63,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "63x12",
+   "d0": 63,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "63x16",
+   "d0": 63,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "63x20",
+   "d0": 63,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "63x25",
+   "d0": 63,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "63x32",
+   "d0": 63,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "63x40",
+   "d0": 63,
+   "Ph0": 40,
+   "preferred": true
+  },
+  {
+   "designation": "80x6",
+   "d0": 80,
+   "Ph0": 6,
+   "preferred": false
+  },
+  {
+   "designation": "80x8",
+   "d0": 80,
+   "Ph0": 8,
+   "preferred": false
+  },
+  {
+   "designation": "80x10",
+   "d0": 80,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "80x12",
+   "d0": 80,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "80x16",
+   "d0": 80,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "80x20",
+   "d0": 80,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "80x25",
+   "d0": 80,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "80x32",
+   "d0": 80,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "80x40",
+   "d0": 80,
+   "Ph0": 40,
+   "preferred": true
+  },
+  {
+   "designation": "100x10",
+   "d0": 100,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "100x12",
+   "d0": 100,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "100x16",
+   "d0": 100,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "100x20",
+   "d0": 100,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "100x25",
+   "d0": 100,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "100x32",
+   "d0": 100,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "100x40",
+   "d0": 100,
+   "Ph0": 40,
+   "preferred": true
+  },
+  {
+   "designation": "125x10",
+   "d0": 125,
+   "Ph0": 10,
+   "preferred": true
+  },
+  {
+   "designation": "125x12",
+   "d0": 125,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "125x16",
+   "d0": 125,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "125x20",
+   "d0": 125,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "125x25",
+   "d0": 125,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "125x32",
+   "d0": 125,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "125x40",
+   "d0": 125,
+   "Ph0": 40,
+   "preferred": true
+  },
+  {
+   "designation": "160x12",
+   "d0": 160,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "160x16",
+   "d0": 160,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "160x20",
+   "d0": 160,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "160x25",
+   "d0": 160,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "160x32",
+   "d0": 160,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "160x40",
+   "d0": 160,
+   "Ph0": 40,
+   "preferred": true
+  },
+  {
+   "designation": "200x12",
+   "d0": 200,
+   "Ph0": 12,
+   "preferred": false
+  },
+  {
+   "designation": "200x16",
+   "d0": 200,
+   "Ph0": 16,
+   "preferred": false
+  },
+  {
+   "designation": "200x20",
+   "d0": 200,
+   "Ph0": 20,
+   "preferred": true
+  },
+  {
+   "designation": "200x25",
+   "d0": 200,
+   "Ph0": 25,
+   "preferred": false
+  },
+  {
+   "designation": "200x32",
+   "d0": 200,
+   "Ph0": 32,
+   "preferred": false
+  },
+  {
+   "designation": "200x40",
+   "d0": 200,
+   "Ph0": 40,
+   "preferred": true
+  }
+ ]
+}

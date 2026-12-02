@@ -99,6 +99,12 @@ def run_checks(job) -> list[dict[str, Any]]:
             out.append(_check(f"{pid}:no_interference", "part", "pass" if overlap < 1e-4 else "fail",
                               f"Internal spring pack overlap {overlap:g} mm³; touching surfaces permitted", pid))
 
+        if part.get("family") in ("ball_screw", "ball_nut"):
+            from . import ball_screws
+
+            checker = ball_screws.screw_checks if part["family"] == "ball_screw" else ball_screws.nut_checks
+            for name, passed, message in checker(_values(part)):
+                out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
         if part.get("family") in ("trapezoidal_screw", "trapezoidal_nut"):
             from . import lead_screws
 
@@ -133,6 +139,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _spring_mate_checks(design, parts, inst)
     screwed, screw_checks = _lead_screw_checks(design, parts, inst)
     out += screw_checks
+    out += _ball_screw_checks(job, parts, inst)
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -943,3 +950,66 @@ def _lead_screw_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[s
                               f"journal Ø{S.fmt(float(journal)) if journal is not None else 'none'} in {housings.unit_row(ov)['designation']} bore Ø{S.fmt(bore)}"
                               + ("" if ok else ": the journal must equal the insert bearing bore"), sp["id"]))
     return pairs, out
+
+
+def _ball_screw_checks(job, parts, inst) -> list[dict[str, Any]]:
+    """Per coaxial mate of a ball screw: with its ball nut, the same d0 x Ph0, the nut on the grooved length
+    and stroke against the nut travel; at fixed_end, a GB/T 292 bearing_pair face to face (DF) whose bore is
+    the fixed journal d and which fits its length L1; at support_end, the GB/T 276 bearing table 13-1-30
+    recommends for the support journal."""
+    from . import arrangements, ball_screws
+    from .families import resolve_family
+    from build123d import Location
+
+    out = []
+    for m in job.design["assembly"]["mates"]:
+        if m["type"] != "coaxial":
+            continue
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        fam = {id(p): resolve_family(p.get("family") or "") if p["kind"] == "custom" else None for _, p in ends}
+        screw = next(((e, p) for e, p in ends if fam[id(p)] == "ball_screw"), None)
+        other = next(((e, p) for e, p in ends if screw and p is not screw[1]), None)
+        if screw is None or other is None or not ball_screws._screw_ok(_values(screw[1])):
+            continue
+        (se, sp), (oe, op) = screw, other
+        sv, ov = _values(sp), _values(op)
+        lay = ball_screws.layout(sv)
+        if fam[id(op)] == "ball_nut" and ball_screws._nut_ok(ov):
+            same = ball_screws.parse(sv) == ball_screws.parse(ov)
+            out.append(_check(f"{m['id']}:nut_match", "assembly", "pass" if same else "fail",
+                              f"screw {lay['d0']:g}x{lay['lead']:g} / nut {ov['designation']}" + ("" if same else ": d0 or lead differ"), op["id"]))
+            H = float(ov["length_mm"])
+            screw_place = next(p for p in job.placed if p.instance_id == se["instanceId"])
+            for placed in (p for p in job.placed if p.instance_id == oe["instanceId"]):
+                relative = screw_place.loc.inverse() * placed.loc
+                z0, z1 = sorted((relative * Location((0, 0, z))).position.Z for z in (0, H))
+                on = lay["z_groove"] - 1e-9 <= z0 and z1 <= lay["z_support"] + 1e-9
+                suffix = f":{placed.copy}" if inst[oe["instanceId"]].get("qty", 1) > 1 else ""
+                out.append(_check(f"{m['id']}:nut_on_thread{suffix}", "assembly", "pass" if on else "fail",
+                                  f"nut {S.fmt(z0)}..{S.fmt(z1)} on grooved length {S.fmt(lay['z_groove'])}..{S.fmt(lay['z_support'])} mm", op["id"]))
+            if sv.get("stroke_mm") is not None:
+                travel = float(sv["thread_length_mm"]) - H
+                out.append(_check(f"{m['id']}:stroke_reachable", "assembly", "pass" if float(sv["stroke_mm"]) <= travel + 1e-9 else "fail",
+                                  f"stroke {S.fmt(float(sv['stroke_mm']))} <= nut travel {S.fmt(travel)} mm (grooved length {S.fmt(float(sv['thread_length_mm']))} - nut {S.fmt(H)})", sp["id"]))
+        elif se["interface"] == "fixed_end" and fam[id(op)] == "bearing_pair" and arrangements.bearing_row(ov):
+            std, r = arrangements.bearing_row(ov)
+            f = lay["fixed"]
+            width = 2 * (r["T"] if std == "GB/T 297" else r["B"]) + float(ov.get("spacer_mm") or 0)
+            problems = []
+            if std != "GB/T 292":
+                problems.append(f"{r['designation']} is not an angular contact ball bearing (GB/T 292)")
+            if abs(r["d"] - f["d"]) > 1e-9:
+                problems.append(f"bore {r['d']:g} != fixed journal d {f['d']:g}")
+            if ov.get("arrangement", "back_to_back") != "face_to_face":
+                problems.append(f"arrangement {ov.get('arrangement', 'back_to_back')} is not DF (face_to_face, table 13-1-27)")
+            if width > f["L1"] + 1e-9:
+                problems.append(f"pair width {S.fmt(width)} > journal L1 {S.fmt(f['L1'])}")
+            out.append(_check(f"{m['id']}:fixed_end", "assembly", "fail" if problems else "pass", "; ".join(problems) if problems else
+                              f"{r['designation']} DF pair on fixed journal Ø{S.fmt(f['d'])} x {S.fmt(f['L1'])} ({f['designation']}, JB/T 3162), width {S.fmt(width)}; "
+                              "GB/T 292 stands in for the JB/T 8564 60° thrust bearings the handbook recommends", sp["id"]))
+        elif se["interface"] == "support_end" and op["kind"] == "standard" and op["standard"]["standard"] in ("GB/T 276", "ISO 15"):
+            want = lay["support"]["designation"]
+            got = op["standard"]["designation"].replace("-2Z", "").replace(" ", "")
+            out.append(_check(f"{m['id']}:support_end", "assembly", "pass" if got == want else "fail",
+                              f"support bearing {got} on journal Ø{S.fmt(lay['support']['journal_d'])}; table 13-1-30 recommends {want}-2Z", sp["id"]))
+    return out

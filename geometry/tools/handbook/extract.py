@@ -121,7 +121,7 @@ def num(text: str) -> float | None:
 def write(spec: dict, rows: list[dict], issues: list[str]) -> Path:
     OUT.mkdir(parents=True, exist_ok=True)
     pages = f"{spec['pages'][0]}–{spec['pages'][-1]}" if len(spec["pages"]) > 1 else str(spec["pages"][0])
-    std = f"{spec['id']}—{spec['year']}" if spec.get("year") else spec["id"]
+    std = f"{spec.get('cites', spec['id'])}—{spec['year']}" if spec.get("year") else spec.get("cites", spec["id"])
     body = {
         "description": {"zh": spec["description_zh"], "en": spec["description_en"]},
         "source_note": {

@@ -338,6 +338,18 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "ball-screws", title: "Ball screws and bearing ends (Handbook 6th ed.)",
+    items: [
+      { slug: "screw", label: "1605, grooved length 100, DF shaft end", spec: one(custom("s", "ball_screw", { designation: "1605", thread_length_mm: 100 })) },
+      { slug: "nut", label: "JB/T 9893 1605 nut, user length 30", spec: one(custom("n", "ball_nut", { designation: "1605", length_mm: 30 })) },
+      { slug: "drive", label: "1605, 7001C DF pair and 6301 support", spec: spec("Ball screw drive", [
+        custom("s", "ball_screw", { designation: "1605", thread_length_mm: 150, stroke_mm: 100 }),
+        custom("n", "ball_nut", { designation: "1605", length_mm: 30 }),
+        custom("f", "bearing_pair", { bearing: "7001C", arrangement: "face_to_face" }), std("b", "GB/T 276", "6301"),
+      ], undefined, [slide(at("s", "groove_start", "n", "axis", "coaxial"), 60), at("s", "fixed_end", "f", "axis", "coaxial"), at("s", "support_end", "b", "axis", "coaxial")]) },
+    ],
+  },
+  {
     category: "stacked-springs", title: "Disc stacks and custom leaf springs (Handbook 6th ed.)",
     items: [
       { slug: "disc", label: "GB/T 1972 A50, single disc", spec: one(custom("s", "disc_spring", { designation: "A50" })) },
@@ -411,7 +423,9 @@ mkdirSync(out, { recursive: true });
 const store = new Store(join(out, "sessions.db"));
 const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), model: modelFromEnv(), vision: null, store } as any;
 const manifest = [];
+const only = process.env.GALLERY_ONLY?.split(",");
 for (const cat of GALLERY) {
+  if (only && !only.includes(cat.category)) continue;
   for (const item of cat.items) {
     const s = new DesignSession(deps, newState(`${cat.category}--${item.slug}`, item.label, "gallery"), newInternal());
     const a = await deps.geo.analyze(item.spec);

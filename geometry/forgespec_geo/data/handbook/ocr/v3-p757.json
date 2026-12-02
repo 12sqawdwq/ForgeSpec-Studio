@@ -1,0 +1,95 @@
+{
+ "volume": 3,
+ "page": 757,
+ "method": "vision transcription from the 300 dpi page image (table printed rotated), every cell read directly",
+ "tables": [
+  {
+   "caption": "13-1-26",
+   "standard": "JB/T 3162—2011",
+   "title": "Ball screw fixed shaft ends, d0 16..63",
+   "columns": [
+    "d0",
+    "combination",
+    "d",
+    "M",
+    "d1",
+    "L1",
+    "L2",
+    "L"
+   ],
+   "units": {
+    "d0": "mm",
+    "d": "mm",
+    "d1": "mm",
+    "L1": "mm",
+    "L2": "mm",
+    "L": "mm"
+   },
+   "notes": [
+    "Printed page 13-31. Fixed-end shaft end for nominal diameters 16..63 (section 2.6, cited from JB/T 3162—2011). d: bearing journal; M: lock-nut thread (6h or 6g); d1: drive journal; L1: journal length per bearing combination DF/TFT/QFC (table 13-1-27); L2: thread length; L: overall end length. Keyway, hexagon and square drive-head columns are not transcribed. Bearings recommended 7602xx/7603xx (JB/T 8564, 60 degree thrust angular contact)."
+   ],
+   "rows": [
+    [
+     16,
+     "DF",
+     12,
+     "M12x1",
+     10,
+     44,
+     14,
+     82
+    ],
+    [
+     16,
+     "TFT",
+     12,
+     "M12x1",
+     10,
+     54,
+     14,
+     92
+    ],
+    [
+     16,
+     "QFC",
+     12,
+     "M12x1",
+     10,
+     64,
+     14,
+     102
+    ],
+    [
+     20,
+     "DF",
+     15,
+     "M15x1",
+     12,
+     50,
+     16,
+     99
+    ],
+    [
+     20,
+     "TFT",
+     15,
+     "M15x1",
+     12,
+     61,
+     16,
+     110
+    ],
+    [
+     20,
+     "QFC",
+     15,
+     "M15x1",
+     12,
+     72,
+     16,
+     121
+    ]
+   ]
+  }
+ ]
+}

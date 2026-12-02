@@ -187,3 +187,17 @@ def test_trapezoidal_values_checked_against_page_images():
     assert L.get("GB/T 5796.1", "44")["h3"] == 23
     e = L.get("Trapezoidal thread engagement", "11.2-22.4/4")
     assert (e["N_over"], e["N_upto"], e["L_over"]) == (15, 43, 43)
+
+
+def test_ball_screw_values_checked_against_page_images():
+    # Vol. 3 page images 746 (13-1-15), 757 (13-1-26), 761 (13-1-30).
+    nut = L.get("JB/T 9893", "1605")
+    assert [nut[k] for k in ("D1", "D", "D4", "B", "D5", "D6", "h")] == [28, 52, 38, 11, 5.5, 10, 5.7]
+    assert L.get("JB/T 9893", "4010")["D"] == 107
+    assert L.get("JB/T 9893", "16020")["h"] == 21.5
+    fixed = L.get("JB/T 3162 fixed end", "16-DF")
+    assert [fixed[k] for k in ("d", "M", "d1", "L1", "L2", "L")] == [12, "M12x1", 10, 44, 14, 82]
+    assert L.get("JB/T 3162 fixed end", "20-QFC")["L1"] == 72
+    support = L.get("JB/T 3162 support end", "6306")
+    assert [support[k] for k in ("d0", "journal_d", "d2", "L1", "m", "n_min")] == [40, 30, 28.6, 20.3, 1.3, 3.5]
+    assert L.get("JB/T 3162 support end", "6318")["L1"] == 45.7
