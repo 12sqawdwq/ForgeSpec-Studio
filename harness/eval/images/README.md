@@ -19,6 +19,20 @@ From `geometry/`, run `uv run --frozen python -m pytest -q tests/test_survey.py 
 
 For a new live failure, start with `node eval/capture.mjs SESSION_ID --class 'check failure' --expected '...'` in `harness/` on main. Inspect the private draft, strip identifiers, attach only redistributable evidence, then add a reviewed fixture and its opposite. Do not import user photos or live session transcripts into the repo.
 
+## Relationship gate (#143)
+
+Each case in `cases.json` declares `requirements` for the shared gate in `harness/eval/acceptance.mjs`. Only `block-sketch` shows more than one part, so it carries 14 relationships with values taken from the sketch callouts, not from the build: block extents 100 × 60 × 20, four screws, each screw axis 10 mm from the nearest end and side face, screw fit and no interference, each ±0.01 mm. The other five cases show a single part and mark their one relationship `notApplicable` with the reason. The gate never passes a case with zero required relationships, so those cases stay at engineering pass false; their dimensions are scored by the image truth table instead.
+
+`block-sketch-design.json` is the design the live image session built at 079f341 (job `8cb7ad8beda0`): image observation, decomposition with evidence and recommended answers produced it, so the nominal case went through the real image path. `block-evidence.py` emits observations only; measured extents come from the exported STEP solids and screw positions from the placed nodes. From `geometry/`:
+
+```sh
+PYTHONPATH=. uv run --frozen python ../harness/eval/images/block-evidence.py nominal --job 8cb7ad8beda0 > /tmp/live.json   # the live job, if present
+PYTHONPATH=. uv run --frozen python ../harness/eval/images/block-evidence.py wrong-edge > /tmp/wrong.json             # valid solids, holes at 15 mm
+node ../harness/eval/acceptance.mjs <(jq '.[]|select(.id=="block-sketch")' ../harness/eval/images/cases.json) /tmp/wrong.json
+```
+
+Results at 16f1eb5 plus this change: the live job and the rebuilt nominal prove 14/14; `wrong-edge` builds valid, interference-free solids that pass every CAD check but contradicts all eight edge distances; `missing-mate` is refused by the build (unlocated screws), so all 14 stay unverified rather than passing. The live harness does not yet attach `build.acceptanceEvidence`, so `eval/run.mjs` still reports these requirements as unverified for live sessions.
+
 ## End-to-end run
 
 With the integrated harness and geometry services running and provider spending approved, run from `harness/`:
