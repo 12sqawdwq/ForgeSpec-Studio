@@ -33,3 +33,13 @@ npm test             # faux-provider loop tests; starts geometry/.venv's uvicorn
 - Standard-part-only briefs (for example `M10x50 六角头螺栓 8.8 级`) are parsed in `src/fastpath.ts` and built without calling the model.
 - `src/store.ts`: sessions (state, harness bookkeeping, agent messages) in SQLite via `node:sqlite`; a session is restored by assigning the stored messages to `agent.state.messages`.
 - Artifact URLs are `/api/sessions/:id/artifacts/<jobId>.glb|.step|.stl|.report.json`, proxied from the geometry service.
+
+## Capture and replay a regression
+
+From `harness/`, run `node eval/capture.mjs <sessionId>` against a settled session (`HARNESS` selects the server). The command only reads the session; it also works for a user-reported problem that ended in `done`. Supply `--class 'preview mismatch' --expected 'Show the mounting holes'` or fill in the draft later. Classes are `intent drift`, `schema too narrow`, `standard part hijack`, `generator limitation`, `build failure`, `check failure`, `preview mismatch`, `export failure` and `provider failure`. A failing build check suggests `check failure`; the reviewer decides the cause.
+
+Open the private temporary file named on stdout. It contains the brief, model, answer summaries and surviving user parameters, not a complete session history. Remove identifying names, proprietary dimensions and any credentials the automatic redactor missed. Replace them with a minimal synthetic reproduction. Do not commit the draft, logs or session ID. Delete the draft after review.
+
+Give the reviewed case a descriptive `id`, a failure class, a human-readable `expected` result and an executable `fixture`. Add an `opposite` with its own prompt, expectation and fixture, or a `noOppositeReason`. Append it to [eval/regression.json](eval/regression.json). The initial pair covers the standard-part shortcut: an assembly must reach the design loop, while the standalone screw must build with the expected standard, size and quantity. For a different invariant, add a replay assertion that calls the affected code; an unrecognised fixture fails the test.
+
+`npm test` replays the fixtures offline, including the real geometry build. To isolate them, run `node --test --test-name-pattern='offline regression' test/loop.test.ts`. CI never calls a live model. Separately, with a funded harness and explicit approval, `REPEAT=1 node eval/run.mjs eval/regression.json /tmp/regression-live.json` runs the primary briefs through the live model path where needed. That runner accepts recommended answers; compare the resulting design against the reviewed expectation yourself. Its generic build/check result does not evaluate intent.

@@ -225,6 +225,8 @@ Plain `pnpm dev` runs the workbench against a built-in mock, without the backend
 
 Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm test:e2e`. GitHub Actions runs them on every push (`.github/workflows/ci.yml`); the handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
 
+To capture a failed or user-reported session without calling a model, run `node harness/eval/capture.mjs <sessionId>` and follow the [regression review and replay instructions](harness/README.md#capture-and-replay-a-regression).
+
 ## Status
 
 This is a prototype. Results from real model runs vary: complex assemblies sometimes finish with a failing interference check, which the workbench reports instead of hiding. Involute gears (spur, helical, internal, rack, worm, bevel) mesh by construction; seals, timing pulleys, linear rails and most bearing series are not covered yet.
