@@ -1,0 +1,26 @@
+[
+  {
+    "id": "flange-print", "style": "drawing", "image": "flange-drawing.png",
+    "truth": {"printed": ["120", "16", "40", "90", "60", "11"], "parts": [{"family": "flange", "features": {"hole_count": 6, "hole_pattern": "bolt_circle"}, "mm": {"outer_diameter_mm": 120, "thickness_mm": 16, "bore_diameter_mm": 40, "bolt_circle_diameter_mm": 90, "hub_diameter_mm": 60, "clearance_diameter_mm": 11}}]}
+  },
+  {
+    "id": "block-sketch", "style": "sketch", "image": "block-sketch.png",
+    "truth": {"printed": ["100", "60", "20", "10", "M6"], "parts": [{"family": "block", "features": {"hole_count": 4, "hole_type": "counterbore"}, "mm": {"length_mm": 100, "width_mm": 60, "height_mm": 20, "edge_distance_mm": 10}}, {"standard": "ISO 4762", "designation": "M6x20", "quantity": 4}], "mate": "fastened"}
+  },
+  {
+    "id": "shaft-scan", "style": "drawing-scan", "image": "shaft-scan.jpg",
+    "truth": {"printed": ["21"], "parts": [{"family": "shaft", "mm": {"length_mm": 533.4, "diameter_mm": 25.4}}]}
+  },
+  {
+    "id": "socket-gallery", "style": "labelled-render", "image": "gallery.png",
+    "truth": {"parts": [{"standard": "ISO 4762", "designation": "M8x30", "quantity": 1, "mm": {"thread_d_mm": 8, "length_mm": 30}}]}
+  },
+  {
+    "id": "screw-ruler", "style": "reference-photo", "image": "ruler.png",
+    "truth": {"parts": [{"family": "hex_head_bolt", "mm": {"thread_d_mm": 3, "pitch_mm": 0.5}}]}
+  },
+  {
+    "id": "screw-no-ruler", "style": "unscaled-photo", "image": "unscaled.png",
+    "truth": {"parts": [{"family": "hex_head_bolt"}], "noMeasuredScale": true}
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "drawing-bore-vs-text", "prompt": "Recover the bore from the top view.", "answers": [], "model": "none (reviewed pixel annotations)", "failureClass": "intent drift",
+    "expected": "The bore spans 160 px against a 480 px OD of 120 mm.",
+    "fixture": {"image": "flange-drawing.png", "kind": "drawing", "box": [300,350,460,510], "axis": "x", "scale": {"kind": "stated_dimension", "box": [140,190,620,670], "axis": "x", "lengthMm": 120}, "truthMm": 40, "toleranceMm": 0.35},
+    "opposite": {"prompt": "The observer saw the printed 120 but not its endpoints.", "expected": "The OCR text box cannot calibrate a span.", "fixture": {"image": "flange-drawing.png", "kind": "drawing", "box": [300,350,460,510], "axis": "x", "textOnly": {"text": "Ø120", "box": [338,695,422,729], "dimension": true}, "scale": {"kind": "stated_dimension", "lengthMm": 120}}}
+  },
+  {
+    "id": "photo-scale-vs-no-scale", "prompt": "Inspect the M3 screw against the ruler.", "answers": [], "model": "none (reviewed pixel annotations)", "failureClass": "check failure",
+    "expected": "Report the projected diameter and require confirmation: the head, shank and ruler need not share a plane.",
+    "fixture": {"image": "ruler.png", "kind": "photo", "box": [213,95,240,198], "axis": "y", "scale": {"kind": "ruler", "box": [204,203,569,368], "axis": "x", "lengthMm": 10}, "truthMm": 3, "toleranceMm": 0.25, "requiredRule": "survey.uncertain"},
+    "opposite": {"prompt": "The same screw without the ruler.", "expected": "No millimetre sample; nominal M3 is withheld.", "fixture": {"image": "unscaled.png", "kind": "photo", "box": [198,95,225,198], "axis": "y"}}
+  }
+]

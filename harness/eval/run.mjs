@@ -4,8 +4,12 @@
 //   REPEAT=2 ONLY=H1-reducer,H4-bench-vise CONC=4 node eval/run.mjs eval/heldout.json out.json
 // Answers every clarify round with the recommended options. Summarize with eval/summarize.mjs.
 import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { scoreImage } from "./image-score.mjs";
 
 const BASE = process.env.HARNESS ?? "http://127.0.0.1:8787";
+const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const [setPath, outPath] = process.argv.slice(2);
 if (!setPath || !outPath) throw new Error("usage: node eval/run.mjs <scenarios.json> <out.json>");
 const REPEAT = Number(process.env.REPEAT ?? 3);
@@ -35,8 +39,9 @@ const HARNESS_LINE = /\(harness fallback\)|tool budget of|finished with \d+ fail
 async function runSession(sc, run) {
   const t0 = Date.now();
   const deadline = t0 + TIMEOUT_MS;
-  const rec = { id: sc.id, run, style: sc.style };
-  const res = await post("/api/sessions", { prompt: sc.prompt });
+  const rec = { id: sc.id, run, style: sc.style, revision };
+  const images = sc.image ? [{ name: 'input' + (sc.image.endsWith('.jpg') ? '.jpg' : '.png'), mime: sc.image.endsWith('.jpg') ? 'image/jpeg' : 'image/png', data: readFileSync(resolve(dirname(setPath), sc.image)).toString('base64') }] : undefined;
+  const res = await post("/api/sessions", { prompt: sc.prompt, images });
   if (!res.ok) return { ...rec, outcome: "create_failed", detail: await res.text() };
   let s = await res.json();
   rec.sessionId = s.id;
@@ -47,6 +52,9 @@ async function runSession(sc, run) {
     const qs = s.questions ?? [];
     if (!qs.length) break;
     asked.push(...qs.map((q) => q.text));
+    if (sc.truth) (rec.beforeAnswers ??= []).push({
+      image: scoreImage(sc.truth, s), required: (s.gaps ?? []).filter(g => g.required).map(g => ({ id: g.id, ruleId: g.ruleId })),
+    });
     rounds++;
     await post(`/api/sessions/${s.id}/answers`, { answers: [], acceptRecommended: true });
     s = await settle(s.id, deadline);
@@ -65,6 +73,10 @@ async function runSession(sc, run) {
   else outcome = "pass";
   return {
     ...rec,
+    model: s.model,
+    built: !!s.build?.jobId,
+    checksPassed: checks.filter(c => c.status === 'pass').length,
+    ...(sc.truth ? { image: scoreImage(sc.truth, s), visionModels: (s.images ?? []).map(i => i.observation?.model ?? null) } : {}),
     outcome,
     pass: outcome === "pass",
     ms: Date.now() - t0,

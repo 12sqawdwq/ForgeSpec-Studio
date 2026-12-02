@@ -10,6 +10,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  survey:
+    name: Image measurement and reviewed replays (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+        working-directory: geometry
+      - run: uv run --frozen python -m pytest -q tests/test_survey.py tests/test_input_view.py ../harness/eval/images/test_replay.py
+        working-directory: geometry
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test harness/eval/images/score.test.mjs
+
   standards:
     name: Standards database and handbook suite
     runs-on: ubuntu-latest

@@ -18,6 +18,14 @@
 
 > Generated dimensions, materials, tolerances, fits and loads still need review by an engineer.
 
+## Start from an image
+
+Attach a drawing, sketch or photo in the workbench. The brief can be empty. Set `DASHSCOPE_API_KEY` in the harness environment to enable image reading; see [vision settings](.env.example).
+
+[Watch the flange build](docs/media/image-flange-demo.mp4): the input drawing specifies a 120 mm flange with six Ø11 holes on a 90 mm bolt circle. The user accepts M10 for those holes, builds the flange, inspects the checks and opens its generated drawing. The [eval input](harness/eval/images/flange-drawing.png) is an earlier crop of the same drawing.
+
+Compare a [screw beside a ruler](harness/eval/images/ruler.png) with [the same screw without it](harness/eval/images/unscaled.png). A ruler gives a candidate scale; perspective can still make the measurement unreliable. Without a scale, ask for a dimension before treating a size as measured. A valid STEP file and passing interference check do not establish resemblance to the photographed part. See the [image evaluation cases and limits](harness/eval/images/README.md).
+
 ## Screenshots
 
 ### Planar mechanisms

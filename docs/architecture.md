@@ -28,7 +28,7 @@ The original prototype (`app.py`, `planner.py`, `cad_engine.py`, `static/index.h
 - An **assembly** is part instances plus mates (`fastened`, `coincident`, `coaxial`). Placement comes from the mates, not from coordinates written by the model.
 - A **standard part** is a standard number, a designation and attributes (`ISO 4762`, `M6x20`, grade). Its dimensions come only from `geometry/forgespec_geo/data/standards.json`.
 - A **custom part** has a function, a family (`block`, `plate`, `flange`, `shaft`, `spacer`, `bracket`), a process, a material and interfaces.
-- Every dimension is a **param** with a source: `user`, `standard`, `derived` (with its rule, for example `ISO 273 medium: M6 -> 6.6`), `default` or `missing`.
+- Every dimension is a **param** with a source: `user`, `standard`, `derived` (with its rule, for example `ISO 273 medium: M6 -> 6.6`), `measured`, `default` or `missing`.
 
 ## The design loop
 
@@ -40,6 +40,16 @@ The harness drives the phases in code: decompose → parametrize → clarify →
 - A free-text message during clarify moves the session back to parametrize, so the model can write the values it contains.
 - Briefs that name only a standard part (for example `M10x50 六角头螺栓 8.8 级`) are looked up and built in code without calling the model.
 - After a build, part checks (valid BRep, bbox against params) and assembly checks (interference, screw and hole fit, screw length against clamp length plus engagement, BOM) run in `geometry/`.
+
+## Image evidence in the design loop
+
+1. **Observe.** The harness stores the original uploads. The vision model reads views, features, printed callouts and candidate references; the design model receives those observations. A text box locates ink, not the endpoints of a physical dimension.
+2. **Design.** Decomposition proposes parts, interfaces and mates. Observations are evidence for that design, not authority to invent hidden parts, standard designations or dimensions. An unscaled estimate can use family defaults; their source remains `default`.
+3. **Resolve.** Geometry analyzes physical spans in original pixels with an explicit axis. Each measurement sample records its image, target box/axis, reference box/axis, reference length, projected value and uncertainty. A unique standards lookup or size rule has its own provenance. `survey.conflict` and `survey.uncertain` go through the existing required-gap path. Accepting a recommendation is an answer, not independent evidence that the recommendation was true.
+4. **Build and check.** Mates place instances. Numeric checks cover geometry, fit and interference. A drawing review against the design is distinct from a paired review against an input image. The latter's `input:<imageId>:` checks are per view: a failure means mismatch, a warning or absent `review:match` leaves the view indeterminate. Neither kind of visual review certifies dimensions.
+5. **Regress.** Keep a reviewed failure and its opposite using the [image cases](../harness/eval/images/README.md) and the main harness's #100 capture/replay workflow. Evaluate end-to-end with the same runner and #101 metric definitions. A scoped fixture such as `hub_mount_interface.json` tests a mounting flange and bolts; `spindle_front_support.json` tests a journal and bearing pack. Neither fixture establishes the shape or size of a photographed hub or an entire spindle.
+
+M8 #56 concerns separating the harness core from its HTTP adapter; M7 adds no second session engine. M8 #61 owns human review and sign-off. Later work covers assembly requirements (#122), model-requested renders (#125), brief-derived shape assertions (#126) and parameter-specific visual questions (#127). An M7 paired comparison is not any of those guarantees.
 
 ## Why pi-agent-core and not the full pi coding agent
 
