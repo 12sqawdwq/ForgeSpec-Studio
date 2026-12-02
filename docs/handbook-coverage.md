@@ -80,3 +80,13 @@ Volume 3 page images 745, 746, 757–758 and 761 supply GB/T 17587.2 diameter/le
 Simplifications: one semicircular helical groove of radius 0.3 lead (engineering assumption), plain lock-nut thread, no keyway or retaining-ring groove, nut bore d0+1 mm without balls or return channels. Workaround: internal 1 µm journal overlaps avoid coincident-face union failures without extending the envelope. GB/T 292 bearings stand in geometrically for the recommended JB/T 8564 60° thrust bearings; this does not certify loads or preload. Support housings are not modelled because the shaft-end tables do not supply their dimensions. TFT/QFC shaft-end data remain available but are not generated.
 
 P13-ballscrew-module is partial: exact 1605 geometry and both bearing ends work, but the brief lacks nut length, grooved length, guide dimensions and motor/coupling interfaces. A successful demonstration with explicitly supplied lengths does not complete that brief.
+
+## Linear guides and carriages
+
+Table 8-3-11 (volume 2, PDF p1347, JB/T 7175.3—1996) supplies all seven sizes 20–65. C and L are carriage hole spans, not body dimensions; W runs from the carriage side to the near rail side. The symmetric envelope is B+2W. Size codes and rail widths are retained exactly as printed (size 25 has B=23); a code is not silently used as a width. Page-image transcription is `ocr/v2-p1347.json`.
+
+`linear_rail` uses B, F and d for its width, pitch and holes. `linear_carriage` uses H, C, L and M for assembled height and four tapped mounting holes. Rail height, carriage overall length and bottom clearance are mandatory user inputs because the table does not give them. `slide` runs along Y and accepts a prismatic mate; `mount` is the carriage top. `transverse` allows explicit rail spacing. Checks use actual placements for parallel/coplanar rails, matching designation/height and carriage travel inside both rail ends; normal assembly interference detects colliding carriages.
+
+Simplifications: rectangular rail, U-section carriage, 0.1 mm channel side/top clearance, no raceways, balls, returns, seals or load ratings. The rail pattern is centred at standard pitch with at least one hole diameter of end margin (engineering assumption); holes are plain because counterbore dimensions are absent. Rail screw size is the largest standard clearance fit; the carriage uses the table's threaded variant, while its alternate clearance-hole data remain available.
+
+P08-linear-guide is partial: the exact size 20 and 600 mm rails work with four carriages, but rail height, carriage length/clearance, their positions, rail spacing and plate thickness are missing. P13-ballscrew-module remains partial for the same missing guide geometry and its other unresolved inputs.

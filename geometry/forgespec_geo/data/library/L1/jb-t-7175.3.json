@@ -1,0 +1,126 @@
+{
+ "description": {
+  "zh": "表8-3-11全部7行（规格20~65）：装配高度H、滑块侧边距W、滑块横向及纵向孔距C/L、四孔螺纹M或光孔φ、导轨宽B、孔距F及孔径d。滑块全长、导轨高度和沉孔尺寸未给出，不借用相近产品尺寸。",
+  "en": "All seven rows (sizes 20..65) of table 8-3-11: assembled height H, carriage side overhang W, transverse/longitudinal hole spans C/L, four threaded M or clearance phi holes, rail width B, pitch F and hole diameter d. Carriage overall length, rail height and counterbore dimensions are not supplied."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1347 页「8-3-11」，手册注明摘自 JB/T 7175.3—1996。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1347, table \"8-3-11\", which the handbook cites as JB/T 7175.3—1996. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "JB/T 7175.3",
+ "layer": "L1",
+ "title": "Four-raceway rolling linear guides - Mounting dimensions",
+ "title_zh": "四滚道滚动直线导轨副安装连接尺寸",
+ "year": 1996,
+ "iso": null,
+ "family": "linear_guide",
+ "key": "designation",
+ "columns": {
+  "designation": "size code as printed",
+  "H": "assembled height, mm",
+  "W": "carriage side to near rail side, mm",
+  "C": "carriage transverse hole span, mm",
+  "L": "carriage longitudinal hole span, mm",
+  "M": "carriage mounting thread",
+  "phi": "alternative carriage clearance hole, mm",
+  "B": "rail width, mm",
+  "F": "rail hole pitch, mm",
+  "d": "rail hole diameter, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   1347
+  ],
+  "table": "8-3-11"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "20",
+   "H": 30,
+   "W": 21.5,
+   "C": 53,
+   "L": 40,
+   "M": "M6",
+   "phi": 6,
+   "B": 20,
+   "F": 60,
+   "d": 6
+  },
+  {
+   "designation": "25",
+   "H": 36,
+   "W": 23.5,
+   "C": 57,
+   "L": 45,
+   "M": "M8",
+   "phi": 7,
+   "B": 23,
+   "F": 60,
+   "d": 7
+  },
+  {
+   "designation": "30",
+   "H": 42,
+   "W": 31,
+   "C": 72,
+   "L": 52,
+   "M": "M10",
+   "phi": 9,
+   "B": 28,
+   "F": 80,
+   "d": 9
+  },
+  {
+   "designation": "35",
+   "H": 48,
+   "W": 33,
+   "C": 82,
+   "L": 62,
+   "M": "M10",
+   "phi": 9,
+   "B": 34,
+   "F": 80,
+   "d": 9
+  },
+  {
+   "designation": "45",
+   "H": 60,
+   "W": 37.5,
+   "C": 100,
+   "L": 80,
+   "M": "M12",
+   "phi": 11,
+   "B": 45,
+   "F": 105,
+   "d": 14
+  },
+  {
+   "designation": "55",
+   "H": 70,
+   "W": 43.5,
+   "C": 116,
+   "L": 95,
+   "M": "M14",
+   "phi": 14,
+   "B": 53,
+   "F": 120,
+   "d": 16
+  },
+  {
+   "designation": "65",
+   "H": 90,
+   "W": 53.5,
+   "C": 142,
+   "L": 110,
+   "M": "M16",
+   "phi": 16,
+   "B": 63,
+   "F": 150,
+   "d": 18
+  }
+ ]
+}

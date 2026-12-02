@@ -350,6 +350,20 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "linear-guides", title: "Linear guide mounting geometry (JB/T 7175.3)",
+    items: [
+      { slug: "rail", label: "Size 20, length 600, pitch 60; user height 18", spec: one(custom("r", "linear_rail", { designation: "20", length_mm: 600, rail_height_mm: 18 })) },
+      { slug: "carriage", label: "Size 20, C53 x L40; user length 70", spec: one(custom("c", "linear_carriage", { designation: "20", carriage_length_mm: 70, rail_height_mm: 18, bottom_clearance_mm: 4 })) },
+      { slug: "pair", label: "Two rails, four carriages; user spacing 150", spec: spec("Linear slide", [
+        custom("r1", "linear_rail", { designation: "20", length_mm: 600, rail_height_mm: 18 }),
+        custom("r2", "linear_rail", { designation: "20", length_mm: 600, rail_height_mm: 18 }),
+        ...["c1", "c2", "c3", "c4"].map(id => custom(id, "linear_carriage", { designation: "20", carriage_length_mm: 70, rail_height_mm: 18, bottom_clearance_mm: 4 })),
+      ], undefined, [slide(at("r1", "transverse", "r2", "transverse", "coaxial"), 150),
+        slide(at("r1", "slide", "c1", "slide", "prismatic"), -100), slide(at("r1", "slide", "c2", "slide", "prismatic"), 100),
+        slide(at("r2", "slide", "c3", "slide", "prismatic"), -100), slide(at("r2", "slide", "c4", "slide", "prismatic"), 100)]) },
+    ],
+  },
+  {
     category: "stacked-springs", title: "Disc stacks and custom leaf springs (Handbook 6th ed.)",
     items: [
       { slug: "disc", label: "GB/T 1972 A50, single disc", spec: one(custom("s", "disc_spring", { designation: "A50" })) },

@@ -140,6 +140,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     screwed, screw_checks = _lead_screw_checks(design, parts, inst)
     out += screw_checks
     out += _ball_screw_checks(job, parts, inst)
+    out += _linear_guide_checks(job, parts, inst)
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -950,6 +951,43 @@ def _lead_screw_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[s
                               f"journal Ø{S.fmt(float(journal)) if journal is not None else 'none'} in {housings.unit_row(ov)['designation']} bore Ø{S.fmt(bore)}"
                               + ("" if ok else ": the journal must equal the insert bearing bore"), sp["id"]))
     return pairs, out
+
+
+def _linear_guide_checks(job, parts, inst):
+    from build123d import Location
+
+    out = []
+    rails = [p for p in job.placed if parts[p.part_id].get("family") == "linear_rail"]
+    for a, b in combinations(rails, 2):
+        relative = a.loc.inverse() * b.loc
+        origin = relative.position
+        direction = (relative * Location((0, 1, 0))).position - origin
+        normal = (relative * Location((0, 0, 1))).position - origin
+        parallel = abs(abs(direction.Y) - 1) < 1e-6 and abs(normal.Z - 1) < 1e-6 and abs(origin.Z) < 1e-6
+        out.append(_check(f"{a.node}:{b.node}:rails_parallel", "assembly", "pass" if parallel else "fail",
+                          "Rail axes must be parallel and mounting planes coplanar"))
+    for mate in job.design["assembly"]["mates"]:
+        ends = [(mate[e], parts[inst[mate[e]["instanceId"]]["partId"]]) for e in ("a", "b")]
+        rail = next(((e, p) for e, p in ends if p.get("family") == "linear_rail"), None)
+        carriage = next(((e, p) for e, p in ends if p.get("family") == "linear_carriage"), None)
+        if not rail or not carriage:
+            continue
+        re, rp = rail
+        ce, cp = carriage
+        rv, cv = _values(rp), _values(cp)
+        matching = rv["designation"] == cv["designation"] and rv["rail_height_mm"] == cv["rail_height_mm"]
+        out.append(_check(f"{mate['id']}:guide_match", "assembly", "pass" if matching else "fail",
+                          "Rail and carriage require the same size and rail height", cp["id"]))
+        rplace = next(p for p in rails if p.instance_id == re["instanceId"])
+        for placed in (p for p in job.placed if p.instance_id == ce["instanceId"]):
+            loc = rplace.loc.inverse() * placed.loc
+            direction = (loc * Location((0, 1, 0))).position - loc.position
+            normal = (loc * Location((0, 0, 1))).position - loc.position
+            aligned = abs(loc.position.X) < 1e-6 and abs(loc.position.Z) < 1e-6 and abs(abs(direction.Y) - 1) < 1e-6 and abs(normal.Z - 1) < 1e-6
+            reaches = abs(loc.position.Y) + float(cv["carriage_length_mm"]) / 2 <= float(rv["length_mm"]) / 2 + 1e-6
+            out.append(_check(f"{mate['id']}:{placed.copy}:carriage_on_rail", "assembly", "pass" if aligned and reaches else "fail",
+                              "Carriage must align with the rail and remain within its ends", cp["id"]))
+    return out
 
 
 def _ball_screw_checks(job, parts, inst) -> list[dict[str, Any]]:

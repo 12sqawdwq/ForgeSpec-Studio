@@ -98,6 +98,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![1605 screw, flanged nut and screw with fixed and support bearings](docs/images/gallery/ball-screws.png)
 
+**Linear guides and carriages**: `linear_rail` and `linear_carriage` use exact JB/T 7175.3 sizes 20–65. The table supplies rail width, hole pitch and carriage mounting dimensions; rail height, carriage overall length and bottom clearance remain explicit user inputs. Mate `slide` interfaces with `prismatic` and the carriage `mount` to a plate. Checks cover matching sizes, travel limits and parallel rails. Simplified rectangular rails and U-section carriages omit rolling elements and returns. The gallery uses demonstration height 18, carriage length 70, bottom clearance 4 and rail spacing 150 mm. [Coverage](docs/handbook-coverage.md#linear-guides-and-carriages).
+
+![Size 20 rail, carriage and two rails with four carriages](docs/images/gallery/linear-guides.png)
+
 **Disc and leaf springs**: `disc_spring` selects reviewed GB/T 1972 series A category 1/2 discs by `designation` (for example `A50`). `series_groups: 6, parallel_count: 1` builds six opposing discs; `series_groups: 3, parallel_count: 2` builds three opposing pairs of nested discs. Checks cover stack arrangement, free/solid height, internal interference and the clearance of the mated guide shaft. `leaf_spring` takes its width and thickness from the handbook section series and needs explicit eye-to-eye chord, camber, eye bore, leaf count, chord reduction per leaf and centre-bolt diameter. The gallery's 1000 mm, 5-leaf, 60×7 pack uses camber 80, eye bore 30, reduction 160 and bolt 10 mm as demonstration inputs, not handbook recommendations. [Coverage and simplifications](docs/handbook-coverage.md#disc-stacks-and-leaf-packs).
 
 ![GB/T 1972 A50 disc, six opposing discs on a guide, three nested pairs and a five-leaf pack](docs/images/gallery/stacked-springs.png)

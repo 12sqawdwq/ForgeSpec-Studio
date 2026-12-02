@@ -201,3 +201,12 @@ def test_ball_screw_values_checked_against_page_images():
     support = L.get("JB/T 3162 support end", "6306")
     assert [support[k] for k in ("d0", "journal_d", "d2", "L1", "m", "n_min")] == [40, 30, 28.6, 20.3, 1.3, 3.5]
     assert L.get("JB/T 3162 support end", "6318")["L1"] == 45.7
+
+
+def test_linear_guide_mounting_values_from_page_1347():
+    r = L.get("JB/T 7175.3", "20")
+    assert [r[k] for k in ("H", "W", "C", "L", "M", "phi", "B", "F", "d")] == [30, 21.5, 53, 40, "M6", 6, 20, 60, 6]
+    assert L.get("JB/T 7175.3", "25")["B"] == 23
+    r = L.get("JB/T 7175.3", "65")
+    assert [r[k] for k in ("H", "W", "C", "L", "B", "F", "d")] == [90, 53.5, 142, 110, 63, 150, 18]
+    assert len(L.rows("JB/T 7175.3")) == 7

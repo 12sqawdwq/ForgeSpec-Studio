@@ -2815,3 +2815,20 @@ SPECS += [
                  "d1": "drive journal, mm", "L1": "bearing journal length, mm", "L2": "thread length, mm", "L": "overall shaft end length, mm"},
      "extract": ball_screw_fixed_ends},
 ]
+
+
+def linear_guide_mounting(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    rows, issues = [], []
+    for _, r in _ocr_rows("8-3-11", "JB/T 7175.3—1996"):
+        ok = r["B"] < r["C"] < r["B"] + 2 * r["W"] and r["d"] < r["B"] and min(r["H"], r["L"], r["F"]) > 0
+        rows.append(_flag(r, ok, issues, "rail B < carriage hole span C < symmetric carriage width B+2W, d < B, positive H/L/F"))
+    return rows, issues
+
+
+SPECS += [{**_OCR, "id": "JB/T 7175.3", "year": 1996, "vol": 2, "pages": [1347],
+    "title": "Four-raceway rolling linear guides - Mounting dimensions", "title_zh": "四滚道滚动直线导轨副安装连接尺寸",
+    "description_zh": "表8-3-11全部7行（规格20~65）：装配高度H、滑块侧边距W、滑块横向及纵向孔距C/L、四孔螺纹M或光孔φ、导轨宽B、孔距F及孔径d。滑块全长、导轨高度和沉孔尺寸未给出，不借用相近产品尺寸。",
+    "description_en": "All seven rows (sizes 20..65) of table 8-3-11: assembled height H, carriage side overhang W, transverse/longitudinal hole spans C/L, four threaded M or clearance phi holes, rail width B, pitch F and hole diameter d. Carriage overall length, rail height and counterbore dimensions are not supplied.",
+    "family": "linear_guide", "table": "8-3-11", "key": "designation",
+    "columns": {"designation": "size code as printed", "H": "assembled height, mm", "W": "carriage side to near rail side, mm", "C": "carriage transverse hole span, mm", "L": "carriage longitudinal hole span, mm", "M": "carriage mounting thread", "phi": "alternative carriage clearance hole, mm", "B": "rail width, mm", "F": "rail hole pitch, mm", "d": "rail hole diameter, mm"},
+    "extract": linear_guide_mounting}]
