@@ -36,6 +36,7 @@ STANDARD_INTERFACES = {
     "pin": [("axis", "axis")],
     "bearing": [("axis", "axis"), ("bore", "hole"), ("outer", "face"), ("top", "plane"), ("bottom", "plane")],
     "key": [("top", "plane"), ("bottom", "plane")],
+    "lip_seal": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
     "o_ring": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
     "retaining_ring": [("axis", "axis"), ("bore", "hole"), ("top", "plane"), ("bottom", "plane")],
 }

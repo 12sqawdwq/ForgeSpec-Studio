@@ -98,12 +98,28 @@ def standard_shape(part: dict[str, Any]):
 
         d1, d2 = float(v["inner_diameter_mm"]), float(v["cross_section_mm"])
         return Location((0, 0, d2 / 2)) * Torus((d1 + d2) / 2, d2 / 2)
+    if std == "GB/T 13871.1":
+        return lip_seal_shape(v)
     if std == "DIN 471":
         h = float(v.get("width_mm") or v.get("thickness_mm"))
         return Cylinder(float(v["outer_diameter_mm"]) / 2, h, align=mn) - Cylinder(float(v["inner_diameter_mm"]) / 2, h, align=mn)
     if std == "DIN 6885":
         return Box(float(v["length_mm"]), float(v["width_mm"]), float(v["height_mm"]), align=mn)
     raise KeyError(f"no generator for {std}")
+
+
+def lip_seal_shape(v: dict[str, Any]):
+    """GB/T 13871.1 lip seal sitting on z = 0, lip toward +Z. Simplified, labelled: one revolved
+    section (outer case a third of the wall, back web a quarter of b, a lip tapering to the shaft
+    diameter d1); the garter spring and metal insert are not drawn."""
+    from build123d import Axis, Polyline, make_face, revolve
+
+    d1, D, b = float(v["inner_diameter_mm"]), float(v["outer_diameter_mm"]), float(v["width_mm"])
+    ri, ro = d1 / 2, D / 2
+    w = ro - ri
+    pts = [(ro, 0.0), (ro, b), (ro - w / 3, b), (ro - w / 3, 0.25 * b), (ri + 0.3 * w, 0.25 * b),
+           (ri + 0.1 * w, 0.85 * b), (ri, 0.85 * b), (ri, 0.65 * b), (ri + 0.2 * w, 0.0)]
+    return revolve(make_face(Polyline(*[(r, 0, z) for r, z in pts], close=True)), Axis.Z, 360)
 
 
 def reamed_bolt_shape(v: dict[str, Any]):
@@ -200,6 +216,8 @@ def standard_expected_bbox(part: dict[str, Any]) -> tuple[float, float, float]:
         return v["outer_diameter_mm"], v["outer_diameter_mm"], v["thickness_mm"]
     if std == "ISO 8734":
         return v["diameter_mm"], v["diameter_mm"], v["length_mm"]
+    if std == "GB/T 13871.1":
+        return v["outer_diameter_mm"], v["outer_diameter_mm"], v["width_mm"]
     if std == "GB/T 3452.1":
         od = v["inner_diameter_mm"] + 2 * v["cross_section_mm"]
         return od, od, v["cross_section_mm"]

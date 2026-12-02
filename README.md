@@ -78,6 +78,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![O-rings and glands: O-ring, piston, rod gland, pneumatic piston](docs/images/gallery/seals.png)
 
+**Sealed bearing end caps**: a seal_end_cap is a through end cap for a bearing housing. Its housing bore, bolt circle, boss face and cap bolts come from table 17-1-10, and its seal from one of three tables: a GB/T 13871.1 rotary shaft lip seal (94 sizes, seat D deep a_min), a felt ring groove (table 11-5-3) or JB/ZQ 4245 labyrinth grooves (R, t, n, bore d + 1). Lip seals are standard parts mated to the cap's seal_seat. The checks compare the seat or grooves with the table (seal_from_standard, groove_from_standard) and the seated lip seal with the seat and shaft (seal_bore_fit). Simplified: the flange is 1.2 d4 thick, labyrinth grooves are semicircles without the oil return slot, and the felt ring is reported but not drawn.
+
+![Sealed end caps: lip seal cap with 4 M6 screws, felt ring cap, labyrinth cap, GB/T 13871.1 lip seal](docs/images/gallery/end-caps.png)
+
 **V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°), rounds the datum length to the nearest standard length of table 14-1-22 and gives the centre distance for it, and, when the belt part has power and speed, sizes the number of belts from the ratings P1 (tables 14-1-18/19), Kα and KL. Classical belts are rated at i = 1, leaving out the ratio increment, which is conservative. The belt is swept along the pitch line inside the grooves.
 
 ![V-belt pulleys and drives: A and SPB pulleys, A drive, SPZ three-belt drive](docs/images/gallery/belt-drives.png)

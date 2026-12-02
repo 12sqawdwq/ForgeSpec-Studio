@@ -106,6 +106,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += joint_checks
     out += _rivet_checks(design, parts, inst)
     out += _fit_checks(parts)
+    out += _end_cap_checks(design, parts, inst)
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -657,6 +658,42 @@ def _fit_checks(parts) -> list[dict[str, Any]]:
             problems = fits.spline_problems(v)
             msg = (f"{fits.spline_label(v)}: " + ", ".join(f"{k} {fs['label']} {fits._fmt_fit(fs)}" for k, fs in fits.spline_fits(v).items())) if not problems else ""
             out.append(_check(f"{pid}:spline_from_standard", "part", "fail" if problems else "pass", "; ".join(problems) if problems else msg, pid))
+    return out
+
+
+def _end_cap_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """A seal end cap's seat or grooves against its table (seal_from_standard for a lip seal seat,
+    groove_from_standard for felt and labyrinth grooves), and per GB/T 13871.1 seal mated to a cap's
+    seal_seat the seal against the seat and the shaft (seal_bore_fit)."""
+    from . import seals
+    from .families import resolve_family
+
+    out = []
+    caps = {pid for pid, p in parts.items() if p["kind"] == "custom" and resolve_family(p.get("family") or "") == "seal_end_cap"}
+    for pid in caps:
+        v = _values(parts[pid])
+        if seals.seal_row(v) is None or seals.cap_row(v) is None:
+            continue
+        name, problems, msg = seals.cap_problems(v)
+        out.append(_check(f"{pid}:{name}", "part", "fail" if problems else "pass", "; ".join(problems) if problems else msg, pid))
+    for m in design["assembly"]["mates"]:
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        seal = next((p for _, p in ends if p["kind"] == "standard" and p["standard"]["standard"] == seals.LIP), None)
+        cap = next((p for e, p in ends if p["id"] in caps and e["interface"] == "seal_seat"), None)
+        if seal is None or cap is None:
+            continue
+        sv, cv = _values(seal), _values(cap)
+        x = seals.cap(cv)
+        problems = []
+        if abs(float(sv.get("outer_diameter_mm") or 0) - x["seat_d"]) > 1e-6:
+            problems.append(f"seal D {S.fmt(float(sv.get('outer_diameter_mm') or 0))} != seat Ø{S.fmt(x['seat_d'])}")
+        if abs(float(sv.get("inner_diameter_mm") or 0) - x["d"]) > 1e-6:
+            problems.append(f"seal d1 {S.fmt(float(sv.get('inner_diameter_mm') or 0))} != shaft Ø{S.fmt(x['d'])}")
+        if float(sv.get("width_mm") or 0) > x["seat_depth"] + 1e-6:
+            problems.append(f"seal width {S.fmt(float(sv.get('width_mm') or 0))} > seat depth {S.fmt(x['seat_depth'])}")
+        msg = (f"{seal['standard']['designation']} in {cap['name']}: seat Ø{S.fmt(x['seat_d'])} x {S.fmt(x['seat_depth'])} deep, shaft Ø{S.fmt(x['d'])}"
+               f" ({seals.LIP} a_min {S.fmt(x['seal']['a_min'])})")
+        out.append(_check(f"{m['id']}:seal_bore_fit", "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else ""), cap["id"]))
     return out
 
 

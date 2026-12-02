@@ -968,6 +968,37 @@
    },
    "sizes": {}
   },
+  "GB/T 13871.1": {
+   "title": "Rotary shaft lip seal",
+   "family": "lip_seal",
+   "kind": "lip_seal",
+   "aliases": [
+    "GB 13871",
+    "GB/T 13871",
+    "ISO 6194-1"
+   ],
+   "keywords": [
+    "lip seal",
+    "oil seal",
+    "shaft seal",
+    "油封",
+    "唇形密封圈",
+    "旋转轴唇形密封圈",
+    "骨架油封"
+   ],
+   "default_attributes": {
+    "material": "NBR"
+   },
+   "library": {
+    "standard": "GB/T 13871.1",
+    "fields": {
+     "inner_diameter": "d1",
+     "outer_diameter": "D",
+     "width": "b"
+    }
+   },
+   "sizes": {}
+  },
   "GB/T 117": {
    "title": "Taper pin, 1:50",
    "family": "taper_pin",

@@ -125,13 +125,13 @@ def write(spec: dict, rows: list[dict], issues: list[str]) -> Path:
     body = {
         "description": {"zh": spec["description_zh"], "en": spec["description_en"]},
         "source_note": {
-            "zh": f"数据摘自{HANDBOOK}第 {spec['vol']} 卷第 {pages} 页「{spec['table']}」，手册注明摘自 {std}"
+            "zh": f"数据摘自{HANDBOOK}第 {spec['vol']} 卷第 {pages} 页「{spec['table']}」，" + ("手册未注明标准号" if spec.get("no_standard") else f"手册注明摘自 {std}")
                   + (f"，对应 {spec['iso']}" if spec.get("iso") else "")
                   + ("。该页 PDF 文字层为乱码，先按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验"
                      if spec.get("from_ocr") else "。由 geometry/tools/handbook/extract.py 自动提取并校验")
                   + "；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
             "en": f"Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. {spec['vol']}, p. {pages}, table \"{spec['table']}\", "
-                  f"which the handbook cites as {std}" + (f" (ISO counterpart: {spec['iso']})" if spec.get("iso") else "")
+                  + ("for which the handbook prints no standard number" if spec.get("no_standard") else f"which the handbook cites as {std}") + (f" (ISO counterpart: {spec['iso']})" if spec.get("iso") else "")
                   + (". The page's PDF text layer is garbled, so the table was transcribed cell by cell from page images into data/handbook/ocr/,"
                      " then assembled and checked by geometry/tools/handbook/extract.py" if spec.get("from_ocr") else ". Generated and checked by geometry/tools/handbook/extract.py")
                   + "; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used.",

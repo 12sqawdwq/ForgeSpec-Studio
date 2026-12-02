@@ -113,6 +113,12 @@ function chainDrive(cn: string, z1: number, z2: number, a: number, n: number): D
     ["s1", "ch", "coaxial", { a: { instanceId: "s1", interface: "axis" }, b: { instanceId: "ch", interface: "axis" } }]];
   return spec(`${cn} chain drive`, parts, undefined, mates);
 }
+function lipCap(): DesignSpec {
+  const cap = custom("c", "seal_end_cap", { shaft_diameter_mm: 40, lip_seal: "40x62x8", bolt_size: "M6", bolt_count: 4 });
+  return withQty(spec("lip seal end cap", [cap, std("s", "GB/T 13871.1", "40x62x8"), std("b", "ISO 4762", "M6x20")], undefined,
+    [at("c", "seal_seat", "s", "axis", "coaxial"), at("b", "head_seat", "c", "bolt_holes", "fastened")]), { b: 4 });
+}
+
 const groove = { a: { instanceId: "g", interface: "groove" }, b: { instanceId: "o", interface: "axis" } };
 const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")], ["c", "s2", "coincident", seat("shaft_b", "s2", "bottom")]];
 
@@ -276,6 +282,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "pneumatic-piston", label: "Pneumatic piston Ø80, 5.3 section",
         spec: spec("pneumatic piston", [custom("g", "o_ring_piston", { bore_diameter_mm: 80, o_ring_section_mm: "5.3", service: "pneumatic", length_mm: 40 }), std("o", "GB/T 3452.1", "69x5.3")],
           [["g", "g"], ["o", "o"]], [["g", "o", "coaxial", groove]]) },
+    ],
+  },
+  {
+    category: "end-caps", title: "Sealed end caps (GB/T 13871.1, JB/ZQ 4245)",
+    items: [
+      { slug: "lip-cap", label: "Ø40 cap, GB/T 13871.1 40x62x8, 4 x M6", spec: lipCap() },
+      { slug: "felt-cap", label: "Ø45 cap, felt ring groove D0 60 x b 7", spec: one(custom("c", "seal_end_cap", { shaft_diameter_mm: 45, seal_type: "felt" })) },
+      { slug: "labyrinth-cap", label: "Ø45 cap, 3 labyrinth grooves R 1.5", spec: one(custom("c", "seal_end_cap", { shaft_diameter_mm: 45, seal_type: "labyrinth" })) },
+      { slug: "lip-seal", label: "GB/T 13871.1 100x125x12 lip seal", spec: one(std("p", "GB/T 13871.1", "100x125x12")) },
     ],
   },
   {

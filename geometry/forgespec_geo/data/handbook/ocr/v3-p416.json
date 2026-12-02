@@ -1,0 +1,145 @@
+{
+ "volume": 3,
+ "page": 416,
+ "method": "vision transcription by claude-opus-5-5",
+ "tables": [
+  {
+   "caption": "11-5-18",
+   "continued": false,
+   "title": "密封元件为弹性体材料的旋转轴唇形密封圈基本尺寸（摘自 GB/T 13871.1—2007）",
+   "standard": "GB/T 13871.1—2007",
+   "columns": [
+    "密封圈 d1",
+    "密封圈 D",
+    "密封圈 b",
+    "轴 d1-d2 ≤",
+    "腔体内孔 a_min",
+    "腔体内孔 c",
+    "腔体内孔 r_max"
+   ],
+   "units": {
+    "密封圈 d1": "mm",
+    "密封圈 D": "mm",
+    "密封圈 b": "mm",
+    "轴 d1-d2 ≤": "mm",
+    "腔体内孔 a_min": "mm",
+    "腔体内孔 c": "mm",
+    "腔体内孔 r_max": "mm"
+   },
+   "notes": [
+    "Page printed as 11-392. The table prints two halves side by side (left half first here). d1-d2, a_min, c and r_max are merged cells spanning several sizes on the page; they are repeated on every row they span.",
+    "Figure: shaft lead-in chamfer 30° (max) down to d2, shaft d1 (h11); housing bore D1 (H8, nominal D) with 15°~25° chamfer c and corner radius r; bore depth a. Working pressure ≤ 0.05 MPa."
+   ],
+   "rows": [
+    [
+     "6",
+     "16",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "6",
+     "22",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "7",
+     "22",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "8",
+     "22",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "8",
+     "24",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "9",
+     "22",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "10",
+     "22",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "10",
+     "25",
+     "7",
+     "1.5",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "12",
+     "24",
+     "7",
+     "2.0",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "12",
+     "25",
+     "7",
+     "2.0",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "12",
+     "30",
+     "7",
+     "2.0",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ],
+    [
+     "15",
+     "26",
+     "7",
+     "2.0",
+     "7.9",
+     "0.7~1",
+     "0.5"
+    ]
+   ]
+  }
+ ]
+}

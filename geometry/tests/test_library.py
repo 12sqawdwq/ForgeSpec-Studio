@@ -47,6 +47,12 @@ def test_every_file_loads_with_unique_keys():
         ("GB/T 281", "1204", {"d": 20, "D": 47, "B": 14}),
         ("GB/T 3452.1", "50x3.55", {"d1": 50, "d2": 3.55, "d1_tol": 0.48}),
         ("GB/T 3452.3", "3.55", {"b": 4.8, "t_piston_hydraulic": 2.85, "h_axial": 2.75}),
+        ("GB/T 13871.1", "40x62x8", {"d1": 40, "D": 62, "b": 8, "lead_in_max": 3.5, "a_min": 8.9, "r_max": 0.5}),
+        ("GB/T 13871.1", "105x130x12", {"avoid": True, "lead_in_max": 5.5, "a_min": 13.2, "c_max": 1.5, "r_max": 0.75}),
+        ("Felt ring seal", "45", {"D": 61, "d1": 44, "B": 8, "D0": 60, "d0": 46, "b": 7, "delta_steel_min": 12, "delta_cast_iron_min": 15}),
+        ("Felt ring seal", "185", {"d1": 182, "status": "unverified"}),  # printed 182, the series gives 183
+        ("JB/ZQ 4245", ">80~120", {"R": 2, "t": 6, "b": 5}),
+        ("Bearing cap flange", "72", {"D1": 95, "D2": 115, "d4": "M10", "n1": 4}),
         ("GB/T 10412", "A", {"bd": 11, "ha_min": 2.75, "hf_min": 8.7, "e": 15, "f_min": 9, "dd_min": 75}),
         ("GB/T 10412", "SPB", {"bd": 14, "hf_min": 14, "e": 19, "dd_min": 140}),
         ("GB/T 1243", "08A", {"p": 12.7, "d1": 7.92, "b1": 7.85, "pt": 14.38, "Q1_kN": 13.8}),

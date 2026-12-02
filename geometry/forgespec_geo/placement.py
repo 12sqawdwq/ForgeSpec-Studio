@@ -74,6 +74,14 @@ def standard_frames(part: dict[str, Any]) -> dict[str, tuple[str, list[Frame]]]:
             "bottom": ("plane", [Frame((0, 0, 0), DOWN, PX)]),
             "top": ("plane", [Frame((0, 0, w), UP, PX)]),
         }
+    if kind == "lip_seal":
+        b = float(v.get("width_mm") or 0)
+        return {
+            "axis": ("axis", [Frame((0, 0, b / 2), UP, PX)]),
+            "bore": ("hole", [Frame((0, 0, b / 2), UP, PX)]),
+            "bottom": ("plane", [Frame((0, 0, 0), DOWN, PX)]),
+            "top": ("plane", [Frame((0, 0, b), UP, PX)]),
+        }
     if kind == "o_ring":
         h = float(v.get("cross_section_mm") or 0)
         return {

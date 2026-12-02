@@ -1,0 +1,90 @@
+{
+ "description": {
+  "zh": "迷宫式密封槽（JB/ZQ 4245）：按轴径范围给出槽底圆半径 R、槽距 t、回油槽宽 b；端盖孔径 d1 = d + 1，迷宫段长度 a ≥ nt + R，槽数 n 一般 2~4、常用 3。用于轴承透盖的非接触迷宫密封。",
+  "en": "Labyrinth seal grooves (JB/ZQ 4245): by shaft range, groove bottom radius R, pitch t and oil return slot width b; cap bore d1 = d + 1, labyrinth length a >= n t + R, n usually 2 to 4, commonly 3. For non-contact labyrinth seals in through end caps."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 3 卷第 299 页「迷宫式密封槽（表 11-4-15，摘自 JB/ZQ 4245—2006）」，手册注明摘自 JB/ZQ 4245—2006。该页 PDF 文字层为乱码，先按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 3, p. 299, table \"迷宫式密封槽（表 11-4-15，摘自 JB/ZQ 4245—2006）\", which the handbook cites as JB/ZQ 4245—2006. The page's PDF text layer is garbled, so the table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "JB/ZQ 4245",
+ "layer": "L1",
+ "title": "Labyrinth seal grooves",
+ "title_zh": "迷宫式密封槽",
+ "year": 2006,
+ "iso": null,
+ "family": "seal_end_cap",
+ "key": "designation",
+ "columns": {
+  "designation": "shaft range as printed",
+  "d_min": "shaft diameter from, mm (first row)",
+  "d_over": "shaft diameter over, mm",
+  "d_to": "shaft diameter up to, mm (null: no upper limit)",
+  "R": "groove radius, mm",
+  "t": "groove pitch, mm",
+  "b": "oil return slot width, mm",
+  "n_min": "fewest grooves",
+  "n_max": "most grooves",
+  "n_usual": "usual number of grooves"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 3,
+  "pages": [
+   299
+  ],
+  "table": "迷宫式密封槽（表 11-4-15，摘自 JB/ZQ 4245—2006）"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "25~80",
+   "d_min": 25.0,
+   "d_over": null,
+   "d_to": 80.0,
+   "R": 1.5,
+   "t": 4.5,
+   "b": 4.0,
+   "n_min": 2,
+   "n_max": 4,
+   "n_usual": 3
+  },
+  {
+   "designation": ">80~120",
+   "d_min": null,
+   "d_over": 80.0,
+   "d_to": 120.0,
+   "R": 2.0,
+   "t": 6.0,
+   "b": 5.0,
+   "n_min": 2,
+   "n_max": 4,
+   "n_usual": 3
+  },
+  {
+   "designation": ">120~180",
+   "d_min": null,
+   "d_over": 120.0,
+   "d_to": 180.0,
+   "R": 2.5,
+   "t": 7.5,
+   "b": 6.0,
+   "n_min": 2,
+   "n_max": 4,
+   "n_usual": 3
+  },
+  {
+   "designation": ">180",
+   "d_min": null,
+   "d_over": 180.0,
+   "d_to": null,
+   "R": 3.0,
+   "t": 9.0,
+   "b": 7.0,
+   "n_min": 2,
+   "n_max": 4,
+   "n_usual": 3
+  }
+ ]
+}

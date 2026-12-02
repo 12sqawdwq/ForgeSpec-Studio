@@ -1,0 +1,73 @@
+{
+ "volume": 3,
+ "page": 299,
+ "method": "vision transcription by claude-opus-5-5",
+ "tables": [
+  {
+   "caption": "11-4-15",
+   "continued": false,
+   "title": "迷宫式密封槽（摘自 JB/ZQ 4245—2006）",
+   "standard": "JB/ZQ 4245—2006",
+   "columns": [
+    "轴径 d",
+    "R",
+    "t",
+    "b",
+    "a_min",
+    "d1",
+    "n (槽数)"
+   ],
+   "units": {
+    "轴径 d": "mm",
+    "R": "mm",
+    "t": "mm",
+    "b": "mm",
+    "a_min": "mm",
+    "d1": "mm"
+   },
+   "notes": [
+    "Page printed as 11-275. a_min, d1 and n are merged cells for all rows: a_min = nt + R, d1 = d + 1, n 一般 2~4，常用 3.",
+    "Figure: grooves with a round bottom of radius R and 30° flanks at pitch t, bore d1 over a length a; b is the width of the slot in the cap's end view.",
+    "注：在个别情况下，R、t、b 可不按轴径选用。"
+   ],
+   "rows": [
+    [
+     "25~80",
+     "1.5",
+     "4.5",
+     "4",
+     "nt+R",
+     "d+1",
+     "2~4 (3)"
+    ],
+    [
+     ">80~120",
+     "2",
+     "6",
+     "5",
+     "nt+R",
+     "d+1",
+     "2~4 (3)"
+    ],
+    [
+     ">120~180",
+     "2.5",
+     "7.5",
+     "6",
+     "nt+R",
+     "d+1",
+     "2~4 (3)"
+    ],
+    [
+     ">180",
+     "3",
+     "9",
+     "7",
+     "nt+R",
+     "d+1",
+     "2~4 (3)"
+    ]
+   ]
+  }
+ ]
+}

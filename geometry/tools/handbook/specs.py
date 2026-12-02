@@ -2337,3 +2337,123 @@ SPECS += [
                  "hole_B_hardened": "hub slot width zone after heat treatment", "shaft_d": "shaft minor diameter zone", "shaft_D": "shaft major diameter zone", "shaft_B": "shaft key width zone"},
      "extract": spline_tolerances},
 ]
+
+
+def lip_seals(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 13871.1 rotary shaft lip seals (table 11-5-18, vision transcription): seal d1 x D x b with the
+    shaft lead-in (d1 - d2 max) and housing bore depth a, chamfer c and corner radius r. The bore depth
+    exceeds the seal width by 0.9 mm up to b 10 and by 1.2 mm from b 12, which every row must show."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["11-5-18"]):
+        for raw in t["rows"]:
+            d1_txt, D, b, lead, a, c, r_max = raw
+            d1 = float(d1_txt.strip("()"))
+            c_lo, c_hi = _range(c)
+            r = {"designation": f"{d1:g}x{float(D):g}x{float(b):g}", "d1": d1, "D": float(D), "b": float(b),
+                 "avoid": d1_txt.startswith("("), "lead_in_max": float(lead), "a_min": float(a), "c_min": c_lo, "c_max": c_hi, "r_max": float(r_max)}
+            extra = r["a_min"] - r["b"]
+            if not (d1 < r["D"] and r["b"] in (7, 8, 10, 12, 15, 20) and abs(extra - (0.9 if r["b"] <= 10 else 1.2)) < 1e-6 and r["lead_in_max"] < r["D"] - d1):
+                r["status"] = "unverified"
+                issues.append(f"p{page} {r['designation']}: d1 < D, b in the series, a = b + 0.9 (b <= 10) or b + 1.2 and lead-in < D - d1 do not hold")
+            rows.append(r)
+    prev = None
+    for r in rows:
+        if prev and (r["d1"] < prev["d1"] or r["b"] < prev["b"] or r["lead_in_max"] < prev["lead_in_max"]):
+            issues.append(f"{r['designation']}: d1, b and d1 - d2 must not fall along the table")
+        prev = r
+    return rows, issues
+
+
+def felt_rings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Felt ring seals and their grooves (table 11-5-3, vision transcription), keyed by shaft d. The ring
+    (D, d1, B) is squeezed into the groove (D0, d0, b): every row must show D - D0 and B - b of 1 or 2 mm,
+    d - d1 of 1 or 2 mm (the ring grips the shaft) and d0 - d of 1 to 3 mm (the cap clears it)."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["11-5-3"]):
+        for raw in t["rows"]:
+            d, D, d1, B, mass, D0, d0, b, steel, iron = raw
+            r = {"designation": f"{float(d):g}", "d": float(d), "D": float(D), "d1": float(d1), "B": float(B), "mass_kg": float(mass),
+                 "D0": float(D0), "d0": float(d0), "b": float(b), "delta_steel_min": num(steel), "delta_cast_iron_min": num(iron)}
+            if not (1 <= r["D"] - r["D0"] <= 2 and 1 <= r["B"] - r["b"] <= 2 and 1 <= r["d"] - r["d1"] <= 2 and 1 <= r["d0"] - r["d"] <= 3):
+                r["status"] = "unverified"
+                issues.append(f"p{page} d {d}: D - D0, B - b, d - d1 in 1..2 and d0 - d in 1..3 do not hold"
+                              + (f" (d - d1 = {r['d'] - r['d1']:g} where every other row has 1 or 2: a misprinted d1)" if r["d"] - r["d1"] > 2 else ""))
+            rows.append(r)
+    return rows, issues
+
+
+def labyrinth_grooves(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/ZQ 4245 labyrinth grooves (table 11-4-15, vision transcription) by shaft range: groove radius R,
+    pitch t, slot width b; bore d1 = d + 1 and length a_min = n t + R are formulas of every row. The
+    printed pitch is three groove radii in every row."""
+    rows, issues = [], []
+    for page, t in _ocr_tables(["11-4-15"]):
+        for raw in t["rows"]:
+            rng, R, pitch, b, *_ = raw
+            m = re.fullmatch(r">?(\d+)(?:~(\d+))?", rng)
+            over = float(m.group(1)) if rng.startswith(">") else None
+            lo = float(m.group(1))
+            r = {"designation": rng, "d_min": lo if over is None else None, "d_over": over, "d_to": float(m.group(2)) if m.group(2) else None,
+                 "R": float(R), "t": float(pitch), "b": float(b), "n_min": 2, "n_max": 4, "n_usual": 3}
+            if abs(r["t"] - 3 * r["R"]) > 1e-6:
+                r["status"] = "unverified"
+                issues.append(f"p{page} {rng}: t = 3R does not hold")
+            rows.append(r)
+    return rows, issues
+
+
+def cap_flanges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Bearing housing boss face sizes (table 17-1-10, vision transcription) by housing bore D: cap bolt
+    circle D1, boss face D2, cap bolt d4 and count n1. Every column must rise with D, and the bolt holes
+    must clear the bore and the rim: D1 - D >= 2 d4 and D2 - D1 >= 1.8 d4."""
+    rows, issues = [], []
+    prev = None
+    for page, t in _ocr_tables(["17-1-10"]):
+        for D, D1, D2, d4, n in t["rows"]:
+            r = {"designation": f"{float(D):g}", "D": float(D), "D1": float(D1), "D2": float(D2), "d4": d4, "n1": int(n)}
+            size = float(d4[1:])
+            ok = r["D1"] - r["D"] >= 2 * size and r["D2"] - r["D1"] >= 1.8 * size
+            if prev and not (r["D"] > prev["D"] and r["D1"] > prev["D1"] and r["D2"] > prev["D2"] and size >= float(prev["d4"][1:]) and r["n1"] >= prev["n1"]):
+                ok = False
+            if not ok:
+                r["status"] = "unverified"
+                issues.append(f"p{page} D {D}: D1 - D >= 2 d4, D2 - D1 >= 1.8 d4 and rising columns do not hold")
+            rows.append(r)
+            prev = r
+    return rows, issues
+
+
+_SEAL_OCR = {**_OCR, "vol": 3}
+SPECS += [
+    {**_SEAL_OCR, "id": "GB/T 13871.1", "year": 2007, "iso": None, "pages": [416, 417],
+     "description_zh": "密封元件为弹性体材料的旋转轴唇形密封圈（油封）基本尺寸（GB/T 13871.1）：密封圈内径 d1（与轴公称直径相同）、外径 D、宽度 b，轴导入倒角的直径差 d1−d2，腔体内孔深度 a、倒角长 c 和圆角 r。按“d1×D×b”查，括号内的为国内补充规格。用于轴承透盖、箱体孔内的油封选型和孔深校核（工作压力 ≤ 0.05 MPa）。",
+     "description_en": "Rotary shaft lip seals with elastomeric sealing elements (GB/T 13871.1): seal bore d1 (the shaft's nominal diameter), outside diameter D and width b, the shaft lead-in diameter difference d1 - d2, and the housing bore depth a, chamfer c and corner radius r, keyed by d1 x D x b; sizes in brackets are domestic additions. Used to choose the seal of a through end cap or housing bore and check the bore depth (pressure up to 0.05 MPa).",
+     "title": "Rotary shaft lip-type seals incorporating elastomeric sealing elements - Nominal dimensions and tolerances", "title_zh": "旋转轴唇形密封圈 基本尺寸",
+     "family": "lip_seal", "table": "旋转轴唇形密封圈基本尺寸（表 11-5-18，摘自 GB/T 13871.1—2007）",
+     "columns": {"designation": "d1 x D x b, e.g. 40x62x8", "d1": "seal bore = nominal shaft diameter, mm", "D": "outside diameter = housing bore, mm", "b": "width, mm",
+                 "avoid": "printed in brackets: a domestic addition (note 1)", "lead_in_max": "shaft lead-in d1 - d2 max, mm (also the minimum radius of a rounded lead-in, note 5)",
+                 "a_min": "housing bore depth min, mm", "c_min": "housing bore chamfer length min, mm", "c_max": "housing bore chamfer length max, mm", "r_max": "housing bore corner radius max, mm"},
+     "extract": lip_seals},
+    {**_SEAL_OCR, "id": "Felt ring seal", "no_standard": True, "year": None, "iso": None, "pages": [385],
+     "description_zh": "毡圈油封及槽尺寸（表 11-5-3）：按轴径 d（f9）给出毡圈外径 D、内径 d1、宽度 B 和质量，以及端盖梯形槽的 D0、d0、b 和槽处最小壁厚 δ（钢、铸铁端盖）。毡圈压入槽中，外径和宽度比槽大 1~2 mm，内径比轴小 1~2 mm。用于线速度小于 5 m/s 的脂润滑轴承端盖密封。手册该表未注明标准号。",
+     "description_en": "Felt ring seals and grooves (table 11-5-3): by shaft diameter d (f9), the felt ring's outside diameter D, bore d1, width B and mass, and the cap's trapezoidal groove D0, d0, b with the minimum wall δ at the groove for steel and cast iron caps. The ring is squeezed into the groove: D and B 1-2 mm over the groove, d1 1-2 mm under the shaft. For end caps of grease-lubricated bearings below 5 m/s. The handbook prints no standard number for the table.",
+     "title": "Felt ring seals and grooves", "title_zh": "毡圈油封及槽", "family": "seal_end_cap", "table": "毡圈油封及槽尺寸（表 11-5-3）",
+     "columns": {"designation": "shaft diameter d", "d": "shaft diameter (f9), mm", "D": "ring outside diameter, mm", "d1": "ring bore, mm", "B": "ring width, mm", "mass_kg": "ring mass, kg",
+                 "D0": "groove outside diameter (+0.5/0), mm", "d0": "cap bore at the groove (+0.1/0), mm", "b": "groove width at D0, mm (flanks 14° included, opening toward the shaft)",
+                 "delta_steel_min": "minimum cap wall δ at the groove, steel cap, mm (not printed for d 25..40)", "delta_cast_iron_min": "the same for a cast iron cap, mm"},
+     "extract": felt_rings},
+    {**_SEAL_OCR, "id": "JB/ZQ 4245", "year": 2006, "iso": None, "pages": [299],
+     "description_zh": "迷宫式密封槽（JB/ZQ 4245）：按轴径范围给出槽底圆半径 R、槽距 t、回油槽宽 b；端盖孔径 d1 = d + 1，迷宫段长度 a ≥ nt + R，槽数 n 一般 2~4、常用 3。用于轴承透盖的非接触迷宫密封。",
+     "description_en": "Labyrinth seal grooves (JB/ZQ 4245): by shaft range, groove bottom radius R, pitch t and oil return slot width b; cap bore d1 = d + 1, labyrinth length a >= n t + R, n usually 2 to 4, commonly 3. For non-contact labyrinth seals in through end caps.",
+     "title": "Labyrinth seal grooves", "title_zh": "迷宫式密封槽", "family": "seal_end_cap", "key": "designation",
+     "table": "迷宫式密封槽（表 11-4-15，摘自 JB/ZQ 4245—2006）",
+     "columns": {"designation": "shaft range as printed", "d_min": "shaft diameter from, mm (first row)", "d_over": "shaft diameter over, mm", "d_to": "shaft diameter up to, mm (null: no upper limit)",
+                 "R": "groove radius, mm", "t": "groove pitch, mm", "b": "oil return slot width, mm", "n_min": "fewest grooves", "n_max": "most grooves", "n_usual": "usual number of grooves"},
+     "extract": labyrinth_grooves},
+    {**_SEAL_OCR, "id": "Bearing cap flange", "no_standard": True, "year": None, "iso": None, "vol": 4, "pages": [129],
+     "description_zh": "轴承座凸缘端面尺寸（表 17-1-10）：按轴承座孔径（轴承外径）D 给出轴承盖螺栓分布圆 D1、轴承座凸缘端面直径 D2、轴承盖螺栓 d4 及其数目 n1。减速器箱体表 17-1-5 规定轴承盖螺栓和分布圆按此表选取。",
+     "description_en": "Bearing housing boss faces (table 17-1-10): by housing bore (bearing outside diameter) D, the bearing cap bolt circle D1, the boss face diameter D2, the cap bolt d4 and its count n1. Gearbox table 17-1-5 takes the cap bolts and bolt circle from this table.",
+     "title": "Bearing housing boss face and cap bolts", "title_zh": "轴承座凸缘端面尺寸", "family": "seal_end_cap", "table": "轴承座凸缘端面尺寸（表 17-1-10）",
+     "columns": {"designation": "housing bore D", "D": "housing bore = bearing outside diameter, mm", "D1": "cap bolt circle, mm", "D2": "boss face diameter, mm", "d4": "cap bolt thread", "n1": "number of cap bolts"},
+     "extract": cap_flanges},
+]
