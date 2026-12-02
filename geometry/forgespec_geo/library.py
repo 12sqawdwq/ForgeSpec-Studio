@@ -16,6 +16,7 @@ import sqlite3
 import sys
 from functools import lru_cache
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 ROOT = Path(__file__).with_name("data") / "library"
@@ -46,8 +47,14 @@ def load(path: Path) -> dict[str, Any]:
 
 
 def build_db(path: Path = DB) -> Path:
-    tmp = path.with_suffix(".tmp")
-    tmp.unlink(missing_ok=True)
+    with TemporaryDirectory(dir=path.parent) as directory:
+        tmp = Path(directory) / path.name
+        _compile(tmp)
+        tmp.replace(path)
+    return path
+
+
+def _compile(tmp: Path) -> None:
     con = sqlite3.connect(tmp)
     con.executescript(SCHEMA)
     for f in files():
@@ -64,8 +71,6 @@ def build_db(path: Path = DB) -> Path:
         )
     con.commit()
     con.close()
-    tmp.replace(path)
-    return path
 
 
 def _stale() -> bool:
