@@ -23,6 +23,10 @@
 
 The [spur fixture](geometry/tests/fixtures/p17_spur.json) uses 20/80 teeth at module 2.5, 125 mm centres and four 6207 bearings. The [worm fixture](geometry/tests/fixtures/p17_worm.json) places a single-start worm 100 mm below the 40-tooth wheel, with a keyed Ø40 output shaft. Both check the assembled pose with the housing closed. They do not model end-cap screws or axial retention and do not select a drive from power, speed or torque.
 
+![Open P17 cases: the spur gear pair on parallel shafts and the worm wheel above its input shaft](docs/images/gallery/p17-open.png)
+
+The workbench builds these views from the same fixtures with the lid, vent and six case bolts removed. On the left both spur gears are visible; on the right the wheel hides the worm below it. These views show the layout, not backlash or axial retention.
+
 The separate [cold spur acceptance controls](docs/p17-cold-review.md) measure exported STEP geometry against a reviewer manifest, including an intentionally trapped bearing and disengaged teeth. All controls retain partial engineering status.
 
 ### Brakes and clutches

@@ -130,11 +130,28 @@ const PNEU = { bore_mm: 50, rod_mm: 20, stroke_mm: 100, mounting: "MF1" };
 const GRIP = { cup_diameter_mm: 40, cup_count: 4, plate_length_mm: 300, plate_width_mm: 200, plate_thickness_mm: 12, holder_thread: "M10", holder_diameter_mm: 20, holder_length_mm: 40, cup_height_mm: 20, payload_kg: 2 };
 const TANK = { capacity_l: 100, length_mm: 650, width_mm: 450, height_mm: 500, wall_mm: 5, baffle_height_mm: 260, suction_filter: "TF-40", breather: "EF1-25", return_pipe_od_mm: 25, level_gauge_length_mm: 160 };
 
+function p17(slug: string, lidOff = false): DesignSpec {
+  const d: DesignSpec = JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/p17_${slug}.json`, import.meta.url), "utf8"));
+  if (lidOff) {
+    const removed = new Set(["lid", "vent", "bolts"]);
+    d.parts = d.parts.filter(p => !removed.has(p.id));
+    d.assembly.instances = d.assembly.instances.filter(i => !removed.has(i.id));
+    d.assembly.mates = d.assembly.mates.filter(m => !removed.has(m.a.instanceId) && !removed.has(m.b.instanceId));
+  }
+  return d;
+}
+
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
   {
     category: "p17-reducers", title: "P17 fixed-input reducer assemblies",
     items: [["spur", "Spur: 125 mm, four 6207 bearings"], ["worm", "Worm below wheel: 100 mm, 40:1"]].map(([slug, label]) => ({
-      slug, label, spec: JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/p17_${slug}.json`, import.meta.url), "utf8")),
+      slug, label, spec: p17(slug),
+    })),
+  },
+  {
+    category: "p17-open", title: "P17 transmissions with lids removed",
+    items: [["spur", "Parallel shafts: 20 / 80 teeth"], ["worm", "Crossed axes: single-start worm / 40 teeth"]].map(([slug, label]) => ({
+      slug, label, spec: p17(slug, true), tilt: 90,
     })),
   },
   {
