@@ -1,2 +1,2 @@
-commit,model,cohort,sessions,scored,core_match,rounds,build_rate,check_rate,tools,usd
-82e5c9c7f97aebb333a78bf89c0053ece8ed69fe,deepseek/deepseek-flash,088a71324f35b63f,6,5,1,2,1,0.996441,12.666667,0.03746
+commit,model,cohort,sessions,scored,core_match,rounds,build_rate,check_rate,tools,usd,decomposition,evidence_rate,annotated,correct,tested,required
+82e5c9c7f97aebb333a78bf89c0053ece8ed69fe,deepseek/deepseek-flash,088a71324f35b63f,6,5,1,2,1,0.996441,12.666667,0.03746,1,0.514019,5,55,55,107

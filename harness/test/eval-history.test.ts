@@ -15,7 +15,7 @@ test('record compares like cohorts, rejects metric regressions and preserves mis
     return execFileSync(process.execPath, ['summarize.mjs', '--record', 'run.json'], { cwd: dir, encoding: 'utf8' });
   };
   assert.match(record(), /no matching baseline/);
-  assert.match(readFileSync(join(dir, 'results/history.csv'), 'utf8'), /,1,1,1,1,1,0.75,4,1\n$/);
+  assert.match(readFileSync(join(dir, 'results/history.csv'), 'utf8'), /,1,1,1,1,1,0.75,4,1,1,0.5,1,1,1,2\n$/);
   rows[0].toolCalls = 5;
   assert.match(record(), /compared with abcdef1/);
   rows[0].families = [];
@@ -24,4 +24,11 @@ test('record compares like cohorts, rejects metric regressions and preserves mis
   assert.throws(record, (e: { status: number; stdout: string }) => e.status === 1 && /core_match: 1 -> 0.*tools: 5 -> 7.*usd: 1 -> n\/a/.test(e.stdout));
   rows[0].model = 'different';
   assert.match(record(), /no matching baseline/);
+  rows[0].model = 'quantity-control';
+  rows[0].families = ['o_ring_piston'];
+  const graph = { counts: { o_ring_piston: 1 }, edges: {} };
+  Object.assign(rows[0], { decompositionEvidence: graph });
+  assert.match(record(), /no matching baseline/);
+  graph.counts.o_ring_piston = 2;
+  assert.throws(record, (e: { status: number; stdout: string }) => e.status === 1 && /decomposition: 1 -> 0.5/.test(e.stdout) && !/core_match:/.test(e.stdout));
 });

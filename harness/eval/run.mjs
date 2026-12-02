@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { reconcile } from "./acceptance.mjs";
+import { observeDesign } from "./decomposition.mjs";
 
 const BASE = process.env.HARNESS ?? "http://127.0.0.1:8787";
 const planOnly = process.argv[2] === "--plan";
@@ -75,6 +76,7 @@ async function runSession(sc, run) {
     built: Boolean(s.build),
     workflowComplete: s.phase === "done",
     acceptance,
+    decompositionEvidence: observeDesign(s.design),
     ms: Date.now() - t0,
     phase: s.phase,
     error: s.error ?? null,

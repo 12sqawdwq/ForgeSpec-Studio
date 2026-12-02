@@ -275,6 +275,8 @@ The [handbook catalogue and evaluation instructions](eval/README.md) distinguish
 
 Preview the full handbook run without a key: `ONLY=all REPEAT=1 node harness/eval/run.mjs --plan eval/handbook-suite.jsonl`.
 
+Replay the [decomposition metrics](eval/README.md#decomposition-scoring) on saved sessions with `node harness/eval/summarize.mjs harness/eval/results/baseline-tuned.json`. Read the measured score together with its evidence and annotation coverage.
+
 To check a fixed case against independently declared requirements offline, run `node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-observed.json`. See the [evidence format and assembly coverage matrix](eval/README.md#fixed-case-engineering-acceptance). A completed workflow alone does not establish an engineering pass.
 
 ## Status
