@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import type { CheckedImage, ImageRef, Phase, SessionState } from "../../contract/api.ts";
+import type { Check, CheckedImage, ImageRef, Phase, SessionState } from "../../contract/api.ts";
 import type { Internal } from "./loop.ts";
 
 export interface StoredSession {
@@ -29,6 +29,7 @@ export class Store {
         state TEXT NOT NULL, internal TEXT NOT NULL, messages TEXT NOT NULL,
         created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS builds (job_id TEXT PRIMARY KEY, session_id TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS reviewed_checks (job_id TEXT PRIMARY KEY, checks TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS images (
         id TEXT PRIMARY KEY, session_id TEXT NOT NULL, seq INTEGER NOT NULL, name TEXT NOT NULL, mime TEXT NOT NULL,
         bytes INTEGER NOT NULL, role TEXT, created_at TEXT NOT NULL);`);
@@ -95,5 +96,14 @@ export class Store {
 
   buildSession(jobId: string): string | undefined {
     return (this.db.prepare("SELECT session_id FROM builds WHERE job_id = ?").get(jobId) as any)?.session_id;
+  }
+
+  saveReviewedChecks(jobId: string, checks: Check[]) {
+    this.db.prepare("INSERT OR REPLACE INTO reviewed_checks VALUES (?, ?)").run(jobId, JSON.stringify(checks));
+  }
+
+  reviewedChecks(jobId: string): Check[] | undefined {
+    const row = this.db.prepare("SELECT checks FROM reviewed_checks WHERE job_id = ?").get(jobId);
+    return row && JSON.parse(String(row.checks));
   }
 }

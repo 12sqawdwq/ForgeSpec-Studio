@@ -64,6 +64,10 @@ export class GeometryClient {
   check(jobId: string) {
     return this.serial(() => this.call<{ checks: Check[] }>("/check", { method: "POST", body: JSON.stringify({ jobId }) }));
   }
+  inputView(jobId: string, camera: { azimuth: number; elevation: number; roll: number }, alpha_input?: string) {
+    return this.serial(() => this.call<{ png: string; silhouette: { iou: number; inputHoles: number; renderHoles: number } | null }>(
+      `/jobs/${encodeURIComponent(jobId)}/input-view`, { method: "POST", body: JSON.stringify({ ...camera, alpha_input }) }));
+  }
   file(jobId: string, name: string) {
     return fetch(`${this.baseUrl}/jobs/${encodeURIComponent(jobId)}/files/${encodeURIComponent(name)}`);
   }

@@ -177,6 +177,10 @@ export function createApp(deps: Deps) {
     if (!m || deps.store.buildSession(m[1]) !== id) return c.json({ error: "not found" }, 404);
     const res = await deps.geo.file(m[1], GEOMETRY_FILE[m[2]]);
     if (!res.ok) return c.json({ error: "not found" }, 404);
+    if (m[2] === "report.json") {
+      const report = await res.json();
+      return c.json({ ...report, checks: deps.store.reviewedChecks(m[1]) ?? report.checks }, 200, { "cache-control": "private, no-store" });
+    }
     return new Response(res.body, {
       headers: {
         "content-type": res.headers.get("content-type") ?? "application/octet-stream",

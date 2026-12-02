@@ -17,7 +17,7 @@ import { applyImageEvidence } from "./evidence.ts";
 import type { Analysis, BuildOut, GeometryClient } from "./geometry.ts";
 import type { ModelConfig } from "./model.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
-import { describeObservation, observeImage, reviewDrawing, type VisionConfig } from "./vision.ts";
+import { compareInput, describeObservation, imageCamera, observeImage, reviewDrawing, type VisionConfig } from "./vision.ts";
 import type { Store } from "./store.ts";
 import { createTools, PHASE_TOOLS } from "./tools.ts";
 
@@ -349,6 +349,8 @@ export class DesignSession {
     if (!checks.some((c) => c.status === "fail") && this.deps.vision && this.state.design) {
       checks.push(await this.visionCheck(b.jobId, this.inAgentRun && rounds < MAX_REPAIR_ROUNDS));
     }
+    for (const image of this.state.images) checks.push(...await this.inputChecks(b.jobId, image));
+    if (this.state.images.length) this.deps.store.saveReviewedChecks(b.jobId, checks);
     b.checks = checks;
     const failed = checks.filter((c) => c.status === "fail");
     if (failed.length && this.inAgentRun && rounds < MAX_REPAIR_ROUNDS) {
@@ -358,6 +360,34 @@ export class DesignSession {
     } else {
       if (failed.length) this.log({ role: "tool", tool: "check", text: `check: finished with ${failed.length} failing check(s) after ${rounds} repair round(s)` });
       this.setPhase("done");
+    }
+    return checks;
+  }
+
+  private async inputChecks(jobId: string, image: ImageRef): Promise<Check[]> {
+    const checks: Check[] = [];
+    const add = (category: string, status: Check["status"], message: string) => checks.push({
+      id: `input:${image.id}:${category}`, scope: category.endsWith("shape") && this.state.design?.parts.length === 1 ? "part" : "assembly",
+      status, message: `${image.name}: ${message}`,
+    });
+    try {
+      const data = this.deps.store.imageFile(this.state.id, image.id)!.data;
+      const camera = await imageCamera(image, data, this.deps.vision);
+      if (!camera) throw new Error("no reliable whole-object camera; provide an aligned view");
+      const masked = !camera.estimated && image.observation?.kind === "cad_screenshot" && image.mime === "image/png";
+      const { png, silhouette } = await this.geo.inputView(jobId, camera, masked ? data.toString("base64") : undefined);
+      const pose = `${camera.estimated ? "estimated " : ""}orthographic az/el/roll ${camera.azimuth}/${camera.elevation}/${camera.roll}`;
+      if (silhouette) {
+        const { iou, inputHoles, renderHoles } = silhouette;
+        const mismatch = iou < 0.75 || inputHoles !== renderHoles;
+        add(mismatch ? "shape" : "mask", mismatch ? "fail" : "pass", `${pose}; silhouette IoU ${iou}; visible openings: input ${inputHoles}, render ${renderHoles}`);
+      }
+      if (!this.deps.vision) throw new Error("paired vision review unavailable");
+      const r = await compareInput(this.deps.vision, image, data, png);
+      add(`review:${r.category}`, r.category === "match" ? "pass" : r.category === "insufficient" ? "warn" : "fail", `${pose}; ${r.message}`);
+    } catch (err) {
+      // Fallback: keep independent checks, and disclose which image could not be verified.
+      add("insufficient", "warn", err instanceof Error ? err.message : String(err));
     }
     return checks;
   }

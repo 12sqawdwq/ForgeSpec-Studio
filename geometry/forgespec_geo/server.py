@@ -7,6 +7,7 @@ from typing import Any
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, Field
 
 from . import library as L
 from . import rules as RL
@@ -14,6 +15,7 @@ from . import standards as S
 from .analysis import analyze
 from .build import build, check, job_file
 from .families import catalog
+from .input_view import input_view
 
 app = FastAPI(title="ForgeSpec geometry", version="0.1.0")
 _lock = asyncio.Lock()  # OCCT is not thread-safe; serialize geometry work
@@ -76,6 +78,22 @@ async def check_endpoint(body: dict[str, Any] = Body(...)):
     if checks is None:
         raise HTTPException(404, "unknown job")
     return {"jobId": body.get("jobId"), "checks": checks}
+
+
+class ViewRequest(BaseModel):
+    azimuth: float = Field(ge=-180, le=180)
+    elevation: float = Field(ge=-90, le=90)
+    roll: float = Field(ge=-180, le=180)
+    alpha_input: str | None = Field(default=None, max_length=11_184_812)
+
+
+@app.post("/jobs/{job_id}/input-view")
+async def input_view_endpoint(job_id: str, body: ViewRequest):
+    path = job_file(job_id, "model.stl")
+    if path is None:
+        raise HTTPException(404, "unknown job")
+    async with _lock:
+        return await asyncio.to_thread(input_view, path, **body.model_dump())
 
 
 @app.get("/jobs/{job_id}/files/{name}")

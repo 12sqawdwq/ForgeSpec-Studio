@@ -27,6 +27,7 @@ uv run pytest -q             # rule and build tests
 | POST | `/analyze` | `{ design, images?, affectedPartIds? }` | `{ design, gaps, questions, errors, warnings, ready }` |
 | POST | `/build` | `{ design, jobId? }` | `{ ok, jobId, bboxMm, files, bom, notes, design }`, or 409 `{ gaps, errors }` while required gaps remain |
 | POST | `/check` | `{ jobId }` | `{ checks }` (also written into `report.json`) |
+| POST | `/jobs/{jobId}/input-view` | `{ azimuth, elevation, roll, alpha_input? }` (degrees, optional base64 isolated CAD PNG) | `{ png, silhouette }`: base64 orthographic render of the placed STL and normalized IoU/opening counts, or `null` for an unusable mask |
 | GET | `/jobs/{jobId}/files/{name}` | | `model.glb`, `model.step`, `model.stl`, `report.json` |
 
 `design` is the `DesignSpec` from `contract/api.ts`. `/analyze` recomputes every param that is not `user`: standard dimensions come from `forgespec_geo/data/standards.json`, derived params carry their rule (for example `ISO 273 medium: M6 -> 6.6`), and missing required params become gaps with suggested questions.

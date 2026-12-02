@@ -62,7 +62,7 @@ export function parseReview(text: string): VisionReview {
 }
 
 /** One image and one instruction; returns the reply text. */
-async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal } = {}): Promise<string> {
+async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal; render?: string } = {}): Promise<string> {
   const res = await fetch(cfg.url, {
     method: "POST",
     signal: opts.signal ?? AbortSignal.timeout(90_000),
@@ -77,6 +77,7 @@ async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: 
         role: "user",
         content: [
           { type: "image_url", image_url: { url: `data:${mime};base64,${Buffer.from(image).toString("base64")}` } },
+          ...(opts.render ? [{ type: "image_url", image_url: { url: `data:image/png;base64,${opts.render}` } }] : []),
           { type: "text", text },
         ],
       }],
@@ -89,6 +90,30 @@ async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: 
 
 export async function reviewDrawing(cfg: VisionConfig, png: Uint8Array, design: DesignSpec, signal?: AbortSignal): Promise<VisionReview> {
   return parseReview(await ask(cfg, png, "image/png", reviewPrompt(design), { signal }));
+}
+
+export async function imageCamera(image: ImageRef, data: Uint8Array, vision?: VisionConfig) {
+  const obs = image.observation;
+  if (image.role === "detail") return;
+  if (obs?.kind === "photo" || image.role === "photo") {
+    if (!vision) return;
+    const raw = JSON.parse(await ask(vision, data, image.mime,
+      'Estimate the camera looking at the whole object in CAD Z-up coordinates. Azimuth is from +X toward +Y (front=-90); elevation is above XY; roll is clockwise image rotation from Z up. Reply with JSON: {"azimuth":degrees,"elevation":degrees,"roll":degrees,"reliable":boolean}. Set reliable=false for an ambiguous orientation, cropped object, strong perspective or uncertain pose.', { json: true, think: false }));
+    if (raw?.reliable === true && [raw.azimuth, raw.elevation, raw.roll].every(Number.isFinite) && Math.abs(raw.azimuth) <= 180 && Math.abs(raw.elevation) <= 90 && Math.abs(raw.roll) <= 180)
+      return { azimuth: Number(raw.azimuth), elevation: Number(raw.elevation), roll: Number(raw.roll), estimated: true };
+    return;
+  }
+  const view = ["front", "top", "side"].includes(image.role ?? "") ? image.role : obs && obs.view.confidence >= 0.8 ? obs.view.value : undefined;
+  if (!view || !(view === "front" || view === "side" || view === "top" || view === "isometric")) return;
+  return { azimuth: view === "side" ? 180 : view === "isometric" ? -45 : -90, elevation: view === "top" ? 90 : view === "isometric" ? 30 : 0, roll: 0, estimated: false };
+}
+
+export async function compareInput(vision: VisionConfig, image: ImageRef, data: Uint8Array, render: string) {
+  const r = JSON.parse(await ask(vision, data, image.mime,
+    'Compare the first image (user reference) with the second (orthographic model render). Compare the silhouettes, visible features (holes, recesses, bosses, patterns) and relative placement. A visibly different outline or missing feature is shape; missing or misplaced separate parts are assembly. Even one clear mismatch fails. Use insufficient when projection, crop or occlusion prevents judging a mismatch or a match. Hidden internal fits cannot be judged. Ignore materials, dimensions, shading and annotations. Return JSON: {"category":"match"|"shape"|"assembly"|"insufficient","silhouette":"specific comparison","features":"specific comparison and what needs correction"}.',
+    { render, json: true, think: false }));
+  if (!["match", "shape", "assembly", "insufficient"].includes(r?.category) || ![r?.silhouette, r?.features].every(s => typeof s === "string" && s.trim())) throw new Error("invalid paired review");
+  return { category: r.category as "match" | "shape" | "assembly" | "insufficient", message: `${r.silhouette}; ${r.features}` };
 }
 
 /** Width and height from the file header (PNG IHDR, JPEG SOFn, WebP VP8/VP8L/VP8X). */

@@ -362,6 +362,10 @@ def _report(job: Job, checks: list[dict[str, Any]] | None) -> dict[str, Any]:
         "jobId": job.job_id,
         "design": job.design,
         "bom": bom(job.design),
+        "dimensions": [{"partId": p["id"], "name": v["name"], "value": v.get("value"), "unit": v.get("unit"),
+                        "source": v.get("source"), "evidence": v.get("evidence", []),
+                        "measurement": v.get("measurement"), "uncertaintyMm": (v.get("measurement") or {}).get("uncertaintyMm")}
+                       for p in job.design["parts"] for v in p.get("params", [])],
         "bboxMm": job.bbox,
         "nodes": [{"node": p.node, "instanceId": p.instance_id, "partId": p.part_id,
                    "positionMm": [round(c, 3) for c in tuple(p.loc.position)]} for p in job.placed],

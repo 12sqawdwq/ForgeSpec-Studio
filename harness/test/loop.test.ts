@@ -426,6 +426,47 @@ test("follow-up views of one dimension retain both crops and require confirmatio
   } finally { server.close(); }
 });
 
+test("a geometrically valid flat flange fails the input silhouette and is rebuilt on the same repair path", async () => {
+  const image = readFileSync(join(import.meta.dirname, "fixtures/raised-hub-front.png"));
+  const server = createServer(async (req, res) => {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const parts = JSON.parse(body).messages[0].content;
+    const reply = parts.length === 3 ? { category: "match", silhouette: "same outline", features: "same boss" }
+      : parts[1].text.includes("attached this image") ? { kind: "cad_screenshot", view: { value: "front", confidence: 1 }, features: [{kind: "body", box: [0,0,1000,1000]}], texts: [], scaleRefs: [], summary: "Hub in front view." }
+      : { verdict: "pass", issues: [], summary: "drawing matches design" };
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] }));
+  });
+  await new Promise<void>(r => server.listen(0, "127.0.0.1", r));
+  try {
+    const { app, idle, faux } = setup("input-repair.db", { url: `http://127.0.0.1:${(server.address() as { port: number }).port}`, key: "test", model: "test" });
+    let imageId = "";
+    const flange = (height: number) => ({ name: "hub", parts: [{ id: "p", name: "hub", kind: "custom", family: "flange", material: "steel", evidence: [{imageId, box: [0,0,240,130]}],
+      params: Object.entries({ outer_diameter_mm: 90, thickness_mm: 12, bore_diameter_mm: 30, hole_count: 6, hole_size: "M6", bolt_circle_diameter_mm: 65, hub_diameter_mm: 45, hub_height_mm: height }).map(([name, value]) => ({ name, value })) }],
+      instances: [{ id: "p", partId: "p", qty: 1 }], mates: [] });
+    let repair = "";
+    faux.setResponses([ctx => {
+      imageId = /imageId=([^ ]+)/.exec(JSON.stringify(ctx.messages))![1];
+      return call("decompose", flange(0));
+    }, call("analyze_gaps"), call("build"), call("check"), ctx => {
+      repair = JSON.stringify(ctx.messages.slice(-3));
+      return call("decompose", flange(30));
+    }, call("analyze_gaps"), call("build"), call("check"), fauxAssistantMessage(fauxText("done"))]);
+    const created = await (await app.request("/api/sessions", json({ prompt: "build this hub", images: [upload("front.png", "image/png", image, "front")] }))).json();
+    await idle();
+    const s: SessionState = await (await app.request(`/api/sessions/${created.id}`)).json();
+    assert.match(repair, /silhouette IoU/);
+    assert.equal(s.phase, "done");
+    const report = await (await app.request(s.build!.artifacts.report)).json();
+    assert.deepEqual(report.checks, s.build!.checks);
+    assert.ok(report.checks.every((c: {status: string}) => c.status === "pass"));
+    const ids = s.build!.checks.map(c => c.id);
+    assert.ok(ids.includes(`input:${s.images[0].id}:mask`) && ids.includes(`input:${s.images[0].id}:review:match`) && ids.includes("assembly:bom"));
+  } finally {
+    server.close();
+  }
+});
+
 test("images: stored per session, observed before decompose, served, kept out of the model's context, and added later", async () => {
   const content = JSON.stringify({ kind: "drawing", view: { value: "unknown", confidence: 0 }, features: [{kind: "body", box: [0,0,1000,1000]}], texts: [], scaleRefs: [], summary: "Block outline." });
   const url = `data:application/json,${encodeURIComponent(JSON.stringify({ choices: [{ message: { content } }] }))}`;
