@@ -110,11 +110,12 @@ def run_checks(job) -> list[dict[str, Any]]:
 
             for name, passed, message in manifolds.part_checks(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
-        if part.get("family") in ("hydraulic_cylinder", "hydraulic_tank", "pneumatic_cylinder", "vacuum_gripper"):
-            from . import hydraulics, pneumatics, tanks
+        if part.get("family") in ("hydraulic_cylinder", "hydraulic_tank", "pneumatic_cylinder", "vacuum_gripper", "pipe_flange_joint", "compression_fitting"):
+            from . import hydraulics, piping, pneumatics, tanks
 
             checker = {"hydraulic_cylinder": hydraulics.part_checks, "hydraulic_tank": tanks.part_checks,
-                       "pneumatic_cylinder": pneumatics.part_checks, "vacuum_gripper": pneumatics.gripper_checks}[part["family"]]
+                       "pneumatic_cylinder": pneumatics.part_checks, "vacuum_gripper": pneumatics.gripper_checks,
+                       "pipe_flange_joint": piping.flange_checks, "compression_fitting": piping.fitting_checks}[part["family"]]
             for name, passed, message in checker(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
             solids = shape.solids()

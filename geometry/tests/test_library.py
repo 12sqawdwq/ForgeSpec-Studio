@@ -251,3 +251,12 @@ def test_pneumatic_values_from_volume_5_page_images():
     assert [L.get("GB/T 7307", "G1/4")[k] for k in ("n", "d", "d1")] == [19, 13.157, 11.445]
     assert [L.get("Vacuum cup", "40")[k] for k in ("thread", "effective_diameter", "force_07", "volume")] == ["M6x1", 26.5, 69.6, 1.566]
     assert len(L.rows("GB/T 7307")) == 24 and len(L.rows("ISO 15552 profile cylinder")) == 7
+
+
+def test_piping_values_from_volume_2_and_5_page_images():
+    for pn, expected in [(10, [505, 460, 22, 26, 400, 412]), (16, [520, 470, 26, 30, 400, 412])]:
+        r = L.get("GB/T 9116", f"DN350 PN{pn}")
+        assert [r[k] for k in ("D", "K", "L", "C", "N_I", "N_II")] == expected
+    for series, expected in [("L", ["M18x1.5", 10, 24, 32, 8, 17]), ("S", ["M20x1.5", 8, 26, 35, 9, 17])]:
+        r = L.get("GB/T 3737", f"{series}12")
+        assert [r[k] for k in ("D", "d1", "L7", "L7c", "l5", "S2_forged")] == expected

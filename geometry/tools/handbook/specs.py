@@ -3163,3 +3163,79 @@ SPECS += [
                  "volume": "cup volume, cm3", "min_radius": "smallest workpiece radius R, mm", "mass": "g"},
      "extract": vacuum_cups},
 ]
+
+
+def raised_faces(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Table 10-2-40: raised face d rising with DN in every PN column, f1 never falling."""
+    rows, issues, prev = [], [], None
+    for _, c in _ocr_rows("10-2-40", None):
+        r = {"designation": f"DN{c['DN']}", **c}
+        ok = prev is None or (all(c[k] > prev[k] for k in c if k.startswith("d_")) and c["f1"] >= prev["f1"])
+        rows.append(_flag(r, ok, issues, "d rising with DN in every PN column, f1 not falling"))
+        prev = c
+    return rows, issues
+
+
+def slip_on_flanges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 9116 SO flanges (tables 10-2-64/65). The connection dimensions D, K, L, n and bolt must
+    equal the independent GB/T 9113 integral flange table of the same PN (10-2-43/44); the bore B
+    clears the pipe A in both series, the hub N clears B and stays inside the bolt holes (K - L > N),
+    the raised face d of table 10-2-40 lies between B and K - L, the clearance hole L exceeds the bolt
+    and the flange thickness C is below the height H."""
+    rf = {c["DN"]: c for _, c in _ocr_rows("10-2-40", None)}
+    rows, issues = [], []
+    for caption, integral_cap, pn in (("10-2-64", "10-2-43", 10), ("10-2-65", "10-2-44", 16)):
+        integral = {c["DN"]: c for _, c in _ocr_rows(integral_cap, "GB/T 9113—2010")}
+        for _, c in _ocr_rows(caption, "GB/T 9116—2010"):
+            i, d = integral[c["DN"]], rf[c["DN"]][f"d_PN{pn}"]
+            bolt = float(re.match(r"M(\d+)", c["bolt"]).group(1))
+            r = {"designation": f"DN{c['DN']} PN{pn}", "PN": pn, **c, "d": d, "f1": rf[c["DN"]]["f1"]}
+            ok = (all(c[k] == i[k] for k in ("D", "K", "L", "n", "bolt")) and c["B_I"] > c["A_I"] and c["B_II"] > c["A_II"]
+                  and c["N_I"] > c["B_I"] and c["N_II"] > c["B_II"] and c["K"] - c["L"] > max(c["N_I"], c["N_II"])
+                  and max(c["B_I"], c["B_II"]) < d < c["K"] - c["L"] and c["L"] > bolt and c["C"] < c["H"] and c["K"] < c["D"])
+            rows.append(_flag(r, ok, issues, "connection equals table 10-2-43/44, B > A, N > B, K - L > N, B < d < K - L, L > bolt, C < H"))
+    return rows, issues
+
+
+def compression_fittings(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 3737 straight couplings and GB/T 3740 elbows (tables 21-8-28/29). Thread, bore d1 and
+    nut S must agree between the two independent tables for each series and tube; d1 < D0 < thread
+    < S; the nut span exceeds the body (L6c > L6, L7c > L7) and the references a3 < L6, a4 < L7, l5 < L7."""
+    straight = {(c["series"], c["D0"]): c for _, c in _ocr_rows("21-8-28", "GB/T 3737—2008")}
+    elbow = {(c["series"], c["D0"]): c for _, c in _ocr_rows("21-8-29", "GB/T 3740—2008")}
+    rows, issues = [], []
+    for key, s in straight.items():
+        e = elbow[key]
+        thread = _metric(s["D"])[0]
+        r = {"designation": f"{s['series']}{s['D0']:g}", **s, **{k: e[k] for k in ("L7", "L7c", "l5", "a4", "S2_forged", "S2_machined")}}
+        ok = (all(s[k] == e[k] for k in ("pmax", "D", "d1", "S")) and s["d1"] < s["D0"] < thread < s["S"]
+              and s["L6c"] > s["L6"] and e["L7c"] > e["L7"] and s["a3"] < s["L6"] and e["a4"] < e["L7"] and e["l5"] < e["L7"])
+        rows.append(_flag(r, ok, issues, "tables 21-8-28/29 agree on pmax, thread, d1 and S; d1 < D0 < thread < S; L6c > L6, L7c > L7; a3, a4, l5 inside"))
+    return rows, issues
+
+
+SPECS += [
+    {**_OCR, "id": "GB/T 9116", "year": 2010, "iso": None, "vol": 2, "pages": [1640, 1642, 1656], "table": "10-2-64, 10-2-65 (with 10-2-40)", "family": "pipe_flange_joint",
+     "title": "Slip-on steel pipe flanges with hub, PN designated", "title_zh": "带颈平焊钢制管法兰（PN 系列）",
+     "description_zh": "表10-2-64/65 PN10、PN16 带颈平焊法兰 DN10~600：钢管外径 A（系列Ⅰ/Ⅱ）、法兰外径 D、螺栓孔中心圆 K、孔径 L、螺栓数 n 与规格、厚度 C、高度 H、颈部 N、r、内径 B（系列Ⅰ/Ⅱ），并附表10-2-40 突面直径 d 与高度 f1。按「DN50 PN16」查。",
+     "description_en": "PN10 and PN16 slip-on flanges with hub DN10..600 of tables 10-2-64/65: pipe OD A (series I/II), flange D, bolt circle K, hole L, bolt count n and thread, thickness C, height H, hub N, r and bore B (series I/II), with the raised face d and f1 of table 10-2-40. Keyed 'DN50 PN16'.",
+     "columns": {"designation": "'DN50 PN16'", "PN": "nominal pressure", "DN": "nominal size", "A_I": "pipe OD series I, mm", "A_II": "pipe OD series II, mm", "D": "flange OD, mm", "K": "bolt circle, mm",
+                 "L": "bolt hole, mm", "n": "bolt count", "bolt": "bolt thread", "C": "flange thickness including f1, mm", "H": "height including f1, mm", "N_I": "hub OD series I, mm",
+                 "N_II": "hub OD series II, mm", "r": "fillet, mm", "B_I": "bore series I, mm", "B_II": "bore series II, mm", "d": "raised face diameter (table 10-2-40), mm", "f1": "raised face height (table 10-2-40), mm"},
+     "extract": slip_on_flanges},
+    {**_OCR, "id": "GB/T 9112 raised face", "cites": "GB/T 9112", "year": 2010, "iso": None, "vol": 2, "pages": [1640], "table": "10-2-40", "family": "pipe_flange_joint",
+     "title": "PN flange sealing faces: raised face diameter and height", "title_zh": "用 PN 标记的法兰密封面尺寸（突面）",
+     "description_zh": "表10-2-40 DN10~600 各压力等级 PN2.5~≥PN40 的突面直径 d 与突面高度 f1，按「DN50」查。",
+     "description_en": "Raised face diameter d for PN2.5..>=PN40 and height f1 by DN10..600 from table 10-2-40, keyed 'DN50'.",
+     "columns": {"designation": "'DN50'", "DN": "nominal size", "d_PN2.5": "mm", "d_PN6": "mm", "d_PN10": "mm", "d_PN16": "mm", "d_PN25": "mm", "d_PN40": ">= PN40, mm", "f1": "raised face height, mm"},
+     "extract": raised_faces},
+    {**_OCR, "id": "GB/T 3737", "cites": "GB/T 3737 and GB/T 3740", "year": 2008, "iso": None, "vol": 5, "pages": [640, 641], "table": "21-8-28, 21-8-29", "family": "compression_fitting",
+     "title": "Compression straight couplings and equal elbows", "title_zh": "卡套式直通管接头与弯通管接头",
+     "description_zh": "表21-8-28（GB/T 3737 直通）与表21-8-29（GB/T 3740 弯通）LL、L、S 三个系列管子外径 4~42：最大工作压力、螺纹 D、通径 d1、L6、L6c、S、S1、a3、L7、L7c、l5、a4、S2。按「L12」查。",
+     "description_en": "Straight couplings (GB/T 3737, table 21-8-28) and equal elbows (GB/T 3740, table 21-8-29) of series LL, L and S for tube OD 4..42: max pressure, thread D, bore d1, L6, L6c, S, S1, a3, L7, L7c, l5, a4 and S2. Keyed 'L12'.",
+     "columns": {"designation": "series + tube OD", "series": "LL, L or S", "pmax": "max working pressure, MPa", "D0": "tube OD, mm", "D": "body thread", "d1": "bore, reference, mm",
+                 "L6": "straight body length, mm", "L6c": "straight length with nuts, approx., mm", "S": "nut across flats, mm", "S1": "body hexagon across flats, mm", "a3": "reference, mm",
+                 "L7": "elbow axis to body end, mm", "L7c": "elbow axis to nut end, approx., mm", "l5": "thread length, min, mm", "a4": "elbow axis to shoulder, reference, mm",
+                 "S2_forged": "elbow body width, forged, min, mm", "S2_machined": "elbow body width, machined, max, mm"},
+     "extract": compression_fittings},
+]

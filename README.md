@@ -114,6 +114,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![ISO 15552 bore 50 cylinders with MF1 and MF2 flanges, and a four-cup vacuum gripper](docs/images/gallery/pneumatics.png)
 
+**Pipe flanges and fittings**: `pipe_flange_joint` builds a pair of GB/T 9116 slip-on flanges with hub (PN10/PN16, DN10–600, handbook tables 10-2-64/65), with raised faces from table 10-2-40 and a 3 mm gasket. Bolts fastened to `bolt_holes` are checked for fit, length and alignment. The handbook prints no dimension table for GB/T 9119 plate flanges, so those raise a conflict. `compression_fitting` builds GB/T 3737 straight couplings and GB/T 3740 elbows (series LL/L/S, tube OD 4–42, tables 21-8-28/29). [Coverage](docs/handbook-coverage.md#pipe-flanges-and-fittings).
+
+![DN50 PN16 flange pair with M16 bolts, and OD 12 compression straight coupling and elbow](docs/images/gallery/piping.png)
+
 **Linear guides and carriages**: `linear_rail` and `linear_carriage` use exact JB/T 7175.3 sizes 20–65. The table supplies rail width, hole pitch and carriage mounting dimensions; rail height, carriage overall length and bottom clearance remain explicit user inputs. Mate `slide` interfaces with `prismatic` and the carriage `mount` to a plate. Checks cover matching sizes, travel limits and parallel rails. Simplified rectangular rails and U-section carriages omit rolling elements and returns. The gallery uses demonstration height 18, carriage length 70, bottom clearance 4 and rail spacing 150 mm. [Coverage](docs/handbook-coverage.md#linear-guides-and-carriages).
 
 ![Size 20 rail, carriage and two rails with four carriages](docs/images/gallery/linear-guides.png)

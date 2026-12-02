@@ -373,6 +373,17 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "piping", title: "Pipe flanges (GB/T 9116) and compression fittings (GB/T 3737/3740)",
+    items: [
+      { slug: "flange-joint", label: "DN50 PN16 SO pair, gasket, 4 x M16", spec: withQty(spec("Flange joint", [
+        custom("f", "pipe_flange_joint", { dn: 50, pn: "16", pipe_length_mm: 120, pipe_wall_mm: 3.5 }), std("bolt", "ISO 4017", "M16"), std("nut", "ISO 4032", "M16")],
+        [["f", "f"], ["bolts", "bolt"], ["nuts", "nut"]],
+        [at("bolts", "thread", "f", "bolt_holes", "fastened"), at("bolts", "thread", "nuts", "thread", "fastened")]), { bolts: 4, nuts: 4 }) },
+      { slug: "straight", label: "Straight coupling L12 with tubes", spec: one(custom("k", "compression_fitting", { tube_od_mm: 12, series: "L", tube_length_mm: 40, tube_wall_mm: 1.5 })) },
+      { slug: "elbow", label: "Elbow L12 with tubes", spec: one(custom("k", "compression_fitting", { tube_od_mm: 12, series: "L", shape: "elbow", tube_length_mm: 40, tube_wall_mm: 1.5 })) },
+    ],
+  },
+  {
     category: "pneumatics", title: "ISO 15552 pneumatic cylinders and vacuum grippers (handbook 23-4, 23-7)",
     items: [
       { slug: "mf1", tilt: 200, label: "Bore 50, stroke 100, MF1 front flange", spec: one(custom("c", "pneumatic_cylinder", PNEU)) },

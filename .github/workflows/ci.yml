@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
-      - run: uv run --frozen pytest -q tests/test_geometry.py tests/test_assemblies.py tests/test_springs.py tests/test_lead_screws.py tests/test_ball_screws.py tests/test_arrangements.py tests/test_linear_guides.py tests/test_hydraulics.py tests/test_manifolds.py tests/test_tanks.py tests/test_pneumatics.py
+      - run: uv run --frozen pytest -q tests/test_geometry.py tests/test_assemblies.py tests/test_springs.py tests/test_lead_screws.py tests/test_ball_screws.py tests/test_arrangements.py tests/test_linear_guides.py tests/test_hydraulics.py tests/test_manifolds.py tests/test_tanks.py tests/test_pneumatics.py tests/test_piping.py
 
   harness:
     name: Harness

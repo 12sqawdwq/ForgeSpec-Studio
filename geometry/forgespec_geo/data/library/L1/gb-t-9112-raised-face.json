@@ -1,0 +1,283 @@
+{
+ "description": {
+  "zh": "表10-2-40 DN10~600 各压力等级 PN2.5~≥PN40 的突面直径 d 与突面高度 f1，按「DN50」查。",
+  "en": "Raised face diameter d for PN2.5..>=PN40 and height f1 by DN10..600 from table 10-2-40, keyed 'DN50'."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 1640 页「10-2-40」，手册注明摘自 GB/T 9112—2010。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 1640, table \"10-2-40\", which the handbook cites as GB/T 9112—2010. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 9112 raised face",
+ "layer": "L1",
+ "title": "PN flange sealing faces: raised face diameter and height",
+ "title_zh": "用 PN 标记的法兰密封面尺寸（突面）",
+ "year": 2010,
+ "iso": null,
+ "family": "pipe_flange_joint",
+ "key": "designation",
+ "columns": {
+  "designation": "'DN50'",
+  "DN": "nominal size",
+  "d_PN2.5": "mm",
+  "d_PN6": "mm",
+  "d_PN10": "mm",
+  "d_PN16": "mm",
+  "d_PN25": "mm",
+  "d_PN40": ">= PN40, mm",
+  "f1": "raised face height, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   1640
+  ],
+  "table": "10-2-40"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "DN10",
+   "DN": 10,
+   "d_PN2.5": 35,
+   "d_PN6": 35,
+   "d_PN10": 40,
+   "d_PN16": 40,
+   "d_PN25": 40,
+   "d_PN40": 40,
+   "f1": 2
+  },
+  {
+   "designation": "DN15",
+   "DN": 15,
+   "d_PN2.5": 40,
+   "d_PN6": 40,
+   "d_PN10": 45,
+   "d_PN16": 45,
+   "d_PN25": 45,
+   "d_PN40": 45,
+   "f1": 2
+  },
+  {
+   "designation": "DN20",
+   "DN": 20,
+   "d_PN2.5": 50,
+   "d_PN6": 50,
+   "d_PN10": 58,
+   "d_PN16": 58,
+   "d_PN25": 58,
+   "d_PN40": 58,
+   "f1": 2
+  },
+  {
+   "designation": "DN25",
+   "DN": 25,
+   "d_PN2.5": 60,
+   "d_PN6": 60,
+   "d_PN10": 68,
+   "d_PN16": 68,
+   "d_PN25": 68,
+   "d_PN40": 68,
+   "f1": 2
+  },
+  {
+   "designation": "DN32",
+   "DN": 32,
+   "d_PN2.5": 70,
+   "d_PN6": 70,
+   "d_PN10": 78,
+   "d_PN16": 78,
+   "d_PN25": 78,
+   "d_PN40": 78,
+   "f1": 2
+  },
+  {
+   "designation": "DN40",
+   "DN": 40,
+   "d_PN2.5": 80,
+   "d_PN6": 80,
+   "d_PN10": 88,
+   "d_PN16": 88,
+   "d_PN25": 88,
+   "d_PN40": 88,
+   "f1": 3
+  },
+  {
+   "designation": "DN50",
+   "DN": 50,
+   "d_PN2.5": 90,
+   "d_PN6": 90,
+   "d_PN10": 102,
+   "d_PN16": 102,
+   "d_PN25": 102,
+   "d_PN40": 102,
+   "f1": 3
+  },
+  {
+   "designation": "DN65",
+   "DN": 65,
+   "d_PN2.5": 110,
+   "d_PN6": 110,
+   "d_PN10": 122,
+   "d_PN16": 122,
+   "d_PN25": 122,
+   "d_PN40": 122,
+   "f1": 3
+  },
+  {
+   "designation": "DN80",
+   "DN": 80,
+   "d_PN2.5": 128,
+   "d_PN6": 128,
+   "d_PN10": 138,
+   "d_PN16": 138,
+   "d_PN25": 138,
+   "d_PN40": 138,
+   "f1": 3
+  },
+  {
+   "designation": "DN100",
+   "DN": 100,
+   "d_PN2.5": 148,
+   "d_PN6": 148,
+   "d_PN10": 158,
+   "d_PN16": 158,
+   "d_PN25": 162,
+   "d_PN40": 162,
+   "f1": 3
+  },
+  {
+   "designation": "DN125",
+   "DN": 125,
+   "d_PN2.5": 178,
+   "d_PN6": 178,
+   "d_PN10": 188,
+   "d_PN16": 188,
+   "d_PN25": 188,
+   "d_PN40": 188,
+   "f1": 3
+  },
+  {
+   "designation": "DN150",
+   "DN": 150,
+   "d_PN2.5": 202,
+   "d_PN6": 202,
+   "d_PN10": 212,
+   "d_PN16": 212,
+   "d_PN25": 218,
+   "d_PN40": 218,
+   "f1": 3
+  },
+  {
+   "designation": "DN175",
+   "DN": 175,
+   "d_PN2.5": 232,
+   "d_PN6": 242,
+   "d_PN10": 242,
+   "d_PN16": 242,
+   "d_PN25": 242,
+   "d_PN40": 242,
+   "f1": 3
+  },
+  {
+   "designation": "DN200",
+   "DN": 200,
+   "d_PN2.5": 258,
+   "d_PN6": 258,
+   "d_PN10": 268,
+   "d_PN16": 268,
+   "d_PN25": 278,
+   "d_PN40": 285,
+   "f1": 3
+  },
+  {
+   "designation": "DN225",
+   "DN": 225,
+   "d_PN2.5": 282,
+   "d_PN6": 282,
+   "d_PN10": 295,
+   "d_PN16": 295,
+   "d_PN25": 305,
+   "d_PN40": 315,
+   "f1": 3
+  },
+  {
+   "designation": "DN250",
+   "DN": 250,
+   "d_PN2.5": 312,
+   "d_PN6": 312,
+   "d_PN10": 320,
+   "d_PN16": 320,
+   "d_PN25": 335,
+   "d_PN40": 345,
+   "f1": 3
+  },
+  {
+   "designation": "DN300",
+   "DN": 300,
+   "d_PN2.5": 365,
+   "d_PN6": 365,
+   "d_PN10": 370,
+   "d_PN16": 378,
+   "d_PN25": 395,
+   "d_PN40": 410,
+   "f1": 4
+  },
+  {
+   "designation": "DN350",
+   "DN": 350,
+   "d_PN2.5": 415,
+   "d_PN6": 415,
+   "d_PN10": 430,
+   "d_PN16": 438,
+   "d_PN25": 450,
+   "d_PN40": 465,
+   "f1": 4
+  },
+  {
+   "designation": "DN400",
+   "DN": 400,
+   "d_PN2.5": 465,
+   "d_PN6": 465,
+   "d_PN10": 482,
+   "d_PN16": 490,
+   "d_PN25": 505,
+   "d_PN40": 535,
+   "f1": 4
+  },
+  {
+   "designation": "DN450",
+   "DN": 450,
+   "d_PN2.5": 520,
+   "d_PN6": 520,
+   "d_PN10": 532,
+   "d_PN16": 550,
+   "d_PN25": 555,
+   "d_PN40": 560,
+   "f1": 4
+  },
+  {
+   "designation": "DN500",
+   "DN": 500,
+   "d_PN2.5": 570,
+   "d_PN6": 570,
+   "d_PN10": 585,
+   "d_PN16": 610,
+   "d_PN25": 615,
+   "d_PN40": 615,
+   "f1": 4
+  },
+  {
+   "designation": "DN600",
+   "DN": 600,
+   "d_PN2.5": 670,
+   "d_PN6": 670,
+   "d_PN10": 685,
+   "d_PN16": 725,
+   "d_PN25": 720,
+   "d_PN40": 735,
+   "f1": 5
+  }
+ ]
+}
