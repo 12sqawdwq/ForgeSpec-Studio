@@ -356,6 +356,14 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "steel-sections", title: "Rolled sections and welded frames",
+    items: [
+      {slug:"angle", label:"Q235, L50x5, 600 x 400",spec:one({...custom("angle", "angle_frame", {section:"L50x5",length_mm:600,width_mm:400}),material:"Q235"})},
+      {slug:"channel", label:"Channel 10, 5 x Ø13 on 300 pitch",spec:one(custom("channel", "steel_profile", {section:"[10",length_mm:1500,hole_pitch_mm:300,hole_diameter_mm:13}))},
+      {slug:"frame", label:"50 x 50 x 3, four levelling feet",spec:one(custom("frame", "tube_frame", {section:"50x50x3",length_mm:1200,width_mm:800,height_mm:700,plate_mm:10,extension_mm:35,stem_diameter_mm:20,pad_mm:12,pad_diameter_mm:48}))},
+    ],
+  },
+  {
     category: "hydraulic-tanks", title: "Hydraulic tanks (JB/T 7938, handbook 21-8 5.2)",
     items: [
       { slug: "tank-100", tilt: 200, label: "100 L, TF-40, EF1-25, return OD 25", spec: one(custom("t", "hydraulic_tank", TANK)) },

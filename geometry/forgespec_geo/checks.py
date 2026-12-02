@@ -83,6 +83,20 @@ def run_checks(job) -> list[dict[str, Any]]:
         fmt = lambda xs: " x ".join(f"{x:.2f}" for x in xs)  # noqa: E731 - local formatter
         out.append(_check(f"{pid}:bbox", "part", "pass" if ok else "fail",
                           f"bbox {fmt(actual)} vs params {fmt(expected)}", pid))
+        if part.get("family") in ("steel_profile", "angle_frame", "tube_frame"):
+            from .sections import row
+
+            section = row(_values(part))
+            out.append(_check(f"{pid}:profile_from_standard", "part", "pass" if section else "fail", str(section), pid))
+            if part["family"] != "steel_profile":
+                bars = shape.children
+                pairs = [(i, (i+1)%4) for i in range(4)]
+                if part["family"] == "tube_frame":
+                    pairs += [(4+4*i, rail) for i, rail in enumerate((0,2,0,2))] + [(i, len(bars)-1) for i in range(4)]
+                gaps = [bars[i].distance_to(bars[j]) for i,j in pairs]
+                out.append(_check(f"{pid}:weld_joints_closed", "part", "pass" if max(gaps)<1e-6 else "fail", f"Largest joint gap {max(gaps):g} mm", pid))
+                overlap = sum(_overlap(a,b) for a,b in combinations(bars,2))
+                out.append(_check(f"{pid}:no_interference", "part", "pass" if overlap<1e-4 else "fail", f"Internal overlap {overlap:g} mm³", pid))
         if part.get("family") == "helical_spring":
             from . import springs
 

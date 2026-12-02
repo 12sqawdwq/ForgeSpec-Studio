@@ -1,5 +1,7 @@
 # Handbook coverage
 
+Steel sections: volume 1 tables 3-1-77/79 (GB/T 706) and 3-1-94 (GB/T 6728). Five reviewed rows: L50x4, L50x5, channels 8/10 and SHS 50x50x3. The channel flange tapers 1:10 about the mean thickness; table 1-4-87 independently gives the channel 10 flange width of 48 mm, not the web-hole location. The drilled beam uses a centered row at the requested diameter and pitch. Rolled radii are omitted. P03-angle-frame and P03-channel-beam are supported; P20-welded-frame is partial until the user supplies top plate and foot dimensions.
+
 Detected numbered tables in the Machinery Design Handbook (6th ed.), provisionally sorted into library layers. The per-table list with page, title, cited standards and layer is `geometry/tools/handbook/inventory.csv`, built by `inventory.py`; layers were proposed by `classify.py` from each table's title, section and first lines and are open for review.
 
 Scope: automatically detected numbered tables and provisional layer assignments. Whole-book coverage is not verified. Vendor/other candidates still require review; figures and prose rules are not systematically captured. See [review inventory](handbook-review/tables.csv), [quality flags](handbook-review/issues.csv), and [unassigned candidates](handbook-review/unassigned.csv).

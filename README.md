@@ -17,6 +17,12 @@
 
 ## Screenshots
 
+### Steel sections and welded frames
+
+![Angle frame, perforated channel and square-tube stand in the workbench](docs/images/gallery/steel-sections.png)
+
+Use `angle_frame` for a four-piece mitred frame, `steel_profile` for a straight channel with a centered row of web holes, and `tube_frame` for a stand with a top plate and four levelling feet. Supply plate thickness, exposed stem length, stem diameter, pad diameter and pad thickness. Corners are sharp; contacting faces represent welds, and plain stems represent adjustable screws. The foot insert is simplified to a plate one tube wall thick. These checks do not establish weld or foot load capacity.
+
 These and the gallery below use the workbench's Night theme. The Appearance menu in the top bar also switches between five type-led looks, each with its own animated ASCII backdrop: Paper (Instrument Serif), Greige (Instrument Sans), Graphite (Geist), Cobalt (Plus Jakarta Sans) and Coral (Cal Sans).
 
 | | |

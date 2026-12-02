@@ -26,6 +26,9 @@ def test_spring_series_matches_page_523():
     "std,key,expected",
     [
         ("GB/T 276", "6206", {"d": 30, "D": 62, "B": 16, "Cr_kN": 19.5}),
+        ("Steel sections", "L50x5", {"d": 5, "r": 5.5, "mass": 3.770}),
+        ("Steel sections", "[10", {"b": 48, "d": 5.3, "t": 8.5, "r1": 4.2}),
+        ("Steel sections", "50x50x3", {"h": 50, "d": 3, "mass": 4.245}),
         ("GB/T 276", "6005", {"d": 25, "D": 47, "B": 12}),
         ("GB/T 276", "6307", {"d": 35, "D": 80, "B": 21}),
         ("GB/T 276", "623", {"d": 3, "D": 10, "B": 4}),

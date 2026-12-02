@@ -1,0 +1,14 @@
+{
+ "id":"Steel sections","layer":"L1","family":"steel_profile","key":"designation","title":"Selected structural steel sections","title_zh":"结构用型钢选列",
+ "description":{"zh":"等边角钢、普通槽钢与方形冷弯空心型钢。","en":"Selected equal angles, channels and square hollow sections; nominal outside dimensions."},
+ "source_note":{"zh":"机械设计手册第六版第1卷表3-1-77、79（GB/T 706—2008）、94（GB/T 6728—2002）。槽钢 t 是翼缘平均厚度。","en":"Volume 1, tables 3-1-77 and 79 (GB/T 706-2008), and 94 (GB/T 6728-2002). Channel t is measured halfway along the outstanding flange. Radius ranges are not nominal dimensions."},
+ "source":{"handbook":"机械设计手册（第六版）","volume":1,"pages":[1263,1264,1269,1289,1291],"table":"3-1-77, 3-1-79, 3-1-94"},"status":"checked","issues":[],
+ "columns":{"designation":"section","b":"mm","h":"mm","d":"leg, web or wall thickness, mm","t":"mean flange thickness, mm","r":"root radius, mm","r1":"channel toe radius, mm","mass":"kg/m"},
+ "rows":[
+  {"designation":"L50x4","b":50,"h":50,"d":4,"r":5.5,"mass":3.059},
+  {"designation":"L50x5","b":50,"h":50,"d":5,"r":5.5,"mass":3.770},
+  {"designation":"[8","b":43,"h":80,"d":5,"t":8,"r":8,"r1":4,"mass":8.045},
+  {"designation":"[10","b":48,"h":100,"d":5.3,"t":8.5,"r":8.5,"r1":4.2,"mass":10.007},
+  {"designation":"50x50x3","b":50,"h":50,"d":3,"mass":4.245}
+ ]
+}
