@@ -356,6 +356,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "process-parts", title: "Manufacturing rules and material assignment",
+    items: [
+      {slug:"casting", tilt:185,label:"Sand cast aluminium (not die cast)",spec:one({...custom("shell","cast_shell",{process:"sand_aluminium",length_mm:150,width_mm:100,height_mm:60,radius_mm:3}),material:"aluminium"})},
+      {slug:"bend",tilt:160,label:"2 mm sheet, R1, Ø6 hole",spec:one(custom("bracket","bent_sheet",{length_mm:60,width_mm:50,height_mm:40,wall_mm:2,bend_condition:"08/10 annealed perpendicular",hole_diameter_mm:6,hole_center_mm:35}))},
+      {slug:"cover",tilt:185,label:"ABS, 2 mm wall, four plain pilots",spec:one({...custom("cover","plastic_cover",{length_mm:120,width_mm:80,height_mm:25,wall_mm:2,rib_mm:1,rib_height_mm:3,pilot_mm:3,boss_od_mm:8,boss_height_mm:7}),material:"ABS"})},
+      {slug:"blank",label:"HT250 bearing housing blank",spec:one({...custom("blank","block",{length_mm:160,width_mm:90,height_mm:80}),material:"HT250"})},
+    ],
+  },
+  {
     category: "steel-sections", title: "Rolled sections and welded frames",
     items: [
       {slug:"angle", label:"Q235, L50x5, 600 x 400",spec:one({...custom("angle", "angle_frame", {section:"L50x5",length_mm:600,width_mm:400}),material:"Q235"})},

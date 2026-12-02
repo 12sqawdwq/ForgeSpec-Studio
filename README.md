@@ -17,6 +17,12 @@
 
 ## Screenshots
 
+### Manufacturing rules and material properties
+
+![Sand-cast housing, bent bracket, ABS cover and HT250 blank](docs/images/gallery/process-parts.png)
+
+For a 160 × 90 × 80 mm unmachined blank, set the block material to `HT250`. The build and exported JSON report include `bom[].materialProperties`: grey-iron class density at 20 °C and minimum tensile strength of a separately cast bar. For formed parts, `cast_shell` checks sand-cast aluminium wall and draft; `bent_sheet` checks the inner bend radius and hole edge clearance; `plastic_cover` checks the wall, rib and blind boss proportions. The casting is rounded in plan only. The cover has one straight rib and four plain pilots, with no rib draft, root fillet or self-tapping threads.
+
 ### Steel sections and welded frames
 
 ![Angle frame, perforated channel and square-tube stand in the workbench](docs/images/gallery/steel-sections.png)

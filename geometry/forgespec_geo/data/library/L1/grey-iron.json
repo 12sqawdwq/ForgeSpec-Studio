@@ -1,0 +1,8 @@
+{
+ "id":"Grey iron","key":"designation","layer":"L1","title":"Grey iron material properties","title_zh":"灰铸铁材料性能",
+ "description":{"zh":"HT250 单铸试棒最小抗拉强度与灰铸铁类密度。","en":"Separately cast bar minimum tensile strength and approximate class density at 20 °C; not casting-body strength."},
+ "source_note":{"zh":"第六版第1卷第31页表1-1-4和第1216页表3-1-32（GB/T 9439—2010）。","en":"Volume 1, table 1-1-4 (grey iron, not grade-specific); 3-1-32 (GB/T 9439-2010, specimen from a separately cast 30 mm bar)."},
+ "source":{"handbook":"机械设计手册（第六版）","volume":1,"pages":[31,1216],"table":"1-1-4; 3-1-32"},"status":"checked","issues":[],
+ "columns":{"designation":"grade","class_density_kg_m3":"kg/m³ at 20 °C (approximate)","separate_bar_min_tensile_mpa":"MPa"},
+ "rows":[{"designation":"HT250","class_density_kg_m3":7250,"separate_bar_min_tensile_mpa":250}]
+}

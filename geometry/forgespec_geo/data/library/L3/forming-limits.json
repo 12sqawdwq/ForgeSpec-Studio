@@ -1,0 +1,11 @@
+{
+ "id":"Forming limits","layer":"L3","key":"family","title":"Selected forming limits","title_zh":"成形零件结构限值",
+ "description":{"zh":"砂型铝铸件、钢板弯曲和塑件加强筋及凸台的适用范围。","en":"Process-specific limits for cast walls, sheet bends and moulded ribs and raised blind holes."},
+ "source_note":{"zh":"手册第六版第1卷页图校对。孔距从孔边而非孔心测量。","en":"Volume 1 page images. Sheet distances start at the hole edge; boss wall is radial. No pressure die-casting minimum or screw pilot selection is inferred."},
+ "source":{"handbook":"机械设计手册（第六版）","volume":1,"pages":[242,246,267,268,720],"table":"1-2-5/12, 1-3-13/14/15, 1-9-7/9"},"columns":{"family":"custom family","limits":"lengths in mm, ratios dimensionless"},"status":"checked","issues":[],
+ "rows":[
+  {"family":"cast_shell","limits":{"wall_min":3,"side_max":200,"draft_run_per_rise":0.01}},
+  {"family":"bent_sheet","limits":{"bend":{"08/10 annealed perpendicular":0.5,"08/10 annealed parallel":1.0,"08/10 hardened perpendicular":1.0,"08/10 hardened parallel":1.5},"free_edge_t":1.5,"free_edge_min":0.8,"bend_edge_t":2}},
+  {"family":"plastic_cover","limits":{"wall_per_rib":2,"height_per_rib":3,"pilot_over":2,"pilot_to":3,"boss_wall_min":1.25,"bottom_min":1,"depth_per_d":3.5,"height_per_boss_wall":3}}
+ ]
+}

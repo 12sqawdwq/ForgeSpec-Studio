@@ -83,6 +83,21 @@ def run_checks(job) -> list[dict[str, Any]]:
         fmt = lambda xs: " x ".join(f"{x:.2f}" for x in xs)  # noqa: E731 - local formatter
         out.append(_check(f"{pid}:bbox", "part", "pass" if ok else "fail",
                           f"bbox {fmt(actual)} vs params {fmt(expected)}", pid))
+        if part.get("family") in ("cast_shell", "bent_sheet", "plastic_cover"):
+            from .process_parts import evaluated, limits
+
+            for name, passed, message in evaluated(part['family'], _values(part)):
+                out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
+            if part['family'] == 'cast_shell':
+                from build123d import Axis
+
+                bottom, top = shape.faces().sort_by(Axis.Z)[0], shape.faces().sort_by(Axis.Z)[-1]
+                run = (top.bounding_box().size.X-bottom.bounding_box().size.X)/2
+                expected = bb.Z*limits('cast_shell')['draft_run_per_rise']
+                out.append(_check(f'{pid}:draft_applied','part','pass' if abs(run-expected)<1e-4 else 'fail',f'Outer top-to-bottom draft run {run:g} mm; expected {expected:g} mm',pid))
+        if part.get('material') == 'HT250':
+            properties = next((r.get('materialProperties') for r in bom(design) if r['partId']==pid), None)
+            out.append(_check(f"{pid}:material_from_standard", "part", "pass" if properties else "fail", 'Grey iron class density and separate-bar tensile minimum in BOM', pid))
         if part.get("family") in ("steel_profile", "angle_frame", "tube_frame"):
             from .sections import row
 

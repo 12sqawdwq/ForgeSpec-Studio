@@ -345,6 +345,10 @@ def bom(design: dict[str, Any]) -> list[dict[str, Any]]:
         row = rows.setdefault(p["id"], {"partId": p["id"], "name": p["name"], "kind": p["kind"], "family": p["family"],
                                         "designation": part_label(p), "material": p.get("material"), "qty": 0, "instances": []})
         row["qty"] += i["qty"]
+        if p.get('material') == 'HT250':
+            from . import library
+
+            row['materialProperties'] = library.get('Grey iron', p['material'])
         row["instances"].append(i["id"])
         if i.get("group"):
             row.setdefault("groups", [])
