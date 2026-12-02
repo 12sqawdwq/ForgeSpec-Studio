@@ -1,0 +1,53 @@
+{
+  "name":"Fixed P17 spur reducer (partial)",
+  "parts":[
+    {"id":"base","name":"base","kind":"custom","family":"p17_split_case","material":"cast iron","params":[{"name":"layout","value":"spur","source":"default"},{"name":"half","value":"base","source":"default"}]},
+    {"id":"lid","name":"lid","kind":"custom","family":"p17_split_case","material":"cast iron","params":[{"name":"layout","value":"spur","source":"default"},{"name":"half","value":"lid","source":"default"}]},
+    {"id":"vent","name":"vent","kind":"custom","family":"p17_vent","material":"steel","params":[]},
+    {"id":"pinion","name":"pinion","kind":"custom","family":"spur_gear","material":"steel","params":[{"name":"module_mm","value":2.5,"source":"user"},{"name":"teeth","value":20,"source":"user"},{"name":"face_width_mm","value":20,"source":"default"},{"name":"bore_diameter_mm","value":35,"source":"default"},{"name":"keyway","value":"GB/T 1095","source":"default"}]},
+    {"id":"wheel","name":"wheel","kind":"custom","family":"spur_gear","material":"steel","params":[{"name":"module_mm","value":2.5,"source":"user"},{"name":"teeth","value":80,"source":"user"},{"name":"face_width_mm","value":20,"source":"default"},{"name":"bore_diameter_mm","value":35,"source":"default"},{"name":"keyway","value":"GB/T 1095","source":"default"}]},
+    {"id":"pinion_shaft","name":"pinion_shaft","kind":"custom","family":"p17_keyed_shaft","material":"steel","params":[{"name":"diameter_mm","value":35,"source":"default"},{"name":"length_mm","value":200,"source":"default"}]},
+    {"id":"pinion_keys","name":"pinion_keys","kind":"custom","family":"p17_key","material":"steel","params":[{"name":"diameter_mm","value":35,"source":"default"}]},
+    {"id":"wheel_shaft","name":"wheel_shaft","kind":"custom","family":"p17_keyed_shaft","material":"steel","params":[{"name":"diameter_mm","value":35,"source":"default"},{"name":"length_mm","value":200,"source":"default"}]},
+    {"id":"wheel_keys","name":"wheel_keys","kind":"custom","family":"p17_key","material":"steel","params":[{"name":"diameter_mm","value":35,"source":"default"}]},
+    {"id":"bearings","name":"6207","kind":"standard","standard":{"standard":"GB/T 276","designation":"6207"},"params":[]},
+    {"id":"caps","name":"caps","kind":"custom","family":"seal_end_cap","material":"steel","params":[{"name":"shaft_diameter_mm","value":35,"source":"default"},{"name":"seal_type","value":"lip","source":"default"},{"name":"lip_seal","value":"35x50x8","source":"default"},{"name":"housing_bore_mm","value":72,"source":"default"}]},
+    {"id":"seals","name":"35x50x8","kind":"standard","standard":{"standard":"GB/T 13871.1","designation":"35x50x8"},"params":[]},
+    {"id":"gauge","name":"gauge","kind":"custom","family":"lube_fitting","material":"steel","params":[{"name":"fitting","value":"oil_gauge","source":"default"},{"name":"thread","value":"M16x1.5","source":"default"}]},
+    {"id":"drain","name":"drain","kind":"custom","family":"lube_fitting","material":"steel","params":[{"name":"fitting","value":"drain_plug","source":"default"},{"name":"thread","value":"M16x1.5","source":"default"}]},
+    {"id":"bolts","name":"M12x35","kind":"standard","standard":{"standard":"ISO 4762","designation":"M12x35"},"params":[]}
+  ],
+  "assembly":{"id":"spur","name":"Fixed P17 spur reducer (partial)","instances":[
+    {"id":"base","partId":"base","qty":1},
+    {"id":"lid","partId":"lid","qty":1},
+    {"id":"vent","partId":"vent","qty":1},
+    {"id":"pinion","partId":"pinion","qty":1},
+    {"id":"wheel","partId":"wheel","qty":1},
+    {"id":"pinion_shaft","partId":"pinion_shaft","qty":1},
+    {"id":"pinion_keys","partId":"pinion_keys","qty":2},
+    {"id":"wheel_shaft","partId":"wheel_shaft","qty":1},
+    {"id":"wheel_keys","partId":"wheel_keys","qty":2},
+    {"id":"bearings","partId":"bearings","qty":4},
+    {"id":"caps","partId":"caps","qty":4},
+    {"id":"seals","partId":"seals","qty":4},
+    {"id":"gauge","partId":"gauge","qty":1},
+    {"id":"drain","partId":"drain","qty":1},
+    {"id":"bolts","partId":"bolts","qty":6}
+  ],"mates":[
+    {"id":"split","type":"coaxial","a":{"instanceId":"base","interface":"datum"},"b":{"instanceId":"lid","interface":"datum"}},
+    {"id":"vent_mount","type":"coaxial","a":{"instanceId":"lid","interface":"vent"},"b":{"instanceId":"vent","interface":"seat"}},
+    {"id":"pinion_axis","type":"coaxial","a":{"instanceId":"base","interface":"gear_axis"},"b":{"instanceId":"pinion","interface":"axis"}},
+    {"id":"gear_mesh","type":"mesh","a":{"instanceId":"pinion","interface":"pitch"},"b":{"instanceId":"wheel","interface":"pitch"}},
+    {"id":"pinion_bore","type":"coaxial","a":{"instanceId":"pinion","interface":"bore"},"b":{"instanceId":"pinion_shaft","interface":"axis"},"offset":-100},
+    {"id":"pinion_key_fit","type":"coaxial","a":{"instanceId":"pinion_shaft","interface":"keys"},"b":{"instanceId":"pinion_keys","interface":"seat"}},
+    {"id":"wheel_bore","type":"coaxial","a":{"instanceId":"wheel","interface":"bore"},"b":{"instanceId":"wheel_shaft","interface":"axis"},"offset":-100},
+    {"id":"wheel_key_fit","type":"coaxial","a":{"instanceId":"wheel_shaft","interface":"keys"},"b":{"instanceId":"wheel_keys","interface":"seat"}},
+    {"id":"bearing_seats","type":"coaxial","a":{"instanceId":"base","interface":"bearings"},"b":{"instanceId":"bearings","interface":"axis"}},
+    {"id":"cap_mounts","type":"coaxial","a":{"instanceId":"base","interface":"caps"},"b":{"instanceId":"caps","interface":"axis"}},
+    {"id":"lip_fit","type":"coaxial","a":{"instanceId":"caps","interface":"seal_seat"},"b":{"instanceId":"seals","interface":"axis"}},
+    {"id":"gauge_mount","type":"coaxial","a":{"instanceId":"base","interface":"gauge_port"},"b":{"instanceId":"gauge","interface":"axis"}},
+    {"id":"drain_mount","type":"coaxial","a":{"instanceId":"base","interface":"drain_port"},"b":{"instanceId":"drain","interface":"axis"}},
+    {"id":"bolts_lid","type":"fastened","a":{"instanceId":"lid","interface":"joint_holes"},"b":{"instanceId":"bolts","interface":"thread"}},
+    {"id":"bolts_base","type":"fastened","a":{"instanceId":"base","interface":"joint_holes"},"b":{"instanceId":"bolts","interface":"thread"}}
+  ]}
+}

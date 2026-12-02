@@ -869,14 +869,18 @@ def _lube_checks(design, parts, inst) -> list[dict[str, Any]]:
         ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
         fam = lambda p: resolve_family(p.get("family") or "") if p["kind"] == "custom" else None  # noqa: E731 - local lookup
         fit = next((p for _, p in ends if fam(p) == "lube_fitting"), None)
-        wall = next(((e, p) for e, p in ends if fam(p) == "housing_wall" and e["interface"] in lubrication.PORT_PARAMS), None)
+        wall = next(((e, p) for e, p in ends if fam(p) in ("housing_wall", "p17_split_case") and e["interface"] in lubrication.PORT_PARAMS), None)
         if fit is None or wall is None:
             continue
         fv = _values(fit)
         if lubrication.fitting_row(fv) is None:
             out.append(_check(f"{m['id']}:thread_hole_size", "assembly", "fail", f"{fit['name']}: no table row for thread {fv.get('thread')}", fit["id"]))
             continue
-        problems, msg = lubrication.port_problems(fv, _values(wall[1]), wall[0]["interface"])
+        wv = _values(wall[1])
+        if fam(wall[1]) == "p17_split_case":
+            from .reducers import OIL_PORTS
+            wv = OIL_PORTS if wv["half"] == "base" else {"thickness_mm": 0}
+        problems, msg = lubrication.port_problems(fv, wv, wall[0]["interface"])
         out.append(_check(f"{m['id']}:thread_hole_size", "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else ""), fit["id"]))
     return out
 

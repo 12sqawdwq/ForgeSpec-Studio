@@ -132,6 +132,12 @@ const TANK = { capacity_l: 100, length_mm: 650, width_mm: 450, height_mm: 500, w
 
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
   {
+    category: "p17-reducers", title: "P17 fixed-input reducer assemblies",
+    items: [["spur", "Spur: 125 mm, four 6207 bearings"], ["worm", "Worm below wheel: 100 mm, 40:1"]].map(([slug, label]) => ({
+      slug, label, spec: JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/p17_${slug}.json`, import.meta.url), "utf8")),
+    })),
+  },
+  {
     category: "pump-rotors", title: "Pump rotors only",
     items: [{ slug: "rotors", label: "Two 12-tooth gears on separate shafts",
       spec: JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/gear_pump_rotors.json", import.meta.url), "utf8")) }],
