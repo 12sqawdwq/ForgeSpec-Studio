@@ -62,6 +62,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: uv run --frozen pytest -q tests/test_p17_acceptance.py
+        working-directory: geometry
 
   web:
     name: Web workbench

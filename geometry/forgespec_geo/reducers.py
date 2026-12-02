@@ -43,6 +43,7 @@ def frames(v):
     return {
         **datum,
         "gear_axis": ("axis", [Frame((0, 0, 0), (0, 1, 0), PX)]),
+        **({"output_axis": ("axis", [Frame((125, 0, 0), (0, 1, 0), PX)])} if v.get("outer_ring_shoulders") == "spur" else {}),
         "bearings": (
             "axis",
             [Frame((x, s * (32 if v["layout"] == "worm" else 31.5), 0), (0, s, 0), PX) for x in axes for s in (-1, 1)],
@@ -82,6 +83,9 @@ def case(v):
         body -= Pos(x, 0, 0) * Rot(90, 0, 0) * Cylinder(36 if v["layout"] == "spur" else 40, 184)
         for s in (-1, 1):
             body -= Pos(x, s * 53, 0) * Rot(90, 0, 0) * Cylinder(64, 14)
+            if v.get("outer_ring_shoulders") == "spur" and v["layout"] == "spur":
+                shoulder = Pos(x, s * 22, 0) * Rot(90, 0, 0) * (Cylinder(38, 2) - Cylinder(33, 2))
+                body += shoulder & (Pos(mid, 0, (high + low) / 2) * Box(span, 92, height))
     if lid:
         body -= Pos(mid, 0, roof - wall / 2) * Cylinder(5, wall + 2)
     else:
@@ -156,6 +160,7 @@ def specs(P, M):
             [
                 P("layout", "Gear layout", None, "str", required=True, choices=("spur", "worm")),
                 P("half", "Case half", None, "str", required=True, choices=("base", "lid")),
+                P("outer_ring_shoulders", "Spur fixture outer-ring shoulders", None, "str", choices=("none", "spur")),
             ],
             frames,
             case,
