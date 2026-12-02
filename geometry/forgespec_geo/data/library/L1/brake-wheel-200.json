@@ -1,0 +1,56 @@
+{
+ "description": {
+  "zh": "制动轮",
+  "en": "Brake wheel 200"
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 786 页「7-4-37」，手册注明摘自 JB/ZQ 4389—2006。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 786, table \"7-4-37\", which the handbook cites as JB/ZQ 4389—2006. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "Brake wheel 200",
+ "layer": "L1",
+ "title": "Brake wheel 200",
+ "title_zh": "制动轮",
+ "year": 2006,
+ "iso": null,
+ "family": "shoe_brake",
+ "key": "designation",
+ "columns": {
+  "designation": "designation",
+  "D": "D",
+  "B": "B",
+  "D1": "D1",
+  "D2": "D2",
+  "d1": "d1",
+  "d2": "d2",
+  "web": "web",
+  "bore_mm": "bore_mm",
+  "L": "L",
+  "holes": "holes"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   786
+  ],
+  "table": "7-4-37"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "200-Y30",
+   "D": 200,
+   "B": 85,
+   "D1": 180,
+   "D2": 140,
+   "d1": 100,
+   "d2": 30,
+   "web": 8,
+   "bore_mm": 30,
+   "L": 82,
+   "holes": 8
+  }
+ ]
+}

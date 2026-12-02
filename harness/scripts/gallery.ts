@@ -367,6 +367,14 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "brakes", title: "Brakes and clutches: static reference geometry",
+    items: [
+      { slug: "shoe", tilt: 75, label: "YWZ4-200/E23: closed shoes", spec: one(custom("b", "shoe_brake", { diameter_mm: 200, stock_mm: 14, shoe_angle_deg: 70, spring_turns: 12, thruster_x_mm: 240 })) },
+      { slug: "jaw", tilt: 65, label: "Five jaws, Ø40 sliding keyed hub", spec: one(custom("j", "jaw_clutch", { bore_mm: 40, teeth: 5, hub_length_mm: 16 })) },
+      { slug: "disc", tilt: 95, label: "QPWZ8-2: mounting flange and hub", spec: one(custom("d", "disc_brake", { designation: "QPWZ8-2" })) },
+    ],
+  },
+  {
     category: "hoisting", title: "Hoisting reference geometry — not load certified",
     items: [
       { slug: "hook", label: "M30 shank, illustrative hook bow", spec: one(custom("h", "crane_hook", { designation: "1.6 M M5", capacity_t: 2, thread: "M30", stock_mm: 36, bend_radius_mm: 48 })) },

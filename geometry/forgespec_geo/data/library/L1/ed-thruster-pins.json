@@ -1,0 +1,53 @@
+{
+ "description": {
+  "zh": "推动器销孔",
+  "en": "Ed thruster pins"
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 777–778 页「7-4-29」，手册未注明标准号。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 777–778, table \"7-4-29\", for which the handbook prints no standard number. The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "Ed thruster pins",
+ "layer": "L1",
+ "title": "Ed thruster pins",
+ "title_zh": "推动器销孔",
+ "year": null,
+ "iso": null,
+ "family": "shoe_brake",
+ "key": "designation",
+ "columns": {
+  "designation": "designation",
+  "pin_pitch": "pin_pitch",
+  "upper_pin": "upper_pin",
+  "lower_pin": "lower_pin",
+  "upper_width": "upper_width",
+  "lower_width": "lower_width",
+  "fork_gap": "fork_gap",
+  "upper_end": "upper_end",
+  "lower_end": "lower_end"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   777,
+   778
+  ],
+  "table": "7-4-29"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "Ed23/5",
+   "pin_pitch": 286,
+   "upper_pin": 12,
+   "lower_pin": 16,
+   "upper_width": 20,
+   "lower_width": 80,
+   "fork_gap": 40,
+   "upper_end": 12,
+   "lower_end": 16
+  }
+ ]
+}

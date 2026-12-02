@@ -3290,3 +3290,132 @@ for std, year, volume, pages, table, family, key, en, zh in [
     if family == 'handwheel':
         cols.update({k:k for _, row in _ocr_rows('10-1-5','JB/T 7270.5') for k in row})
     SPECS.append({**_OCR,'id':std,'cites':cites,'year':year,'vol':volume,'pages':pages,'table':table,'family':family,'selector':key,'title':en,'title_zh':zh,'description_en':en,'description_zh':zh,'columns':{'designation':key,**cols},'extract':workshop_rows})
+
+
+def brake_rows(_pdf_dir, spec):
+    rows, issues = [], []
+    for _, c in _ocr_rows(spec["table"], spec.get("standard")):
+        if spec["family"] == "disc_brake":
+            if c["型号"] != spec["model"]:
+                continue
+            # Use the explicitly dimensioned marking example rather than splitting the printed H7 strings.
+            n, hole = map(int, c["n×d1"].split("×φ"))
+            r = dict(
+                designation=c["型号"],
+                bore_mm=spec["example_bore"],
+                D=int(c["D"]),
+                hub=int(c["D4"]),
+                L=int(c["L"]),
+                K=int(c["D2"]),
+                pilot=int(c["D3(H8)"]),
+                setback=float(c["b1"]),
+                b=int(c["b"]),
+                holes=n,
+                hole_mm=hole,
+            )
+            ok = r["D"] > r["K"] + hole and r["K"] - hole > r["pilot"] > r["hub"] > r["bore_mm"] and r["L"] > r["b"]
+        elif spec["family"] == "shoe_brake":
+            r = c
+            if "pin_pitch" in r:
+                ok = (
+                    r["pin_pitch"] > r["lower_width"] > r["fork_gap"]
+                    and r["upper_end"] > r["upper_pin"] / 2
+                    and r["lower_end"] > r["lower_pin"] / 2
+                )
+            elif "web" in r:
+                ok = (
+                    r["D"] > r["D1"] > r["D2"] + r["d2"]
+                    and r["D2"] - r["d2"] > r["d1"] > r["bore_mm"]
+                    and r["B"] > r["web"]
+                )
+            else:
+                ok = (
+                    r["D"] / 2 < r["h1"] < r["H"]
+                    and r["K"] + r["d"] / 2 < min(r["G1"], r["G2"])
+                    and r["i"] + r["d"] < r["F"]
+                )
+        else:
+            r = c
+            ok = (
+                1 < r["od_min"] < r["od_max"]
+                and 0 < r["id_min"] < r["id_max"] < 1
+                and 0 < r["height_min"] < r["height_max"] <= 1
+                and 0 < r["angle_min_deg"] < r["angle_max_deg"]
+            )
+        rows.append(_flag(r, ok, issues, "reviewed geometry constraints"))
+    if not rows:
+        raise ValueError(f"Missing transcription for {spec['id']}")
+    return rows, issues
+
+
+for family, title, zh, table, pages, cols, extra in [
+    (
+        "shoe_brake",
+        "Brake wheel 200",
+        "制动轮",
+        "7-4-37",
+        [786],
+        "designation D B D1 D2 d1 d2 web bore_mm L holes",
+        {"standard": "JB/ZQ 4389—2006", "cites": "JB/ZQ 4389", "year": 2006},
+    ),
+    (
+        "shoe_brake",
+        "Ed thruster pins",
+        "推动器销孔",
+        "7-4-29",
+        [777, 778],
+        "designation pin_pitch upper_pin lower_pin upper_width lower_width fork_gap upper_end lower_end",
+        {"no_standard": True},
+    ),
+    (
+        "shoe_brake",
+        "YWZ4 drum brake",
+        "电力液压块式制动器",
+        "7-4-15",
+        [754, 755],
+        "designation thruster D h1 G1 G2 K i d F n b H release_mm",
+        {"no_standard": True},
+    ),
+    (
+        "jaw_clutch",
+        "Rectangular jaw ratios",
+        "矩形牙嵌离合器比例",
+        "7-3-10",
+        [622],
+        "designation od_min od_max id_min id_max height_min height_max angle_min_deg angle_max_deg root_clearance_mm",
+        {"no_standard": True},
+    ),
+    *[
+        (
+            "disc_brake",
+            model + " mounting",
+            "盘式制动器安装尺寸 " + model,
+            table,
+            pages,
+            "designation bore_mm D hub L K pilot setback b holes hole_mm",
+            dict(model=model, example_bore=bore, standard=std + "—2004", cites=std, year=2004),
+        )
+        for model, bore, std, table, pages in [
+            ("QPZ5-3", 80, "JB/T 10469.1", "7-4-60", [812, 813]),
+            ("QPBZ12-3", 200, "JB/T 10469.2", "7-4-61", [814, 815]),
+            ("QPWZ8-2", 90, "JB/T 10469.3", "7-4-62", [815, 816]),
+        ]
+    ],
+]:
+    SPECS.append(
+        {
+            **_OCR,
+            **extra,
+            "id": title,
+            "family": family,
+            "title": title,
+            "title_zh": zh,
+            "description_en": title,
+            "description_zh": zh,
+            "vol": 2,
+            "pages": pages,
+            "table": table,
+            "extract": brake_rows,
+            "columns": {k: k for k in cols.split()},
+        }
+    )

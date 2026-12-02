@@ -17,6 +17,12 @@
 
 ## Screenshots
 
+### Brakes and clutches
+
+![Closed drum brake, engaged jaw clutch and disc brake mounting geometry in the workbench](docs/images/gallery/brakes.png)
+
+`shoe_brake` shows a Ø200 YWZ4 wheel, shoes, arms, spring and simplified Ed23/5 thruster in the closed pose. `jaw_clutch` engages two five-tooth halves on a Ø40 bore, with a guide key in the sliding hub. `disc_brake` models the mounting flange and shaft hub of three handbook examples, not the friction pack. These models check static fit, not braking torque or engagement under load.
+
 ### Hoisting and conveyor parts
 
 ![Single hook, cast sheave block, grooved drum and three-roller trough in the workbench](docs/images/gallery/hoisting.png)
