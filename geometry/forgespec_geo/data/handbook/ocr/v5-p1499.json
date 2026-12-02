@@ -1,0 +1,113 @@
+{
+ "volume": 5,
+ "page": 1499,
+ "method": "Vision transcription from the page image; every row checked directly against the printed table.",
+ "tables": [
+  {
+   "caption": "23-4-98 MF",
+   "standard": "ISO 15552",
+   "title": "ISO 15552 connection parts: front/rear flange (bores 32..125)",
+   "columns": [
+    "bore",
+    "E",
+    "FB",
+    "MF",
+    "R",
+    "TF",
+    "UF",
+    "W",
+    "ZF",
+    "ZF_KP"
+   ],
+   "notes": [
+    "Concrete flange sizes of the profile cylinders; ZF_KP is for cylinders with a rod lock. The foot (SA/XA) and trunnion (XL) tables on the same page are not transcribed."
+   ],
+   "rows": [
+    [
+     32,
+     45,
+     7,
+     10,
+     32,
+     64,
+     80,
+     16,
+     130,
+     175
+    ],
+    [
+     40,
+     54,
+     9,
+     10,
+     36,
+     72,
+     90,
+     20,
+     145,
+     198
+    ],
+    [
+     50,
+     65,
+     9,
+     12,
+     45,
+     90,
+     110,
+     25,
+     155,
+     222
+    ],
+    [
+     63,
+     75,
+     9,
+     12,
+     50,
+     100,
+     120,
+     25,
+     170,
+     246
+    ],
+    [
+     80,
+     93,
+     12,
+     16,
+     63,
+     126,
+     150,
+     30,
+     190,
+     285
+    ],
+    [
+     100,
+     110,
+     14,
+     16,
+     75,
+     150,
+     175,
+     35,
+     205,
+     303
+    ],
+    [
+     125,
+     132,
+     16,
+     20,
+     90,
+     180,
+     210,
+     45,
+     245,
+     370
+    ]
+   ]
+  }
+ ]
+}

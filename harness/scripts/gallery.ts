@@ -126,6 +126,8 @@ const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")],
 
 const CYL = { bore_mm: 80, rod_mm: 45, stroke_mm: 200, mounting: "CA", tube_wall_mm: 7.5, head_cap_mm: 75, cap_end_mm: 40, o_ring_section_mm: "3.55", extension_mm: 100 };
 
+const PNEU = { bore_mm: 50, rod_mm: 20, stroke_mm: 100, mounting: "MF1" };
+const GRIP = { cup_diameter_mm: 40, cup_count: 4, plate_length_mm: 300, plate_width_mm: 200, plate_thickness_mm: 12, holder_thread: "M10", holder_diameter_mm: 20, holder_length_mm: 40, cup_height_mm: 20, payload_kg: 2 };
 const TANK = { capacity_l: 100, length_mm: 650, width_mm: 450, height_mm: 500, wall_mm: 5, baffle_height_mm: 260, suction_filter: "TF-40", breather: "EF1-25", return_pipe_od_mm: 25, level_gauge_length_mm: 160 };
 
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
@@ -368,6 +370,16 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       { slug: "size-03", label: "ISO 4401-03, 120 x 100 x 80", spec: one(custom("m", "valve_manifold", { size: "03", length_mm: 120, width_mm: 100, height_mm: 80 })) },
       { slug: "size-05", label: "Size 05, side ports M14x1.5", spec: one(custom("m", "valve_manifold", { size: "05", length_mm: 120, width_mm: 100, height_mm: 80, side_port: "M14x1.5" })) },
       { slug: "size-05-ii", label: "Size 05-II with T_B", spec: one(custom("m", "valve_manifold", { size: "05-II", length_mm: 120, width_mm: 100, height_mm: 80, side_port: "M14x1.5" })) },
+    ],
+  },
+  {
+    category: "pneumatics", title: "ISO 15552 pneumatic cylinders and vacuum grippers (handbook 23-4, 23-7)",
+    items: [
+      { slug: "mf1", tilt: 200, label: "Bore 50, stroke 100, MF1 front flange", spec: one(custom("c", "pneumatic_cylinder", PNEU)) },
+      { slug: "mf2", tilt: 200, label: "MF2 rear flange, O-rings 45x2.65 / 20x2.65, extended 50", spec: spec("Sealed pneumatic cylinder", [
+        custom("c", "pneumatic_cylinder", { ...PNEU, mounting: "MF2", o_ring_section_mm: "2.65", extension_mm: 50 }), std("op", "GB/T 3452.1", "45x2.65"), std("or", "GB/T 3452.1", "20x2.65")],
+        undefined, [at("c", "piston_groove", "op", "axis", "coaxial"), at("c", "rod_groove", "or", "axis", "coaxial")]) },
+      { slug: "gripper", label: "4 x Ø40 cups on 300 x 200, M10 holders", spec: one(custom("g", "vacuum_gripper", GRIP)) },
     ],
   },
   {

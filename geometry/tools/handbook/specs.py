@@ -3024,3 +3024,142 @@ SPECS += [
                  "D": "body diameter, mm", "A": "square flange, mm", "B": "bolt square, mm", "C1": "mm", "C2": "mm", "C3": "mm", "d": "flange holes, mm"},
      "extract": suction_filters},
 ]
+
+
+def _rows_by_bore(caption: str) -> dict[float, dict]:
+    return {c["bore"]: c for _, c in _ocr_rows(caption, "ISO 15552")}
+
+
+def iso15552_cylinders(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Table 23-4-96, single rod with its MF flange. Every column the double-rod continuation also
+    prints must agree with it; where they differ, the single-rod value is kept only if every
+    independent table printing that quantity agrees with it (TG: the flange table and table 23-4-97;
+    SW: C1 of table 23-4-97; B: flange centre hole D and table 23-4-97). Also ZM = 2 WH + l8,
+    W = WH - MF, ZF = WH + l8 + MF, flange TG and E equal the cylinder's, D = B, TG < E and R, TF
+    inside E, UF."""
+    flange, prof = _rows_by_bore("23-4-96 MF"), _rows_by_bore("23-4-97")
+    single, double = {}, {}
+    for _, t in _ocr_tables(["23-4-96"]):
+        target = single if "PL" in t["columns"] else double
+        target.update({r[0]: dict(zip(t["columns"], r)) for r in t["rows"]})
+    independent = {"TG": lambda b: [flange[b]["TG"]] + ([prof[b]["TG"]] if b in prof else []),
+                   "SW": lambda b: [prof[b]["C1"]] if b in prof else [],
+                   "B": lambda b: [flange[b]["D"]] + ([prof[b]["B"]] if b in prof else [])}
+    rows, issues = [], []
+    for bore, s in single.items():
+        d, f = double[bore], flange[bore]
+        r = {"designation": f"{bore:g}", **s, **{k: f[k] for k in ("D", "FB", "R", "MF", "TF", "UF", "L4", "W", "ZF")}, "flange_bolt": f["bolt"], "ZM": d["ZM"]}
+        notes = []
+        for k in ("A", "B", "BG", "E", "KK", "l2", "l3", "l8", "RT", "SW", "TG", "VD", "WH"):
+            if s[k] != d[k]:
+                others = independent.get(k, lambda b: [])(bore)
+                if others and all(o == s[k] for o in others):
+                    notes.append(f"double-rod rows print {k} {d[k]:g}; single-rod {s[k]:g} agrees with {len(others)} independent table(s)")
+                else:
+                    notes.append(f"{k}: single-rod {s[k]:g}, double-rod {d[k]:g}, independent {others}")
+                    r["status"] = "unverified"
+        if notes:
+            r["note"] = "; ".join(notes)
+        ok = (d["ZM"] == 2 * s["WH"] + s["l8"] and f["W"] == s["WH"] - f["MF"] and f["ZF"] == s["WH"] + s["l8"] + f["MF"]
+              and f["TG"] == s["TG"] and f["E"] == s["E"] and f["D"] == s["B"] and s["TG"] < s["E"] and f["R"] < f["E"] and f["TF"] < f["UF"])
+        _flag(r, ok and r.get("status") != "unverified", issues, "single/double rows agree or are resolved by an independent table, ZM = 2WH + l8, W = WH - MF, ZF = WH + l8 + MF, flange TG/E/D match")
+        rows.append(r)
+    return rows, issues
+
+
+def iso15552_profile_cylinders(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Table 23-4-97 single rod with the table 23-4-98 flange. The double-rod rows must agree except
+    ZM; where MM differs, the single-rod value is kept only if it is larger than both the rod thread
+    KK and the wrench flat C1 of the same row while the double-rod value is not. The ISO columns must
+    equal table 23-4-96 (AM = A, B, KK, TG, RT, VA, WH, L2 = l8, C1 = SW), the minima and maxima
+    must hold (BG, PL, VD at least, E at most), ZJ = WH + L2, and the flange FB, MF, R, TF, W, ZF
+    must equal table 23-4-96 with E and UF within its maxima."""
+    iso = {}
+    for _, t in _ocr_tables(["23-4-96"]):
+        if "PL" in t["columns"]:
+            iso.update({r[0]: dict(zip(t["columns"], r)) for r in t["rows"]})
+    iso_f = _rows_by_bore("23-4-96 MF")
+    double, f98 = _rows_by_bore("23-4-97 double"), _rows_by_bore("23-4-98 MF")
+    rows, issues = [], []
+    for bore, s in _rows_by_bore("23-4-97").items():
+        d, f, i, fi = double[bore], f98[bore], iso[bore], iso_f[bore]
+        r = {"designation": f"{bore:g}", **s, "ZM": d["ZM"], "flange_E": f["E"], "flange_UF": f["UF"]}
+        kk = _metric(s["KK"])[0]
+        ok = all(s[k] == d[k] for k in s if k != "MM")
+        if s["MM"] != d["MM"]:
+            ok &= s["MM"] > max(kk, s["C1"]) >= d["MM"]
+            r["note"] = (f"double-rod rows print MM {d['MM']:g}, which is not larger than the rod thread {s['KK']} and the wrench flat C1 {s['C1']:g} "
+                         f"of the same row; the single-rod MM {s['MM']:g} is used")
+        ok &= (s["AM"] == i["A"] and all(s[k] == i[k] for k in ("B", "KK", "TG", "RT", "VA", "WH")) and s["L2"] == i["l8"] and s["C1"] == i["SW"]
+               and s["BG"] >= i["BG"] and s["PL"] >= i["PL"] and s["VD"] >= i["VD"] and s["E"] <= i["E"] and s["ZJ"] == s["WH"] + s["L2"]
+               and all(f[k] == fi[k] for k in ("FB", "MF", "R", "TF", "W", "ZF")) and f["E"] <= fi["E"] and f["UF"] <= fi["UF"] and s["MM"] < bore)
+        rows.append(_flag(r, ok, issues, "single/double rows agree, ISO columns equal table 23-4-96, minima/maxima, ZJ = WH + L2, flange matches table 23-4-96"))
+    return rows, issues
+
+
+def pipe_threads(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """GB/T 7307 (table 6-1-28): P = 25.4 / n, h = 0.640327 P, d2 = d - 0.640327 P and
+    d1 = d - 1.280654 P to the printed rounding, and d rising."""
+    rows, issues, last = [], [], 0.0
+    for _, c in _ocr_rows("6-1-28", "GB/T 7307—2001"):
+        p = 25.4 / c["n"]
+        r = {"designation": f"G{c['size']}", **{k: c[k] for k in ("size", "n", "P", "h", "r", "d", "d2", "d1")}}
+        ok = (abs(c["P"] - p) < 6e-4 and abs(c["h"] - 0.640327 * p) < 6e-4 and abs(c["d2"] - (c["d"] - 0.640327 * p)) < 1.5e-3
+              and abs(c["d1"] - (c["d"] - 1.280654 * p)) < 1.5e-3 and c["d"] > last)
+        rows.append(_flag(r, ok, issues, "P = 25.4/n, h, d2 and d1 from d and P, d rising"))
+        last = c["d"]
+    return rows, issues
+
+
+def vacuum_cups(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Standard round vacuum cups (p1648): effective diameter below the cup diameter, and effective
+    diameter, force, volume, workpiece radius and mass all rising with the cup."""
+    rows, issues, prev = [], [], None
+    for _, c in _ocr_rows("标准圆形吸盘的主要技术参数", None):
+        r = {"designation": f"{c['diameter']:g}", **{k: v for k, v in c.items() if k != "height_comp"}}
+        ok = c["effective_diameter"] < c["diameter"] and _metric(c["thread"]) is not None
+        ok &= prev is None or all(c[k] > prev[k] for k in ("diameter", "effective_diameter", "force_07", "volume", "min_radius", "mass"))
+        rows.append(_flag(r, ok, issues, "effective diameter < cup diameter, every column rising"))
+        prev = c
+    return rows, issues
+
+
+_PNEU = {**_OCR, "vol": 5, "key": "designation", "family": "pneumatic_cylinder"}
+SPECS += [
+    {**_PNEU, "id": "ISO 15552", "year": None, "iso": None, "pages": [1496, 1497], "table": "23-4-96",
+     "title": "Pneumatic fluid power - Cylinders with detachable mountings, bores 32 to 320 mm - Basic, mounting and accessories dimensions",
+     "title_zh": "ISO 15552 标准普通型气缸基本尺寸及前后法兰安装尺寸",
+     "description_zh": "表23-4-96 缸径 32~320 共 11 行单出杆基本尺寸 A、B、BG、E、KK、l2、l3、l8、PL、RT、SW、TG、VA、VD、WH，双出杆 ZM，以及 MF1/MF2 前后法兰 D、FB、R、MF、TF、UF、L4、螺钉、W、ZF。表中无活塞杆径和油口。",
+     "description_en": "The 11 bores 32..320 of table 23-4-96: single-rod A, B, BG, E, KK, l2, l3, l8, PL, RT, SW, TG, VA, VD, WH, double-rod ZM, and the MF1/MF2 flange D, FB, R, MF, TF, UF, L4, screws, W and ZF. The table gives no rod diameter and no ports.",
+     "columns": {"designation": "bore as text", "bore": "mm", "A": "rod thread length, mm", "B": "front spigot d11 (rear BA), mm", "BG": "mounting thread depth, min, mm", "E": "square cap, max, mm",
+                 "KK": "rod thread", "l2": "mm", "l3": "max, mm", "l8": "cap faces apart, mm + stroke", "PL": "port centre from the cap face, min, mm", "RT": "4 mounting threads per cap face",
+                 "SW": "rod wrench flat, mm", "TG": "mounting thread square pitch, mm", "VA": "rear spigot length, mm", "VD": "front spigot length, min, mm", "WH": "front face to rod shoulder, mm",
+                 "D": "flange centre hole H11, mm", "FB": "flange frame holes H13, mm", "R": "frame-hole pitch across E, mm", "MF": "flange thickness, mm", "TF": "frame-hole pitch along UF, mm",
+                 "UF": "flange length, max, mm", "L4": "screw counterbore depth, mm", "W": "front flange face to rod shoulder, mm", "ZF": "rod shoulder to rear flange face, mm + stroke",
+                 "flange_bolt": "cylinder screws", "ZM": "double rod: rod shoulders apart, mm + 2 strokes", "note": "how a single/double-rod disagreement was resolved"},
+     "extract": iso15552_cylinders},
+    {**_PNEU, "id": "ISO 15552 profile cylinder", "no_standard": True, "year": None, "iso": "ISO 15552", "pages": [1498, 1499], "table": "23-4-97, 23-4-98",
+     "title": "ISO 15552 profile cylinders, bores 32 to 125 mm, and their flange", "title_zh": "ISO 15552 标准型材气缸（φ32~125）及法兰连接件尺寸",
+     "description_zh": "表23-4-97 缸径 32~125 共 7 行型材气缸：活塞杆 MM、油口 EE（G 螺纹）、AM、B、BG、E、J2、J3、KK、L1、L2、L7、PL、RT、TG、VA、VD、WH、ZJ、扳手 C1~C3、双出杆 ZM，及表23-4-98 法兰实际宽 E 与长 UF。",
+     "description_en": "The seven bores 32..125 of table 23-4-97 profile cylinders: rod MM, G-thread ports EE, AM, B, BG, E, J2, J3, KK, L1, L2, L7, PL, RT, TG, VA, VD, WH, ZJ, wrench sizes C1..C3, double-rod ZM, and the actual flange width E and length UF of table 23-4-98.",
+     "columns": {"designation": "bore as text", "bore": "mm", "AM": "rod thread length, mm", "B": "front spigot d11, mm", "BG": "mounting thread depth, mm", "E": "square body, mm", "EE": "port thread (GB/T 7307 G)",
+                 "J2": "mm", "J3": "mm", "KK": "rod thread", "L1": "mm", "L2": "cap faces apart, mm + stroke", "L7": "mm", "MM": "rod diameter f8, mm", "PL": "port centre from the cap face, mm",
+                 "RT": "mounting thread", "TG": "mounting thread square pitch, mm", "VA": "rear spigot length, mm", "VD": "front spigot length, mm", "WH": "front face to rod shoulder, mm",
+                 "ZJ": "rear face to rod shoulder, mm + stroke", "C1": "rod wrench flat, mm", "C2": "rod-end nut, mm", "C3": "hexagon socket, mm", "ZM": "double rod, mm + 2 strokes",
+                 "flange_E": "flange width (table 23-4-98), mm", "flange_UF": "flange length (table 23-4-98), mm", "note": "how a single/double-rod disagreement was resolved"},
+     "extract": iso15552_profile_cylinders},
+    {**_OCR, "id": "GB/T 7307", "year": 2001, "vol": 2, "pages": [59], "iso": "ISO 228-1", "table": "6-1-28", "family": "pneumatic_cylinder",
+     "title": "55 degree non-sealing pipe threads", "title_zh": "55°非密封管螺纹",
+     "description_zh": "表6-1-28 尺寸代号 1/16~6 共 24 种 G 螺纹：每 25.4mm 牙数 n、螺距 P、牙高 h、圆弧半径 r、大径 d、中径 d2、小径 d1，按「G1/4」查。",
+     "description_en": "The 24 G threads 1/16..6 of table 6-1-28: threads per 25.4 mm n, pitch P, depth h, root radius r, major d, pitch d2 and minor d1 diameters, keyed 'G1/4'.",
+     "columns": {"designation": "G + size code", "size": "size code", "n": "threads per 25.4 mm", "P": "pitch, mm", "h": "thread depth, mm", "r": "root radius, mm",
+                 "d": "major diameter d = D, mm", "d2": "pitch diameter, mm", "d1": "minor diameter, mm"},
+     "extract": pipe_threads},
+    {**_OCR, "id": "Vacuum cup", "no_standard": True, "year": None, "iso": None, "vol": 5, "pages": [1648], "table": "标准圆形吸盘的主要技术参数", "family": "vacuum_gripper",
+     "title": "Standard round vacuum cups", "title_zh": "标准圆形真空吸盘主要技术参数",
+     "description_zh": "第23篇7章3.3节例1所附表：标准圆形吸盘直径 20~50 共 4 种的接口螺纹、有效吸盘直径、-0.7bar 下脱离力、吸盘容积、工件最小半径与质量。未给出吸盘高度等外形尺寸。厂商产品数据。",
+     "description_en": "The table after example 1 of section 23-7 3.3: four standard round cups Ø20..50 with connection thread, effective diameter, breakaway force at -0.7 bar, cup volume, smallest workpiece radius and mass. No cup height or outline is given. Vendor data.",
+     "columns": {"designation": "cup diameter as text", "diameter": "mm", "thread": "connection thread", "effective_diameter": "mm", "force_07": "breakaway force at -0.7 bar, N",
+                 "volume": "cup volume, cm3", "min_radius": "smallest workpiece radius R, mm", "mass": "g"},
+     "extract": vacuum_cups},
+]

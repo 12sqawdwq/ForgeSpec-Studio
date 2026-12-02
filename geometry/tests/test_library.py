@@ -240,3 +240,14 @@ def test_tank_values_from_volume_5_page_images():
     r = L.get("TF suction filter", "TF-100")
     assert [r[k] for k in ("L1", "L2", "L3", "H", "M", "D", "A", "B", "d")] == [188, 98, 40, 33, "M42x2", 75, 90, 70.7, 9]
     assert L.get("TF suction filter", "TF-160")["d"] == 11
+
+
+def test_pneumatic_values_from_volume_5_page_images():
+    r = L.get("ISO 15552", "50")
+    assert [r[k] for k in ("A", "B", "E", "KK", "l8", "RT", "TG", "WH", "FB", "MF", "TF", "R", "W", "ZF", "ZM")] == [32, 40, 70, "M16x1.5", 106, "M8", 46.5, 37, 9, 12, 90, 45, 25, 155, 180]
+    assert L.get("ISO 15552", "160")["status"] == "unverified"  # B printed 55 single-rod, 65 double-rod and flange D
+    p = L.get("ISO 15552 profile cylinder", "50")
+    assert [p[k] for k in ("MM", "EE", "E", "L2", "ZJ", "PL", "flange_E", "flange_UF")] == [20, "G1/4", 64, 106, 143, 14, 65, 110]
+    assert [L.get("GB/T 7307", "G1/4")[k] for k in ("n", "d", "d1")] == [19, 13.157, 11.445]
+    assert [L.get("Vacuum cup", "40")[k] for k in ("thread", "effective_diameter", "force_07", "volume")] == ["M6x1", 26.5, 69.6, 1.566]
+    assert len(L.rows("GB/T 7307")) == 24 and len(L.rows("ISO 15552 profile cylinder")) == 7

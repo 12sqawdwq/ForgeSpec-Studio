@@ -110,6 +110,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Bore 80 tie-rod cylinder, CA eye mounting, and a cylinder with seated O-rings](docs/images/gallery/hydraulic-cylinders.png)
 
+**Pneumatic cylinders and vacuum grippers**: `pneumatic_cylinder` builds ISO 15552 cylinders, bores 32–125, from handbook tables 23-4-96/97/98 with GB/T 2349 strokes, GB/T 7307 G ports and an optional MF1/MF2 flange whose `frame_holes` take bolts; `mount_from_standard` compares the built flange-to-rod-shoulder distance with W or ZF. Optional pneumatic O-ring grooves. `vacuum_gripper` puts the handbook's standard round cups (Ø20–50, p1648) on a plate with threaded holders, washers and nuts, and checks the fastener count, cup clearance and the table 23-7-9 holding force. Cup height, holder size and plate thickness are user inputs. [Coverage](docs/handbook-coverage.md#pneumatic-cylinders-and-vacuum-grippers).
+
+![ISO 15552 bore 50 cylinders with MF1 and MF2 flanges, and a four-cup vacuum gripper](docs/images/gallery/pneumatics.png)
+
 **Linear guides and carriages**: `linear_rail` and `linear_carriage` use exact JB/T 7175.3 sizes 20–65. The table supplies rail width, hole pitch and carriage mounting dimensions; rail height, carriage overall length and bottom clearance remain explicit user inputs. Mate `slide` interfaces with `prismatic` and the carriage `mount` to a plate. Checks cover matching sizes, travel limits and parallel rails. Simplified rectangular rails and U-section carriages omit rolling elements and returns. The gallery uses demonstration height 18, carriage length 70, bottom clearance 4 and rail spacing 150 mm. [Coverage](docs/handbook-coverage.md#linear-guides-and-carriages).
 
 ![Size 20 rail, carriage and two rails with four carriages](docs/images/gallery/linear-guides.png)

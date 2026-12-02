@@ -1,0 +1,305 @@
+{
+ "description": {
+  "zh": "表6-1-28 尺寸代号 1/16~6 共 24 种 G 螺纹：每 25.4mm 牙数 n、螺距 P、牙高 h、圆弧半径 r、大径 d、中径 d2、小径 d1，按「G1/4」查。",
+  "en": "The 24 G threads 1/16..6 of table 6-1-28: threads per 25.4 mm n, pitch P, depth h, root radius r, major d, pitch d2 and minor d1 diameters, keyed 'G1/4'."
+ },
+ "source_note": {
+  "zh": "数据摘自机械设计手册（第六版）第 2 卷第 59 页「6-1-28」，手册注明摘自 GB/T 7307—2001，对应 ISO 228-1。按页图逐格视觉转录到 data/handbook/ocr/，再由 geometry/tools/handbook/extract.py 整理并校验；status 为 checked 表示全部行通过校验，unverified 的行系统不使用。",
+  "en": "Extracted from the Machinery Design Handbook, 6th ed. (Cheng Daxian), vol. 2, p. 59, table \"6-1-28\", which the handbook cites as GB/T 7307—2001 (ISO counterpart: ISO 228-1). The table was transcribed cell by cell from page images into data/handbook/ocr/, then assembled and checked by geometry/tools/handbook/extract.py; status \"checked\" means every row passed the checks, and rows marked \"unverified\" are never used."
+ },
+ "id": "GB/T 7307",
+ "layer": "L1",
+ "title": "55 degree non-sealing pipe threads",
+ "title_zh": "55°非密封管螺纹",
+ "year": 2001,
+ "iso": "ISO 228-1",
+ "family": "pneumatic_cylinder",
+ "key": "designation",
+ "columns": {
+  "designation": "G + size code",
+  "size": "size code",
+  "n": "threads per 25.4 mm",
+  "P": "pitch, mm",
+  "h": "thread depth, mm",
+  "r": "root radius, mm",
+  "d": "major diameter d = D, mm",
+  "d2": "pitch diameter, mm",
+  "d1": "minor diameter, mm"
+ },
+ "source": {
+  "handbook": "机械设计手册（第六版）",
+  "volume": 2,
+  "pages": [
+   59
+  ],
+  "table": "6-1-28"
+ },
+ "status": "checked",
+ "issues": [],
+ "rows": [
+  {
+   "designation": "G1/16",
+   "size": "1/16",
+   "n": 28,
+   "P": 0.907,
+   "h": 0.581,
+   "r": 0.125,
+   "d": 7.723,
+   "d2": 7.142,
+   "d1": 6.561
+  },
+  {
+   "designation": "G1/8",
+   "size": "1/8",
+   "n": 28,
+   "P": 0.907,
+   "h": 0.581,
+   "r": 0.125,
+   "d": 9.728,
+   "d2": 9.147,
+   "d1": 8.566
+  },
+  {
+   "designation": "G1/4",
+   "size": "1/4",
+   "n": 19,
+   "P": 1.337,
+   "h": 0.856,
+   "r": 0.184,
+   "d": 13.157,
+   "d2": 12.301,
+   "d1": 11.445
+  },
+  {
+   "designation": "G3/8",
+   "size": "3/8",
+   "n": 19,
+   "P": 1.337,
+   "h": 0.856,
+   "r": 0.184,
+   "d": 16.662,
+   "d2": 15.806,
+   "d1": 14.95
+  },
+  {
+   "designation": "G1/2",
+   "size": "1/2",
+   "n": 14,
+   "P": 1.814,
+   "h": 1.162,
+   "r": 0.249,
+   "d": 20.955,
+   "d2": 19.793,
+   "d1": 18.631
+  },
+  {
+   "designation": "G5/8",
+   "size": "5/8",
+   "n": 14,
+   "P": 1.814,
+   "h": 1.162,
+   "r": 0.249,
+   "d": 22.911,
+   "d2": 21.749,
+   "d1": 20.587
+  },
+  {
+   "designation": "G3/4",
+   "size": "3/4",
+   "n": 14,
+   "P": 1.814,
+   "h": 1.162,
+   "r": 0.249,
+   "d": 26.441,
+   "d2": 25.279,
+   "d1": 24.117
+  },
+  {
+   "designation": "G7/8",
+   "size": "7/8",
+   "n": 14,
+   "P": 1.814,
+   "h": 1.162,
+   "r": 0.249,
+   "d": 30.201,
+   "d2": 29.039,
+   "d1": 27.877
+  },
+  {
+   "designation": "G1",
+   "size": "1",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 33.249,
+   "d2": 31.77,
+   "d1": 30.291
+  },
+  {
+   "designation": "G1 1/8",
+   "size": "1 1/8",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 37.897,
+   "d2": 36.418,
+   "d1": 34.939
+  },
+  {
+   "designation": "G1 1/4",
+   "size": "1 1/4",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 41.91,
+   "d2": 40.431,
+   "d1": 38.952
+  },
+  {
+   "designation": "G1 1/2",
+   "size": "1 1/2",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 47.803,
+   "d2": 46.324,
+   "d1": 44.845
+  },
+  {
+   "designation": "G1 3/4",
+   "size": "1 3/4",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 53.746,
+   "d2": 52.267,
+   "d1": 50.788
+  },
+  {
+   "designation": "G2",
+   "size": "2",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 59.614,
+   "d2": 58.135,
+   "d1": 56.656
+  },
+  {
+   "designation": "G2 1/4",
+   "size": "2 1/4",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 65.71,
+   "d2": 64.231,
+   "d1": 62.752
+  },
+  {
+   "designation": "G2 1/2",
+   "size": "2 1/2",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 75.184,
+   "d2": 73.705,
+   "d1": 72.226
+  },
+  {
+   "designation": "G2 3/4",
+   "size": "2 3/4",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 81.534,
+   "d2": 80.055,
+   "d1": 78.576
+  },
+  {
+   "designation": "G3",
+   "size": "3",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 87.884,
+   "d2": 86.405,
+   "d1": 84.926
+  },
+  {
+   "designation": "G3 1/2",
+   "size": "3 1/2",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 100.33,
+   "d2": 98.851,
+   "d1": 97.372
+  },
+  {
+   "designation": "G4",
+   "size": "4",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 113.03,
+   "d2": 111.551,
+   "d1": 110.072
+  },
+  {
+   "designation": "G4 1/2",
+   "size": "4 1/2",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 125.73,
+   "d2": 124.251,
+   "d1": 122.772
+  },
+  {
+   "designation": "G5",
+   "size": "5",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 138.43,
+   "d2": 136.951,
+   "d1": 135.472
+  },
+  {
+   "designation": "G5 1/2",
+   "size": "5 1/2",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 151.13,
+   "d2": 149.651,
+   "d1": 148.172
+  },
+  {
+   "designation": "G6",
+   "size": "6",
+   "n": 11,
+   "P": 2.309,
+   "h": 1.479,
+   "r": 0.317,
+   "d": 163.83,
+   "d2": 162.351,
+   "d1": 160.872
+  }
+ ]
+}

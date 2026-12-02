@@ -110,10 +110,11 @@ def run_checks(job) -> list[dict[str, Any]]:
 
             for name, passed, message in manifolds.part_checks(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
-        if part.get("family") in ("hydraulic_cylinder", "hydraulic_tank"):
-            from . import hydraulics, tanks
+        if part.get("family") in ("hydraulic_cylinder", "hydraulic_tank", "pneumatic_cylinder", "vacuum_gripper"):
+            from . import hydraulics, pneumatics, tanks
 
-            checker = hydraulics.part_checks if part["family"] == "hydraulic_cylinder" else tanks.part_checks
+            checker = {"hydraulic_cylinder": hydraulics.part_checks, "hydraulic_tank": tanks.part_checks,
+                       "pneumatic_cylinder": pneumatics.part_checks, "vacuum_gripper": pneumatics.gripper_checks}[part["family"]]
             for name, passed, message in checker(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
             solids = shape.solids()
@@ -366,16 +367,16 @@ def _seal_checks(design, parts, inst) -> tuple[set[frozenset], list[dict[str, An
         ring = next((p for _, p in ends if p["kind"] == "standard" and p["standard"]["standard"] == "GB/T 3452.1"), None)
         gland = next(((e, p) for e, p in ends if p["kind"] == "custom" and (
             e["interface"] == "groove" and resolve_family(p.get("family") or "") in ("o_ring_piston", "o_ring_rod_gland")
-            or e["interface"] in ("piston_groove", "rod_groove") and p.get("family") == "hydraulic_cylinder")), None)
+            or e["interface"] in ("piston_groove", "rod_groove") and p.get("family") in ("hydraulic_cylinder", "pneumatic_cylinder"))), None)
         if ring is None or gland is None:
             continue
         seated.add(frozenset(e["instanceId"] for e, _ in ends))
         rv, gv = _values(ring), _values(gland[1])
         family = resolve_family(gland[1].get("family") or "")
-        if family == "hydraulic_cylinder":
-            from . import hydraulics
+        if family in ("hydraulic_cylinder", "pneumatic_cylinder"):
+            from . import hydraulics, pneumatics
 
-            gv = hydraulics.gland_values(gv, gland[0]["interface"])
+            gv = (hydraulics if family == "hydraulic_cylinder" else pneumatics).gland_values(gv, gland[0]["interface"])
             family = gv["family"]
         d1, d2 = rv.get("inner_diameter_mm"), rv.get("cross_section_mm")
         t, gd = gv.get("groove_depth_mm"), gv.get("groove_diameter_mm")
