@@ -210,6 +210,8 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
           <Questions
             key={state.questions.map((q) => q.id).join()}
             questions={state.questions}
+            sessionId={state.id}
+            images={state.images}
             design={design}
             running={state.running}
             submitting={actions.answers.isPending}

@@ -301,6 +301,19 @@ async function clarifySession(db: string) {
   return { ...ctx, s: ctx.sessions.get(created.id)! };
 }
 
+test("a recommended dimension cannot authorize dropping an unmapped shape", async () => {
+  const { s, app } = await clarifySession("plan-gap.db");
+  s.state.design!.imageGaps = [{ id: "ears", message: "Four mounting ears are not represented by the flange family.", evidence: [] }];
+  const analysis = await s.reanalyze();
+  s.recordQuestions(analysis.questions.map((q) => q.gapIds.includes("image:ears")
+    ? { ...q, options: [{ label: "Exclude ears", value: "exclude", recommended: true }] } : q));
+  await s.answer([], true);
+  assert.deepEqual(s.state.questions.map((q) => q.gapIds), [["image:ears"]]);
+  assert.equal(s.state.questions[0].options.some((o) => o.recommended), false);
+  assert.equal(s.state.running, false);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, {method: "POST"})).status, 409);
+});
+
 test("a structural analysis error replaces stale gaps and goes back to the model, not to the user", async () => {
   const { s, faux, idle } = await clarifySession("structure.db");
   s.state.design!.assembly.mates[0].b.interface = "no_such_face";
@@ -371,6 +384,47 @@ test("a model that loops on set_params runs out of tool budget and code asks the
 const png = (n = 64) => Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(n, 7)]);
 const jpeg = (n = 64) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(n, 3)]);
 const upload = (name: string, mime: string, data: Buffer, role?: string) => ({ name, mime, data: data.toString("base64"), ...(role ? { role } : {}) });
+
+test("follow-up views of one dimension retain both crops and require confirmation before the assembly builds", async () => {
+  const prompts: string[] = [];
+  const server = createServer(async (req, res) => {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    prompts.push(JSON.parse(body).messages[0].content[1].text);
+    const content = JSON.stringify({ kind: "drawing", view: { value: "top", confidence: 1 }, summary: "Hole edge distance",
+      features: [{ kind: "hole", partId: "block", param: "edge_distance_mm", axis: "x", box: [100, 100, prompts.length === 1 ? 200 : 250, 200] }],
+      texts: [], scaleRefs: [{ kind: "stated_dimension", description: "10 mm span", lengthMm: 10, axis: "x", box: [500, 400, 600, 500] }] });
+    res.end(JSON.stringify({ choices: [{ message: { content } }] }));
+  });
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  try {
+    const { app, idle, faux, sessions } = setup("supplement.db", {url: `http://127.0.0.1:${(server.address() as any).port}`, key: "test", model: "fixture"});
+    faux.setResponses([call("decompose", BLOCK_DECOMPOSITION), call("analyze_gaps"), call("ask_user", { questions: GAPS.map(id => ({gapIds: [id], text: id})) })]);
+    const { id } = await (await app.request("/api/sessions", json({prompt: "Mounting block"}))).json() as SessionState;
+    await idle();
+    const s = sessions.get(id)!;
+    const add = async (name: string) => {
+      const image = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png"));
+      assert.equal((await app.request(`/api/sessions/${id}/images`, json({images: [upload(name, "image/png", image)]}))).status, 202);
+      await idle();
+    };
+    await add("first.png");
+    const edge = () => s.state.design!.parts[0].params.find(p => p.name === "edge_distance_mm")!;
+    assert.equal(edge().source, "measured");
+    assert.deepEqual(s.state.questions.map(q => q.gapIds), [[GAPS[1]]]);
+    await add("second.png");
+    assert.equal(prompts.length, 2);
+    assert.match(prompts[1], /"partId":"block".*"edge_distance_mm"/);
+    const conflict = s.state.gaps.find(g => g.ruleId === "survey.conflict")!;
+    const question = s.state.questions.find(q => q.gapIds.includes(conflict.id))!;
+    assert.deepEqual(question.regions, s.state.images.map((im, i) => ({imageId: im.id, box: [130, 39, i ? 324 : 259, 78]})));
+    assert.equal((await app.request(`/api/sessions/${id}/build`, {method: "POST"})).status, 409);
+    await s.answer([{questionId: question.id, value: "12"}]);
+    await add("third.png");
+    assert.deepEqual([edge().source, edge().value], ["user", 12]);
+    assert.deepEqual(s.state.questions.map(q => q.gapIds), [[GAPS[1]]]);
+  } finally { server.close(); }
+});
 
 test("images: stored per session, observed before decompose, served, kept out of the model's context, and added later", async () => {
   const content = JSON.stringify({ kind: "drawing", view: { value: "unknown", confidence: 0 }, features: [{kind: "body", box: [0,0,1000,1000]}], texts: [], scaleRefs: [], summary: "Block outline." });

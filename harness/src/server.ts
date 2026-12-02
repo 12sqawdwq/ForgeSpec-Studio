@@ -104,6 +104,7 @@ export function createApp(deps: Deps) {
   app.post("/api/sessions/:id/answers", async (c) => {
     const s = get(c.req.param("id"));
     if (!s) return c.json({ error: "not found" }, 404);
+    if (s.state.running) return c.json({ error: "session is running" }, 409);
     const body = await c.req.json().catch(() => ({}));
     if (pendingObservation(s)) return c.json(observationConflict, 409);
     track(s.answer(Array.isArray(body?.answers) ? body.answers : [], Boolean(body?.acceptRecommended)));
@@ -161,6 +162,7 @@ export function createApp(deps: Deps) {
     const s = get(c.req.param("id"));
     if (!s) return c.json({ error: "not found" }, 404);
     if (pendingObservation(s)) return c.json(observationConflict, 409);
+    if (s.state.running) return c.json({ error: "session is running" }, 409);
     if (!s.state.design) return c.json({ gaps: [], error: "no design yet" }, 409);
     await s.reanalyze();
     const gaps = s.state.gaps.filter((g) => g.required);

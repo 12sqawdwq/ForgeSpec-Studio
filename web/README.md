@@ -37,6 +37,7 @@ The mock (`mock/`) is Vite middleware that implements every endpoint and the SSE
 
 ## Layout
 
+- Clarifying questions can show several crops of the original uploads. The outline marks the feature the question refers to; the caption identifies the file and its view. Answer a question, accept its recommendation, or add another view in the activity panel. Required part and assembly gaps share the same build gate.
 - `src/api.ts`: REST client, TanStack Query hooks, and the SSE subscription. `state` events replace the cached session; `text_delta` and `tool` events form a live layer in the activity log until the next snapshot.
 - `src/components/`: top bar (stepper, Appearance menu for theme and language), history drawer, start screen (hero and example library), workbench (the GLB viewer as the stage, with the brief and assembly tree on its left, one sheet of parameters, checks and exports on its right, question cards and the activity log at the bottom), and `Backdrop.tsx`, the animated ASCII scene for each theme.
 - `src/library.ts` and `public/library/`: the start screen's example library; the images are tiles cut from `docs/images/gallery/`.

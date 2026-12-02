@@ -149,7 +149,6 @@ export function useSessionActions(id: string) {
   return {
     answers: useMutation({
       mutationFn: (body: Parameters<typeof api.answers>[1]) => api.answers(id, body),
-      onSuccess: optimisticRunning,
       onError: invalidate,
     }),
     message: useMutation({ mutationFn: (text: string) => api.message(id, text), onSuccess: optimisticRunning }),

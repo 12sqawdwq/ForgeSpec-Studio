@@ -253,7 +253,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       const names = required.map((g) => g.param ?? g.id).join(", ");
       return result(required.length ? `${required.length} required gaps (${names})` : `no required gaps, ${a.gaps.length} assumptions; ready to build`, {
         gaps: a.gaps,
-        suggestedQuestions: a.questions,
+        suggestedQuestions: s.internal.suggestions,
       });
     },
   };

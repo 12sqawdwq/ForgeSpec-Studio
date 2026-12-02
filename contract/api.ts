@@ -129,6 +129,7 @@ export interface Question {
   id: string;
   gapIds: string[];
   partId?: string;
+  regions?: { imageId: string; box: PixelBox }[];
   text: string;
   why: string;
   options: QuestionOption[];
