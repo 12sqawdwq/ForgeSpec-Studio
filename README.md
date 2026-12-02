@@ -23,6 +23,12 @@
 
 `cam_follower` builds the cam face from roller displacement, `geneva` sizes the wheel and crank from the selected slot count, and `four_bar` checks whether the specified input link can make a full turn. The gallery shows one pose per mechanism. The roller has no guide, the Geneva driver has no dwell lock, and the linkage has plain pins without retaining rings. Interference checks apply only to the displayed pose.
 
+### External gear pump rotors (partial assembly)
+
+![Two spur gears and their shafts in the workbench, without the pump housing](docs/images/gallery/pump-rotors.png)
+
+The rotor fixture places two module 3, 12-tooth gears on separate shafts at a nominal centre distance of 36 mm. All four bodies clear the static interference check. The mesh check reports a tooth-thickness allowance, not measured backlash. Face width, bore and shaft lengths are fixture assumptions. This does not verify the pump body and covers, six M8 screws, two locating pins, plain bearings or input shaft seal.
+
 ### Hub and spindle interfaces (partial assemblies)
 
 ![Hub mounting flange and spindle front bearing pack, not complete units](docs/images/gallery/unit-supports.png)

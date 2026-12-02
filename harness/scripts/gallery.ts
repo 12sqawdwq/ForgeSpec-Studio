@@ -132,6 +132,11 @@ const TANK = { capacity_l: 100, length_mm: 650, width_mm: 450, height_mm: 500, w
 
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
   {
+    category: "pump-rotors", title: "Pump rotors only",
+    items: [{ slug: "rotors", label: "Two 12-tooth gears on separate shafts",
+      spec: JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/gear_pump_rotors.json", import.meta.url), "utf8")) }],
+  },
+  {
     category: "unit-supports", title: "Hub and spindle: partial assemblies",
     items: [["hub_mount_interface", "Hub mount only: four M12 screws"], ["spindle_front_support", "Spindle front only: 7010C O pair"]].map(([slug, label]) => ({
       slug, label, spec: JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/${slug}.json`, import.meta.url), "utf8")),
