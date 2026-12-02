@@ -1,0 +1,8 @@
+{
+ "id":"JG rubber isolator", "layer":"L1", "family":"rubber_isolator", "title":"JG reinforced rubber isolator sleeve", "title_zh":"JG 加固形橡胶隔振器", "key":"designation",
+ "description":{"zh":"JG 示意图的中心通孔与高度；不是上下螺纹安装件。","en":"JG axial sleeve geometry; not a double-tapped mount or a selected load rating."},
+ "source_note":{"zh":"第六版第4卷第979页表19-5-18第3行。额定载荷范围与JF、JF-A共用，并非单件额定值。","en":"Row 3 drawing checked on the page image. The rating range spans JG, JF and JF-A and is not an individual product rating."},
+ "source":{"volume":4,"pages":[979],"table":"19-5-18"},"status":"checked","issues":[],
+ "columns":{"designation":"Type","D":"Top outer diameter, mm","d":"Bottom outer diameter, mm","H":"Overall axial height, mm","bore":"Nominal axial bore (H11), mm","range_min_n":"Group rating range lower end, N","range_max_n":"Group rating range upper end, N"},
+ "rows":[{"designation":"JG","D":70,"d":68,"H":53,"bore":12.5,"range_min_n":323.4,"range_max_n":980}]
+}

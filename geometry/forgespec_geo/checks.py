@@ -83,6 +83,12 @@ def run_checks(job) -> list[dict[str, Any]]:
         fmt = lambda xs: " x ".join(f"{x:.2f}" for x in xs)  # noqa: E731 - local formatter
         out.append(_check(f"{pid}:bbox", "part", "pass" if ok else "fail",
                           f"bbox {fmt(actual)} vs params {fmt(expected)}", pid))
+        if part.get('family') in ('y2_motor_frame', 'rubber_isolator'):
+            from .mounts import part_checks
+
+            copies = sum(i.get('qty', 1) for i in inst.values() if i.get('partId') == pid)
+            for name, status, message in part_checks(part['family'], _values(part), shape, copies):
+                out.append(_check(f'{pid}:{name}', 'part', status, message, pid))
         if part.get('family') in ('geneva','cam_follower','four_bar'):
             from .planar import motion_checks
 

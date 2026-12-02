@@ -384,6 +384,13 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "motor-mounts", title: "Mounting interfaces (schematic bodies)",
+    items: [
+      {slug:"motor",tilt:110,label:"Y2-132M-4 B3 | four foot holes",spec:one(custom("frame","y2_motor_frame",{designation:"Y2-132M-4",foot_thickness_mm:12}))},
+      {slug:"isolator",tilt:65,label:"JG | plain sleeve, not a tapped mount",spec:one(custom("mount","rubber_isolator",{designation:"JG"}))},
+    ],
+  },
+  {
     category: "process-parts", title: "Manufacturing rules and material assignment",
     items: [
       {slug:"casting", tilt:185,label:"Sand cast aluminium (not die cast)",spec:one({...custom("shell","cast_shell",{process:"sand_aluminium",length_mm:150,width_mm:100,height_mm:60,radius_mm:3}),material:"aluminium"})},

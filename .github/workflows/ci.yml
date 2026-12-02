@@ -38,6 +38,7 @@ jobs:
       - run: uv run --frozen pytest -q tests/test_sections.py tests/test_process_parts.py tests/test_unit_supports.py tests/test_planar.py
       - run: uv run --frozen pytest -q tests/test_gear_pump_rotors.py
       - run: uv run --frozen pytest -q tests/test_hoisting.py
+      - run: uv run --frozen pytest -q tests/test_mounts.py
 
   harness:
     name: Harness

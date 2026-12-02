@@ -41,6 +41,12 @@ The rotor fixture places two module 3, 12-tooth gears on separate shafts at a no
 
 The hub fixture checks four M12 mounting screws in clearance holes on an illustrative 120 mm pitch circle. The knuckle, flanged bearing races, five M12×1.5 wheel studs, seals and ABS encoder are not included. The spindle fixture seats a 7010C back-to-back pack on a nominal Ø50 journal. With a 10 mm spacer, the distance between the front pair’s load centres is 43.4 mm (10 + 2 × 16.7); this is not the distance to the rear bearing. The bearing pair, spacers and locking hardware are represented by one BOM item. The nominal fit does not establish preload, tolerances or load capacity. The rear NN3008 support, drawbar collet and pulley are not included.
 
+### Motor and isolator mounting interfaces
+
+For motor and isolator mounting interfaces, see the [checked dimensions and mate datums](docs/handbook-coverage.md#motor-and-isolator-mounts). Use `y2_motor_frame` with a reviewed designation and measured foot thickness, or `rubber_isolator` with designation `JG` for a plain sleeve. Neither selects a motor or approves an isolator load.
+
+![Y2 B3 foot pattern and JG sleeve envelope in the workbench](docs/images/gallery/motor-mounts.png)
+
 ### Manufacturing rules and material properties
 
 ![Sand-cast housing, bent bracket, ABS cover and HT250 blank](docs/images/gallery/process-parts.png)

@@ -27,6 +27,9 @@ def test_spring_series_matches_page_523():
     [
         ("GB/T 276", "6206", {"d": 30, "D": 62, "B": 16, "Cr_kN": 19.5}),
         ("Geneva ratios", "4", {"lambda": 0.70711, "zeta": 0.70711}),
+        ("Y2 B3", "Y2-132S-4", {"B": 140, "L": 470}),
+        ("Y2 B3", "Y2-132M-4", {"A": 216, "B": 178, "H": 132, "K": 12, "D": 38, "E": 80}),
+        ("JG rubber isolator", "JG", {"bore": 12.5, "H": 53, "range_max_n": 980}),
         ("Geneva ratios", "9", {"lambda": 0.34202, "zeta": 0.93969}),
         ("Single hook 1.6", "1.6 M M5", {"thread":"M30", "l2":68, "l4":221, "capacity_t":2}),
         ("Cast sheave 12", "125", {"r":6.5,"W":25,"H":20,"B_cast":36}),
