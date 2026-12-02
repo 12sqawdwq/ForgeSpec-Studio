@@ -1,0 +1,101 @@
+{
+ "volume": 4,
+ "page": 131,
+ "method": "vision transcription, checked against the handbook page image",
+ "tables": [
+  {
+   "caption": "17-1-15",
+   "continued": false,
+   "title": "螺塞",
+   "standard": null,
+   "columns": [
+    "d",
+    "D",
+    "D1",
+    "S 公称尺寸",
+    "S 允差",
+    "h",
+    "L",
+    "b",
+    "b1",
+    "C",
+    "d1",
+    "质量/kg"
+   ],
+   "units": {
+    "D": "mm",
+    "D1": "mm",
+    "S 公称尺寸": "mm",
+    "S 允差": "mm",
+    "h": "mm",
+    "L": "mm",
+    "b": "mm",
+    "b1": "mm",
+    "C": "mm",
+    "d1": "mm",
+    "质量/kg": "mm"
+   },
+   "notes": [
+    "Page printed as 17-16. Fractions printed G½, G1, G1¼, G1¾. Figure: hexagon S with flange D, D2 ≈ 0.95S, thread length L, undercut b1 to d1, chamfer C×45°. 材料：Q235A·F."
+   ],
+   "rows": [
+    [
+     "G1/2",
+     "30",
+     "25.4",
+     "22",
+     "-0.52",
+     "13",
+     "15",
+     "4",
+     "4",
+     "0.5",
+     "18",
+     "0.086"
+    ],
+    [
+     "G1",
+     "45",
+     "36.9",
+     "32",
+     "-1.0",
+     "17",
+     "20",
+     "4",
+     "5",
+     "1.5",
+     "29.5",
+     "0.272"
+    ],
+    [
+     "G1-1/4",
+     "55",
+     "47.3",
+     "41",
+     "-1.0",
+     "23",
+     "25",
+     "5",
+     "5",
+     "1.5",
+     "38",
+     "0.553"
+    ],
+    [
+     "G1-3/4",
+     "68",
+     "57.7",
+     "50",
+     "-1.0",
+     "27",
+     "30",
+     "5",
+     "5",
+     "1.5",
+     "50",
+     "1.013"
+    ]
+   ]
+  }
+ ]
+}

@@ -53,6 +53,12 @@ def test_every_file_loads_with_unique_keys():
         ("Felt ring seal", "185", {"d1": 182, "status": "unverified"}),  # printed 182, the series gives 183
         ("JB/ZQ 4245", ">80~120", {"R": 2, "t": 6, "b": 5}),
         ("Bearing cap flange", "72", {"D1": 95, "D2": 115, "d4": "M10", "n1": 4}),
+        ("JB/T 7940.1", "M10x1", {"H": 18, "h": 10, "h1": 7, "S": 11}),
+        ("JB/T 7940.3", "25", {"d": "M14x1.5", "l": 12, "H": 24, "h": 34, "D_A": 41, "D_B": 44}),
+        ("JB/T 7941.1", "32", {"D": 43, "d3": 45, "status": "unverified"}),
+        ("JB/T 7941.2", "10", {"d0": "M16x1.5", "D": 22, "S": 21, "H": 15, "engagement_min": 8}),
+        ("JB/ZQ 4444", "M16x1.5", {"d1": 21, "l": 12, "L": 15, "S": 8, "t_min": 7.5}),
+        ("Gearbox drain plug", "G1/2", {"D": 30, "D1": 25.4, "S": 22, "h": 13, "L": 15}),
         ("GB/T 10412", "A", {"bd": 11, "ha_min": 2.75, "hf_min": 8.7, "e": 15, "f_min": 9, "dd_min": 75}),
         ("GB/T 10412", "SPB", {"bd": 14, "hf_min": 14, "e": 19, "dd_min": 140}),
         ("GB/T 1243", "08A", {"p": 12.7, "d1": 7.92, "b1": 7.85, "pt": 14.38, "Q1_kN": 13.8}),

@@ -2457,3 +2457,165 @@ SPECS += [
      "columns": {"designation": "housing bore D", "D": "housing bore = bearing outside diameter, mm", "D1": "cap bolt circle, mm", "D2": "boss face diameter, mm", "d4": "cap bolt thread", "n1": "number of cap bolts"},
      "extract": cap_flanges},
 ]
+
+
+def _thread_key(text: str) -> str:
+    return text.replace("×", "x").replace(" ", "")
+
+
+def _ocr_rows(caption: str, standard: str | None):
+    """(page, column -> cell) of the transcribed tables with this caption and printed standard."""
+    for page, t in _ocr_tables([caption]):
+        if t.get("standard") == standard:
+            for raw in t["rows"]:
+                yield page, dict(zip(t["columns"], raw))
+
+
+def _metric(thread: str) -> tuple[float, float] | None:
+    m = re.fullmatch(r"M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)", thread)
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def _flag(r: dict, ok: bool, issues: list[str], what: str) -> dict:
+    if not ok:
+        r["status"] = "unverified"
+        issues.append(f"{r['designation']}: {what} does not hold")
+    return r
+
+
+def grease_nipples(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7940.1 straight grease nipples (table 11-1-2, vision transcription): h1 < h < H and the
+    hexagon S over the thread."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("11-1-2", "JB/T 7940.1—1995"):
+        r = {"designation": _thread_key(c["d"]), "d": _thread_key(c["d"]), "H": float(c["H"]), "h": float(c["h"]), "h1": float(c["h1"]),
+             "S": float(c["S 基本尺寸"]), "ball": float(c["钢球"])}
+        size = float(re.match(r"M(\d+)", r["d"]).group(1))
+        rows.append(_flag(r, r["h1"] < r["h"] < r["H"] and r["S"] > size, issues, "h1 < h < H and S > d"))
+    return rows, issues
+
+
+def oil_cups(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7940.3 screw-cap oil cups (table 11-1-2, vision transcription) keyed by minimum capacity.
+    Every row must show H < h, Lmax >= h + l (the cap unscrewed stays over the thread), S under the cap
+    and D rising with the capacity."""
+    rows, issues = [], []
+    prev = None
+    for _, c in _ocr_rows("11-1-2", "JB/T 7940.3—1995"):
+        r = {"designation": c["最小容量/cm3"], "capacity_cm3": float(c["最小容量/cm3"]), "d": _thread_key(c["d"]), "l": float(c["l"]),
+             "H": float(c["H"]), "h": float(c["h"]), "h1": float(c["h1"]), "d1": float(c["d1"]), "D_A": num(c["D A 型"]),
+             "D_B": float(c["D B 型"]), "L_max": float(c["Lmax"]), "S": float(c["S 基本尺寸"])}
+        ok = r["H"] < r["h"] and r["L_max"] >= r["h"] + r["l"] and r["S"] < min(x for x in (r["D_A"], r["D_B"]) if x)
+        if prev:
+            ok = ok and r["capacity_cm3"] > prev["capacity_cm3"] and r["D_B"] >= prev["D_B"]
+        rows.append(_flag(r, ok, issues, "H < h, Lmax >= h + l, S < D and rising capacity and D"))
+        prev = r
+    return rows, issues
+
+
+def press_gauges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7941.1 press-fit round oil gauges (table 11-1-5, vision transcription) keyed by sight hole d:
+    d <= d1 < d2 < d3 < D (window, fitted spigot, steps, head) and H < H1 on every row."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("11-1-5", "JB/T 7941.1—1995"):
+        r = {"designation": c["视孔 d"], "d": float(c["视孔 d"]), "D": float(c["D"]), "d1": float(c["d1"]), "d2": float(c["d2"]), "d3": float(c["d3"]),
+             "H": float(c["H"]), "H1": float(c["H1"]), "o_ring": None if c["O 形圈"] == "—" else c["O 形圈"].replace("×", "x")}
+        ok = r["d"] <= r["d1"] < r["d2"] < r["d3"] < r["D"] and r["H"] < r["H1"]
+        rows.append(_flag(r, ok, issues, f"d <= d1 < d2 < d3 < D (d3 {r['d3']:g}, D {r['D']:g}) and H < H1"))
+    return rows, issues
+
+
+def screw_gauges(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7941.2 screw-in round oil gauges (table 11-1-5, vision transcription) keyed by sight hole d:
+    window d < d1 < thread d0 < hexagon S < head D and h < H on every row."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("11-1-5", "JB/T 7941.2—1995"):
+        thread = _thread_key(c["d0"])
+        r = {"designation": c["视孔 d"], "d": float(c["视孔 d"]), "d0": thread, "D": float(c["D"]), "d1": float(c["d1"]), "S": float(c["S"]),
+             "H": float(c["H"]), "H1": num(c["H1"]), "h": float(c["h"]), "engagement_min": 8.0}
+        ok = r["d"] < r["d1"] < _metric(thread)[0] < r["S"] < r["D"] and r["h"] < r["H"]
+        rows.append(_flag(r, ok, issues, "d < d1 < d0 < S < D and h < H"))
+    return rows, issues
+
+
+def hex_drain_plugs(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """Gearbox drain plugs with a hexagon head (table 17-1-15, vision transcription) keyed by pipe thread:
+    the across-corners D1 must be 2S/sqrt(3) within 0.1 mm and S < D1 < D (flange)."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("17-1-15", None):
+        r = {"designation": c["d"], "d": c["d"], "D": float(c["D"]), "D1": float(c["D1"]), "S": float(c["S 公称尺寸"]), "h": float(c["h"]),
+             "L": float(c["L"]), "b": float(c["b"]), "b1": float(c["b1"]), "C": float(c["C"]), "d1": float(c["d1"]), "mass_kg": float(c["质量/kg"])}
+        ok = abs(r["D1"] - 2 * r["S"] / math.sqrt(3)) <= 0.1 and r["S"] < r["D1"] < r["D"] and r["b1"] < r["L"]
+        rows.append(_flag(r, ok, issues, "D1 = 2S/sqrt(3) and S < D1 < D"))
+    return rows, issues
+
+
+def socket_plugs(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/ZQ 4444 hexagon socket plugs (table 21-8-93, vision transcription): one row per thread a printed
+    row names (fine metric, 2 mm pitch metric, pipe). Metric rows must show the seal groove d3 within
+    0..0.35 mm over d, d2 under the minor diameter, the head d1 over d, S under d1, t and l under L."""
+    rows, issues = [], []
+    for page, c in _ocr_rows("21-8-93", "JB/ZQ 4444—2006"):
+        base = {"d1": float(c["d1 h14"]), "d2": float(c["d2 0/-0.2"]), "d3": float(c["d3 0/-0.3"]), "e_min": float(c["e ≥"]), "l": float(c["l ±0.2"]),
+                "L": float(c["L ≈"]), "S": float(c["S D12"]), "t_min": float(c["t ≥"]), "W_min": float(c["W ≥"]), "f1": float(c["f1 +0.3/0"]),
+                "x": float(c["x"]), "mass_per_1000_kg": float(c["每 1000 件质量/kg"])}
+        for col in ("d 米制螺纹", "d 米制螺纹 (2)", "d 管螺纹"):
+            if c[col] == "—":
+                continue
+            key = _thread_key(c[col])
+            m = _metric(key)
+            r = {"designation": key, "thread": "pipe" if m is None else "metric", "d": m[0] if m else None, "pitch": m[1] if m else None, **base}
+            ok = r["l"] < r["L"] and r["t_min"] < r["L"] and r["S"] < r["d1"]
+            if m:
+                ok = ok and r["d1"] > m[0] and 0 <= r["d3"] - m[0] <= 0.35 + 1e-9 and r["d2"] < m[0] - m[1]
+            rows.append(_flag(r, ok, issues, f"p{page}: d < d1, d3 - d in 0..0.35, d2 < d - P, S < d1 and l, t < L"))
+    return rows, issues
+
+
+_LUBE = {**_OCR, "vol": 3}
+SPECS += [
+    {**_LUBE, "id": "JB/T 7940.1", "year": 1995, "iso": None, "pages": [29],
+     "description_zh": "直通式压注油杯（JB/T 7940.1）：按连接螺纹 d（M6、M8×1、M10×1）给出总高 H、h、h1、六角对边 S 和钢球直径。用于脂润滑点的注油嘴。",
+     "description_en": "Straight grease nipples (JB/T 7940.1): overall height H, h, h1, hexagon S and ball diameter by thread d (M6, M8x1, M10x1). Grease points.",
+     "title": "Straight grease nipples", "title_zh": "直通式压注油杯", "family": "lube_fitting", "table": "油杯基本型式与尺寸（表 11-1-2，摘自 JB/T 7940.1—1995）",
+     "columns": {"designation": "thread d", "d": "thread", "H": "overall height, mm", "h": "height above the thread end, mm", "h1": "hexagon top, mm", "S": "hexagon across flats, mm", "ball": "ball diameter (GB/T 308.1), mm"},
+     "extract": grease_nipples},
+    {**_LUBE, "id": "JB/T 7940.3", "year": 1995, "iso": None, "pages": [29],
+     "description_zh": "旋盖式油杯（JB/T 7940.3）：按最小容量（1.5~200 cm³）给出连接螺纹 d 与螺纹长 l、盖高 H、总高 h、六角高 h1、油孔 d1、A 型（滚花盖）和 B 型（六角盖）盖径 D、最大长度 Lmax 与六角对边 S。200 cm³ 只有 B 型。用于脂润滑的轴承座、滑动轴承。",
+     "description_en": "Screw-cap grease cups (JB/T 7940.3): by minimum capacity (1.5..200 cm³), thread d and its length l, cap height H, overall height h, hexagon height h1, oil hole d1, cap diameter D for type A (knurled) and B (hexagon), maximum length Lmax and hexagon S. 200 cm³ comes in type B only. For grease-lubricated bearings.",
+     "title": "Screw-cap grease cups", "title_zh": "旋盖式油杯", "family": "lube_fitting", "table": "油杯基本型式与尺寸（表 11-1-2，摘自 JB/T 7940.3—1995）",
+     "columns": {"designation": "minimum capacity, cm³", "capacity_cm3": "minimum capacity, cm³", "d": "thread", "l": "thread length, mm", "H": "cap height, mm",
+                 "h": "height above the seat, mm", "h1": "hexagon height, mm", "d1": "oil hole, mm", "D_A": "cap diameter type A, mm (null: no type A)",
+                 "D_B": "cap diameter type B, mm", "L_max": "maximum length with the cap unscrewed, mm", "S": "hexagon across flats, mm"},
+     "extract": oil_cups},
+    {**_LUBE, "id": "JB/T 7941.1", "year": 1995, "iso": None, "pages": [32],
+     "description_zh": "压配式圆形油标（JB/T 7941.1）：按视孔 d 给出外径 D、与 H11 孔配合的 d1、d2、d3、A 型高 H、B 型高 H1 和 A 型用 O 形圈（GB/T 3452.1）。视孔 32 一行印 D 43 而 d3 为 45，未通过校验。",
+     "description_en": "Press-fit round oil gauges (JB/T 7941.1): by sight hole d, outside diameter D, d1 fitted in an H11 hole, d2, d3, height H (type A), H1 (type B) and the type A O-ring (GB/T 3452.1). The d 32 row prints D 43 under d3 45 and stays unverified.",
+     "title": "Press-fit round oil gauges", "title_zh": "压配式圆形油标", "family": "lube_fitting", "table": "标准油标的类型和尺寸（表 11-1-5，摘自 JB/T 7941.1—1995）",
+     "columns": {"designation": "sight hole d", "d": "sight hole, mm", "D": "head diameter, mm", "d1": "fitted diameter (hole H11), mm", "d2": "mm", "d3": "mm",
+                 "H": "height type A, mm", "H1": "height type B, mm", "o_ring": "type A O-ring d1 x d2 (GB/T 3452.1)"},
+     "extract": press_gauges},
+    {**_LUBE, "id": "JB/T 7941.2", "year": 1995, "iso": None, "pages": [33],
+     "description_zh": "旋入式圆形油标（JB/T 7941.2）：按视孔 d（10、20、32、50）给出连接螺纹 d0（M16×1.5~M60×2）、头部直径 D、d1、六角对边 S、A 型高 H、B 型高 H1、六角高 h；旋入深度至少 8 mm。手册该栏侧标印作 JB/T 7941.3，标记示例为 JB/T 7941.2。",
+     "description_en": "Screw-in round oil gauges (JB/T 7941.2): by sight hole d (10, 20, 32, 50), thread d0 (M16x1.5..M60x2), head diameter D, d1, hexagon S, height H (type A), H1 (type B) and hexagon height h; screwed in at least 8 mm. The handbook's side label reads JB/T 7941.3; its marking example cites JB/T 7941.2.",
+     "title": "Screw-in round oil gauges", "title_zh": "旋入式圆形油标", "family": "lube_fitting", "table": "标准油标的类型和尺寸（表 11-1-5，摘自 JB/T 7941.2—1995）",
+     "columns": {"designation": "sight hole d", "d": "sight hole, mm", "d0": "thread", "D": "head diameter, mm", "d1": "mm", "S": "hexagon across flats, mm",
+                 "H": "height above the seat type A, mm", "H1": "height type B, mm (null: no type B)", "h": "hexagon height, mm", "engagement_min": "minimum screw-in depth (figure: 8 min), mm"},
+     "extract": screw_gauges},
+    {**_LUBE, "id": "Gearbox drain plug", "no_standard": True, "year": None, "iso": None, "vol": 4, "pages": [131],
+     "description_zh": "减速器放油螺塞（表 17-1-15）：按管螺纹 d（G1/2、G1、G1-1/4、G1-3/4）给出凸缘直径 D、六角对角 D1、对边 S、六角高 h、螺纹长 L、b、退刀槽 b1、倒角 C、退刀槽径 d1 与质量；材料 Q235A·F，配皮圈或纸圈（表 11-5-1）。手册该表未注明标准号。",
+     "description_en": "Gearbox drain plugs with a hexagon head (table 17-1-15): by pipe thread d (G1/2, G1, G1-1/4, G1-3/4), flange D, across corners D1, across flats S, hexagon height h, thread length L, b, undercut b1, chamfer C, undercut diameter d1 and mass; Q235A-F, sealed with a leather or paper ring (table 11-5-1). The handbook prints no standard number for the table.",
+     "title": "Gearbox drain plugs", "title_zh": "减速器螺塞", "family": "lube_fitting", "table": "螺塞（表 17-1-15）",
+     "columns": {"designation": "pipe thread d", "d": "pipe thread", "D": "flange diameter, mm", "D1": "hexagon across corners, mm", "S": "hexagon across flats, mm",
+                 "h": "head height, mm", "L": "thread length, mm", "b": "mm", "b1": "undercut width, mm", "C": "chamfer, mm", "d1": "undercut diameter, mm", "mass_kg": "kg"},
+     "extract": hex_drain_plugs},
+    {**_LUBE, "id": "JB/ZQ 4444", "year": 2006, "iso": None, "vol": 5, "pages": [696, 697],
+     "description_zh": "内六角螺塞（JB/ZQ 4444，PN 31.5 MPa，表 21-8-93）：按螺纹（M8×1~M64×2 米制，G1/8A~G3A 管螺纹）给出头部直径 d1、密封槽 d2、d3、宽 W、深 f1、螺纹长 l、总长 L、内六角 S 与深 t、对角 e 和千件质量。用作油箱、减速器的放油螺塞。",
+     "description_en": "Hexagon socket plugs (JB/ZQ 4444, PN 31.5 MPa, table 21-8-93): by thread (metric M8x1..M64x2, pipe G1/8A..G3A), head diameter d1, port seal groove d2, d3, width W, depth f1, thread length l, overall length L, socket S and depth t, across corners e and mass per 1000. Used as drain plugs of tanks and gearboxes.",
+     "title": "Hexagon socket plugs", "title_zh": "内六角螺塞", "family": "lube_fitting", "table": "内六角螺塞（表 21-8-93，摘自 JB/ZQ 4444—2006）",
+     "columns": {"designation": "thread, e.g. M16x1.5 or G3/8A", "thread": "metric or pipe", "d": "metric major diameter, mm (null for pipe)", "pitch": "metric pitch, mm",
+                 "d1": "head diameter, mm", "d2": "seal groove inner diameter, mm", "d3": "seal groove outer diameter, mm", "e_min": "socket across corners min, mm",
+                 "l": "thread length, mm", "L": "overall length, mm", "S": "socket across flats, mm", "t_min": "socket depth min, mm", "W_min": "groove width min, mm",
+                 "f1": "groove depth, mm", "x": "mm", "mass_per_1000_kg": "kg per 1000"},
+     "extract": socket_plugs},
+]

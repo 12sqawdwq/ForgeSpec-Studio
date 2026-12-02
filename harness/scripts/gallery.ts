@@ -294,6 +294,24 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     ],
   },
   {
+    category: "lubrication", title: "Lubrication fittings (JB/ZQ 4444, JB/T 7941.2, JB/T 7940.3)",
+    items: [
+      { slug: "plug", label: "Drain plug M16x1.5, socket S8", spec: one(custom("p", "lube_fitting", { fitting: "drain_plug", thread: "M16x1.5" })) },
+      { slug: "gauge", label: "Circular sight gauge M16x1.5", spec: one(custom("p", "lube_fitting", { fitting: "oil_gauge", thread: "M16x1.5" })) },
+      { slug: "cup", label: "Grease cup A25, M14x1.5", spec: one(custom("p", "lube_fitting", { fitting: "oil_cup", capacity_cm3: 25 })) },
+      { slug: "wall", label: "Housing ports with three fittings", spec: spec("Lubrication ports", [
+        custom("w", "housing_wall", { length_mm: 180, width_mm: 60, thickness_mm: 12, drain_thread: "M16x1.5", gauge_thread: "M16x1.5", cup_thread: "M14x1.5" }),
+        custom("p", "lube_fitting", { fitting: "drain_plug", thread: "M16x1.5" }),
+        custom("g", "lube_fitting", { fitting: "oil_gauge", thread: "M16x1.5" }),
+        custom("c", "lube_fitting", { fitting: "oil_cup", capacity_cm3: 25 }),
+      ], undefined, [
+        ["w", "p", "coaxial", { a: { instanceId: "w", interface: "drain_port" }, b: { instanceId: "p", interface: "axis" } }],
+        ["w", "g", "coaxial", { a: { instanceId: "w", interface: "gauge_port" }, b: { instanceId: "g", interface: "axis" } }],
+        ["w", "c", "coaxial", { a: { instanceId: "w", interface: "cup_port" }, b: { instanceId: "c", interface: "axis" } }],
+      ]) },
+    ],
+  },
+  {
     category: "belt-drives", title: "V-belt pulleys and belt drives (GB/T 10412, GB/T 11544)",
     items: [
       { slug: "pulley-a", label: "A pulley dd 100, 2 grooves", spec: one(custom("p", "v_belt_pulley", { groove_type: "A", datum_diameter_mm: 100, grooves: 2, bore_diameter_mm: 24 })) },

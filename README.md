@@ -82,6 +82,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![Sealed end caps: lip seal cap with 4 M6 screws, felt ring cap, labyrinth cap, GB/T 13871.1 lip seal](docs/images/gallery/end-caps.png)
 
+**Lubrication accessories**: `lube_fitting` selects a metric JB/ZQ 4444 drain plug, JB/T 7941.2 circular sight gauge or JB/T 7940.3 screw-cap grease cup by thread, sight diameter or capacity. Mate its `axis` coaxial to a `housing_wall`'s `drain_port`, `gauge_port` or `cup_port`; `thread_hole_size` checks the thread and pitch, port purpose and engagement (the gauge's published 8 mm minimum; four pitches for plugs and cups, an engineering assumption). Tables 11-1-2, 11-1-5 and 17-1-15 are available as L1 data; press-fit gauges, nipples and G-thread plugs are data only. The requested M16 rod gauge remains unsupported: a circular sight gauge is not a substitute. Simplified: external threads and ports use major-diameter cylinders, seal rings are omitted, the sight window is a 1 mm recess and grease cups use a cylindrical cap, including type B whose actual cap is hexagonal.
+
+![Lubrication accessories: drain plug, circular sight gauge, grease cup and housing ports](docs/images/gallery/lubrication.png)
+
 **V-belt pulleys and belt drives** (transmission): pulleys take the groove section, groove angle and outer diameter from GB/T 10412 and must use a datum diameter from the standard series (table 14-1-10). Two pulleys joined by a `belt` mate sit at the given centre distance; the belt check applies the handbook's design rules (0.7 to 2 times dd1 + dd2, wrap angle at least 120°), rounds the datum length to the nearest standard length of table 14-1-22 and gives the centre distance for it, and, when the belt part has power and speed, sizes the number of belts from the ratings P1 (tables 14-1-18/19), Kα and KL. Classical belts are rated at i = 1, leaving out the ratio increment, which is conservative. The belt is swept along the pitch line inside the grooves.
 
 ![V-belt pulleys and drives: A and SPB pulleys, A drive, SPZ three-belt drive](docs/images/gallery/belt-drives.png)

@@ -107,6 +107,7 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _rivet_checks(design, parts, inst)
     out += _fit_checks(parts)
     out += _end_cap_checks(design, parts, inst)
+    out += _lube_checks(design, parts, inst)
     pinned, pin_checks = _pin_checks(job, parts, inst)
     out += pin_checks
     meshes, mesh_checks = _mesh_checks(design, parts, inst)
@@ -694,6 +695,28 @@ def _end_cap_checks(design, parts, inst) -> list[dict[str, Any]]:
         msg = (f"{seal['standard']['designation']} in {cap['name']}: seat Ø{S.fmt(x['seat_d'])} x {S.fmt(x['seat_depth'])} deep, shaft Ø{S.fmt(x['d'])}"
                f" ({seals.LIP} a_min {S.fmt(x['seal']['a_min'])})")
         out.append(_check(f"{m['id']}:seal_bore_fit", "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else ""), cap["id"]))
+    return out
+
+
+def _lube_checks(design, parts, inst) -> list[dict[str, Any]]:
+    """Per lube fitting mated to a housing wall port: thread, port and engagement (thread_hole_size)."""
+    from . import lubrication
+    from .families import resolve_family
+
+    out = []
+    for m in design["assembly"]["mates"]:
+        ends = [(m[e], parts[inst[m[e]["instanceId"]]["partId"]]) for e in ("a", "b") if m[e]["instanceId"] in inst]
+        fam = lambda p: resolve_family(p.get("family") or "") if p["kind"] == "custom" else None  # noqa: E731 - local lookup
+        fit = next((p for _, p in ends if fam(p) == "lube_fitting"), None)
+        wall = next(((e, p) for e, p in ends if fam(p) == "housing_wall" and e["interface"] in lubrication.PORT_PARAMS), None)
+        if fit is None or wall is None:
+            continue
+        fv = _values(fit)
+        if lubrication.fitting_row(fv) is None:
+            out.append(_check(f"{m['id']}:thread_hole_size", "assembly", "fail", f"{fit['name']}: no table row for thread {fv.get('thread')}", fit["id"]))
+            continue
+        problems, msg = lubrication.port_problems(fv, _values(wall[1]), wall[0]["interface"])
+        out.append(_check(f"{m['id']}:thread_hole_size", "assembly", "fail" if problems else "pass", msg + ("; " + "; ".join(problems) if problems else ""), fit["id"]))
     return out
 
 
