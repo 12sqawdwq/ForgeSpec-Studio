@@ -40,8 +40,8 @@ export class GeometryClient {
   health() {
     return this.call<{ ok: boolean }>("/health");
   }
-  standards(query: string, standard?: string) {
-    const q = new URLSearchParams({ query, limit: "5", ...(standard ? { standard } : {}) });
+  standards(query: string, standard?: string, limit = 5) {
+    const q = new URLSearchParams({ query, limit: String(limit), ...(standard ? { standard } : {}) });
     return this.call<{ results: unknown[] }>(`/standards?${q}`);
   }
   families() {

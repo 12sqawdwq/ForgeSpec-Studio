@@ -71,3 +71,23 @@ test("corresponding spans augment one parameter across views; text boxes locate 
   delete param.evidence!.at(-1)!.axis;
   assert.equal(imagePlanError(design, views, ""), undefined);
 });
+
+test("a hole callout naming a fastener standard needs that fastener or a stated exclusion; a plain hole callout adds none", () => {
+  const block = { id: "block", name: "block", family: "block", kind: "custom" as const, interfaces: [], params: [], evidence: [{ imageId: "sketch", box: [10, 10, 90, 50] as [number, number, number, number] }] };
+  const screw = { id: "screw", name: "screw", family: "socket_head_cap_screw", kind: "standard" as const, standard: { standard: "ISO 4762", designation: "M6" }, interfaces: [], params: [], evidence: [{ imageId: "sketch", box: [10, 10, 90, 50] as [number, number, number, number] }] };
+  const sketch = (callout: string): ImageRef[] => [{ id: "sketch", name: "s", bytes: 1, mime: "image/png", observation: parseObservation(JSON.stringify({
+    kind: "sketch", view: { value: "top", confidence: 1 }, features: [{ kind: "body", box: [100, 100, 900, 500] }, { kind: "hole", box: [120, 120, 160, 160] }],
+    texts: [{ text: callout, dimension: false, box: [500, 0, 900, 50] }], scaleRefs: [], summary: "Block with four holes.",
+  }), { width: 100, height: 100 }, "fixture") }];
+  const plan = (parts: DesignSpec["parts"], imageGaps?: DesignSpec["imageGaps"]): DesignSpec => ({ name: "b", assembly: { id: "a", name: "a", instances: [], mates: [] }, parts, ...(imageGaps ? { imageGaps } : {}) });
+  const fasteners = [["ISO 4762", "GB/T 70.1", "DIN 912"]];
+  const named = sketch("4×M6 counterbored (DIN 912)");
+  assert.match(imagePlanError(plan([block]), named, "", fasteners)!, /names ISO 4762 fasteners/);
+  assert.equal(imagePlanError(plan([block, screw]), named, "", fasteners), undefined);
+  const why = { id: "screws", message: "ISO 4762 screws are supplied by the customer", evidence: [{ imageId: "sketch", box: [50, 0, 90, 5] as [number, number, number, number] }] };
+  assert.equal(imagePlanError(plan([block], [why]), named, "", fasteners), undefined);
+  assert.match(imagePlanError(plan([block], [{ ...why, evidence: [] }]), named, "", fasteners)!, /names ISO 4762/);
+  // Control: the same block with a hole callout that names no fastener stays a single part.
+  assert.equal(imagePlanError(plan([block]), sketch("4×Ø6.6 thru, counterbore Ø11×6.5"), "", fasteners), undefined);
+  assert.equal(imagePlanError(plan([block]), sketch("4×M6 counterbored"), "", fasteners), undefined);
+});

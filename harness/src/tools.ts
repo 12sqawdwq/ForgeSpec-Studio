@@ -138,6 +138,18 @@ const DECOMPOSE_SCHEMA = obj(
 
 
 
+/** Fastener standards and their aliases from the standards table. */
+async function fastenerStandards(s: DesignSession): Promise<string[][]> {
+  try {
+    const { results } = await s.geo.standards("", undefined, 500);
+    return (results as { standard: string; family: string; aliases?: string[] }[])
+      .filter(r => /screw|bolt|nut|washer|pin|stud|rivet/.test(r.family)).map(r => [r.standard, ...(r.aliases ?? [])]);
+  } catch {
+    // Fallback: without the table the callout rule is skipped; the other evidence rules still apply.
+    return [];
+  }
+}
+
 export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
   const decompose: AgentTool<any> = {
     name: "decompose",
@@ -185,7 +197,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
         }),
       };
-      const error = imagePlanError(design, s.state.images, brief);
+      const error = imagePlanError(design, s.state.images, brief, s.state.images.length ? await fastenerStandards(s) : []);
       if (error) return result(error, undefined, { isError: true });
       if (s.state.images.length) for (const part of design.parts) {
         const previous = s.state.design?.parts.find(old => old.id === part.id && old.kind === "custom" && old.family === part.family);

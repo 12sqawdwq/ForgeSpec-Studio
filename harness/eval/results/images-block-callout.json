@@ -1,0 +1,3587 @@
+[
+ {
+  "id": "block-plain",
+  "run": 1,
+  "style": "sketch-control",
+  "revision": "49a3de71ce2efe679996e88c5bbddd22d6981e76",
+  "sessionId": "b481b8b5-7020-4bee-80a9-f8d510be9ece",
+  "model": "deepseek/deepseek-flash",
+  "checksPassed": 0,
+  "image": {
+   "partsFound": 0,
+   "partsExpected": 1,
+   "partsProposed": 0,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 100,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "width_mm",
+     "target": 60,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "height_mm",
+     "target": 20,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "edge_distance_mm",
+     "target": 10,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 4,
+     "actual": null,
+     "match": false
+    },
+    {
+     "key": "hole_type",
+     "target": "counterbore",
+     "actual": null,
+     "match": false
+    }
+   ],
+   "standards": [],
+   "views": [
+    {
+     "id": "ff09c728-c985-4bb3-8a19-2062d22a97b3",
+     "verdict": "insufficient",
+     "checks": [],
+     "texts": []
+    }
+   ],
+   "callouts": [
+    {
+     "token": "100",
+     "read": false
+    },
+    {
+     "token": "60",
+     "read": false
+    },
+    {
+     "token": "20",
+     "read": false
+    },
+    {
+     "token": "10",
+     "read": false
+    },
+    {
+     "token": "6.6",
+     "read": false
+    },
+    {
+     "token": "11",
+     "read": false
+    },
+    {
+     "token": "6.5",
+     "read": false
+    }
+   ],
+   "mate": null,
+   "interference": null,
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   null
+  ],
+  "outcome": "error",
+  "pass": false,
+  "built": false,
+  "workflowComplete": false,
+  "acceptance": {
+   "caseId": "block-plain",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 4
+   },
+   "results": [
+    {
+     "id": "block-length",
+     "target": "block x extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 99.99,
+      "max": 100.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "x"
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "block-width",
+     "target": "block y extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 59.99,
+      "max": 60.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "y"
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "block-height",
+     "target": "block z extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 19.99,
+      "max": 20.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "z"
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "standard-parts",
+     "target": "standard parts in the assembly",
+     "condition": "as built",
+     "basis": "The control sketch draws no fastener and its hole callout names none; adding one would be invented",
+     "unit": "count",
+     "expected": {
+      "equals": 0
+     },
+     "measure": {
+      "kind": "count",
+      "part": {
+       "kind": "standard"
+      }
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    }
+   ]
+  },
+  "ms": 56159,
+  "phase": "error",
+  "error": "observe input.png: texts[6].measures must be a nonempty string",
+  "clarifyRounds": 0,
+  "asked": [],
+  "toolCalls": 1,
+  "usage": null,
+  "toolCounts": {
+   "observe": 1
+  },
+  "rejected": [
+   "observe: rejected — observe input.png: texts[6].measures must be a nonempty string"
+  ],
+  "budgetExhausted": false,
+  "families": [],
+  "partCount": 0,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 0,
+  "failing": [],
+  "warnings": [],
+  "bbox": null,
+  "lastAssistant": null,
+  "commit": "49a3de71ce2efe679996e88c5bbddd22d6981e76"
+ },
+ {
+  "id": "block-plain",
+  "run": 2,
+  "style": "sketch-control",
+  "revision": "49a3de71ce2efe679996e88c5bbddd22d6981e76",
+  "sessionId": "ff6a2dce-a9c6-4f8b-92d1-69cff6fb4c78",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 1,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 100,
+       "actual": 100,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "width_mm",
+       "target": 60,
+       "actual": 60,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "height_mm",
+       "target": 20,
+       "actual": 20,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "edge_distance_mm",
+       "target": 10,
+       "actual": 10,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      }
+     ],
+     "features": [
+      {
+       "key": "hole_count",
+       "target": 4,
+       "actual": 4,
+       "match": true
+      },
+      {
+       "key": "hole_type",
+       "target": "counterbore",
+       "actual": "counterbore",
+       "match": true
+      }
+     ],
+     "standards": [],
+     "views": [
+      {
+       "id": "b8fed628-6773-4a12-9f57-df1466b9e565",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "4×Ø6.6 thru, counterbore Ø11×6.5",
+        "100",
+        "60",
+        "10",
+        "10",
+        "20",
+        "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "100",
+       "read": true
+      },
+      {
+       "token": "60",
+       "read": true
+      },
+      {
+       "token": "20",
+       "read": true
+      },
+      {
+       "token": "10",
+       "read": true
+      },
+      {
+       "token": "6.6",
+       "read": true
+      },
+      {
+       "token": "11",
+       "read": true
+      },
+      {
+       "token": "6.5",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "blk:hole_size:missing"
+     },
+     {
+      "id": "image:cb_depth",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   }
+  ],
+  "acceptedIllustrative": [
+   "image:cb_depth"
+  ],
+  "model": "deepseek/deepseek-flash",
+  "checksPassed": 5,
+  "image": {
+   "partsFound": 1,
+   "partsExpected": 1,
+   "partsProposed": 1,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 100,
+     "actual": 100,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "width_mm",
+     "target": 60,
+     "actual": 60,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "height_mm",
+     "target": 20,
+     "actual": 20,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "edge_distance_mm",
+     "target": 10,
+     "actual": 10,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 4,
+     "actual": 4,
+     "match": true
+    },
+    {
+     "key": "hole_type",
+     "target": "counterbore",
+     "actual": "counterbore",
+     "match": true
+    }
+   ],
+   "standards": [],
+   "views": [
+    {
+     "id": "b8fed628-6773-4a12-9f57-df1466b9e565",
+     "verdict": "insufficient",
+     "checks": [
+      {
+       "id": "input:b8fed628-6773-4a12-9f57-df1466b9e565:insufficient",
+       "status": "warn"
+      }
+     ],
+     "texts": [
+      "4×Ø6.6 thru, counterbore Ø11×6.5",
+      "100",
+      "60",
+      "10",
+      "10",
+      "20",
+      "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "token": "100",
+     "read": true
+    },
+    {
+     "token": "60",
+     "read": true
+    },
+    {
+     "token": "20",
+     "read": true
+    },
+    {
+     "token": "10",
+     "read": true
+    },
+    {
+     "token": "6.6",
+     "read": true
+    },
+    {
+     "token": "11",
+     "read": true
+    },
+    {
+     "token": "6.5",
+     "read": true
+    }
+   ],
+   "mate": null,
+   "interference": "pass",
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "pass",
+  "pass": true,
+  "built": true,
+  "workflowComplete": true,
+  "acceptance": {
+   "caseId": "block-plain",
+   "engineeringPass": true,
+   "coverage": {
+    "tested": 4,
+    "required": 4
+   },
+   "results": [
+    {
+     "id": "block-length",
+     "target": "block x extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 99.99,
+      "max": 100.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "x"
+     },
+     "evidence": {
+      "requirementId": "block-length",
+      "observed": 100,
+      "unit": "mm",
+      "source": "934e918969a7 blk placed solid extent along x"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-width",
+     "target": "block y extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 59.99,
+      "max": 60.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "y"
+     },
+     "evidence": {
+      "requirementId": "block-width",
+      "observed": 60,
+      "unit": "mm",
+      "source": "934e918969a7 blk placed solid extent along y"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-height",
+     "target": "block z extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 19.99,
+      "max": 20.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "z"
+     },
+     "evidence": {
+      "requirementId": "block-height",
+      "observed": 20,
+      "unit": "mm",
+      "source": "934e918969a7 blk placed solid extent along z"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "standard-parts",
+     "target": "standard parts in the assembly",
+     "condition": "as built",
+     "basis": "The control sketch draws no fastener and its hole callout names none; adding one would be invented",
+     "unit": "count",
+     "expected": {
+      "equals": 0
+     },
+     "measure": {
+      "kind": "count",
+      "part": {
+       "kind": "standard"
+      }
+     },
+     "evidence": {
+      "requirementId": "standard-parts",
+      "observed": 0,
+      "unit": "count",
+      "source": "934e918969a7 placed nodes matching {'kind': 'standard'}"
+     },
+     "status": "proven"
+    }
+   ]
+  },
+  "ms": 184266,
+  "phase": "done",
+  "error": null,
+  "clarifyRounds": 1,
+  "asked": [
+   "4×Ø6.6 通孔配的紧固件螺纹规格是多少？（Ø6.6 是通孔间隙，不决定螺纹）",
+   "沉孔 Ø11 的深度与朝向如何取？"
+  ],
+  "toolCalls": 17,
+  "usage": {
+   "requests": 17,
+   "input": 116607,
+   "cacheRead": 259840,
+   "output": 16162,
+   "costUsd": 0.05593554
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 12,
+   "analyze_gaps": 1,
+   "ask_user": 1,
+   "build": 1,
+   "check": 1
+  },
+  "rejected": [
+   "decompose: rejected — Cite the observed boxes for blk, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Cite the observed boxes for blk, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Cite the observed boxes for blk, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Cite the observed boxes for blk, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Invalid evidence b8fed628-6773-4a12-9f57-df1466b9e565:120,86,525,95. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence b8fed628-6773-4a12-9f57-df1466b9e565:120,86,525,95. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence b8fed628-6773-4a12-9f57-df1466b9e565:120,86,525,95. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — blk.edge_distance_mm: a pixel span alone has no stated dimension; submit null, source missing.",
+   "decompose: rejected — Invalid evidence b8fed628-6773-4a12-9f57-df1466b9e565:120,86,525,95. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence b8fed628-6773-4a12-9f57-df1466b9e565:120,428,158,435. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence b8fed628-6773-4a12-9f57-df1466b9e565:120,86,525,95. Copy an observed box verbatim; axis requires a physical feature box."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "block"
+  ],
+  "partCount": 1,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 6,
+  "failing": [],
+  "warnings": [
+   {
+    "id": "input:b8fed628-6773-4a12-9f57-df1466b9e565:insufficient",
+    "message": "input.png: no reliable whole-object camera; provide an aligned view"
+   }
+  ],
+  "bbox": [
+   100,
+   60,
+   20
+  ],
+  "lastAssistant": "安装块已按附图反求建模完成：100×60×20 的块体（6061-T6），4×Ø6.6 通孔按 M6 紧固件处理，四角孔中心距两邻边均为 10 mm，Ø11 沉孔开在顶面。\n\n构建 bbox 100×60×20 mm，静态检查 6 项中 5 项通过、0 项失败、1 项警告：警告仅为附图缺少可靠的整体相机视角（手绘草图，单独视图无法用于比例复核），不影响拓扑与尺寸。沉孔深度、沉孔朝向按你确认的建模简化处理；零件素面倒角/圆角图中未标注，未建模。",
+  "commit": "49a3de71ce2efe679996e88c5bbddd22d6981e76"
+ },
+ {
+  "id": "block-plain",
+  "run": 3,
+  "style": "sketch-control",
+  "revision": "49a3de71ce2efe679996e88c5bbddd22d6981e76",
+  "sessionId": "b1abe4a3-1493-4866-b776-1d87f7afd2ff",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 1,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 100,
+       "actual": 100,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "width_mm",
+       "target": 60,
+       "actual": 60,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "height_mm",
+       "target": 20,
+       "actual": 20,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "edge_distance_mm",
+       "target": 10,
+       "actual": 10,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      }
+     ],
+     "features": [
+      {
+       "key": "hole_count",
+       "target": 4,
+       "actual": 4,
+       "match": true
+      },
+      {
+       "key": "hole_type",
+       "target": "counterbore",
+       "actual": "counterbore",
+       "match": true
+      }
+     ],
+     "standards": [],
+     "views": [
+      {
+       "id": "32f98687-1478-4b37-a61d-8df0601772bb",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "100",
+        "60",
+        "10",
+        "10",
+        "20",
+        "4×Ø6.6 thru, counterbore Ø11×6.5",
+        "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "100",
+       "read": true
+      },
+      {
+       "token": "60",
+       "read": true
+      },
+      {
+       "token": "20",
+       "read": true
+      },
+      {
+       "token": "10",
+       "read": true
+      },
+      {
+       "token": "6.6",
+       "read": true
+      },
+      {
+       "token": "11",
+       "read": true
+      },
+      {
+       "token": "6.5",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "block:hole_size:missing"
+     },
+     {
+      "id": "image:counterbore_face",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:corner_radius",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   }
+  ],
+  "acceptedIllustrative": [
+   "image:counterbore_face",
+   "image:corner_radius"
+  ],
+  "model": "deepseek/deepseek-flash",
+  "checksPassed": 5,
+  "image": {
+   "partsFound": 1,
+   "partsExpected": 1,
+   "partsProposed": 1,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 100,
+     "actual": 100,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "width_mm",
+     "target": 60,
+     "actual": 60,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "height_mm",
+     "target": 20,
+     "actual": 20,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "edge_distance_mm",
+     "target": 10,
+     "actual": 10,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 4,
+     "actual": 4,
+     "match": true
+    },
+    {
+     "key": "hole_type",
+     "target": "counterbore",
+     "actual": "counterbore",
+     "match": true
+    }
+   ],
+   "standards": [],
+   "views": [
+    {
+     "id": "32f98687-1478-4b37-a61d-8df0601772bb",
+     "verdict": "insufficient",
+     "checks": [
+      {
+       "id": "input:32f98687-1478-4b37-a61d-8df0601772bb:insufficient",
+       "status": "warn"
+      }
+     ],
+     "texts": [
+      "100",
+      "60",
+      "10",
+      "10",
+      "20",
+      "4×Ø6.6 thru, counterbore Ø11×6.5",
+      "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "token": "100",
+     "read": true
+    },
+    {
+     "token": "60",
+     "read": true
+    },
+    {
+     "token": "20",
+     "read": true
+    },
+    {
+     "token": "10",
+     "read": true
+    },
+    {
+     "token": "6.6",
+     "read": true
+    },
+    {
+     "token": "11",
+     "read": true
+    },
+    {
+     "token": "6.5",
+     "read": true
+    }
+   ],
+   "mate": null,
+   "interference": "pass",
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "pass",
+  "pass": true,
+  "built": true,
+  "workflowComplete": true,
+  "acceptance": {
+   "caseId": "block-plain",
+   "engineeringPass": true,
+   "coverage": {
+    "tested": 4,
+    "required": 4
+   },
+   "results": [
+    {
+     "id": "block-length",
+     "target": "block x extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 99.99,
+      "max": 100.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "x"
+     },
+     "evidence": {
+      "requirementId": "block-length",
+      "observed": 100,
+      "unit": "mm",
+      "source": "19ebd8b5feab block placed solid extent along x"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-width",
+     "target": "block y extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 59.99,
+      "max": 60.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "y"
+     },
+     "evidence": {
+      "requirementId": "block-width",
+      "observed": 60,
+      "unit": "mm",
+      "source": "19ebd8b5feab block placed solid extent along y"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-height",
+     "target": "block z extent",
+     "condition": "as built from the image session",
+     "basis": "Control sketch callouts: 100 × 60 × 20 block, 4×Ø6.6 thru, counterbore Ø11×6.5; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 19.99,
+      "max": 20.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "z"
+     },
+     "evidence": {
+      "requirementId": "block-height",
+      "observed": 20,
+      "unit": "mm",
+      "source": "19ebd8b5feab block placed solid extent along z"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "standard-parts",
+     "target": "standard parts in the assembly",
+     "condition": "as built",
+     "basis": "The control sketch draws no fastener and its hole callout names none; adding one would be invented",
+     "unit": "count",
+     "expected": {
+      "equals": 0
+     },
+     "measure": {
+      "kind": "count",
+      "part": {
+       "kind": "standard"
+      }
+     },
+     "evidence": {
+      "requirementId": "standard-parts",
+      "observed": 0,
+      "unit": "count",
+      "source": "19ebd8b5feab placed nodes matching {'kind': 'standard'}"
+     },
+     "status": "proven"
+    }
+   ]
+  },
+  "ms": 271616,
+  "phase": "done",
+  "error": null,
+  "clarifyRounds": 1,
+  "asked": [
+   "4×Ø6.6 通孔按哪一螺纹规格建模（沉孔 Ø11×6.5 对应内六角圆柱头螺钉的头部尺寸）？",
+   "沉孔 Ø11×6.5 开在哪一面？",
+   "俯视图四角的小圆角半径是多少？"
+  ],
+  "toolCalls": 42,
+  "usage": {
+   "requests": 42,
+   "input": 379414,
+   "cacheRead": 1308928,
+   "output": 49123,
+   "costUsd": 0.180625368
+  },
+  "toolCounts": {
+   "observe": 1,
+   "lookup_standard": 1,
+   "decompose": 35,
+   "set_params": 1,
+   "analyze_gaps": 1,
+   "ask_user": 1,
+   "build": 1,
+   "check": 1
+  },
+  "rejected": [
+   "decompose: rejected — Cite the observed boxes for block, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Cite the observed boxes for block, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 32f98687-1478-4b37-a61d-8df0601772bb:119,88,524,92. Copy an observed box verbatim; axis requires a physical feature box."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "block"
+  ],
+  "partCount": 1,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 6,
+  "failing": [],
+  "warnings": [
+   {
+    "id": "input:32f98687-1478-4b37-a61d-8df0601772bb:insufficient",
+    "message": "input.png: no reliable whole-object camera; provide an aligned view"
+   }
+  ],
+  "bbox": [
+   100,
+   60,
+   20
+  ],
+  "lastAssistant": "已按草图反求并构建完成，包围盒 100×60×20 mm，6 项检查中 5 项通过、0 项失败、1 项告警。\n\n**已建模型（1 个零件，1 件）**\n- 安装块（block，6061-T6）：长 100、宽 60、高 20 mm，四角各设一个沉孔通孔；孔按你给定的 M6 取：通孔 Ø6.6、顶面单面沉孔 Ø11×6.5（只在顶面，深 6.5）；孔与长、宽两边各距 10 mm，四角为 R5 圆角。尺寸来源：100/60/20/10/10/Ø6.6/4× 均来自图纸标注；M6、单面沉孔、R5 是你刚才确认的值。\n\n**唯一未通过的检查是输入图像质量告警**（input.png 的相机视角不一致，无法确定整体视图），属于“手绘轴测图缺少一致视图”的性质，不是几何或配合错误；如需完全清除，请提供三视图或正交视图。\n\n**说明与简化**\n- 沉孔 Ø11 和深度 6.5 按标注文字写入参数，但图中未画出沉孔剖面，因此按你选的“仅顶面单面沉孔”建模。\n- 未标注项目（形位公差、表面粗糙度、孔口倒角、材料供应状态）未建模，也未被升格为“保证值”；本模型不构成承载或强度认证。",
+  "commit": "49a3de71ce2efe679996e88c5bbddd22d6981e76"
+ },
+ {
+  "id": "block-sketch",
+  "run": 1,
+  "style": "sketch",
+  "revision": "49a3de71ce2efe679996e88c5bbddd22d6981e76",
+  "sessionId": "c7a08708-e299-4abf-a2b8-ea9058a605c8",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 2,
+     "partsExpected": 2,
+     "partsProposed": 2,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 100,
+       "actual": 100,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "width_mm",
+       "target": 60,
+       "actual": 60,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "height_mm",
+       "target": 20,
+       "actual": 20,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "edge_distance_mm",
+       "target": 10,
+       "actual": 10,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      }
+     ],
+     "features": [
+      {
+       "key": "hole_count",
+       "target": 4,
+       "actual": 4,
+       "match": true
+      },
+      {
+       "key": "hole_type",
+       "target": "counterbore",
+       "actual": "counterbore",
+       "match": true
+      }
+     ],
+     "standards": [
+      {
+       "target": "M6x20",
+       "actual": "M6",
+       "quantity": 4,
+       "match": false
+      }
+     ],
+     "views": [
+      {
+       "id": "231bee18-c84c-49fd-917c-de2bc32dcb7d",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "100",
+        "60",
+        "10",
+        "10",
+        "20",
+        "4×M6 counterbored (ISO 4762)",
+        "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "100",
+       "read": true
+      },
+      {
+       "token": "60",
+       "read": true
+      },
+      {
+       "token": "20",
+       "read": true
+      },
+      {
+       "token": "10",
+       "read": true
+      },
+      {
+       "token": "M6",
+       "read": true
+      }
+     ],
+     "mate": true,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "screw:thread_into:missing"
+     },
+     {
+      "id": "image:counterbore_depth",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   }
+  ],
+  "acceptedIllustrative": [
+   "image:counterbore_depth"
+  ],
+  "model": "deepseek/deepseek-flash",
+  "checksPassed": 10,
+  "image": {
+   "partsFound": 2,
+   "partsExpected": 2,
+   "partsProposed": 2,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 100,
+     "actual": 100,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "width_mm",
+     "target": 60,
+     "actual": 60,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "height_mm",
+     "target": 20,
+     "actual": 20,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "edge_distance_mm",
+     "target": 10,
+     "actual": 10,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 4,
+     "actual": 4,
+     "match": true
+    },
+    {
+     "key": "hole_type",
+     "target": "counterbore",
+     "actual": "counterbore",
+     "match": true
+    }
+   ],
+   "standards": [
+    {
+     "target": "M6x20",
+     "actual": "M6x20",
+     "quantity": 4,
+     "match": true
+    }
+   ],
+   "views": [
+    {
+     "id": "231bee18-c84c-49fd-917c-de2bc32dcb7d",
+     "verdict": "insufficient",
+     "checks": [
+      {
+       "id": "input:231bee18-c84c-49fd-917c-de2bc32dcb7d:review:insufficient",
+       "status": "warn"
+      }
+     ],
+     "texts": [
+      "100",
+      "60",
+      "10",
+      "10",
+      "20",
+      "4×M6 counterbored (ISO 4762)",
+      "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "token": "100",
+     "read": true
+    },
+    {
+     "token": "60",
+     "read": true
+    },
+    {
+     "token": "20",
+     "read": true
+    },
+    {
+     "token": "10",
+     "read": true
+    },
+    {
+     "token": "M6",
+     "read": true
+    }
+   ],
+   "mate": true,
+   "interference": "pass",
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "pass",
+  "pass": true,
+  "built": true,
+  "workflowComplete": true,
+  "acceptance": {
+   "caseId": "block-sketch",
+   "engineeringPass": true,
+   "coverage": {
+    "tested": 14,
+    "required": 14
+   },
+   "results": [
+    {
+     "id": "block-length",
+     "target": "block x extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 99.99,
+      "max": 100.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "x"
+     },
+     "evidence": {
+      "requirementId": "block-length",
+      "observed": 100,
+      "unit": "mm",
+      "source": "2bb567c4358d block_1 placed solid extent along x"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-width",
+     "target": "block y extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 59.99,
+      "max": 60.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "y"
+     },
+     "evidence": {
+      "requirementId": "block-width",
+      "observed": 60,
+      "unit": "mm",
+      "source": "2bb567c4358d block_1 placed solid extent along y"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-height",
+     "target": "block z extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 19.99,
+      "max": 20.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "z"
+     },
+     "evidence": {
+      "requirementId": "block-height",
+      "observed": 20,
+      "unit": "mm",
+      "source": "2bb567c4358d block_1 placed solid extent along z"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "screw-count",
+     "target": "screw instances",
+     "condition": "installed",
+     "basis": "Sketch callout: four M6 counterbores, one screw each",
+     "unit": "count",
+     "expected": {
+      "equals": 4
+     },
+     "measure": {
+      "kind": "count",
+      "part": {
+       "standard": "ISO 4762"
+      }
+     },
+     "evidence": {
+      "requirementId": "screw-count",
+      "observed": 4,
+      "unit": "count",
+      "source": "2bb567c4358d placed nodes matching {'standard': 'ISO 4762'}"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-1",
+     "target": "screw 1 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 1
+     },
+     "evidence": {
+      "requirementId": "edge-x-1",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#3 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-1",
+     "target": "screw 1 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 1
+     },
+     "evidence": {
+      "requirementId": "edge-y-1",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#3 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-2",
+     "target": "screw 2 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 2
+     },
+     "evidence": {
+      "requirementId": "edge-x-2",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#2 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-2",
+     "target": "screw 2 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 2
+     },
+     "evidence": {
+      "requirementId": "edge-y-2",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#2 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-3",
+     "target": "screw 3 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 3
+     },
+     "evidence": {
+      "requirementId": "edge-x-3",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#4 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-3",
+     "target": "screw 3 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 3
+     },
+     "evidence": {
+      "requirementId": "edge-y-3",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#4 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-4",
+     "target": "screw 4 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 4
+     },
+     "evidence": {
+      "requirementId": "edge-x-4",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#1 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-4",
+     "target": "screw 4 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 4
+     },
+     "evidence": {
+      "requirementId": "edge-y-4",
+      "observed": 10,
+      "unit": "mm",
+      "source": "2bb567c4358d screw_1#1 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "m_screw:fit",
+     "target": "block.holes / screw",
+     "condition": "installed",
+     "basis": "M6 screw must fit the M6 counterbore called out on the sketch",
+     "unit": "status",
+     "expected": {
+      "equals": "pass"
+     },
+     "measure": {
+      "kind": "check",
+      "suffix": ":fit",
+      "part": {
+       "standard": "ISO 4762"
+      }
+     },
+     "evidence": {
+      "requirementId": "m_screw:fit",
+      "observed": "pass",
+      "unit": "status",
+      "source": "2bb567c4358d checks m_screw_block:fit"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "assembly:interference",
+     "target": "block / screws",
+     "condition": "static installed pose",
+     "basis": "No solid interference between the block and its screws",
+     "unit": "status",
+     "expected": {
+      "equals": "pass"
+     },
+     "measure": {
+      "kind": "check",
+      "id": "assembly:interference"
+     },
+     "evidence": {
+      "requirementId": "assembly:interference",
+      "observed": "pass",
+      "unit": "status",
+      "source": "2bb567c4358d checks assembly:interference"
+     },
+     "status": "proven"
+    }
+   ]
+  },
+  "ms": 46176,
+  "phase": "done",
+  "error": null,
+  "clarifyRounds": 1,
+  "asked": [
+   "4×M6 内六角圆柱头螺钉拧入什么材料的螺纹件？（决定螺钉长度）",
+   "沉孔尺寸图中未标注（仅“4×M6 沉孔”），是否按标准沉孔（Ø11、深 6.5）建模？"
+  ],
+  "toolCalls": 8,
+  "usage": {
+   "requests": 8,
+   "input": 60573,
+   "cacheRead": 76160,
+   "output": 3171,
+   "costUsd": 0.022434060000000002
+  },
+  "toolCounts": {
+   "observe": 1,
+   "lookup_standard": 1,
+   "decompose": 2,
+   "analyze_gaps": 1,
+   "ask_user": 1,
+   "build": 1,
+   "check": 1
+  },
+  "rejected": [
+   "decompose: rejected — Invalid evidence 231bee18-c84c-49fd-917c-de2bc32dcb7d:138,151,504,360. Copy an observed box verbatim; axis requires a physical feature box."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "block",
+   "std:ISO 4762"
+  ],
+  "partCount": 2,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 11,
+  "failing": [],
+  "warnings": [
+   {
+    "id": "input:231bee18-c84c-49fd-917c-de2bc32dcb7d:review:insufficient",
+    "message": "input.png: orthographic az/el/roll -90/90/0; The first image is a 2D technical drawing showing the top and side views of a rectangular mounting block. The second image is a render of a simple circular disc. The fundamental shapes are completely different (rectangle vs. circle).; The reference drawin"
+   }
+  ],
+  "bbox": [
+   100,
+   60,
+   26.5
+  ],
+  "lastAssistant": "反求结果已构建完成（2 个零件、5 件）：安装块 100×60×20 mm、6061-T6，四角 4×M6 沉孔（沉孔 Ø11、深 6.5，边距 10 mm），配 ISO 4762 M6×20 内六角圆柱头螺钉，配回长度 13.5 mm 夹紧钢板。11 项校验中 10 项通过、0 项失败，1 项警告：图像复核认为生成的渲染图呈圆盘状，与手绘矩形块不符；这是渲染视图方向或可视化的问题，并非尺寸冲突。图中只标了 4×M6 沉孔，沉孔直径和深度按你确认的标准值建模；孔布局“四角”为模型假设，未给的材料以外的工艺信息也未认定。",
+  "commit": "49a3de71ce2efe679996e88c5bbddd22d6981e76"
+ },
+ {
+  "id": "block-sketch",
+  "run": 2,
+  "style": "sketch",
+  "revision": "49a3de71ce2efe679996e88c5bbddd22d6981e76",
+  "sessionId": "ac933ca5-4ba1-419f-b83e-dbf226116f92",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 2,
+     "partsExpected": 2,
+     "partsProposed": 2,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 100,
+       "actual": 100,
+       "source": "user",
+       "samples": [
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: overall length dimension line",
+         "scaleBox": [
+          120,
+          86,
+          522,
+          97
+         ],
+         "scaleAxis": "x",
+         "lengthMm": 100,
+         "valueMm": 101.49253731343283,
+         "uncertaintyMm": 0.5024751553950892,
+         "lowConfidence": false,
+         "errorMm": 1.492537313432834
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: overall width dimension line",
+         "scaleBox": [
+          65,
+          140,
+          78,
+          378
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 60,
+         "valueMm": 102.85714285714286,
+         "uncertaintyMm": 0.6871609403254979,
+         "lowConfidence": false,
+         "errorMm": 2.857142857142861
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: vertical hole edge-distance dimension",
+         "scaleBox": [
+          560,
+          342,
+          575,
+          378
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 10,
+         "valueMm": 113.33333333333333,
+         "uncertaintyMm": 3.5238095238095326,
+         "lowConfidence": false,
+         "errorMm": 13.333333333333329
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: horizontal hole edge-distance dimension",
+         "scaleBox": [
+          120,
+          423,
+          162,
+          437
+         ],
+         "scaleAxis": "x",
+         "lengthMm": 10,
+         "valueMm": 97.14285714285714,
+         "uncertaintyMm": 2.6132404181184654,
+         "lowConfidence": false,
+         "errorMm": 2.857142857142861
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: plate thickness dimension (side view)",
+         "scaleBox": [
+          560,
+          558,
+          575,
+          637
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 20,
+         "valueMm": 103.29113924050633,
+         "uncertaintyMm": 1.5806556312885505,
+         "lowConfidence": false,
+         "errorMm": 3.2911392405063253
+        }
+       ],
+       "errorMm": 0
+      },
+      {
+       "key": "width_mm",
+       "target": 60,
+       "actual": 60,
+       "source": "user",
+       "samples": [
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "y",
+         "scaleRef": "stated_dimension: overall length dimension line",
+         "scaleBox": [
+          120,
+          86,
+          522,
+          97
+         ],
+         "scaleAxis": "x",
+         "lengthMm": 100,
+         "valueMm": 60.9452736318408,
+         "uncertaintyMm": 0.40135978461805166,
+         "lowConfidence": false,
+         "errorMm": 0.9452736318407986
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "y",
+         "scaleRef": "stated_dimension: overall width dimension line",
+         "scaleBox": [
+          65,
+          140,
+          78,
+          378
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 60,
+         "valueMm": 61.76470588235294,
+         "uncertaintyMm": 0.5137751303052838,
+         "lowConfidence": false,
+         "errorMm": 1.764705882352942
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "y",
+         "scaleRef": "stated_dimension: vertical hole edge-distance dimension",
+         "scaleBox": [
+          560,
+          342,
+          575,
+          378
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 10,
+         "valueMm": 68.05555555555556,
+         "uncertaintyMm": 2.2301587301587347,
+         "lowConfidence": false,
+         "errorMm": 8.055555555555557
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "y",
+         "scaleRef": "stated_dimension: horizontal hole edge-distance dimension",
+         "scaleBox": [
+          120,
+          423,
+          162,
+          437
+         ],
+         "scaleAxis": "x",
+         "lengthMm": 10,
+         "valueMm": 58.333333333333336,
+         "uncertaintyMm": 1.6666666666666643,
+         "lowConfidence": false,
+         "errorMm": 1.6666666666666643
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          117,
+          135,
+          525,
+          380
+         ],
+         "axis": "y",
+         "scaleRef": "stated_dimension: plate thickness dimension (side view)",
+         "scaleBox": [
+          560,
+          558,
+          575,
+          637
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 20,
+         "valueMm": 62.0253164556962,
+         "uncertaintyMm": 1.051606621226881,
+         "lowConfidence": false,
+         "errorMm": 2.025316455696199
+        }
+       ],
+       "errorMm": 0
+      },
+      {
+       "key": "height_mm",
+       "target": 20,
+       "actual": 20,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "edge_distance_mm",
+       "target": 10,
+       "actual": 10,
+       "source": "user",
+       "samples": [
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          461,
+          153,
+          501,
+          203
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: overall length dimension line",
+         "scaleBox": [
+          120,
+          86,
+          522,
+          97
+         ],
+         "scaleAxis": "x",
+         "lengthMm": 100,
+         "valueMm": 9.950248756218905,
+         "uncertaintyMm": 0.2741901465242371,
+         "lowConfidence": false,
+         "errorMm": 0.04975124378109541
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          461,
+          153,
+          501,
+          203
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: overall width dimension line",
+         "scaleBox": [
+          65,
+          140,
+          78,
+          378
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 60,
+         "valueMm": 10.084033613445378,
+         "uncertaintyMm": 0.29571322199766037,
+         "lowConfidence": false,
+         "errorMm": 0.08403361344537785
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          461,
+          153,
+          501,
+          203
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: vertical hole edge-distance dimension",
+         "scaleBox": [
+          560,
+          342,
+          575,
+          378
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 10,
+         "valueMm": 11.11111111111111,
+         "uncertaintyMm": 0.6031746031746028,
+         "lowConfidence": false,
+         "errorMm": 1.1111111111111107
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          461,
+          153,
+          501,
+          203
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: horizontal hole edge-distance dimension",
+         "scaleBox": [
+          120,
+          423,
+          162,
+          437
+         ],
+         "scaleAxis": "x",
+         "lengthMm": 10,
+         "valueMm": 9.523809523809524,
+         "uncertaintyMm": 0.4761904761904763,
+         "lowConfidence": false,
+         "errorMm": 0.4761904761904763
+        },
+        {
+         "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+         "box": [
+          461,
+          153,
+          501,
+          203
+         ],
+         "axis": "x",
+         "scaleRef": "stated_dimension: plate thickness dimension (side view)",
+         "scaleBox": [
+          560,
+          558,
+          575,
+          637
+         ],
+         "scaleAxis": "y",
+         "lengthMm": 20,
+         "valueMm": 10.126582278481013,
+         "uncertaintyMm": 0.38623823433949944,
+         "lowConfidence": false,
+         "errorMm": 0.12658227848101333
+        }
+       ],
+       "errorMm": 0
+      }
+     ],
+     "features": [
+      {
+       "key": "hole_count",
+       "target": 4,
+       "actual": 4,
+       "match": true
+      },
+      {
+       "key": "hole_type",
+       "target": "counterbore",
+       "actual": "counterbore",
+       "match": true
+      }
+     ],
+     "standards": [
+      {
+       "target": "M6x20",
+       "actual": "M6",
+       "quantity": 4,
+       "match": false
+      }
+     ],
+     "views": [
+      {
+       "id": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "100",
+        "60",
+        "4×M6 counterbored (ISO 4762)",
+        "10",
+        "10",
+        "20",
+        "hand sketch, MOUNTING BLOCK  6061-T6  units mm"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "100",
+       "read": true
+      },
+      {
+       "token": "60",
+       "read": true
+      },
+      {
+       "token": "20",
+       "read": true
+      },
+      {
+       "token": "10",
+       "read": true
+      },
+      {
+       "token": "M6",
+       "read": true
+      }
+     ],
+     "mate": true,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "screws:thread_into:missing"
+     }
+    ]
+   }
+  ],
+  "model": "deepseek/deepseek-flash",
+  "checksPassed": 10,
+  "image": {
+   "partsFound": 2,
+   "partsExpected": 2,
+   "partsProposed": 2,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 100,
+     "actual": 100,
+     "source": "user",
+     "samples": [
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: overall length dimension line",
+       "scaleBox": [
+        120,
+        86,
+        522,
+        97
+       ],
+       "scaleAxis": "x",
+       "lengthMm": 100,
+       "valueMm": 101.49253731343283,
+       "uncertaintyMm": 0.5024751553950892,
+       "lowConfidence": false,
+       "errorMm": 1.492537313432834
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: overall width dimension line",
+       "scaleBox": [
+        65,
+        140,
+        78,
+        378
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 60,
+       "valueMm": 102.85714285714286,
+       "uncertaintyMm": 0.6871609403254979,
+       "lowConfidence": false,
+       "errorMm": 2.857142857142861
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: vertical hole edge-distance dimension",
+       "scaleBox": [
+        560,
+        342,
+        575,
+        378
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 10,
+       "valueMm": 113.33333333333333,
+       "uncertaintyMm": 3.5238095238095326,
+       "lowConfidence": false,
+       "errorMm": 13.333333333333329
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: horizontal hole edge-distance dimension",
+       "scaleBox": [
+        120,
+        423,
+        162,
+        437
+       ],
+       "scaleAxis": "x",
+       "lengthMm": 10,
+       "valueMm": 97.14285714285714,
+       "uncertaintyMm": 2.6132404181184654,
+       "lowConfidence": false,
+       "errorMm": 2.857142857142861
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: plate thickness dimension (side view)",
+       "scaleBox": [
+        560,
+        558,
+        575,
+        637
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 20,
+       "valueMm": 103.29113924050633,
+       "uncertaintyMm": 1.5806556312885505,
+       "lowConfidence": false,
+       "errorMm": 3.2911392405063253
+      }
+     ],
+     "errorMm": 0
+    },
+    {
+     "key": "width_mm",
+     "target": 60,
+     "actual": 60,
+     "source": "user",
+     "samples": [
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "y",
+       "scaleRef": "stated_dimension: overall length dimension line",
+       "scaleBox": [
+        120,
+        86,
+        522,
+        97
+       ],
+       "scaleAxis": "x",
+       "lengthMm": 100,
+       "valueMm": 60.9452736318408,
+       "uncertaintyMm": 0.40135978461805166,
+       "lowConfidence": false,
+       "errorMm": 0.9452736318407986
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "y",
+       "scaleRef": "stated_dimension: overall width dimension line",
+       "scaleBox": [
+        65,
+        140,
+        78,
+        378
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 60,
+       "valueMm": 61.76470588235294,
+       "uncertaintyMm": 0.5137751303052838,
+       "lowConfidence": false,
+       "errorMm": 1.764705882352942
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "y",
+       "scaleRef": "stated_dimension: vertical hole edge-distance dimension",
+       "scaleBox": [
+        560,
+        342,
+        575,
+        378
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 10,
+       "valueMm": 68.05555555555556,
+       "uncertaintyMm": 2.2301587301587347,
+       "lowConfidence": false,
+       "errorMm": 8.055555555555557
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "y",
+       "scaleRef": "stated_dimension: horizontal hole edge-distance dimension",
+       "scaleBox": [
+        120,
+        423,
+        162,
+        437
+       ],
+       "scaleAxis": "x",
+       "lengthMm": 10,
+       "valueMm": 58.333333333333336,
+       "uncertaintyMm": 1.6666666666666643,
+       "lowConfidence": false,
+       "errorMm": 1.6666666666666643
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        117,
+        135,
+        525,
+        380
+       ],
+       "axis": "y",
+       "scaleRef": "stated_dimension: plate thickness dimension (side view)",
+       "scaleBox": [
+        560,
+        558,
+        575,
+        637
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 20,
+       "valueMm": 62.0253164556962,
+       "uncertaintyMm": 1.051606621226881,
+       "lowConfidence": false,
+       "errorMm": 2.025316455696199
+      }
+     ],
+     "errorMm": 0
+    },
+    {
+     "key": "height_mm",
+     "target": 20,
+     "actual": 20,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "edge_distance_mm",
+     "target": 10,
+     "actual": 10,
+     "source": "user",
+     "samples": [
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        461,
+        153,
+        501,
+        203
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: overall length dimension line",
+       "scaleBox": [
+        120,
+        86,
+        522,
+        97
+       ],
+       "scaleAxis": "x",
+       "lengthMm": 100,
+       "valueMm": 9.950248756218905,
+       "uncertaintyMm": 0.2741901465242371,
+       "lowConfidence": false,
+       "errorMm": 0.04975124378109541
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        461,
+        153,
+        501,
+        203
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: overall width dimension line",
+       "scaleBox": [
+        65,
+        140,
+        78,
+        378
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 60,
+       "valueMm": 10.084033613445378,
+       "uncertaintyMm": 0.29571322199766037,
+       "lowConfidence": false,
+       "errorMm": 0.08403361344537785
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        461,
+        153,
+        501,
+        203
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: vertical hole edge-distance dimension",
+       "scaleBox": [
+        560,
+        342,
+        575,
+        378
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 10,
+       "valueMm": 11.11111111111111,
+       "uncertaintyMm": 0.6031746031746028,
+       "lowConfidence": false,
+       "errorMm": 1.1111111111111107
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        461,
+        153,
+        501,
+        203
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: horizontal hole edge-distance dimension",
+       "scaleBox": [
+        120,
+        423,
+        162,
+        437
+       ],
+       "scaleAxis": "x",
+       "lengthMm": 10,
+       "valueMm": 9.523809523809524,
+       "uncertaintyMm": 0.4761904761904763,
+       "lowConfidence": false,
+       "errorMm": 0.4761904761904763
+      },
+      {
+       "imageId": "3c775127-b4e8-436d-88b3-ce6446460db3",
+       "box": [
+        461,
+        153,
+        501,
+        203
+       ],
+       "axis": "x",
+       "scaleRef": "stated_dimension: plate thickness dimension (side view)",
+       "scaleBox": [
+        560,
+        558,
+        575,
+        637
+       ],
+       "scaleAxis": "y",
+       "lengthMm": 20,
+       "valueMm": 10.126582278481013,
+       "uncertaintyMm": 0.38623823433949944,
+       "lowConfidence": false,
+       "errorMm": 0.12658227848101333
+      }
+     ],
+     "errorMm": 0
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 4,
+     "actual": 4,
+     "match": true
+    },
+    {
+     "key": "hole_type",
+     "target": "counterbore",
+     "actual": "counterbore",
+     "match": true
+    }
+   ],
+   "standards": [
+    {
+     "target": "M6x20",
+     "actual": "M6x20",
+     "quantity": 4,
+     "match": true
+    }
+   ],
+   "views": [
+    {
+     "id": "3c775127-b4e8-436d-88b3-ce6446460db3",
+     "verdict": "insufficient",
+     "checks": [
+      {
+       "id": "input:3c775127-b4e8-436d-88b3-ce6446460db3:insufficient",
+       "status": "warn"
+      }
+     ],
+     "texts": [
+      "100",
+      "60",
+      "4×M6 counterbored (ISO 4762)",
+      "10",
+      "10",
+      "20",
+      "hand sketch, MOUNTING BLOCK  6061-T6  units mm"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "token": "100",
+     "read": true
+    },
+    {
+     "token": "60",
+     "read": true
+    },
+    {
+     "token": "20",
+     "read": true
+    },
+    {
+     "token": "10",
+     "read": true
+    },
+    {
+     "token": "M6",
+     "read": true
+    }
+   ],
+   "mate": true,
+   "interference": "pass",
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "pass",
+  "pass": true,
+  "built": true,
+  "workflowComplete": true,
+  "acceptance": {
+   "caseId": "block-sketch",
+   "engineeringPass": true,
+   "coverage": {
+    "tested": 14,
+    "required": 14
+   },
+   "results": [
+    {
+     "id": "block-length",
+     "target": "block x extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 99.99,
+      "max": 100.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "x"
+     },
+     "evidence": {
+      "requirementId": "block-length",
+      "observed": 100,
+      "unit": "mm",
+      "source": "33750c0e7333 block placed solid extent along x"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-width",
+     "target": "block y extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 59.99,
+      "max": 60.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "y"
+     },
+     "evidence": {
+      "requirementId": "block-width",
+      "observed": 60,
+      "unit": "mm",
+      "source": "33750c0e7333 block placed solid extent along y"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "block-height",
+     "target": "block z extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 19.99,
+      "max": 20.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "z"
+     },
+     "evidence": {
+      "requirementId": "block-height",
+      "observed": 20,
+      "unit": "mm",
+      "source": "33750c0e7333 block placed solid extent along z"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "screw-count",
+     "target": "screw instances",
+     "condition": "installed",
+     "basis": "Sketch callout: four M6 counterbores, one screw each",
+     "unit": "count",
+     "expected": {
+      "equals": 4
+     },
+     "measure": {
+      "kind": "count",
+      "part": {
+       "standard": "ISO 4762"
+      }
+     },
+     "evidence": {
+      "requirementId": "screw-count",
+      "observed": 4,
+      "unit": "count",
+      "source": "33750c0e7333 placed nodes matching {'standard': 'ISO 4762'}"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-1",
+     "target": "screw 1 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 1
+     },
+     "evidence": {
+      "requirementId": "edge-x-1",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#3 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-1",
+     "target": "screw 1 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 1
+     },
+     "evidence": {
+      "requirementId": "edge-y-1",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#3 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-2",
+     "target": "screw 2 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 2
+     },
+     "evidence": {
+      "requirementId": "edge-x-2",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#2 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-2",
+     "target": "screw 2 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 2
+     },
+     "evidence": {
+      "requirementId": "edge-y-2",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#2 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-3",
+     "target": "screw 3 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 3
+     },
+     "evidence": {
+      "requirementId": "edge-x-3",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#4 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-3",
+     "target": "screw 3 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 3
+     },
+     "evidence": {
+      "requirementId": "edge-y-3",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#4 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-x-4",
+     "target": "screw 4 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 4
+     },
+     "evidence": {
+      "requirementId": "edge-x-4",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#1 axis to nearest x face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "edge-y-4",
+     "target": "screw 4 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 4
+     },
+     "evidence": {
+      "requirementId": "edge-y-4",
+      "observed": 10,
+      "unit": "mm",
+      "source": "33750c0e7333 screws#1 axis to nearest y face of the placed base solid"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "m_screw:fit",
+     "target": "block.holes / screw",
+     "condition": "installed",
+     "basis": "M6 screw must fit the M6 counterbore called out on the sketch",
+     "unit": "status",
+     "expected": {
+      "equals": "pass"
+     },
+     "measure": {
+      "kind": "check",
+      "suffix": ":fit",
+      "part": {
+       "standard": "ISO 4762"
+      }
+     },
+     "evidence": {
+      "requirementId": "m_screw:fit",
+      "observed": "pass",
+      "unit": "status",
+      "source": "33750c0e7333 checks m1:fit"
+     },
+     "status": "proven"
+    },
+    {
+     "id": "assembly:interference",
+     "target": "block / screws",
+     "condition": "static installed pose",
+     "basis": "No solid interference between the block and its screws",
+     "unit": "status",
+     "expected": {
+      "equals": "pass"
+     },
+     "measure": {
+      "kind": "check",
+      "id": "assembly:interference"
+     },
+     "evidence": {
+      "requirementId": "assembly:interference",
+      "observed": "pass",
+      "unit": "status",
+      "source": "33750c0e7333 checks assembly:interference"
+     },
+     "status": "proven"
+    }
+   ]
+  },
+  "ms": 136233,
+  "phase": "done",
+  "error": null,
+  "clarifyRounds": 1,
+  "asked": [
+   "4×M6 沉头孔里的 ISO 4762 螺钉拧入什么材料的螺纹件？（决定螺钉长度）"
+  ],
+  "toolCalls": 10,
+  "usage": {
+   "requests": 10,
+   "input": 42634,
+   "cacheRead": 111872,
+   "output": 5224,
+   "costUsd": 0.019730231999999997
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 4,
+   "set_params": 1,
+   "analyze_gaps": 1,
+   "ask_user": 1,
+   "build": 1,
+   "check": 1
+  },
+  "rejected": [
+   "decompose: rejected — Cite the observed boxes for block, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Invalid evidence 3c775127-b4e8-436d-88b3-ce6446460db3:120,86,522,97. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 3c775127-b4e8-436d-88b3-ce6446460db3:120,86,522,97. Copy an observed box verbatim; axis requires a physical feature box."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "block",
+   "std:ISO 4762"
+  ],
+  "partCount": 2,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 11,
+  "failing": [],
+  "warnings": [
+   {
+    "id": "input:3c775127-b4e8-436d-88b3-ce6446460db3:insufficient",
+    "message": "input.png: no reliable whole-object camera; provide an aligned view"
+   }
+  ],
+  "bbox": [
+   100,
+   60,
+   26.5
+  ],
+  "lastAssistant": "反求完成：一块 100×60×20 mm 的 6061-T6 安装块，四角各有一个 M6 沉头孔（孔边距 10 mm），配 4 颗 ISO 4762 M6×20 内六角圆柱头螺钉。全部 11 项检查通过（0 失败），唯一提示是原手绘图缺少可靠的整体相机构图，无法用于图面比例复核。\n\n已按图面尺寸固定：长 100、宽 60、厚 20、孔边距 10、4×M6 沉头（ISO 4762）。模型自行假定并请你确认的项目：螺钉规格 M6、沉孔 Ø11×深 6.5、通孔 Ø6.6 均按标准/规则推导；螺钉长度 20 由 20 mm 板厚加钢件 1.0d 旋合得出。本结果只做静态几何/装配校核，不做强度或承载认证。",
+  "commit": "49a3de71ce2efe679996e88c5bbddd22d6981e76"
+ },
+ {
+  "id": "block-sketch",
+  "run": 3,
+  "style": "sketch",
+  "revision": "49a3de71ce2efe679996e88c5bbddd22d6981e76",
+  "sessionId": "f3459f69-9185-4215-ae1b-3ea17081e64f",
+  "model": "deepseek/deepseek-flash",
+  "checksPassed": 0,
+  "image": {
+   "partsFound": 0,
+   "partsExpected": 2,
+   "partsProposed": 0,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 100,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "width_mm",
+     "target": 60,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "height_mm",
+     "target": 20,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "edge_distance_mm",
+     "target": 10,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 4,
+     "actual": null,
+     "match": false
+    },
+    {
+     "key": "hole_type",
+     "target": "counterbore",
+     "actual": null,
+     "match": false
+    }
+   ],
+   "standards": [
+    {
+     "target": "M6x20",
+     "actual": null,
+     "quantity": 0,
+     "match": false
+    }
+   ],
+   "views": [
+    {
+     "id": "175b73f2-64c6-45e2-982c-86884e09fe95",
+     "verdict": "insufficient",
+     "checks": [],
+     "texts": []
+    }
+   ],
+   "callouts": [
+    {
+     "token": "100",
+     "read": false
+    },
+    {
+     "token": "60",
+     "read": false
+    },
+    {
+     "token": "20",
+     "read": false
+    },
+    {
+     "token": "10",
+     "read": false
+    },
+    {
+     "token": "M6",
+     "read": false
+    }
+   ],
+   "mate": false,
+   "interference": null,
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   null
+  ],
+  "outcome": "error",
+  "pass": false,
+  "built": false,
+  "workflowComplete": false,
+  "acceptance": {
+   "caseId": "block-sketch",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 14
+   },
+   "results": [
+    {
+     "id": "block-length",
+     "target": "block x extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 99.99,
+      "max": 100.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "x"
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "block-width",
+     "target": "block y extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 59.99,
+      "max": 60.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "y"
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "block-height",
+     "target": "block z extent",
+     "condition": "as built from the image session",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 19.99,
+      "max": 20.01
+     },
+     "measure": {
+      "kind": "extent",
+      "part": {
+       "family": "block"
+      },
+      "axis": "z"
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "screw-count",
+     "target": "screw instances",
+     "condition": "installed",
+     "basis": "Sketch callout: four M6 counterbores, one screw each",
+     "unit": "count",
+     "expected": {
+      "equals": 4
+     },
+     "measure": {
+      "kind": "count",
+      "part": {
+       "standard": "ISO 4762"
+      }
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-x-1",
+     "target": "screw 1 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 1
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-y-1",
+     "target": "screw 1 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 1
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-x-2",
+     "target": "screw 2 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 2
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-y-2",
+     "target": "screw 2 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 2
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-x-3",
+     "target": "screw 3 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 3
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-y-3",
+     "target": "screw 3 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 3
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-x-4",
+     "target": "screw 4 axis to nearest block end face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "x",
+      "index": 4
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "edge-y-4",
+     "target": "screw 4 axis to nearest block side face",
+     "condition": "installed",
+     "basis": "Sketch callout: 100 × 60 × 20 block, four M6 counterbores at 10 mm edge distance; ±0.01 mm numerical allowance",
+     "unit": "mm",
+     "expected": {
+      "min": 9.99,
+      "max": 10.01
+     },
+     "measure": {
+      "kind": "edgeDistance",
+      "part": {
+       "standard": "ISO 4762"
+      },
+      "from": {
+       "family": "block"
+      },
+      "axis": "y",
+      "index": 4
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "m_screw:fit",
+     "target": "block.holes / screw",
+     "condition": "installed",
+     "basis": "M6 screw must fit the M6 counterbore called out on the sketch",
+     "unit": "status",
+     "expected": {
+      "equals": "pass"
+     },
+     "measure": {
+      "kind": "check",
+      "suffix": ":fit",
+      "part": {
+       "standard": "ISO 4762"
+      }
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    },
+    {
+     "id": "assembly:interference",
+     "target": "block / screws",
+     "condition": "static installed pose",
+     "basis": "No solid interference between the block and its screws",
+     "unit": "status",
+     "expected": {
+      "equals": "pass"
+     },
+     "measure": {
+      "kind": "check",
+      "id": "assembly:interference"
+     },
+     "evidence": null,
+     "status": "unverified",
+     "reason": "no executed evidence"
+    }
+   ]
+  },
+  "ms": 68101,
+  "phase": "error",
+  "error": "observe input.png: view.confidence must be 0..1, got undefined",
+  "clarifyRounds": 0,
+  "asked": [],
+  "toolCalls": 1,
+  "usage": null,
+  "toolCounts": {
+   "observe": 1
+  },
+  "rejected": [
+   "observe: rejected — observe input.png: view.confidence must be 0..1, got undefined"
+  ],
+  "budgetExhausted": false,
+  "families": [],
+  "partCount": 0,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 0,
+  "failing": [],
+  "warnings": [],
+  "bbox": null,
+  "lastAssistant": null,
+  "commit": "49a3de71ce2efe679996e88c5bbddd22d6981e76"
+ }
+]

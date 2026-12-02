@@ -14,6 +14,7 @@ def _matches(part: dict[str, Any], selector: dict[str, Any]) -> bool:
     standard = standard.get("standard") if isinstance(standard, dict) else standard
     return bool(selector) and all(
         (key == "family" and part.get("family") == value) or (key == "standard" and standard == value)
+        or (key == "kind" and part.get("kind") == value)
         for key, value in selector.items())
 
 

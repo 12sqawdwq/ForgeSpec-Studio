@@ -158,7 +158,7 @@ export interface BuildResult {
 }
 
 /** What to measure for one requirement of a reviewer-owned acceptance manifest; never the expected value.
- * A part selector matches a part's family or standard designation (e.g. { standard: "ISO 4762" }). */
+ * A part selector matches a part's family, standard or kind (e.g. { standard: "ISO 4762" }). */
 export interface AcceptanceProbe {
   requirementId: string;
   measure:
@@ -168,7 +168,7 @@ export interface AcceptanceProbe {
     | { kind: "check"; id: string }
     | { kind: "check"; suffix: string; part: PartSelector };
 }
-export type PartSelector = { family?: string; standard?: string };
+export type PartSelector = { family?: string; standard?: string; kind?: "custom" | "standard" };
 export interface AcceptanceRequest { caseId: string; probes: AcceptanceProbe[] }
 
 // "observe" runs before decompose, and again after images are added, only in sessions with images.
