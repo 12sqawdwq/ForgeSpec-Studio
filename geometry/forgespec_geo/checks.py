@@ -110,15 +110,16 @@ def run_checks(job) -> list[dict[str, Any]]:
 
             for name, passed, message in manifolds.part_checks(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
-        if part.get("family") == "hydraulic_cylinder":
-            from . import hydraulics
+        if part.get("family") in ("hydraulic_cylinder", "hydraulic_tank"):
+            from . import hydraulics, tanks
 
-            for name, passed, message in hydraulics.part_checks(_values(part)):
+            checker = hydraulics.part_checks if part["family"] == "hydraulic_cylinder" else tanks.part_checks
+            for name, passed, message in checker(_values(part)):
                 out.append(_check(f"{pid}:{name}", "part", "pass" if passed else "fail", message, pid))
             solids = shape.solids()
             overlap = sum(_overlap(a, b) for i, a in enumerate(solids) for b in solids[i + 1:])
             out.append(_check(f"{pid}:no_interference", "part", "pass" if overlap < 1e-4 else "fail",
-                              f"Cylinder caps, tube, piston, rod and tie rods overlap {overlap:g} mm³; touching faces permitted", pid))
+                              f"Internal overlap of the {part['family']} solids {overlap:g} mm³; touching faces permitted", pid))
         if part.get("family") in ("trapezoidal_screw", "trapezoidal_nut"):
             from . import lead_screws
 

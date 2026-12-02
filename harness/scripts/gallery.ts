@@ -126,6 +126,8 @@ const shafts: Mate[] = [["c", "s1", "coincident", seat("shaft_a", "s1", "top")],
 
 const CYL = { bore_mm: 80, rod_mm: 45, stroke_mm: 200, mounting: "CA", tube_wall_mm: 7.5, head_cap_mm: 75, cap_end_mm: 40, o_ring_section_mm: "3.55", extension_mm: 100 };
 
+const TANK = { capacity_l: 100, length_mm: 650, width_mm: 450, height_mm: 500, wall_mm: 5, baffle_height_mm: 260, suction_filter: "TF-40", breather: "EF1-25", return_pipe_od_mm: 25, level_gauge_length_mm: 160 };
+
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
   {
     category: "fasteners", title: "Standard fasteners and connectors",
@@ -349,6 +351,15 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
         custom("n", "ball_nut", { designation: "1605", length_mm: 30 }),
         custom("f", "bearing_pair", { bearing: "7001C", arrangement: "face_to_face" }), std("b", "GB/T 276", "6301"),
       ], undefined, [slide(at("s", "groove_start", "n", "axis", "coaxial"), 60), at("s", "fixed_end", "f", "axis", "coaxial"), at("s", "support_end", "b", "axis", "coaxial")]) },
+    ],
+  },
+  {
+    category: "hydraulic-tanks", title: "Hydraulic tanks (JB/T 7938, handbook 21-8 5.2)",
+    items: [
+      { slug: "tank-100", tilt: 200, label: "100 L, TF-40, EF1-25, return OD 25", spec: one(custom("t", "hydraulic_tank", TANK)) },
+      { slug: "tank-250", tilt: 200, label: "250 L, TF-100, EF3-40, return OD 32", spec: one(custom("t", "hydraulic_tank", {
+        ...TANK, capacity_l: 250, length_mm: 950, width_mm: 600, height_mm: 600, wall_mm: 6, baffle_height_mm: 320,
+        suction_filter: "TF-100", breather: "EF3-40", return_pipe_od_mm: 32, level_gauge_length_mm: 200 })) },
     ],
   },
   {

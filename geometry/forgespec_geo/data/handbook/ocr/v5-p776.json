@@ -1,0 +1,134 @@
+{
+ "volume": 5,
+ "page": 776,
+ "method": "Vision transcription from the page image; every row checked directly against the printed table.",
+ "tables": [
+  {
+   "caption": "21-8-189",
+   "standard": null,
+   "title": "EF series hydraulic air breathers (filler-breathers)",
+   "columns": [
+    "designation",
+    "fill_flow",
+    "air_flow",
+    "oil_filter_area",
+    "A",
+    "B",
+    "a",
+    "b",
+    "c",
+    "screw",
+    "air_rating"
+   ],
+   "notes": [
+    "Vendor series (note 4 lists the makers). A is the basket depth below the mounting flange, B the cap height above it; from the drawing a is the basket diameter, b the 4-screw circle and c the flange diameter (interpreted from the figure). Flows in L/min, filter area in cm2, air rating in mm. Oil filter rating 125 um for all."
+   ],
+   "rows": [
+    [
+     "EF1-25",
+     9,
+     65,
+     80,
+     80,
+     45,
+     39,
+     51,
+     64,
+     "M4x10",
+     0.279
+    ],
+    [
+     "EF2-32",
+     14,
+     105,
+     120,
+     100,
+     50,
+     47,
+     59,
+     70,
+     "M4x10",
+     0.279
+    ],
+    [
+     "EF3-40",
+     21,
+     170,
+     180,
+     120,
+     55,
+     55,
+     66.5,
+     80,
+     "M5x14",
+     0.279
+    ],
+    [
+     "EF4-50",
+     32,
+     260,
+     270,
+     150,
+     59,
+     66,
+     82,
+     92,
+     "M6x14",
+     0.105
+    ],
+    [
+     "EF5-65",
+     47,
+     450,
+     400,
+     190,
+     70,
+     81,
+     102,
+     120,
+     "M8x16",
+     0.105
+    ],
+    [
+     "EF6-80",
+     70,
+     675,
+     600,
+     220,
+     80,
+     96,
+     120,
+     140,
+     "M8x16",
+     0.105
+    ],
+    [
+     "EF7-100",
+     110,
+     1055,
+     942,
+     274,
+     88,
+     118,
+     140,
+     160,
+     "M8x20",
+     0.105
+    ],
+    [
+     "EF8-120",
+     160,
+     1512,
+     1370,
+     333,
+     98,
+     138,
+     160,
+     180,
+     "M8x20",
+     0.105
+    ]
+   ]
+  }
+ ]
+}

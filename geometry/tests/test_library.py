@@ -231,3 +231,12 @@ def test_iso_4401_faces_from_page_572():
     assert (L.get("ISO 4401", "05 T")["x"], L.get("ISO 4401", "05 T")["y"]) == (3.2, 32.5)
     assert L.get("ISO 4401", "05-II TB")["x"] == 50.8 and L.get("ISO 4401", "05 F3")["d"] == "M6"
     assert len(L.rows("ISO 4401")) == 25
+
+
+def test_tank_values_from_volume_5_page_images():
+    assert [r["value"] for r in L.rows("JB/T 7938")][:9] == [2.5, 4.0, 6.3, 10, 16, 25, 40, 63, 100]
+    r = L.get("EF air breather", "EF3-40")
+    assert [r[k] for k in ("A", "B", "a", "b", "c", "screw")] == [120, 55, 55, 66.5, 80, "M5x14"]
+    r = L.get("TF suction filter", "TF-100")
+    assert [r[k] for k in ("L1", "L2", "L3", "H", "M", "D", "A", "B", "d")] == [188, 98, 40, 33, "M42x2", 75, 90, 70.7, 9]
+    assert L.get("TF suction filter", "TF-160")["d"] == 11

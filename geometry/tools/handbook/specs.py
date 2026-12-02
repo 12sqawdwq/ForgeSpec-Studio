@@ -2965,3 +2965,62 @@ SPECS += [{**_OCR, "id": "ISO 4401", "cites": "GB/T 8099 and ISO 4401", "year": 
                 "kind": "port or bolt", "x": "from F1, mm", "y": "from F1, printed downward, mm", "d": "port diameter, mm, or bolt thread"},
     "extract": valve_mounting_surfaces}]
 
+
+def tank_capacities(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """JB/T 7938 tank nominal capacities (table 21-1-9), rising."""
+    rows, issues, last = [], [], 0.0
+    for _, c in _ocr_rows("21-1-9", "JB/T 7938—2010"):
+        rows.append(_flag({"designation": f"{c['value']:g}", "value": c["value"]}, c["value"] > last, issues, "capacity series rising"))
+        last = c["value"]
+    return rows, issues
+
+
+def air_breathers(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """EF breathers (table 21-8-189): basket a < screw circle b < flange c, the screw fits between
+    basket and flange edge, the designation's bore is under the basket, and every size grows."""
+    rows, issues, prev = [], [], None
+    for _, c in _ocr_rows("21-8-189", None):
+        r = {**c}
+        d = float(re.match(r"M(\d+)", c["screw"]).group(1))
+        bore = float(c["designation"].split("-")[1])
+        ok = c["a"] < c["b"] < c["c"] and (c["b"] - c["a"]) / 2 > d / 2 and (c["c"] - c["b"]) / 2 > d / 2 and bore < c["a"]
+        ok &= prev is None or all(c[k] > prev[k] for k in ("A", "B", "a", "b", "c", "fill_flow", "air_flow"))
+        rows.append(_flag(r, ok, issues, "a < b < c with room for the screw, bore < a, sizes rising"))
+        prev = c
+    return rows, issues
+
+
+def suction_filters(_pdf_dir: Path, spec: dict) -> tuple[list[dict], list[str]]:
+    """TF threaded suction filters (table 21-8-157): bolt square B < flange A, the flange bolts clear
+    the body D on the diagonal, L3 < L1, H < L2 and the outlet thread under the body."""
+    rows, issues = [], []
+    for _, c in _ocr_rows("21-8-157", None):
+        r = {**c}
+        d1 = _metric(c["M"])[0]
+        ok = c["B"] < c["A"] and c["B"] / math.sqrt(2) > c["D"] / 2 + c["d"] / 2 and c["L3"] < c["L1"] and c["H"] < c["L2"] and d1 < c["D"]
+        rows.append(_flag(r, ok, issues, "B < A, diagonal bolts clear D, L3 < L1, H < L2, M < D"))
+    return rows, issues
+
+
+_TANK = {**_OCR, "vol": 5, "key": "designation", "family": "hydraulic_tank"}
+SPECS += [
+    {**_TANK, "id": "JB/T 7938", "year": 2010, "iso": None, "pages": [31], "table": "21-1-9",
+     "title": "Hydraulic power units - Nominal tank capacities", "title_zh": "液压泵站油箱公称容量系列",
+     "description_zh": "表21-1-9液压泵站油箱公称容量 2.5~6300 L；超过 6300 L 按 GB/T 321 R10。",
+     "description_en": "Nominal hydraulic power unit tank capacities 2.5..6300 L of table 21-1-9; above 6300 L the R10 series applies.",
+     "columns": {"designation": "capacity as text", "value": "nominal capacity, L"}, "extract": tank_capacities},
+    {**_TANK, "id": "EF air breather", "no_standard": True, "year": None, "iso": None, "pages": [776], "table": "21-8-189",
+     "title": "EF series hydraulic air breathers", "title_zh": "EF 系列液压空气滤清器",
+     "description_zh": "表21-8-189 EF1-25~EF8-120 共 8 种：加油与空气流量、滤网深 A、盖高 B、滤网径 a、螺钉分布圆 b、法兰径 c 与 4 只螺钉。a/b/c 的含义按图示解读。厂商产品系列。",
+     "description_en": "The eight EF breathers EF1-25..EF8-120 of table 21-8-189: fill and air flows, basket depth A, cap height B, basket diameter a, screw circle b, flange diameter c and four screws (a/b/c read from the figure). Vendor series.",
+     "columns": {"designation": "type", "fill_flow": "L/min", "air_flow": "L/min", "oil_filter_area": "cm2", "A": "basket depth below the flange, mm", "B": "cap height above the flange, mm",
+                 "a": "basket diameter, mm", "b": "screw circle, mm", "c": "flange diameter, mm", "screw": "4 screws", "air_rating": "air filter rating, mm"},
+     "extract": air_breathers},
+    {**_TANK, "id": "TF suction filter", "no_standard": True, "year": None, "iso": None, "pages": [753], "table": "21-8-157",
+     "title": "TF (LXZ) suction filters, threaded outlet", "title_zh": "螺纹连接的 TF（LXZ）型吸油过滤器",
+     "description_zh": "表21-8-157 TF-25~TF-160 共 5 种：法兰下长 L1、法兰上高 L2、进油段 L3、出口高 H、出口螺纹 M、筒径 D、方法兰 A、螺孔方距 B、C1~C3 与 4×d。厂商产品系列。",
+     "description_en": "The five TF-25..TF-160 filters of table 21-8-157: length below the flange L1, head above it L2, inlet zone L3, outlet height H, outlet thread M, body D, square flange A, bolt square B, C1..C3 and 4 x d. Vendor series.",
+     "columns": {"designation": "type", "L1": "flange to bottom, mm", "L2": "flange to head top, mm", "L3": "inlet zone, mm", "H": "outlet height above the flange, mm", "M": "outlet thread",
+                 "D": "body diameter, mm", "A": "square flange, mm", "B": "bolt square, mm", "C1": "mm", "C2": "mm", "C3": "mm", "d": "flange holes, mm"},
+     "extract": suction_filters},
+]

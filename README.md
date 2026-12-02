@@ -98,6 +98,10 @@ Each sheet below is rendered by the workbench viewer from models that the real g
 
 ![1605 screw, flanged nut and screw with fixed and support bearings](docs/images/gallery/ball-screws.png)
 
+**Hydraulic tanks**: `hydraulic_tank` builds a JB/T 7938 capacity tank with a baffle, a TF suction filter through the end wall, an EF breather, a GB/T 2351 return pipe and a level gauge, and checks the handbook's tank rules (2D/3D suction and return distances, 150 mm floor clearance) and the oil volume below the level. Box dimensions, wall, baffle and gauge are user inputs; the gallery uses 650×450×500, wall 5, baffle 260 and gauge 160 mm. [Coverage](docs/handbook-coverage.md#hydraulic-tanks).
+
+![100 L and 250 L tanks: EF breather, return pipe, level gauge and legs; the TF filter sits on the far end wall](docs/images/gallery/hydraulic-tanks.png)
+
 **Valve manifolds**: `valve_manifold` puts an ISO 4401 (GB/T 8099) mounting surface from the handbook's stack valve figures (sizes 03, 05, 05-II) on a block of user dimensions. Each port is drilled down and met by one straight side channel; `channels_min_wall` reports the thinnest wall, and an undersized block raises a conflict. Optional GB/T 2878.1 side ports. No O-ring counterbores or valve body. [Coverage](docs/handbook-coverage.md#valve-manifolds).
 
 ![ISO 4401-03 manifold 120x100x80, size 05 and 05-II blocks with side ports](docs/images/gallery/valve-manifolds.png)

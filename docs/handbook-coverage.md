@@ -112,3 +112,13 @@ Volume 5 page 572 (section 21-7 4.3) prints the stack valve mounting surfaces to
 Engineering assumptions: channel level at half the height unless given, bolt thread depth 2d (not printed), minimum wall 2 mm unless given. Simplifications: plain thread bores, no port O-ring counterbores (not printed), no valve body.
 
 P21-manifold is supported (ISO size 03 on 120×100×80; the handbook's stack-valve "规格 03" of table 21-7-145 means ISO 4401-05, also buildable). P22-servo-valve-base is partial: the handbook gives only vendor servo-valve outlines, and the ISO 4401-03 block provides P/T/A/B and 4×M5 but no seal grooves.
+
+## Hydraulic tanks
+
+Volume 5 page 31 supplies the JB/T 7938 nominal capacities (table 21-1-9) and the GB/T 2351 tube series (table 21-1-10). Page 776 supplies the EF breathers (table 21-8-189) and page 753 the threaded TF suction filters (table 21-8-157); both are vendor series printed without a standard number. Transcriptions: `ocr/v5-p31.json`, `v5-p776.json`, `v5-p753.json`. The extractor checks the breather basket < screw circle < flange with room for the screw, and the filter's diagonal flange bolts clear its body. EF a/b/c are read from the figure as basket, screw circle and flange diameters.
+
+`hydraulic_tank` is an open box on legs with a cover, a baffle across the width separating the suction side (TF filter through the end wall, as the series mounts) from the return side (return pipe and breather on the cover), and a level gauge on the side wall centred on the oil level. Rules from page 778 become checks: suction 2D above the bottom and 3D from walls and baffle (D read as the pipe the filter outlet thread carries), return end 3D above the bottom and under the oil, breather and gauge present, bottom 150 mm above the floor (GB/T 3766). `volume_target` computes the oil below the level, less baffle and submerged parts, against the nominal capacity; the default level, 0.8 of the inner height, is the proportion page 779 assumes.
+
+User dimensions: outer size, wall, baffle height, return pipe OD and gauge centre distance; the handbook has no level gauge table. Engineering assumptions: 40 mm legs, 0.5 mm radial hole clearance, filter flange 8 mm and breather flange 5 mm (not printed), breather cap as a cylinder of the flange diameter, return pipe bore 0.8 OD projecting 3 OD, gauge body 30×20 mm with 15 mm bosses. Simplified: no flange bolts, drain plug, cleaning cover, heater or oil pan.
+
+P21-tank is partial: the brief fixes only 100 L; dimensions and accessory sizes are user inputs, and the gauge is not a handbook part.
