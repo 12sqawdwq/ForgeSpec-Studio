@@ -200,6 +200,13 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
     })),
   },
   {
+    category: "rotating-units", title: "Spindle and wheel hub | fixed reference units",
+    items: [["spindle_unit", "Draw spindle | rear timing pulley"], ["hub_unit", "Wheel hub | five M12 x 1.5 studs"]].map(([slug, label]) => ({
+      slug, label, tilt: slug === "hub_unit" ? 80 : 25,
+      spec: JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/${slug}.json`, import.meta.url), "utf8")),
+    })),
+  },
+  {
     category: "fasteners", title: "Standard fasteners and connectors",
     items: [
       { slug: "socket-head", label: "ISO 4762 M8x30", spec: one(std("p", "ISO 4762", "M8x30")) },

@@ -114,6 +114,12 @@ To probe the exported rotor STEP, run `uv run python tools/pump_rotor_probe.py <
 
 The three volumes are 0.72049, 0 and 0.72049 mm³. Moving the idler gear and shaft 20 mm farther from the drive gear gives zero at all three poses. The fixture therefore cannot provide the full 0.112 mm at this pose; the probe neither measures exact backlash nor selects a target for the pump. Handbook table 15-1-69 (vol. 3, PDF p. 1066) gives industrial-drive recommendations starting at 50 mm centres, not a target for this 36 mm pump.
 
+### Spindle and wheel hub (fixed reference assemblies)
+
+![Spindle from its keyed timing-pulley end and wheel hub from its five-stud face](docs/images/gallery/rotating-units.png)
+
+The [spindle and hub fixtures](geometry/README.md#api) build the internal bearing rows as well as the visible parts. The spindle uses a 7010C front pair and a custom rear two-row section, not a handbook NN3008 library part. The hub has separate stationary and rotating flanges, two seals and an internal slotted encoder. The [STEP tests](geometry/tests/test_unit_supports.py) check these fixed geometries; they do not establish preload, service loads or ABS operation.
+
 ### Hub and spindle interfaces (partial assemblies)
 
 ![Hub mounting flange and spindle front bearing pack, not complete units](docs/images/gallery/unit-supports.png)
