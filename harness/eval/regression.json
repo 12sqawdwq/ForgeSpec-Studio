@@ -2870,7 +2870,7 @@
     "failureClass": "intent drift",
     "source": "live session cb31a50d at 079f341: a real photo (public-domain ruler.png) ended out of scope; reviewed observation and recorded decompose arguments, image ids replaced",
     "image": "images/ruler.png",
-    "expected": "A photo of an observed part is in scope even with a ruler: out_of_scope is refused so missing sizes become gaps instead of ending the session.",
+    "expected": "A photo showing a mechanical part (here a screw outside the ruler box) is in scope even with a ruler: out_of_scope is refused so missing sizes become gaps instead of ending the session.",
     "fixture": {
       "route": "image-plan",
       "image": "images/ruler.png",
@@ -3128,6 +3128,182 @@
           ]
         ]
       }
-    }
+    },
+    "controls": [
+      {
+        "prompt": "按附图（1 张）反求这个零件",
+        "expected": "A photo of only the ruler (no mechanical feature outside the scale reference) may still end out of scope.",
+        "fixture": {
+          "route": "image-plan",
+          "image": "images/ruler.png",
+          "observation": {
+            "width": 804,
+            "height": 730,
+            "kind": "photo",
+            "view": {
+              "value": "side",
+              "confidence": 0.95
+            },
+            "features": [
+              {
+                "kind": "other",
+                "box": [
+                  169,
+                  197,
+                  793,
+                  727
+                ],
+                "note": "metric ruler"
+              }
+            ],
+            "texts": [
+              {
+                "text": "1",
+                "box": [
+                  473,
+                  451,
+                  524,
+                  604
+                ],
+                "dimension": true,
+                "measures": "1 mm scale interval"
+              },
+              {
+                "text": "MM",
+                "box": [
+                  611,
+                  527,
+                  762,
+                  604
+                ],
+                "dimension": false
+              },
+              {
+                "text": "METRIC",
+                "box": [
+                  198,
+                  626,
+                  481,
+                  692
+                ],
+                "dimension": false
+              }
+            ],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "metric ruler with millimeter graduations",
+                "box": [
+                  198,
+                  199,
+                  793,
+                  548
+                ],
+                "axis": "x",
+                "planar": true
+              }
+            ],
+            "summary": "A metric ruler alone."
+          },
+          "plans": [
+            {
+              "name": "六角法兰面螺栓（照片反求）",
+              "out_of_scope": "照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。"
+            }
+          ],
+          "outcomes": [
+            "stop"
+          ],
+          "message": "不在设计范围内"
+        }
+      },
+      {
+        "prompt": "按附图（1 张）反求这个零件",
+        "expected": "A photo whose only observed feature lies inside the ruler box (a tick slot read as a feature) may still end out of scope.",
+        "fixture": {
+          "route": "image-plan",
+          "image": "images/ruler.png",
+          "observation": {
+            "width": 804,
+            "height": 730,
+            "kind": "photo",
+            "view": {
+              "value": "side",
+              "confidence": 0.95
+            },
+            "features": [
+              {
+                "kind": "slot",
+                "box": [
+                  300,
+                  300,
+                  320,
+                  320
+                ],
+                "note": "ruler tick"
+              }
+            ],
+            "texts": [
+              {
+                "text": "1",
+                "box": [
+                  473,
+                  451,
+                  524,
+                  604
+                ],
+                "dimension": true,
+                "measures": "1 mm scale interval"
+              },
+              {
+                "text": "MM",
+                "box": [
+                  611,
+                  527,
+                  762,
+                  604
+                ],
+                "dimension": false
+              },
+              {
+                "text": "METRIC",
+                "box": [
+                  198,
+                  626,
+                  481,
+                  692
+                ],
+                "dimension": false
+              }
+            ],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "metric ruler with millimeter graduations",
+                "box": [
+                  198,
+                  199,
+                  793,
+                  548
+                ],
+                "axis": "x",
+                "planar": true
+              }
+            ],
+            "summary": "Ruler graduations."
+          },
+          "plans": [
+            {
+              "name": "六角法兰面螺栓（照片反求）",
+              "out_of_scope": "照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。"
+            }
+          ],
+          "outcomes": [
+            "stop"
+          ],
+          "message": "不在设计范围内"
+        }
+      }
+    ]
   }
 ]

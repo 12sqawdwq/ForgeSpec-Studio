@@ -6,6 +6,15 @@ import { MAX_SAME_PLAN_REJECTIONS, partQty, type DesignSession } from "./loop.ts
 import { BODY_ONLY, imagePlanError } from "./evidence.ts";
 
 // Scale controls size estimates, not assembly scope.
+/** A photo with at least one mechanical feature (not a generic body or other shape) outside every scale
+ * reference box. A ruler, a coin or an unrelated object alone does not make a photo a design request. */
+function photoOfMechanicalPart(i: ImageRef): boolean {
+  const o = i.observation;
+  if (o?.kind !== "photo") return false;
+  const inside = (b: number[], r: number[]) => b[0] >= r[0] && b[1] >= r[1] && b[2] <= r[2] && b[3] <= r[3];
+  return o.features.some((f) => f.kind !== "body" && f.kind !== "other" && !o.scaleRefs.some((r) => r.box && inside(f.box, r.box)));
+}
+
 function unscaledReverseSurvey(images: ImageRef[]): boolean {
   return (
     images.length > 0 &&
@@ -158,8 +167,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     parameters: DECOMPOSE_SCHEMA,
     execute: async (_id, p: any) => {
       if (p.out_of_scope) {
-        if (s.state.images.some((i) => i.observation?.kind === "photo" && i.observation.features.length)) {
-          // A photo of an observed part is always in scope, with or without a scale reference: unresolved sizes become gaps.
+        if (s.state.images.some(photoOfMechanicalPart)) {
+          // A photo showing a mechanical part is in scope, with or without a scale reference: unresolved sizes become gaps.
           return result(
             "Describe identifiable parts and mates within the requested scope. Put shapes or interfaces you cannot map in imageGaps rather than substituting another shape.",
             undefined,

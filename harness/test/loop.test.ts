@@ -216,14 +216,14 @@ for (const scenario of regressions) {
   test(`offline regression: ${scenario.id}`, async () => {
     assert.ok(scenario.id && scenario.expected && scenario.failureClass && scenario.model && Array.isArray(scenario.answers));
     assert.ok(scenario.opposite || scenario.noOppositeReason, "include an opposite or explain why none applies");
-    for (const example of [scenario, ...(scenario.opposite ? [scenario.opposite] : [])]) {
+    for (const [n, example] of [scenario, ...(scenario.opposite ? [scenario.opposite] : []), ...(scenario.controls ?? [])].entries()) {
       assert.ok(example.expected && example.prompt);
       const expected = example.fixture;
       if (expected.route === "design-loop") {
         assert.equal(parseStandardBrief(example.prompt), null, example.expected);
       } else if (expected.route === "image-plan") {
         // Recorded decompose arguments against a reviewed observation of a repository image; no model call.
-        const { deps } = setup(`${scenario.id}-${example === scenario ? "case" : "opposite"}.db`);
+        const { deps } = setup(`${scenario.id}-${n}.db`);
         const state = newState(scenario.id, example.prompt, "faux/test");
         const bytes = readFileSync(new URL(`../eval/${expected.image}`, import.meta.url)).length;
         state.images.push({ id: "view", name: expected.image, mime: "image/png", bytes, observation: { model: "reviewed fixture", ...expected.observation } });
