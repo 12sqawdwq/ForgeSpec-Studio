@@ -1,0 +1,265 @@
+{
+  "name": "Third generation hub reference",
+  "parts": [
+    {
+      "id": "knuckle",
+      "kind": "custom",
+      "family": "unit_knuckle",
+      "name": "knuckle",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "outer",
+      "kind": "custom",
+      "family": "unit_outer",
+      "name": "outer",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "hub",
+      "kind": "custom",
+      "family": "unit_hub",
+      "name": "hub",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "inner",
+      "kind": "custom",
+      "family": "unit_inner",
+      "name": "inner",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "balls",
+      "kind": "custom",
+      "family": "unit_balls",
+      "name": "balls",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "front_seal",
+      "kind": "custom",
+      "family": "unit_front_seal",
+      "name": "front_seal",
+      "material": "elastomer",
+      "params": []
+    },
+    {
+      "id": "rear_seal",
+      "kind": "custom",
+      "family": "unit_rear_seal",
+      "name": "rear_seal",
+      "material": "elastomer",
+      "params": []
+    },
+    {
+      "id": "encoder",
+      "kind": "custom",
+      "family": "unit_encoder",
+      "name": "encoder",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "stud",
+      "kind": "custom",
+      "family": "unit_stud",
+      "name": "stud",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "mount",
+      "kind": "standard",
+      "name": "Knuckle bolt",
+      "standard": {
+        "standard": "ISO 4762",
+        "designation": "M12x35"
+      },
+      "params": []
+    }
+  ],
+  "assembly": {
+    "id": "unit",
+    "name": "Integrated hub bearing unit",
+    "instances": [
+      {
+        "id": "knuckle",
+        "partId": "knuckle",
+        "qty": 1
+      },
+      {
+        "id": "outer",
+        "partId": "outer",
+        "qty": 1
+      },
+      {
+        "id": "hub",
+        "partId": "hub",
+        "qty": 1
+      },
+      {
+        "id": "inner",
+        "partId": "inner",
+        "qty": 1
+      },
+      {
+        "id": "balls",
+        "partId": "balls",
+        "qty": 1
+      },
+      {
+        "id": "front_seal",
+        "partId": "front_seal",
+        "qty": 1
+      },
+      {
+        "id": "rear_seal",
+        "partId": "rear_seal",
+        "qty": 1
+      },
+      {
+        "id": "encoder",
+        "partId": "encoder",
+        "qty": 1
+      },
+      {
+        "id": "stud",
+        "partId": "stud",
+        "qty": 5
+      },
+      {
+        "id": "mount",
+        "partId": "mount",
+        "qty": 4
+      }
+    ],
+    "mates": [
+      {
+        "id": "knuckle_outer",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "outer",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "knuckle_hub",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "hub",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "knuckle_inner",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "inner",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "knuckle_balls",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "balls",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "knuckle_front_seal",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "front_seal",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "knuckle_rear_seal",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "rear_seal",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "knuckle_encoder",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "encoder",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "hub_stud",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "hub",
+          "interface": "studs"
+        },
+        "b": {
+          "instanceId": "stud",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "outer_mount",
+        "type": "fastened",
+        "a": {
+          "instanceId": "outer",
+          "interface": "bolts"
+        },
+        "b": {
+          "instanceId": "mount",
+          "interface": "thread"
+        }
+      },
+      {
+        "id": "knuckle_mount",
+        "type": "fastened",
+        "a": {
+          "instanceId": "knuckle",
+          "interface": "bolts"
+        },
+        "b": {
+          "instanceId": "mount",
+          "interface": "head_seat"
+        }
+      }
+    ]
+  }
+}

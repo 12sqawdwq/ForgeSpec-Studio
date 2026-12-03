@@ -426,7 +426,7 @@ class Mechanism:
 
 
 def specs(ParamSpec) -> dict[str, Mechanism]:
-    from . import brakes, conveyor, gear_pump, hoisting, hub_exterior, lift, mounts, planar, process_parts, reducers, sections, workshop
+    from . import brakes, conveyor, gear_pump, hoisting, hub_exterior, lift, mounts, planar, process_parts, reducers, sections, unit_supports, workshop
     from . import arrangements, ball_screws, belts, hydraulics, pneumatics, piping, lead_screws, linear_guides, manifolds, tanks, plain, slewing, chains, couplings, engine, fasteners, fits, gears, housings, lubrication, rivets, seals, springs, timing
 
     P = ParamSpec
@@ -442,6 +442,7 @@ def specs(ParamSpec) -> dict[str, Mechanism]:
         **lift.specs(P, Mechanism),
         **conveyor.specs(P, Mechanism),
         **gear_pump.specs(P, Mechanism),
+        **unit_supports.specs(P, Mechanism),
         **reducers.specs(P, Mechanism),
         "casing": Mechanism("Revolved casing / nacelle", [
             P("length_mm", "长度", required=True), P("inlet_diameter_mm", "进口直径", required=True),

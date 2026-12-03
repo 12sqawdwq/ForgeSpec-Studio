@@ -1,0 +1,400 @@
+{
+  "name": "Through spindle cartridge",
+  "parts": [
+    {
+      "id": "shell",
+      "kind": "custom",
+      "family": "spindle_shell",
+      "name": "shell",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "rotor",
+      "kind": "custom",
+      "family": "spindle_rotor",
+      "name": "rotor",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "nn3008",
+      "kind": "custom",
+      "family": "spindle_nn3008",
+      "name": "Custom rear two-row NN3008 interface",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "collet",
+      "kind": "custom",
+      "family": "spindle_collet",
+      "name": "collet",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "draw_nut",
+      "kind": "custom",
+      "family": "spindle_draw_nut",
+      "name": "draw_nut",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "key",
+      "kind": "custom",
+      "family": "spindle_key",
+      "name": "key",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "pack",
+      "name": "7010C back-to-back pair with spacers and locking hardware",
+      "kind": "custom",
+      "family": "spindle_7010",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "pulley",
+      "name": "Rear timing pulley",
+      "kind": "custom",
+      "family": "timing_pulley",
+      "material": "steel",
+      "params": [
+        {
+          "name": "belt_type",
+          "value": "8M",
+          "source": "default"
+        },
+        {
+          "name": "teeth",
+          "value": 30,
+          "source": "default"
+        },
+        {
+          "name": "belt_width_mm",
+          "value": 30,
+          "source": "default"
+        },
+        {
+          "name": "bore_diameter_mm",
+          "value": 30,
+          "source": "default"
+        }
+      ]
+    },
+    {
+      "id": "nose",
+      "name": "nose",
+      "family": "spindle_nose",
+      "kind": "custom",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "nose_bolts",
+      "name": "nose_bolts",
+      "kind": "standard",
+      "standard": {
+        "standard": "ISO 4762",
+        "designation": "M5x12"
+      },
+      "params": []
+    },
+    {
+      "id": "tail",
+      "name": "tail",
+      "family": "spindle_tail",
+      "kind": "custom",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "tail_bolts",
+      "name": "tail_bolts",
+      "kind": "standard",
+      "standard": {
+        "standard": "ISO 4762",
+        "designation": "M5x12"
+      },
+      "params": []
+    },
+    {
+      "id": "clip",
+      "name": "clip",
+      "family": "spindle_clip",
+      "kind": "custom",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "spacer",
+      "name": "spacer",
+      "family": "spindle_spacer",
+      "kind": "custom",
+      "material": "steel",
+      "params": []
+    }
+  ],
+  "assembly": {
+    "id": "spindle",
+    "name": "Spindle unit",
+    "instances": [
+      {
+        "id": "shell",
+        "partId": "shell",
+        "qty": 1
+      },
+      {
+        "id": "rotor",
+        "partId": "rotor",
+        "qty": 1
+      },
+      {
+        "id": "nn3008",
+        "partId": "nn3008",
+        "qty": 1
+      },
+      {
+        "id": "collet",
+        "partId": "collet",
+        "qty": 1
+      },
+      {
+        "id": "draw_nut",
+        "partId": "draw_nut",
+        "qty": 1
+      },
+      {
+        "id": "key",
+        "partId": "key",
+        "qty": 1
+      },
+      {
+        "id": "pack",
+        "partId": "pack",
+        "qty": 1
+      },
+      {
+        "id": "pulley",
+        "partId": "pulley",
+        "qty": 1
+      },
+      {
+        "id": "nose",
+        "partId": "nose",
+        "qty": 1
+      },
+      {
+        "id": "nose_bolts",
+        "partId": "nose_bolts",
+        "qty": 4
+      },
+      {
+        "id": "tail",
+        "partId": "tail",
+        "qty": 1
+      },
+      {
+        "id": "tail_bolts",
+        "partId": "tail_bolts",
+        "qty": 4
+      },
+      {
+        "id": "clip",
+        "partId": "clip",
+        "qty": 1
+      },
+      {
+        "id": "spacer",
+        "partId": "spacer",
+        "qty": 1
+      }
+    ],
+    "mates": [
+      {
+        "id": "shell_rotor",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "shell",
+          "interface": "front"
+        },
+        "b": {
+          "instanceId": "rotor",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "rotor_pack",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "rotor",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "pack",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "shell_nn3008",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "shell",
+          "interface": "rear"
+        },
+        "b": {
+          "instanceId": "nn3008",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "rotor_collet",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "rotor",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "collet",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "collet_draw_nut",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "collet",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "draw_nut",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "rotor_pulley",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "rotor",
+          "interface": "pulley"
+        },
+        "b": {
+          "instanceId": "pulley",
+          "interface": "axis"
+        }
+      },
+      {
+        "id": "rotor_key",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "rotor",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "key",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "shell_nose",
+        "a": {
+          "instanceId": "shell",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "nose",
+          "interface": "datum"
+        },
+        "type": "coaxial"
+      },
+      {
+        "id": "nose_nose_bolts",
+        "a": {
+          "instanceId": "nose",
+          "interface": "nose"
+        },
+        "b": {
+          "instanceId": "nose_bolts",
+          "interface": "head_seat"
+        },
+        "type": "fastened"
+      },
+      {
+        "id": "shell_nose_bolts",
+        "a": {
+          "instanceId": "shell",
+          "interface": "nose"
+        },
+        "b": {
+          "instanceId": "nose_bolts",
+          "interface": "thread"
+        },
+        "type": "fastened"
+      },
+      {
+        "id": "shell_tail",
+        "a": {
+          "instanceId": "shell",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "tail",
+          "interface": "datum"
+        },
+        "type": "coaxial"
+      },
+      {
+        "id": "tail_tail_bolts",
+        "a": {
+          "instanceId": "tail",
+          "interface": "tail"
+        },
+        "b": {
+          "instanceId": "tail_bolts",
+          "interface": "head_seat"
+        },
+        "type": "fastened"
+      },
+      {
+        "id": "shell_tail_bolts",
+        "a": {
+          "instanceId": "shell",
+          "interface": "tail"
+        },
+        "b": {
+          "instanceId": "tail_bolts",
+          "interface": "thread"
+        },
+        "type": "fastened"
+      },
+      {
+        "id": "rotor_clip",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "rotor",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "clip",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "rotor_spacer",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "rotor",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "spacer",
+          "interface": "datum"
+        }
+      }
+    ]
+  }
+}
