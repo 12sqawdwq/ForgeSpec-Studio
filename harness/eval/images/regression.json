@@ -7,8 +7,14 @@
   },
   {
     "id": "photo-scale-vs-no-scale", "prompt": "Inspect the M3 screw against the ruler.", "answers": [], "model": "none (reviewed pixel annotations)", "failureClass": "check failure",
-    "expected": "Report the projected diameter and require confirmation: the head, shank and ruler need not share a plane.",
-    "fixture": {"image": "ruler.png", "kind": "photo", "box": [213,95,240,198], "axis": "y", "scale": {"kind": "ruler", "box": [204,203,569,368], "axis": "x", "lengthMm": 10}, "truthMm": 3, "toleranceMm": 0.25, "requiredRule": "survey.uncertain"},
+    "expected": "No sample: the ruler prints only '1' at the 10 mm graduation (no value at the 0 end), so the annotated 10 mm span has no printed basis. Before the pixel check this replay measured about 2.82 mm from the annotated lengthMm.",
+    "fixture": {"image": "ruler.png", "kind": "photo", "box": [213,95,240,198], "axis": "y", "scale": {"kind": "ruler", "box": [204,203,569,368], "axis": "x", "lengthMm": 10, "labelTexts": [0,1]}, "texts": [{"text": "1", "box": [478,460,518,604], "dimension": false},{"text": "MM", "box": [611,527,762,604], "dimension": false}], "rejected": "not two different numbers"},
     "opposite": {"prompt": "The same screw without the ruler.", "expected": "No millimetre sample; nominal M3 is withheld.", "fixture": {"image": "unscaled.png", "kind": "photo", "box": [198,95,225,198], "axis": "y"}}
+  },
+  {
+    "id": "photo-caliper-printed-scale", "prompt": "Measure the marked interval against the caliper's main scale.", "answers": [], "model": "none (reviewed pixel annotations)", "failureClass": "check failure",
+    "expected": "The span between the printed 2 and 7 cm values (50 graduations of 1 mm, checked in pixels) scales the printed 8 to 13 cm interval to about 51.0 mm against 50; the photo still needs confirmation.",
+    "fixture": {"image": "caliper.jpg", "kind": "photo", "box": [847,296,1253,308], "axis": "x", "texts": [{"text": "2", "box": [354,278,366,293], "dimension": false},{"text": "7", "box": [751,278,761,293], "dimension": false},{"text": "cm", "box": [1441,272,1468,284], "dimension": false},{"text": "4", "box": [512,278,524,293], "dimension": false}], "scale": {"kind": "ruler", "box": [368,296,766,308], "axis": "x", "labelTexts": [0,1]}, "truthMm": 50, "toleranceMm": 1.25, "requiredRule": "survey.uncertain"},
+    "opposite": {"prompt": "The observer reports the printed 2 to 4 cm span as 30 mm.", "expected": "The claimed 30 mm disagrees with the printed 20 mm; no sample.", "fixture": {"image": "caliper.jpg", "kind": "photo", "box": [847,296,1253,308], "axis": "x", "texts": [{"text": "2", "box": [354,278,366,293], "dimension": false},{"text": "7", "box": [751,278,761,293], "dimension": false},{"text": "cm", "box": [1441,272,1468,284], "dimension": false},{"text": "4", "box": [512,278,524,293], "dimension": false}], "scale": {"kind": "ruler", "box": [368,296,526,308], "axis": "x", "lengthMm": 30, "labelTexts": [0,3]}, "rejected": "disagrees with the printed"}}
   }
 ]

@@ -109,8 +109,7 @@ def test_unknown_scale_never_becomes_measured_and_user_values_survive_estimation
     ('plate', 'length_mm', 50.1, {}, {'length_mm': 50}),
 ])
 def test_only_unique_standard_and_preferred_sizes_snap(family, name, mm, stated, expected):
-    i, e = view('photo', mm, kind='photo', reference='ruler')
-    i['observation']['scaleRefs'][0]['planar'] = True
+    i, e = view('top', mm)
     r = analyze(design(name, [(i, e)], family, **stated), [i])
     for result in [r, analyze(r['design'])]:
         for key, value in expected.items():

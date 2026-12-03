@@ -1,0 +1,114 @@
+"""Pixel checks of photographed rulers, on public-domain photos in harness/eval/images.
+
+The observations below are hand-annotated stand-ins for vision output (text boxes, the span box and which texts
+are its printed values); no vision model ran. Expected millimetres appear only in the assertions."""
+
+import copy
+from io import BytesIO
+from pathlib import Path
+
+import pytest
+from PIL import Image, ImageDraw
+
+from forgespec_geo.analysis import analyze
+from forgespec_geo.scale_check import verify
+
+IMAGES = Path(__file__).parents[2] / "harness" / "eval" / "images"
+CALIPER = (IMAGES / "caliper.jpg").read_bytes()
+RULER = (IMAGES / "ruler.png").read_bytes()
+
+# Caliper main scale: cm values printed just left of each cm graduation, mm graduations, "cm" and "in" labels.
+TEXTS = [
+    {"text": "2", "box": [354, 278, 366, 293], "dimension": False},
+    {"text": "7", "box": [751, 278, 761, 293], "dimension": False},
+    {"text": "cm", "box": [1441, 272, 1468, 284], "dimension": False},
+    {"text": "in", "box": [1456, 255, 1474, 268], "dimension": False},
+    {"text": "4", "box": [512, 278, 524, 293], "dimension": False},
+    {"text": "12", "box": [1160, 278, 1192, 293], "dimension": False},
+    {"text": "15", "box": [1399, 278, 1430, 293], "dimension": False},
+]
+
+
+def caliper(box, labels=(0, 1), texts=TEXTS, **extra):
+    ref = {"kind": "ruler", "description": "caliper main scale", "box": box, "axis": "x", "labelTexts": list(labels), **extra}
+    return {"kind": "photo", "width": 1978, "height": 752, "view": {"value": "top"}, "texts": copy.deepcopy(texts), "scaleRefs": [ref]}
+
+
+def checked(image, obs):
+    obs["scaleRefs"][0]["check"] = verify(image, obs)[0]
+    return obs["scaleRefs"][0]["check"]
+
+
+@pytest.mark.parametrize("box,labels,mm", [([368, 296, 766, 308], (0, 1), 50), ([368, 296, 526, 308], (0, 4), 20),
+                                           ([1172, 296, 1413, 308], (5, 6), 30)])
+def test_printed_values_and_unit_fix_the_length_and_pixels_confirm_every_graduation(box, labels, mm):
+    c = checked(CALIPER, caliper(box, labels))
+    assert c["ok"] and c["lengthMm"] == mm and c["intervals"] == mm and c["graduationMm"] == 1
+    assert abs(c["ticks"][0] - box[0]) < 2 and abs(c["ticks"][1] - box[2]) < 2
+
+
+@pytest.mark.parametrize("obs,reason", [
+    (caliper([368, 296, 766, 308], texts=[t for t in TEXTS if t["text"] != "cm"]), "no printed mm or cm unit"),
+    (caliper([368, 296, 526, 308], (0, 4), lengthMm=30), "claimed 30 mm disagrees with the printed 2→4 (20 mm)"),
+    (caliper([205, 296, 1660, 308], (), lengthMm=20), "does not cite the printed values"),
+    (caliper([205, 296, 1660, 308], lengthMm=20), "not on graduation lines"),
+    (caliper([368, 296, 770, 308]), "not on graduation lines"),
+    (caliper([368, 296, 766, 308], (0, 2)), "not two different numbers"),
+    (caliper([368, 296, 766, 308], (5, 1)), "beyond two graduations"),
+])
+def test_unverifiable_readings_are_refused_with_the_reason(obs, reason):
+    c = checked(CALIPER, obs)
+    assert not c["ok"] and reason in c["reason"]
+
+
+def test_occluded_graduations_are_refused():
+    with Image.open(BytesIO(CALIPER)) as im:
+        im = im.convert("RGB")
+        ImageDraw.Draw(im).rectangle((500, 285, 560, 315), fill=(150, 150, 150))  # derived in memory, not committed
+        out = BytesIO()
+        im.save(out, "PNG")
+    c = checked(out.getvalue(), caliper([368, 296, 766, 308]))
+    assert not c["ok"] and "irregular, occluded or missing" in c["reason"]
+
+
+def test_a_ruler_with_one_printed_value_cannot_scale():
+    # ruler.png prints "1" at the 10 mm graduation and "MM"; the 0 end has no printed value.
+    texts = [{"text": "1", "box": [478, 460, 518, 604], "dimension": False}, {"text": "MM", "box": [611, 527, 762, 604], "dimension": False}]
+    obs = {"kind": "photo", "width": 804, "height": 730, "view": {"value": "side"}, "texts": texts,
+           "scaleRefs": [{"kind": "ruler", "description": "steel rule", "box": [204, 203, 569, 368], "axis": "x", "labelTexts": [0, 1], "lengthMm": 10}]}
+    c = checked(RULER, obs)
+    assert not c["ok"] and "not two different numbers" in c["reason"]
+
+
+def spacer(obs, target):
+    design = {"parts": [{"id": "p", "name": "spacer", "kind": "custom", "family": "spacer", "params": [
+        {"name": "outer_diameter_mm", "source": "missing", "evidence": [{"imageId": "v", "box": target, "axis": "x"}]}]}],
+        "assembly": {"instances": [{"id": "i", "partId": "p"}]}}
+    result = analyze(design, [{"id": "v", "observation": obs}])
+    return result, next(p for p in result["design"]["parts"][0]["params"] if p["name"] == "outer_diameter_mm")
+
+
+def test_a_verified_photo_scale_is_offered_for_confirmation_never_measured():
+    obs = caliper([368, 296, 766, 308], planar=True)
+    checked(CALIPER, obs)
+    result, p = spacer(obs, [847, 296, 1253, 308])  # the printed 8→13 interval stands in for an object
+    sample, = p["measurement"]["samples"]
+    # Scorer truth: the printed 50 mm interval. It reads 51.04 mm: 8→13 spans 406.0 px against 397.7 px for 2→7,
+    # a scale change along the photographed caliper that a single verified span cannot remove.
+    assert abs(sample["valueMm"] - 50) <= 0.025 * 50
+    assert sample["lowConfidence"] and p["source"] == "missing" and p.get("value") is None
+    gap = next(g for g in result["gaps"] if g["required"] and g["param"] == "outer_diameter_mm")
+    assert gap["ruleId"] == "survey.uncertain"
+
+
+def test_an_unverified_photo_ruler_leaves_the_size_missing_and_asks_why():
+    obs = caliper([368, 296, 526, 308], (0, 4), lengthMm=30)
+    checked(CALIPER, obs)
+    result, p = spacer(obs, [847, 296, 1253, 308])
+    assert p["source"] == "missing" and p.get("value") is None and not p["measurement"]["samples"]
+    gap = next(g for g in result["gaps"] if g["required"] and g["param"] == "outer_diameter_mm")
+    assert gap["ruleId"] == "survey.scale_unverified" and "disagrees with the printed" in gap["message"]
+    unchecked = caliper([368, 296, 766, 308], lengthMm=50)  # the model's own length, never checked
+    _, p = spacer(unchecked, [847, 296, 1253, 308])
+    assert p["source"] == "missing" and not p["measurement"]["samples"]
+    assert "not checked against the image" in p["measurement"]["rejected"][0]

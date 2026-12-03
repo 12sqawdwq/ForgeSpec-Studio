@@ -22,7 +22,7 @@ function unscaledReverseSurvey(images: ImageRef[]): boolean {
       (i) =>
         i.observation?.kind === "photo" &&
         !i.observation.texts.some((t) => t.dimension) &&
-        !i.observation.scaleRefs.some((r) => r.lengthMm != null || (r.kind === "standard_part" && r.box != null)),
+        !i.observation.scaleRefs.some((r) => r.lengthMm != null || r.check?.ok === true || (r.kind === "standard_part" && r.box != null)),
     )
   );
 }

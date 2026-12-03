@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
+from forgespec_geo.scale_check import verify
 from forgespec_geo.server import app
 
 
@@ -20,8 +21,12 @@ def test_reviewed_image_and_opposite(case):
         with Image.open(ROOT / f['image']) as image:
             width, height = image.size
         obs = {'kind': f['kind'], 'width': width, 'height': height, 'view': {'value': 'top'},
-               'texts': [f['textOnly']] if 'textOnly' in f else [],
-               'scaleRefs': [f['scale']] if 'scale' in f else []}
+               'texts': f.get('texts') or ([f['textOnly']] if 'textOnly' in f else []),
+               'scaleRefs': [dict(f['scale'])] if 'scale' in f else []}
+        # The harness checks photographed rulers against the original image right after observation.
+        for ref, result in zip(obs['scaleRefs'], verify((ROOT / f['image']).read_bytes(), obs)):
+            if result is not None:
+                ref['check'] = result
         param = {'name': 'diameter_mm', 'source': 'missing', 'evidence': [
             {'imageId': 'view', 'box': f['box'], 'axis': f['axis']}]}
         design = {'parts': [{'id': 'p', 'name': 'span probe', 'kind': 'custom', 'family': 'shaft', 'params': [param]}],
@@ -31,7 +36,10 @@ def test_reviewed_image_and_opposite(case):
         result = response.json()
         p = next(p for p in result['design']['parts'][0]['params'] if p['name'] == 'diameter_mm')
         if 'truthMm' not in f:
-            assert p['source'] == 'missing' and not p.get('measurement'), example['expected']
+            measurement = p.get('measurement') or {}
+            assert p['source'] == 'missing' and not measurement.get('samples'), example['expected']
+            if 'rejected' in f:
+                assert f['rejected'] in ' '.join(measurement['rejected']), example['expected']
             continue
         sample, = p['measurement']['samples']
         assert abs(sample['valueMm'] - f['truthMm']) <= f['toleranceMm'], example['expected']

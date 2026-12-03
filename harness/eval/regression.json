@@ -4875,7 +4875,7 @@
       },
       {
         "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
-        "expected": "Survey without a unit: a spacer family keeps outer_diameter_mm, and the ruler without lengthMm yields no sample and no measured value. The param cites the body box with axis x (the recorded plan dropped the axis, so it could not be measured at all).",
+        "expected": "A spacer family keeps outer_diameter_mm; the ruler without a length or a pixel check yields no sample and no measured value. The param cites the body box with axis x (the recorded plan dropped the axis, so it could not be measured at all).",
         "fixture": {
           "route": "image-plan",
           "observation": {
@@ -5038,7 +5038,7 @@
       },
       {
         "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
-        "expected": "Unit without a plane basis: a 20 mm span on a photo ruler not known to be coplanar gives a sample to confirm but no measured value. The param cites the body box with axis x (the recorded plan dropped the axis, so it could not be measured at all).",
+        "expected": "A claimed 20 mm span on a photographed ruler with no pixel check gives no sample and no measured value. The param cites the body box with axis x.",
         "fixture": {
           "route": "image-plan",
           "observation": {
@@ -5202,7 +5202,7 @@
       },
       {
         "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
-        "expected": "Positive control: the same span with a stated plane basis measures the outer diameter, so the negative controls are not vacuous. The param cites the body box with axis x (the recorded plan dropped the axis, so it could not be measured at all).",
+        "expected": "The observer's planar claim is not evidence: the same 20 mm span with planar true still measures nothing, because a photographed ruler scales only after its pixel check, which this unchecked span (no printed values, a block scale) never passed. The verified positive is the caliper replay in harness/eval/images. The param cites the body box with axis x.",
         "fixture": {
           "route": "image-plan",
           "observation": {
@@ -5361,9 +5361,7 @@
           "outcomes": [
             "accepted"
           ],
-          "measured": [
-            "disc.outer_diameter_mm"
-          ]
+          "measured": []
         }
       }
     ]

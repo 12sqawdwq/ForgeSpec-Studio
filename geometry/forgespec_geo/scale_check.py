@@ -1,0 +1,146 @@
+"""Verify a photographed ruler span from the original pixels before it may scale anything.
+
+Covers straight, axis-aligned graduated rules (rulers, a caliper's main scale) with dark or light graduation lines,
+mm or half-mm graduations, a printed value at each end of the span and a printed mm or cm unit. Block scale bars
+without printed values, inch scales, tilted or curved rules and vernier readings are not covered and stay unverified.
+
+The vision model only proposes the span box, its axis and which two texts are the printed values; the length comes
+from those printed values and the printed unit, and the pixels must show tick lines at both ends with every
+graduation in between. Equal spacing alone never fixes a unit. A model's planar claim is not checked here and is
+not evidence: a photographed scale is never assumed to lie in the measured plane.
+"""
+
+from __future__ import annotations
+
+import re
+from io import BytesIO
+
+import numpy as np
+from PIL import Image
+
+NUMBER = re.compile(r"^\d+(?:\.\d+)?$")
+GRADUATIONS_MM = (0.5, 1.0)
+
+
+def _profile(gray: np.ndarray, box, axis: str, margin: int) -> tuple[np.ndarray, int]:
+    x0, y0, x1, y1 = (int(v) for v in box)
+    if axis == "x":
+        lo, hi = max(0, x0 - margin), min(gray.shape[1], x1 + margin + 1)
+        return gray[y0:y1 + 1, lo:hi].mean(axis=0), lo
+    lo, hi = max(0, y0 - margin), min(gray.shape[0], y1 + margin + 1)
+    return gray[lo:hi, x0:x1 + 1].mean(axis=1), lo
+
+
+def _smooth(p: np.ndarray, w: int) -> np.ndarray:
+    w = max(3, w | 1)
+    pad = np.pad(p, w // 2, mode="edge")
+    return np.convolve(pad, np.ones(w) / w, mode="valid")
+
+
+def _pitch(d: np.ndarray) -> float | None:
+    """Fundamental tick period from the autocorrelation of the detrended profile."""
+    x = d - d.mean()
+    ac = np.correlate(x, x, "full")[len(x) - 1:]
+    if ac[0] <= 0:
+        return None
+    ac = ac / ac[0]
+    for lag in range(3, len(ac) // 3):
+        if ac[lag] > 0.3 and ac[lag] >= ac[lag - 1] and ac[lag] >= ac[lag + 1]:
+            return float(lag)
+    return None
+
+
+def _ticks(p: np.ndarray, pitch: float, dark: bool) -> tuple[np.ndarray, float]:
+    """Line centres of one polarity and their mean peak height: thin lines peak higher than the gaps between them."""
+    d = p - _smooth(p, int(3 * pitch))
+    s = -d if dark else d
+    thr = 0.5 * np.std(s)
+    peaks = [i for i in range(1, len(s) - 1) if s[i] > thr and s[i] >= s[i - 1] and s[i] > s[i + 1]]
+    kept: list[int] = []
+    for i in peaks:  # one line per half pitch: keep the stronger extremum
+        if kept and i - kept[-1] < 0.5 * pitch:
+            if s[i] > s[kept[-1]]:
+                kept[-1] = i
+            continue
+        kept.append(i)
+    out = []
+    for i in kept:  # sub-pixel centre from the parabola through the extremum
+        a, b, c = s[i - 1], s[i], s[i + 1]
+        den = a - 2 * b + c
+        out.append(i + (0.5 * (a - c) / den if den else 0.0))
+    return np.array(out), float(np.mean(s[kept])) if kept else 0.0
+
+
+def _regular(ticks: np.ndarray) -> float | None:
+    if len(ticks) < 3:
+        return None
+    gaps = np.diff(ticks)
+    pitch = float(np.median(gaps))
+    return pitch if np.all(np.abs(gaps - pitch) <= 0.25 * pitch) else None
+
+
+def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
+    fail = lambda reason: {"ok": False, "reason": reason}  # noqa: E731 - local shorthand
+    box, axis = ref.get("box"), ref.get("axis")
+    if not box or axis not in ("x", "y"):
+        return fail("no tick-to-tick span box with an axis")
+    a, b = (box[0], box[2]) if axis == "x" else (box[1], box[3])
+    labels = ref.get("labelTexts")
+    texts = obs.get("texts") or []
+    if not (isinstance(labels, list) and len(labels) == 2 and all(isinstance(i, int) and 0 <= i < len(texts) for i in labels)):
+        return fail("the span does not cite the printed values at both ends")
+    values = [texts[i]["text"].strip() for i in labels]
+    if not all(NUMBER.match(v) for v in values) or values[0] == values[1]:
+        return fail(f"printed values {values} are not two different numbers")
+    units = {t["text"].strip().lower() for t in texts} & {"mm", "cm"}
+    if not units:
+        return fail("no printed mm or cm unit")
+
+    rough, offset = _profile(gray, box, axis, margin=max(6, int(0.04 * (b - a))))
+    est = _pitch(rough - _smooth(rough, max(9, int((b - a) / 4))))
+    if not est:
+        return fail("no periodic graduation lines along the span")
+    found, _ = max((_ticks(rough, est, dark) for dark in (True, False)), key=lambda t: t[1])
+    found = found + offset
+    ticks = found[(found >= a - 0.5 * est) & (found <= b + 0.5 * est)]
+    pitch = _regular(ticks)
+    if not pitch:
+        return fail("graduation lines are irregular, occluded or missing along the span")
+    tol = max(2.0, 0.3 * pitch)
+    ta, tb = ticks[np.argmin(np.abs(ticks - a))], ticks[np.argmin(np.abs(ticks - b))]
+    if abs(ta - a) > tol or abs(tb - b) > tol:
+        return fail(f"span ends {a}/{b} px are not on graduation lines (nearest {ta:.1f}/{tb:.1f}, pitch {pitch:.2f} px)")
+    intervals = int(round((tb - ta) / pitch))
+    if intervals < 2 or len(ticks[(ticks >= ta - 1) & (ticks <= tb + 1)]) != intervals + 1:
+        return fail("graduation count between the span ends does not match the spacing")
+
+    for end, i in zip((ta, tb), labels):
+        t = texts[i]["box"]
+        centre = (t[0] + t[2]) / 2 if axis == "x" else (t[1] + t[3]) / 2
+        if abs(centre - end) > 2 * pitch:
+            return fail(f"printed value '{texts[i]['text']}' is {abs(centre - end):.0f} px from its span end, beyond two graduations")
+    delta = abs(float(values[1]) - float(values[0]))
+    # Value units the printed unit can mean: numerals in that unit, or a cm-numbered rule whose graduations are mm.
+    lengths = {delta * {"mm": 1, "cm": 10}[u] for u in units} | ({delta * 10} if "mm" in units else set())
+    consistent = sorted(L for L in lengths if any(abs(L / intervals - g) < 1e-6 for g in GRADUATIONS_MM))
+    if len(consistent) != 1:
+        return fail(f"printed values {values} with unit {sorted(units)} over {intervals} graduations give no single mm length")
+    length = consistent[0]
+    claimed = ref.get("lengthMm")
+    if claimed is not None and abs(claimed - length) > 1e-6 * length:
+        return fail(f"claimed {claimed:g} mm disagrees with the printed {values[0]}→{values[1]} ({length:g} mm)")
+    return {"ok": True, "lengthMm": length, "ticks": [round(float(ta), 2), round(float(tb), 2)], "intervals": intervals,
+            "graduationMm": length / intervals, "basis": f"printed {values[0]}→{values[1]} {'/'.join(sorted(units))}, "
+            f"{intervals} graduations of {length / intervals:g} mm verified in pixels"}
+
+
+def verify(image: bytes, obs: dict) -> list[dict | None]:
+    """One result per scale reference: a check for each photographed ruler, None for the rest."""
+    refs = obs.get("scaleRefs") or []
+    if obs.get("kind") != "photo" or not any(r.get("kind") == "ruler" for r in refs):
+        return [None] * len(refs)
+    with Image.open(BytesIO(image)) as im:
+        gray = np.asarray(im.convert("L"), dtype=float)
+    if gray.shape != (obs.get("height"), obs.get("width")):
+        return [{"ok": False, "reason": "image size differs from the observation"} if r.get("kind") == "ruler" else None for r in refs]
+    return [check(gray, obs, r) if r.get("kind") == "ruler" else None for r in refs]

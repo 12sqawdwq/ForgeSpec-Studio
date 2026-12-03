@@ -49,6 +49,11 @@ test("parseObservation is strict: wrong enums, boxes outside 0-1000 and missing 
     assert.throws(() => parseObservation(JSON.stringify({ ...ok, ...patch }), size, "m"));
   }
   assert.throws(() => parseObservation(JSON.stringify([ok]), size, "m"));
+  // A ruler names its printed end values by index into texts; a check only the harness may set is dropped.
+  const texts = [{ text: "2", box: [10, 10, 20, 20], dimension: false }, { text: "7", box: [60, 10, 70, 20], dimension: false }];
+  const ruler = { kind: "ruler", description: "rule", box: [100, 400, 600, 500], axis: "x", labelTexts: [0, 1], check: { ok: true, lengthMm: 50 } };
+  assert.deepEqual(parseObservation(JSON.stringify({ ...ok, texts, scaleRefs: [ruler] }), size, "m").scaleRefs[0], { kind: "ruler", description: "rule", box: [20, 40, 120, 50], axis: "x", labelTexts: [0, 1] });
+  for (const labelTexts of [[0, 2], [0], [0, 1.5], "0,1"]) assert.throws(() => parseObservation(JSON.stringify({ ...ok, texts, scaleRefs: [{ ...ruler, labelTexts }] }), size, "m"), /labelTexts/);
 });
 
 test("corresponding spans augment one parameter across views; text boxes locate but cannot measure", () => {

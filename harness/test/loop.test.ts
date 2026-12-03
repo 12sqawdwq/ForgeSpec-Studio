@@ -293,6 +293,10 @@ test("a photo whose ruler has no readable span reaches an answerable clarify thr
   await idle();
   const s = sessions.get(created.id)!;
   const decomposes = s.state.transcript.filter((t) => t.tool === "decompose").map((t) => t.text);
+  // The ruler was checked against the uploaded pixels (an undecodable stub here), so it stays unverified.
+  const check = s.state.images[0].observation!.scaleRefs[0].check;
+  assert.ok(check && !check.ok && /image could not be read/.test(check.reason));
+  assert.ok(s.state.transcript.some((t) => t.tool === "observe" && t.text.startsWith("scale check photo.png: ") && t.text.includes("unverified")));
   assert.match(decomposes[0], /rejected — parts\[0\] \(disc\) has no "evidence".*Its params cite/);
   assert.doesNotMatch(decomposes[1], /rejected/);
   assert.equal(s.state.phase, "clarify");
