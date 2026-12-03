@@ -7,13 +7,16 @@ from typing import Any
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, Field
 
 from . import library as L
 from . import rules as RL
 from . import standards as S
+from .acceptance import measure
 from .analysis import analyze
 from .build import build, check, job_file
 from .families import catalog
+from .input_view import input_view
 
 app = FastAPI(title="ForgeSpec geometry", version="0.1.0")
 _lock = asyncio.Lock()  # OCCT is not thread-safe; serialize geometry work
@@ -57,7 +60,7 @@ def library_endpoint(standard: str | None = None, key: str | None = None) -> dic
 
 @app.post("/analyze")
 def analyze_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
-    return analyze(body.get("design") or {})
+    return analyze(body.get("design") or {}, body.get("images"), body.get("affectedPartIds"))
 
 
 @app.post("/build")
@@ -76,6 +79,36 @@ async def check_endpoint(body: dict[str, Any] = Body(...)):
     if checks is None:
         raise HTTPException(404, "unknown job")
     return {"jobId": body.get("jobId"), "checks": checks}
+
+
+@app.post("/jobs/{job_id}/measure")
+async def measure_endpoint(job_id: str, body: dict[str, Any] = Body(...)):
+    probes = body.get("probes")
+    if not job_id.isalnum():
+        raise HTTPException(404, "unknown job")
+    if not isinstance(probes, list) or not all(isinstance(p, dict) for p in probes):
+        raise HTTPException(400, "probes must be a list of objects")
+    async with _lock:
+        evidence = await asyncio.to_thread(measure, job_id, probes)
+    if evidence is None:
+        raise HTTPException(404, "unknown job")
+    return {"jobId": job_id, "evidence": evidence}
+
+
+class ViewRequest(BaseModel):
+    azimuth: float = Field(ge=-180, le=180)
+    elevation: float = Field(ge=-90, le=90)
+    roll: float = Field(ge=-180, le=180)
+    alpha_input: str | None = Field(default=None, max_length=11_184_812)
+
+
+@app.post("/jobs/{job_id}/input-view")
+async def input_view_endpoint(job_id: str, body: ViewRequest):
+    path = job_file(job_id, "model.stl")
+    if path is None:
+        raise HTTPException(404, "unknown job")
+    async with _lock:
+        return await asyncio.to_thread(input_view, path, **body.model_dump())
 
 
 @app.get("/jobs/{job_id}/files/{name}")

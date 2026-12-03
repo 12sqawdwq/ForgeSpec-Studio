@@ -1,8 +1,22 @@
 // CAD tools exposed to the model. Each execute() is one call to the geometry service plus
 // bookkeeping in the session; phase transitions live in loop.ts.
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
-import type { DesignSpec, Phase, Question } from "../../contract/api.ts";
-import { partQty, type DesignSession } from "./loop.ts";
+import type { DesignSpec, ImageRef, Phase, Question } from "../../contract/api.ts";
+import { MAX_SAME_PLAN_REJECTIONS, partQty, type DesignSession } from "./loop.ts";
+import { BODY_ONLY, imagePlanError } from "./evidence.ts";
+
+// Scale controls size estimates, not assembly scope.
+function unscaledReverseSurvey(images: ImageRef[]): boolean {
+  return (
+    images.length > 0 &&
+    images.every(
+      (i) =>
+        i.observation?.kind === "photo" &&
+        !i.observation.texts.some((t) => t.dimension) &&
+        !i.observation.scaleRefs.some((r) => r.lengthMm != null || (r.kind === "standard_part" && r.box != null)),
+    )
+  );
+}
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
   type: "object",
@@ -12,6 +26,7 @@ const obj = (properties: Record<string, unknown>, required: string[] = []) => ({
 });
 const str = (description?: string) => ({ type: "string", ...(description ? { description } : {}) });
 const scalar = { anyOf: [{ type: "number" }, { type: "string" }] };
+const evidence = { type: "array", minItems: 1, items: obj({ imageId: str(), box: { type: "array", items: { type: "integer" }, minItems: 4, maxItems: 4 }, axis: { enum: ["x", "y"], description: "Only for a param's physical span, never a text box" } }, ["imageId", "box"]) };
 
 export function result(summary: string, data: unknown, extra: Partial<AgentToolResult<unknown>> = {}): AgentToolResult<unknown> {
   const text = data === undefined ? summary : `${summary}\n${JSON.stringify(data)}`;
@@ -20,10 +35,11 @@ export function result(summary: string, data: unknown, extra: Partial<AgentToolR
 
 const paramSchema = obj(
   {
-    name: str("e.g. length_mm, width_mm, height_mm, thickness_mm, hole_pattern (corners|bolt_circle|none), hole_size (M6), hole_type (clearance|counterbore|tapped), hole_count, bolt_circle_diameter_mm, edge_distance_mm"),
-    value: scalar,
+    name: str("e.g. length_mm, width_mm, height_mm, thickness_mm, hole_pattern (corners|bolt_circle|none), hole_size (M6), hole_type (clearance|counterbore|tapped), hole_count, bolt_circle_diameter_mm, edge_distance_mm, clearance_diameter_mm (a drawn hole Ø such as 6×Ø11; the analysis then recommends hole_size)"),
+    value: { anyOf: [...scalar.anyOf, { type: "null" }] },
+    evidence,
     unit: str(),
-    source: { type: "string", enum: ["user", "default"], description: "user = stated in the brief; default = a typical value you propose for an unstated size" },
+    source: { enum: ["user", "default", "missing"], description: "Pixel span only: missing, value null. Printed callout: stated value." },
   },
   ["name", "value"],
 );
@@ -33,6 +49,7 @@ const MATES_SCHEMA = {
   items: obj(
     {
       id: str(),
+      evidence: { ...evidence, description: "For image plans, cite the visible interface supporting this mate. Coaxial outlines do not establish contact or axial location; omit an unconfirmed mate and add a part-specific imageGap." },
       a: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
       b: obj({ instanceId: str(), interface: str() }, ["instanceId", "interface"]),
       type: { type: "string", enum: ["coaxial", "coincident", "fastened", "revolute", "prismatic", "mesh", "belt", "chain"] },
@@ -63,11 +80,14 @@ const DECOMPOSE_SCHEMA = obj(
   {
     out_of_scope: str("only when the brief is not a mechanical part or assembly (a character, a story, software...): say why, and send nothing else"),
     name: str("design name"),
+    bodyOnlyId: str("Only if the user explicitly requests the main body alone: ID of the body identified across the views"),
+    imageGaps: { type: "array", description: "Unresolved shapes or interfaces inside the requested scope. Do not block on excluded components or absence of absolute scale alone.", items: obj({ id: str("stable feature key"), partId: str(), message: str(), evidence }, ["id", "message", "evidence"]) },
     parts: {
       type: "array",
       items: obj(
         {
           id: str(),
+          evidence,
           name: str("display name in the user's language"),
           kind: { type: "string", enum: ["standard", "custom"] },
           family: str(
@@ -85,7 +105,7 @@ const DECOMPOSE_SCHEMA = obj(
           function: str(),
           process: str(),
           material: str("only if the user stated it"),
-          params: { type: "array", items: paramSchema, description: "only values stated in the brief" },
+          params: { type: "array", items: paramSchema, description: "Stated or observed parameters; collect corresponding features across views under one parameter" },
         },
         ["id", "name", "kind"],
       ),
@@ -118,6 +138,18 @@ const DECOMPOSE_SCHEMA = obj(
 
 
 
+/** Fastener standards and their aliases from the standards table. */
+async function fastenerStandards(s: DesignSession): Promise<string[][]> {
+  try {
+    const { results } = await s.geo.standards("", undefined, 500);
+    return (results as { standard: string; family: string; aliases?: string[] }[])
+      .filter(r => /screw|bolt|nut|washer|pin|stud|rivet/.test(r.family)).map(r => [r.standard, ...(r.aliases ?? [])]);
+  } catch {
+    // Fallback: without the table the callout rule is skipped; the other evidence rules still apply.
+    return [];
+  }
+}
+
 export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
   const decompose: AgentTool<any> = {
     name: "decompose",
@@ -126,6 +158,14 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     parameters: DECOMPOSE_SCHEMA,
     execute: async (_id, p: any) => {
       if (p.out_of_scope) {
+        if (unscaledReverseSurvey(s.state.images)) {
+          // Photos of a real part are always in scope: make the model build the main part instead of bailing out.
+          return result(
+            "Describe identifiable parts and mates within the requested scope. Put shapes or interfaces you cannot map in imageGaps rather than substituting another shape.",
+            undefined,
+            { isError: true },
+          );
+        }
         // Not a mechanical design: end the session with the reason instead of inventing parts.
         s.state.error = `不在设计范围内：${p.out_of_scope}`;
         return result(s.state.error, undefined, { isError: true, terminate: true });
@@ -133,19 +173,50 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       if (!p.name || !Array.isArray(p.parts) || !Array.isArray(p.instances) || !Array.isArray(p.mates)) {
         return result("decompose needs name, parts, instances and mates (or out_of_scope)", undefined, { isError: true });
       }
+      const estimate = unscaledReverseSurvey(s.state.images);
+      const brief = s.state.transcript.filter(t => t.role === "user").map(t => t.text).join("\n") || s.state.prompt;
+      if (s.state.images.length && p.parts.length > 1 && !p.bodyOnlyId && BODY_ONLY.test(brief)) {
+        return result("The user requested only the body. Select the evidenced body using bodyOnlyId; do not include separate components.", undefined, { isError: true });
+      }
+      if (p.bodyOnlyId) {
+        const main = p.parts.find((x: any) => x.id === p.bodyOnlyId && x.evidence?.length);
+        if (!main) return result("bodyOnlyId must identify a part with image evidence", undefined, { isError: true });
+        p = { ...p, parts: [main], instances: [{ id: `${main.id}_1`, partId: main.id, qty: 1 }], mates: [], assemblies: [], stacks: [], imageGaps: p.imageGaps?.filter((g: any) => !g.partId || g.partId === main.id) };
+      }
       const design: DesignSpec = {
         name: p.name,
         assembly: { id: "asm", name: p.name, instances: p.instances, mates: p.mates, ...(p.stacks?.length ? { stacks: p.stacks } : {}) },
         ...(p.assemblies?.length ? { assemblies: p.assemblies } : {}),
+        ...(estimate ? { estimated: true } : {}),
+        ...(p.imageGaps?.length ? { imageGaps: p.imageGaps } : {}),
         parts: p.parts.map((part: any) => {
           const { chosen_by_model, ...standard } = part.standard ?? {};
-          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.source === "default" ? "default" : "user", required: false }));
+          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.value === null ? "missing" : x.source ?? "user", required: false, ...(x.evidence ? { evidence: x.evidence } : {}) }));
           // A size the model picked stays a default: the analysis flags it as an assumption to confirm.
           if (chosen_by_model) params.push({ name: "size", label: "size", value: standard.designation, source: "default", required: false });
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
         }),
       };
-      const a = await s.geo.analyze(design);
+      const error = imagePlanError(design, s.state.images, brief, s.state.images.length ? await fastenerStandards(s) : []);
+      if (error) {
+        const count = s.internal.planRejection?.text === error ? s.internal.planRejection.count + 1 : 1;
+        s.internal.planRejection = { text: error, count };
+        if (count < MAX_SAME_PLAN_REJECTIONS) return result(error, undefined, { isError: true });
+        // Stop instead of guessing a region or inventing a measurement; the user can add a view or state the value.
+        s.state.error = `图像证据无法核对（同一问题连续 ${count} 次）：${error}`;
+        return result(s.state.error, undefined, { isError: true, terminate: true });
+      }
+      delete s.internal.planRejection;
+      if (s.state.images.length) for (const part of design.parts) {
+        const previous = s.state.design?.parts.find(old => old.id === part.id && old.kind === "custom" && old.family === part.family);
+        for (const confirmed of previous?.params ?? []) {
+          if (confirmed.source !== "user" || confirmed.value === null) continue;
+          const replacement = part.params.find(param => param.name === confirmed.name);
+          if (!replacement) part.params.push(confirmed);
+          else if (replacement.value === null || replacement.source !== "user") Object.assign(replacement, confirmed);
+        }
+      }
+      const a = await s.geo.analyze(design, s.state.images);
       if (a.errors.length) return result(`decomposition rejected: ${a.errors.join("; ")}`, undefined, { isError: true });
       s.applyAnalysis(a);
       s.setPhase("parametrize");
@@ -211,7 +282,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       const names = required.map((g) => g.param ?? g.id).join(", ");
       return result(required.length ? `${required.length} required gaps (${names})` : `no required gaps, ${a.gaps.length} assumptions; ready to build`, {
         gaps: a.gaps,
-        suggestedQuestions: a.questions,
+        suggestedQuestions: s.internal.suggestions,
       });
     },
   };
@@ -231,7 +302,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
               gapIds: { type: "array", items: str(), minItems: 1 },
               text: str(),
               why: str(),
-              options: { type: "array", items: obj({ label: str(), value: str(), recommended: { type: "boolean" } }, ["label", "value"]) },
+              options: { type: "array", items: obj({ label: str(), value: str(), recommended: { type: "boolean" }, accepts: { type: "boolean", description: "Image gaps only: true when this option accepts the shape as modeled (illustrative proportions, exclusion or simplification), so the gap no longer blocks the build. Leave unset for options that ask for more views or measurements." } }, ["label", "value"]) },
             },
             ["gapIds", "text"],
           ),
@@ -287,6 +358,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
 }
 
 export const PHASE_TOOLS: Record<Phase, string[]> = {
+  observe: [],
   decompose: ["lookup_standard", "decompose"],
   parametrize: ["lookup_standard", "decompose", "set_params", "analyze_gaps"],
   clarify: ["ask_user"],

@@ -1,20 +1,24 @@
 // One design session: phase state machine, gate, context shaping, event bridge and run driver.
 import { Agent, type AgentEvent, type AgentMessage, type AgentTool } from "@earendil-works/pi-agent-core";
 import type {
+  AcceptanceRequest,
   BuildResult,
   Check,
+  CheckedImage,
   DesignSpec,
   Gap,
+  ImageRef,
   Phase,
   Question,
   SessionEvent,
   SessionState,
   TranscriptEntry,
 } from "../../contract/api.ts";
+import { applyImageEvidence } from "./evidence.ts";
 import type { Analysis, BuildOut, GeometryClient } from "./geometry.ts";
 import type { ModelConfig } from "./model.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
-import { reviewDrawing, type VisionConfig } from "./vision.ts";
+import { compareInput, describeObservation, imageCamera, observeImage, reviewDrawing, type VisionConfig } from "./vision.ts";
 import type { Store } from "./store.ts";
 import { createTools, PHASE_TOOLS } from "./tools.ts";
 
@@ -25,6 +29,9 @@ export interface Internal {
   checkRounds: number;
   structureErrors?: string[]; // errors from the last analysis; gaps are not computed while they exist
   answerCounts?: Record<string, number>; // gap id -> times the user answered it
+  imageAnswers?: Record<string, string>;
+  acceptance?: AcceptanceRequest; // evaluation probes; never shown to the model
+  planRejection?: { text: string; count: number }; // the last image-plan rejection and how many times in a row
   repairRounds?: number; // failed checks sent back to the model in the current run
   toolCalls?: number; // tool calls in the current run, capped by MAX_TOOL_CALLS
 }
@@ -40,6 +47,8 @@ const MAX_QUESTIONS = 3;
 const MAX_REPAIR_ROUNDS = 2;
 // A full engine takes about 30 calls; past this the model is going in circles, so code takes over.
 export const MAX_TOOL_CALLS = 48;
+/** The same image-plan rejection this many times in a row ends the run instead of retrying a box the model cannot correct. */
+export const MAX_SAME_PLAN_REJECTIONS = 5;
 const now = () => new Date().toISOString();
 
 const STRUCTURE_GAP = "assembly:structure:";
@@ -137,6 +146,8 @@ export class DesignSession {
       const bad = qs.flatMap((q) => (q.gapIds ?? []) as string[]).filter((id) => !known.has(id));
       if (bad.length) return { block: true, reason: `unknown gap ids ${bad.join(", ")}; use ids returned by analyze_gaps: ${[...known].join(", ")}` };
       const ids: string[] = qs.flatMap((q) => q.gapIds ?? []);
+      const answered = ids.filter(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id));
+      if (answered.length) return { block: true, reason: `Apply the recorded image decisions for ${answered.join(", ")} instead of asking again. Keep unsupported geometry blocked.` };
       if (ids.some((id) => id.startsWith(STRUCTURE_GAP)))
         return { block: true, reason: "structural errors are not questions for the user; fix the assembly with decompose in parametrize" };
       const stuck = new Set(this.stuckGaps().map((g) => g.id));
@@ -149,6 +160,10 @@ export class DesignSession {
       const sugOptions = new Map(this.internal.suggestions.map((q) => [q.gapIds[0], q.options.length]));
       for (const q of qs) {
         const gapIds: string[] = q.gapIds ?? [];
+        if (this.isPlanQuestion(gapIds)) {
+          if (gapIds.length > 1) return { block: true, reason: "Ask about the unmapped shape or interface separately from dimensions." };
+          continue;
+        }
         if (!(q.options ?? []).length && !(gapIds.length === 1 && sugOptions.get(gapIds[0])))
           return { block: true, reason: `question "${q.text}" has no options; give 2-4 options with exactly one marked recommended` };
         // One answer is written to every gap of a question, so a question that covers several params
@@ -183,8 +198,15 @@ export class DesignSession {
 
   stateDigest(): string {
     const lines = [`phase: ${this.state.phase}; tools now: ${PHASE_TOOLS[this.state.phase].join(", ") || "none"}`];
+    // The main model gets the vision model's observations as text, never the image content.
+    if (this.state.images.length) {
+      const label = (i: ImageRef) => (i.role ? `${i.name} (user says ${i.role})` : i.name);
+      lines.push(`images from the user (printed dimensions are the user's values; a drawn hole Ø is clearance_diameter_mm; sizes come only from printed dimensions or scale references):`);
+      for (const i of this.state.images) lines.push(`- ${label(i)}: ${i.observation ? `imageId=${i.id} ${JSON.stringify(i.observation)}` : "not observed (no vision model)"}`);
+    }
     lines.push(this.state.design ? `design: ${this.designSummary()}` : "design: none yet");
     lines.push(`gaps: ${this.gapSummary()}`);
+    if (this.internal.imageAnswers) lines.push(`User decisions on image gaps (not measurements): ${JSON.stringify(this.internal.imageAnswers)}`);
     if (this.state.questions.length) lines.push(`open questions: ${this.state.questions.map((q) => q.id).join(", ")}`);
     if (this.state.build) lines.push(`build ${this.state.build.jobId}: ${this.state.build.checks.filter((c) => c.status === "fail").length} failing checks`);
     return lines.join("\n");
@@ -212,17 +234,42 @@ export class DesignSession {
   }
 
   // ---- design state helpers used by tools -----------------------------------------------
+  private isPlanQuestion(ids: string[]) {
+    return this.state.gaps.some((g) => ids.includes(g.id) && g.ruleId === "image.unresolved");
+  }
+
+  questionRegions(gapIds: string[]): Pick<Question, "regions"> {
+    const regions = new Map<string, NonNullable<Question["regions"]>[number]>();
+    for (const gap of this.state.gaps.filter((g) => gapIds.includes(g.id))) {
+      const part = this.state.design?.parts.find((p) => p.id === gap.partId);
+      const param = part?.params.find((p) => p.name === gap.param);
+      const evidence = gap.evidence?.length ? gap.evidence : param?.evidence?.length ? param.evidence : part?.evidence;
+      for (const { imageId, box } of evidence ?? []) {
+        if (this.state.images.some((image) => image.id === imageId && image.observation))
+          regions.set(`${imageId}:${box.join()}`, { imageId, box });
+      }
+    }
+    return regions.size ? { regions: [...regions.values()] } : {};
+  }
+
   applyAnalysis(a: Analysis) {
+    this.dropAcceptanceEvidence();
     this.state.design = a.design;
     this.state.gaps = a.gaps;
-    this.internal.suggestions = a.questions;
+    this.internal.suggestions = a.questions.filter(q => !q.gapIds.some(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id))).map((q) => ({ ...q, ...this.questionRegions(q.gapIds) }));
     const open = new Set(a.gaps.filter((g) => g.required).map((g) => g.id));
     this.state.questions = this.state.questions.filter((q) => q.gapIds.some((id) => open.has(id)));
     this.emitState();
   }
 
-  async reanalyze(): Promise<Analysis> {
-    const a = await this.geo.analyze(this.state.design);
+  /** Evidence describes the job it measured; once the design is analyzed again it may no longer match. */
+  private dropAcceptanceEvidence() {
+    if (this.state.build) delete this.state.build.acceptanceEvidence;
+  }
+
+  async reanalyze(images?: ImageRef[], affectedPartIds?: string[]): Promise<Analysis> {
+    this.dropAcceptanceEvidence();
+    const a = await this.geo.analyze(this.state.design, images, affectedPartIds);
     if (!a.errors.length) {
       this.internal.structureErrors = [];
       this.applyAnalysis(a);
@@ -277,12 +324,13 @@ export class DesignSession {
       const sug = q.gapIds.length === 1 ? byGap.get(q.gapIds[0]) : undefined;
       // Option values are written back as params, so the analysis' options win when it has them.
       let options = (sug?.options.length ? sug.options : q.options ?? []).map((o: any) => ({ label: String(o.label), value: String(o.value), ...(o.recommended ? { recommended: true } : {}) }));
-      if (options.length && !options.some((o: any) => o.recommended)) {
+      if (this.isPlanQuestion(q.gapIds)) options = (q.options ?? []).map((o: any) => ({ label: String(o.label), value: String(o.value), ...(o.accepts ? { accepts: true } : {}) }));
+      else if (options.length && !options.some((o: any) => o.recommended)) {
         const rec = sug?.options.find((o) => o.recommended)?.value;
         options = options.map((o: any, j: number) => ((rec ? o.value === rec : j === 0) ? { ...o, recommended: true } : o));
       }
       const gap = this.state.gaps.find((g) => g.id === q.gapIds[0]);
-      return { id: sug?.id ?? `q:${q.gapIds[0]}:${i}`, gapIds: q.gapIds, partId: gap?.partId, text: q.text || sug?.text || gap?.message || "", why: q.why || sug?.why || gap?.message || "", options, allowOther: true };
+      return { id: sug?.id ?? `q:${q.gapIds[0]}:${i}`, gapIds: q.gapIds, partId: gap?.partId, ...this.questionRegions(q.gapIds), text: q.text || sug?.text || gap?.message || "", why: q.why || sug?.why || gap?.message || "", options, allowOther: true };
     });
     this.state.questions = questions;
     this.internal.askedThisRun = true;
@@ -292,8 +340,13 @@ export class DesignSession {
 
   async runBuild(): Promise<BuildOut> {
     if (!this.state.design) return { ok: false, errors: ["no design"] };
+    const required = this.state.gaps.filter((g) => g.required);
+    if (required.length) return { ok: false, errors: [`build refused: required gaps remain: ${required.map((g) => g.id).join(", ")}`] };
     const out = await this.geo.build(this.state.design);
-    if (!out.ok) return out;
+    if (!out.ok) {
+      this.dropAcceptanceEvidence();
+      return out;
+    }
     if (out.design) this.state.design = out.design;
     const base = `/api/sessions/${this.state.id}/artifacts/${out.jobId}`;
     this.state.build = {
@@ -315,7 +368,10 @@ export class DesignSession {
     if (!checks.some((c) => c.status === "fail") && this.deps.vision && this.state.design) {
       checks.push(await this.visionCheck(b.jobId, this.inAgentRun && rounds < MAX_REPAIR_ROUNDS));
     }
+    for (const image of this.state.images) checks.push(...await this.inputChecks(b.jobId, image));
+    if (this.state.images.length) this.deps.store.saveReviewedChecks(b.jobId, checks);
     b.checks = checks;
+    if (this.internal.acceptance) b.acceptanceEvidence = await this.acceptanceEvidence(b.jobId, this.internal.acceptance);
     const failed = checks.filter((c) => c.status === "fail");
     if (failed.length && this.inAgentRun && rounds < MAX_REPAIR_ROUNDS) {
       // Back to parametrize with the failures; the model repairs, then code rebuilds and re-checks.
@@ -324,6 +380,44 @@ export class DesignSession {
     } else {
       if (failed.length) this.log({ role: "tool", tool: "check", text: `check: finished with ${failed.length} failing check(s) after ${rounds} repair round(s)` });
       this.setPhase("done");
+    }
+    return checks;
+  }
+
+  private async acceptanceEvidence(jobId: string, { caseId, probes }: AcceptanceRequest): Promise<BuildResult["acceptanceEvidence"]> {
+    try {
+      return { caseId, evidence: (await this.geo.measure(jobId, probes)).evidence };
+    } catch (err) {
+      // Fallback: a failed measurement leaves every requirement unverified instead of dropping it.
+      const missing = `measurement of ${jobId} failed: ${err instanceof Error ? err.message : String(err)}`;
+      return { caseId, evidence: probes.map((p) => ({ requirementId: p.requirementId, missing })) };
+    }
+  }
+
+  private async inputChecks(jobId: string, image: ImageRef): Promise<Check[]> {
+    const checks: Check[] = [];
+    const add = (category: string, status: Check["status"], message: string) => checks.push({
+      id: `input:${image.id}:${category}`, scope: category.endsWith("shape") && this.state.design?.parts.length === 1 ? "part" : "assembly",
+      status, message: `${image.name}: ${message}`,
+    });
+    try {
+      const data = this.deps.store.imageFile(this.state.id, image.id)!.data;
+      const camera = await imageCamera(image, data, this.deps.vision);
+      if (!camera) throw new Error("no reliable whole-object camera; provide an aligned view");
+      const masked = !camera.estimated && image.observation?.kind === "cad_screenshot" && image.mime === "image/png";
+      const { png, silhouette } = await this.geo.inputView(jobId, camera, masked ? data.toString("base64") : undefined);
+      const pose = `${camera.estimated ? "estimated " : ""}orthographic az/el/roll ${camera.azimuth}/${camera.elevation}/${camera.roll}`;
+      if (silhouette) {
+        const { iou, inputHoles, renderHoles } = silhouette;
+        const mismatch = iou < 0.75 || inputHoles !== renderHoles;
+        add(mismatch ? "shape" : "mask", mismatch ? "fail" : "pass", `${pose}; silhouette IoU ${iou}; visible openings: input ${inputHoles}, render ${renderHoles}`);
+      }
+      if (!this.deps.vision) throw new Error("paired vision review unavailable");
+      const r = await compareInput(this.deps.vision, image, data, png);
+      add(`review:${r.category}`, r.category === "match" ? "pass" : r.category === "insufficient" ? "warn" : "fail", `${pose}; ${r.message}`);
+    } catch (err) {
+      // Fallback: keep independent checks, and disclose which image could not be verified.
+      add("insufficient", "warn", err instanceof Error ? err.message : String(err));
     }
     return checks;
   }
@@ -358,7 +452,7 @@ export class DesignSession {
     this.emit({ type: "state", state: this.state });
   }
 
-  private log(entry: Omit<TranscriptEntry, "at">) {
+  log(entry: Omit<TranscriptEntry, "at">) {
     this.state.transcript.push({ ...entry, at: now() });
   }
 
@@ -389,6 +483,73 @@ export class DesignSession {
   }
 
   // ---- run driver ------------------------------------------------------------------------
+  /** Reads each image with the vision model into a structured observation, one transcript entry per
+   * image. A failed call or an unparsable reply throws: the session ends in error instead of guessing. */
+  async observe(images: ImageRef[], note = "") {
+    this.setPhase("observe");
+    const vision = this.deps.vision;
+    // The calls run in parallel (each takes tens of seconds); results are logged in upload order.
+    this.emit({ type: "tool", name: "observe", status: "start" });
+    const candidates = this.state.design?.parts.map((p) => ({ partId: p.id, name: p.name, params: p.params.map((x) => x.name) }));
+    const brief = [this.state.prompt, note, candidates && `Tag a visible feature with its matching partId and param from these candidates: ${JSON.stringify(candidates)}. Leave uncertain matches unassigned.`].filter(Boolean).join("\n");
+    const results = await Promise.allSettled(
+      images.map(async (image) => {
+        if (!vision) throw new Error("no vision model configured");
+        return observeImage(vision, image, this.deps.store.imageFile(this.state.id, image.id)!.data, brief);
+      }),
+    );
+    const errors: string[] = [];
+    results.forEach((r, i) => {
+      const image = images[i];
+      if (r.status === "fulfilled") {
+        image.observation = r.value;
+        this.log({ role: "tool", tool: "observe", text: `observe: ${describeObservation(image.name, r.value)}` });
+      } else {
+        const message = `observe ${image.name}: ${r.reason instanceof Error ? r.reason.message : String(r.reason)}`;
+        this.log({ role: "tool", tool: "observe", text: `observe: rejected — ${message}` });
+        errors.push(message);
+      }
+    });
+    this.emit({ type: "tool", name: "observe", status: "end", summary: errors.length ? "error" : `observed ${images.length} image(s)` });
+    this.save();
+    this.emitState();
+    if (errors.length) throw new Error(errors.join("; "));
+  }
+
+  /** Images added in a later turn: store, observe, then back to parametrize (decompose without a design);
+   * the agent runs only when text came with the images. */
+  async addImages(images: CheckedImage[], text: string) {
+    try {
+      this.state.running = true;
+      const added = this.deps.store.addImages(this.state.id, images);
+      this.state.images.push(...added);
+      this.log({ role: "user", text: text || `added ${added.length} image(s)`, images: added.map((i) => i.id) });
+      const unread = this.state.images.filter((image) => !image.observation);
+      await this.observe(unread, text);
+      this.state.questions = [];
+      this.state.error = undefined;
+      this.internal.checkRounds = 0;
+      this.setPhase(this.state.design ? "parametrize" : "decompose");
+      if (this.state.design) {
+        const affected = applyImageEvidence(this.state.design, unread);
+        if (affected.length) this.state.build = null;
+        const a = await this.reanalyze(unread, affected);
+        if (!text && a.errors.length) throw new Error(a.errors.join("; "));
+        if (!text) {
+          const stuck = new Set(this.stuckGaps().map((g) => g.id));
+          this.state.questions = this.internal.suggestions.filter((q) => !q.gapIds.some((id) => stuck.has(id))).slice(0, MAX_QUESTIONS);
+          if (this.state.questions.length) this.setPhase("clarify");
+        }
+      }
+      if (text) return await this.run(text, { log: false });
+      this.state.running = false;
+      this.save();
+      this.emitState();
+    } catch (err) {
+      this.fail(err);
+    }
+  }
+
   /** Serialize agent runs; resolves when this run and its fallbacks are finished. */
   run(text: string, opts: { log?: boolean } = {}): Promise<void> {
     if (opts.log !== false) this.log({ role: "user", text });
@@ -458,6 +619,7 @@ export class DesignSession {
         if (!required.size) this.setPhase("build");
         else {
           this.state.questions = this.internal.suggestions.filter((q) => q.gapIds.some((id) => required.has(id))).slice(0, MAX_QUESTIONS);
+          if (!this.state.questions.length) return void (this.state.error = `无法将已确认的选择应用到模型：${this.gapSummary()}`);
           this.log({ role: "tool", tool: "ask_user", text: `ask_user: asked ${this.state.questions.length} suggested question(s) (harness fallback)` });
         }
       } else if (phase === "build") {
@@ -471,20 +633,41 @@ export class DesignSession {
 
   /** Write answers as user params, re-run the analysis, and continue the loop. */
   async answer(answers: { questionId: string; value: string }[], acceptRecommended = false) {
+    this.state.running = true;
+    this.emitState();
     const chosen = new Map(answers.map((a) => [a.questionId, a.value]));
     if (acceptRecommended) {
       for (const q of this.state.questions) {
+        if (this.isPlanQuestion(q.gapIds)) continue;
         const rec = q.options.find((o) => o.recommended) ?? q.options[0];
         if (!chosen.has(q.id) && rec) chosen.set(q.id, rec.value);
       }
     }
     const lines: string[] = [];
     const unresolved: string[] = [];
+    const planAnswers: string[] = [];
     const changes: { partId: string; name: string; value: string | number }[] = [];
     for (const q of this.state.questions) {
       const value = chosen.get(q.id);
       if (value === undefined) continue;
       const label = q.options.find((o) => o.value === value)?.label ?? value;
+      if (this.isPlanQuestion(q.gapIds)) {
+        for (const id of q.gapIds) (this.internal.imageAnswers ??= {})[id] = `${q.text} -> ${label}`;
+        if (q.options.find((o) => o.value === value)?.accepts && this.state.design) {
+          // The user accepted the modeled shape: drop the gap here instead of relying on the model to re-plan.
+          const ids = new Set(q.gapIds.map((id) => id.replace(/^image:/, "")));
+          const accepted = (this.state.design.imageGaps ?? []).filter((g) => ids.has(g.id));
+          this.state.design.imageGaps = (this.state.design.imageGaps ?? []).filter((g) => !ids.has(g.id));
+          for (const g of accepted) {
+            const part = this.state.design.parts.find((p) => p.id === g.partId);
+            if (part) part.function = `${part.function ?? ""} User accepted as illustrative: ${g.message} -> ${label}`.trim();
+          }
+          lines.push(`${q.text} -> ${label}`);
+          continue;
+        }
+        planAnswers.push(`${q.gapIds.join(", ")}: ${q.text} -> ${label}`);
+        continue;
+      }
       const gaps = q.gapIds.map((id) => this.state.gaps.find((g) => g.id === id)).filter((g) => g?.partId && g.param) as Gap[];
       const m = parseMapping(value);
       if (gaps.length <= 1) {
@@ -521,13 +704,22 @@ export class DesignSession {
       await this.reanalyze();
       const stuck = this.stuckGaps();
       const structure = this.internal.structureErrors ?? [];
-      if (this.state.questions.length && !unresolved.length && !stuck.length && !structure.length) return this.save();
+      if (this.state.questions.length && !planAnswers.length && !unresolved.length && !stuck.length && !structure.length) {
+        this.state.running = false;
+        this.save();
+        this.emitState();
+        return;
+      }
       const required = this.state.gaps.filter((g) => g.required);
       this.internal.analyzedGapIds = this.state.gaps.map((g) => g.id);
       let prompt = lines.length ? `用户回答：\n${lines.join("\n")}\n已写入为 user 参数。` : "";
       if (structure.length) {
         this.setPhase("parametrize");
         prompt += `\n装配结构有错误，缺口分析无法进行。先用 decompose 修正，不要拿这些问题问用户：\n${structure.join("\n")}`;
+      } else if (planAnswers.length) {
+        this.setPhase("parametrize");
+        prompt += `\nRevise the plan with decompose using these answers. Retain unresolved imageGaps, existing user values and evidence. Remove an image gap only if the feature is now mapped or the user explicitly authorized its exclusion or simplification. Record any authorized simplification in the part description.\n${planAnswers.join("\n")}`;
+        if (unresolved.length || errors.length) prompt += `\nOther answers to resolve: ${unresolved.concat(errors).join("; ")}`;
       } else if (stuck.length) {
         this.setPhase("parametrize");
         prompt += `\n以下缺口已经回答过 ${MAX_ANSWERS_PER_GAP} 次仍未解决，说明问题不在这个参数本身：\n${stuck.map((g) => `${g.id}: ${g.message}`).join("\n")}\n请分析原因，用 set_params 调整相关参数（零件尺寸、螺钉规格、孔数），或者向用户说明冲突并建议怎样修改需求。`;
@@ -634,7 +826,7 @@ export class DesignSession {
 }
 
 export function newState(id: string, prompt: string, model: string): SessionState {
-  return { id, prompt, phase: "decompose", running: false, model, design: null as DesignSpec | null, gaps: [], questions: [], build: null, transcript: [] };
+  return { id, prompt, phase: "decompose", running: false, model, images: [], design: null as DesignSpec | null, gaps: [], questions: [], build: null, transcript: [] };
 }
 
 export function newInternal(): Internal {

@@ -8,6 +8,7 @@ import { flatInstances } from "../tree";
 import { ASSEMBLY, AssemblyTree } from "./AssemblyTree";
 import { ChecksPanel, Downloads } from "./Checks";
 import { AppearanceMenu, HistoryButton, ModelBadge, TopBar } from "./Header";
+import { ImageLightbox, ImageStrip } from "./Images";
 import { ParamPanel } from "./ParamPanel";
 import { Questions } from "./Questions";
 import { Sketch } from "./Sketch";
@@ -25,6 +26,7 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [savingKey, setSavingKey] = useState<string | null>(null);
+  const [viewing, setViewing] = useState<string | null>(null);
 
   const design = state?.design ?? null;
   const flat = useMemo(() => (design ? flatInstances(design) : []), [design]);
@@ -167,6 +169,7 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
               {state.prompt}
             </h1>
           </section>
+          <ImageStrip sessionId={state.id} images={state.images} onOpen={setViewing} />
           <AssemblyTree design={design} selected={sel} hovered={hovered} onSelect={select} onHover={setHovered} missingByPart={missingByPart} />
         </aside>
 
@@ -207,6 +210,8 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
           <Questions
             key={state.questions.map((q) => q.id).join()}
             questions={state.questions}
+            sessionId={state.id}
+            images={state.images}
             design={design}
             running={state.running}
             submitting={actions.answers.isPending}
@@ -216,15 +221,25 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
             onSubmit={(body) => actions.answers.mutate(body, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
           />
           <Activity
+            sessionId={state.id}
+            images={state.images}
+            onOpenImage={setViewing}
+            onAddImages={(body) =>
+              actions.addImages.mutateAsync(body).catch((err) => {
+                toast(`${t.requestFailed}: ${err.message}`);
+                throw err;
+              })
+            }
             transcript={state.transcript}
             liveText={session.liveText}
             liveTools={session.liveTools}
             running={state.running}
-            sending={actions.message.isPending}
+            sending={actions.message.isPending || actions.addImages.isPending}
             onSend={(text) => actions.message.mutate(text, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
           />
         </div>
       </div>
+      {viewing && <ImageLightbox sessionId={state.id} images={state.images} id={viewing} onOpen={setViewing} onClose={() => setViewing(null)} />}
     </div>
   );
 }

@@ -86,6 +86,20 @@ if (used.length) {
 lines.push("", `**Total: ${total}/${rows.length} sessions pass (${((100 * total) / rows.length).toFixed(0)}%); scenarios with at least one pass: ${[...byScenario.values()].filter((rs) => rs.some((r) => r.pass)).length}/${byScenario.size}.**`);
 
 const modeCount = new Map();
+const imageRuns = rows.filter(r => r.image);
+if (imageRuns.length) {
+  lines.push('', 'Image truth by session (build/check pass is not input fidelity):', '',
+    '| case | evidence | built; passing checks | parts found / expected (proposed) | features | standard + qty | mate / interference | callouts read | design max error mm (coverage) | pixel samples: max error mm | paired comparison | harness cost USD |',
+    '|---|---|---|---|---|---|---|---|---|---|---|---|');
+  const ratio = (xs, key) => xs.length ? `${xs.filter(x => x[key]).length}/${xs.length}` : 'n/a';
+  for (const r of imageRuns) {
+    const i = r.image;
+    const errors = i.dimensions.map(d => d.errorMm).filter(Number.isFinite);
+    const samples = i.dimensions.flatMap(d => d.samples).map(s => s.errorMm);
+    const scale = i.dimensions.length ? `${errors.length ? Math.max(...errors).toFixed(3) : 'missing'} (${errors.length}/${i.dimensions.length})` : `unscaled; no measurement: ${i.noMeasuredScale ?? 'unknown'}`;
+    lines.push(`| ${r.id}#${r.run} | ${r.style}${r.acceptedIllustrative ? ` (${r.acceptedIllustrative.length} accepted illustrative)` : ''} | ${r.built ? 'yes' : 'no'}; ${r.checksPassed}/${r.checks} | ${i.partsFound}/${i.partsExpected} (${i.partsProposed}) | ${ratio(i.features, 'match')} | ${ratio(i.standards, 'match')} | ${i.mate ?? 'n/a'} / ${i.interference ?? 'not checked'} | ${ratio(i.callouts, 'read')} | ${scale} | ${samples.length ? Math.max(...samples).toFixed(3) : 'no samples'} | ${i.views.map(v => v.verdict).join(', ') || 'insufficient'} | ${r.usage?.costUsd?.toFixed(4) ?? 'unknown'} |`);
+  }
+}
 const scores = rows.map(scoreDecomposition);
 const d = decompositionTotals(scores);
 lines.push("", `Decomposition: ${d.correct}/${d.tested} measured items correct; evidence ${d.tested}/${d.required}; annotated sessions ${d.annotated}/${rows.length}.`);

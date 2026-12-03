@@ -1,11 +1,14 @@
 import { CheckCheck, CircleCheck, MessageCircleQuestion, Send, Star } from "lucide-react";
 import { useState } from "react";
-import type { DesignSpec, Question } from "@contract/api";
+import type { DesignSpec, ImageRef, Question } from "@contract/api";
+import { imageUrl } from "../api";
 import { usePrefs } from "../prefs";
 import { Spinner } from "./ui";
 
 export function Questions({
   questions,
+  images,
+  sessionId,
   design,
   running,
   submitting,
@@ -15,6 +18,8 @@ export function Questions({
   built,
 }: {
   questions: Question[];
+  images: ImageRef[];
+  sessionId: string;
   design: DesignSpec | null;
   running: boolean;
   submitting: boolean;
@@ -55,7 +60,7 @@ export function Questions({
           <button
             type="button"
             className="btn btn-sm"
-            disabled={disabled}
+            disabled={disabled || !questions.some((q) => q.options.some((o) => o.recommended))}
             onClick={() =>
               onSubmit({ answers: answered.map((q) => ({ questionId: q.id, value: draft[q.id] })), acceptRecommended: true })
             }
@@ -96,6 +101,24 @@ export function Questions({
               </header>
               <h3 id={`q-${q.id}-text`}>{q.text}</h3>
               <p className="qwhy">{q.why}</p>
+              {q.regions?.length ? <div className="qregions">
+                {q.regions.map(({ imageId, box: [x, y, right, bottom] }) => {
+                  const image = images.find((item) => item.id === imageId);
+                  if (!image?.observation) return null;
+                  const { width, height } = image.observation;
+                  const w = right - x, h = bottom - y;
+                  const pad = Math.max(w, h) * 0.35;
+                  const left = Math.max(0, x - pad), top = Math.max(0, y - pad);
+                  const view = [left, top, Math.min(width, right + pad) - left, Math.min(height, bottom + pad) - top];
+                  return <figure key={`${imageId}:${x}:${y}:${right}:${bottom}`}>
+                    <svg viewBox={view.join(" ")} role="img" aria-label={`${image.name}: ${q.text}`}>
+                      <image href={imageUrl(sessionId, imageId)} width={width} height={height} />
+                      <rect x={x} y={y} width={w} height={h} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                    </svg>
+                    <figcaption title={image.name}>{image.role ? `${t.imageRoles[image.role]} · ` : ""}{image.name}</figcaption>
+                  </figure>;
+                })}
+              </div> : null}
               <div className="qopts" role="group" aria-label={q.text}>
                 {q.options.map((o) => (
                   <button

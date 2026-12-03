@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -10,9 +11,11 @@ import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@ear
 import type { SessionState } from "../../contract/api.ts";
 import { parseStandardBrief } from "../src/fastpath.ts";
 import { GeometryClient } from "../src/geometry.ts";
-import { MAX_TOOL_CALLS } from "../src/loop.ts";
+import { DesignSession, MAX_TOOL_CALLS, newInternal, newState } from "../src/loop.ts";
+import { createTools } from "../src/tools.ts";
 import { createApp } from "../src/server.ts";
 import { Store } from "../src/store.ts";
+import type { VisionConfig } from "../src/vision.ts";
 
 const GEO_PORT = 18788 + Math.floor(Math.random() * 1000);
 const tmp = mkdtempSync(join(tmpdir(), "forgespec-harness-"));
@@ -34,12 +37,12 @@ before(async () => {
 });
 after(() => geoProc?.kill());
 
-function setup(dbName: string) {
+function setup(dbName: string, vision?: VisionConfig) {
   const faux = fauxProvider();
   const models = createModels();
   models.setProvider(faux.provider);
   const store = new Store(join(tmp, dbName));
-  const deps = { geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`), model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const }, store };
+  const deps = { geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`), model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const }, store, vision };
   return { faux, store, deps, ...createApp(deps) };
 }
 
@@ -59,6 +62,58 @@ const BLOCK_DECOMPOSITION = {
 };
 const GAPS = ["block:edge_distance_mm:missing", "screw:thread_into:missing"];
 
+test("unscaled views retain the selected stepped body or the evidenced assembly and its unresolved lug", async () => {
+  const { deps } = setup("scope.db");
+  for (const bodyOnly of [true, false]) {
+    const state = newState(`scope-${bodyOnly}`, bodyOnly ? "Body only" : "Whole assembly", "faux/test");
+    for (const view of ["front", "side"] as const) state.images.push({ id: view, name: view, mime: "image/jpeg", bytes: 100, observation: {
+      model: "fixture", kind: "photo", width: 240, height: 180, view: { value: view, confidence: 1 }, texts: [], scaleRefs: [], summary: "Stepped hub with a journal and an unidentified ear",
+      features: [{ kind: "body", box: [20, 10, 120, 115] }, { kind: "lug", box: [5, 30, 21, 48] }, { kind: "body", box: [72, 64, 90, 92] }],
+    } });
+    const s = new DesignSession(deps, state, newInternal());
+    const evidence = state.images.map(i => ({ imageId: i.id, box: i.observation!.features[0].box }));
+    const lug = [{ imageId: "side", box: [5, 30, 21, 48] }];
+    const mate = { id: "seat", type: "coaxial", a: { instanceId: "journal", interface: "axis" }, b: { instanceId: "rim", interface: "bore" }, evidence };
+    await createTools(s).decompose!.execute("survey", { name: "Hub", ...(bodyOnly ? { bodyOnlyId: "rim" } : {}), parts: [
+      { id: "journal", name: "Journal", kind: "custom", family: "shaft", evidence: [{ imageId: "side", box: [72, 64, 90, 92] }] },
+      { id: "rim", name: "Stepped rim", kind: "custom", family: "flange", evidence, params: [{ name: "hub_profile", value: "raised", evidence }] },
+    ], instances: ["journal", "rim"].map(id => ({ id, partId: id, qty: 1 })), mates: [mate], imageGaps: [{ id: "ear", partId: "rim", message: "The mounting ear is not represented; exclude it or supply its profile?", evidence: lug }] });
+    assert.deepEqual(state.design?.parts.map(p => p.id), bodyOnly ? ["rim"] : ["journal", "rim"]);
+    assert.deepEqual(state.design.assembly.mates, bodyOnly ? [] : [mate]);
+    assert.deepEqual(state.design.assembly.instances.map(i => i.partId), bodyOnly ? ["rim"] : ["journal", "rim"]);
+    const rim = state.design.parts.find(p => p.id === "rim")!;
+    assert.deepEqual(rim.evidence, evidence);
+    assert.equal(state.design.estimated, true);
+    assert.ok(Number(rim.params.find(p => p.name === "hub_height_mm")!.value) > 0);
+    assert.deepEqual(state.gaps.find(g => g.ruleId === "image.unresolved")?.evidence, lug);
+    assert.equal((await deps.geo.build(state.design)).ok, false);
+  }
+});
+
+test("the same image-plan rejection five times in a row ends the run instead of guessing a box", async () => {
+  const { deps } = setup("plan-repeat.db");
+  const state = newState("plan-repeat", "按附图反求", "faux/test");
+  state.images.push({ id: "s", name: "s", mime: "image/png", bytes: 100, observation: {
+    model: "fixture", kind: "sketch", width: 1500, height: 900, view: { value: "top", confidence: 1 }, scaleRefs: [], summary: "Block",
+    features: [{ kind: "body", box: [114, 139, 525, 367] }], texts: [{ text: "100", dimension: true, measures: "overall length", box: [290, 77, 320, 104] }],
+  } });
+  const s = new DesignSession(deps, state, newInternal());
+  const decompose = createTools(s).decompose!;
+  const plan = (box: number[]) => ({ name: "Block", parts: [{ id: "block", name: "Block", kind: "custom", family: "block", evidence: [{ imageId: "s", box: [114, 139, 525, 367] }],
+    params: [{ name: "length_mm", value: 100, evidence: [{ imageId: "s", box: [290, 77, 320, 104] }, { imageId: "s", box, axis: "x" }] }] }],
+    instances: [{ id: "block", partId: "block", qty: 1 }], mates: [] });
+  const drawn = [119, 88, 524, 92]; // the dimension line, which observation did not report
+  const outcomes = [];
+  for (const box of [drawn, drawn, drawn, drawn, [120, 86, 525, 95], drawn, drawn, drawn, drawn, drawn]) {
+    const r: any = await decompose.execute("plan", plan(box));
+    outcomes.push(r.terminate ? "stop" : r.isError ? "retry" : "ok");
+    if (r.terminate) break;
+  }
+  assert.deepEqual(outcomes, [...Array(9).fill("retry"), "stop"]); // the different box resets the count
+  assert.match(state.error ?? "", /连续 5 次.*119,88,524,92 axis x.*Observed regions: s: features body \[114,139,525,367\]/);
+  assert.equal(state.design, null);
+});
+
 test("mounting block: clarify with recommended answers, then build with passing checks", async () => {
   const { faux, app, idle, deps } = setup("e2e.db");
   let shapedContext = "";
@@ -76,11 +131,18 @@ test("mounting block: clarify with recommended answers, then build with passing 
     fauxAssistantMessage(fauxText("完成：4 x M6x20，检查全部通过。")),
   ]);
 
-  const created = (await (await app.request("/api/sessions", json({ prompt: "生成一个 100x60x20mm 安装块，四角 M6 沉孔" }))).json()) as SessionState;
+  // An eval driver sends what to measure, never the expected value; the model does not see it.
+  const screws = { standard: "ISO 4762" }, base = { family: "block" };
+  const acceptance = { caseId: "block", probes: [
+    { requirementId: "edge", measure: { kind: "edgeDistance", part: screws, from: base, axis: "x", index: 1 } },
+    { requirementId: "fit", measure: { kind: "check", suffix: ":fit", part: screws } },
+  ] };
+  const created = (await (await app.request("/api/sessions", json({ prompt: "生成一个 100x60x20mm 安装块，四角 M6 沉孔", acceptance }))).json()) as SessionState;
   await idle();
   let s = (await (await app.request(`/api/sessions/${created.id}`)).json()) as SessionState;
 
   assert.match(shapedContext, /harness state/);
+  assert.doesNotMatch(shapedContext, /edgeDistance|ISO 4762"/);
   assert.equal(s.phase, "clarify");
   assert.deepEqual(s.gaps.filter((g) => g.required).map((g) => g.id).sort(), GAPS);
   const block = s.design!.parts.find((p) => p.id === "block")!;
@@ -106,6 +168,21 @@ test("mounting block: clarify with recommended answers, then build with passing 
   assert.ok(s.build && s.build.checks.length > 5);
   assert.deepEqual(s.build.checks.filter((c) => c.status !== "pass"), []);
   assert.equal(faux.getPendingResponseCount(), 0);
+  const observed = (b: SessionState["build"]) => b?.acceptanceEvidence?.evidence.map((e) => "observed" in e ? [e.requirementId, e.observed, e.source.split(" ")[0]] : [e.requirementId, e.missing]);
+  const first = s.build.jobId;
+  assert.deepEqual(observed(s.build), [["edge", 10, first], ["fit", "pass", first]]);
+
+  // Evidence belongs to the job it measured: a changed design drops it until the next build measures again.
+  assert.equal((await app.request(`/api/sessions/${s.id}/params`, json({ partId: "block", name: "edge_distance_mm", value: 15 }))).status, 202);
+  s = (await (await app.request(`/api/sessions/${s.id}`)).json()) as SessionState;
+  assert.equal(s.build?.jobId, first);
+  assert.equal(s.build?.acceptanceEvidence, undefined);
+  assert.equal((await app.request(`/api/sessions/${s.id}/build`, { method: "POST" })).status, 202);
+  await idle();
+  s = (await (await app.request(`/api/sessions/${s.id}`)).json()) as SessionState;
+  assert.ok(s.build && s.build.jobId !== first);
+  assert.deepEqual(observed(s.build), [["edge", 15, s.build.jobId], ["fit", "pass", s.build.jobId]]);
+  assert.equal((await app.request(`/api/sessions/${s.id}/build`, json({ acceptance: { caseId: "x", probes: [{ requirementId: "edge", measure: {}, expected: 10 }] } }))).status, 400);
 
   const glb = await app.request(s.build.artifacts.glb);
   assert.equal(glb.status, 200);
@@ -144,6 +221,27 @@ for (const scenario of regressions) {
       const expected = example.fixture;
       if (expected.route === "design-loop") {
         assert.equal(parseStandardBrief(example.prompt), null, example.expected);
+      } else if (expected.route === "image-plan") {
+        // Recorded decompose arguments against a reviewed observation of a repository image; no model call.
+        const { deps } = setup(`${scenario.id}-${example === scenario ? "case" : "opposite"}.db`);
+        const state = newState(scenario.id, example.prompt, "faux/test");
+        const bytes = readFileSync(new URL(`../eval/${expected.image}`, import.meta.url)).length;
+        state.images.push({ id: "view", name: expected.image, mime: "image/png", bytes, observation: { model: "reviewed fixture", ...expected.observation } });
+        const decompose = createTools(new DesignSession(deps, state, newInternal())).decompose!;
+        const outcomes: string[] = [];
+        let last = "";
+        for (const plan of expected.plans) {
+          const r: any = await decompose.execute("replay", structuredClone(plan));
+          last = r.content.map((c: { text: string }) => c.text).join(" ");
+          outcomes.push(r.terminate ? "stop" : r.isError ? "retry" : "accepted");
+        }
+        assert.deepEqual(outcomes, expected.outcomes, example.expected);
+        if (expected.message) assert.ok(last.includes(expected.message), `${example.expected}\n${last}`);
+        if (expected.parts) assert.deepEqual(state.design?.parts.map(p => {
+          const qty = state.design!.assembly.instances.filter(i => i.partId === p.id).reduce((n, i) => n + i.qty, 0);
+          return [p.kind, p.standard?.standard ?? p.family, qty];
+        }), expected.parts, example.expected);
+        if (outcomes.at(-1) === "stop") assert.equal(state.design, null);
       } else {
         assert.equal(expected.route, "standard-build", "no offline replay for this fixture");
         const { app, idle, faux } = setup(`${scenario.id}-standard.db`);
@@ -270,6 +368,44 @@ async function clarifySession(db: string) {
   return { ...ctx, s: ctx.sessions.get(created.id)! };
 }
 
+test("a recommended dimension cannot authorize dropping an unmapped shape", async () => {
+  const { s, app, faux } = await clarifySession("plan-gap.db");
+  s.state.design!.imageGaps = [{ id: "ears", message: "Four mounting ears are not represented by the flange family.", evidence: [] }];
+  const analysis = await s.reanalyze();
+  s.recordQuestions(analysis.questions.map((q) => q.gapIds.includes("image:ears")
+    ? { ...q, options: [{ label: "Exclude ears", value: "exclude", recommended: true }] } : q));
+  await s.answer([], true);
+  assert.deepEqual(s.state.questions.map((q) => q.gapIds), [["image:ears"]]);
+  assert.equal(s.state.questions[0].options.some((o) => o.recommended), false);
+  assert.equal(s.state.running, false);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, {method: "POST"})).status, 409);
+  faux.setResponses([call("analyze_gaps"), call("ask_user", { questions: [{ gapIds: ["image:ears"], text: "Exclude ears again?" }] }), fauxAssistantMessage(fauxText("Unable to revise this geometry."))]);
+  await s.answer([{ questionId: s.state.questions[0].id, value: "exclude" }]);
+  assert.deepEqual(s.state.questions, []);
+  assert.match(s.state.error ?? "", /image:ears/);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, {method: "POST"})).status, 409);
+});
+
+test("choosing an option that accepts the modeled shape clears that image gap without another planning round", async () => {
+  const { s, app } = await clarifySession("plan-accept.db");
+  s.state.design!.imageGaps = [
+    { id: "ears", partId: "block", message: "Ear thickness is not dimensioned.", evidence: [] },
+    { id: "socket", partId: "block", message: "Socket height is hidden.", evidence: [] },
+  ];
+  await s.reanalyze();
+  s.recordQuestions([
+    { gapIds: ["image:ears"], text: "Ears?", options: [{ label: "Illustrative", value: "ok", accepts: true }, { label: "I will add a view", value: "view" }] },
+    { gapIds: ["image:socket"], text: "Socket?", options: [{ label: "Illustrative", value: "ok", accepts: true }, { label: "I will add a view", value: "view" }] },
+  ]);
+  const [ears, socket] = s.state.questions;
+  await s.answer([{ questionId: ears.id, value: "ok" }, { questionId: socket.id, value: "view" }]);
+  assert.deepEqual(s.state.design!.imageGaps?.map((g) => g.id), ["socket"]);
+  assert.ok(!s.state.gaps.some((g) => g.id === "image:ears"));
+  assert.ok(s.state.gaps.some((g) => g.id === "image:socket" && g.required));
+  assert.match(s.state.design!.parts.find((p) => p.id === "block")!.function ?? "", /Ear thickness/);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, { method: "POST" })).status, 409);
+});
+
 test("a structural analysis error replaces stale gaps and goes back to the model, not to the user", async () => {
   const { s, faux, idle } = await clarifySession("structure.db");
   s.state.design!.assembly.mates[0].b.interface = "no_such_face";
@@ -335,4 +471,269 @@ test("a model that loops on set_params runs out of tool budget and code asks the
   assert.ok(s.transcript.some((t) => /tool budget of \d+ calls used up/.test(t.text)));
   assert.equal(s.phase, "clarify");
   assert.deepEqual(s.questions.map((q) => q.gapIds[0]).sort(), GAPS);
+});
+
+const png = (n = 64) => Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(n, 7)]);
+const jpeg = (n = 64) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(n, 3)]);
+const upload = (name: string, mime: string, data: Buffer, role?: string) => ({ name, mime, data: data.toString("base64"), ...(role ? { role } : {}) });
+
+test("follow-up views of one dimension retain both crops and require confirmation before the assembly builds", async () => {
+  const prompts: string[] = [];
+  const server = createServer(async (req, res) => {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    prompts.push(JSON.parse(body).messages[0].content[1].text);
+    const content = JSON.stringify({ kind: "drawing", view: { value: "top", confidence: 1 }, summary: "Hole edge distance",
+      features: [{ kind: "hole", partId: "block", param: "edge_distance_mm", axis: "x", box: [100, 100, prompts.length === 1 ? 200 : 250, 200] }],
+      texts: [], scaleRefs: [{ kind: "stated_dimension", description: "10 mm span", lengthMm: 10, axis: "x", box: [500, 400, 600, 500] }] });
+    res.end(JSON.stringify({ choices: [{ message: { content } }] }));
+  });
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  try {
+    const { app, idle, faux, sessions } = setup("supplement.db", {url: `http://127.0.0.1:${(server.address() as any).port}`, key: "test", model: "fixture"});
+    faux.setResponses([call("decompose", BLOCK_DECOMPOSITION), call("analyze_gaps"), call("ask_user", { questions: GAPS.map(id => ({gapIds: [id], text: id})) })]);
+    const { id } = await (await app.request("/api/sessions", json({prompt: "Mounting block"}))).json() as SessionState;
+    await idle();
+    const s = sessions.get(id)!;
+    const add = async (name: string) => {
+      const image = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png"));
+      assert.equal((await app.request(`/api/sessions/${id}/images`, json({images: [upload(name, "image/png", image)]}))).status, 202);
+      await idle();
+    };
+    await add("first.png");
+    const edge = () => s.state.design!.parts[0].params.find(p => p.name === "edge_distance_mm")!;
+    assert.equal(edge().source, "measured");
+    assert.deepEqual(s.state.questions.map(q => q.gapIds), [[GAPS[1]]]);
+    await add("second.png");
+    assert.equal(prompts.length, 2);
+    assert.match(prompts[1], /"partId":"block".*"edge_distance_mm"/);
+    const conflict = s.state.gaps.find(g => g.ruleId === "survey.conflict")!;
+    const question = s.state.questions.find(q => q.gapIds.includes(conflict.id))!;
+    assert.deepEqual(question.regions, s.state.images.map((im, i) => ({imageId: im.id, box: [130, 39, i ? 324 : 259, 78]})));
+    assert.equal((await app.request(`/api/sessions/${id}/build`, {method: "POST"})).status, 409);
+    await s.answer([{questionId: question.id, value: "12"}]);
+    await add("third.png");
+    assert.deepEqual([edge().source, edge().value], ["user", 12]);
+    assert.deepEqual(s.state.questions.map(q => q.gapIds), [[GAPS[1]]]);
+  } finally { server.close(); }
+});
+
+test("a geometrically valid flat flange fails the input silhouette and is rebuilt on the same repair path", async () => {
+  const image = readFileSync(join(import.meta.dirname, "fixtures/raised-hub-front.png"));
+  const server = createServer(async (req, res) => {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const parts = JSON.parse(body).messages[0].content;
+    const reply = parts.length === 3 ? { category: "match", silhouette: "same outline", features: "same boss" }
+      : parts[1].text.includes("attached this image") ? { kind: "cad_screenshot", view: { value: "front", confidence: 1 }, features: [{kind: "body", box: [0,0,1000,1000]}], texts: [], scaleRefs: [], summary: "Hub in front view." }
+      : { verdict: "pass", issues: [], summary: "drawing matches design" };
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] }));
+  });
+  await new Promise<void>(r => server.listen(0, "127.0.0.1", r));
+  try {
+    const { app, idle, faux } = setup("input-repair.db", { url: `http://127.0.0.1:${(server.address() as { port: number }).port}`, key: "test", model: "test" });
+    let imageId = "";
+    const flange = (height: number) => ({ name: "hub", parts: [{ id: "p", name: "hub", kind: "custom", family: "flange", material: "steel", evidence: [{imageId, box: [0,0,240,130]}],
+      params: Object.entries({ outer_diameter_mm: 90, thickness_mm: 12, bore_diameter_mm: 30, hole_count: 6, hole_size: "M6", bolt_circle_diameter_mm: 65, hub_diameter_mm: 45, hub_height_mm: height }).map(([name, value]) => ({ name, value })) }],
+      instances: [{ id: "p", partId: "p", qty: 1 }], mates: [] });
+    let repair = "";
+    faux.setResponses([ctx => {
+      imageId = /imageId=([^ ]+)/.exec(JSON.stringify(ctx.messages))![1];
+      return call("decompose", flange(0));
+    }, call("analyze_gaps"), call("build"), call("check"), ctx => {
+      repair = JSON.stringify(ctx.messages.slice(-3));
+      return call("decompose", flange(30));
+    }, call("analyze_gaps"), call("build"), call("check"), fauxAssistantMessage(fauxText("done"))]);
+    const created = await (await app.request("/api/sessions", json({ prompt: "build this hub", images: [upload("front.png", "image/png", image, "front")] }))).json();
+    await idle();
+    const s: SessionState = await (await app.request(`/api/sessions/${created.id}`)).json();
+    assert.match(repair, /silhouette IoU/);
+    assert.equal(s.phase, "done");
+    const report = await (await app.request(s.build!.artifacts.report)).json();
+    assert.deepEqual(report.checks, s.build!.checks);
+    assert.ok(report.checks.every((c: {status: string}) => c.status === "pass"));
+    const ids = s.build!.checks.map(c => c.id);
+    assert.ok(ids.includes(`input:${s.images[0].id}:mask`) && ids.includes(`input:${s.images[0].id}:review:match`) && ids.includes("assembly:bom"));
+  } finally {
+    server.close();
+  }
+});
+
+test("images: stored per session, observed before decompose, served, kept out of the model's context, and added later", async () => {
+  const content = JSON.stringify({ kind: "drawing", view: { value: "unknown", confidence: 0 }, features: [{kind: "body", box: [0,0,1000,1000]}], texts: [], scaleRefs: [], summary: "Block outline." });
+  const url = `data:application/json,${encodeURIComponent(JSON.stringify({ choices: [{ message: { content } }] }))}`;
+  const { app, idle, faux, sessions, store, deps } = setup("images.db", { url, key: "test", model: "fixture" });
+  let context = "";
+  faux.setResponses([
+    (ctx) => {
+      context = JSON.stringify(ctx.messages);
+      const imageId = /imageId=([^ ]+)/.exec(context)![1];
+      return call("decompose", {name: "Block", parts: [{id: "block", name: "Block", family: "block", kind: "custom", evidence: [{imageId, box: [0,0,1296,391]}]}], instances: [{id: "block", partId: "block", qty: 1}], mates: []});
+    },
+    call("analyze_gaps"),
+    call("ask_user", { questions: [{gapIds: ["block:length_mm:missing"], text: "长度？"}] }),
+  ]);
+  const front = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png"));
+  const side = readFileSync(join(import.meta.dirname, "../../web/public/library/structural--shaft.webp"));
+  const created = (await (await app.request("/api/sessions", json({ prompt: "按照照片做一个安装块", images: [upload("front.png", "image/png", front, "front"), upload("side.webp", "image/webp", side)] }))).json()) as SessionState;
+  assert.deepEqual(created.images.map((i) => [i.name, i.mime, i.bytes, i.role]), [["front.png", "image/png", front.length, "front"], ["side.webp", "image/webp", side.length, undefined]]);
+  await idle();
+  const s = sessions.get(created.id)!;
+  assert.equal(s.state.phase, "clarify");
+  const ids = s.state.images.map((i) => i.id);
+  assert.deepEqual(s.state.transcript.slice(0, 4).map((t) => [t.role, t.tool, t.images]), [["user", undefined, ids], ["tool", "observe", undefined], ["tool", "observe", undefined], ["tool", "decompose", undefined]]);
+  assert.equal(s.state.transcript.filter((t) => t.role === "user").length, 1);
+  assert.ok(context.includes(`front.png (user says front): imageId=${ids[0]}`));
+  assert.ok(context.includes(`side.webp: imageId=${ids[1]}`));
+  assert.doesNotMatch(context, /"type":"image"|image_url/);
+  assert.ok(!context.includes(front.toString("base64").slice(0, 40)));
+
+  const res = await app.request(`/api/sessions/${s.state.id}/images/${ids[0]}`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "image/png");
+  assert.deepEqual(Buffer.from(await res.arrayBuffer()), front);
+  const other = (await (await app.request("/api/sessions", json({ prompt: "M6 螺母", images: [upload("a.png", "image/png", png())] }))).json()) as SessionState;
+  await idle();
+  for (const path of [`${s.state.id}/images/nope`, `${other.id}/images/${ids[0]}`, `${s.state.id}/images/..%2F..%2Fimages.db`, `${s.state.id}/images/..%2F${other.id}%2F${other.images[0].id}`])
+    assert.equal((await app.request(`/api/sessions/${path}`)).status, 404, path);
+
+  // Rejected uploads store nothing.
+  // Images alone start a session; the brief asks for the part they show.
+  const bare = await app.request("/api/sessions", json({ prompt: "", images: [upload("a.png", "image/png", png())] }));
+  assert.equal(((await bare.json()) as SessionState).prompt, "按附图（1 张）反求这个零件");
+  await idle();
+  assert.equal((await app.request("/api/sessions", json({ prompt: " " }))).status, 400);
+  const before = store.list().length;
+  const gif = Buffer.from("GIF89a-------");
+  const cases: [unknown[], number, RegExp][] = [
+    [[upload("x.png", "image/png", jpeg())], 415, /declared image\/png but the content is image\/jpeg/],
+    [[upload("x.gif", "image/gif", gif)], 415, /not PNG, JPEG or WebP/],
+    [[upload("x.png", "image/png", gif)], 415, /content is not/],
+    [[upload("big.png", "image/png", png(8 * 1024 * 1024))], 413, /larger than/],
+    [Array.from({ length: 9 }, (_, i) => upload(`${i}.png`, "image/png", png())), 400, /at most 8 images/],
+    [[{ name: "x.png", mime: "image/png", data: "@@@" }], 400, /base64/],
+    [[upload("x.png", "image/png", png(), "elevation")], 400, /role must be one of/],
+  ];
+  for (const [images, status, error] of cases) {
+    const r = await app.request("/api/sessions", json({ prompt: "安装块", images }));
+    assert.equal(r.status, status);
+    assert.match(((await r.json()) as any).error, error);
+  }
+  assert.equal(store.list().length, before);
+  const tooMany = await app.request(`/api/sessions/${s.state.id}/images`, json({ images: Array.from({ length: 7 }, (_, i) => upload(`${i}.png`, "image/png", png())) }));
+  assert.equal(tooMany.status, 400);
+  assert.match(((await tooMany.json()) as any).error, /2 already, 7 sent/);
+
+  // A later turn without text: observe again and re-analyze without a model call; the required gaps
+  // are asked again with the analysis' suggested questions.
+  const calls = faux.state.callCount;
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("detail.png", "image/png", png(), "detail")] }))).status, 202);
+  await idle();
+  assert.equal(faux.state.callCount, calls);
+  assert.equal(s.state.phase, "clarify");
+  assert.equal(s.state.running, false);
+  assert.deepEqual(s.state.questions.flatMap((q) => q.gapIds).sort(), ["block:height_mm:missing", "block:length_mm:missing", "block:width_mm:missing"]);
+  const added = s.state.images[2];
+  assert.deepEqual([s.state.images.length, added.name, added.role], [3, "detail.png", "detail"]);
+  assert.deepEqual(s.state.transcript.slice(-2).map((t) => [t.role, t.tool, t.images]), [["user", undefined, [added.id]], ["tool", "observe", undefined]]);
+  assert.match(s.state.transcript.at(-1)!.text, /observe: detail.png: drawing/);
+
+  // With text, the agent runs on it; the text is logged once, with the images.
+  faux.setResponses([call("analyze_gaps"), call("ask_user", { questions: [{ gapIds: ["block:length_mm:missing"], text: "长度？" }] })]);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("top.webp", "image/webp", side, "top")], text: "俯视图在这里" }))).status, 202);
+  await idle();
+  assert.equal(faux.state.callCount, calls + 2);
+  assert.equal(s.state.phase, "clarify");
+  assert.deepEqual(s.state.transcript.filter((t) => t.text === "俯视图在这里").map((t) => t.images), [[s.state.images[3].id]]);
+
+  s.state.running = true;
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("y.png", "image/png", png())] }))).status, 409);
+  s.state.running = false;
+
+  // Metadata and files survive a restart.
+  const restored = createApp(deps);
+  const again = (await (await restored.app.request(`/api/sessions/${s.state.id}`)).json()) as SessionState;
+  assert.deepEqual(again.images, s.state.images);
+  const file = await restored.app.request(`/api/sessions/${s.state.id}/images/${ids[0]}`);
+  assert.deepEqual(Buffer.from(await file.arrayBuffer()), front);
+});
+
+test("observe: each image goes to the vision model, its observation reaches the session and the digest, and a bad reply ends in error", async () => {
+  const requests: any[] = [];
+  const server = createServer(async (req, res) => {
+    let body = "";
+    for await (const c of req) body += c;
+    const r = JSON.parse(body);
+    requests.push(r);
+    const prompt: string = r.messages[0].content[1].text;
+    const content = prompt.includes("bad.png")
+      ? "I see a bracket."
+      : JSON.stringify({
+          kind: "drawing",
+          view: { value: "front", confidence: 0.8 },
+          features: [{ kind: "hole", box: [[100, 200, 300, 400]], note: "4x through" }],
+          texts: [{ text: "Ø90", box: [500, 0, 600, 100], dimension: true }],
+          scaleRefs: [{ kind: "stated_dimension", description: "Ø90 flange", lengthMm: 90 }],
+          summary: "A flange front view.",
+        });
+    res.setHeader("content-type", "application/json");
+    res.end(JSON.stringify({ choices: [{ message: { content } }] }));
+  });
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const vision = { url: `http://127.0.0.1:${(server.address() as any).port}/chat/completions`, key: "k", model: "fake-vl" };
+  try {
+    const { app, idle, faux, sessions } = setup("observe.db", vision);
+    let context = "";
+    faux.setResponses([
+      (ctx) => {
+        context = JSON.stringify(ctx.messages);
+        const imageId = /imageId=([^ ]+)/.exec(context)![1];
+        return call("decompose", { name: "Flange", parts: [{ id: "disc", name: "Flange", kind: "custom", family: "flange", evidence: [{ imageId, box: [130,78,389,156] }] }], instances: [{ id: "disc", partId: "disc", qty: 1 }], mates: [] });
+      },
+      call("analyze_gaps"),
+      call("ask_user", { questions: [{ gapIds: ["disc:thickness_mm:missing"], text: "厚度？" }] }),
+    ]);
+    const image = readFileSync(join(import.meta.dirname, "../../docs/images/gallery/arrangements.png")); // 1296x391
+    const created = (await (await app.request("/api/sessions", json({ prompt: "法兰", images: [upload("front.png", "image/png", image, "front")] }))).json()) as SessionState;
+    await idle();
+    const s = sessions.get(created.id)!;
+    assert.equal(s.state.phase, "clarify");
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].response_format.type, "json_object");
+    assert.equal(requests[0].messages[0].content[0].image_url.url, `data:image/png;base64,${image.toString("base64")}`);
+    const o = s.state.images[0].observation!;
+    // Boxes come back in 0-1000 and are scaled to pixels of the 1296x391 image.
+    assert.deepEqual([o.model, o.width, o.height, o.kind, o.view.value], ["fake-vl", 1296, 391, "drawing", "front"]);
+    assert.deepEqual(o.features[0].box, [130, 78, 389, 156]);
+    assert.deepEqual(o.texts, [{ text: "Ø90", box: [648, 0, 778, 39], dimension: true }]);
+    assert.match(s.state.transcript.find((t) => t.tool === "observe")!.text, /front.png: drawing, front view \(0.80\), 1296x391px; features hole \(4x through\); text dim "Ø90"/);
+    // The main model gets the observation as text, not the image.
+    assert.ok(context.includes(`front.png (user says front): imageId=${s.state.images[0].id}`));
+    assert.ok(context.includes("[130,78,389,156]"));
+    assert.ok(!context.includes(image.toString("base64").slice(0, 40)));
+
+    // An unparsable reply on a later image fails the step instead of guessing.
+    assert.equal((await app.request(`/api/sessions/${s.state.id}/images`, json({ images: [upload("bad.png", "image/png", image)] }))).status, 202);
+    await idle();
+    assert.equal(s.state.phase, "error");
+    assert.match(s.state.error ?? "", /observe bad.png: reply is not JSON/);
+    assert.equal(s.state.images[1].observation, undefined);
+    for (const route of ["messages", "answers", "params", "build"]) {
+      const res = await app.request(`/api/sessions/${s.state.id}/${route}`, json({ text: "continue" }));
+      assert.equal(res.status, 409, route);
+    }
+  } finally {
+    server.close();
+  }
+});
+
+test("an image upload without vision is retained but cannot trigger geometry", async () => {
+  const { app, idle } = setup("no-vision.db");
+  const created = await (await app.request("/api/sessions", json({ prompt: "M6 螺母", images: [upload("a.png", "image/png", png())] }))).json() as SessionState;
+  await idle();
+  const s = await (await app.request(`/api/sessions/${created.id}`)).json() as SessionState;
+  assert.equal(s.phase, "error");
+  assert.match(s.error ?? "", /a.png: no vision model configured/);
+  assert.equal(s.design, null);
+  assert.equal((await app.request(`/api/sessions/${s.id}/images/${s.images[0].id}`)).status, 200);
 });

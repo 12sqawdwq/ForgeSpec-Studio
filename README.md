@@ -8,12 +8,29 @@
 
 ## What it does
 
+For a four-ear wheel hub, the geometry service can build an exterior reference envelope for comparison with photographs. It does not model the bearing internals or establish a fit.
+
+A visible round top cover and four wheel studs can be modeled separately from the metal hub body without guessing connector contacts or thread specifications.
+
+Answers about image features carry across planning rounds. If the planner cannot apply an answer, the unresolved feature still blocks the build rather than prompting for the same decision again.
+
+- **Reads reference images before designing.** Drop or paste up to eight PNG, JPEG or WebP images (8 MiB each) with the brief or in a later turn. With `DASHSCOPE_API_KEY` configured, Qwen reads each view separately. If any observation fails, the images remain available but design cannot continue with unread evidence.
+- **Plans from multiple views.** With a vision model configured, upload views of the same object and specify whether you need the body alone or the assembly. Parts and parameters cite original-image regions. Without a scale, sizes may be illustrative; unidentified shapes and interfaces remain gaps rather than modeled parts.
 - **Splits the brief into parts.** Standard parts (ISO screws, nuts, washers, pins, keys, circlips, rolling bearings, O-rings) take their dimensions from standard tables only. Custom parts come from parametric families: flange and pin and bush couplings sized from GB/T tables, O-ring pistons and rod glands, V-belt pulleys and belts, chain sprockets and roller chains, synchronous belt pulleys and belts, plates, blocks, flanges, shafts, spacers, brackets, casings, bladed disks, engine blocks, crankshafts, pistons, connecting rods, camshafts, wheels, motors, gimbals and five-bar legs.
-- **Asks before it guesses.** When a required dimension is missing or two dimensions conflict, it asks up to 3 questions with a recommended answer each. It does not build until every required parameter is known.
+- **Asks before it guesses.** Missing dimensions and conflicting fits share one clarification queue, with up to three questions per round. When a question has image evidence, it shows the relevant crops next to the choices. Enter a value, accept a recommendation, or add a clearer view. Required gaps block the build.
 - **Checks its own work.** Valid solids, size against parameters, interference between parts, screw against hole and counterbore, screw length against clamp thickness, fastener counts, BOM.
-- **Exports** STEP, GLB, STL, a 2D drawing sheet (SVG: three views, isometric view, overall dimensions, parts list, title block) and a JSON report with the source of every value: user, standard, derived, default or missing.
+- **Checks against input images.** The harness compares each reference with a model render from the corresponding view. A clear mismatch enters the same repair loop as a failed geometry check; an uncertain camera is reported as insufficient evidence.
+- **Exports** STEP, GLB, STL, a 2D drawing sheet (SVG: three views, isometric view, overall dimensions, parts list, title block) and a JSON report with the source of every value: user, standard, measured, derived, default or missing. Image measurements retain the scale reference and uncertainty in mm; estimates from unscaled photos are defaults.
 
 > Generated dimensions, materials, tolerances, fits and loads still need review by an engineer.
+
+## Start from an image
+
+Attach a drawing, sketch or photo in the workbench. The brief can be empty. Set `DASHSCOPE_API_KEY` in the harness environment to enable image reading; see [vision settings](.env.example).
+
+[Watch the flange build](docs/media/image-flange-demo.mp4): the input drawing specifies a 120 mm flange with six Ø11 holes on a 90 mm bolt circle. The user accepts M10 for those holes, builds the flange, inspects the checks and opens its generated drawing. The [eval input](harness/eval/images/flange-drawing.png) is an earlier crop of the same drawing.
+
+Compare a [screw beside a ruler](harness/eval/images/ruler.png) with [the same screw without it](harness/eval/images/unscaled.png). A ruler gives a candidate scale; perspective can still make the measurement unreliable. Without a scale, ask for a dimension before treating a size as measured. A valid STEP file and passing interference check do not establish resemblance to the photographed part. See the [image evaluation cases and limits](harness/eval/images/README.md).
 
 ## Screenshots
 

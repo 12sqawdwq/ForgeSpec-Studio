@@ -84,3 +84,63 @@ def test_derived_values_and_conflicts_name_their_rule():
     next(p for p in d["parts"] if p["id"] == "head")["params"].append({"name": "width_mm", "value": 200, "source": "user"})
     gap = next(g for g in analyze(d)["gaps"] if g["id"] == "head:width_mm:conflict")
     assert gap["ruleId"] == "scheme.engine.head_follows_block"
+
+
+def test_a_stated_clearance_hole_recommends_its_iso_273_thread():
+    from forgespec_geo.analysis import analyze
+
+    def p(name, value):
+        return {"name": name, "label": name, "value": value, "source": "user", "required": False}
+
+    design = {"name": "f", "assembly": {"id": "a", "name": "a", "instances": [{"id": "f", "partId": "f", "qty": 1}], "mates": []},
+              "parts": [{"id": "f", "name": "flange", "kind": "custom", "family": "flange", "interfaces": [],
+                         "params": [p("outer_diameter_mm", 120), p("thickness_mm", 16), p("bore_diameter_mm", 40), p("hole_count", 6),
+                                    p("bolt_circle_diameter_mm", 90), p("clearance_diameter_mm", 11)]}]}
+    (question,) = analyze(design)["questions"]
+    assert [o["value"] for o in question["options"] if o.get("recommended")] == ["M10"]
+    # The stated diameter survives the analysis, so the next analysis (after other edits) still sees it.
+    flange = analyze(design)["design"]["parts"][0]
+    assert {"name": "clearance_diameter_mm", "value": 11.0} in [{"name": p["name"], "value": p.get("value")} for p in flange["params"]]
+
+
+def test_a_screw_fastened_to_a_holed_face_goes_through_its_holes():
+    def p(name, value):
+        return {"name": name, "label": name, "value": value, "source": "user", "required": False}
+
+    design = {"name": "b", "assembly": {"id": "a", "name": "a", "instances": [{"id": "block_1", "partId": "block", "qty": 1}, {"id": "screw_1", "partId": "screw", "qty": 4}],
+                                        "mates": [{"id": "m1", "a": {"instanceId": "block_1", "interface": "top"}, "b": {"instanceId": "screw_1", "interface": "head_seat"}, "type": "fastened"}]},
+              "parts": [{"id": "block", "name": "block", "kind": "custom", "family": "block", "interfaces": [],
+                         "params": [p("length_mm", 100), p("width_mm", 60), p("height_mm", 20), p("hole_pattern", "corners"), p("hole_size", "M6"),
+                                    p("hole_type", "counterbore"), p("edge_distance_mm", 10), p("hole_count", 4)]},
+                        {"id": "screw", "name": "screw", "kind": "standard", "interfaces": [],
+                         "standard": {"standard": "ISO 4762", "designation": "M6x20"}, "params": [p("size", "M6"), p("length_mm", 20)]}]}
+    r = analyze(design)
+    assert r["errors"] == []
+    assert r["design"]["assembly"]["mates"][0]["a"] == {"instanceId": "block_1", "interface": "holes"}
+
+
+def test_an_unscaled_photo_reverse_survey_fills_typical_sizes_and_ignores_guesses():
+    def p(name, value, source="user"):
+        return {"name": name, "label": name, "value": value, "source": source, "required": False}
+
+    def design(params, estimated):
+        d = {"name": "rev", "assembly": {"id": "asm", "name": "rev",
+             "instances": [{"id": "flange_1", "partId": "flange", "qty": 1}], "mates": []},
+             "parts": [{"id": "flange", "name": "法兰", "kind": "custom", "family": "flange", "interfaces": [], "params": params}]}
+        if estimated:
+            d["estimated"] = True
+        return d
+
+    base = [p("hole_pattern", "bolt_circle"), p("hole_count", 4)]
+    # estimate on: no required gaps, every dimension filled from the family typical, feature count kept.
+    r = analyze(design(base, True))
+    assert r["ready"] and not any(g["required"] for g in r["gaps"])
+    vals = {q["name"]: q.get("value") for q in r["design"]["parts"][0]["params"]}
+    assert vals["outer_diameter_mm"] == 120 and vals["thickness_mm"] == 16 and vals["bore_diameter_mm"] == 40
+    assert vals["bolt_circle_diameter_mm"] == 90 and vals["hole_size"] == "M10" and vals["hole_count"] == 4
+    # a dimension the model guessed is ignored, so the typical decides it.
+    r2 = analyze(design(base + [p("outer_diameter_mm", 999, "default"), p("hole_size", "M20", "default")], True))
+    vals2 = {q["name"]: q.get("value") for q in r2["design"]["parts"][0]["params"]}
+    assert vals2["outer_diameter_mm"] == 120 and vals2["hole_size"] == "M10"
+    # without the flag the missing dimensions are still required gaps (unchanged behaviour).
+    assert any(g["required"] for g in analyze(design(base, False))["gaps"])

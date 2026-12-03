@@ -60,8 +60,22 @@ def _has_holes(v: Values) -> bool:
     return v.get("hole_pattern") not in (None, "none")
 
 
-def _size_options(_: Values) -> list[tuple[str, str, bool]]:
-    return [("M4", "M4", False), ("M5", "M5", False), ("M6", "M6", True), ("M8", "M8", False)]
+def _size_options(v: Values) -> list[tuple[str, str, bool]]:
+    # A stated clearance hole (e.g. Ø11 read from a drawing) picks its ISO 273 medium size, else M6.
+    sizes = ["M4", "M5", "M6", "M8"]
+    rec = "M6"
+    try:
+        clr = float(v.get("clearance_diameter_mm") or 0)
+    except (TypeError, ValueError):
+        clr = 0
+    if clr:
+        from . import standards as S
+
+        table = S.table()["rules"]["iso273_clearance"]["table"]
+        rec = min(table, key=lambda s: abs(table[s]["medium"] - clr))
+        i = list(table).index(rec)
+        sizes = list(table)[max(0, i - 1) : i + 2]
+    return [(s, s, s == rec) for s in sizes]
 
 
 def _hole_type_options(_: Values) -> list[tuple[str, str, bool]]:
@@ -125,8 +139,9 @@ FLANGE_PARAMS = [
     ParamSpec("bore_diameter_mm", "中心孔直径", required=True),
     *_hole_specs("bolt_circle", ("none", "bolt_circle", "match")),
     ParamSpec("bolt_circle_diameter_mm", "孔分布圆直径", required=_pcd_required, options=_pcd_options),
-    ParamSpec("hub_diameter_mm", "凸台直径", default=0),
-    ParamSpec("hub_height_mm", "凸台高度", default=0),
+    ParamSpec("hub_profile", "凸台形状", unit=None, kind="str", choices=("raised", "plain")),
+    ParamSpec("hub_diameter_mm", "凸台直径", default=0, required=lambda v: v.get("hub_profile") == "raised"),
+    ParamSpec("hub_height_mm", "凸台高度", default=0, required=lambda v: v.get("hub_profile") == "raised"),
 ]
 
 SHAFT_PARAMS = [
@@ -163,6 +178,18 @@ FAMILIES: dict[str, Family] = {
 }
 for _name, _m in M.specs(ParamSpec).items():
     FAMILIES[_name] = Family(_name, _m.title, _m.params, hole_interfaces=_m.hole_names, mechanism=_m)
+
+# One coherent set of typical sizes per base family, used only for an unscaled photo reverse survey
+# (DesignSpec.estimated). The service fills every missing required dimension from here instead of
+# asking, so the same photos always produce the same part. The user can change any of them afterwards.
+TYPICAL_SIZES: dict[str, dict[str, Any]] = {
+    "block": {"length_mm": 100, "width_mm": 60, "height_mm": 20, "edge_distance_mm": 10, "bolt_circle_diameter_mm": 70, "hole_size": "M6", "hole_count": 4},
+    "plate": {"length_mm": 100, "width_mm": 60, "thickness_mm": 10, "edge_distance_mm": 10, "bolt_circle_diameter_mm": 70, "hole_size": "M6", "hole_count": 4},
+    "flange": {"outer_diameter_mm": 120, "thickness_mm": 16, "bore_diameter_mm": 40, "bolt_circle_diameter_mm": 90, "hole_size": "M10", "hole_count": 6, "hub_diameter_mm": 64, "hub_height_mm": 20},
+    "shaft": {"diameter_mm": 30, "length_mm": 60},
+    "spacer": {"outer_diameter_mm": 50, "inner_diameter_mm": 30, "length_mm": 20},
+    "bracket": {"width_mm": 60, "base_length_mm": 80, "height_mm": 60, "thickness_mm": 8, "edge_distance_mm": 15, "hole_size": "M6", "holes_per_leg": 2},
+}
 
 FAMILY_ALIASES = {
     "mounting_block": "block",

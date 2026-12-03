@@ -311,8 +311,10 @@ dependencies = [
     { name = "build123d" },
     { name = "fastapi" },
     { name = "numpy" },
+    { name = "pillow" },
     { name = "pydantic" },
     { name = "resvg-py" },
+    { name = "scipy" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -328,8 +330,10 @@ requires-dist = [
     { name = "build123d", specifier = ">=0.13.0" },
     { name = "fastapi", specifier = ">=0.165.0" },
     { name = "numpy", specifier = ">=2.4.6" },
+    { name = "pillow", specifier = ">=13.0.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "resvg-py", specifier = ">=0.5.0" },
+    { name = "scipy", specifier = ">=1.17.1" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.55.0" },
 ]
 

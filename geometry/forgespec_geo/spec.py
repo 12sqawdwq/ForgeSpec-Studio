@@ -6,11 +6,29 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-ParamSource = Literal["user", "standard", "derived", "default", "missing"]
+ParamSource = Literal["user", "standard", "derived", "measured", "default", "missing"]
 
 
 class _Model(BaseModel):
     model_config = ConfigDict(extra="ignore")
+
+
+class SurveySample(_Model):
+    imageId: str
+    box: tuple[float, float, float, float]
+    axis: Literal["x", "y"]
+    scaleRef: str
+    scaleBox: tuple[float, float, float, float]
+    scaleAxis: Literal["x", "y"]
+    lengthMm: float = Field(gt=0, allow_inf_nan=False)
+    valueMm: float = Field(gt=0, allow_inf_nan=False)
+    uncertaintyMm: float = Field(gt=0, allow_inf_nan=False)
+    lowConfidence: bool
+
+
+class Measurement(_Model):
+    samples: list[SurveySample]
+    uncertaintyMm: float | None = None
 
 
 class Param(_Model):
@@ -19,6 +37,8 @@ class Param(_Model):
     value: float | int | str | None = None
     unit: str | None = None
     source: ParamSource = "user"
+    evidence: list[dict] | None = None
+    measurement: Measurement | None = None
     rule: str | None = None
     required: bool = False
 
@@ -37,6 +57,7 @@ class PartInterface(_Model):
 
 
 class PartDef(_Model):
+    evidence: list[dict] | None = None
     id: str
     name: str
     kind: Literal["standard", "custom"]
@@ -55,6 +76,7 @@ class MateEnd(_Model):
 
 
 class Mate(_Model):
+    evidence: list[dict] | None = None
     id: str
     a: MateEnd
     b: MateEnd
@@ -97,14 +119,24 @@ class Assembly(_Model):
     ports: list[Port] = Field(default_factory=list)
 
 
+class ImageGap(_Model):
+    id: str
+    partId: str | None = None
+    message: str
+    evidence: list[dict]
+
+
 class DesignSpec(_Model):
+    imageGaps: list[ImageGap] | None = None
     name: str = "design"
     assembly: Assembly = Field(default_factory=Assembly)
     assemblies: list[Assembly] = Field(default_factory=list)  # subassembly definitions
     parts: list[PartDef] = Field(default_factory=list)
+    estimated: bool | None = None  # unscaled photo reverse survey: fill missing dimensions with family typicals
 
 
 class Gap(_Model):
+    evidence: list[dict] | None = None
     id: str
     partId: str | None = None
     param: str | None = None

@@ -1,8 +1,9 @@
 import { Bot, ChevronUp, CircleCheck, SendHorizontal, Terminal, User, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { TranscriptEntry } from "@contract/api";
-import type { LiveTool } from "../api";
+import { MAX_IMAGES_PER_SESSION, type ImageRef, type ImageUpload, type TranscriptEntry } from "@contract/api";
+import { imageUrl, type LiveTool } from "../api";
 import { usePrefs } from "../prefs";
+import { AttachButton, ImageTray, useImageDrafts, useImageDrop } from "./Images";
 import { Spinner } from "./ui";
 
 function time(iso: string) {
@@ -11,23 +12,37 @@ function time(iso: string) {
 }
 
 export function Activity({
+  sessionId,
+  images,
   transcript,
   liveText,
   liveTools,
   running,
   onSend,
+  onAddImages,
+  onOpenImage,
   sending,
 }: {
+  sessionId: string;
+  images: ImageRef[];
   transcript: TranscriptEntry[];
   liveText: string;
   liveTools: LiveTool[];
   running: boolean;
   onSend: (text: string) => void;
+  onAddImages: (body: { images: ImageUpload[]; text?: string }) => Promise<unknown>;
+  onOpenImage: (id: string) => void;
   sending: boolean;
 }) {
   const { t } = usePrefs();
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
+  const drafts = useImageDrafts(MAX_IMAGES_PER_SESSION - images.length);
+  const drop = useImageDrop((files) => {
+    setOpen(true);
+    void drafts.add(files);
+  }, running);
+  const byId = new Map(images.map((i) => [i.id, i]));
   const scroller = useRef<HTMLDivElement>(null);
   const activeTools = liveTools.filter((x) => x.status === "start");
   const last = liveText
@@ -44,7 +59,7 @@ export function Activity({
   }, [open, transcript.length, liveText, liveTools.length]);
 
   return (
-    <section className={`activity ${open ? "is-open" : ""} ${running ? "is-running" : ""}`} aria-label={t.activity}>
+    <section className={`activity ${open ? "is-open" : ""} ${running ? "is-running" : ""} ${drop.dragging ? "is-dropping" : ""}`} aria-label={t.activity} data-drop-label={t.dropImages} {...drop.handlers}>
       <button type="button" className="activity-bar" aria-expanded={open} aria-controls="activity-body" onClick={() => setOpen((o) => !o)}>
         <Terminal size={14} aria-hidden />
         <strong>{t.activity}</strong>
@@ -71,6 +86,15 @@ export function Activity({
                 {e.role === "tool" && <span className="mono tool-name">{e.tool}</span>}
                 {e.role === "user" && <span className="log-who">{t.you}</span>}
                 {e.text}
+                {e.images?.length ? (
+                  <span className="log-images">
+                    {e.images.map((id) => (
+                      <button key={id} type="button" className="log-thumb" aria-label={t.openImage(byId.get(id)?.name ?? id)} title={byId.get(id)?.name} onClick={() => onOpenImage(id)}>
+                        <img src={imageUrl(sessionId, id)} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </span>
+                ) : null}
               </span>
             </div>
           ))}
@@ -97,18 +121,30 @@ export function Activity({
             </div>
           )}
         </div>
+        <ImageTray images={drafts} compact />
         <form
           className="activity-input"
           onSubmit={(e) => {
             e.preventDefault();
             const v = msg.trim();
+            if (drafts.drafts.length) {
+              onAddImages({ images: drafts.uploads(), ...(v ? { text: v } : {}) }).then(
+                () => {
+                  drafts.clear();
+                  setMsg("");
+                },
+                () => undefined, // the caller shows the error; keep the drafts for another try
+              );
+              return;
+            }
             if (!v) return;
             onSend(v);
             setMsg("");
           }}
         >
+          <AttachButton size="sm" onFiles={drafts.add} disabled={running} />
           <input value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={t.messagePlaceholder} disabled={running} aria-label={t.messagePlaceholder} />
-          <button type="submit" className="btn btn-sm" disabled={running || sending || !msg.trim()}>
+          <button type="submit" className="btn btn-sm" disabled={running || sending || (!msg.trim() && !drafts.drafts.length)}>
             <SendHorizontal size={13} aria-hidden /> {t.send}
           </button>
         </form>

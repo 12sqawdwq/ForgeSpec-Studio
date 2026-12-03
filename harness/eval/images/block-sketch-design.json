@@ -1,0 +1,461 @@
+{
+  "assemblies": [],
+  "assembly": {
+    "id": "asm",
+    "instances": [
+      {
+        "id": "block_1",
+        "partId": "block",
+        "qty": 1
+      },
+      {
+        "id": "screw_1",
+        "partId": "screw",
+        "qty": 4
+      }
+    ],
+    "mates": [
+      {
+        "a": {
+          "instanceId": "screw_1",
+          "interface": "head_seat"
+        },
+        "b": {
+          "instanceId": "block_1",
+          "interface": "holes"
+        },
+        "evidence": [
+          {
+            "box": [
+              140,
+              152,
+              182,
+              200
+            ],
+            "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+          }
+        ],
+        "id": "m_screw",
+        "type": "fastened"
+      }
+    ],
+    "name": "安装块（反求）",
+    "ports": [],
+    "stacks": []
+  },
+  "name": "安装块（反求）",
+  "parts": [
+    {
+      "evidence": [
+        {
+          "box": [
+            117,
+            134,
+            528,
+            379
+          ],
+          "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+        }
+      ],
+      "family": "block",
+      "function": "带四个沉孔的矩形安装块",
+      "id": "block",
+      "interfaces": [
+        {
+          "name": "holes",
+          "rule": "4 x counterbore for M6",
+          "type": "hole",
+          "value": 6.6
+        },
+        {
+          "name": "top",
+          "type": "plane"
+        },
+        {
+          "name": "bottom",
+          "type": "plane"
+        },
+        {
+          "name": "front",
+          "type": "face"
+        },
+        {
+          "name": "back",
+          "type": "face"
+        },
+        {
+          "name": "left",
+          "type": "face"
+        },
+        {
+          "name": "right",
+          "type": "face"
+        },
+        {
+          "name": "axis",
+          "type": "axis"
+        }
+      ],
+      "kind": "custom",
+      "material": "6061-T6",
+      "name": "安装块 6061-T6",
+      "params": [
+        {
+          "evidence": [
+            {
+              "box": [
+                291,
+                73,
+                354,
+                105
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            },
+            {
+              "axis": "x",
+              "box": [
+                117,
+                134,
+                528,
+                379
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            }
+          ],
+          "label": "长度",
+          "name": "length_mm",
+          "required": true,
+          "source": "user",
+          "unit": "mm",
+          "value": 100
+        },
+        {
+          "evidence": [
+            {
+              "box": [
+                23,
+                241,
+                71,
+                274
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            },
+            {
+              "axis": "y",
+              "box": [
+                117,
+                134,
+                528,
+                379
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            }
+          ],
+          "label": "宽度",
+          "name": "width_mm",
+          "required": true,
+          "source": "user",
+          "unit": "mm",
+          "value": 60
+        },
+        {
+          "evidence": [
+            {
+              "box": [
+                591,
+                581,
+                624,
+                614
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            }
+          ],
+          "label": "高度",
+          "name": "height_mm",
+          "required": true,
+          "source": "user",
+          "unit": "mm",
+          "value": 20
+        },
+        {
+          "label": "孔布局",
+          "name": "hole_pattern",
+          "required": false,
+          "source": "default",
+          "value": "corners"
+        },
+        {
+          "evidence": [
+            {
+              "box": [
+                606,
+                42,
+                1074,
+                75
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            }
+          ],
+          "label": "孔对应螺纹规格",
+          "name": "hole_size",
+          "required": true,
+          "source": "user",
+          "value": "M6"
+        },
+        {
+          "evidence": [
+            {
+              "box": [
+                140,
+                152,
+                182,
+                200
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            }
+          ],
+          "label": "孔类型",
+          "name": "hole_type",
+          "required": false,
+          "source": "user",
+          "value": "counterbore"
+        },
+        {
+          "evidence": [
+            {
+              "box": [
+                125,
+                452,
+                158,
+                484
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            },
+            {
+              "box": [
+                591,
+                338,
+                624,
+                370
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            }
+          ],
+          "label": "孔心距边",
+          "name": "edge_distance_mm",
+          "required": true,
+          "source": "user",
+          "unit": "mm",
+          "value": 10
+        },
+        {
+          "label": "中心孔直径",
+          "name": "center_bore_diameter_mm",
+          "required": false,
+          "rule": "family default",
+          "source": "default",
+          "unit": "mm",
+          "value": 0
+        },
+        {
+          "label": "通孔直径",
+          "name": "clearance_diameter_mm",
+          "required": false,
+          "rule": "ISO 273 medium: M6 -> 6.6",
+          "source": "derived",
+          "unit": "mm",
+          "value": 6.6
+        },
+        {
+          "label": "沉孔直径",
+          "name": "counterbore_diameter_mm",
+          "required": false,
+          "source": "user",
+          "unit": "mm",
+          "value": 11
+        },
+        {
+          "label": "沉孔深度",
+          "name": "counterbore_depth_mm",
+          "required": false,
+          "source": "user",
+          "unit": "mm",
+          "value": 6.5
+        },
+        {
+          "evidence": [
+            {
+              "box": [
+                606,
+                42,
+                1074,
+                75
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            },
+            {
+              "box": [
+                140,
+                152,
+                182,
+                200
+              ],
+              "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+            }
+          ],
+          "label": "孔数",
+          "name": "hole_count",
+          "required": false,
+          "rule": "corners pattern -> 4 holes",
+          "source": "derived",
+          "value": 4
+        }
+      ],
+      "process": "machined"
+    },
+    {
+      "evidence": [
+        {
+          "box": [
+            606,
+            42,
+            1074,
+            75
+          ],
+          "imageId": "5a9dda90-f335-4819-a09c-6885087c59cf"
+        }
+      ],
+      "family": "socket_head_cap_screw",
+      "function": "安装块固定螺钉",
+      "id": "screw",
+      "interfaces": [
+        {
+          "name": "axis",
+          "rule": "ISO 4762 M6",
+          "type": "axis",
+          "value": 6
+        },
+        {
+          "name": "head_seat",
+          "rule": "ISO 4762 M6",
+          "type": "plane",
+          "value": 6
+        },
+        {
+          "name": "thread",
+          "rule": "ISO 4762 M6",
+          "type": "thread",
+          "value": 6
+        }
+      ],
+      "kind": "standard",
+      "material": "steel, grade 12.9",
+      "name": "内六角圆柱头螺钉",
+      "params": [
+        {
+          "label": "规格",
+          "name": "size",
+          "required": true,
+          "rule": "ISO 4762 designation",
+          "source": "default",
+          "value": "M6"
+        },
+        {
+          "label": "公称直径",
+          "name": "thread_d_mm",
+          "required": false,
+          "rule": "ISO 4762 M6",
+          "source": "standard",
+          "unit": "mm",
+          "value": 6
+        },
+        {
+          "label": "螺距",
+          "name": "pitch_mm",
+          "required": false,
+          "rule": "ISO 4762 M6",
+          "source": "standard",
+          "unit": "mm",
+          "value": 1
+        },
+        {
+          "label": "头部直径",
+          "name": "head_diameter_mm",
+          "required": false,
+          "rule": "ISO 4762 M6",
+          "source": "standard",
+          "unit": "mm",
+          "value": 10
+        },
+        {
+          "label": "头部高度",
+          "name": "head_height_mm",
+          "required": false,
+          "rule": "ISO 4762 M6",
+          "source": "standard",
+          "unit": "mm",
+          "value": 6
+        },
+        {
+          "label": "内六角对边",
+          "name": "socket_size_mm",
+          "required": false,
+          "rule": "ISO 4762 M6",
+          "source": "standard",
+          "unit": "mm",
+          "value": 5
+        },
+        {
+          "label": "数量",
+          "name": "qty",
+          "required": false,
+          "rule": "one per hole: 安装块 6061-T6.holes has 4",
+          "source": "derived",
+          "value": 4
+        },
+        {
+          "label": "螺钉拧入件材料",
+          "name": "thread_into",
+          "required": true,
+          "source": "user",
+          "value": "steel"
+        },
+        {
+          "label": "夹紧长度",
+          "name": "clamp_length_mm",
+          "required": false,
+          "rule": "clamped parts from 安装块 6061-T6 down, minus counterbore depth",
+          "source": "derived",
+          "unit": "mm",
+          "value": 13.5
+        },
+        {
+          "label": "最小螺钉长度",
+          "name": "min_length_mm",
+          "required": false,
+          "rule": "clamp 13.5 + engagement 1d=6 (钢) = 19.5",
+          "source": "derived",
+          "unit": "mm",
+          "value": 19.5
+        },
+        {
+          "label": "公称长度",
+          "name": "length_mm",
+          "required": true,
+          "rule": "clamp 13.5 + engagement 1d=6 (钢) = 19.5 -> ISO 4762 preferred length 20",
+          "source": "derived",
+          "unit": "mm",
+          "value": 20
+        }
+      ],
+      "standard": {
+        "attributes": {
+          "finish": "black oxide",
+          "grade": "12.9"
+        },
+        "designation": "M6x20",
+        "standard": "ISO 4762"
+      }
+    }
+  ]
+}

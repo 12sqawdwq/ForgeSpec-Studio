@@ -4,11 +4,14 @@
 //   REPEAT=2 ONLY=H1-reducer,H4-bench-vise CONC=4 node eval/run.mjs eval/heldout.json out.json
 // Answers every clarify round with the recommended options. Summarize with eval/summarize.mjs.
 import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { reconcile } from "./acceptance.mjs";
+import { scoreImage } from "./image-score.mjs";
 import { observeDesign } from "./decomposition.mjs";
 
 const BASE = process.env.HARNESS ?? "http://127.0.0.1:8787";
+const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const planOnly = process.argv[2] === "--plan";
 const [setPath, outPath] = process.argv.slice(planOnly ? 3 : 2);
 if (!setPath || (!planOnly && !outPath)) throw new Error("usage: node eval/run.mjs [--plan] <scenarios.json> [out.json]");
@@ -39,8 +42,12 @@ const HARNESS_LINE = /\(harness fallback\)|tool budget of|finished with \d+ fail
 async function runSession(sc, run) {
   const t0 = Date.now();
   const deadline = t0 + TIMEOUT_MS;
-  const rec = { id: sc.id, run, style: sc.style };
-  const res = await post("/api/sessions", { prompt: sc.prompt });
+  const rec = { id: sc.id, run, style: sc.style, revision };
+  const images = sc.image ? [{ name: 'input' + (sc.image.endsWith('.jpg') ? '.jpg' : '.png'), mime: sc.image.endsWith('.jpg') ? 'image/jpeg' : 'image/png', data: readFileSync(resolve(dirname(setPath), sc.image)).toString('base64') }] : undefined;
+  // Only what to measure goes to the harness; expected values stay in the manifest for reconcile().
+  const probes = (sc.requirements ?? []).filter((r) => r.measure).map((r) => ({ requirementId: r.id, measure: r.measure }));
+  const measuring = probes.length ? { caseId: sc.id, probes } : undefined;
+  const res = await post("/api/sessions", { prompt: sc.prompt, images, acceptance: measuring });
   if (!res.ok) return { ...rec, outcome: "create_failed", detail: await res.text() };
   let s = await res.json();
   rec.sessionId = s.id;
@@ -51,8 +58,18 @@ async function runSession(sc, run) {
     const qs = s.questions ?? [];
     if (!qs.length) break;
     asked.push(...qs.map((q) => q.text));
+    if (sc.truth) (rec.beforeAnswers ??= []).push({
+      image: scoreImage(sc.truth, s), required: (s.gaps ?? []).filter(g => g.required).map(g => ({ id: g.id, ruleId: g.ruleId })),
+    });
     rounds++;
-    await post(`/api/sessions/${s.id}/answers`, { answers: [], acceptRecommended: true });
+    // Recommended values never close an image gap; a user has to accept the modeled shape explicitly.
+    // The driver does that where the question offers it and records it, so scoring can discount it.
+    const answers = qs.flatMap((q) => {
+      const accept = q.options?.find((o) => o.accepts);
+      return accept ? [{ questionId: q.id, value: accept.value }] : [];
+    });
+    if (answers.length) (rec.acceptedIllustrative ??= []).push(...qs.filter((q) => answers.some((a) => a.questionId === q.id)).flatMap((q) => q.gapIds));
+    await post(`/api/sessions/${s.id}/answers`, { answers, acceptRecommended: true });
     s = await settle(s.id, deadline);
   }
   const tools = (s.transcript ?? []).filter((t) => t.role === "tool");
@@ -71,6 +88,9 @@ async function runSession(sc, run) {
   acceptance.engineeringPass &&= outcome === "pass" && !(s.gaps ?? []).some((g) => g.required);
   return {
     ...rec,
+    model: s.model,
+    checksPassed: checks.filter(c => c.status === 'pass').length,
+    ...(sc.truth ? { image: scoreImage(sc.truth, s), visionModels: (s.images ?? []).map(i => i.observation?.model ?? null) } : {}),
     outcome,
     pass: outcome === "pass",
     built: Boolean(s.build),

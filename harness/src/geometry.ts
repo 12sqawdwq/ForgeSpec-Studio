@@ -1,5 +1,5 @@
 // HTTP client for the internal geometry service (geometry/forgespec_geo/server.py).
-import type { Check, DesignSpec, Gap, Question } from "../../contract/api.ts";
+import type { AcceptanceProbe, BuildResult, Check, DesignSpec, Gap, ImageRef, Question } from "../../contract/api.ts";
 
 export interface Analysis {
   design: DesignSpec;
@@ -40,15 +40,15 @@ export class GeometryClient {
   health() {
     return this.call<{ ok: boolean }>("/health");
   }
-  standards(query: string, standard?: string) {
-    const q = new URLSearchParams({ query, limit: "5", ...(standard ? { standard } : {}) });
+  standards(query: string, standard?: string, limit = 5) {
+    const q = new URLSearchParams({ query, limit: String(limit), ...(standard ? { standard } : {}) });
     return this.call<{ results: unknown[] }>(`/standards?${q}`);
   }
   families() {
     return this.call<{ families: unknown[] }>("/families");
   }
-  analyze(design: unknown) {
-    return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design }) });
+  analyze(design: unknown, images?: ImageRef[], affectedPartIds?: string[]) {
+    return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design, images, affectedPartIds }) });
   }
   // The service runs one build or check at a time. Queue them here, so a request is only sent when the
   // service is free and never waits in its queue past fetch's 5-minute response timeout.
@@ -63,6 +63,14 @@ export class GeometryClient {
   }
   check(jobId: string) {
     return this.serial(() => this.call<{ checks: Check[] }>("/check", { method: "POST", body: JSON.stringify({ jobId }) }));
+  }
+  measure(jobId: string, probes: AcceptanceProbe[]) {
+    return this.serial(() => this.call<{ evidence: NonNullable<BuildResult["acceptanceEvidence"]>["evidence"] }>(
+      `/jobs/${encodeURIComponent(jobId)}/measure`, { method: "POST", body: JSON.stringify({ probes }) }));
+  }
+  inputView(jobId: string, camera: { azimuth: number; elevation: number; roll: number }, alpha_input?: string) {
+    return this.serial(() => this.call<{ png: string; silhouette: { iou: number; inputHoles: number; renderHoles: number } | null }>(
+      `/jobs/${encodeURIComponent(jobId)}/input-view`, { method: "POST", body: JSON.stringify({ ...camera, alpha_input }) }));
   }
   file(jobId: string, name: string) {
     return fetch(`${this.baseUrl}/jobs/${encodeURIComponent(jobId)}/files/${encodeURIComponent(name)}`);

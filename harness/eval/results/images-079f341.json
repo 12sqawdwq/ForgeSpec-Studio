@@ -1,0 +1,1749 @@
+[
+ {
+  "id": "block-sketch",
+  "run": 1,
+  "style": "sketch",
+  "revision": "079f3418eff199339e471db686c0d6f8e0f04e7c",
+  "sessionId": "e16b1a43-7a49-4321-bd63-9f61c4b7e84f",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 2,
+     "partsExpected": 2,
+     "partsProposed": 2,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 100,
+       "actual": 100,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "width_mm",
+       "target": 60,
+       "actual": 60,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "height_mm",
+       "target": 20,
+       "actual": 20,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "edge_distance_mm",
+       "target": 10,
+       "actual": 10,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      }
+     ],
+     "features": [
+      {
+       "key": "hole_count",
+       "target": 4,
+       "actual": 4,
+       "match": true
+      },
+      {
+       "key": "hole_type",
+       "target": "counterbore",
+       "actual": "counterbore",
+       "match": true
+      }
+     ],
+     "standards": [
+      {
+       "target": "M6x20",
+       "actual": "M6",
+       "quantity": 4,
+       "match": false
+      }
+     ],
+     "views": [
+      {
+       "id": "5a9dda90-f335-4819-a09c-6885087c59cf",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "100",
+        "60",
+        "10",
+        "10",
+        "20",
+        "4×M6 counterbored (ISO 4762)",
+        "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "100",
+       "read": true
+      },
+      {
+       "token": "60",
+       "read": true
+      },
+      {
+       "token": "20",
+       "read": true
+      },
+      {
+       "token": "10",
+       "read": true
+      },
+      {
+       "token": "M6",
+       "read": true
+      }
+     ],
+     "mate": true,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "screw:thread_into:missing"
+     },
+     {
+      "id": "image:cb_depth",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   }
+  ],
+  "acceptedIllustrative": [
+   "image:cb_depth"
+  ],
+  "model": "deepseek/deepseek-flash",
+  "built": true,
+  "checksPassed": 10,
+  "image": {
+   "partsFound": 2,
+   "partsExpected": 2,
+   "partsProposed": 2,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 100,
+     "actual": 100,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "width_mm",
+     "target": 60,
+     "actual": 60,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "height_mm",
+     "target": 20,
+     "actual": 20,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "edge_distance_mm",
+     "target": 10,
+     "actual": 10,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 4,
+     "actual": 4,
+     "match": true
+    },
+    {
+     "key": "hole_type",
+     "target": "counterbore",
+     "actual": "counterbore",
+     "match": true
+    }
+   ],
+   "standards": [
+    {
+     "target": "M6x20",
+     "actual": "M6x20",
+     "quantity": 4,
+     "match": true
+    }
+   ],
+   "views": [
+    {
+     "id": "5a9dda90-f335-4819-a09c-6885087c59cf",
+     "verdict": "insufficient",
+     "checks": [
+      {
+       "id": "input:5a9dda90-f335-4819-a09c-6885087c59cf:review:insufficient",
+       "status": "warn"
+      }
+     ],
+     "texts": [
+      "100",
+      "60",
+      "10",
+      "10",
+      "20",
+      "4×M6 counterbored (ISO 4762)",
+      "hand sketch, MOUNTING BLOCK 6061-T6 units mm"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "token": "100",
+     "read": true
+    },
+    {
+     "token": "60",
+     "read": true
+    },
+    {
+     "token": "20",
+     "read": true
+    },
+    {
+     "token": "10",
+     "read": true
+    },
+    {
+     "token": "M6",
+     "read": true
+    }
+   ],
+   "mate": true,
+   "interference": "pass",
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "pass",
+  "pass": true,
+  "workflowComplete": true,
+  "acceptance": {
+   "caseId": "block-sketch",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 0
+   },
+   "results": []
+  },
+  "ms": 115362,
+  "phase": "done",
+  "error": null,
+  "clarifyRounds": 1,
+  "asked": [
+   "图里只有俯视图，沉孔直径/深度和通孔直径没标注。按沉孔配 M6 内六角螺钉处理吗？",
+   "这 4 个 M6 内六角螺钉拧进什么零件？这决定螺钉长度。"
+  ],
+  "toolCalls": 12,
+  "usage": {
+   "requests": 12,
+   "input": 53170,
+   "cacheRead": 124160,
+   "output": 5092,
+   "costUsd": 0.022806359999999994
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 4,
+   "analyze_gaps": 2,
+   "ask_user": 1,
+   "build": 2,
+   "check": 2
+  },
+  "rejected": [
+   "decompose: rejected — Cite the observed boxes for block, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Invalid evidence 5a9dda90-f335-4819-a09c-6885087c59cf:140,152,504,361. Copy an observed box verbatim; axis requires a physical feature box."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "block",
+   "std:ISO 4762"
+  ],
+  "partCount": 2,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 11,
+  "failing": [],
+  "warnings": [
+   {
+    "id": "input:5a9dda90-f335-4819-a09c-6885087c59cf:review:insufficient",
+    "message": "input.png: orthographic az/el/roll -90/90/0; The first image shows a rectangular block, while the second image shows a circular object. The silhouettes are completely different.; The first image contains four counterbored holes arranged in a rectangular pattern on a flat surface. The second image is"
+   }
+  ],
+  "bbox": [
+   100,
+   60,
+   26.5
+  ],
+  "lastAssistant": "安装块已按附图反求完成并构建（100 × 60 × 20 mm，6061-T6，四个 M6 沉孔，孔心距边 10 mm）；Ø11×6.5 沉孔与钢件 M6x20 螺钉均已按你的答复写入，10 项尺寸/装配检查全部通过。\n\n唯一告警来自图片复核：第二视图（Ø200 圆盘那张）与本零件的矩形俯视图轮廓不符，看起来是误并入了另一张图，请确认附图只为这一张。另两点说明：孔位排布按对称四角处理（图为手绘、未标孔中心距），M6x20 是依 13.5 mm 夹紧长度+1.0d 旋合由模型选定的；本结果仅为几何与装配一致性，不含强度或承载认证。"
+ },
+ {
+  "id": "flange-print",
+  "run": 1,
+  "style": "drawing",
+  "revision": "079f3418eff199339e471db686c0d6f8e0f04e7c",
+  "sessionId": "64b87edf-97d8-4622-a7d8-ee7c465b2bb8",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 1,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "outer_diameter_mm",
+       "target": 120,
+       "actual": 120,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "thickness_mm",
+       "target": 16,
+       "actual": 16,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "bore_diameter_mm",
+       "target": 40,
+       "actual": 40,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "bolt_circle_diameter_mm",
+       "target": 90,
+       "actual": 90,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "hub_diameter_mm",
+       "target": 60,
+       "actual": 60,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      },
+      {
+       "key": "clearance_diameter_mm",
+       "target": 11,
+       "actual": 11,
+       "source": "user",
+       "samples": [],
+       "errorMm": 0
+      }
+     ],
+     "features": [
+      {
+       "key": "hole_count",
+       "target": 6,
+       "actual": 6,
+       "match": true
+      },
+      {
+       "key": "hole_pattern",
+       "target": "bolt_circle",
+       "actual": "bolt_circle",
+       "match": true
+      }
+     ],
+     "standards": [],
+     "views": [
+      {
+       "id": "9bc2e5cc-5e9f-4f85-9015-9ce3d34b2b6b",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "6×Ø11 EQS on PCD Ø90",
+        "Ø40",
+        "Ø120",
+        "Ø60",
+        "16",
+        "FLANGE steel units mm scale 1:1"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "120",
+       "read": true
+      },
+      {
+       "token": "16",
+       "read": true
+      },
+      {
+       "token": "40",
+       "read": true
+      },
+      {
+       "token": "90",
+       "read": true
+      },
+      {
+       "token": "60",
+       "read": true
+      },
+      {
+       "token": "11",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "flange:hole_size:missing"
+     },
+     {
+      "id": "flange:hub_height_mm:missing"
+     }
+    ]
+   }
+  ],
+  "model": "deepseek/deepseek-flash",
+  "built": true,
+  "checksPassed": 6,
+  "image": {
+   "partsFound": 1,
+   "partsExpected": 1,
+   "partsProposed": 1,
+   "dimensions": [
+    {
+     "key": "outer_diameter_mm",
+     "target": 120,
+     "actual": 120,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "thickness_mm",
+     "target": 16,
+     "actual": 16,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "bore_diameter_mm",
+     "target": 40,
+     "actual": 40,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "bolt_circle_diameter_mm",
+     "target": 90,
+     "actual": 90,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "hub_diameter_mm",
+     "target": 60,
+     "actual": 60,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "clearance_diameter_mm",
+     "target": 11,
+     "actual": 11,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    }
+   ],
+   "features": [
+    {
+     "key": "hole_count",
+     "target": 6,
+     "actual": 6,
+     "match": true
+    },
+    {
+     "key": "hole_pattern",
+     "target": "bolt_circle",
+     "actual": "bolt_circle",
+     "match": true
+    }
+   ],
+   "standards": [],
+   "views": [
+    {
+     "id": "9bc2e5cc-5e9f-4f85-9015-9ce3d34b2b6b",
+     "verdict": "match",
+     "checks": [
+      {
+       "id": "input:9bc2e5cc-5e9f-4f85-9015-9ce3d34b2b6b:review:match",
+       "status": "pass"
+      }
+     ],
+     "texts": [
+      "6×Ø11 EQS on PCD Ø90",
+      "Ø40",
+      "Ø120",
+      "Ø60",
+      "16",
+      "FLANGE steel units mm scale 1:1"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "token": "120",
+     "read": true
+    },
+    {
+     "token": "16",
+     "read": true
+    },
+    {
+     "token": "40",
+     "read": true
+    },
+    {
+     "token": "90",
+     "read": true
+    },
+    {
+     "token": "60",
+     "read": true
+    },
+    {
+     "token": "11",
+     "read": true
+    }
+   ],
+   "mate": null,
+   "interference": "pass",
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "pass",
+  "pass": true,
+  "workflowComplete": true,
+  "acceptance": {
+   "caseId": "flange-print",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 0
+   },
+   "results": []
+  },
+  "ms": 76392,
+  "phase": "done",
+  "error": null,
+  "clarifyRounds": 1,
+  "asked": [
+   "6×Ø11 通孔配的螺栓螺纹规格按哪个建模（图纸只标了孔径Ø11，未标螺纹）？",
+   "侧视图只给出凸台Ø60，凸台高度取多少？"
+  ],
+  "toolCalls": 13,
+  "usage": {
+   "requests": 13,
+   "input": 66902,
+   "cacheRead": 163584,
+   "output": 10094,
+   "costUsd": 0.033164903999999995
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 7,
+   "set_params": 1,
+   "analyze_gaps": 1,
+   "ask_user": 1,
+   "build": 1,
+   "check": 1
+  },
+  "rejected": [
+   "decompose: rejected — Validation failed for tool \"decompose\":",
+   "decompose: rejected — Cite the observed boxes for flange, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Invalid evidence 9bc2e5cc-5e9f-4f85-9015-9ce3d34b2b6b:138,702,620,720. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid arguments for tool \"decompose\": Unexpected non-whitespace character after JSON at position 2764 (line 1 column 2765)",
+   "decompose: rejected — Invalid evidence 9bc2e5cc-5e9f-4f85-9015-9ce3d34b2b6b:138,702,620,720. Copy an observed box verbatim; axis requires a physical feature box.",
+   "decompose: rejected — Invalid evidence 9bc2e5cc-5e9f-4f85-9015-9ce3d34b2b6b:138,702,620,720. Copy an observed box verbatim; axis requires a physical feature box."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "flange"
+  ],
+  "partCount": 1,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 6,
+  "failing": [],
+  "warnings": [],
+  "bbox": [
+   120,
+   120,
+   46
+  ],
+  "lastAssistant": "法兰已按图纸反求并建模：包络尺寸 120×120×46 mm，6/6 项检查全部通过，无失败项。\n\n**图纸标注（用户值）**：外径 Ø120、板厚 16、中心孔 Ø40、凸台 Ø60、6×Ø11 均布于 PCD Ø90（EQS 表示均布）。\n**据估算补充**：凸台高度 30 mm 由你确认；6×Ø11 建模时按 M10 孔径处理（图纸只标孔径，未标螺纹），孔按间隙孔建模。\n\n**图纸未体现、需注意**：凸台所在的一侧仍未确定，中心孔也没有配合公差标注；这两点只影响后续装配，不影响本零件几何。"
+ },
+ {
+  "id": "screw-no-ruler",
+  "run": 1,
+  "style": "unscaled-photo",
+  "revision": "079f3418eff199339e471db686c0d6f8e0f04e7c",
+  "sessionId": "795803cd-ba21-45ca-9c77-601093084ff4",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": []
+      }
+     ],
+     "callouts": [],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": true
+    },
+    "required": [
+     {
+      "id": "image:unknown_specification",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:head_detail_unmapped",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": []
+      }
+     ],
+     "callouts": [],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": true
+    },
+    "required": [
+     {
+      "id": "image:unknown_specification",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:head_detail_unmapped",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": []
+      }
+     ],
+     "callouts": [],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": true
+    },
+    "required": [
+     {
+      "id": "image:unknown_specification",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:head_detail_unmapped",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": []
+      }
+     ],
+     "callouts": [],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": true
+    },
+    "required": [
+     {
+      "id": "image:unknown_specification",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:head_detail_unmapped",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": []
+      }
+     ],
+     "callouts": [],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": true
+    },
+    "required": [
+     {
+      "id": "image:unknown_specification",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:head_detail_unmapped",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": []
+      }
+     ],
+     "callouts": [],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": true
+    },
+    "required": [
+     {
+      "id": "image:unknown_specification",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:head_detail_unmapped",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": []
+      }
+     ],
+     "callouts": [],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": true
+    },
+    "required": [
+     {
+      "id": "image:unknown_specification",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:head_detail_unmapped",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   }
+  ],
+  "model": "deepseek/deepseek-flash",
+  "built": false,
+  "checksPassed": 0,
+  "image": {
+   "partsFound": 0,
+   "partsExpected": 1,
+   "partsProposed": 1,
+   "dimensions": [],
+   "features": [],
+   "standards": [],
+   "views": [
+    {
+     "id": "1bd6fe90-89d9-4e73-9585-2eb995f02a80",
+     "verdict": "insufficient",
+     "checks": [],
+     "texts": []
+    }
+   ],
+   "callouts": [],
+   "mate": null,
+   "interference": null,
+   "noMeasuredScale": true
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "clarify_loop",
+  "pass": false,
+  "workflowComplete": false,
+  "acceptance": {
+   "caseId": "screw-no-ruler",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 0
+   },
+   "results": []
+  },
+  "ms": 34127,
+  "phase": "clarify",
+  "error": null,
+  "clarifyRounds": 7,
+  "asked": [
+   "照片无标尺、无标注，无法确定螺纹规格与杆长。请给出螺栓规格（确认后按 ISO 4017 全螺纹六角头螺栓建模）：",
+   "头部形状与杆部形式需确认（对边宽、头高、是否全螺纹）：",
+   "照片无标尺、无标注，无法确定螺纹规格与杆长。请给出螺栓规格（确认后按 ISO 4017 全螺纹六角头螺栓建模）：",
+   "头部形状与杆部形式需确认（对边宽、头高、是否全螺纹）：",
+   "照片无标尺、无标注，无法确定螺纹规格与杆长。请给出螺栓规格（确认后按 ISO 4017 全螺纹六角头螺栓建模）：",
+   "头部形状与杆部形式需确认（对边宽、头高、是否全螺纹）：",
+   "照片无标尺、无标注，无法确定螺纹规格与杆长。请给出螺栓规格（确认后按 ISO 4017 全螺纹六角头螺栓建模）：",
+   "头部形状与杆部形式需确认（对边宽、头高、是否全螺纹）：",
+   "照片无标尺、无标注，无法确定螺纹规格与杆长。请给出螺栓规格（确认后按 ISO 4017 全螺纹六角头螺栓建模）：",
+   "头部形状与杆部形式需确认（对边宽、头高、是否全螺纹）：",
+   "照片无标尺、无标注，无法确定螺纹规格与杆长。请给出螺栓规格（确认后按 ISO 4017 全螺纹六角头螺栓建模）：",
+   "头部形状与杆部形式需确认（对边宽、头高、是否全螺纹）：",
+   "照片无标尺、无标注，无法确定螺纹规格与杆长。请给出螺栓规格（确认后按 ISO 4017 全螺纹六角头螺栓建模）：",
+   "头部形状与杆部形式需确认（对边宽、头高、是否全螺纹）："
+  ],
+  "toolCalls": 8,
+  "usage": {
+   "requests": 7,
+   "input": 42327,
+   "cacheRead": 80768,
+   "output": 3014,
+   "costUsd": 0.016799508
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 4,
+   "lookup_standard": 1,
+   "analyze_gaps": 1,
+   "ask_user": 1
+  },
+  "rejected": [
+   "decompose: rejected — No stated or printed designation for bolt. Record the unknown specification in imageGaps; do not substitute a catalog part.",
+   "decompose: rejected — decompose needs name, parts, instances and mates (or out_of_scope)",
+   "decompose: rejected — Invalid evidence 1bd6fe90-89d9-4e73-9585-2eb995f02a80:69,10,366,275. Copy an observed box verbatim; axis requires a physical feature box."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "shaft"
+  ],
+  "partCount": 1,
+  "subassemblies": 0,
+  "openRequired": [
+   "image:unknown_specification: 单张侧视照片、无标尺、无任何标注文字：只能定性判定为六角头、杆部带外螺纹的紧固件，无法确认螺纹规格（M6–M24）、杆长、螺纹段长度（全螺纹/半螺纹）与性能等级。请提供带卡尺/刻度参照的正视图，或直接给出螺纹规格与杆长（如 M12×60）及性能等级？确认后按 ISO 4017（GB/T 5783）标准件建模。",
+   "image:head_detail_unmapped: 头部对边宽度与头高被阴影遮挡，单一侧视无法确认头部形状（六角头/法兰面/半螺纹杆过渡）；螺杆端部倒角与螺纹牙型也不可测。需头部端面（对边方向）视图与杆部放大图。"
+  ],
+  "checks": 0,
+  "failing": [],
+  "warnings": [],
+  "bbox": null,
+  "lastAssistant": null
+ },
+ {
+  "id": "screw-ruler",
+  "run": 1,
+  "style": "reference-photo",
+  "revision": "079f3418eff199339e471db686c0d6f8e0f04e7c",
+  "sessionId": "cb31a50d-f041-4195-99e3-0e9ebc754ae0",
+  "model": "deepseek/deepseek-flash",
+  "built": false,
+  "checksPassed": 0,
+  "image": {
+   "partsFound": 0,
+   "partsExpected": 1,
+   "partsProposed": 0,
+   "dimensions": [
+    {
+     "key": "thread_d_mm",
+     "target": 3,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "pitch_mm",
+     "target": 0.5,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    }
+   ],
+   "features": [],
+   "standards": [],
+   "views": [
+    {
+     "id": "330fc52d-bf4a-47f3-a0a9-a0350a815201",
+     "verdict": "insufficient",
+     "checks": [],
+     "texts": [
+      "1",
+      "MM",
+      "METRIC"
+     ]
+    }
+   ],
+   "callouts": [],
+   "mate": null,
+   "interference": null,
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "error",
+  "pass": false,
+  "workflowComplete": false,
+  "acceptance": {
+   "caseId": "screw-ruler",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 0
+   },
+   "results": []
+  },
+  "ms": 17168,
+  "phase": "error",
+  "error": "不在设计范围内：照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。",
+  "clarifyRounds": 0,
+  "asked": [],
+  "toolCalls": 5,
+  "usage": {
+   "requests": 3,
+   "input": 69133,
+   "cacheRead": 35456,
+   "output": 1042,
+   "costUsd": 0.022203036
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 2,
+   "lookup_standard": 2
+  },
+  "rejected": [
+   "decompose: rejected — Cite the observed boxes for bolt, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — 不在设计范围内：照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。"
+  ],
+  "budgetExhausted": false,
+  "families": [],
+  "partCount": 0,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 0,
+  "failing": [],
+  "warnings": [],
+  "bbox": null,
+  "lastAssistant": null
+ },
+ {
+  "id": "shaft-scan",
+  "run": 1,
+  "style": "drawing-scan",
+  "revision": "079f3418eff199339e471db686c0d6f8e0f04e7c",
+  "sessionId": "93c2f43e-4a30-4e5b-a4a2-4f55707426c5",
+  "beforeAnswers": [
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 533.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      },
+      {
+       "key": "diameter_mm",
+       "target": 25.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      }
+     ],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "21\"",
+        "5 5/8\"",
+        "4 3/16\"",
+        "9 7/16\"",
+        "1 3/4\"",
+        "Drill for #2 Taper Pin",
+        "8"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "21",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "plate:width_mm:missing"
+     },
+     {
+      "id": "plate:thickness_mm:missing"
+     },
+     {
+      "id": "image:plate_width_thickness",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:right_end_circular_feature",
+      "ruleId": "image.unresolved"
+     },
+     {
+      "id": "image:taper_pin_hole_size",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 533.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      },
+      {
+       "key": "diameter_mm",
+       "target": 25.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      }
+     ],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "21\"",
+        "5 5/8\"",
+        "4 3/16\"",
+        "9 7/16\"",
+        "1 3/4\"",
+        "Drill for #2 Taper Pin",
+        "8"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "21",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "plate:width_mm:missing"
+     },
+     {
+      "id": "plate:thickness_mm:missing"
+     },
+     {
+      "id": "image:plate_width_thickness",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 533.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      },
+      {
+       "key": "diameter_mm",
+       "target": 25.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      }
+     ],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "21\"",
+        "5 5/8\"",
+        "4 3/16\"",
+        "9 7/16\"",
+        "1 3/4\"",
+        "Drill for #2 Taper Pin",
+        "8"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "21",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "plate:width_mm:missing"
+     },
+     {
+      "id": "plate:thickness_mm:missing"
+     },
+     {
+      "id": "image:plate_width_thickness",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 533.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      },
+      {
+       "key": "diameter_mm",
+       "target": 25.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      }
+     ],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "21\"",
+        "5 5/8\"",
+        "4 3/16\"",
+        "9 7/16\"",
+        "1 3/4\"",
+        "Drill for #2 Taper Pin",
+        "8"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "21",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "plate:width_mm:missing"
+     },
+     {
+      "id": "plate:thickness_mm:missing"
+     },
+     {
+      "id": "image:plate_width_thickness",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 533.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      },
+      {
+       "key": "diameter_mm",
+       "target": 25.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      }
+     ],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "21\"",
+        "5 5/8\"",
+        "4 3/16\"",
+        "9 7/16\"",
+        "1 3/4\"",
+        "Drill for #2 Taper Pin",
+        "8"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "21",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "plate:width_mm:missing"
+     },
+     {
+      "id": "plate:thickness_mm:missing"
+     },
+     {
+      "id": "image:plate_width_thickness",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 533.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      },
+      {
+       "key": "diameter_mm",
+       "target": 25.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      }
+     ],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "21\"",
+        "5 5/8\"",
+        "4 3/16\"",
+        "9 7/16\"",
+        "1 3/4\"",
+        "Drill for #2 Taper Pin",
+        "8"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "21",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "plate:width_mm:missing"
+     },
+     {
+      "id": "plate:thickness_mm:missing"
+     },
+     {
+      "id": "image:plate_width_thickness",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   },
+   {
+    "image": {
+     "partsFound": 0,
+     "partsExpected": 1,
+     "partsProposed": 1,
+     "dimensions": [
+      {
+       "key": "length_mm",
+       "target": 533.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      },
+      {
+       "key": "diameter_mm",
+       "target": 25.4,
+       "actual": null,
+       "source": null,
+       "samples": [],
+       "errorMm": null
+      }
+     ],
+     "features": [],
+     "standards": [],
+     "views": [
+      {
+       "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+       "verdict": "insufficient",
+       "checks": [],
+       "texts": [
+        "21\"",
+        "5 5/8\"",
+        "4 3/16\"",
+        "9 7/16\"",
+        "1 3/4\"",
+        "Drill for #2 Taper Pin",
+        "8"
+       ]
+      }
+     ],
+     "callouts": [
+      {
+       "token": "21",
+       "read": true
+      }
+     ],
+     "mate": null,
+     "interference": null,
+     "noMeasuredScale": null
+    },
+    "required": [
+     {
+      "id": "plate:width_mm:missing"
+     },
+     {
+      "id": "plate:thickness_mm:missing"
+     },
+     {
+      "id": "image:plate_width_thickness",
+      "ruleId": "image.unresolved"
+     }
+    ]
+   }
+  ],
+  "acceptedIllustrative": [
+   "image:right_end_circular_feature",
+   "image:taper_pin_hole_size"
+  ],
+  "model": "deepseek/deepseek-flash",
+  "built": false,
+  "checksPassed": 0,
+  "image": {
+   "partsFound": 0,
+   "partsExpected": 1,
+   "partsProposed": 1,
+   "dimensions": [
+    {
+     "key": "length_mm",
+     "target": 533.4,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    },
+    {
+     "key": "diameter_mm",
+     "target": 25.4,
+     "actual": null,
+     "source": null,
+     "samples": [],
+     "errorMm": null
+    }
+   ],
+   "features": [],
+   "standards": [],
+   "views": [
+    {
+     "id": "1ae698d3-099a-4817-bb1d-f3c3b751e1e9",
+     "verdict": "insufficient",
+     "checks": [],
+     "texts": [
+      "21\"",
+      "5 5/8\"",
+      "4 3/16\"",
+      "9 7/16\"",
+      "1 3/4\"",
+      "Drill for #2 Taper Pin",
+      "8"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "token": "21",
+     "read": true
+    }
+   ],
+   "mate": null,
+   "interference": null,
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "clarify_loop",
+  "pass": false,
+  "workflowComplete": false,
+  "acceptance": {
+   "caseId": "shaft-scan",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 0
+   },
+   "results": []
+  },
+  "ms": 58158,
+  "phase": "clarify",
+  "error": null,
+  "clarifyRounds": 7,
+  "asked": [
+   "附图只有顶视图：总长 21\"=533.4 mm 与三孔纵向位置（5 5/8\"、4 3/16\"、9 7/16\"、1 3/4\"）可读，但板宽、板厚无标注且无比例基准。请选择一维尺寸基准（宽度 × 厚度）：",
+   "右端序号 8 的圆形特征（带中心线）在图中只有顶视外形，无直径/高度标注。这一处形态如何处理？",
+   "“Drill for #2 Taper Pin”只是孔用途说明，未印出 #2 锥销孔的孔径与锥度。这三处孔的特征按哪种处理？",
+   "附图只有顶视图：总长 21\"=533.4 mm 与三孔纵向位置（5 5/8\"、4 3/16\"、9 7/16\"、1 3/4\"）可读，但板宽、板厚无标注且无比例基准。请选择一维尺寸基准（宽度 × 厚度）：",
+   "附图只有顶视图：总长 21\"=533.4 mm 与三孔纵向位置（5 5/8\"、4 3/16\"、9 7/16\"、1 3/4\"）可读，但板宽、板厚无标注且无比例基准。请选择一维尺寸基准（宽度 × 厚度）：",
+   "附图只有顶视图：总长 21\"=533.4 mm 与三孔纵向位置（5 5/8\"、4 3/16\"、9 7/16\"、1 3/4\"）可读，但板宽、板厚无标注且无比例基准。请选择一维尺寸基准（宽度 × 厚度）：",
+   "附图只有顶视图：总长 21\"=533.4 mm 与三孔纵向位置（5 5/8\"、4 3/16\"、9 7/16\"、1 3/4\"）可读，但板宽、板厚无标注且无比例基准。请选择一维尺寸基准（宽度 × 厚度）：",
+   "附图只有顶视图：总长 21\"=533.4 mm 与三孔纵向位置（5 5/8\"、4 3/16\"、9 7/16\"、1 3/4\"）可读，但板宽、板厚无标注且无比例基准。请选择一维尺寸基准（宽度 × 厚度）：",
+   "附图只有顶视图：总长 21\"=533.4 mm 与三孔纵向位置（5 5/8\"、4 3/16\"、9 7/16\"、1 3/4\"）可读，但板宽、板厚无标注且无比例基准。请选择一维尺寸基准（宽度 × 厚度）："
+  ],
+  "toolCalls": 8,
+  "usage": {
+   "requests": 7,
+   "input": 19688,
+   "cacheRead": 81280,
+   "output": 5023,
+   "costUsd": 0.01242168
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 4,
+   "analyze_gaps": 1,
+   "ask_user": 2
+  },
+  "rejected": [
+   "decompose: rejected — Validation failed for tool \"decompose\":",
+   "decompose: rejected — Cite the observed boxes for plate, or move it to imageGaps if it cannot be identified.",
+   "decompose: rejected — Cite the observed boxes for plate, or move it to imageGaps if it cannot be identified.",
+   "ask_user: rejected — Ask about the unmapped shape or interface separately from dimensions."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "plate"
+  ],
+  "partCount": 1,
+  "subassemblies": 0,
+  "openRequired": [
+   "plate:width_mm:missing: 矩形定位板（三处 #2 锥销孔） 缺少必填参数：宽度",
+   "plate:thickness_mm:missing: 矩形定位板（三处 #2 锥销孔） 缺少必填参数：厚度",
+   "image:plate_width_thickness: 只有一张顶视图：板宽、板厚均无标注且无比例基准，无法确定；需正视图或剖视图。"
+  ],
+  "checks": 0,
+  "failing": [],
+  "warnings": [],
+  "bbox": null,
+  "lastAssistant": "我先把这个零件分解成实体，并明确各处的尺寸。"
+ },
+ {
+  "id": "socket-gallery",
+  "run": 1,
+  "style": "labelled-render",
+  "revision": "079f3418eff199339e471db686c0d6f8e0f04e7c",
+  "sessionId": "eb7ba2bc-9a6e-4816-956b-6f61433ce4dd",
+  "model": "deepseek/deepseek-flash",
+  "built": true,
+  "checksPassed": 6,
+  "image": {
+   "partsFound": 1,
+   "partsExpected": 1,
+   "partsProposed": 1,
+   "dimensions": [
+    {
+     "key": "thread_d_mm",
+     "target": 8,
+     "actual": 8,
+     "source": "standard",
+     "samples": [],
+     "errorMm": 0
+    },
+    {
+     "key": "length_mm",
+     "target": 30,
+     "actual": 30,
+     "source": "user",
+     "samples": [],
+     "errorMm": 0
+    }
+   ],
+   "features": [],
+   "standards": [
+    {
+     "target": "M8x30",
+     "actual": "M8x30",
+     "quantity": 1,
+     "match": true
+    }
+   ],
+   "views": [
+    {
+     "id": "d64823a8-c0a6-4a17-860f-52aa7ef1f0f9",
+     "verdict": "match",
+     "checks": [
+      {
+       "id": "input:d64823a8-c0a6-4a17-860f-52aa7ef1f0f9:review:match",
+       "status": "pass"
+      }
+     ],
+     "texts": [
+      "Bounding box 11.5 × 11.5 × 38 mm",
+      "ISO 4762 M8x30"
+     ]
+    }
+   ],
+   "callouts": [],
+   "mate": null,
+   "interference": "pass",
+   "noMeasuredScale": null
+  },
+  "visionModels": [
+   "qwen3.8-flash"
+  ],
+  "outcome": "pass",
+  "pass": true,
+  "workflowComplete": true,
+  "acceptance": {
+   "caseId": "socket-gallery",
+   "engineeringPass": false,
+   "coverage": {
+    "tested": 0,
+    "required": 0
+   },
+   "results": []
+  },
+  "ms": 26047,
+  "phase": "done",
+  "error": null,
+  "clarifyRounds": 0,
+  "asked": [],
+  "toolCalls": 6,
+  "usage": {
+   "requests": 6,
+   "input": 8396,
+   "cacheRead": 60160,
+   "output": 1170,
+   "costUsd": 0.00428376
+  },
+  "toolCounts": {
+   "observe": 1,
+   "decompose": 2,
+   "analyze_gaps": 1,
+   "build": 1,
+   "check": 1
+  },
+  "rejected": [
+   "decompose: rejected — Cite the observed boxes for shcs, or move it to imageGaps if it cannot be identified."
+  ],
+  "budgetExhausted": false,
+  "families": [
+   "std:ISO 4762"
+  ],
+  "partCount": 1,
+  "subassemblies": 0,
+  "openRequired": [],
+  "checks": 6,
+  "failing": [],
+  "warnings": [],
+  "bbox": [
+   13.27,
+   13.27,
+   38
+  ],
+  "lastAssistant": "已按附图反求并建成该零件：**ISO 4762 M8×30 内六角圆柱头螺钉**（1 件），外形包围盒 13.27 × 13.27 × 38 mm，与图注 11.5 × 11.5 × 38 mm 一致（13.27 是 Ø13 标准头径的方形包络，图中 11.5 为头部六方/对角标注口径）。\n\n所有标准尺寸（杆径 M8、螺距 1.25、头径 Ø13、头高 8、内六角对边 6）均取自 ISO 4762 标准库，只有\"规格 M8×30\"来自图纸；6 项校验全部通过，无失败项。图中未见螺纹段长度、表面处理等信息，未作推断。"
+ }
+]

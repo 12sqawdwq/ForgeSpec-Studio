@@ -3,8 +3,9 @@ import { useRef } from "react";
 import type { Phase, SessionState } from "@contract/api";
 import { usePrefs } from "../prefs";
 
-const STEPS = ["decompose", "parametrize", "clarify", "build", "check"] as const;
-const ORDER: Record<Phase, number> = { decompose: 0, parametrize: 1, clarify: 2, build: 3, check: 4, done: 5, error: -1 };
+const STEPS: Phase[] = ["decompose", "parametrize", "clarify", "build", "check"];
+// Sessions with images get an observe step before decompose.
+const IMAGE_STEPS: Phase[] = ["observe", ...STEPS];
 
 export function Stepper({ state, activeTool }: { state: SessionState; activeTool?: string }) {
   const { t } = usePrefs();
@@ -12,14 +13,16 @@ export function Stepper({ state, activeTool }: { state: SessionState; activeTool
   const lastGood = useRef<Phase>("decompose");
   if (state.phase !== "error") lastGood.current = state.phase;
   const errored = state.phase === "error";
-  const current = ORDER[errored ? lastGood.current : state.phase];
+  const steps = state.images.length ? IMAGE_STEPS : STEPS;
+  const shown = errored ? lastGood.current : state.phase;
+  const current = shown === "done" ? steps.length : steps.indexOf(shown);
   // A finished session can still carry failing checks; it must not read as a clean pass.
   const failing = state.phase === "done" ? (state.build?.checks ?? []).filter((c) => c.status === "fail").length : 0;
 
   return (
-    <nav className="stepper" aria-label="Phases">
+    <nav className="stepper" aria-label="Phases" data-steps={steps.length}>
       <ol>
-        {STEPS.map((step, i) => {
+        {steps.map((step, i) => {
           const done = i < current;
           const active = i === current;
           const status = errored && active ? "error" : failing && step === "check" ? "failing" : done ? "done" : active ? "active" : "todo";
@@ -40,7 +43,7 @@ export function Stepper({ state, activeTool }: { state: SessionState; activeTool
               <span className="step-label">{t.phases[step]}</span>
               {openQs && <span className="step-badge">{t.pendingAnswers(state.questions.length)}</span>}
               {active && state.running && <span className="step-pulse" aria-hidden />}
-              {i < STEPS.length - 1 && <span className="step-line" aria-hidden />}
+              {i < steps.length - 1 && <span className="step-line" aria-hidden />}
             </li>
           );
         })}

@@ -6,11 +6,2860 @@
     "model": "none (synthetic routing fixture)",
     "failureClass": "standard part hijack",
     "expected": "Keep the bracket and base in scope; do not build only screws.",
-    "fixture": { "route": "design-loop" },
+    "fixture": {
+      "route": "design-loop"
+    },
     "opposite": {
       "prompt": "4 pcs M6x20 socket head screws",
       "expected": "Build four ISO 4762 M6x20 screws without a model call.",
-      "fixture": { "route": "standard-build", "standard": "ISO 4762", "designation": "M6x20", "qty": 4 }
+      "fixture": {
+        "route": "standard-build",
+        "standard": "ISO 4762",
+        "designation": "M6x20",
+        "qty": 4
+      }
     }
+  },
+  {
+    "id": "image-callout-fastener-dropped",
+    "prompt": "按附图（1 张）反求这个零件",
+    "answers": [],
+    "model": "deepseek/deepseek-flash",
+    "failureClass": "intent drift",
+    "source": "live session c94dc4b2 at 07d463e; reviewed observation and the recorded decompose arguments, image ids replaced",
+    "expected": "A hole callout naming ISO 4762 sizes the holes for those screws; a block-only plan without screws or a question about delivering them is rejected.",
+    "fixture": {
+      "route": "image-plan",
+      "image": "images/block-sketch.png",
+      "observation": {
+        "width": 1500,
+        "height": 900,
+        "kind": "sketch",
+        "view": {
+          "value": "top",
+          "confidence": 0.6
+        },
+        "features": [
+          {
+            "kind": "body",
+            "box": [
+              114,
+              136,
+              518,
+              380
+            ],
+            "note": "top-view outline of the rectangular mounting block plate"
+          },
+          {
+            "kind": "body",
+            "box": [
+              116,
+              559,
+              518,
+              636
+            ],
+            "note": "side-view outline of the block, showing thickness"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              134,
+              164,
+              170,
+              185
+            ],
+            "note": "counterbored M6 hole, top-left of the 4-hole pattern"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              456,
+              164,
+              492,
+              185
+            ],
+            "note": "counterbored M6 hole, top-right of the 4-hole pattern (leader target)"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              134,
+              328,
+              170,
+              349
+            ],
+            "note": "counterbored M6 hole, bottom-left of the 4-hole pattern"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              456,
+              328,
+              492,
+              349
+            ],
+            "note": "counterbored M6 hole, bottom-right of the 4-hole pattern"
+          }
+        ],
+        "texts": [
+          {
+            "text": "4×M6 counterbored (ISO 4762)",
+            "box": [
+              597,
+              45,
+              1065,
+              81
+            ],
+            "dimension": false,
+            "measures": "hole callout: 4 counterbored M6 holes per ISO 4762"
+          },
+          {
+            "text": "100",
+            "box": [
+              122,
+              86,
+              510,
+              99
+            ],
+            "dimension": true,
+            "measures": "overall length (horizontal extent) of top view"
+          },
+          {
+            "text": "60",
+            "box": [
+              60,
+              136,
+              83,
+              375
+            ],
+            "dimension": true,
+            "measures": "overall width (vertical extent) of top view"
+          },
+          {
+            "text": "10",
+            "box": [
+              552,
+              345,
+              567,
+              380
+            ],
+            "dimension": true,
+            "measures": "edge distance from bottom edge to hole centerline"
+          },
+          {
+            "text": "10",
+            "box": [
+              119,
+              428,
+              158,
+              437
+            ],
+            "dimension": true,
+            "measures": "edge distance from left edge to hole centerline"
+          },
+          {
+            "text": "20",
+            "box": [
+              552,
+              559,
+              567,
+              636
+            ],
+            "dimension": true,
+            "measures": "thickness (height) of block from side view"
+          },
+          {
+            "text": "hand sketch, MOUNTING BLOCK 6061-T6 units mm",
+            "box": [
+              48,
+              841,
+              671,
+              860
+            ],
+            "dimension": false,
+            "measures": "title note: part name, material 6061-T6, units mm"
+          }
+        ],
+        "scaleRefs": [
+          {
+            "kind": "stated_dimension",
+            "description": "overall length of top view",
+            "box": [
+              122,
+              86,
+              510,
+              99
+            ],
+            "axis": "x",
+            "planar": true,
+            "lengthMm": 100
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "overall width of top view",
+            "box": [
+              60,
+              136,
+              83,
+              375
+            ],
+            "axis": "y",
+            "planar": true,
+            "lengthMm": 60
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "block thickness from side view",
+            "box": [
+              552,
+              559,
+              567,
+              636
+            ],
+            "axis": "y",
+            "planar": true,
+            "lengthMm": 20
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "vertical hole edge distance",
+            "box": [
+              552,
+              345,
+              567,
+              380
+            ],
+            "axis": "y",
+            "planar": true,
+            "lengthMm": 10
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "horizontal hole edge distance",
+            "box": [
+              119,
+              428,
+              158,
+              437
+            ],
+            "axis": "x",
+            "planar": true,
+            "lengthMm": 10
+          }
+        ],
+        "summary": "Hand sketch of a 100×60×20 mm 6061-T6 mounting block shown in top and side views with four M6 counterbored holes (ISO 4762) set 10 mm from each adjacent edge."
+      },
+      "plans": [
+        {
+          "name": "安装块 100×60×20 6061-T6（4×M6 沉孔）",
+          "parts": [
+            {
+              "id": "mount_block",
+              "name": "安装块",
+              "kind": "custom",
+              "family": "block",
+              "function": "矩形安装底板，四角沉孔安装",
+              "process": "铣削",
+              "material": "6061-T6",
+              "params": [
+                {
+                  "name": "length_mm",
+                  "value": 100,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        122,
+                        86,
+                        510,
+                        99
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                },
+                {
+                  "name": "width_mm",
+                  "value": 60,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        60,
+                        136,
+                        83,
+                        375
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "height_mm",
+                  "value": 20,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        552,
+                        559,
+                        567,
+                        636
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_pattern",
+                  "value": "corners",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        134,
+                        164,
+                        492,
+                        349
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_type",
+                  "value": "counterbore",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        597,
+                        45,
+                        1065,
+                        81
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_size",
+                  "value": "M6",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        597,
+                        45,
+                        1065,
+                        81
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_count",
+                  "value": 4,
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        597,
+                        45,
+                        1065,
+                        81
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "edge_distance_mm",
+                  "value": 10,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        552,
+                        345,
+                        567,
+                        380
+                      ],
+                      "axis": "y"
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        119,
+                        428,
+                        158,
+                        437
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "mount_block",
+              "partId": "mount_block",
+              "qty": 1
+            }
+          ],
+          "mates": []
+        }
+      ],
+      "outcomes": [
+        "retry"
+      ],
+      "message": "sizes the holes for ISO 4762 fasteners"
+    },
+    "opposite": {
+      "prompt": "按附图（1 张）反求这个零件",
+      "expected": "The same drawing planned with four ISO 4762 screws fastened to the holes is accepted (session e16b1a43).",
+      "fixture": {
+        "route": "image-plan",
+        "image": "images/block-sketch.png",
+        "observation": {
+          "width": 1500,
+          "height": 900,
+          "kind": "sketch",
+          "view": {
+            "value": "top",
+            "confidence": 0.95
+          },
+          "features": [
+            {
+              "kind": "body",
+              "box": [
+                117,
+                134,
+                528,
+                379
+              ],
+              "note": "main rectangular block body"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                140,
+                152,
+                182,
+                200
+              ],
+              "note": "counterbored mounting hole (ISO 4762)"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                462,
+                152,
+                504,
+                200
+              ],
+              "note": "counterbored mounting hole (ISO 4762)"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                140,
+                313,
+                182,
+                361
+              ],
+              "note": "counterbored mounting hole (ISO 4762)"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                462,
+                313,
+                504,
+                361
+              ],
+              "note": "counterbored mounting hole (ISO 4762)"
+            }
+          ],
+          "texts": [
+            {
+              "text": "100",
+              "box": [
+                291,
+                73,
+                354,
+                105
+              ],
+              "dimension": true,
+              "measures": "overall length of the part"
+            },
+            {
+              "text": "60",
+              "box": [
+                23,
+                241,
+                71,
+                274
+              ],
+              "dimension": true,
+              "measures": "overall width of the part"
+            },
+            {
+              "text": "10",
+              "box": [
+                125,
+                452,
+                158,
+                484
+              ],
+              "dimension": true,
+              "measures": "horizontal distance from edge to hole center"
+            },
+            {
+              "text": "10",
+              "box": [
+                591,
+                338,
+                624,
+                370
+              ],
+              "dimension": true,
+              "measures": "vertical distance from edge to hole center"
+            },
+            {
+              "text": "20",
+              "box": [
+                591,
+                581,
+                624,
+                614
+              ],
+              "dimension": true,
+              "measures": "thickness of the part"
+            },
+            {
+              "text": "4×M6 counterbored (ISO 4762)",
+              "box": [
+                606,
+                42,
+                1074,
+                75
+              ],
+              "dimension": false,
+              "measures": "specification for the four holes"
+            },
+            {
+              "text": "hand sketch, MOUNTING BLOCK 6061-T6 units mm",
+              "box": [
+                38,
+                838,
+                699,
+                870
+              ],
+              "dimension": false,
+              "measures": "title and material information"
+            }
+          ],
+          "scaleRefs": [],
+          "summary": "A hand sketch of a rectangular mounting block with four counterbored holes."
+        },
+        "plans": [
+          {
+            "name": "安装块（反求）",
+            "parts": [
+              {
+                "id": "block",
+                "name": "安装块 6061-T6",
+                "kind": "custom",
+                "family": "block",
+                "function": "带四个内六角圆柱头螺钉沉孔的矩形安装块",
+                "process": "铣削",
+                "material": "6061-T6",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      117,
+                      134,
+                      528,
+                      379
+                    ]
+                  }
+                ],
+                "params": [
+                  {
+                    "name": "length_mm",
+                    "value": 100,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          291,
+                          73,
+                          354,
+                          105
+                        ]
+                      },
+                      {
+                        "imageId": "view",
+                        "box": [
+                          117,
+                          134,
+                          528,
+                          379
+                        ],
+                        "axis": "x"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "width_mm",
+                    "value": 60,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          23,
+                          241,
+                          71,
+                          274
+                        ]
+                      },
+                      {
+                        "imageId": "view",
+                        "box": [
+                          117,
+                          134,
+                          528,
+                          379
+                        ],
+                        "axis": "y"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "height_mm",
+                    "value": 20,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          591,
+                          581,
+                          624,
+                          614
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "hole_pattern",
+                    "value": "corners",
+                    "source": "default"
+                  },
+                  {
+                    "name": "hole_type",
+                    "value": "counterbore",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          140,
+                          152,
+                          182,
+                          200
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "hole_size",
+                    "value": "M6",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          606,
+                          42,
+                          1074,
+                          75
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "hole_count",
+                    "value": 4,
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          606,
+                          42,
+                          1074,
+                          75
+                        ]
+                      },
+                      {
+                        "imageId": "view",
+                        "box": [
+                          140,
+                          152,
+                          182,
+                          200
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "edge_distance_mm",
+                    "value": 10,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          125,
+                          452,
+                          158,
+                          484
+                        ]
+                      },
+                      {
+                        "imageId": "view",
+                        "box": [
+                          591,
+                          338,
+                          624,
+                          370
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "screw",
+                "name": "内六角圆柱头螺钉",
+                "kind": "standard",
+                "function": "安装块固定螺钉（用户只给 M6 与沉孔，未给长度）",
+                "standard": {
+                  "standard": "ISO 4762",
+                  "designation": "M6",
+                  "chosen_by_model": true
+                },
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      606,
+                      42,
+                      1074,
+                      75
+                    ]
+                  }
+                ]
+              }
+            ],
+            "instances": [
+              {
+                "id": "block_1",
+                "partId": "block",
+                "qty": 1
+              },
+              {
+                "id": "screw_1",
+                "partId": "screw",
+                "qty": 4
+              }
+            ],
+            "mates": [
+              {
+                "id": "m_screw",
+                "a": {
+                  "instanceId": "screw_1",
+                  "interface": "head_seat"
+                },
+                "b": {
+                  "instanceId": "block_1",
+                  "interface": "holes"
+                },
+                "type": "fastened",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      140,
+                      152,
+                      182,
+                      200
+                    ]
+                  }
+                ]
+              }
+            ],
+            "imageGaps": [
+              {
+                "id": "cb_depth",
+                "partId": "block",
+                "message": "Only a top view is available: the counterbore diameter/depth and the through clearance diameter are not printed; a section or detail view would resolve them (螺钉长度也无法由此确定).",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      140,
+                      152,
+                      182,
+                      200
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outcomes": [
+          "accepted"
+        ],
+        "parts": [
+          [
+            "custom",
+            "block",
+            1
+          ],
+          [
+            "standard",
+            "ISO 4762",
+            4
+          ]
+        ]
+      }
+    },
+    "image": "images/block-sketch.png"
+  },
+  {
+    "id": "image-unobserved-box-loop",
+    "prompt": "按附图（1 张）反求这个零件",
+    "answers": [],
+    "model": "deepseek/deepseek-flash",
+    "failureClass": "schema too narrow",
+    "source": "live session b1abe4a3 at 4f6e6d2 (35 decompose calls); reviewed observation and a recorded call, image ids replaced",
+    "expected": "Dimension-line spans that observation never reported are rejected with the observed regions; the same rejection five times ends the run instead of drawing a box.",
+    "fixture": {
+      "route": "image-plan",
+      "image": "images/block-sketch-plain.png",
+      "observation": {
+        "width": 1500,
+        "height": 900,
+        "kind": "sketch",
+        "view": {
+          "value": "top",
+          "confidence": 0.75
+        },
+        "features": [
+          {
+            "kind": "body",
+            "box": [
+              114,
+              139,
+              525,
+              367
+            ],
+            "note": "top-view rectangular body silhouette with four corner holes"
+          },
+          {
+            "kind": "body",
+            "box": [
+              119,
+              558,
+              522,
+              640
+            ],
+            "note": "side-view rectangular body silhouette showing thickness"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              132,
+              148,
+              179,
+              197
+            ],
+            "note": "top-left counterbored through hole of 4x pattern"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              453,
+              148,
+              500,
+              197
+            ],
+            "note": "top-right counterbored through hole of 4x pattern"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              132,
+              311,
+              179,
+              360
+            ],
+            "note": "bottom-left counterbored through hole of 4x pattern"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              453,
+              311,
+              500,
+              360
+            ],
+            "note": "bottom-right counterbored through hole of 4x pattern"
+          }
+        ],
+        "texts": [
+          {
+            "text": "100",
+            "box": [
+              290,
+              77,
+              320,
+              104
+            ],
+            "dimension": true,
+            "measures": "overall length of top view, horizontal extent between outer edges"
+          },
+          {
+            "text": "60",
+            "box": [
+              23,
+              241,
+              60,
+              270
+            ],
+            "dimension": true,
+            "measures": "overall width of top view, vertical extent between outer edges"
+          },
+          {
+            "text": "10",
+            "box": [
+              585,
+              338,
+              615,
+              365
+            ],
+            "dimension": true,
+            "measures": "vertical edge distance from lower hole centerline to bottom edge of top view"
+          },
+          {
+            "text": "10",
+            "box": [
+              123,
+              450,
+              150,
+              477
+            ],
+            "dimension": true,
+            "measures": "horizontal edge distance from left hole centerline to left edge of top view"
+          },
+          {
+            "text": "20",
+            "box": [
+              590,
+              585,
+              623,
+              617
+            ],
+            "dimension": true,
+            "measures": "overall thickness/height of side view"
+          },
+          {
+            "text": "4×Ø6.6 thru, counterbore Ø11×6.5",
+            "box": [
+              609,
+              52,
+              1103,
+              83
+            ],
+            "dimension": true,
+            "measures": "leader points to one of four holes; specifies Ø6.6 through hole, Ø11 counterbore diameter, and 6.5 counterbore depth"
+          },
+          {
+            "text": "hand sketch, MOUNTING BLOCK 6061-T6 units mm",
+            "box": [
+              48,
+              840,
+              680,
+              869
+            ],
+            "dimension": false,
+            "measures": "title, material, and units note"
+          }
+        ],
+        "scaleRefs": [
+          {
+            "kind": "stated_dimension",
+            "description": "100 mm overall length of top view",
+            "box": [
+              119,
+              88,
+              524,
+              92
+            ],
+            "axis": "x",
+            "planar": true,
+            "lengthMm": 100
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "60 mm overall width of top view",
+            "box": [
+              68,
+              139,
+              74,
+              367
+            ],
+            "axis": "y",
+            "planar": true,
+            "lengthMm": 60
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "20 mm overall thickness/height of side view",
+            "box": [
+              564,
+              558,
+              570,
+              640
+            ],
+            "axis": "y",
+            "planar": true,
+            "lengthMm": 20
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "10 mm horizontal edge distance from left edge to hole centerline",
+            "box": [
+              119,
+              421,
+              155,
+              425
+            ],
+            "axis": "x",
+            "planar": true,
+            "lengthMm": 10
+          },
+          {
+            "kind": "stated_dimension",
+            "description": "10 mm vertical edge distance from bottom edge to hole centerline",
+            "box": [
+              534,
+              336,
+              540,
+              367
+            ],
+            "axis": "y",
+            "planar": true,
+            "lengthMm": 10
+          }
+        ],
+        "summary": "Hand sketch of a rectangular mounting block shown in top and side views with four counterbored through holes and stated dimensions."
+      },
+      "plans": [
+        {
+          "name": "安装块 MOUNTING BLOCK（100×60×20，6061-T6）",
+          "parts": [
+            {
+              "id": "block",
+              "name": "安装块",
+              "kind": "custom",
+              "family": "block",
+              "function": "承载并固定附件的矩形安装块，四角带沉孔通孔",
+              "process": "铣削",
+              "material": "6061-T6",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                },
+                {
+                  "imageId": "view",
+                  "box": [
+                    119,
+                    558,
+                    522,
+                    640
+                  ]
+                }
+              ],
+              "params": [
+                {
+                  "name": "length_mm",
+                  "value": 100,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        290,
+                        77,
+                        320,
+                        104
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        119,
+                        88,
+                        524,
+                        92
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                },
+                {
+                  "name": "width_mm",
+                  "value": 60,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        23,
+                        241,
+                        60,
+                        270
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        68,
+                        139,
+                        74,
+                        367
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "height_mm",
+                  "value": 20,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        590,
+                        585,
+                        623,
+                        617
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        564,
+                        558,
+                        570,
+                        640
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_pattern",
+                  "value": "corners",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        132,
+                        148,
+                        179,
+                        197
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        453,
+                        311,
+                        500,
+                        360
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_type",
+                  "value": "counterbore",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_count",
+                  "value": 4,
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "clearance_diameter_mm",
+                  "value": 6.6,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "edge_distance_mm",
+                  "value": 10,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        585,
+                        338,
+                        615,
+                        365
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        123,
+                        450,
+                        150,
+                        477
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "block",
+              "partId": "block",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "cbore_dimension",
+              "partId": "block",
+              "message": "引线文字写明沉孔 Ø11×6.5，但没有单独的 Ø11 与 6.5 位置尺寸；目前仅按文字取值，且未明确沉孔所在面（草图只画出一侧）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    609,
+                    52,
+                    1103,
+                    83
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corner_radius",
+              "partId": "block",
+              "message": "俯视图四角画成圆角但无 R 标注，需俯视图角部放大或注明圆角半径。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "安装块 MOUNTING BLOCK（100×60×20，6061-T6）",
+          "parts": [
+            {
+              "id": "block",
+              "name": "安装块",
+              "kind": "custom",
+              "family": "block",
+              "function": "承载并固定附件的矩形安装块，四角带沉孔通孔",
+              "process": "铣削",
+              "material": "6061-T6",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                },
+                {
+                  "imageId": "view",
+                  "box": [
+                    119,
+                    558,
+                    522,
+                    640
+                  ]
+                }
+              ],
+              "params": [
+                {
+                  "name": "length_mm",
+                  "value": 100,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        290,
+                        77,
+                        320,
+                        104
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        119,
+                        88,
+                        524,
+                        92
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                },
+                {
+                  "name": "width_mm",
+                  "value": 60,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        23,
+                        241,
+                        60,
+                        270
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        68,
+                        139,
+                        74,
+                        367
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "height_mm",
+                  "value": 20,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        590,
+                        585,
+                        623,
+                        617
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        564,
+                        558,
+                        570,
+                        640
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_pattern",
+                  "value": "corners",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        132,
+                        148,
+                        179,
+                        197
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        453,
+                        311,
+                        500,
+                        360
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_type",
+                  "value": "counterbore",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_count",
+                  "value": 4,
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "clearance_diameter_mm",
+                  "value": 6.6,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "edge_distance_mm",
+                  "value": 10,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        585,
+                        338,
+                        615,
+                        365
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        123,
+                        450,
+                        150,
+                        477
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "block",
+              "partId": "block",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "cbore_dimension",
+              "partId": "block",
+              "message": "引线文字写明沉孔 Ø11×6.5，但没有单独的 Ø11 与 6.5 位置尺寸；目前仅按文字取值，且未明确沉孔所在面（草图只画出一侧）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    609,
+                    52,
+                    1103,
+                    83
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corner_radius",
+              "partId": "block",
+              "message": "俯视图四角画成圆角但无 R 标注，需俯视图角部放大或注明圆角半径。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "安装块 MOUNTING BLOCK（100×60×20，6061-T6）",
+          "parts": [
+            {
+              "id": "block",
+              "name": "安装块",
+              "kind": "custom",
+              "family": "block",
+              "function": "承载并固定附件的矩形安装块，四角带沉孔通孔",
+              "process": "铣削",
+              "material": "6061-T6",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                },
+                {
+                  "imageId": "view",
+                  "box": [
+                    119,
+                    558,
+                    522,
+                    640
+                  ]
+                }
+              ],
+              "params": [
+                {
+                  "name": "length_mm",
+                  "value": 100,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        290,
+                        77,
+                        320,
+                        104
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        119,
+                        88,
+                        524,
+                        92
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                },
+                {
+                  "name": "width_mm",
+                  "value": 60,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        23,
+                        241,
+                        60,
+                        270
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        68,
+                        139,
+                        74,
+                        367
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "height_mm",
+                  "value": 20,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        590,
+                        585,
+                        623,
+                        617
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        564,
+                        558,
+                        570,
+                        640
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_pattern",
+                  "value": "corners",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        132,
+                        148,
+                        179,
+                        197
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        453,
+                        311,
+                        500,
+                        360
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_type",
+                  "value": "counterbore",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_count",
+                  "value": 4,
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "clearance_diameter_mm",
+                  "value": 6.6,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "edge_distance_mm",
+                  "value": 10,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        585,
+                        338,
+                        615,
+                        365
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        123,
+                        450,
+                        150,
+                        477
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "block",
+              "partId": "block",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "cbore_dimension",
+              "partId": "block",
+              "message": "引线文字写明沉孔 Ø11×6.5，但没有单独的 Ø11 与 6.5 位置尺寸；目前仅按文字取值，且未明确沉孔所在面（草图只画出一侧）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    609,
+                    52,
+                    1103,
+                    83
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corner_radius",
+              "partId": "block",
+              "message": "俯视图四角画成圆角但无 R 标注，需俯视图角部放大或注明圆角半径。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "安装块 MOUNTING BLOCK（100×60×20，6061-T6）",
+          "parts": [
+            {
+              "id": "block",
+              "name": "安装块",
+              "kind": "custom",
+              "family": "block",
+              "function": "承载并固定附件的矩形安装块，四角带沉孔通孔",
+              "process": "铣削",
+              "material": "6061-T6",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                },
+                {
+                  "imageId": "view",
+                  "box": [
+                    119,
+                    558,
+                    522,
+                    640
+                  ]
+                }
+              ],
+              "params": [
+                {
+                  "name": "length_mm",
+                  "value": 100,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        290,
+                        77,
+                        320,
+                        104
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        119,
+                        88,
+                        524,
+                        92
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                },
+                {
+                  "name": "width_mm",
+                  "value": 60,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        23,
+                        241,
+                        60,
+                        270
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        68,
+                        139,
+                        74,
+                        367
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "height_mm",
+                  "value": 20,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        590,
+                        585,
+                        623,
+                        617
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        564,
+                        558,
+                        570,
+                        640
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_pattern",
+                  "value": "corners",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        132,
+                        148,
+                        179,
+                        197
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        453,
+                        311,
+                        500,
+                        360
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_type",
+                  "value": "counterbore",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_count",
+                  "value": 4,
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "clearance_diameter_mm",
+                  "value": 6.6,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "edge_distance_mm",
+                  "value": 10,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        585,
+                        338,
+                        615,
+                        365
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        123,
+                        450,
+                        150,
+                        477
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "block",
+              "partId": "block",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "cbore_dimension",
+              "partId": "block",
+              "message": "引线文字写明沉孔 Ø11×6.5，但没有单独的 Ø11 与 6.5 位置尺寸；目前仅按文字取值，且未明确沉孔所在面（草图只画出一侧）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    609,
+                    52,
+                    1103,
+                    83
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corner_radius",
+              "partId": "block",
+              "message": "俯视图四角画成圆角但无 R 标注，需俯视图角部放大或注明圆角半径。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "安装块 MOUNTING BLOCK（100×60×20，6061-T6）",
+          "parts": [
+            {
+              "id": "block",
+              "name": "安装块",
+              "kind": "custom",
+              "family": "block",
+              "function": "承载并固定附件的矩形安装块，四角带沉孔通孔",
+              "process": "铣削",
+              "material": "6061-T6",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                },
+                {
+                  "imageId": "view",
+                  "box": [
+                    119,
+                    558,
+                    522,
+                    640
+                  ]
+                }
+              ],
+              "params": [
+                {
+                  "name": "length_mm",
+                  "value": 100,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        290,
+                        77,
+                        320,
+                        104
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        119,
+                        88,
+                        524,
+                        92
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                },
+                {
+                  "name": "width_mm",
+                  "value": 60,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        23,
+                        241,
+                        60,
+                        270
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        68,
+                        139,
+                        74,
+                        367
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "height_mm",
+                  "value": 20,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        590,
+                        585,
+                        623,
+                        617
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        564,
+                        558,
+                        570,
+                        640
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_pattern",
+                  "value": "corners",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        132,
+                        148,
+                        179,
+                        197
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        453,
+                        311,
+                        500,
+                        360
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_type",
+                  "value": "counterbore",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "hole_count",
+                  "value": 4,
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "clearance_diameter_mm",
+                  "value": 6.6,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        609,
+                        52,
+                        1103,
+                        83
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "edge_distance_mm",
+                  "value": 10,
+                  "unit": "mm",
+                  "source": "user",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        585,
+                        338,
+                        615,
+                        365
+                      ]
+                    },
+                    {
+                      "imageId": "view",
+                      "box": [
+                        123,
+                        450,
+                        150,
+                        477
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "block",
+              "partId": "block",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "cbore_dimension",
+              "partId": "block",
+              "message": "引线文字写明沉孔 Ø11×6.5，但没有单独的 Ø11 与 6.5 位置尺寸；目前仅按文字取值，且未明确沉孔所在面（草图只画出一侧）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    609,
+                    52,
+                    1103,
+                    83
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corner_radius",
+              "partId": "block",
+              "message": "俯视图四角画成圆角但无 R 标注，需俯视图角部放大或注明圆角半径。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    114,
+                    139,
+                    525,
+                    367
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "retry",
+        "retry",
+        "retry",
+        "retry",
+        "stop"
+      ],
+      "message": "Observed regions:"
+    },
+    "opposite": {
+      "prompt": "按附图（1 张）反求这个零件",
+      "expected": "The same plan citing only observed feature and text boxes is accepted as the block alone.",
+      "fixture": {
+        "route": "image-plan",
+        "image": "images/block-sketch-plain.png",
+        "observation": {
+          "width": 1500,
+          "height": 900,
+          "kind": "sketch",
+          "view": {
+            "value": "top",
+            "confidence": 0.75
+          },
+          "features": [
+            {
+              "kind": "body",
+              "box": [
+                114,
+                139,
+                525,
+                367
+              ],
+              "note": "top-view rectangular body silhouette with four corner holes"
+            },
+            {
+              "kind": "body",
+              "box": [
+                119,
+                558,
+                522,
+                640
+              ],
+              "note": "side-view rectangular body silhouette showing thickness"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                132,
+                148,
+                179,
+                197
+              ],
+              "note": "top-left counterbored through hole of 4x pattern"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                453,
+                148,
+                500,
+                197
+              ],
+              "note": "top-right counterbored through hole of 4x pattern"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                132,
+                311,
+                179,
+                360
+              ],
+              "note": "bottom-left counterbored through hole of 4x pattern"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                453,
+                311,
+                500,
+                360
+              ],
+              "note": "bottom-right counterbored through hole of 4x pattern"
+            }
+          ],
+          "texts": [
+            {
+              "text": "100",
+              "box": [
+                290,
+                77,
+                320,
+                104
+              ],
+              "dimension": true,
+              "measures": "overall length of top view, horizontal extent between outer edges"
+            },
+            {
+              "text": "60",
+              "box": [
+                23,
+                241,
+                60,
+                270
+              ],
+              "dimension": true,
+              "measures": "overall width of top view, vertical extent between outer edges"
+            },
+            {
+              "text": "10",
+              "box": [
+                585,
+                338,
+                615,
+                365
+              ],
+              "dimension": true,
+              "measures": "vertical edge distance from lower hole centerline to bottom edge of top view"
+            },
+            {
+              "text": "10",
+              "box": [
+                123,
+                450,
+                150,
+                477
+              ],
+              "dimension": true,
+              "measures": "horizontal edge distance from left hole centerline to left edge of top view"
+            },
+            {
+              "text": "20",
+              "box": [
+                590,
+                585,
+                623,
+                617
+              ],
+              "dimension": true,
+              "measures": "overall thickness/height of side view"
+            },
+            {
+              "text": "4×Ø6.6 thru, counterbore Ø11×6.5",
+              "box": [
+                609,
+                52,
+                1103,
+                83
+              ],
+              "dimension": true,
+              "measures": "leader points to one of four holes; specifies Ø6.6 through hole, Ø11 counterbore diameter, and 6.5 counterbore depth"
+            },
+            {
+              "text": "hand sketch, MOUNTING BLOCK 6061-T6 units mm",
+              "box": [
+                48,
+                840,
+                680,
+                869
+              ],
+              "dimension": false,
+              "measures": "title, material, and units note"
+            }
+          ],
+          "scaleRefs": [
+            {
+              "kind": "stated_dimension",
+              "description": "100 mm overall length of top view",
+              "box": [
+                119,
+                88,
+                524,
+                92
+              ],
+              "axis": "x",
+              "planar": true,
+              "lengthMm": 100
+            },
+            {
+              "kind": "stated_dimension",
+              "description": "60 mm overall width of top view",
+              "box": [
+                68,
+                139,
+                74,
+                367
+              ],
+              "axis": "y",
+              "planar": true,
+              "lengthMm": 60
+            },
+            {
+              "kind": "stated_dimension",
+              "description": "20 mm overall thickness/height of side view",
+              "box": [
+                564,
+                558,
+                570,
+                640
+              ],
+              "axis": "y",
+              "planar": true,
+              "lengthMm": 20
+            },
+            {
+              "kind": "stated_dimension",
+              "description": "10 mm horizontal edge distance from left edge to hole centerline",
+              "box": [
+                119,
+                421,
+                155,
+                425
+              ],
+              "axis": "x",
+              "planar": true,
+              "lengthMm": 10
+            },
+            {
+              "kind": "stated_dimension",
+              "description": "10 mm vertical edge distance from bottom edge to hole centerline",
+              "box": [
+                534,
+                336,
+                540,
+                367
+              ],
+              "axis": "y",
+              "planar": true,
+              "lengthMm": 10
+            }
+          ],
+          "summary": "Hand sketch of a rectangular mounting block shown in top and side views with four counterbored through holes and stated dimensions."
+        },
+        "plans": [
+          {
+            "name": "安装块 MOUNTING BLOCK（100×60×20，6061-T6）",
+            "parts": [
+              {
+                "id": "block",
+                "name": "安装块",
+                "kind": "custom",
+                "family": "block",
+                "function": "承载并固定附件的矩形安装块，四角带沉孔通孔",
+                "process": "铣削",
+                "material": "6061-T6",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      114,
+                      139,
+                      525,
+                      367
+                    ]
+                  },
+                  {
+                    "imageId": "view",
+                    "box": [
+                      119,
+                      558,
+                      522,
+                      640
+                    ]
+                  }
+                ],
+                "params": [
+                  {
+                    "name": "length_mm",
+                    "value": 100,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          290,
+                          77,
+                          320,
+                          104
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "width_mm",
+                    "value": 60,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          23,
+                          241,
+                          60,
+                          270
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "height_mm",
+                    "value": 20,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          590,
+                          585,
+                          623,
+                          617
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "hole_pattern",
+                    "value": "corners",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          132,
+                          148,
+                          179,
+                          197
+                        ]
+                      },
+                      {
+                        "imageId": "view",
+                        "box": [
+                          453,
+                          311,
+                          500,
+                          360
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "hole_type",
+                    "value": "counterbore",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          609,
+                          52,
+                          1103,
+                          83
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "hole_count",
+                    "value": 4,
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          609,
+                          52,
+                          1103,
+                          83
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "clearance_diameter_mm",
+                    "value": 6.6,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          609,
+                          52,
+                          1103,
+                          83
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "edge_distance_mm",
+                    "value": 10,
+                    "unit": "mm",
+                    "source": "user",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          585,
+                          338,
+                          615,
+                          365
+                        ]
+                      },
+                      {
+                        "imageId": "view",
+                        "box": [
+                          123,
+                          450,
+                          150,
+                          477
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "instances": [
+              {
+                "id": "block",
+                "partId": "block",
+                "qty": 1
+              }
+            ],
+            "mates": [],
+            "imageGaps": [
+              {
+                "id": "cbore_dimension",
+                "partId": "block",
+                "message": "引线文字写明沉孔 Ø11×6.5，但没有单独的 Ø11 与 6.5 位置尺寸；目前仅按文字取值，且未明确沉孔所在面（草图只画出一侧）。",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      609,
+                      52,
+                      1103,
+                      83
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "corner_radius",
+                "partId": "block",
+                "message": "俯视图四角画成圆角但无 R 标注，需俯视图角部放大或注明圆角半径。",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      114,
+                      139,
+                      525,
+                      367
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outcomes": [
+          "accepted"
+        ],
+        "parts": [
+          [
+            "custom",
+            "block",
+            1
+          ]
+        ]
+      }
+    },
+    "image": "images/block-sketch-plain.png"
   }
 ]

@@ -85,5 +85,7 @@
   "A-bench-vise": {"parts":{"trapezoidal_screw":1,"trapezoidal_nut":1}},
   "A-inline4-engine": {"parts":{"engine_block":1,"crankshaft":1,"piston":4,"connecting_rod":4,"cylinder_head":1,"camshaft":null}},
   "E1-inline4-detailed": {"parts":{"engine_block":1,"main_bearing_cap":5,"oil_pan":1,"cylinder_head":1,"camshaft":2,"valve_cover":1,"crankshaft":1,"flywheel":1,"connecting_rod":4,"piston":4,"piston_pin":4}},
-  "E2-inline4-concept": {"parts":{"engine_block":1,"main_bearing_cap":null,"oil_pan":1,"cylinder_head":1,"camshaft":2,"valve_cover":1,"crankshaft":1,"flywheel":1,"connecting_rod":4,"piston":4,"piston_pin":4},"unknown":["The number of main bearing caps is not specified."]}
+  "E2-inline4-concept": {"parts":{"engine_block":1,"main_bearing_cap":null,"oil_pan":1,"cylinder_head":1,"camshaft":2,"valve_cover":1,"crankshaft":1,"flywheel":1,"connecting_rod":4,"piston":4,"piston_pin":4},"unknown":["The number of main bearing caps is not specified."]},
+  "block-sketch": {"parts":{"block":1},"unknown":["The hole callout names ISO 4762 screws the holes fit; whether they are delivered is not stated, so they are neither required nor counted as extra."]},
+  "block-plain": {"parts":{"block":1},"closed":true}
 }

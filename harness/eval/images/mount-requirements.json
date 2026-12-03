@@ -1,0 +1,13 @@
+{
+  "id": "M7-hub-mount",
+  "requirements": [
+    {"id":"radius-1","target":"mount/hole circle, bolt 1 of 4 by ascending radius","condition":"installed, about flange datum Z","unit":"mm","basis":"Fixed interface control: four sites on Ø120, ±0.01 mm numerical allowance; not an inferred photo tolerance","expected":{"min":59.99,"max":60.01}},
+    {"id":"radius-2","target":"mount/hole circle, bolt 2 of 4 by ascending radius","condition":"installed, about flange datum Z","unit":"mm","basis":"Same four-site Ø120 fixture","expected":{"min":59.99,"max":60.01}},
+    {"id":"radius-3","target":"mount/hole circle, bolt 3 of 4 by ascending radius","condition":"installed, about flange datum Z","unit":"mm","basis":"Same four-site Ø120 fixture","expected":{"min":59.99,"max":60.01}},
+    {"id":"radius-4","target":"mount/hole circle, bolt 4 of 4 by ascending radius","condition":"installed, about flange datum Z","unit":"mm","basis":"Same four-site Ø120 fixture","expected":{"min":59.99,"max":60.01}},
+    {"id":"mount_joint:fit","target":"mount.holes / mount_bolts.thread","condition":"installed","unit":"status","basis":"Fixture calls for ISO 4762 M12 fasteners fitting the mounting interface","expected":{"equals":"pass"}},
+    {"id":"mount_joint:count","target":"mount.holes / mount_bolts.thread","condition":"installed","unit":"status","basis":"All four clamping sites must have a screw","expected":{"equals":"pass"}},
+    {"id":"assembly:interference","target":"mount / mount_bolts","condition":"static installed pose","unit":"status","basis":"No solid interference in this pose","expected":{"equals":"pass"}},
+    {"id":"axial-retention","target":"hub / bearing axial stop","condition":"installed","unit":"status","basis":"Engineering acceptance of the complete hub needs retention evidence; mounting-interface fixture deliberately omits it","expected":{"equals":"pass"}}
+  ]
+}

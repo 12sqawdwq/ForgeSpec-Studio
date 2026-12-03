@@ -16,11 +16,12 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
+from . import survey
 from . import rules as RL
 from .rules import expr as rule_expr
 from .engine import crank_flange_inner_face
 from .engine import layout as engine_layout
-from .families import FAMILIES, hole_frames, hole_sets, interfaces, part_frames, pin_hole_x, resolve_family
+from .families import FAMILIES, TYPICAL_SIZES, hole_frames, hole_sets, interfaces, part_frames, pin_hole_x, resolve_family
 from .flatten import flatten, is_hierarchical
 from .spec import DesignSpec, Gap, Mate, MateEnd, Param, PartDef, Question, QuestionOption, dump
 
@@ -29,6 +30,7 @@ HOLE_ALIASES = {
     "hole", "holes", "hole_pattern", "counterbore", "counterbores", "counterbored_holes", "clearance_hole",
     "clearance_holes", "mounting_holes", "bolt_holes", "tapped_holes", "threaded_holes", "corner_holes",
 }
+FACE_NAMES = {"top", "bottom", "front", "back", "left", "right", "face", "top_face", "bottom_face"}
 STANDARD_INTERFACES = {
     "screw": [("axis", "axis"), ("head_seat", "plane"), ("thread", "thread")],
     "nut": [("axis", "axis"), ("seat", "plane"), ("thread", "thread"), ("top", "plane"), ("bottom", "plane")],
@@ -76,6 +78,8 @@ class Ctx:
     errors: list[str] = field(default_factory=list)
     on_axis: dict[str, str] = field(default_factory=dict)  # stack item instance -> instance it runs along
     warnings: list[str] = field(default_factory=list)
+    surveys: dict[tuple[str, str], tuple] = field(default_factory=dict)
+    estimated: bool = False  # unscaled photo reverse survey: fill missing dimensions with family typicals
 
     def drop_gap(self, part_id: str, param: str) -> None:
         ids = {g.id for g in self.gaps if g.partId == part_id and g.param == param}
@@ -139,7 +143,7 @@ def _material_class(material: str | None) -> str | None:
     return None
 
 
-def analyze(raw: dict[str, Any]) -> dict[str, Any]:
+def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part_ids: list[str] | None = None) -> dict[str, Any]:
     """Analyze a design; subassemblies are flattened first. The result's design keeps the
     hierarchy; `flat` (only for hierarchical designs) is what build places and checks."""
     try:
@@ -149,6 +153,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
 
     flat = flatten(design) if is_hierarchical(design) else None
     ctx = Ctx(design=flat.design if flat else design, parts={}, inst_part={}, inst_qty={})
+    ctx.estimated = bool(design.estimated)
     if flat:
         ctx.errors.extend(flat.errors)
         ctx.on_axis = flat.on_axis
@@ -159,6 +164,19 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         _retarget_mounts(ctx)
         _complete_bolted_joints(ctx)
         _collect_links(ctx)
+        observations = {i['id']: i['observation'] for i in images or [] if i.get('observation')}
+        evidence = {(part.id, p.name): p for part in ctx.design.parts for p in part.params if p.evidence}
+        for (part_id, name), p in evidence.items():
+            if observations and name.endswith('_mm') and (affected_part_ids is None or part_id in affected_part_ids):
+                p.measurement = survey.measure(p.evidence, observations, p.measurement)
+            if p.measurement and p.measurement.samples:
+                family = ctx.families.get(part_id)
+                resolved = survey.resolve(p.measurement, name, family)
+                ctx.surveys[part_id, name] = resolved
+                # Inheritance reads upstream dimensions before family normalization.
+                if family and p.source != 'user' and any(s.name == name and s.unit == 'mm' for s in FAMILIES[family].params):
+                    p.value, p.rule, issue = resolved
+                    p.source = 'missing' if issue == 'survey.conflict' else 'derived' if p.rule else 'measured'
         _inherit_params(ctx)
     if not ctx.errors:
         for part in ctx.design.parts:
@@ -180,6 +198,17 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
         _check_mates(ctx)
         _layout_axis_offsets(ctx)
         _check_locating(ctx)
+        for part in ctx.design.parts:
+            for p in part.params:
+                original = evidence.get((part.id, p.name))
+                if original:
+                    p.evidence, p.measurement = original.evidence, original.measurement
+    for item in design.imageGaps or []:
+        gid = f"image:{item.id}"
+        ctx.gaps.append(Gap(id=gid, partId=item.partId, kind="missing", message=item.message,
+                            required=True, ruleId="image.unresolved", evidence=item.evidence))
+        ctx.questions.append(Question(id=f"q:{gid}", gapIds=[gid], partId=item.partId, text=item.message,
+                                      why="A shape or interface cannot be identified from the available views."))
     ready = not ctx.errors and not any(g.required for g in ctx.gaps)
     extra: dict[str, Any] = {}
     if flat:
@@ -237,7 +266,7 @@ def _validate_structure(ctx: Ctx) -> None:
                 continue
             part.family = fam
             ctx.families[part.id] = fam
-    if not d.assembly.instances:
+    if not d.assembly.instances and (d.parts or not d.imageGaps):
         ctx.errors.append("assembly.instances is empty: add one instance per part")
     for inst in d.assembly.instances:
         if inst.id in ctx.inst_part:
@@ -314,6 +343,11 @@ def _collect_links(ctx: Ctx) -> None:
         if fam and iface.lower() in HOLE_ALIASES:
             iface = FAMILIES[fam].hole_interfaces[0] if FAMILIES[fam].hole_interfaces else iface
             h.interface = iface
+        elif fam and FAMILIES[fam].hole_interfaces and mate.type == "fastened" and kinds[fast[0]] == "screw" and iface.lower() in FACE_NAMES:
+            # a screw fastened to a holed part's face (block.top) goes through its holes, not one frame on the face
+            iface = FAMILIES[fam].hole_interfaces[0]
+            ctx.warnings.append(f"mate '{mate.id}': {f.instanceId} fastened to {h.instanceId}.{h.interface}; using its holes '{iface}'")
+            h.interface = iface
         ctx.links.append(Link(mate.id, f.instanceId, ctx.inst_part[f.instanceId], h.instanceId, hole_part.id, iface))
 
 
@@ -355,7 +389,9 @@ def _inherit_params(ctx: Ctx) -> None:
     def overridable(part: PartDef, name: str) -> bool:
         given = next((p for p in part.params if p.name == name), None)
         # a model guess (source default) on a part that bolts to another must not break the shared layout
-        return given is None or given.value in (None, "") or given.source == "default" or (given.source == "derived" and (given.rule or "").startswith(INHERITED))
+        return (given is None or given.value in (None, "") or given.source == "default" or
+                (given.measurement is not None and given.source != "user") or
+                (given.source == "derived" and (given.rule or "").startswith(INHERITED)))
 
     # Bolt holes take the thread size of the screws the model fastened to them, so the size lives in one place.
     for link in ctx.links:
@@ -552,17 +588,55 @@ def _head_standard_for(ctx: Ctx, part_id: str) -> str | None:
     return None
 
 
+def _survey_param(ctx: Ctx, part: PartDef, target: Param) -> Param:
+    value, rule, issue = ctx.surveys[part.id, target.name]
+    if issue:
+        reason = ("Image measurements disagree beyond their uncertainty." if issue == "survey.conflict" else
+                  "Confirm the image measurement: perspective or pixel uncertainty exceeds the survey tolerance.")
+        options = sorted({round(s.valueMm, 3) for s in target.measurement.samples})
+        ctx.gap(part.id, target.name, "conflict", reason, True,
+                (f"{part.name}: {target.label or target.name} (mm)?", reason,
+                 [(str(v), str(v), i == 0) for i, v in enumerate(options[:4])]), issue)
+    return target.model_copy(update={"value": value, "rule": rule,
+                                     "source": "missing" if value is None else "derived" if rule else "measured"})
+
+
 def _custom_part(ctx: Ctx, part: PartDef) -> None:
     fam_name = ctx.families[part.id]
     fam = FAMILIES[fam_name]
     pb = Params(part)
+    if ctx.estimated:
+        # An unscaled photo gives no real size, so ignore any dimension or hole thread the model
+        # guessed and let the family's typical values below decide them; feature counts and layout stay.
+        pb.user = {k: v for k, v in pb.user.items() if v.source == "user" or not (k.endswith("_mm") or k == "hole_size")}
+    typical = TYPICAL_SIZES.get(fam_name, {}) if ctx.estimated else {}
     known = {p.name for p in fam.params}
     for name in pb.user:
         if name not in known and name not in ("clearance_diameter_mm", "counterbore_diameter_mm", "counterbore_depth_mm", "countersink_diameter_mm", "countersink_depth_mm"):
             ctx.warnings.append(f"part '{part.id}': param '{name}' is not used by family '{fam_name}' and was dropped")
 
+    targets = {p.name: p for p in part.params if p.measurement and (part.id, p.name) in ctx.surveys}
+    for dimension, selector in (("clearance_diameter_mm", "hole_size"), ("pitch_mm", "chain_number")):
+        # Use an observed diameter/pitch only when no known designation or mating fastener decides it.
+        if selector not in known or selector in pb.user or dimension not in targets or dimension in pb.user:
+            continue
+        if selector == 'hole_size' and (any(l.hole_part == part.id for l in ctx.links) or
+                                        any(p.name == 'hole_type' and p.value == 'tapped' for p in part.params)):
+            continue
+        measured = _survey_param(ctx, part, targets[dimension])
+        pb.put(dimension, measured.label or dimension, measured.value, measured.source, rule=measured.rule)
+        if measured.rule:
+            sizes = survey.designations(dimension, measured.value)
+            if len(sizes) == 1:
+                pb.user[selector] = Param(name=selector, value=sizes[0], source="derived", rule=f"{measured.rule} -> {sizes[0]}")
+
     for spec in fam.params:
         given = pb.user.get(spec.name)
+        if spec.name in targets and spec.unit == 'mm' and (not given or given.source == 'default'):
+            p = _survey_param(ctx, part, targets[spec.name])
+            pb.put(spec.name, spec.label, p.value, p.source, spec.unit, p.rule, spec.is_required(pb.values))
+            pb.out[-1].measurement = p.measurement
+            continue
         if given is not None:
             try:
                 value = _coerce(spec.kind, given.value)
@@ -585,9 +659,19 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
                 ctx.gap(part.id, spec.name, "assumption", f"{part.name} 孔类型未指定，按通孔（{spec.default}）处理", False)
             continue
         if required:
+            if spec.name in typical:
+                # Reverse survey without scale: fill the required dimension with the family typical
+                # instead of asking, so the build proceeds and repeated runs match.
+                pb.put(spec.name, spec.label, _coerce(spec.kind, typical[spec.name]), "default", spec.unit, "typical reverse-survey estimate", False)
+                continue
             pb.put(spec.name, spec.label, None, "missing", spec.unit, required=True)
-            question = _missing_question(ctx, part, spec, pb.values)
+            options_values = pb.values
+            if spec.name == "hole_size" and "clearance_diameter_mm" in pb.user:
+                options_values = {**pb.values, "clearance_diameter_mm": pb.user["clearance_diameter_mm"].value}
+            question = _missing_question(ctx, part, spec, options_values)
             ctx.gap(part.id, spec.name, "missing", f"{part.name} 缺少必填参数：{spec.label}", True, question)
+        elif any(p.name == spec.name and p.evidence for p in part.params):
+            pb.put(spec.name, spec.label, None, 'missing', spec.unit)
 
     if fam.hole_interfaces:
         _hole_rules(ctx, part, fam_name, pb)
@@ -735,6 +819,9 @@ def _hole_rules(ctx: Ctx, part: PartDef, fam: str, pb: Params) -> None:
         return
     size = v.get("hole_size")
     if not size:
+        # Keep a stated hole diameter while the size is open: it decides the recommended size.
+        if "clearance_diameter_mm" in pb.user:
+            pb.put("clearance_diameter_mm", "通孔直径", float(pb.user["clearance_diameter_mm"].value), "user")
         return
     t = S.thread(size)
     if not t:
@@ -1379,7 +1466,7 @@ def _limit_rules(ctx: Ctx, part: PartDef) -> None:
     """Per-family range limits: ForgeSpec builds machine parts, not kilometre plates."""
     fam = ctx.families.get(part.id, part.family)
     for p in part.params:
-        if p.source not in ("user", "default") or isinstance(p.value, bool) or not isinstance(p.value, (int, float)):
+        if (p.source not in ("user", "default", "measured") and not p.measurement) or isinstance(p.value, bool) or not isinstance(p.value, (int, float)):
             continue
         value = float(p.value)
         if p.name in COUNT_LIMITS:
@@ -1429,7 +1516,9 @@ def _check_locating(ctx: Ctx) -> None:
         for nxt in adj[todo.pop()] - seen:
             seen.add(nxt)
             todo.append(nxt)
-    missing = [i.id for i in instances if i.id not in seen]
+    # A cited unresolved part is already blocked from building; do not demand an invented mate.
+    unresolved = {g.partId for g in ctx.design.imageGaps or []}
+    missing = [i.id for i in instances if i.id not in seen and i.partId not in unresolved]
     if missing:
         ctx.errors.append(f"instances {', '.join(missing)} are not located: no mate chain connects them to the root instance '{root}'. {LOCATING_HINT}")
     _check_shared_positions(ctx)
@@ -1470,7 +1559,8 @@ def _default_param_assumptions(ctx: Ctx, part: PartDef) -> None:
     proposed = [p for p in part.params if p.source == "default" and p.value is not None and family_defaults.get(p.name) != p.value]
     if proposed:
         listed = ", ".join(f"{p.label or p.name} {S.fmt(float(p.value)) if isinstance(p.value, (int, float)) else p.value}" for p in proposed)
-        ctx.gap(part.id, "dimensions", "assumption", f"{part.name} 的 {len(proposed)} 个尺寸是模型按常见比例假设的：{listed}；可在参数面板修改", False)
+        source = "照片无比例尺，按常见比例估算" if ctx.estimated else "模型按常见比例假设"
+        ctx.gap(part.id, "dimensions", "assumption", f"{part.name} 的 {len(proposed)} 个尺寸{source}：{listed}；可在参数面板修改", False)
 
 
 BORE_PARAMS = {"blade_disk": "bore_diameter_mm", "wheel": "bore_diameter_mm", "spur_gear": "bore_diameter_mm",
