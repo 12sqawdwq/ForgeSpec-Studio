@@ -225,8 +225,9 @@ for (const scenario of regressions) {
         // Recorded decompose arguments against a reviewed observation of a repository image; no model call.
         const { deps } = setup(`${scenario.id}-${n}.db`);
         const state = newState(scenario.id, example.prompt, "faux/test");
-        const bytes = readFileSync(new URL(`../eval/${expected.image}`, import.meta.url)).length;
-        state.images.push({ id: "view", name: expected.image, mime: "image/png", bytes, observation: { model: "reviewed fixture", ...expected.observation } });
+        // A third-party photo that is not redistributed in the repository is replayed from its reviewed observation alone.
+        const bytes = expected.image ? readFileSync(new URL(`../eval/${expected.image}`, import.meta.url)).length : 0;
+        state.images.push({ id: "view", name: expected.image ?? "photo.jpg", mime: expected.image ? "image/png" : "image/jpeg", bytes, observation: { model: "reviewed fixture", ...expected.observation } });
         const decompose = createTools(new DesignSession(deps, state, newInternal())).decompose!;
         const outcomes: string[] = [];
         let last = "";
@@ -242,6 +243,8 @@ for (const scenario of regressions) {
           return [p.kind, p.standard?.standard ?? p.family, qty];
         }), expected.parts, example.expected);
         if (outcomes.at(-1) === "stop") assert.equal(state.design, null);
+        if (expected.requiredGaps) assert.deepEqual(state.gaps.filter(g => g.required).map(g => g.id).sort(), expected.requiredGaps, example.expected);
+        if (expected.measured) assert.deepEqual(state.design!.parts.flatMap(p => p.params.filter(x => x.source === "measured" || (x.source === "derived" && x.measurement?.samples.length)).map(x => `${p.id}.${x.name}`)), expected.measured, example.expected);
       } else {
         assert.equal(expected.route, "standard-build", "no offline replay for this fixture");
         const { app, idle, faux } = setup(`${scenario.id}-standard.db`);
@@ -258,6 +261,46 @@ for (const scenario of regressions) {
     }
   });
 }
+
+test("a photo whose ruler has no readable span reaches an answerable clarify through the session API without a measured size", async () => {
+  // Replays the reviewed observation of session 5a9ca88f as the vision reply. The first decompose is the recorded
+  // plan; the second is a simulated correction (part evidence added), not a recorded model reply.
+  const scenario = regressions.find((c: { id: string }) => c.id === "photo-ruler-part-evidence-loop");
+  const o = scenario.fixture.observation;
+  // The vision model answers in 0-1000 coordinates; these map back to the reviewed pixel boxes exactly.
+  const norm = (b: number[]) => [b[0] * 1000 / o.width, b[1] * 1000 / o.height, b[2] * 1000 / o.width, b[3] * 1000 / o.height];
+  const content = JSON.stringify({ ...o, features: o.features.map((f: { box: number[] }) => ({ ...f, box: norm(f.box) })), scaleRefs: o.scaleRefs.map((r: { box: number[] }) => ({ ...r, box: norm(r.box) })) });
+  const url = `data:application/json,${encodeURIComponent(JSON.stringify({ choices: [{ message: { content } }] }))}`;
+  const { app, idle, faux, sessions } = setup("ruler-clarify.db", { url, key: "test", model: "fixture" });
+  let imageId = "";
+  const withId = (plan: object) => JSON.parse(JSON.stringify(plan).replaceAll('"view"', JSON.stringify(imageId)));
+  faux.setResponses([
+    (ctx) => {
+      imageId = /imageId=([^ ]+)/.exec(JSON.stringify(ctx.messages))![1];
+      return call("decompose", withId(scenario.fixture.plans[4]));
+    },
+    () => call("decompose", withId(scenario.opposite.fixture.plans[0])),
+    call("analyze_gaps"),
+    call("ask_user", { questions: [{ gapIds: ["image:scale_unreadable"], text: "比例尺两个刻度的像素位置和它们代表的长度？", options: [{ label: "补一张带可读刻度的照片", value: "new_photo" }] }] }),
+  ]);
+  const ihdr = Buffer.alloc(16);
+  ihdr.writeUInt32BE(13, 0);
+  ihdr.write("IHDR", 4);
+  ihdr.writeUInt32BE(1280, 8);
+  ihdr.writeUInt32BE(960, 12);
+  const image = Buffer.concat([png(0), ihdr, Buffer.alloc(32)]);
+  const created = (await (await app.request("/api/sessions", json({ prompt: scenario.prompt, images: [upload("photo.png", "image/png", image)] }))).json()) as SessionState;
+  await idle();
+  const s = sessions.get(created.id)!;
+  const decomposes = s.state.transcript.filter((t) => t.tool === "decompose").map((t) => t.text);
+  assert.match(decomposes[0], /rejected — parts\[0\] \(disc\) has no "evidence".*Its params cite/);
+  assert.doesNotMatch(decomposes[1], /rejected/);
+  assert.equal(s.state.phase, "clarify");
+  assert.deepEqual(s.state.questions.map((q) => q.gapIds), [["image:scale_unreadable"]]);
+  // The simulated plan keeps the model's rectangular plate family, which has no outer diameter; no param is measured.
+  assert.deepEqual(s.state.design!.parts[0].params.filter((p) => p.source === "measured" || p.measurement), []);
+  assert.equal((await app.request(`/api/sessions/${s.state.id}/build`, { method: "POST" })).status, 409);
+});
 
 test("fast path only takes standard-part-only briefs", () => {
   assert.equal(parseStandardBrief("M8x30 内六角螺钉 12.9级 10个")?.assembly.instances[0].qty, 10);

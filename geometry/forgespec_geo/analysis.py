@@ -176,7 +176,7 @@ def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part
                 # Inheritance reads upstream dimensions before family normalization.
                 if family and p.source != 'user' and any(s.name == name and s.unit == 'mm' for s in FAMILIES[family].params):
                     p.value, p.rule, issue = resolved
-                    p.source = 'missing' if issue == 'survey.conflict' else 'derived' if p.rule else 'measured'
+                    p.source = 'missing' if p.value is None else 'derived' if p.rule else 'measured'
         _inherit_params(ctx)
     if not ctx.errors:
         for part in ctx.design.parts:

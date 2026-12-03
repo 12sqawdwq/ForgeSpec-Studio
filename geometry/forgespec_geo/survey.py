@@ -82,7 +82,11 @@ def resolve(measurement, name, family):
     value = (hi + lo) / 2
     error = (hi - lo) / 2
     measurement.uncertaintyMm = error
-    if any(s.lowConfidence for s in samples) or error > max(0.5, 0.05 * value):
+    if any(s.lowConfidence for s in samples):
+        # No plane basis (a photo whose scale is not known to lie in the measured plane): the samples stay as
+        # options to confirm, but no millimetre value is written as measured.
+        return None, None, 'survey.uncertain'
+    if error > max(0.5, 0.05 * value):
         return value, None, 'survey.uncertain'
     if name == 'module_mm':
         candidates = [r['module'] for r in library.rows('GB/T 1357') if r['series'] == 'I' and r.get('status') != 'unverified']
