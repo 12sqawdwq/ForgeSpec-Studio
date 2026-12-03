@@ -1,5 +1,21 @@
 # Review Brief: Mechanical CAD Standards Preparation
 
+## Tables on the 243 flagged PDF pages (#41)
+
+[Garbled-page index](garbled-pages.csv) maps the [original scan](https://ampcode.com/threads/T-01a227a6-0acf-7329-a715-c4aebc532ba0#message-M-0356xs0g6qy5aCqX8S9PWj) to 154 printed table numbers. The four volumes contribute 81, 52, 83 and 27 distinct one-based PDF pages respectively. Volume 2 was not part of this scan. Ranges are inclusive and contain only flagged pages, not the whole extent of a table. A page can finish one table and start another (volume 1, p. 189, for example). Read landscape pages rotated clockwise; for an unnumbered continuation follow the table back to its caption in the [sixth-edition volumes](https://github.com/GEQfa/handbook-of-mechanical-design).
+
+None of the suite's explicitly requested `db[].table` numbers occur in this index. Five curated library sources **do** cite flagged pages. The checks below compare the page images to the existing [page transcriptions](../../geometry/forgespec_geo/data/handbook/ocr/) and [runtime library](../../geometry/forgespec_geo/data/library/). They cover the named cells, not every cell on the page. No new numerical transcription was needed for these cases.
+
+| Volume / PDF page | Printed table | Cells checked against the page image |
+|---|---|---|
+| 1 / 1269 | 3-1-79 | Channel 10: h 100, b 48, d 5.3, t 8.5, r 8.5, r₁ 4.2 mm; mass 10.007 kg/m. `steel-sections.csv` lists b before h. |
+| 3 / 757 | 13-1-26 | 16 mm screw, DF fixed end: d 12, M12×1, d₁ 10, L₁ 44, L₂ 14, L 82 mm. L₁ is 54 for TFT and 64 for QFC; these are not interchangeable. |
+| 3 / 808 | 14-1-9 | A groove, not SPA: b_d 11, h_a min 2.75, h_f min 8.7, e 15, d_d min 75 mm. The groove is 34° through 118 mm, then 38°. |
+| 3 / 820–823 | 14-1-19 | At 1450 rpm and ratio 1: SPZ/63 = 0.93, SPA/90 = 2.02, SPB/140 = 5.19, SPC/224 = 13.22 kW. The speed columns differ between pages; match the speed heading rather than the column index. |
+| 4 / 595 | 18-1-31 | Y2-132M-4 B3: A 216, B 178, C 89, D 38, E 80, F 10, G 33, H 132, K 12, AB 270, L 510 mm. Adjacent frame 132S has B 140 and L 470 mm. |
+
+Other entries are a caption index, not validated runtime data. For instance, 13-2-5 on volume 3 p. 793 describes friction-wheel drives, not a belt rating. Do not fill missing values from the index or treat catalogue dimensions as interchangeable with a fixed-input design.
+
 ## Which tables should a calculation or assembly use?
 
 [Table-use triage](l4-l5-triage.csv) indexes the sixth edition by printed table number and one-based PDF page. `cohort` preserves the original L4, L5 or unassigned priority selection; it is not a verdict on use. Join on `table` to [tables.csv](tables.csv) for the raw file or [unassigned.csv](unassigned.csv) for the priority decision.

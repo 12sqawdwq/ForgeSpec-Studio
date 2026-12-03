@@ -40,9 +40,23 @@ jobs:
       - run: uv run --frozen pytest -q tests/test_handbook_suite.py tests/test_standards_db.py tests/test_library.py tests/test_rules.py
 
   geometry:
-    name: Geometry (CAD build and checks)
+    name: Geometry (${{ matrix.group }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: full builds and oil pan
+            tests: tests/test_assemblies.py -k 'complex_assemblies or oil_pan'
+          - group: remaining assembly checks
+            tests: tests/test_assemblies.py -k 'not (complex_assemblies or oil_pan)'
+          - group: components and fluid power
+            tests: tests/test_geometry.py tests/test_springs.py tests/test_lead_screws.py tests/test_ball_screws.py tests/test_arrangements.py tests/test_linear_guides.py tests/test_hydraulics.py tests/test_manifolds.py tests/test_tanks.py tests/test_pneumatics.py tests/test_piping.py
+          - group: reducers and machinery
+            tests: tests/test_sections.py tests/test_process_parts.py tests/test_unit_supports.py tests/test_planar.py tests/test_gear_pump_rotors.py tests/test_p17_reducers.py tests/test_hoisting.py tests/test_mounts.py tests/test_workshop.py tests/test_brakes.py
+          - group: transmissions and joints
+            tests: tests/test_belts.py tests/test_chains.py tests/test_couplings.py tests/test_fasteners.py tests/test_fits.py tests/test_gears.py tests/test_housings.py tests/test_lubrication.py tests/test_plain.py tests/test_rivets.py tests/test_seals.py tests/test_slewing.py tests/test_timing.py
     defaults:
       run:
         working-directory: geometry
@@ -50,14 +64,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
-      - run: uv run --frozen pytest -q tests/test_geometry.py tests/test_assemblies.py tests/test_springs.py tests/test_lead_screws.py tests/test_ball_screws.py tests/test_arrangements.py tests/test_linear_guides.py tests/test_hydraulics.py tests/test_manifolds.py tests/test_tanks.py tests/test_pneumatics.py tests/test_piping.py
-      - run: uv run --frozen pytest -q tests/test_sections.py tests/test_process_parts.py tests/test_unit_supports.py tests/test_planar.py
-      - run: uv run --frozen pytest -q tests/test_gear_pump_rotors.py
-      - run: uv run --frozen pytest -q tests/test_p17_reducers.py
-      - run: uv run --frozen pytest -q tests/test_hoisting.py
-      - run: uv run --frozen pytest -q tests/test_mounts.py
-      - run: uv run --frozen pytest -q tests/test_workshop.py
-      - run: uv run --frozen pytest -q tests/test_brakes.py
+      - run: uv run --frozen pytest -q ${{ matrix.tests }}
 
   harness:
     name: Harness

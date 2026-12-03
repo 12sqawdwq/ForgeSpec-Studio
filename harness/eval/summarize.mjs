@@ -2,6 +2,7 @@
 // Usage: node eval/summarize.mjs eval/results/a.json [eval/results/b.json ...]   (Markdown to stdout)
 import { readFileSync } from "node:fs";
 import { recordHistory } from "./history.mjs";
+import { decompositionTotals, scoreDecomposition } from "./decomposition.mjs";
 
 const record = process.argv[2] === "--record";
 const files = process.argv.slice(record ? 3 : 2);
@@ -98,6 +99,18 @@ if (imageRuns.length) {
     const scale = i.dimensions.length ? `${errors.length ? Math.max(...errors).toFixed(3) : 'missing'} (${errors.length}/${i.dimensions.length})` : `unscaled; no measurement: ${i.noMeasuredScale ?? 'unknown'}`;
     lines.push(`| ${r.id}#${r.run} | ${r.style}${r.acceptedIllustrative ? ` (${r.acceptedIllustrative.length} accepted illustrative)` : ''} | ${r.built ? 'yes' : 'no'}; ${r.checksPassed}/${r.checks} | ${i.partsFound}/${i.partsExpected} (${i.partsProposed}) | ${ratio(i.features, 'match')} | ${ratio(i.standards, 'match')} | ${i.mate ?? 'n/a'} / ${i.interference ?? 'not checked'} | ${ratio(i.callouts, 'read')} | ${scale} | ${samples.length ? Math.max(...samples).toFixed(3) : 'no samples'} | ${i.views.map(v => v.verdict).join(', ') || 'insufficient'} | ${r.usage?.costUsd?.toFixed(4) ?? 'unknown'} |`);
   }
+}
+const scores = rows.map(scoreDecomposition);
+const d = decompositionTotals(scores);
+lines.push("", `Decomposition: ${d.correct}/${d.tested} measured items correct; evidence ${d.tested}/${d.required}; annotated sessions ${d.annotated}/${rows.length}.`);
+for (const kind of ['family', 'quantity', 'mate']) {
+  const sub = decompositionTotals(scores.map(s => ({ ...s, items: s.items.filter(x => x.kind === kind) })));
+  lines.push(`- ${kind}: ${sub.correct}/${sub.tested} correct; ${sub.tested}/${sub.required} with evidence.`);
+}
+for (const [i, s] of scores.entries()) {
+  if (!s.annotated) lines.push(`- ${rows[i].id}#${rows[i].run}: unlabelled case`);
+  const exceptions = s.items.filter(x => x.status !== 'correct');
+  if (exceptions.length) lines.push(`- ${rows[i].id}#${rows[i].run}: ${exceptions.map(x => `${x.kind} ${x.target}: ${x.status} (expected ${x.expected ?? 'n/a'}, observed ${x.actual ?? 'n/a'})`).join('; ')}`);
 }
 const parts = [...new Set(all.map(r => r.part).filter(Number.isInteger))].sort((a, b) => a - b);
 if (parts.length) lines.push("", "| handbook part | pass / evaluated | provider errors |", "|---|---|---|");

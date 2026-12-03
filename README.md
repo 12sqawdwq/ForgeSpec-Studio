@@ -284,13 +284,15 @@ Open the URL Vite prints and try:
 
 Plain `pnpm dev` runs the workbench against a built-in mock, without the backend.
 
-Tests: `cd geometry && uv run pytest`, `cd harness && npm test`, `cd web && pnpm test:e2e`. GitHub Actions runs them on every push (`.github/workflows/ci.yml`); the handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
+Tests: `cd geometry && uv run pytest`, `cd harness && npm run typecheck && npm test`, `cd web && pnpm test:e2e`. On pushes to `main` and on pull requests, [CI](.github/workflows/ci.yml) checks the gallery with the harness, runs CAD tests in parallel groups, runs standards tests separately and runs P17 acceptance with the harness. The web job checks types. The handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
 
 To capture a failed or user-reported session without calling a model, run `node harness/eval/capture.mjs <sessionId>` and follow the [regression review and replay instructions](harness/README.md#capture-and-replay-a-regression).
 
 The [handbook catalogue and evaluation instructions](eval/README.md) distinguish exact support from alternatives and describe how to record a commit/model metric baseline without running another session.
 
 Preview the full handbook run without a key: `ONLY=all REPEAT=1 node harness/eval/run.mjs --plan eval/handbook-suite.jsonl`.
+
+Replay the [decomposition metrics](eval/README.md#decomposition-scoring) on saved sessions with `node harness/eval/summarize.mjs harness/eval/results/baseline-tuned.json`. Read the measured score together with its evidence and annotation coverage.
 
 To check a fixed case against independently declared requirements offline, run `node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-observed.json`. See the [evidence format and assembly coverage matrix](eval/README.md#fixed-case-engineering-acceptance). A completed workflow alone does not establish an engineering pass.
 

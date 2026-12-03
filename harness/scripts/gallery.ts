@@ -5,7 +5,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { serve } from "@hono/node-server";
-import type { DesignSpec } from "../../contract/api.ts";
+import type { DesignSpec, Mate as ContractMate } from "../../contract/api.ts";
 import { GeometryClient } from "../src/geometry.ts";
 import { DesignSession, newInternal, newState } from "../src/loop.ts";
 import { modelFromEnv } from "../src/model.ts";
@@ -13,14 +13,14 @@ import { createApp } from "../src/server.ts";
 import { Store } from "../src/store.ts";
 
 type Part = DesignSpec["parts"][number];
-type Mate = [a: string, b: string, type: string, extra?: Record<string, unknown>];
+type Mate = [a: string, b: string, type: ContractMate["type"], extra?: Partial<Pick<ContractMate, "a" | "b" | "angle" | "offset">>];
 
 const custom = (id: string, family: string, params: Record<string, number | string>): Part =>
   ({ id, name: id, kind: "custom", family, material: "steel", interfaces: [],
-     params: Object.entries(params).map(([name, value]) => ({ name, value, source: "user" })) }) as Part;
+     params: Object.entries(params).map(([name, value]) => ({ name, label: name, value, source: "user", required: false })) });
 const std = (id: string, standard: string, designation: string, attributes?: Record<string, string>): Part =>
   ({ id, name: `${standard} ${designation}`, kind: "standard", family: "", interfaces: [], params: [],
-     standard: { standard, designation, attributes } }) as Part;
+     standard: { standard, designation, attributes } });
 
 function spec(name: string, parts: Part[], instances: [id: string, partId: string][] = parts.map((p) => [p.id, p.id]), mates: Mate[] = []): DesignSpec {
   return {
@@ -31,7 +31,7 @@ function spec(name: string, parts: Part[], instances: [id: string, partId: strin
       mates: mates.map(([a, b, type, extra], n) => ({ id: `m${n}`, a: { instanceId: a, interface: "pitch" }, b: { instanceId: b, interface: "pitch" }, type, ...extra })),
     },
     parts,
-  } as DesignSpec;
+  };
 }
 
 const one = (p: Part) => spec(p.name, [p]);
@@ -44,7 +44,7 @@ function rackDrive(): DesignSpec {
   return d;
 }
 // Named-interface mates and instance quantities for the fastener joints.
-const at = (a: string, ai: string, b: string, bi: string, type: string): Mate => [a, b, type, { a: { instanceId: a, interface: ai }, b: { instanceId: b, interface: bi } }];
+const at = (a: string, ai: string, b: string, bi: string, type: ContractMate["type"]): Mate => [a, b, type, { a: { instanceId: a, interface: ai }, b: { instanceId: b, interface: bi } }];
 // A nut placed along a lead screw: offset from the screw's end, a whole number of pitches from the thread start.
 const slide = ([a, b, type, extra]: Mate, offset: number): Mate => [a, b, type, { ...extra, offset }];
 function withQty(d: DesignSpec, qty: Record<string, number>): DesignSpec {
@@ -581,7 +581,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 const store = new Store(join(out, "sessions.db"));
-const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), model: modelFromEnv(), vision: null, store } as any;
+const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), model: modelFromEnv(), store };
 const manifest = [];
 const only = process.env.GALLERY_ONLY?.split(",");
 for (const cat of GALLERY) {
