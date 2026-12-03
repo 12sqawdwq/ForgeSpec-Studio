@@ -52,6 +52,16 @@ The separate [cold spur acceptance controls](docs/p17-cold-review.md) measure ex
 
 `shoe_brake` shows a Ø200 YWZ4 wheel, shoes, arms, spring and simplified Ed23/5 thruster in the closed pose. `jaw_clutch` engages two five-tooth halves on a Ø40 bore, with a guide key in the sliding hub. `disc_brake` models the mounting flange and shaft hub of three handbook examples, not the friction pack. These models check static fit, not braking torque or engagement under load.
 
+### Belt conveyor drive on a welded skid
+
+![Assembled conveyor drive and the same drive with the upper gearbox removed](docs/images/gallery/conveyor-drive.png)
+
+The [fixed drive fixture](geometry/tests/fixtures/conveyor_drive.json) connects a motor through a keyed flexible pin coupling, two spur stages and a straight-tooth gear coupling to the brief's Ø500 mm drum. The drum face is 360 mm wide. The open view removes only the upper gearbox and its four screws. The motor mount uses the Y2-132S-4 B3 dimensions; the LT6-38 coupling uses GB/T 4323 envelope dimensions with illustrative pins and bushes. The drum, straight-tooth sleeve, split plain bearings and welded skid are custom designs.
+
+**Example duty:** assume 750 N effective belt pull while running, 1,125 N at start, at most two starts per hour and 30 minutes running per hour. At 1,450 rpm, 20:80 and 20:100 teeth give 72.5 rpm at the drum, or 1.90 m/s without belt slip. The corresponding drum torques are 187.5 and 281.25 N·m. At an assumed 90% combined efficiency the running load needs 1.58 kW at the motor shaft. A nominal 5.5 kW input is a design assumption, not a verified motor rating or starting curve.
+
+The [STEP test](geometry/tests/test_conveyor_drive.py) checks the three shaft axes, all twelve mounting screws, body interference and tooth engagement at a second pose. The spur generator can fall back to a smaller root fillet when the nominal fillet fails. This fixture does not select equipment from duty, rate the teeth or bearings, size welds, detail coupling retention or lubrication, or include guards. It models the drive unit rather than the belt loop.
+
 ### Hoisting and conveyor parts
 
 ![Single hook, cast sheave block, grooved drum and three-roller trough in the workbench](docs/images/gallery/hoisting.png)

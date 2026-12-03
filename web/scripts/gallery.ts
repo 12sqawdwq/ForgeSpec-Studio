@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
-interface Item { category: string; title: string; slug: string; label: string; sessionId: string; ok: boolean; tilt?: number }
+interface Item { category: string; title: string; slug: string; label: string; sessionId: string; ok: boolean; tilt?: number; cropPercent?: number }
 
 const [manifestPath, outArg, base = "http://127.0.0.1:5199"] = process.argv.slice(2);
 // GALLERY_ONLY=couplings,gears re-renders just those sheets.
@@ -42,7 +42,9 @@ for (const it of items.filter((i) => i.ok)) {
     await page.mouse.up();
     await page.waitForTimeout(1200);
   }
-  await viewer.screenshot({ path: join(tiles, `${it.category}--${it.slug}.png`) });
+  const tile = join(tiles, `${it.category}--${it.slug}.png`);
+  await viewer.screenshot({ path: tile });
+  if (it.cropPercent) execFileSync("magick", ["mogrify", "-gravity", "center", "-crop", `${it.cropPercent}%x${it.cropPercent}%+0+0`, "+repage", tile]);
   console.log(`shot ${it.category}/${it.slug}`);
 }
 await browser.close();

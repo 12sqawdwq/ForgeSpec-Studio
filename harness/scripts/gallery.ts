@@ -141,7 +141,20 @@ function p17(slug: string, lidOff = false): DesignSpec {
   return d;
 }
 
-export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
+export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number; cropPercent?: number }[] }[] = [
+  {
+    category: "conveyor-drive", title: "Belt conveyor drive | fixed reference",
+    items: [false, true].map(open => {
+      const spec: DesignSpec = JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/conveyor_drive.json", import.meta.url), "utf8"));
+      if (open) {
+        const removed = new Set(["lid", "case_bolts"]);
+        spec.parts = spec.parts.filter(p => !removed.has(p.id));
+        spec.assembly.instances = spec.assembly.instances.filter(i => !removed.has(i.id));
+        spec.assembly.mates = spec.assembly.mates.filter(m => !removed.has(m.a.instanceId) && !removed.has(m.b.instanceId));
+      }
+      return { slug: open ? "open" : "assembled", label: open ? "Open gearbox | detail" : "Assembled | 500 mm drive drum", tilt: open ? 150 : 95, cropPercent: open ? 36 : 72, spec };
+    }),
+  },
   {
     category: "p18-lift", title: "Twin worm screw lift | reference design",
     items: [["lower", 0], ["raised", 24]].map(([slug, rise]) => {
@@ -601,7 +614,7 @@ for (const cat of GALLERY) {
     const gaps = await s.buildNow("gallery seed");
     const failed = (s.state.build?.checks ?? []).filter((c) => c.status === "fail").map((c) => `${c.id}: ${c.message}`);
     const ok = !gaps.length && !s.state.error && !!s.state.build?.artifacts.glb;
-    manifest.push({ category: cat.category, title: cat.title, slug: item.slug, tilt: item.tilt, label: item.label, sessionId: s.state.id, ok, failed,
+    manifest.push({ category: cat.category, title: cat.title, slug: item.slug, tilt: item.tilt, cropPercent: item.cropPercent, label: item.label, sessionId: s.state.id, ok, failed,
       problems: [...gaps.map((g) => `gap ${g.partId}.${g.param}`), ...(s.state.error ? [s.state.error] : [])] });
     console.log(`${ok ? (failed.length ? "WARN" : "ok  ") : "FAIL"} ${cat.category}/${item.slug}${failed.length ? ` ${failed.join("; ")}` : ""}${ok ? "" : ` ${JSON.stringify(manifest.at(-1)!.problems)}`}`);
   }
