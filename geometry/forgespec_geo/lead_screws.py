@@ -200,7 +200,7 @@ def nut_frames(v: Values):
             "top": ("plane", [Frame((0, 0, H), UP, PX)])}
 
 
-def nut_generate(v: Values):
+def nut_generate(v: Values, *, flank_allowance_mm: float = 0):
     from bd_warehouse.thread import Thread
     from build123d import Align, Cylinder, Rot
 
@@ -212,8 +212,8 @@ def nut_generate(v: Values):
     # parts to H, left an empty or split union for about 70 table sizes.
     sleeve = Cylinder(D / 2, H, align=mn) - Cylinder(r["D4"] / 2 - 0.05, H, align=mn)
     d2 = r["d2"]
-    teeth = Thread(apex_radius=r["D1"] / 2, apex_width=0.5 * P - (d2 - r["D1"]) * TAN15, root_radius=r["D4"] / 2,
-                   root_width=0.5 * P + (r["D4"] - d2) * TAN15, pitch=P, length=H, end_finishes=("square", "square"))
+    teeth = Thread(apex_radius=r["D1"] / 2, apex_width=0.5 * P - (d2 - r["D1"]) * TAN15 - 2 * flank_allowance_mm, root_radius=r["D4"] / 2,
+                   root_width=0.5 * P + (r["D4"] - d2) * TAN15 - 2 * flank_allowance_mm, pitch=P, length=H, end_finishes=("square", "square"))
     # Half a turn puts the nut's teeth in the screw's grooves when the nut sits a whole number of pitches
     # from the start of the screw thread (see thread_phase in checks).
     return sleeve + Rot(0, 0, 180) * teeth

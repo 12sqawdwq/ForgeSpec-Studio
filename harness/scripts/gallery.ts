@@ -143,6 +143,14 @@ function p17(slug: string, lidOff = false): DesignSpec {
 
 export const GALLERY: { category: string; title: string; items: { slug: string; label: string; spec: DesignSpec; tilt?: number }[] }[] = [
   {
+    category: "p18-lift", title: "Twin worm screw lift | reference design",
+    items: [["lower", 0], ["raised", 24]].map(([slug, rise]) => {
+      const spec: DesignSpec = JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/p18_lift.json", import.meta.url), "utf8"));
+      for (const mate of spec.assembly.mates) if (mate.id === "left_travel" || mate.id === "right_travel") mate.offset! += Number(rise);
+      return { slug: String(slug), label: `${rise} mm travel | 400 x 400 mm table`, tilt: -65, spec };
+    }),
+  },
+  {
     category: "p17-reducers", title: "P17 fixed-input reducer assemblies",
     items: [["spur", "Spur: 125 mm, four 6207 bearings"], ["worm", "Worm below wheel: 100 mm, 40:1"]].map(([slug, label]) => ({
       slug, label, spec: p17(slug),

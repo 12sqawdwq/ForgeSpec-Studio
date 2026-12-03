@@ -1,0 +1,28 @@
+{
+  "name": "Twin worm screw lift, custom reference",
+  "parts": [
+    {"id":"bed","kind":"custom","family":"p18_bed","name":"Common bed and plain seats","material":"cast iron","params":[]},
+    {"id":"shaft","kind":"custom","family":"p18_wormshaft","name":"Common two-worm shaft","material":"steel","params":[]},
+    {"id":"wheel","kind":"custom","family":"p18_wheel_nut","name":"Internally threaded wheel","material":"bronze","params":[]},
+    {"id":"table","kind":"custom","family":"p18_table","name":"400 mm square platform","material":"steel","params":[]},
+    {"id":"cap","kind":"custom","family":"p18_cap","name":"Split bearing cap","material":"cast iron","params":[]},
+    {"id":"bolt","kind":"standard","name":"Cap screw","standard":{"standard":"ISO 4762","designation":"M4x16"},"params":[]},
+    {"id":"screw","kind":"custom","family":"trapezoidal_screw","name":"Translating screw","material":"steel","params":[{"name":"thread","value":"Tr20x4","source":"default"},{"name":"length_mm","value":110,"source":"default"},{"name":"journal_diameter_mm","value":15,"source":"default"},{"name":"journal_length_mm","value":6,"source":"default"},{"name":"stroke_mm","value":24,"source":"default"}]}
+  ],
+  "assembly":{"id":"lift","name":"Gravity-loaded bench lift","instances":[
+    {"id":"bed","partId":"bed","qty":1},{"id":"shaft","partId":"shaft","qty":1},
+    {"id":"caps","partId":"cap","qty":4},{"id":"bolts","partId":"bolt","qty":8},
+    {"id":"wl","partId":"wheel","qty":1},{"id":"wr","partId":"wheel","qty":1},
+    {"id":"sl","partId":"screw","qty":1},{"id":"sr","partId":"screw","qty":1},{"id":"table","partId":"table","qty":1}
+  ],"mates":[
+    {"id":"common_axis","type":"coaxial","a":{"instanceId":"bed","interface":"input"},"b":{"instanceId":"shaft","interface":"input"}},
+    {"id":"cap_mount","type":"coaxial","a":{"instanceId":"bed","interface":"saddles"},"b":{"instanceId":"caps","interface":"datum"}},
+    {"id":"head_seats","type":"fastened","a":{"instanceId":"caps","interface":"bolt_holes"},"b":{"instanceId":"bolts","interface":"head_seat"}},
+    {"id":"bolt_threads","type":"fastened","a":{"instanceId":"bed","interface":"bolt_holes"},"b":{"instanceId":"bolts","interface":"thread"}},
+    {"id":"left_journal","type":"coaxial","a":{"instanceId":"bed","interface":"left"},"b":{"instanceId":"wl","interface":"datum"}},
+    {"id":"right_journal","type":"coaxial","a":{"instanceId":"bed","interface":"right"},"b":{"instanceId":"wr","interface":"datum"}},
+    {"id":"left_travel","type":"coaxial","a":{"instanceId":"wl","interface":"datum"},"b":{"instanceId":"sl","interface":"axis"},"offset":-54},
+    {"id":"right_travel","type":"coaxial","a":{"instanceId":"wr","interface":"datum"},"b":{"instanceId":"sr","interface":"axis"},"offset":-54},
+    {"id":"table_seat","type":"coaxial","a":{"instanceId":"sl","interface":"axis"},"b":{"instanceId":"table","interface":"left_seat"},"offset":104}
+  ]}
+}

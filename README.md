@@ -58,13 +58,19 @@ The separate [cold spur acceptance controls](docs/p17-cold-review.md) measure ex
 
 The `crane_hook` model uses the selected shank dimensions; its bow is a user-sized approximation. `pulley_block` and `rope_drum` use the groove-bottom diameter, not the rope centreline diameter. Supply the block structure and drum flange dimensions. `trough_idler` models three G404 rollers with shaft flats, without the frame or bearings. The centre and wing heights reference different base faces; supply their offset. These are reference models, not certified lifting equipment.
 
-### Shared-shaft lift: nominal travel only
+### Twin worm screw lift: fixed-input reference assembly
+
+![Custom lift in the workbench at the lower and upper ends of its 24 mm stroke](docs/images/gallery/p18-lift.png)
+
+The [fixture](geometry/tests/fixtures/p18_lift.json) implements the brief's 400 × 400 mm platform, two jacks and one synchronizing shaft. Two single-start worms on that shaft turn 40-tooth bronze wheels with integral right-hand Tr20×4 nuts. The screws cannot rotate independently because their upper journals seat in and are welded to the table (weld beads omitted). Gravity seats both wheels against the bed. Four split bearings permit shaft installation; eight ISO 4762 M4×16 screws secure the caps. The open mechanism is for CAD inspection, not operation without guarding.
+
+**Design assumptions, not SWL specifications:** 220 mm jack spacing, 10 mm steel table, 24 mm stroke, 50.3 mm worm centres, 0.06 mm axial allowance per nut flank. GB/T 5796 supplies the nominal thread dimensions. A centred 5 kg payload and 20 kg total moving mass are an illustrative load case (about 98 N per support at rest). An external 120 rpm input would give 12 mm/min and a two-minute upstroke; assume at most one up/down cycle per hour. These are not ratings. The STEP test checks both supports, the nominal and raised seats and a coupled intermediate pose against reversed-motion controls. It does not qualify the drive torque, losses, stiffness, fatigue, lubrication, welds, backdrive restraint or safety under load.
 
 The lift brief fixes a 400 × 400 mm platform, two worm screw jacks and one synchronizing shaft. Compare two proposed SWL arrangements with `python geometry/tools/lift_pair.py 2.5:P:up 2.5:M:up 8`. For eight common input turns the two unloaded outputs would move 8 and 2 mm, respectively: a rigid platform cannot follow both without deformation or slip. The example rejects a mismatched pair; it is not a selection. Specify each jack's rise direction for the **same** positive shaft rotation. Equal signed rates preserve an initially level platform in the ideal motion calculation; they do not establish load sharing, alignment, stroke clearance or stiffness.
 
 At zero turns both displacements are zero, even for mismatched jacks. `nominalRatesMatch` compares signed travel per revolution, not displacement at rest.
 
-Before selecting jacks, specify the total moving load and worst load position, stroke, required lifting speed, duty cycle and available drive. The designer can then choose the jack type and ratio, support spacing, guides, shaft, couplings and platform section. Use handbook vol. 4, tables 18-3-31/32 for mounting dimensions, 18-3-33/34 for travel and rated operating points, and figures 18-3-5 to 18-3-8 for compression limits. No complete lift model is available yet.
+For catalog jack selection, use handbook vol. 4, tables 18-3-31/32 for mounting dimensions, 18-3-33/34 for travel and rated operating points, and figures 18-3-5 to 18-3-8 for compression limits. The custom assembly above does not select a catalog jack.
 
 ### Planar mechanisms
 
