@@ -58,6 +58,14 @@ The separate [cold spur acceptance controls](docs/p17-cold-review.md) measure ex
 
 The `crane_hook` model uses the selected shank dimensions; its bow is a user-sized approximation. `pulley_block` and `rope_drum` use the groove-bottom diameter, not the rope centreline diameter. Supply the block structure and drum flange dimensions. `trough_idler` models three G404 rollers with shaft flats, without the frame or bearings. The centre and wing heights reference different base faces; supply their offset. These are reference models, not certified lifting equipment.
 
+### Shared-shaft lift: nominal travel only
+
+The lift brief fixes a 400 × 400 mm platform, two worm screw jacks and one synchronizing shaft. Compare two proposed SWL arrangements with `python geometry/tools/lift_pair.py 2.5:P:up 2.5:M:up 8`. For eight common input turns the two unloaded outputs would move 8 and 2 mm, respectively: a rigid platform cannot follow both without deformation or slip. The example rejects a mismatched pair; it is not a selection. Specify each jack's rise direction for the **same** positive shaft rotation. Equal signed rates preserve an initially level platform in the ideal motion calculation; they do not establish load sharing, alignment, stroke clearance or stiffness.
+
+At zero turns both displacements are zero, even for mismatched jacks. `nominalRatesMatch` compares signed travel per revolution, not displacement at rest.
+
+Before selecting jacks, specify the total moving load and worst load position, stroke, required lifting speed, duty cycle and available drive. The designer can then choose the jack type and ratio, support spacing, guides, shaft, couplings and platform section. Use handbook vol. 4, tables 18-3-31/32 for mounting dimensions, 18-3-33/34 for travel and rated operating points, and figures 18-3-5 to 18-3-8 for compression limits. No complete lift model is available yet.
+
 ### Planar mechanisms
 
 ![Roller cam, external Geneva wheel and four-bar linkage in the workbench](docs/images/gallery/planar.png)
