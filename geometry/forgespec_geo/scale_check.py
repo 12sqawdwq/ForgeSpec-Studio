@@ -92,15 +92,15 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     values = [texts[i]["text"].strip() for i in labels]
     if not all(NUMBER.match(v) for v in values) or values[0] == values[1]:
         return fail(f"printed values {values} are not two different numbers")
-    units = {t["text"].strip().lower() for t in texts} & {"mm", "cm"}
-    if not units:
+    if not any(t["text"].strip().lower() in ("mm", "cm") for t in texts):
         return fail("no printed mm or cm unit")
 
     rough, offset = _profile(gray, box, axis, margin=max(6, int(0.04 * (b - a))))
     est = _pitch(rough - _smooth(rough, max(9, int((b - a) / 4))))
     if not est:
         return fail("no periodic graduation lines along the span")
-    found, _ = max((_ticks(rough, est, dark) for dark in (True, False)), key=lambda t: t[1])
+    dark = _ticks(rough, est, True)[1] >= _ticks(rough, est, False)[1]
+    found, _ = _ticks(rough, est, dark)
     found = found + offset
     ticks = found[(found >= a - 0.5 * est) & (found <= b + 0.5 * est)]
     pitch = _regular(ticks)
@@ -119,19 +119,51 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
         centre = (t[0] + t[2]) / 2 if axis == "x" else (t[1] + t[3]) / 2
         if abs(centre - end) > 2 * pitch:
             return fail(f"printed value '{texts[i]['text']}' is {abs(centre - end):.0f} px from its span end, beyond two graduations")
-    delta = abs(float(values[1]) - float(values[0]))
-    # Value units the printed unit can mean: numerals in that unit, or a cm-numbered rule whose graduations are mm.
-    lengths = {delta * {"mm": 1, "cm": 10}[u] for u in units} | ({delta * 10} if "mm" in units else set())
-    consistent = sorted(L for L in lengths if any(abs(L / intervals - g) < 1e-6 for g in GRADUATIONS_MM))
-    if len(consistent) != 1:
-        return fail(f"printed values {values} with unit {sorted(units)} over {intervals} graduations give no single mm length")
-    length = consistent[0]
+    along = 0 if axis == "x" else 1
+    cross = 1 - along
+    rows = [(texts[i]["box"][cross], texts[i]["box"][cross + 2]) for i in labels]
+    lo, hi = max(r[0] for r in rows), min(r[1] for r in rows)
+    if (hi <= lo or any(stop - start > 3 * pitch for start, stop in rows)
+            or max(box[cross] - hi, lo - box[cross + 2]) > 2 * pitch):
+        return fail("endpoint annotations do not share a row beside the selected graduations")
+
+    units = set()
+    for i, text in enumerate(texts):
+        t = text["box"]
+        if t[cross] >= hi or t[cross + 2] <= lo:
+            continue
+        word = text["text"].strip().lower()
+        pos = (t[along] + t[along + 2]) / 2
+        if i not in labels and NUMBER.fullmatch(word) and min(abs(pos - ta), abs(pos - tb)) <= 2 * pitch:
+            return fail("ambiguous endpoint annotations on the selected row")
+        if word not in ("mm", "cm", "in", "inch", "inches", '"', "″"):
+            continue
+        if t[cross + 2] - t[cross] > 3 * pitch:
+            return fail("unit annotation has ambiguous row membership")
+        # A legend beyond the cited span must still have the same uninterrupted tick train beneath it.
+        if pos < a or pos > b:
+            ext = list(box)
+            end = a if pos < a else b
+            ext[along], ext[along + 2] = int(min(end, pos)), int(max(end, pos))
+            p, offset = _profile(gray, ext, axis, margin=int(2 * pitch))
+            lines = _ticks(p, pitch, dark)[0] + offset
+            lines = lines[(lines >= min(end, pos) - pitch / 2) & (lines <= max(end, pos) + pitch / 2)]
+            if (not len(lines) or max(min(abs(lines - pos)), min(abs(lines - end))) > pitch / 2
+                    or np.any(abs(np.diff(lines) - pitch) > pitch / 4)):
+                continue
+        units.add(word)
+    if len(units) != 1 or not units <= {"mm", "cm"}:
+        return fail("no unambiguous metric unit annotation on the selected graduation row")
+    unit = units.pop()
+    length = abs(float(values[1]) - float(values[0])) * {"mm": 1, "cm": 10}[unit]
+    if not any(abs(length / intervals - g) < 1e-6 for g in GRADUATIONS_MM):
+        return fail("annotated value difference and unit disagree with the graduation count")
     claimed = ref.get("lengthMm")
     if claimed is not None and abs(claimed - length) > 1e-6 * length:
         return fail(f"claimed {claimed:g} mm disagrees with the printed {values[0]}→{values[1]} ({length:g} mm)")
     return {"ok": True, "lengthMm": length, "ticks": [round(float(ta), 2), round(float(tb), 2)], "intervals": intervals,
-            "graduationMm": length / intervals, "basis": f"printed {values[0]}→{values[1]} {'/'.join(sorted(units))}, "
-            f"{intervals} graduations of {length / intervals:g} mm verified in pixels"}
+            "graduationMm": length / intervals, "basis": f"same-row observation annotations {values[0]}→{values[1]} {unit} "
+            f"(not independent OCR); {intervals} graduation intervals verified in pixels"}
 
 
 def verify(image: bytes, obs: dict) -> list[dict | None]:

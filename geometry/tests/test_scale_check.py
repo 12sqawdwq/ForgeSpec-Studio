@@ -112,3 +112,31 @@ def test_an_unverified_photo_ruler_leaves_the_size_missing_and_asks_why():
     _, p = spacer(unchecked, [847, 296, 1253, 308])
     assert p["source"] == "missing" and not p["measurement"]["samples"]
     assert "not checked against the image" in p["measurement"]["rejected"][0]
+
+
+@pytest.mark.parametrize("move", ["none", "remote unit", "adjacent row", "conflicting rows", "wrong end row", "beyond rule"])
+def test_same_photo_different_annotation_membership(move):
+    obs = caliper([368, 296, 766, 308], planar=True)
+    texts = obs["texts"]
+    texts[0]["text"], texts[1]["text"], texts[2]["text"] = "20", "70", "mm"
+    # Counterfactual annotations, not OCR: all six observations use identical pixels and strings.
+    if move == "remote unit":
+        texts[2]["box"] = [1441, 600, 1468, 612]
+    elif move == "adjacent row":
+        texts[2]["box"] = [1441, 255, 1468, 268]
+    elif move == "conflicting rows":
+        texts[3]["box"] = [1456, 273, 1474, 286]
+    elif move == "wrong end row":
+        texts[1]["box"] = [751, 255, 761, 268]
+    elif move == "beyond rule":
+        texts[2]["box"] = [1920, 272, 1947, 284]
+    c = checked(CALIPER, obs)
+    result, p = spacer(obs, [847, 296, 1253, 308])
+    assert p["source"] == "missing" and p.get("value") is None
+    if move == "none":
+        assert c["ok"] and c["lengthMm"] == 50 and "not independent OCR" in c["basis"]
+        sample, = p["measurement"]["samples"]
+        assert sample["lowConfidence"]
+    else:
+        assert not c["ok"] and not p["measurement"]["samples"]
+        assert any(g["ruleId"] == "survey.scale_unverified" for g in result["gaps"])
