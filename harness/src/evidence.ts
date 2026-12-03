@@ -2,19 +2,32 @@ import type { DesignSpec, ImageEvidence, ImageRef, PixelBox } from "../../contra
 
 const sameBox = (a: PixelBox, b: PixelBox) => a.every((v, i) => v === b[i]);
 
-/** Evidence must cite an observed region in original-image pixels. Text locates a callout, not its span. */
-export function grounded(e: ImageEvidence, images: ImageRef[]): boolean {
+/** Evidence must cite an observed region in original-image pixels. Text locates a callout, not its span. `scale`
+ * admits a scale reference's box, which only an imageGap may cite (e.g. an unreadable ruler); it never locates a
+ * part or a param span. */
+export function grounded(e: ImageEvidence, images: ImageRef[], scale = false): boolean {
   const o = images.find(i => i.id === e.imageId)?.observation;
   if (!o || !Array.isArray(e.box) || e.box.length !== 4) return false;
   const [x, y, r, b] = e.box;
   if (!e.box.every(Number.isInteger) || x < 0 || y < 0 || r <= x || b <= y || r > o.width || b > o.height) return false;
+  if (scale && o.scaleRefs.some(s => s.box && sameBox(e.box, s.box))) return true;
   const text = o.texts.some(t => sameBox(e.box, t.box));
   return e.axis && text ? false : text || o.features.some(f => sameBox(e.box, f.box));
 }
 
 /** The regions a plan may cite, so a rejection names valid boxes instead of leaving the model to invent one. */
 function observedRegions(images: ImageRef[]): string {
-  return images.filter(i => i.observation).map(i => `${i.id}: features ${i.observation!.features.map(f => `${f.kind} [${f.box}]`).join(", ") || "none"}; texts ${i.observation!.texts.map(t => `"${t.text}" [${t.box}]`).join(", ") || "none"}`).join(" | ");
+  return images.filter(i => i.observation).map(i => {
+    const o = i.observation!;
+    const scales = o.scaleRefs.filter(s => s.box).map(s => `${s.kind} [${s.box}]`);
+    return `${i.id}: features ${o.features.map(f => `${f.kind} [${f.box}]`).join(", ") || "none"}; texts ${o.texts.map(t => `"${t.text}" [${t.box}]`).join(", ") || "none"}${scales.length ? `; scale references (imageGaps only) ${scales.join(", ")}` : ""}`;
+  }).join(" | ");
+}
+
+/** Feature boxes a part's own params already cite: candidates for the part's evidence, never copied automatically. */
+function paramFeatureBoxes(part: DesignSpec["parts"][number], images: ImageRef[]): string[] {
+  const boxes = part.params.flatMap(p => p.evidence ?? []).filter(e => images.find(i => i.id === e.imageId)?.observation?.features.some(f => sameBox(f.box, e.box)));
+  return [...new Set(boxes.map(e => `{"imageId":"${e.imageId}","box":[${e.box}]}`))];
 }
 
 export function applyImageEvidence(design: DesignSpec, newImages: ImageRef[]): string[] {
@@ -55,8 +68,12 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
       if (!included && !excluded) return `The callout "${t.text}" sizes the holes for ${named[0]} fasteners; that alone does not put them in the delivery. Include them (quantity per the callout, fastened to those holes) only when the brief or drawing asks for the assembly; otherwise add an imageGap citing this callout box that asks whether the ${named[0]} fasteners are delivered.`;
     }
   }
-  for (const part of design.parts) {
-    if (observed && !part.evidence?.length) return `Cite the observed boxes for ${part.id} on the part itself, or move it to imageGaps if it cannot be identified. Observed regions: ${observedRegions(images)}`;
+  for (const [index, part] of design.parts.entries()) {
+    if (observed && !part.evidence?.length) {
+      const fromParams = paramFeatureBoxes(part, images);
+      const hint = fromParams.length ? ` Its params cite ${fromParams.join(", ")}; copy one without axis only if that box shows the whole part.` : "";
+      return `parts[${index}] (${part.id}) has no "evidence" of its own; param evidence does not locate the part. Set parts[${index}].evidence to [{"imageId","box"}] with a feature box copied verbatim that shows this part, or move it to imageGaps if it cannot be identified.${hint} Observed regions: ${observedRegions(images)}`;
+    }
     if (observed && part.standard) {
       const designation = part.standard.designation.toLowerCase();
       const labels = [brief, ...images.flatMap(i => i.observation?.texts.map(t => t.text) ?? [])];
@@ -70,8 +87,8 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
   }
   const mates = [design.assembly, ...(design.assemblies ?? [])].flatMap(a => a.mates);
   if (observed && mates.some(m => !m.evidence?.length)) return "Cite the interface evidence for each image-based mate; use a part-specific imageGap instead if its location is not visible.";
-  const regions = [...design.parts, ...design.parts.flatMap(x => x.params), ...mates, ...(design.imageGaps ?? [])];
-  for (const r of regions) for (const e of r.evidence ?? []) {
-    if (!grounded(e, images)) return `Invalid evidence ${e.imageId}:${e.box}${e.axis ? ` axis ${e.axis}` : ""}. Copy one of the observed boxes verbatim; a printed dimension cites its text box without axis, and an axis span may only cite a feature box. Drop the entry if no observed box fits; do not draw one. Observed regions: ${observedRegions(images)}`;
+  const regions = [...design.parts, ...design.parts.flatMap(x => x.params), ...mates].map(r => [r, false] as const);
+  for (const [r, scale] of [...regions, ...(design.imageGaps ?? []).map(g => [g, true] as const)]) for (const e of r.evidence ?? []) {
+    if (!grounded(e, images, scale)) return `Invalid evidence ${e.imageId}:${e.box}${e.axis ? ` axis ${e.axis}` : ""}. Copy one of the observed boxes verbatim; a printed dimension cites its text box without axis, and an axis span may only cite a feature box; only an imageGap may cite a scale reference box. Drop the entry if no observed box fits; do not draw one. Observed regions: ${observedRegions(images)}`;
   }
 }

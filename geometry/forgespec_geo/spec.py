@@ -29,6 +29,7 @@ class SurveySample(_Model):
 class Measurement(_Model):
     samples: list[SurveySample]
     uncertaintyMm: float | None = None
+    rejected: list[str] = []  # scale references that failed their image check
 
 
 class Param(_Model):

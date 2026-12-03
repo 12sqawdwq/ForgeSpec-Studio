@@ -169,6 +169,13 @@ def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part
         for (part_id, name), p in evidence.items():
             if observations and name.endswith('_mm') and (affected_part_ids is None or part_id in affected_part_ids):
                 p.measurement = survey.measure(p.evidence, observations, p.measurement)
+            if p.measurement and not p.measurement.samples and p.source != 'user':
+                family = ctx.families.get(part_id)
+                if family and any(s.name == name and s.unit == 'mm' for s in FAMILIES[family].params):
+                    part = next(x for x in ctx.design.parts if x.id == part_id)
+                    reason = "The scale in the image could not be verified: " + "; ".join(p.measurement.rejected)
+                    ctx.gap(part_id, name, "missing", reason, True,
+                            (f"{part.name}: {p.label or name} (mm)?", reason, []), "survey.scale_unverified")
             if p.measurement and p.measurement.samples:
                 family = ctx.families.get(part_id)
                 resolved = survey.resolve(p.measurement, name, family)
@@ -176,7 +183,7 @@ def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part
                 # Inheritance reads upstream dimensions before family normalization.
                 if family and p.source != 'user' and any(s.name == name and s.unit == 'mm' for s in FAMILIES[family].params):
                     p.value, p.rule, issue = resolved
-                    p.source = 'missing' if issue == 'survey.conflict' else 'derived' if p.rule else 'measured'
+                    p.source = 'missing' if p.value is None else 'derived' if p.rule else 'measured'
         _inherit_params(ctx)
     if not ctx.errors:
         for part in ctx.design.parts:

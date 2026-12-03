@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from base64 import b64decode
 from typing import Any
 
 from fastapi import Body, FastAPI, HTTPException
@@ -11,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from . import library as L
 from . import rules as RL
+from . import scale_check
 from . import standards as S
 from .acceptance import measure
 from .analysis import analyze
@@ -61,6 +63,17 @@ def library_endpoint(standard: str | None = None, key: str | None = None) -> dic
 @app.post("/analyze")
 def analyze_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
     return analyze(body.get("design") or {}, body.get("images"), body.get("affectedPartIds"))
+
+
+@app.post("/scale/verify")
+def scale_verify_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    """Pixel check of each photographed ruler in an observation, against the original image (base64)."""
+    try:
+        image = b64decode(body.get("image") or "", validate=True)
+        return {"checks": scale_check.verify(image, body.get("observation") or {})}
+    except (ValueError, OSError, SyntaxError) as err:  # undecodable image (PIL raises SyntaxError for some broken PNGs): rulers stay unverified
+        refs = (body.get("observation") or {}).get("scaleRefs") or []
+        return {"checks": [{"ok": False, "reason": f"image could not be read: {err}"[:200]} if r.get("kind") == "ruler" else None for r in refs]}
 
 
 @app.post("/build")

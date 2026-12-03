@@ -1,5 +1,5 @@
 // HTTP client for the internal geometry service (geometry/forgespec_geo/server.py).
-import type { AcceptanceProbe, BuildResult, Check, DesignSpec, Gap, ImageRef, Question } from "../../contract/api.ts";
+import type { AcceptanceProbe, BuildResult, Check, DesignSpec, Gap, ImageObservation, ImageRef, Question, ScaleCheck } from "../../contract/api.ts";
 
 export interface Analysis {
   design: DesignSpec;
@@ -71,6 +71,10 @@ export class GeometryClient {
   inputView(jobId: string, camera: { azimuth: number; elevation: number; roll: number }, alpha_input?: string) {
     return this.serial(() => this.call<{ png: string; silhouette: { iou: number; inputHoles: number; renderHoles: number } | null }>(
       `/jobs/${encodeURIComponent(jobId)}/input-view`, { method: "POST", body: JSON.stringify({ ...camera, alpha_input }) }));
+  }
+  /** Pixel check of each photographed ruler against the original image; one entry per scale reference. */
+  verifyScale(image: Uint8Array, observation: ImageObservation) {
+    return this.call<{ checks: (ScaleCheck | null)[] }>("/scale/verify", { method: "POST", body: JSON.stringify({ image: Buffer.from(image).toString("base64"), observation }) });
   }
   file(jobId: string, name: string) {
     return fetch(`${this.baseUrl}/jobs/${encodeURIComponent(jobId)}/files/${encodeURIComponent(name)}`);

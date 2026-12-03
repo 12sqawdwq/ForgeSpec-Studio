@@ -63,6 +63,11 @@ def test_required_survey_gap_blocks_build_until_a_user_dimension_settles_it(seco
     blocked = build(result['design'])
     assert not blocked['ok'] and any(g['ruleId'] == issue for g in blocked['gaps'])
     p = param(result, 'length_mm')
+    if second[0]['observation']['kind'] == 'photo':
+        # No plane basis: the photo's sample is offered for confirmation, never written as a measured value.
+        assert p.get('value') is None and p['source'] == 'missing' and len(p['measurement']['samples']) == 2
+        question = next(q for q in result['questions'] if q['gapIds'] == ['p:length_mm:conflict'])
+        assert '37.4' in [o['value'][:4] for o in question['options']]
     p.update(source='user', value=41.3)
     settled = analyze(result['design'], [i for i, _ in views])
     assert settled['ready'] and param(settled, 'length_mm')['value'] == 41.3
@@ -104,8 +109,7 @@ def test_unknown_scale_never_becomes_measured_and_user_values_survive_estimation
     ('plate', 'length_mm', 50.1, {}, {'length_mm': 50}),
 ])
 def test_only_unique_standard_and_preferred_sizes_snap(family, name, mm, stated, expected):
-    i, e = view('photo', mm, kind='photo', reference='ruler')
-    i['observation']['scaleRefs'][0]['planar'] = True
+    i, e = view('top', mm)
     r = analyze(design(name, [(i, e)], family, **stated), [i])
     for result in [r, analyze(r['design'])]:
         for key, value in expected.items():

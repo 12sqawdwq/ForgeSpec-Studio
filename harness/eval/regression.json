@@ -2861,5 +2861,2509 @@
       }
     },
     "image": "images/block-sketch-plain.png"
+  },
+  {
+    "id": "photo-with-ruler-out-of-scope",
+    "prompt": "按附图（1 张）反求这个零件",
+    "answers": [],
+    "model": "deepseek/deepseek-flash",
+    "failureClass": "intent drift",
+    "source": "live session cb31a50d at 079f341: a real photo (public-domain ruler.png) ended out of scope; reviewed observation and recorded decompose arguments, image ids replaced",
+    "image": "images/ruler.png",
+    "expected": "A photo showing a mechanical part (here a screw outside the ruler box) is in scope even with a ruler: out_of_scope is refused so missing sizes become gaps instead of ending the session.",
+    "fixture": {
+      "route": "image-plan",
+      "image": "images/ruler.png",
+      "observation": {
+        "width": 804,
+        "height": 730,
+        "kind": "photo",
+        "view": {
+          "value": "side",
+          "confidence": 0.95
+        },
+        "features": [
+          {
+            "kind": "fastener",
+            "box": [
+              66,
+              9,
+              351,
+              276
+            ],
+            "note": "hex flange head bolt"
+          },
+          {
+            "kind": "thread",
+            "box": [
+              166,
+              92,
+              351,
+              199
+            ],
+            "note": "external thread on shank"
+          }
+        ],
+        "texts": [
+          {
+            "text": "1",
+            "box": [
+              473,
+              451,
+              524,
+              604
+            ],
+            "dimension": true,
+            "measures": "1 mm scale interval"
+          },
+          {
+            "text": "MM",
+            "box": [
+              611,
+              527,
+              762,
+              604
+            ],
+            "dimension": false
+          },
+          {
+            "text": "METRIC",
+            "box": [
+              198,
+              626,
+              481,
+              692
+            ],
+            "dimension": false
+          }
+        ],
+        "scaleRefs": [
+          {
+            "kind": "ruler",
+            "description": "metric ruler with millimeter graduations",
+            "box": [
+              198,
+              199,
+              793,
+              548
+            ],
+            "axis": "x",
+            "planar": true
+          }
+        ],
+        "summary": "Side view of a hex flange bolt placed against a metric ruler for scale reference."
+      },
+      "plans": [
+        {
+          "name": "六角法兰面螺栓（照片反求）",
+          "out_of_scope": "照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。"
+        }
+      ],
+      "outcomes": [
+        "retry"
+      ],
+      "message": "Describe identifiable parts"
+    },
+    "opposite": {
+      "prompt": "按附图（1 张）反求这个零件",
+      "expected": "The same photo planned as the bolt alone is accepted and keeps its size gaps open (session 16198bff); no measured sample exists because the ruler reference has no calibrated span.",
+      "fixture": {
+        "route": "image-plan",
+        "image": "images/ruler.png",
+        "observation": {
+          "width": 804,
+          "height": 730,
+          "kind": "photo",
+          "view": {
+            "value": "side",
+            "confidence": 0.95
+          },
+          "features": [
+            {
+              "kind": "fastener",
+              "box": [
+                66,
+                9,
+                351,
+                274
+              ],
+              "note": "hex head bolt with washer and threaded shank"
+            }
+          ],
+          "texts": [
+            {
+              "text": "1 MM",
+              "box": [
+                472,
+                454,
+                762,
+                607
+              ],
+              "dimension": true,
+              "measures": "scale reference unit length"
+            },
+            {
+              "text": "METRIC",
+              "box": [
+                197,
+                626,
+                480,
+                694
+              ],
+              "dimension": false
+            }
+          ],
+          "scaleRefs": [
+            {
+              "kind": "ruler",
+              "description": "metric ruler showing millimeter graduations",
+              "box": [
+                169,
+                197,
+                793,
+                727
+              ],
+              "axis": "x",
+              "planar": true
+            }
+          ],
+          "summary": "Side view of a hex head bolt with integrated washer placed against a metric ruler for scale."
+        },
+        "plans": [
+          {
+            "imageGaps": [
+              {
+                "evidence": [
+                  {
+                    "box": [
+                      472,
+                      454,
+                      762,
+                      607
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "id": "bolt_designation",
+                "message": "图中只有“METRIC”“1 MM”和毫米刻度尺，没有打印螺纹规格（如 M8）与杆长（如 30）。刻度尺只能给估算比例，按规则不能用它套用相近的目录规格，因此无法确定标准件代号。请补充带规格/长度标注的图或文字说明。",
+                "partId": "bolt"
+              },
+              {
+                "evidence": [
+                  {
+                    "axis": "y",
+                    "box": [
+                      66,
+                      9,
+                      351,
+                      274
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "id": "thread_length",
+                "message": "螺纹段与光杆的分界只能按刻度尺估算，无法确认全螺纹（ISO 4017）还是部分螺纹（ISO 4014）；需带尺寸标注的放大视图。",
+                "partId": "bolt"
+              },
+              {
+                "evidence": [
+                  {
+                    "box": [
+                      66,
+                      9,
+                      351,
+                      274
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "id": "washer_separate_or_sem",
+                "message": "垫圈是独立零件还是与螺栓压合的组合件（SEM）无法由单一侧视图确认，也未单独建垫圈实例；需第二视角或文字说明。",
+                "partId": "bolt"
+              }
+            ],
+            "instances": [
+              {
+                "id": "bolt_1",
+                "partId": "bolt",
+                "qty": 1
+              }
+            ],
+            "mates": [],
+            "name": "外六角螺栓（带垫圈）反求",
+            "parts": [
+              {
+                "evidence": [
+                  {
+                    "box": [
+                      66,
+                      9,
+                      351,
+                      274
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "function": "连接紧固",
+                "id": "bolt",
+                "kind": "standard",
+                "name": "外六角螺栓（带垫圈）",
+                "standard": {
+                  "chosen_by_model": true,
+                  "designation": "",
+                  "standard": "ISO 4017"
+                }
+              }
+            ]
+          }
+        ],
+        "outcomes": [
+          "accepted"
+        ],
+        "parts": [
+          [
+            "standard",
+            "ISO 4017",
+            1
+          ]
+        ]
+      }
+    },
+    "controls": [
+      {
+        "prompt": "按附图（1 张）反求这个零件",
+        "expected": "A photo of only the ruler (no mechanical feature outside the scale reference) may still end out of scope.",
+        "fixture": {
+          "route": "image-plan",
+          "image": "images/ruler.png",
+          "observation": {
+            "width": 804,
+            "height": 730,
+            "kind": "photo",
+            "view": {
+              "value": "side",
+              "confidence": 0.95
+            },
+            "features": [
+              {
+                "kind": "other",
+                "box": [
+                  169,
+                  197,
+                  793,
+                  727
+                ],
+                "note": "metric ruler"
+              }
+            ],
+            "texts": [
+              {
+                "text": "1",
+                "box": [
+                  473,
+                  451,
+                  524,
+                  604
+                ],
+                "dimension": true,
+                "measures": "1 mm scale interval"
+              },
+              {
+                "text": "MM",
+                "box": [
+                  611,
+                  527,
+                  762,
+                  604
+                ],
+                "dimension": false
+              },
+              {
+                "text": "METRIC",
+                "box": [
+                  198,
+                  626,
+                  481,
+                  692
+                ],
+                "dimension": false
+              }
+            ],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "metric ruler with millimeter graduations",
+                "box": [
+                  198,
+                  199,
+                  793,
+                  548
+                ],
+                "axis": "x",
+                "planar": true
+              }
+            ],
+            "summary": "A metric ruler alone."
+          },
+          "plans": [
+            {
+              "name": "六角法兰面螺栓（照片反求）",
+              "out_of_scope": "照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。"
+            }
+          ],
+          "outcomes": [
+            "stop"
+          ],
+          "message": "不在设计范围内"
+        }
+      },
+      {
+        "prompt": "按附图（1 张）反求这个零件",
+        "expected": "A photo whose only observed feature lies inside the ruler box (a tick slot read as a feature) may still end out of scope.",
+        "fixture": {
+          "route": "image-plan",
+          "image": "images/ruler.png",
+          "observation": {
+            "width": 804,
+            "height": 730,
+            "kind": "photo",
+            "view": {
+              "value": "side",
+              "confidence": 0.95
+            },
+            "features": [
+              {
+                "kind": "slot",
+                "box": [
+                  300,
+                  300,
+                  320,
+                  320
+                ],
+                "note": "ruler tick"
+              }
+            ],
+            "texts": [
+              {
+                "text": "1",
+                "box": [
+                  473,
+                  451,
+                  524,
+                  604
+                ],
+                "dimension": true,
+                "measures": "1 mm scale interval"
+              },
+              {
+                "text": "MM",
+                "box": [
+                  611,
+                  527,
+                  762,
+                  604
+                ],
+                "dimension": false
+              },
+              {
+                "text": "METRIC",
+                "box": [
+                  198,
+                  626,
+                  481,
+                  692
+                ],
+                "dimension": false
+              }
+            ],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "metric ruler with millimeter graduations",
+                "box": [
+                  198,
+                  199,
+                  793,
+                  548
+                ],
+                "axis": "x",
+                "planar": true
+              }
+            ],
+            "summary": "Ruler graduations."
+          },
+          "plans": [
+            {
+              "name": "六角法兰面螺栓（照片反求）",
+              "out_of_scope": "照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。"
+            }
+          ],
+          "outcomes": [
+            "stop"
+          ],
+          "message": "不在设计范围内"
+        }
+      }
+    ]
+  },
+  {
+    "id": "photo-ruler-part-evidence-loop",
+    "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+    "answers": [],
+    "model": "deepseek/deepseek-flash",
+    "failureClass": "schema too narrow",
+    "source": "live session 5a9ca88f at 15773a2: PAS FindID 133196 base view (Wikimedia Commons, CC BY-SA 2.0, The Portable Antiquities Scheme / The Trustees of the British Museum, SHA-1 dcb6cdc8081a076516e6e2206207d95bc0e21e5d; not committed) ended after five identical rejections; reviewed observation and the five recorded decompose arguments, image ids replaced",
+    "expected": "Replayed as recorded, the five plans put the body box only on outer_diameter_mm, never on the part, so each is still refused. The rejection now names parts[0].evidence and the feature box the params cite instead of repeating an unspecific request; it does not copy that box onto the part.",
+    "fixture": {
+      "route": "image-plan",
+      "observation": {
+        "width": 1280,
+        "height": 960,
+        "kind": "photo",
+        "view": {
+          "value": "front",
+          "confidence": 0.9
+        },
+        "features": [
+          {
+            "kind": "body",
+            "box": [
+              399,
+              25,
+              1210,
+              910
+            ],
+            "note": "circular clay or stone disc with central hole"
+          },
+          {
+            "kind": "hole",
+            "box": [
+              681,
+              338,
+              932,
+              593
+            ],
+            "note": "central circular perforation"
+          }
+        ],
+        "texts": [],
+        "scaleRefs": [
+          {
+            "kind": "ruler",
+            "description": "vertical scale bar on the left side of the image",
+            "box": [
+              0,
+              0,
+              141,
+              960
+            ],
+            "axis": "y",
+            "planar": false
+          }
+        ],
+        "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+      },
+      "plans": [
+        {
+          "name": "图片比例尺测量（圆形零件外径）",
+          "parts": [
+            {
+              "id": "disc",
+              "name": "圆形盘状零件（黏土/石质，带中心孔）",
+              "kind": "custom",
+              "family": "plate",
+              "function": "front-view measured artifact",
+              "params": [
+                {
+                  "name": "outer_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "disc_1",
+              "partId": "disc",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "scale_unreadable",
+              "partId": "disc",
+              "message": "左侧竖尺的刻度线、数字与单位（mm 或 cm）在图中无法读出；请提供尺面读数（例如两刻度间的像素位置及其代表的毫米值），否则无法把像素换算为毫米。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    0,
+                    0,
+                    141,
+                    960
+                  ],
+                  "axis": "y"
+                }
+              ]
+            },
+            {
+              "id": "outline_pixels",
+              "partId": "disc",
+              "message": "外径（左右最外缘）分别在约 x=399 与 x=1210 像素，但该读数来自图像检测框边界，需人工在原始分辨率上确认外缘与尺面的对应读数。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    399,
+                    25,
+                    1210,
+                    910
+                  ],
+                  "axis": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "图片比例尺测量（圆形零件外径）",
+          "parts": [
+            {
+              "id": "disc",
+              "name": "圆形盘状零件（带中心孔）",
+              "kind": "custom",
+              "family": "plate",
+              "function": "front-view measured artifact",
+              "params": [
+                {
+                  "name": "outer_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "disc_1",
+              "partId": "disc",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "scale_unreadable",
+              "partId": "disc",
+              "message": "左侧竖尺的刻度线、数字与单位（mm 或 cm）在图中读不出；无法确定每格像素间距代表的毫米值，因而无法把外径像素长度换算成毫米。请提供尺面两个刻度的像素位置及其代表的物理长度（例如 0 mm 与 100 mm 分别在 y=… 与 y=… 像素）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    0,
+                    0,
+                    141,
+                    960
+                  ],
+                  "axis": "y"
+                }
+              ]
+            },
+            {
+              "id": "outline_edge",
+              "partId": "disc",
+              "message": "外径左右最外缘需人工在原分辨率上确认：检测给出的轮廓范围为 x≈399 与 x≈1210 像素（仅边界框，非拟合圆的外缘切线点）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    399,
+                    25,
+                    1210,
+                    910
+                  ],
+                  "axis": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "图片比例尺测量（圆形盘状零件外径）",
+          "parts": [
+            {
+              "id": "disc",
+              "name": "圆形盘状零件（带中心孔）",
+              "kind": "custom",
+              "family": "plate",
+              "function": "front-view measured artifact",
+              "params": [
+                {
+                  "name": "outer_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                },
+                {
+                  "name": "center_hole_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        681,
+                        338,
+                        932,
+                        593
+                      ],
+                      "axis": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "disc_1",
+              "partId": "disc",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "scale_unreadable",
+              "partId": "disc",
+              "message": "左侧竖尺（比例尺）的刻度线、数字与单位在图中不可读，图中也没有任何文字标注（检测到的 text 为空），因此缺少“像素→毫米”的换算基准。请给出尺上两个刻度的像素位置 y 及其代表的物理长度（例如 y=… 对应 0 mm，y=… 对应 100 mm，并说明单位是 mm 还是 cm）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    0,
+                    0,
+                    141,
+                    960
+                  ],
+                  "axis": "y"
+                }
+              ]
+            },
+            {
+              "id": "outline_edge",
+              "partId": "disc",
+              "message": "外径两端目前只有图像检测的目标框边界（x≈399 与 x≈1210，像素宽约 811 px，高 885 px），属边界框而非拟合圆的外缘切线点；需在原分辨率上人工确认左右最外缘并给出像素坐标，且需说明取横向外径还是竖向（若盘面略倾斜）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    399,
+                    25,
+                    1210,
+                    910
+                  ],
+                  "axis": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "图片比例尺测量（圆形盘状零件外径）",
+          "parts": [
+            {
+              "id": "disc",
+              "name": "圆形盘状零件（带中心孔）",
+              "kind": "custom",
+              "family": "plate",
+              "function": "front-view measured artifact",
+              "params": [
+                {
+                  "name": "outer_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "center_hole_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        681,
+                        338,
+                        932,
+                        593
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "disc_1",
+              "partId": "disc",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "scale_unreadable",
+              "partId": "disc",
+              "message": "左侧竖尺（比例尺）的刻度线与数字在图中无法读出，图中也没有任何文字标注（检测到的 text 为空），因此缺少像素→毫米的换算基准。请给出尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位是 cm）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    0,
+                    0,
+                    141,
+                    960
+                  ],
+                  "axis": "y"
+                }
+              ]
+            },
+            {
+              "id": "outline_edge",
+              "partId": "disc",
+              "message": "外径两端目前只有图像检测的目标框边界（x≈399 与 x≈1210，像素宽约 811 px；竖向为 y≈25 与 y≈910，约 885 px），是边界框而非拟合圆的外缘切线点；需在原分辨率上人工确认左右（或上下）最外缘像素坐标，并说明零件是否略有倾斜、取哪一方向作为外径。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    399,
+                    25,
+                    1210,
+                    910
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "图片比例尺测量（圆形盘状零件外径）",
+          "parts": [
+            {
+              "id": "disc",
+              "name": "圆形盘状零件（带中心孔）",
+              "kind": "custom",
+              "family": "plate",
+              "function": "front-view measured artifact",
+              "params": [
+                {
+                  "name": "outer_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "center_hole_diameter_mm",
+                  "value": null,
+                  "source": "missing",
+                  "unit": "mm",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        681,
+                        338,
+                        932,
+                        593
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "id": "disc_1",
+              "partId": "disc",
+              "qty": 1
+            }
+          ],
+          "mates": [],
+          "imageGaps": [
+            {
+              "id": "scale_unreadable",
+              "partId": "disc",
+              "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    0,
+                    0,
+                    141,
+                    960
+                  ],
+                  "axis": "y"
+                }
+              ]
+            },
+            {
+              "id": "outline_edge",
+              "partId": "disc",
+              "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+              "evidence": [
+                {
+                  "imageId": "view",
+                  "box": [
+                    399,
+                    25,
+                    1210,
+                    910
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        "retry",
+        "retry",
+        "retry",
+        "retry",
+        "retry"
+      ],
+      "message": "parts[0].evidence"
+    },
+    "opposite": {
+      "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+      "expected": "Simulated correction, not a recorded model reply: the last plan with the body box added as the part's evidence is accepted. The imageGap may cite the ruler's scale reference box. The ruler has no tick span, unit or plane basis, so outer_diameter_mm stays missing with no survey sample and the open gaps keep the session in clarify.",
+      "fixture": {
+        "route": "image-plan",
+        "observation": {
+          "width": 1280,
+          "height": 960,
+          "kind": "photo",
+          "view": {
+            "value": "front",
+            "confidence": 0.9
+          },
+          "features": [
+            {
+              "kind": "body",
+              "box": [
+                399,
+                25,
+                1210,
+                910
+              ],
+              "note": "circular clay or stone disc with central hole"
+            },
+            {
+              "kind": "hole",
+              "box": [
+                681,
+                338,
+                932,
+                593
+              ],
+              "note": "central circular perforation"
+            }
+          ],
+          "texts": [],
+          "scaleRefs": [
+            {
+              "kind": "ruler",
+              "description": "vertical scale bar on the left side of the image",
+              "box": [
+                0,
+                0,
+                141,
+                960
+              ],
+              "axis": "y",
+              "planar": false
+            }
+          ],
+          "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+        },
+        "plans": [
+          {
+            "name": "图片比例尺测量（圆形盘状零件外径）",
+            "parts": [
+              {
+                "id": "disc",
+                "name": "圆形盘状零件（带中心孔）",
+                "kind": "custom",
+                "family": "plate",
+                "function": "front-view measured artifact",
+                "params": [
+                  {
+                    "name": "outer_diameter_mm",
+                    "value": null,
+                    "source": "missing",
+                    "unit": "mm",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          399,
+                          25,
+                          1210,
+                          910
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "center_hole_diameter_mm",
+                    "value": null,
+                    "source": "missing",
+                    "unit": "mm",
+                    "evidence": [
+                      {
+                        "imageId": "view",
+                        "box": [
+                          681,
+                          338,
+                          932,
+                          593
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      399,
+                      25,
+                      1210,
+                      910
+                    ]
+                  }
+                ]
+              }
+            ],
+            "instances": [
+              {
+                "id": "disc_1",
+                "partId": "disc",
+                "qty": 1
+              }
+            ],
+            "mates": [],
+            "imageGaps": [
+              {
+                "id": "scale_unreadable",
+                "partId": "disc",
+                "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      0,
+                      0,
+                      141,
+                      960
+                    ],
+                    "axis": "y"
+                  }
+                ]
+              },
+              {
+                "id": "outline_edge",
+                "partId": "disc",
+                "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                "evidence": [
+                  {
+                    "imageId": "view",
+                    "box": [
+                      399,
+                      25,
+                      1210,
+                      910
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outcomes": [
+          "accepted"
+        ],
+        "requiredGaps": [
+          "image:outline_edge",
+          "image:scale_unreadable"
+        ],
+        "measured": []
+      }
+    },
+    "controls": [
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "Fabricated box: part evidence one pixel off the observed body box is refused.",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "vertical scale bar on the left side of the image",
+                "box": [
+                  0,
+                  0,
+                  141,
+                  960
+                ],
+                "axis": "y",
+                "planar": false
+              }
+            ],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "plate",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        400,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        0,
+                        141,
+                        960
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "retry"
+          ],
+          "message": "Invalid evidence view:400,25,1210,910"
+        }
+      },
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "The ruler's box cannot stand for the part.",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "vertical scale bar on the left side of the image",
+                "box": [
+                  0,
+                  0,
+                  141,
+                  960
+                ],
+                "axis": "y",
+                "planar": false
+              }
+            ],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "plate",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        0,
+                        141,
+                        960
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        0,
+                        141,
+                        960
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "retry"
+          ],
+          "message": "only an imageGap may cite a scale reference box"
+        }
+      },
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "The ruler's box cannot be a param's pixel span.",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "vertical scale bar on the left side of the image",
+                "box": [
+                  0,
+                  0,
+                  141,
+                  960
+                ],
+                "axis": "y",
+                "planar": false
+              }
+            ],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "plate",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            0,
+                            0,
+                            141,
+                            960
+                          ],
+                          "axis": "y"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        0,
+                        141,
+                        960
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "retry"
+          ],
+          "message": "Invalid evidence view:0,0,141,960 axis y"
+        }
+      },
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "Unrelated image: the same box under an image id that is not in the session is refused.",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "vertical scale bar on the left side of the image",
+                "box": [
+                  0,
+                  0,
+                  141,
+                  960
+                ],
+                "axis": "y",
+                "planar": false
+              }
+            ],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "plate",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "other",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        0,
+                        141,
+                        960
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "retry"
+          ],
+          "message": "Invalid evidence other:"
+        }
+      },
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "Missing scale: without a scale reference the ruler gap's box is unobserved and refused; the gap citing the body box is accepted, still with no measured value.",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "plate",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        0,
+                        141,
+                        960
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "plate",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "retry",
+            "accepted"
+          ],
+          "requiredGaps": [
+            "image:outline_edge",
+            "image:scale_unreadable"
+          ],
+          "measured": []
+        }
+      },
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "A spacer family keeps outer_diameter_mm; the ruler without a length or a pixel check yields no sample and no measured value. The param cites the body box with axis x (the recorded plan dropped the axis, so it could not be measured at all).",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "vertical scale bar on the left side of the image",
+                "box": [
+                  0,
+                  0,
+                  141,
+                  960
+                ],
+                "axis": "y",
+                "planar": false
+              }
+            ],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "spacer",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ],
+                          "axis": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        0,
+                        141,
+                        960
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "accepted"
+          ],
+          "measured": []
+        }
+      },
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "A claimed 20 mm span on a photographed ruler with no pixel check gives no sample and no measured value. The param cites the body box with axis x.",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "two 10 mm blocks of the left scale (constructed reading for this control, not a model output)",
+                "box": [
+                  0,
+                  190,
+                  141,
+                  722
+                ],
+                "axis": "y",
+                "lengthMm": 20,
+                "planar": false
+              }
+            ],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "spacer",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ],
+                          "axis": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        190,
+                        141,
+                        722
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "accepted"
+          ],
+          "measured": []
+        }
+      },
+      {
+        "prompt": "请根据图中的比例尺测量这个零件的外径，并给出依据：外径两端的像素位置、比例尺上取的点及其物理单位依据、换算出的毫米值。",
+        "expected": "The observer's planar claim is not evidence: the same 20 mm span with planar true still measures nothing, because a photographed ruler scales only after its pixel check, which this unchecked span (no printed values, a block scale) never passed. The verified positive is the caliper replay in harness/eval/images. The param cites the body box with axis x.",
+        "fixture": {
+          "route": "image-plan",
+          "observation": {
+            "width": 1280,
+            "height": 960,
+            "kind": "photo",
+            "view": {
+              "value": "front",
+              "confidence": 0.9
+            },
+            "features": [
+              {
+                "kind": "body",
+                "box": [
+                  399,
+                  25,
+                  1210,
+                  910
+                ],
+                "note": "circular clay or stone disc with central hole"
+              },
+              {
+                "kind": "hole",
+                "box": [
+                  681,
+                  338,
+                  932,
+                  593
+                ],
+                "note": "central circular perforation"
+              }
+            ],
+            "texts": [],
+            "scaleRefs": [
+              {
+                "kind": "ruler",
+                "description": "two 10 mm blocks of the left scale (constructed reading for this control, not a model output)",
+                "box": [
+                  0,
+                  190,
+                  141,
+                  722
+                ],
+                "axis": "y",
+                "lengthMm": 20,
+                "planar": true
+              }
+            ],
+            "summary": "A front-view photograph of a circular artifact with a central hole, placed next to a vertical scale ruler for measurement."
+          },
+          "plans": [
+            {
+              "name": "图片比例尺测量（圆形盘状零件外径）",
+              "parts": [
+                {
+                  "id": "disc",
+                  "name": "圆形盘状零件（带中心孔）",
+                  "kind": "custom",
+                  "family": "spacer",
+                  "function": "front-view measured artifact",
+                  "params": [
+                    {
+                      "name": "outer_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            399,
+                            25,
+                            1210,
+                            910
+                          ],
+                          "axis": "x"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "center_hole_diameter_mm",
+                      "value": null,
+                      "source": "missing",
+                      "unit": "mm",
+                      "evidence": [
+                        {
+                          "imageId": "view",
+                          "box": [
+                            681,
+                            338,
+                            932,
+                            593
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "instances": [
+                {
+                  "id": "disc_1",
+                  "partId": "disc",
+                  "qty": 1
+                }
+              ],
+              "mates": [],
+              "imageGaps": [
+                {
+                  "id": "scale_unreadable",
+                  "partId": "disc",
+                  "message": "左侧竖尺的刻度线与数字在图中读不出（图中无任何文字标注），缺少像素→毫米的换算基准，无法给出毫米外径。请提供尺上两个刻度的像素 y 坐标及其代表的物理长度与单位（例如 y=… 对应 0 mm，y=… 对应 100 mm，或单位为 cm）。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        0,
+                        190,
+                        141,
+                        722
+                      ],
+                      "axis": "y"
+                    }
+                  ]
+                },
+                {
+                  "id": "outline_edge",
+                  "partId": "disc",
+                  "message": "外径两端目前只有检测到的外接框边界（横向 x≈399…1210，约 811 px；竖向 y≈25…910，约 885 px），并非拟合圆的外缘切线点，也无法与尺面读数配对。需在原分辨率上人工确认左右（或上下）最外缘的像素坐标，并说明零件是否略倾斜、以哪个方向作为外径。",
+                  "evidence": [
+                    {
+                      "imageId": "view",
+                      "box": [
+                        399,
+                        25,
+                        1210,
+                        910
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomes": [
+            "accepted"
+          ],
+          "measured": []
+        }
+      }
+    ]
   }
 ]

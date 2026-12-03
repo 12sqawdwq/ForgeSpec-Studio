@@ -499,17 +499,33 @@ export class DesignSession {
       }),
     );
     const errors: string[] = [];
+    const observed: ImageRef[] = [];
     results.forEach((r, i) => {
       const image = images[i];
       if (r.status === "fulfilled") {
         image.observation = r.value;
         this.log({ role: "tool", tool: "observe", text: `observe: ${describeObservation(image.name, r.value)}` });
+        observed.push(image);
       } else {
         const message = `observe ${image.name}: ${r.reason instanceof Error ? r.reason.message : String(r.reason)}`;
         this.log({ role: "tool", tool: "observe", text: `observe: rejected — ${message}` });
         errors.push(message);
       }
     });
+    // A photographed ruler scales nothing until geometry checks the span against the original pixels.
+    for (const image of observed) {
+      const o = image.observation!;
+      if (o.kind !== "photo" || !o.scaleRefs.some((r) => r.kind === "ruler")) continue;
+      try {
+        const { checks } = await this.deps.geo.verifyScale(this.deps.store.imageFile(this.state.id, image.id)!.data, o);
+        checks.forEach((c, i) => { if (c && o.scaleRefs[i]) o.scaleRefs[i].check = c; });
+      } catch (err) {
+        // Fallback: an unavailable check leaves every ruler unverified, so none of them scales a measurement.
+        for (const r of o.scaleRefs) if (r.kind === "ruler") r.check = { ok: false, reason: `pixel check unavailable: ${err instanceof Error ? err.message : String(err)}`.slice(0, 200) };
+      }
+      const lines = o.scaleRefs.filter((r) => r.check).map((r) => r.check!.ok ? `${r.description}: ${r.check!.lengthMm} mm (${r.check!.basis})` : `${r.description}: unverified (${r.check!.reason})`);
+      this.log({ role: "tool", tool: "observe", text: `scale check ${image.name}: ${lines.join("; ")}` });
+    }
     this.emit({ type: "tool", name: "observe", status: "end", summary: errors.length ? "error" : `observed ${images.length} image(s)` });
     this.save();
     this.emitState();

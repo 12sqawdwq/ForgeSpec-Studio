@@ -33,7 +33,7 @@ def _reference(ref):
 
 
 def measure(evidence, observations, previous):
-    samples = []
+    samples, rejected = [], []
     for e in evidence:
         obs = observations.get(e.get('imageId'))
         if not obs:
@@ -42,27 +42,40 @@ def measure(evidence, observations, previous):
                     if (s.imageId == e.get('imageId') and s.axis == e.get('axis') and
                             list(s.box) == list(e.get('box') or []) and s not in samples):
                         samples.append(s)
+                rejected += previous.rejected
             continue
         px = _span(e.get('box'), e.get('axis'), obs)
         if px <= 1:
             continue
+        photo = obs.get('kind') == 'photo'
         for ref in obs.get('scaleRefs', []):
-            span = _span(ref.get('box'), ref.get('axis'), obs)
-            if span <= 1:
-                continue
-            mm, basis = _reference(ref)
+            if photo and ref.get('kind') == 'ruler':
+                # A photographed ruler scales only through its pixel check; the model's length is never used.
+                verified = ref.get('check') or {}
+                if not verified.get('ok'):
+                    rejected.append(f"ruler '{ref.get('description', '')}': {verified.get('reason', 'not checked against the image')}")
+                    continue
+                ta, tb = verified['ticks']
+                span, mm, basis = tb - ta, verified['lengthMm'], f"ruler: {verified['basis']}"
+            else:
+                span = _span(ref.get('box'), ref.get('axis'), obs)
+                if span <= 1:
+                    continue
+                mm, basis = _reference(ref)
             if type(mm) not in (int, float) or not math.isfinite(mm) or mm <= 0:
                 continue
             value = mm * px / span
             # Each endpoint rounded to a pixel: both spans can err by one pixel in opposite directions.
             error = mm * (px + 1) / (span - 1) - value
             ortho = obs.get('kind') in ('drawing', 'cad_screenshot') and obs.get('view', {}).get('value') in ('top', 'front', 'side')
+            # A photo's scale is never known to lie in the measured plane, whatever the observer claims (planar).
+            low = not ortho and (photo or ref.get('planar') is not True)
             sample = SurveySample(imageId=e['imageId'], box=e['box'], axis=e['axis'], scaleRef=basis,
                                   scaleBox=ref['box'], scaleAxis=ref['axis'], lengthMm=mm, valueMm=value,
-                                  uncertaintyMm=error, lowConfidence=not (ortho or ref.get('planar') is True))
+                                  uncertaintyMm=error, lowConfidence=low)
             if sample not in samples:
                 samples.append(sample)
-    return Measurement(samples=samples) if samples else None
+    return Measurement(samples=samples, rejected=sorted(set(rejected))) if samples or rejected else None
 
 
 def designations(name, value):
@@ -82,7 +95,11 @@ def resolve(measurement, name, family):
     value = (hi + lo) / 2
     error = (hi - lo) / 2
     measurement.uncertaintyMm = error
-    if any(s.lowConfidence for s in samples) or error > max(0.5, 0.05 * value):
+    if any(s.lowConfidence for s in samples):
+        # No plane basis (a photo whose scale is not known to lie in the measured plane): the samples stay as
+        # options to confirm, but no millimetre value is written as measured.
+        return None, None, 'survey.uncertain'
+    if error > max(0.5, 0.05 * value):
         return value, None, 'survey.uncertain'
     if name == 'module_mm':
         candidates = [r['module'] for r in library.rows('GB/T 1357') if r['series'] == 'I' and r.get('status') != 'unverified']
