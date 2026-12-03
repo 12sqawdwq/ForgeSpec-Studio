@@ -158,8 +158,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     parameters: DECOMPOSE_SCHEMA,
     execute: async (_id, p: any) => {
       if (p.out_of_scope) {
-        if (unscaledReverseSurvey(s.state.images)) {
-          // Photos of a real part are always in scope: make the model build the main part instead of bailing out.
+        if (s.state.images.some((i) => i.observation?.kind === "photo" && i.observation.features.length)) {
+          // A photo of an observed part is always in scope, with or without a scale reference: unresolved sizes become gaps.
           return result(
             "Describe identifiable parts and mates within the requested scope. Put shapes or interfaces you cannot map in imageGaps rather than substituting another shape.",
             undefined,

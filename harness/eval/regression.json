@@ -2861,5 +2861,273 @@
       }
     },
     "image": "images/block-sketch-plain.png"
+  },
+  {
+    "id": "photo-with-ruler-out-of-scope",
+    "prompt": "按附图（1 张）反求这个零件",
+    "answers": [],
+    "model": "deepseek/deepseek-flash",
+    "failureClass": "intent drift",
+    "source": "live session cb31a50d at 079f341: a real photo (public-domain ruler.png) ended out of scope; reviewed observation and recorded decompose arguments, image ids replaced",
+    "image": "images/ruler.png",
+    "expected": "A photo of an observed part is in scope even with a ruler: out_of_scope is refused so missing sizes become gaps instead of ending the session.",
+    "fixture": {
+      "route": "image-plan",
+      "image": "images/ruler.png",
+      "observation": {
+        "width": 804,
+        "height": 730,
+        "kind": "photo",
+        "view": {
+          "value": "side",
+          "confidence": 0.95
+        },
+        "features": [
+          {
+            "kind": "fastener",
+            "box": [
+              66,
+              9,
+              351,
+              276
+            ],
+            "note": "hex flange head bolt"
+          },
+          {
+            "kind": "thread",
+            "box": [
+              166,
+              92,
+              351,
+              199
+            ],
+            "note": "external thread on shank"
+          }
+        ],
+        "texts": [
+          {
+            "text": "1",
+            "box": [
+              473,
+              451,
+              524,
+              604
+            ],
+            "dimension": true,
+            "measures": "1 mm scale interval"
+          },
+          {
+            "text": "MM",
+            "box": [
+              611,
+              527,
+              762,
+              604
+            ],
+            "dimension": false
+          },
+          {
+            "text": "METRIC",
+            "box": [
+              198,
+              626,
+              481,
+              692
+            ],
+            "dimension": false
+          }
+        ],
+        "scaleRefs": [
+          {
+            "kind": "ruler",
+            "description": "metric ruler with millimeter graduations",
+            "box": [
+              198,
+              199,
+              793,
+              548
+            ],
+            "axis": "x",
+            "planar": true
+          }
+        ],
+        "summary": "Side view of a hex flange bolt placed against a metric ruler for scale reference."
+      },
+      "plans": [
+        {
+          "name": "六角法兰面螺栓（照片反求）",
+          "out_of_scope": "照片仅拍到螺栓贴在毫米刻度尺旁，没有任何可读的直径、长度标注，也没有第二视图；六角法兰头的外形虽有，但螺纹规格（M6/M8/M10…）、杆长、螺纹段长度、法兰直径与头高都无法从图中确定，因此无法按图建立可校验的几何。"
+        }
+      ],
+      "outcomes": [
+        "retry"
+      ],
+      "message": "Describe identifiable parts"
+    },
+    "opposite": {
+      "prompt": "按附图（1 张）反求这个零件",
+      "expected": "The same photo planned as the bolt alone is accepted and keeps its size gaps open (session 16198bff); no measured sample exists because the ruler reference has no calibrated span.",
+      "fixture": {
+        "route": "image-plan",
+        "image": "images/ruler.png",
+        "observation": {
+          "width": 804,
+          "height": 730,
+          "kind": "photo",
+          "view": {
+            "value": "side",
+            "confidence": 0.95
+          },
+          "features": [
+            {
+              "kind": "fastener",
+              "box": [
+                66,
+                9,
+                351,
+                274
+              ],
+              "note": "hex head bolt with washer and threaded shank"
+            }
+          ],
+          "texts": [
+            {
+              "text": "1 MM",
+              "box": [
+                472,
+                454,
+                762,
+                607
+              ],
+              "dimension": true,
+              "measures": "scale reference unit length"
+            },
+            {
+              "text": "METRIC",
+              "box": [
+                197,
+                626,
+                480,
+                694
+              ],
+              "dimension": false
+            }
+          ],
+          "scaleRefs": [
+            {
+              "kind": "ruler",
+              "description": "metric ruler showing millimeter graduations",
+              "box": [
+                169,
+                197,
+                793,
+                727
+              ],
+              "axis": "x",
+              "planar": true
+            }
+          ],
+          "summary": "Side view of a hex head bolt with integrated washer placed against a metric ruler for scale."
+        },
+        "plans": [
+          {
+            "imageGaps": [
+              {
+                "evidence": [
+                  {
+                    "box": [
+                      472,
+                      454,
+                      762,
+                      607
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "id": "bolt_designation",
+                "message": "图中只有“METRIC”“1 MM”和毫米刻度尺，没有打印螺纹规格（如 M8）与杆长（如 30）。刻度尺只能给估算比例，按规则不能用它套用相近的目录规格，因此无法确定标准件代号。请补充带规格/长度标注的图或文字说明。",
+                "partId": "bolt"
+              },
+              {
+                "evidence": [
+                  {
+                    "axis": "y",
+                    "box": [
+                      66,
+                      9,
+                      351,
+                      274
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "id": "thread_length",
+                "message": "螺纹段与光杆的分界只能按刻度尺估算，无法确认全螺纹（ISO 4017）还是部分螺纹（ISO 4014）；需带尺寸标注的放大视图。",
+                "partId": "bolt"
+              },
+              {
+                "evidence": [
+                  {
+                    "box": [
+                      66,
+                      9,
+                      351,
+                      274
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "id": "washer_separate_or_sem",
+                "message": "垫圈是独立零件还是与螺栓压合的组合件（SEM）无法由单一侧视图确认，也未单独建垫圈实例；需第二视角或文字说明。",
+                "partId": "bolt"
+              }
+            ],
+            "instances": [
+              {
+                "id": "bolt_1",
+                "partId": "bolt",
+                "qty": 1
+              }
+            ],
+            "mates": [],
+            "name": "外六角螺栓（带垫圈）反求",
+            "parts": [
+              {
+                "evidence": [
+                  {
+                    "box": [
+                      66,
+                      9,
+                      351,
+                      274
+                    ],
+                    "imageId": "view"
+                  }
+                ],
+                "function": "连接紧固",
+                "id": "bolt",
+                "kind": "standard",
+                "name": "外六角螺栓（带垫圈）",
+                "standard": {
+                  "chosen_by_model": true,
+                  "designation": "",
+                  "standard": "ISO 4017"
+                }
+              }
+            ]
+          }
+        ],
+        "outcomes": [
+          "accepted"
+        ],
+        "parts": [
+          [
+            "standard",
+            "ISO 4017",
+            1
+          ]
+        ]
+      }
+    }
   }
 ]
