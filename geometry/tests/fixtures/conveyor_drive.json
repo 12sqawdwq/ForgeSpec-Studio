@@ -1,0 +1,494 @@
+{
+  "name": "Welded skid belt conveyor drive",
+  "parts": [
+    {
+      "id": "bed",
+      "family": "conveyor_bed",
+      "kind": "custom",
+      "name": "Welded skid and lower saddles",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "motor",
+      "family": "conveyor_motor",
+      "kind": "custom",
+      "name": "B3 frame motor",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "pin",
+      "family": "conveyor_pin",
+      "kind": "custom",
+      "name": "LT6 flexible coupling",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "input",
+      "family": "conveyor_input",
+      "kind": "custom",
+      "name": "Input pinion shaft",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "counter",
+      "family": "conveyor_counter",
+      "kind": "custom",
+      "name": "Compound countershaft",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "output",
+      "family": "conveyor_output",
+      "kind": "custom",
+      "name": "Output gearshaft and toothed hub",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "sleeve",
+      "family": "conveyor_sleeve",
+      "kind": "custom",
+      "name": "Internally toothed sleeve",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "drum",
+      "family": "conveyor_drum",
+      "kind": "custom",
+      "name": "Drive drum and toothed shaft",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "lid",
+      "family": "conveyor_lid",
+      "kind": "custom",
+      "name": "Upper gearbox",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "cap",
+      "family": "conveyor_cap",
+      "kind": "custom",
+      "name": "Drum bearing cap",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "key",
+      "family": "conveyor_key",
+      "kind": "custom",
+      "name": "Parallel key",
+      "material": "steel",
+      "params": []
+    },
+    {
+      "id": "bush0",
+      "family": "conveyor_bush0",
+      "kind": "custom",
+      "name": "Input journal bush",
+      "material": "bronze",
+      "params": []
+    },
+    {
+      "id": "bush1",
+      "family": "conveyor_bush1",
+      "kind": "custom",
+      "name": "Countershaft bush",
+      "material": "bronze",
+      "params": []
+    },
+    {
+      "id": "bush2",
+      "family": "conveyor_bush2",
+      "kind": "custom",
+      "name": "Output journal bush",
+      "material": "bronze",
+      "params": []
+    },
+    {
+      "id": "bush3",
+      "family": "conveyor_bush3",
+      "kind": "custom",
+      "name": "Drum journal bush",
+      "material": "bronze",
+      "params": []
+    },
+    {
+      "id": "feet_bolts",
+      "kind": "standard",
+      "name": "Mounting screw",
+      "standard": {
+        "standard": "ISO 4762",
+        "designation": "M10x30"
+      },
+      "params": []
+    },
+    {
+      "id": "case_bolts",
+      "kind": "standard",
+      "name": "Mounting screw",
+      "standard": {
+        "standard": "ISO 4762",
+        "designation": "M10x30"
+      },
+      "params": []
+    },
+    {
+      "id": "posts_bolts",
+      "kind": "standard",
+      "name": "Mounting screw",
+      "standard": {
+        "standard": "ISO 4762",
+        "designation": "M10x30"
+      },
+      "params": []
+    }
+  ],
+  "assembly": {
+    "id": "drive",
+    "name": "Two-stage conveyor drive",
+    "instances": [
+      {
+        "id": "bed",
+        "partId": "bed",
+        "qty": 1
+      },
+      {
+        "id": "motor",
+        "partId": "motor",
+        "qty": 1
+      },
+      {
+        "id": "pin",
+        "partId": "pin",
+        "qty": 1
+      },
+      {
+        "id": "input",
+        "partId": "input",
+        "qty": 1
+      },
+      {
+        "id": "counter",
+        "partId": "counter",
+        "qty": 1
+      },
+      {
+        "id": "output",
+        "partId": "output",
+        "qty": 1
+      },
+      {
+        "id": "sleeve",
+        "partId": "sleeve",
+        "qty": 1
+      },
+      {
+        "id": "drum",
+        "partId": "drum",
+        "qty": 1
+      },
+      {
+        "id": "lid",
+        "partId": "lid",
+        "qty": 1
+      },
+      {
+        "id": "cap",
+        "partId": "cap",
+        "qty": 2
+      },
+      {
+        "id": "key",
+        "partId": "key",
+        "qty": 2
+      },
+      {
+        "id": "bush0",
+        "partId": "bush0",
+        "qty": 2
+      },
+      {
+        "id": "bush1",
+        "partId": "bush1",
+        "qty": 2
+      },
+      {
+        "id": "bush2",
+        "partId": "bush2",
+        "qty": 2
+      },
+      {
+        "id": "bush3",
+        "partId": "bush3",
+        "qty": 2
+      },
+      {
+        "id": "feet_bolts",
+        "partId": "feet_bolts",
+        "qty": 4
+      },
+      {
+        "id": "case_bolts",
+        "partId": "case_bolts",
+        "qty": 4
+      },
+      {
+        "id": "posts_bolts",
+        "partId": "posts_bolts",
+        "qty": 4
+      }
+    ],
+    "mates": [
+      {
+        "id": "bed_datum_motor",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "motor",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "motor_pin",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "motor",
+          "interface": "shoulder"
+        },
+        "b": {
+          "instanceId": "pin",
+          "interface": "motor_bore"
+        },
+        "offset": 2
+      },
+      {
+        "id": "pin_input",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "pin",
+          "interface": "driven_bore"
+        },
+        "b": {
+          "instanceId": "input",
+          "interface": "shaft_end"
+        }
+      },
+      {
+        "id": "bed_counter",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "counter_seat"
+        },
+        "b": {
+          "instanceId": "counter",
+          "interface": "journal"
+        }
+      },
+      {
+        "id": "bed_output",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "output_seat"
+        },
+        "b": {
+          "instanceId": "output",
+          "interface": "journal"
+        }
+      },
+      {
+        "id": "output_sleeve",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "output",
+          "interface": "hub"
+        },
+        "b": {
+          "instanceId": "sleeve",
+          "interface": "reducer_mesh"
+        }
+      },
+      {
+        "id": "sleeve_drum",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "sleeve",
+          "interface": "drum_mesh"
+        },
+        "b": {
+          "instanceId": "drum",
+          "interface": "hub"
+        }
+      },
+      {
+        "id": "bed_datum_lid",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "datum"
+        },
+        "b": {
+          "instanceId": "lid",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "bed_pedestals_cap",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "pedestals"
+        },
+        "b": {
+          "instanceId": "cap",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "bed_keys_key",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "keys"
+        },
+        "b": {
+          "instanceId": "key",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "bed_bush0_bush0",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "bush0"
+        },
+        "b": {
+          "instanceId": "bush0",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "bed_bush1_bush1",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "bush1"
+        },
+        "b": {
+          "instanceId": "bush1",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "bed_bush2_bush2",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "bush2"
+        },
+        "b": {
+          "instanceId": "bush2",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "bed_bush3_bush3",
+        "type": "coaxial",
+        "a": {
+          "instanceId": "bed",
+          "interface": "bush3"
+        },
+        "b": {
+          "instanceId": "bush3",
+          "interface": "datum"
+        }
+      },
+      {
+        "id": "motor_feet_feet_bolts",
+        "type": "fastened",
+        "a": {
+          "instanceId": "motor",
+          "interface": "feet"
+        },
+        "b": {
+          "instanceId": "feet_bolts",
+          "interface": "head_seat"
+        }
+      },
+      {
+        "id": "bed_feet_feet_bolts",
+        "type": "fastened",
+        "a": {
+          "instanceId": "bed",
+          "interface": "feet"
+        },
+        "b": {
+          "instanceId": "feet_bolts",
+          "interface": "thread"
+        }
+      },
+      {
+        "id": "lid_case_case_bolts",
+        "type": "fastened",
+        "a": {
+          "instanceId": "lid",
+          "interface": "case"
+        },
+        "b": {
+          "instanceId": "case_bolts",
+          "interface": "head_seat"
+        }
+      },
+      {
+        "id": "bed_case_case_bolts",
+        "type": "fastened",
+        "a": {
+          "instanceId": "bed",
+          "interface": "case"
+        },
+        "b": {
+          "instanceId": "case_bolts",
+          "interface": "thread"
+        }
+      },
+      {
+        "id": "cap_posts_posts_bolts",
+        "type": "fastened",
+        "a": {
+          "instanceId": "cap",
+          "interface": "posts"
+        },
+        "b": {
+          "instanceId": "posts_bolts",
+          "interface": "head_seat"
+        }
+      },
+      {
+        "id": "bed_posts_posts_bolts",
+        "type": "fastened",
+        "a": {
+          "instanceId": "bed",
+          "interface": "posts"
+        },
+        "b": {
+          "instanceId": "posts_bolts",
+          "interface": "thread"
+        }
+      }
+    ]
+  }
+}

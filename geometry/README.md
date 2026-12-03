@@ -17,6 +17,8 @@ uv run pytest -q             # rule and build tests
 
 ## API
 
+Pass [conveyor_drive.json](tests/fixtures/conveyor_drive.json) in the `design` field of `POST /build` for the fixed two-stage conveyor drive. Its motor and pin coupling share one axis; the countershaft and drum use parallel axes 100.15 and 250.3 mm away. `uv run pytest -q tests/test_conveyor_drive.py` rebuilds the assembly and reopens the STEP file to check shaft alignment, tooth counts and engagement, the Ø500 drum and screw locations. The `conveyor_*` families encode this layout only.
+
 The `four_ear_hub_envelope` family describes the outside of a wheel flange and its four-ear mounting housing as a single reference solid. Supply `outer_diameter_mm`; `wheel_pitch_ratio` and `ear_pitch_ratio` are the respective pitch diameters divided by that diameter, and `neck_height_ratio` sets the exposed neck height on the same scale. Its axis and wheel face locate the envelope, not individual bearing races. The profile and access-hole pattern are illustrative; studs and the cover are not part of this solid.
 
 For a visible round cover with an upright connector, mate the `hub_socket_cover` part's `mount` to the body's `cover_seat`. `cover_diameter_mm` scales the exterior; the connector shell has an open mouth but no inferred pins.
