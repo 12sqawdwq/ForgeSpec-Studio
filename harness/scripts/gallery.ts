@@ -181,6 +181,19 @@ export const GALLERY: { category: string; title: string; items: { slug: string; 
       spec: JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/gear_pump_rotors.json", import.meta.url), "utf8")) }],
   },
   {
+    category: "gear-pump", title: "External gear pump | fixed reference",
+    items: [false, true].map(open => {
+      const spec: DesignSpec = JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/gear_pump.json", import.meta.url), "utf8"));
+      if (open) {
+        const removed = new Set(["front", "front_bushes", "seal", "screws"]);
+        spec.assembly.instances = spec.assembly.instances.filter(i => !removed.has(i.id));
+        spec.assembly.mates = spec.assembly.mates.filter(m => !removed.has(m.a.instanceId) && !removed.has(m.b.instanceId));
+        spec.parts = spec.parts.filter(p => spec.assembly.instances.some(i => i.partId === p.id));
+      }
+      return {slug: open ? "open" : "assembled", label: open ? "Shaft cover removed | rotor pair" : "Assembled | six M8 cover screws", tilt: open ? 145 : 135, cropPercent: open ? 85 : undefined, spec};
+    }),
+  },
+  {
     category: "unit-supports", title: "Hub and spindle: partial assemblies",
     items: [["hub_mount_interface", "Hub mount only: four M12 screws"], ["spindle_front_support", "Spindle front only: 7010C O pair"]].map(([slug, label]) => ({
       slug, label, spec: JSON.parse(readFileSync(new URL(`../../geometry/tests/fixtures/${slug}.json`, import.meta.url), "utf8")),

@@ -94,7 +94,17 @@ For catalog jack selection, use handbook vol. 4, tables 18-3-31/32 for mounting 
 
 `t_slot_table` cuts open T-slots with the selected GB/T 158 section and pitch. `handwheel` fits a keyed 16 mm bore and a separate M10 × 80 grip envelope to a 160 mm wheel; it does not model the rotating sleeve. `knurled_knob` reports the knurl dimensions and drills the M6 pilot without cutting the teeth or thread. `shaft_ends` cuts chamfers and protected B centres on a three-step shaft; shoulder reliefs and fillets are not modeled.
 
-### External gear pump rotors (partial assembly)
+### External gear pump on plain bearings
+
+![External gear pump assembled and with the shaft cover removed](docs/images/gallery/gear-pump.png)
+
+The [pump fixture](geometry/tests/fixtures/gear_pump.json) retains the module 3, 12-tooth profiles and 18 mm face width of the rotor example below. Each gear and shaft is one solid. Six ISO 4762 M8×55 screws pass through the shaft cover and body into the blind cover; two GB/T 117 6×60 taper pins locate all three. Four bronze bushes support the journals. A GB/T 13871.1 16×30×7 lip seal faces inward on the projecting shaft. Its geometry represents the nominal lip and case, not a spring or squeezed rubber.
+
+**Design assumptions:** 104 × 72 mm housing footprint, 18.10 mm body thickness, 0.05 mm gear end clearance per side, 0.12 mm tip clearance, 16.05 mm bearing bores on 16 mm journals and two Ø8 mm ports. Cover thicknesses, pin and screw locations, seal seat and shaft projection belong to this reference. They are not measurements of a production pump.
+
+The reference centre distance is 36.16 mm instead of 36 mm. The [STEP test](geometry/tests/test_gear_pump_rotors.py) brackets total normal free travel between 0.10 and 0.13 mm at three drive positions (0°, 7.5°, 15°), holding the drive fixed at each position and checking both idler flanks. An idler displaced 20 mm misses the upper-bound contact. The test also probes both ports, bearings, seal seat, fasteners and pin bores. These are geometric checks, not pressure, leakage, efficiency, wear or load tests.
+
+### Baseline pump rotors (partial assembly)
 
 ![Two spur gears and their shafts in the workbench, without the pump housing](docs/images/gallery/pump-rotors.png)
 
