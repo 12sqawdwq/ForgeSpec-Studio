@@ -1,0 +1,32 @@
+{
+  "name":"External gear pump reference",
+  "parts":[
+    {"id":"body","kind":"custom","family":"pump_body","name":"Ported body","material":"cast iron","params":[]},
+    {"id":"front","kind":"custom","family":"pump_front","name":"Shaft cover","material":"cast iron","params":[]},
+    {"id":"rear","kind":"custom","family":"pump_rear","name":"Blind cover","material":"cast iron","params":[]},
+    {"id":"drive","kind":"custom","family":"pump_drive_rotor","name":"Integral drive rotor","material":"steel","params":[]},
+    {"id":"idler","kind":"custom","family":"pump_idler_rotor","name":"Integral idler rotor","material":"steel","params":[]},
+    {"id":"bush","kind":"custom","family":"pump_bush","name":"Plain bearing","material":"bronze","params":[]},
+    {"id":"screw","kind":"standard","name":"Cover screw","standard":{"standard":"ISO 4762","designation":"M8x55"},"params":[]},
+    {"id":"pin","kind":"standard","name":"Locating pin","standard":{"standard":"GB/T 117","designation":"6x60"},"params":[]},
+    {"id":"seal","kind":"standard","name":"Input lip seal","standard":{"standard":"GB/T 13871.1","designation":"16x30x7"},"params":[]}
+  ],
+  "assembly":{"id":"pump","name":"Pump with plain bearings","instances":[
+    {"id":"body","partId":"body","qty":1},{"id":"front","partId":"front","qty":1},{"id":"rear","partId":"rear","qty":1},
+    {"id":"drive","partId":"drive","qty":1},{"id":"idler","partId":"idler","qty":1},
+    {"id":"front_bushes","partId":"bush","qty":2},{"id":"rear_bushes","partId":"bush","qty":2},
+    {"id":"screws","partId":"screw","qty":6},{"id":"pins","partId":"pin","qty":2},{"id":"seal","partId":"seal","qty":1}
+  ],"mates":[
+    {"id":"front_register","type":"coaxial","a":{"instanceId":"body","interface":"datum"},"b":{"instanceId":"front","interface":"datum"}},
+    {"id":"rear_register","type":"coaxial","a":{"instanceId":"body","interface":"datum"},"b":{"instanceId":"rear","interface":"datum"}},
+    {"id":"drive_axis","type":"coaxial","a":{"instanceId":"body","interface":"drive"},"b":{"instanceId":"drive","interface":"datum"}},
+    {"id":"idler_axis","type":"coaxial","a":{"instanceId":"body","interface":"idler"},"b":{"instanceId":"idler","interface":"datum"}},
+    {"id":"front_journals","type":"coaxial","a":{"instanceId":"front","interface":"bushes"},"b":{"instanceId":"front_bushes","interface":"datum"}},
+    {"id":"rear_journals","type":"coaxial","a":{"instanceId":"rear","interface":"bushes"},"b":{"instanceId":"rear_bushes","interface":"datum"}},
+    {"id":"lip_seat","type":"coaxial","a":{"instanceId":"front","interface":"lip"},"b":{"instanceId":"seal","interface":"axis"}},
+    {"id":"pin_axes","type":"coaxial","a":{"instanceId":"body","interface":"pins"},"b":{"instanceId":"pins","interface":"axis"}},
+    {"id":"heads","type":"fastened","a":{"instanceId":"front","interface":"bolts"},"b":{"instanceId":"screws","interface":"head_seat"}},
+    {"id":"shanks","type":"fastened","a":{"instanceId":"body","interface":"bolts"},"b":{"instanceId":"screws","interface":"thread"}},
+    {"id":"threads","type":"fastened","a":{"instanceId":"rear","interface":"bolts"},"b":{"instanceId":"screws","interface":"thread"}}
+  ]}
+}

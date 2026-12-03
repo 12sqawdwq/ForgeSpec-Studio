@@ -17,6 +17,8 @@ uv run pytest -q             # rule and build tests
 
 ## API
 
+Pass [gear_pump.json](tests/fixtures/gear_pump.json) in the `design` field of `POST /build` for the fixed pump. `uv run pytest -q tests/test_gear_pump_rotors.py` reopens both this assembly and the original 36 mm rotor pair. It tests the reference backlash bracket separately from static interference and pin-hole alignment. The new pump retains the existing spur generator's root-fillet fallback; the test measures the exported teeth rather than assuming a fillet radius.
+
 Pass [conveyor_drive.json](tests/fixtures/conveyor_drive.json) in the `design` field of `POST /build` for the fixed two-stage conveyor drive. Its motor and pin coupling share one axis; the countershaft and drum use parallel axes 100.15 and 250.3 mm away. `uv run pytest -q tests/test_conveyor_drive.py` rebuilds the assembly and reopens the STEP file to check shaft alignment, tooth counts and engagement, the Ø500 drum and screw locations. The `conveyor_*` families encode this layout only.
 
 The `four_ear_hub_envelope` family describes the outside of a wheel flange and its four-ear mounting housing as a single reference solid. Supply `outer_diameter_mm`; `wheel_pitch_ratio` and `ear_pitch_ratio` are the respective pitch diameters divided by that diameter, and `neck_height_ratio` sets the exposed neck height on the same scale. Its axis and wheel face locate the envelope, not individual bearing races. The profile and access-hole pattern are illustrative; studs and the cover are not part of this solid.
