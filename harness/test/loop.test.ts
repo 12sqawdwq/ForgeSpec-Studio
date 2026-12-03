@@ -221,6 +221,27 @@ for (const scenario of regressions) {
       const expected = example.fixture;
       if (expected.route === "design-loop") {
         assert.equal(parseStandardBrief(example.prompt), null, example.expected);
+      } else if (expected.route === "image-plan") {
+        // Recorded decompose arguments against a reviewed observation of a repository image; no model call.
+        const { deps } = setup(`${scenario.id}-${example === scenario ? "case" : "opposite"}.db`);
+        const state = newState(scenario.id, example.prompt, "faux/test");
+        const bytes = readFileSync(new URL(`../eval/${expected.image}`, import.meta.url)).length;
+        state.images.push({ id: "view", name: expected.image, mime: "image/png", bytes, observation: { model: "reviewed fixture", ...expected.observation } });
+        const decompose = createTools(new DesignSession(deps, state, newInternal())).decompose!;
+        const outcomes: string[] = [];
+        let last = "";
+        for (const plan of expected.plans) {
+          const r: any = await decompose.execute("replay", structuredClone(plan));
+          last = r.content.map((c: { text: string }) => c.text).join(" ");
+          outcomes.push(r.terminate ? "stop" : r.isError ? "retry" : "accepted");
+        }
+        assert.deepEqual(outcomes, expected.outcomes, example.expected);
+        if (expected.message) assert.ok(last.includes(expected.message), `${example.expected}\n${last}`);
+        if (expected.parts) assert.deepEqual(state.design?.parts.map(p => {
+          const qty = state.design!.assembly.instances.filter(i => i.partId === p.id).reduce((n, i) => n + i.qty, 0);
+          return [p.kind, p.standard?.standard ?? p.family, qty];
+        }), expected.parts, example.expected);
+        if (outcomes.at(-1) === "stop") assert.equal(state.design, null);
       } else {
         assert.equal(expected.route, "standard-build", "no offline replay for this fixture");
         const { app, idle, faux } = setup(`${scenario.id}-standard.db`);
