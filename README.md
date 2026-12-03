@@ -76,6 +76,10 @@ The `crane_hook` model uses the selected shank dimensions; its bow is a user-siz
 
 The rotor fixture places two module 3, 12-tooth gears on separate shafts at a nominal centre distance of 36 mm. All four bodies clear the static interference check. The mesh check reports a tooth-thickness allowance, not measured backlash. Face width, bore and shaft lengths are fixture assumptions. This does not verify the pump body and covers, six M8 screws, two locating pins, plain bearings or input shaft seal.
 
+To probe the exported rotor STEP, run `uv run python tools/pump_rotor_probe.py <model.step> 0.112` from `geometry/`. The pitch radius is 3 × 12 / 2 = 18 mm. At the fixture's 20° pressure angle, 0.112 mm of total normal travel corresponds to a half-angle of 0.112 / (2 × 18 × cos 20°) radians, or 0.18969°. The probe locks the drive gear and measures the two gear solids' common volume at the negative angle, nominal pose and positive angle. It rules out that much free travel only if the nominal volume is zero and both endpoints exceed 0.000001 mm³; otherwise the probe is inconclusive.
+
+The three volumes are 0.72049, 0 and 0.72049 mm³. Moving the idler gear and shaft 20 mm farther from the drive gear gives zero at all three poses. The fixture therefore cannot provide the full 0.112 mm at this pose; the probe neither measures exact backlash nor selects a target for the pump. Handbook table 15-1-69 (vol. 3, PDF p. 1066) gives industrial-drive recommendations starting at 50 mm centres, not a target for this 36 mm pump.
+
 ### Hub and spindle interfaces (partial assemblies)
 
 ![Hub mounting flange and spindle front bearing pack, not complete units](docs/images/gallery/unit-supports.png)
