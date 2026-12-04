@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { createModels, validateToolArguments, type JsonObject } from '@earendil-works/pi-ai';
+import { fauxProvider } from '@earendil-works/pi-ai/providers/faux';
 import type { DesignSpec, ImageRef, PixelBox } from '../../contract/api.ts';
 import { grounded, hydrateParamEvidence, imagePlanError } from '../src/evidence.ts';
+import { GeometryClient } from '../src/geometry.ts';
+import { DesignSession, newInternal, newState } from '../src/loop.ts';
+import { Store } from '../src/store.ts';
+import { createTools } from '../src/tools.ts';
 
 const { observeDesign, scoreDecomposition, decompositionTotals } = await import(new URL('../eval/decomposition.mjs', import.meta.url).href);
 const port = (id: string, name: string) => ({ instanceId: id, interface: name });
@@ -63,4 +71,68 @@ test('ruler photo param spans inherit only an unambiguous axis from the exact ob
   o.kind = 'drawing';
   assert.equal(imagePlanError(design, images, ''), undefined);
   assert.equal(hydrateParamEvidence(e, images).axis, undefined);
+});
+
+test('3bf15a46: cite the verified horizontal span on card.width_mm, not in the gap or on length', async t => {
+  const state = newState('card', 'Model the card as a flat plate envelope. Measure its horizontal outside width from the adjacent horizontal ruler; use only the photographed edges and ruler, not catalog sizes.', 'faux/test');
+  const body: PixelBox = [1100, 548, 2227, 1424], scale: PixelBox = [1622, 1908, 2064, 2000];
+  const e = { imageId: 'photo', box: body, axis: 'x' as const };
+  const image: ImageRef = { id: 'photo', name: 'input.jpg', mime: 'image/jpeg', bytes: 1, observation: {
+    model: 'recorded', kind: 'photo', width: 3072, height: 2304, view: { value: 'front', confidence: .95 }, summary: '',
+    features: [{ kind: 'body', box: body, axis: 'x' }], texts: [], scaleRefs: [{ kind: 'ruler', description: 'adjacent ruler', box: scale, axis: 'x',
+      check: { ok: true, ticks: [1623.76, 2065.72], lengthMm: 10, intervals: 10, graduationMm: 1, basis: 'verified ticks' } }],
+  } };
+  state.images.push(image);
+  const geo = new GeometryClient('');
+  t.mock.method(geo, 'standards', async () => ({ results: [] }));
+  const analyze = t.mock.method(geo, 'analyze', async (design: DesignSpec, images: ImageRef[]) => {
+    const p = design.parts[0].params[0];
+    assert.deepEqual([p.name, p.value, p.source, p.evidence], ['width_mm', null, 'missing', [e]]);
+    const cwd = join(import.meta.dirname, '../../geometry');
+    return JSON.parse(execFileSync(join(cwd, '.venv/bin/python'), ['-c', 'import json,sys; from forgespec_geo.analysis import analyze; print(json.dumps(analyze(*json.load(sys.stdin))))'], { cwd, input: JSON.stringify([design, images]), encoding: 'utf8' }));
+  });
+  const faux = fauxProvider(), models = createModels();
+  models.setProvider(faux.provider);
+  const tools = createTools(new DesignSession({ geo, store: new Store(':memory:'), model: { models, model: faux.getModel(), name: 'faux/test', thinkingLevel: 'off' } }, state, newInternal()));
+  const plan = (params: JsonObject[]) => ({ name: 'Envelope', parts: [{ id: 'card', kind: 'custom', family: 'plate', name: 'Card', evidence: [e], params }],
+    instances: [{ id: 'i', partId: 'card', qty: 1 }], mates: [], imageGaps: [{ id: 'width', partId: 'card', message: 'Confirm the horizontal width', evidence: [e, { imageId: 'photo', box: scale }] }] });
+  const call = (params: JsonObject[]) => tools.decompose.execute('d', validateToolArguments(tools.decompose, { id: 'd', type: 'toolCall', name: 'decompose', arguments: plan(params) }));
+  const width = { name: 'width_mm', source: 'measured', evidence: [e] };
+  const reject = async (params: JsonObject[], message: RegExp) => {
+    const reply = await call(params);
+    assert.equal(reply.isError, true);
+    assert.match((reply.details as { summary: string }).summary, message);
+  };
+  await reject([], /card\.width_mm/);
+  state.prompt = 'Measure card.width_mm from the adjacent ruler.';
+  image.observation!.features[0].partId = 'observer_guess';
+  await reject([], /card\.width_mm/);
+  state.prompt = 'Measure outer_diameter_mm from the adjacent ruler.';
+  await reject([], /card\.outer_diameter_mm/);
+  state.prompt = 'Measure the horizontal width from the adjacent ruler.';
+  await reject([{ ...width, name: 'length_mm' }], /does not measure/);
+  await reject([{ ...width, value: 25.5 }], /never a number/);
+  await reject([{ ...width, evidence: [{ ...e, axis: 'y' }] }], /exact observed/);
+  await reject([{ ...width, evidence: [{ ...e, box: [1101, 548, 2227, 1424] }] }], /exact observed/);
+  await reject([{ ...width, evidence: [{ ...e, box: scale }] }], /exact observed/);
+  const ref = image.observation!.scaleRefs[0], check = ref.check;
+  ref.check = { ok: false, reason: 'unreadable' };
+  await reject([width], /pixel-verified ruler/);
+  ref.check = check;
+  const set = { partId: 'card', name: 'width_mm', value: 25.5 };
+  assert.equal((await tools.set_params.execute('s', { changes: [set] })).isError, true);
+  assert.equal((await tools.set_params.execute('s', { changes: [{ ...set, source: 'measured' }] })).isError, true);
+  assert.equal(analyze.mock.callCount(), 0);
+  for (const param of [width, { ...width, value: null }]) {
+    const reply = await call([param]);
+    assert.ok(!reply.isError, JSON.stringify(reply.details));
+    const p = state.design!.parts[0].params.find(p => p.name === 'width_mm')!;
+    const samples = p.measurement!.samples;
+    assert.equal(samples.length, 1);
+    assert.ok(Math.abs(samples[0].valueMm - 25.50005) < .001);
+    assert.equal(p.source, 'missing'); // Projected width only: no evidence of a shared plane.
+  }
+  state.images.push({ ...image, id: 'print', observation: { ...image.observation!, kind: 'drawing' } });
+  assert.equal((await tools.set_params.execute('s', { changes: [set] })).isError, true);
+  assert.equal(state.design!.parts[0].params.find(p => p.name === 'width_mm')!.source, 'missing');
 });

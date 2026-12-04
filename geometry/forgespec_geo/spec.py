@@ -24,6 +24,7 @@ class SurveySample(_Model):
     valueMm: float = Field(gt=0, allow_inf_nan=False)
     uncertaintyMm: float = Field(gt=0, allow_inf_nan=False)
     lowConfidence: bool
+    planeSource: Literal['vision', 'user'] | None = None
 
 
 class Measurement(_Model):

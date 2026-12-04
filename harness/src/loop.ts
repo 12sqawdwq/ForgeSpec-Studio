@@ -255,6 +255,21 @@ export class DesignSession {
   applyAnalysis(a: Analysis) {
     this.dropAcceptanceEvidence();
     this.state.design = a.design;
+    for (const part of a.design.parts) for (const param of part.params) for (const sample of param.measurement?.samples ?? []) {
+      if (!sample.lowConfidence || param.source === "user") continue;
+      const image = this.state.images.find(i => i.id === sample.imageId);
+      const o = image?.observation;
+      if (!image || o?.kind !== "photo") continue;
+      const refs = o.scaleRefs.filter(r => r.kind === "ruler" && r.check?.ok && r.box?.join() === sample.scaleBox.join());
+      const fi = o.features.findIndex(f => f.axis === sample.axis && f.box.join() === sample.box.join());
+      if (refs.length !== 1 || fi < 0) continue;
+      const id = `ruler-plane:${image.id}:${o.scaleRefs.indexOf(refs[0])}:${fi}`;
+      if (this.internal.imageAnswers?.[id] || a.gaps.some(g => g.id === id)) continue;
+      const text = `For ${part.name} (${param.name}), can the highlighted object span and ruler be treated as lying in the same plane in this photograph?`;
+      const evidence = [sample.box, sample.scaleBox].map(box => ({ imageId: image.id, box }));
+      a.gaps.unshift({ id, kind: "missing", required: true, message: text, evidence });
+      a.questions.unshift({ id, gapIds: [id], text, why: "The scale passed the pixel check. Accepting this assumption uses the projected size for a reference design, not an inspected dimension.", options: [{ label: "Confirm same plane", value: "yes" }, { label: "No or unknown", value: "unknown" }], allowOther: false });
+    }
     if (a.gaps.some(g => g.required)) {
       for (const image of this.state.images) for (const [i, ref] of (image.observation?.scaleRefs ?? []).entries()) {
         const id = `ruler-unit:${image.id}:${i}`;
@@ -328,7 +343,7 @@ export class DesignSession {
 
   recordQuestions(raw: any[]): Question[] {
     const byGap = new Map(this.internal.suggestions.map((q) => [q.gapIds[0], q]));
-    const units = this.internal.suggestions.filter(q => q.id.startsWith("ruler-unit:"));
+    const units = this.internal.suggestions.filter(q => /^ruler-(unit|plane):/.test(q.id));
     if (units.length) {
       this.state.questions = units.slice(0, MAX_QUESTIONS);
       this.internal.askedThisRun = true;
@@ -511,7 +526,8 @@ export class DesignSession {
     const results = await Promise.allSettled(
       images.map(async (image) => {
         if (!vision) throw new Error("no vision model configured");
-        return observeImage(vision, image, this.deps.store.imageFile(this.state.id, image.id)!.data, brief);
+        return observeImage(vision, image, this.deps.store.imageFile(this.state.id, image.id)!.data, brief, undefined,
+          message => this.log({ role: "tool", tool: "observe", text: `${image.name}: ${message}` }));
       }),
     );
     const errors: string[] = [];
@@ -670,7 +686,7 @@ export class DesignSession {
     const chosen = new Map(answers.map((a) => [a.questionId, a.value]));
     if (acceptRecommended) {
       for (const q of this.state.questions) {
-        if (this.isPlanQuestion(q.gapIds) || q.id.startsWith("ruler-unit:")) continue;
+        if (this.isPlanQuestion(q.gapIds) || /^ruler-(unit|plane):/.test(q.id)) continue;
         const rec = q.options.find((o) => o.recommended) ?? q.options[0];
         if (!chosen.has(q.id) && rec) chosen.set(q.id, rec.value);
       }
@@ -680,9 +696,22 @@ export class DesignSession {
     const planAnswers: string[] = [];
     const changes: { partId: string; name: string; value: string | number }[] = [];
     const unitImages = new Set<ImageRef>();
+    let planeConfirmed = false;
     for (const q of this.state.questions) {
       const value = chosen.get(q.id);
       if (value === undefined) continue;
+      if (q.id.startsWith("ruler-plane:")) {
+        const [, imageId, ri, fi] = q.id.split(":");
+        const o = this.state.images.find(i => i.id === imageId)?.observation;
+        const ref = o?.scaleRefs[Number(ri)], feature = o?.features[Number(fi)];
+        if (value === "yes" && ref?.check?.ok && feature?.axis) {
+          (ref.userPlaneFeatureBoxes ??= []).push(feature.box);
+          planeConfirmed = true;
+        } else if (value !== "unknown") { chosen.delete(q.id); continue; }
+        (this.internal.imageAnswers ??= {})[q.id] = value;
+        this.log({ role: "user", text: `${q.text} -> ${value}` });
+        continue;
+      }
       if (q.id.startsWith("ruler-unit:")) {
         const [, imageId, index] = q.id.split(":");
         const image = this.state.images.find(i => i.id === imageId);
@@ -752,7 +781,7 @@ export class DesignSession {
       const counts = (this.internal.answerCounts ??= {});
       for (const q of this.state.questions) if (chosen.has(q.id)) for (const id of q.gapIds) counts[id] = (counts[id] ?? 0) + 1;
       this.state.questions = this.state.questions.filter((q) => !chosen.has(q.id));
-      await this.reanalyze(unitImages.size ? this.state.images : undefined);
+      await this.reanalyze(unitImages.size || planeConfirmed ? this.state.images : undefined);
       const stuck = this.stuckGaps();
       const structure = this.internal.structureErrors ?? [];
       if (this.state.questions.length && !planAnswers.length && !unresolved.length && !stuck.length && !structure.length) {

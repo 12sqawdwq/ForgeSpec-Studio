@@ -12,7 +12,9 @@ function photoOfMechanicalPart(i: ImageRef, brief: string): boolean {
   if (o?.kind !== "photo") return false;
   const inside = (b: number[], r: number[]) => b[0] >= r[0] && b[1] >= r[1] && b[2] <= r[2] && b[3] <= r[3];
   const envelope = /\b(?:plate|block|box|shell|envelope|prism(?:atic)?)\b|板件|薄板|板坯|壳体|包络|长方体|方块/i.test(brief);
+  const requested = brief.match(/\b[a-z][a-z_]*_mm\b/gi) ?? [];
   return o.features.some(f => {
+    if (f.axis && requested.some(p => p === f.param || f.note?.split(/\W+/).includes(p)) && !o.scaleRefs.some(r => r.box && inside(f.box, r.box))) return true;
     if (f.kind === "body") return envelope && !o.scaleRefs.some(({ box: r }) => r && f.box[0] < r[2] && f.box[2] > r[0] && f.box[1] < r[3] && f.box[3] > r[1]);
     return f.kind !== "other" && !o.scaleRefs.some(r => r.box && inside(f.box, r.box));
   });
@@ -51,9 +53,9 @@ const paramSchema = obj(
     value: { anyOf: [...scalar.anyOf, { type: "null" }] },
     evidence,
     unit: str(),
-    source: { enum: ["user", "default", "missing"], description: "Pixel span only: missing, value null. Printed callout: stated value." },
+    source: { enum: ["user", "default", "missing", "measured"], description: "For a requested span on a photo with a verified ruler, use measured with value null. Cite the observed target feature box and its axis on the corresponding parameter, not just in imageGaps. Geometry computes the value. Without that evidence leave it missing; for a printed dimension use its stated value." },
   },
-  ["name", "value"],
+  ["name"],
 );
 
 const MATES_SCHEMA = {
@@ -168,17 +170,18 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
   const photoReadingError = (partId: string, name: string, value: unknown) => {
     if (!name.endsWith("_mm") || value == null || !Number.isFinite(Number(value))) return;
     const reading = Number(value);
-    const fromPhoto = s.state.images.some(({ observation: o }) => o?.kind === "photo" &&
-      (o.texts.some(t => t.dimension && Number(t.text.trim().replace(/\s*mm$/i, "")) === reading) ||
+    const confirmed = s.state.design?.parts.find(p => p.id === partId)?.params.find(p => p.name === name);
+    const fromPhoto = s.state.images.some(({ id, observation: o }) => o?.kind === "photo" &&
+      (confirmed?.evidence?.some(e => e.imageId === id && e.axis) ||
+       o.texts.some(t => t.dimension && Number(t.text.trim().replace(/\s*mm$/i, "")) === reading) ||
        o.scaleRefs.some(r => r.lengthMm === reading)));
     if (!fromPhoto && !(s.state.images.length && s.state.images.every(i => i.observation?.kind === "photo"))) return;
-    const confirmed = s.state.design?.parts.find(p => p.id === partId)?.params.find(p => p.name === name);
     if (confirmed?.source === "user" && confirmed.value != null && Number(confirmed.value) === reading) return;
     const key = `${partId}.${name}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const assignment = new RegExp(`^\\s*${key}\\s*[:=]\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*(?:mm)?\\s*$`, "gm");
     const messages = [s.state.prompt, ...s.state.transcript.filter(t => t.role === "user").map(t => t.text)];
     if (messages.some(text => [...text.matchAll(assignment)].some(m => Number(m[1]) === reading))) return;
-    return `${partId}.${name}: ${value} has no user assignment to this parameter. Submit null with source missing. If the observer located the requested span, cite its feature box on the parameter itself so geometry can check the pixels. An imageGap alone does not measure a parameter.`;
+    return `${partId}.${name}: ${value} has no user assignment to this parameter. Submit null. With a verified ruler cite the observed span on this parameter, source measured; otherwise leave the value missing. An imageGap alone does not measure a parameter.`;
   };
   const decompose: AgentTool<any> = {
     name: "decompose",
@@ -220,8 +223,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
         ...(p.imageGaps?.length ? { imageGaps: p.imageGaps } : {}),
         parts: p.parts.map((part: any) => {
           const { chosen_by_model, ...standard } = part.standard ?? {};
-          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.value === null ? "missing" : x.source ?? "user", required: false,
-            ...(x.evidence ? { evidence: x.name.endsWith("_mm") ? x.evidence.map((e: ImageEvidence) => x.value !== null && e.axis ? e : hydrateParamEvidence(e, s.state.images)) : x.evidence } : {}) }));
+          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value ?? null, unit: x.unit, source: x.source === "measured" ? "measured" : x.value == null ? "missing" : x.source ?? "user", required: false,
+            ...(x.evidence ? { evidence: x.name.endsWith("_mm") ? x.evidence.map((e: ImageEvidence) => x.value != null && e.axis ? e : hydrateParamEvidence(e, s.state.images)) : x.evidence } : {}) }));
           // A size the model picked stays a default: the analysis flags it as an assumption to confirm.
           if (chosen_by_model) params.push({ name: "size", label: "size", value: standard.designation, source: "default", required: false });
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
@@ -239,6 +242,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       }
       delete s.internal.planRejection;
       if (s.state.images.length) for (const part of design.parts) {
+        // The planner cited a measurement target, not a measured result. Geometry owns that provenance.
+        for (const param of part.params) if (param.source === "measured") param.source = "missing";
         const previous = s.state.design?.parts.find(old => old.id === part.id && old.kind === "custom" && old.family === part.family);
         for (const confirmed of previous?.params ?? []) {
           if (confirmed.source !== "user" || confirmed.value === null) continue;
@@ -288,6 +293,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
           { isError: true },
         );
       for (const c of p.changes ?? []) {
+        if (c.source === "measured") return result("set_params accepts user-stated values only. Cite a measurement on the parameter in decompose with value null.", undefined, { isError: true });
         const error = photoReadingError(c.partId, c.name, c.value);
         if (error) return result(error, undefined, { isError: true });
       }

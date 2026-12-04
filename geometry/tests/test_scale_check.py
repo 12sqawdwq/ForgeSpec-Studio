@@ -185,7 +185,7 @@ def spacer(obs, target):
     return result, next(p for p in result["design"]["parts"][0]["params"] if p["name"] == "outer_diameter_mm")
 
 
-def test_a_verified_photo_scale_is_offered_for_confirmation_never_measured():
+def test_verified_photo_scale_without_target_plane_is_offered_for_confirmation():
     obs = caliper([368, 296, 766, 308], planar=True)
     checked(CALIPER, obs)
     result, p = spacer(obs, [847, 296, 1253, 308])  # the printed 8→13 interval stands in for an object
@@ -196,6 +196,62 @@ def test_a_verified_photo_scale_is_offered_for_confirmation_never_measured():
     assert sample["lowConfidence"] and p["source"] == "missing" and p.get("value") is None
     gap = next(g for g in result["gaps"] if g["required"] and g["param"] == "outer_diameter_mm")
     assert gap["ruleId"] == "survey.uncertain"
+
+
+@pytest.mark.parametrize('field,view,source', [('sameSurfaceFeatureBoxes', 'top', 'vision'),
+                                              ('userPlaneFeatureBoxes', 'side', 'user')])
+def test_verified_ruler_with_target_plane_measures_without_preferred_number_snap(field, view, source):
+    target = [847, 296, 1245, 308]
+    obs = caliper([368, 296, 766, 308], **{field: [target]})
+    obs['features'] = [{'box': target, 'axis': 'x'}]
+    obs['view']['value'] = view
+    check = checked(CALIPER, obs)
+    design = {'parts': [{'id': 'p', 'name': 'plate', 'kind': 'custom', 'family': 'plate', 'params': [
+        {'name': 'length_mm', 'source': 'missing', 'evidence': [{'imageId': 'v', 'box': target, 'axis': 'x'}]}]}],
+        'assembly': {'instances': [{'id': 'i', 'partId': 'p'}]}}
+    result = analyze(design, [{'id': 'v', 'observation': obs}])
+    for r in (result, analyze(result['design'])):
+        p = next(p for p in r['design']['parts'][0]['params'] if p['name'] == 'length_mm')
+        sample, = p['measurement']['samples']
+        assert sample['planeSource'] == source and not sample['lowConfidence']
+        assert p['source'] == 'measured' and p['value'] != 50
+        assert p['value'] == pytest.approx(398 * 50 / (check['ticks'][1] - check['ticks'][0]))
+
+
+@pytest.mark.parametrize('fault', ['oblique', 'wrong box', 'unobserved', 'wrong axis', 'ambiguous axis', 'text',
+                                   'flat array', 'no check', 'no scale'])
+def test_photo_plane_attestation_cannot_override_missing_or_ambiguous_evidence(fault):
+    target = [847, 296, 1245, 308]
+    obs = caliper([368, 296, 766, 308], sameSurfaceFeatureBoxes=[target], planar=True)
+    obs['features'] = [{'box': target, 'axis': 'x'}]
+    ref = obs['scaleRefs'][0]
+    checked(CALIPER, obs)
+    if fault == 'oblique':
+        obs['view']['value'] = 'isometric'
+    elif fault == 'wrong box':
+        ref['sameSurfaceFeatureBoxes'] = [[847, 296, 1246, 308]]
+    elif fault == 'unobserved':
+        obs['features'] = []
+    elif fault == 'wrong axis':
+        obs['features'][0]['axis'] = 'y'
+    elif fault == 'ambiguous axis':
+        obs['features'].append({'box': target, 'axis': 'y'})
+    elif fault == 'text':
+        obs['texts'].append({'box': target, 'text': '5'})
+    elif fault == 'flat array':
+        ref['sameSurfaceFeatureBoxes'] = target
+    elif fault == 'no check':
+        del ref['check']
+    else:
+        obs['scaleRefs'] = []
+    _, p = spacer(obs, target)
+    assert p['source'] == 'missing' and p.get('value') is None
+    samples = p.get('measurement', {}).get('samples', [])
+    if fault in ('no check', 'no scale'):
+        assert not samples
+    else:
+        sample, = samples
+        assert sample['lowConfidence'] and 'planeSource' not in sample
 
 
 def test_an_unverified_photo_ruler_leaves_the_size_missing_and_asks_why():

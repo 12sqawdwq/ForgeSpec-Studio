@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { DesignSpec, ImageRef } from "../../contract/api.ts";
 import { applyImageEvidence, grounded, imagePlanError } from "../src/evidence.ts";
-import { imageSize, parseObservation, parseReview, reviewPrompt } from "../src/vision.ts";
+import { imageSize, observeImage, parseObservation, parseReview, reviewPrompt } from "../src/vision.ts";
 
 test("parseReview strips code fences and needs issues to fail", () => {
   assert.deepEqual(parseReview('```json\n{"verdict":"fail","issues":["飞轮悬空"],"summary":"x"}\n```'), { verdict: "fail", issues: ["飞轮悬空"], summary: "x" });
@@ -57,6 +57,54 @@ test("parseObservation is strict: wrong enums, boxes outside 0-1000 and missing 
   assert.deepEqual(parseObservation(JSON.stringify({ ...ok, texts, scaleRefs: [literal] }), size, "m").scaleRefs[0].labelTexts, [1, 0]);
   assert.throws(() => parseObservation(JSON.stringify({ ...ok, texts: [...texts, texts[1]], scaleRefs: [literal] }), size, "m"), /labelTexts/);
   for (const labelTexts of [[0, 2], [0], [0, 1.5], "0,1"]) assert.throws(() => parseObservation(JSON.stringify({ ...ok, texts, scaleRefs: [{ ...ruler, labelTexts }] }), size, "m"), /labelTexts/);
+});
+
+test("only per-ruler indices attest same-surface feature boxes in a top-down photo", () => {
+  const features = [[100, 200, 300, 400], [600, 100, 900, 900]].map(box => ({ kind: "body", box }));
+  const ruler = { kind: "ruler", description: "metric row", userPlaneFeatureBoxes: features.map(f => f.box), sameSurfaceFeatureBoxes: features.map(f => f.box) };
+  const parse = (scaleRefs: unknown[], view = "top") => parseObservation(JSON.stringify({ kind: "photo", view: { value: view, confidence: 1 }, features, scaleRefs, texts: [], summary: "Objects beside rules." }), { width: 100, height: 50 }, "m").scaleRefs;
+  assert.deepEqual(parse([{ ...ruler, sameSurfaceFeatureIndices: [1] }, ruler]), [
+    { kind: "ruler", description: "metric row", sameSurfaceFeatureBoxes: [[60, 5, 90, 45]] }, { kind: "ruler", description: "metric row" },
+  ]);
+  for (const indices of [[-1], [2], [0.2], ["0"], 0]) assert.throws(() => parse([{ ...ruler, sameSurfaceFeatureIndices: indices }]), /sameSurfaceFeatureIndices/);
+  assert.deepEqual(parse([{ ...ruler, sameSurfaceFeatureIndices: [0] }], "front"), [{ kind: "ruler", description: "metric row" }]);
+  assert.deepEqual(parse([{ ...ruler, kind: "coin", sameSurfaceFeatureIndices: [0] }]), [{ kind: "coin", description: "metric row" }]);
+});
+
+const observeArgs = [{ key: "test", url: "https://example.invalid", model: "fixture" }, { id: "v", name: "scene.png", mime: "image/png", bytes: 24 }, new Uint8Array(24), "Measure the target"] as const;
+
+test("one longer timeout fallback leaves both JSON repair attempts available", async t => {
+  const timeout = t.mock.method(AbortSignal, "timeout", () => new AbortController().signal);
+  const ok = { kind: "photo", view: { value: "unknown", confidence: 0 }, features: [], texts: [], scaleRefs: [], summary: "No features." };
+  let calls = 0;
+  const fetch = t.mock.method(globalThis, "fetch", async () => {
+    if (++calls === 1) throw new DOMException("deadline", "TimeoutError");
+    return Response.json({ choices: [{ message: { content: calls === 4 ? JSON.stringify(ok) : "[]" } }] });
+  });
+  const messages: string[] = [];
+  const observation = await observeImage(...observeArgs, new AbortController().signal, m => messages.push(m));
+  assert.equal(observation.summary, ok.summary);
+  assert.deepEqual(timeout.mock.calls.map(c => c.arguments[0]), [60_000, 120_000, 60_000, 150_000]);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /timeout fallback.*scene\.png/i);
+  const bodies = fetch.mock.calls.map(c => JSON.parse(String(c.arguments[1]?.body)));
+  assert.deepEqual(bodies.map(b => b.enable_thinking), [false, false, false, undefined]);
+  assert.match(bodies[2].messages[0].content.at(-1).text, /previous reply was rejected/);
+});
+
+test("a second timeout is final; caller cancellation is never retried", async t => {
+  const controller = new AbortController();
+  const deadline = new DOMException("deadline", "TimeoutError");
+  const fetch = t.mock.method(globalThis, "fetch", async () => { throw deadline; });
+  const messages: string[] = [];
+  const run = () => observeImage(...observeArgs, controller.signal, m => messages.push(m));
+  await assert.rejects(run(), e => e === deadline);
+  assert.equal(fetch.mock.callCount(), 2);
+  fetch.mock.mockImplementation(async () => { controller.abort(deadline); throw deadline; });
+  await assert.rejects(run(), e => e === deadline);
+  await assert.rejects(run(), e => e === deadline);
+  assert.equal(fetch.mock.callCount(), 3);
+  assert.equal(messages.length, 1);
 });
 
 test("corresponding spans augment one parameter across views; text boxes locate but cannot measure", () => {

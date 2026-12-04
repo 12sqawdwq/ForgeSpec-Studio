@@ -134,6 +134,16 @@ test("a ruler-unit answer verifies pixels without writing a user dimension", asy
   const width = state.design!.parts[0].params.find(p => p.name === "width_mm")!;
   assert.ok(Math.abs(width.measurement!.samples[0].valueMm - 25) < 0.3);
   assert.equal(width.source, "missing");
+  const plane = s.recordQuestions([])[0];
+  assert.ok(plane.id.startsWith("ruler-plane:"));
+  await s.answer([], true);
+  assert.equal(ref.userPlaneFeatureBoxes, undefined);
+  faux.setResponses([fauxAssistantMessage(fauxText("Thickness remains unknown."))]);
+  await s.answer([{ questionId: plane.id, value: "yes" }]);
+  const measured = state.design!.parts[0].params.find(p => p.name === "width_mm")!;
+  assert.equal(measured.source, "measured");
+  assert.equal(measured.measurement!.samples[0].planeSource, "user");
+  assert.equal(measured.value, measured.measurement!.samples[0].valueMm);
 });
 
 test("the caliper display is not a user dimension in either model write path", async () => {

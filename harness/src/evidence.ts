@@ -75,9 +75,26 @@ export function applyImageEvidence(design: DesignSpec, newImages: ImageRef[]): s
 /** An explicit request for the main body alone. */
 export const BODY_ONLY = /(?:只|仅)(?:建模?|做|还原|保留)[^。；，\n]{0,18}(?:主体|块体)|\b(?:main )?body only\b|\bonly (?:the )?(?:main )?body\b/i;
 
+/** Bind a single requested envelope dimension, never the ruler direction or the longest box edge. */
+function requestedEnvelope(brief: string) {
+  const clause = brief.split(/[!?;。！？；\n]|\.(?!\w)/).find(s => /\b(?:measure|estimate)\b|测量|量取|估算/i.test(s) && !/\b(?:not|never|don't)\s+(?:measure|estimate)|(?:不要|勿|无需)(?:测量|量取|估算)/i.test(s));
+  if (!clause) return;
+  const request = clause.replace(/^.*?(?:\b(?:measure|estimate)\b|测量|量取|估算)/i, '');
+  const target = request.split(/\b(?:from|using|against|along)\b/i)[0];
+  const names = [
+    [/\bwidth(?:_mm)?\b|外宽|宽度/i, 'width_mm'], [/\blength(?:_mm)?\b|外长|长度/i, 'length_mm'],
+    [/\b(?:(?:outside|outer|external) diameter|outer_diameter_mm)\b|外径/i, 'outer_diameter_mm'],
+  ] as const;
+  const matches = names.filter(([pattern]) => pattern.test(target));
+  if (matches.length !== 1 || /\b(?:slot|hole|bore|notch|inner|gap)\b|内孔|凹槽/i.test(target)) return;
+  const axis = /horizontal|水平|横向/i.test(target) ? 'x' : /vertical|垂直|竖向|纵向/i.test(target) ? 'y' : undefined;
+  return { name: matches[0][1], axis };
+}
+
 /** fasteners: each fastener standard with its aliases, e.g. ["ISO 4762", "GB/T 70.1", "DIN 912"]. */
 export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: string, fasteners: string[][] = []): string | undefined {
   const observed = images.some(i => i.observation);
+  const envelope = requestedEnvelope(brief);
   // A hole callout that names a fastener standard says which fastener the holes fit, not that it is delivered.
   // The plan includes it or asks through an imageGap on that callout; a body-only brief or a callout without
   // a fastener standard adds nothing.
@@ -104,13 +121,46 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
       if (!labels.some(t => t.toLowerCase().includes(designation))) return `No stated or printed designation for ${part.id}. Record the unknown specification in imageGaps; do not substitute a catalog part.`;
     }
     for (const p of part.params) {
+      if (p.source === 'measured' && (p.value != null || !p.name.endsWith('_mm') || !p.evidence?.length))
+        return `${part.id}.${p.name}: source measured takes a null value and parameter-level feature evidence, never a number. Geometry computes the value.`;
       for (const e of p.evidence ?? []) {
-        const axes = rulerFeatureAxes(images.find(i => i.id === e.imageId)?.observation, e.box);
+        const o = images.find(i => i.id === e.imageId)?.observation;
+        const axes = rulerFeatureAxes(o, e.box);
         if (axes && axes.size > 1) return `${part.id}.${p.name}: ambiguous observed axes at ${e.imageId}:${e.box}; cite a feature with a single observed span axis or omit the citation.`;
+        const features = o?.features.filter(f => sameBox(f.box, e.box));
+        if (p.source === 'measured' && !(o?.scaleRefs.some(r => r.kind === 'ruler' && r.check?.ok) && e.axis && axes?.has(e.axis) && !o.scaleRefs.some(r => r.box && sameBox(r.box, e.box))))
+          return `${part.id}.${p.name}: source measured requires an exact observed photo feature and its observed axis with a pixel-verified ruler. Otherwise leave the parameter missing.`;
+        if (axes && e.axis && features?.some(f => (f.param && f.param !== p.name) || (f.partId && f.partId !== part.id && design.parts.some(other => other.id === f.partId))))
+          return `${part.id}.${p.name}: this span belongs to a different observed part or parameter.`;
       }
       if (p.value === null || !p.evidence?.some(e => e.axis)) continue;
       const printed = p.evidence.some(e => images.find(i => i.id === e.imageId)?.observation?.texts.some(t => t.dimension && sameBox(t.box, e.box)));
       if (!printed) return `${part.id}.${p.name}: a pixel span alone has no stated dimension; submit null, source missing.`;
+    }
+    if (!envelope) continue;
+    for (const image of images) {
+      const o = image.observation;
+      if (o?.kind !== 'photo' || !o.scaleRefs.some(r => r.kind === 'ruler' && r.check?.ok)) continue;
+      const targets = o.features.filter(f => {
+        if (!f.axis || (f.param && f.param !== envelope.name)) return false;
+        const wholeBody = f.kind === 'body' && part.evidence?.some(c => c.imageId === image.id && sameBox(c.box, f.box));
+        return (design.parts.length === 1 && wholeBody) || (f.partId === part.id && f.param === envelope.name);
+      });
+      if (targets.length !== 1) continue; // Do not choose among competing object spans.
+      const [f] = targets;
+      const e = { imageId: image.id, box: f.box, axis: f.axis };
+      if (!grounded(e, [image]) || o.scaleRefs.some(r => r.box && sameBox(r.box, e.box))) continue;
+      const name = envelope.name;
+      const cites = (c: ImageEvidence) => c.imageId === image.id && sameBox(c.box, f.box) && c.axis === f.axis;
+      const wrongAxis = envelope.axis && envelope.axis !== f.axis;
+      const wrong = part.params.find(p => p.evidence?.some(cites) && (wrongAxis ? p.name === name : p.name !== name));
+      if (wrong) return `${part.id}.${wrong.name}: the observed span does not measure that dimension. Remove this parameter citation.`;
+      if (wrongAxis) continue;
+      const param = part.params.find(p => p.name === name);
+      if (param?.source === 'user' && param.value != null) continue;
+      const spans = param?.evidence?.filter(c => c.imageId === image.id && c.axis);
+      if (!spans?.length || !spans.every(cites) || param?.value != null)
+        return `Cite the requested span on ${part.id}.${name}: submit {"name":"${name}","source":"measured","value":null,"evidence":[${JSON.stringify(e)}]}. Geometry computes the value; an imageGap alone supplies no parameter evidence.`;
     }
   }
   const mates = [design.assembly, ...(design.assemblies ?? [])].flatMap(a => a.mates);
