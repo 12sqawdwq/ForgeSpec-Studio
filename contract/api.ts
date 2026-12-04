@@ -190,7 +190,7 @@ export type ImageRole = "front" | "side" | "top" | "detail" | "photo" | "sketch"
 
 export const IMAGE_MIMES: readonly ImageMime[] = ["image/png", "image/jpeg", "image/webp"];
 export const IMAGE_ROLES: readonly ImageRole[] = ["front", "side", "top", "detail", "photo", "sketch", "drawing"];
-export const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // per image, decoded
+export const MAX_IMAGE_BYTES = 16 * 1024 * 1024; // per original, after base64 decoding
 export const MAX_IMAGES_PER_SESSION = 8; // over the session's lifetime, not per request
 
 /** An image stored with a session; the file is served at /api/sessions/:id/images/:imageId. */
@@ -227,6 +227,7 @@ export interface ImageObservation {
   model: string; // the vision model, e.g. "qwen3.8-flash"
   width: number; // image size in pixels, read from the file
   height: number;
+  visionInput?: { width: number; height: number; scale: number }; // scale = vision long edge / original long edge
   kind: ObservedKind;
   view: { value: ObservedView; confidence: number }; // confidence 0..1
   features: { kind: FeatureKind; box: PixelBox; note?: string; partId?: string; param?: string; axis?: "x" | "y"; edgeCheck?: FeatureEdgeCheck }[];
@@ -306,7 +307,8 @@ export function checkImageUploads(raw: unknown, existing = 0): ImageCheck {
       return { ok: false, status: 400, error: `${name}: data is not valid base64`, image: name };
     }
     if (bin.length > MAX_IMAGE_BYTES) return { ok: false, status: 413, error: `${name}: larger than ${MAX_IMAGE_BYTES} bytes`, image: name };
-    const data = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const data = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
     const mime = sniffImageMime(data);
     if (!mime) return { ok: false, status: 415, error: `${name}: content is not a PNG, JPEG or WebP image`, image: name };
     if (mime !== item.mime) return { ok: false, status: 415, error: `${name}: declared ${item.mime} but the content is ${mime}`, image: name };

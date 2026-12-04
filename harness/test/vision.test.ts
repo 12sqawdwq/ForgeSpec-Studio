@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import sharp from "sharp";
 import type { DesignSpec, ImageRef } from "../../contract/api.ts";
 import { applyImageEvidence, grounded, imagePlanError } from "../src/evidence.ts";
 import { imageSize, observeImage, parseObservation, parseReview, reviewPrompt } from "../src/vision.ts";
@@ -55,6 +56,13 @@ test("parseObservation is strict: wrong enums, boxes outside 0-1000 and missing 
   assert.deepEqual(parseObservation(JSON.stringify({ ...ok, texts, scaleRefs: [ruler] }), size, "m").scaleRefs[0], { kind: "ruler", description: "rule", box: [20, 40, 120, 50], axis: "x", labelTexts: [0, 1] });
   const literal = { ...ruler, labelTexts: ["7", "2"] };
   assert.deepEqual(parseObservation(JSON.stringify({ ...ok, texts, scaleRefs: [literal] }), size, "m").scaleRefs[0].labelTexts, [1, 0]);
+  const labelled = [{ ...texts[0], text: '1' }, { ...texts[1], text: '0 cm' }];
+  const parse = (refs: unknown[], labels = labelled, log?: (message: string) => void) => parseObservation(JSON.stringify({ ...ok, texts: labels, scaleRefs: [{ ...ruler, labelTexts: refs }] }), size, 'm', log).scaleRefs[0];
+  const log: string[] = [];
+  assert.deepEqual(parse(['0 cm', '1'], labelled, m => log.push(m)).labelTexts, [1, 0]);
+  assert.match(log.join(' '), /fallback.*0 cm.*\[1,0\]/);
+  assert.throws(() => parse(['0 cm', '1'], [...labelled, labelled[0]]), /labelTexts/);
+  assert.throws(() => parse([1, '0 cm']), /labelTexts/);
   assert.throws(() => parseObservation(JSON.stringify({ ...ok, texts: [...texts, texts[1]], scaleRefs: [literal] }), size, "m"), /labelTexts/);
   for (const labelTexts of [[0, 2], [0], [0, 1.5], "0,1"]) assert.throws(() => parseObservation(JSON.stringify({ ...ok, texts, scaleRefs: [{ ...ruler, labelTexts }] }), size, "m"), /labelTexts/);
 });
@@ -71,7 +79,26 @@ test("only per-ruler indices attest same-surface feature boxes in a top-down pho
   assert.deepEqual(parse([{ ...ruler, kind: "coin", sameSurfaceFeatureIndices: [0] }]), [{ kind: "coin", description: "metric row" }]);
 });
 
-const observeArgs = [{ key: "test", url: "https://example.invalid", model: "fixture" }, { id: "v", name: "scene.png", mime: "image/png", bytes: 24 }, new Uint8Array(24), "Measure the target"] as const;
+const scene = readFileSync(join(import.meta.dirname, "fixtures/raised-hub-front.png"));
+const observeArgs = [{ key: "test", url: "https://example.invalid", model: "fixture" }, { id: "v", name: "scene.png", mime: "image/png", bytes: scene.length }, scene, "Measure the target"] as const;
+
+test("a wide image below the old byte limit reaches vision unchanged, unless it exceeds the pixel budget", async t => {
+  const original = await sharp({ create: { width: 3072, height: 2304, channels: 3, background: "white" } }).jpeg().toBuffer();
+  const input = { ...observeArgs[1], mime: "image/jpeg" as const, bytes: original.length };
+  const fetch = t.mock.method(globalThis, "fetch", async (_url: string, init: RequestInit) => {
+    const url = JSON.parse(String(init.body)).messages[0].content[0].image_url.url;
+    assert.equal(url, `data:image/jpeg;base64,${original.toString("base64")}`);
+    const observation = { kind: "photo", view: { value: "unknown", confidence: 0 }, features: [], texts: [], scaleRefs: [], summary: "No features." };
+    return Response.json({ choices: [{ message: { content: JSON.stringify(observation) } }] });
+  });
+  const o = await observeImage(observeArgs[0], input, original, "test");
+  assert.deepEqual(o.visionInput, { width: 3072, height: 2304, scale: 1 });
+  const hugeHeader = Buffer.from(scene);
+  hugeHeader.writeUInt32BE(100_000, 16);
+  hugeHeader.writeUInt32BE(100_000, 20);
+  await assert.rejects(observeImage(observeArgs[0], observeArgs[1], hugeHeader, "test"), /unsupported image dimensions/);
+  assert.equal(fetch.mock.callCount(), 1);
+});
 
 test("one longer timeout fallback leaves both JSON repair attempts available", async t => {
   const timeout = t.mock.method(AbortSignal, "timeout", () => new AbortController().signal);

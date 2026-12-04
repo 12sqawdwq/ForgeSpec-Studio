@@ -6,16 +6,17 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
+import sharp from "sharp";
 import { createModels } from "@earendil-works/pi-ai";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import type { SessionState } from "../../contract/api.ts";
+import { MAX_IMAGE_BYTES, type SessionState } from "../../contract/api.ts";
 import { parseStandardBrief } from "../src/fastpath.ts";
 import { GeometryClient } from "../src/geometry.ts";
 import { DesignSession, MAX_TOOL_CALLS, newInternal, newState } from "../src/loop.ts";
 import { createTools } from "../src/tools.ts";
 import { createApp } from "../src/server.ts";
 import { Store } from "../src/store.ts";
-import type { VisionConfig } from "../src/vision.ts";
+import { compareInput, imageCamera, reviewDrawing, type VisionConfig } from "../src/vision.ts";
 
 const GEO_PORT = 18788 + Math.floor(Math.random() * 1000);
 const tmp = mkdtempSync(join(tmpdir(), "forgespec-harness-"));
@@ -601,9 +602,61 @@ test("a model that loops on set_params runs out of tool budget and code asks the
   assert.deepEqual(s.questions.map((q) => q.gapIds[0]).sort(), GAPS);
 });
 
-const png = (n = 64) => Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(n, 7)]);
+const png = (n?: number) => n === undefined ? readFileSync(join(import.meta.dirname, "fixtures/raised-hub-front.png"))
+  : Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(n, 7)]);
 const jpeg = (n = 64) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(n, 3)]);
 const upload = (name: string, mime: string, data: Buffer, role?: string) => ({ name, mime, data: data.toString("base64"), ...(role ? { role } : {}) });
+
+test("large upload: only vision sees the downscale; storage and geometry retain the original pixels", async t => {
+  const width = 3001, height = 1513;
+  const bounds = [711, 311, 2203, 1231];
+  const pixels = Buffer.alloc(width * height * 3, 255);
+  for (let y = bounds[1]; y < bounds[3]; y++) pixels.fill(0, (y * width + bounds[0]) * 3, (y * width + bounds[2]) * 3);
+  const original = await sharp(pixels, { raw: { width, height, channels: 3 } }).png({ compressionLevel: 0 }).toBuffer();
+  assert.ok(original.length > 13_000_000 && original.length <= MAX_IMAGE_BYTES);
+  const vision = { url: "https://vision.invalid", key: "test", model: "fixture" };
+  const realFetch = globalThis.fetch;
+  let imagesSent = 0;
+  t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+    if (url !== vision.url) return realFetch(url, init);
+    const content = JSON.parse(String(init.body)).messages[0].content;
+    let box: number[] = [];
+    for (const part of content.slice(0, -1)) {
+      const match = /^data:image\/jpeg;base64,(.+)$/.exec(part.image_url.url);
+      assert.ok(match);
+      const { data, info } = await sharp(Buffer.from(match[1], "base64")).greyscale().raw().toBuffer({ resolveWithObject: true });
+      assert.deepEqual([info.width, info.height], [2000, 1008]);
+      const row = data.subarray(500 * info.width, 501 * info.width);
+      const col = Array.from({ length: info.height }, (_, y) => data[y * info.width + 1000]);
+      box = [row.findIndex(v => v < 128), col.findIndex(v => v < 128), row.findLastIndex(v => v < 128) + 1, col.findLastIndex(v => v < 128) + 1]
+        .map((n, i) => n * 1000 / (i % 2 ? info.height : info.width));
+      imagesSent++;
+    }
+    const reply = { kind: "photo", view: { value: "top", confidence: 1 }, features: [{ kind: "body", box, axis: "x" }],
+      texts: [{ text: "test", box, dimension: false }], scaleRefs: [{ kind: "ruler", description: "test", box }], summary: "Block",
+      reliable: false, category: "match", silhouette: "same", verdict: "pass", issues: [] };
+    return Response.json({ choices: [{ message: { content: JSON.stringify(content.length === 3 ? { ...reply, features: "same" } : reply) } }] });
+  });
+  const { app, idle, faux, deps } = setup("large-upload.db", vision);
+  faux.setResponses([fauxAssistantMessage(fauxText("done"))]);
+  const created = await (await app.request("/api/sessions", json({ images: [upload("original.png", "image/png", original)] }))).json() as SessionState;
+  await idle();
+  const image = deps.store.load(created.id)!.state.images[0];
+  const obs = image.observation!;
+  assert.deepEqual([obs.width, obs.height, obs.visionInput], [width, height, { width: 2000, height: 1008, scale: 2000 / width }]);
+  for (const box of [obs.features[0].box, obs.texts[0].box, obs.scaleRefs[0].box!]) {
+    box.forEach((v, i) => assert.ok(Math.abs(v - bounds[i]) <= (i % 2 ? height / 1008 : width / 2000)));
+  }
+  assert.deepEqual(obs.features[0].edgeCheck, { ok: true, ends: [bounds[0] - .5, bounds[2] - .5] });
+  const served = await app.request(`/api/sessions/${created.id}/images/${image.id}`);
+  assert.ok(Buffer.from(await served.arrayBuffer()).equals(original));
+  await imageCamera(image, original, vision);
+  await compareInput(vision, image, original, original.toString("base64"));
+  await reviewDrawing(vision, original, { name: "Block", assembly: { id: "a", name: "a", instances: [], mates: [] }, parts: [] });
+  assert.equal(imagesSent, 5);
+  const over = await fetch(`http://127.0.0.1:${GEO_PORT}/scale/verify`, json({ image: Buffer.alloc(MAX_IMAGE_BYTES + 1).toString("base64") }));
+  assert.equal(over.status, 413);
+});
 
 test("follow-up views of one dimension retain both crops and require confirmation before the assembly builds", async () => {
   const prompts: string[] = [];
@@ -737,7 +790,7 @@ test("images: stored per session, observed before decompose, served, kept out of
     [[upload("x.png", "image/png", jpeg())], 415, /declared image\/png but the content is image\/jpeg/],
     [[upload("x.gif", "image/gif", gif)], 415, /not PNG, JPEG or WebP/],
     [[upload("x.png", "image/png", gif)], 415, /content is not/],
-    [[upload("big.png", "image/png", png(8 * 1024 * 1024))], 413, /larger than/],
+    [[upload("big.png", "image/png", png(MAX_IMAGE_BYTES - 7))], 413, /larger than/],
     [Array.from({ length: 9 }, (_, i) => upload(`${i}.png`, "image/png", png())), 400, /at most 8 images/],
     [[{ name: "x.png", mime: "image/png", data: "@@@" }], 400, /base64/],
     [[upload("x.png", "image/png", png(), "elevation")], 400, /role must be one of/],
