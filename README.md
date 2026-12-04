@@ -319,6 +319,8 @@ The [five-layer handbook review inventory](docs/handbook-review/README.md) track
 
 ## Quick start
 
+For a local workbench with Docker Engine and Compose, run `docker compose build` and `docker compose up -d --wait` from the repository root. Open `http://127.0.0.1:8080` and enter `M10x50 六角头螺栓 8.8 级` for a standard bolt that builds without a model key. Stop with `docker compose down`. See [local container deployment](docs/docker.md) for runtime keys, storage and the offline smoke check.
+
 Requirements: Python 3.11 with [uv](https://docs.astral.sh/uv/), Node.js 24 or newer, pnpm, and a DeepSeek API key or a Beijing DashScope Token Plan key. For Bailian, set `FORGESPEC_MODEL=bailian/deepseek-v4.1-flash-1017` and export `DASHSCOPE_API_KEY` instead of `DEEPSEEK_API_KEY`.
 
 ```bash

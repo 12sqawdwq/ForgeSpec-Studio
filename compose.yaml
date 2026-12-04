@@ -1,0 +1,32 @@
+services:
+  geometry:
+    build: { context: ., target: geometry }
+    environment:
+      XDG_CACHE_HOME: /tmp/cache
+    volumes: [geometry-data:/data]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8788/health', timeout=5)"]
+      interval: 5s
+      retries: 30
+  harness:
+    build: { context: ., target: harness }
+    depends_on:
+      geometry: { condition: service_healthy }
+    environment:
+      FORGESPEC_GEOMETRY_URL: http://geometry:8788
+      DEEPSEEK_API_KEY:
+      DASHSCOPE_API_KEY:
+      FORGESPEC_MODEL:
+    volumes: [harness-data:/data]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8787/api/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 5s
+      retries: 12
+  workbench:
+    build: { context: ., target: workbench }
+    depends_on:
+      harness: { condition: service_healthy }
+    ports: ["127.0.0.1:${WORKBENCH_PORT:-8080}:8080"]
+volumes:
+  geometry-data:
+  harness-data:
