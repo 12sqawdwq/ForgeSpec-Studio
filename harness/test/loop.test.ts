@@ -90,6 +90,35 @@ test("unscaled views retain the selected stepped body or the evidenced assembly 
   }
 });
 
+test("a ruler-unit answer verifies pixels without writing a user dimension", async () => {
+  const { deps, faux } = setup("ruler-unit.db");
+  const state = newState("ruler-unit", "Measure the selected width", "faux/test");
+  const data = readFileSync(join(import.meta.dirname, "../eval/images/caliper.jpg"));
+  state.images = deps.store.addImages(state.id, [{ name: "input.jpg", mime: "image/jpeg", data }]);
+  const [image] = state.images;
+  const box: [number, number, number, number] = [200, 190, 400, 240];
+  image.observation = { model: "fixture", kind: "photo", width: 1978, height: 752, view: { value: "top", confidence: 1 }, features: [{ kind: "body", box, axis: "x" }],
+    texts: [{ text: "2", dimension: false, box: [354, 278, 366, 293] }, { text: "7", dimension: false, box: [751, 278, 761, 293] }],
+    scaleRefs: [{ kind: "ruler", description: "main scale", box: [368, 296, 766, 308], axis: "x", labelTexts: [0, 1] }], summary: "Scale without unit" };
+  const ref = image.observation.scaleRefs[0];
+  ref.check = (await deps.geo.verifyScale(data, image.observation)).checks[0]!;
+  const s = new DesignSession(deps, state, newInternal());
+  const evidence = [{ imageId: image.id, box }];
+  await createTools(s).decompose!.execute("plan", { name: "Block", parts: [{ id: "block", name: "Block", kind: "custom", family: "block", evidence, params: [{ name: "width_mm", value: null, evidence }] }], instances: [{ id: "i", partId: "block", qty: 1 }], mates: [] });
+  const [q] = s.recordQuestions([]);
+  assert.ok(q.id.startsWith("ruler-unit:"));
+  await s.answer([], true);
+  await s.answer([{ questionId: q.id, value: "25 mm" }]);
+  assert.equal(ref.confirmedUnit, undefined);
+  assert.equal(state.questions[0].id, q.id);
+  faux.setResponses([fauxAssistantMessage(fauxText("Additional dimensions are unknown."))]);
+  await s.answer([{ questionId: q.id, value: "the ruler is in cm" }]);
+  assert.ok(ref.check?.ok && ref.check.unitSource === "user");
+  const width = state.design!.parts[0].params.find(p => p.name === "width_mm")!;
+  assert.ok(Math.abs(width.measurement!.samples[0].valueMm - 25) < 0.3);
+  assert.equal(width.source, "missing");
+});
+
 test("the caliper display is not a user dimension in either model write path", async () => {
   const { deps } = setup("photo-reading.db");
   const state = newState("caliper", "Reconstruct the disc", "faux/test");

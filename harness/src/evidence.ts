@@ -1,6 +1,25 @@
-import type { DesignSpec, ImageEvidence, ImageRef, PixelBox } from "../../contract/api.ts";
+import type { DesignSpec, ImageEvidence, ImageObservation, ImageRef, PixelBox } from "../../contract/api.ts";
 
 const sameBox = (a: PixelBox, b: PixelBox) => a.every((v, i) => v === b[i]);
+
+function rulerFeatureAxes(o: ImageObservation | undefined, box: PixelBox) {
+  if (o?.kind !== "photo" || !o.scaleRefs.some(s => s.kind === "ruler") || !Array.isArray(box) || box.length !== 4) return;
+  if (o.texts.some(t => sameBox(box, t.box))) return;
+  const matches = o.features.filter(f => sameBox(box, f.box));
+  if (matches.length) return new Set(matches.flatMap(f => f.axis ? [f.axis] : []));
+}
+
+/** Copy an observed span axis onto the planner's param citation, never onto the shared part citation. */
+export function hydrateParamEvidence(e: ImageEvidence, images: ImageRef[]): ImageEvidence {
+  const o = images.find(i => i.id === e.imageId)?.observation;
+  const axes = rulerFeatureAxes(o, e.box);
+  if (e.axis) {
+    // An unverified reference cannot measure anything. Keep the location, not an unobserved axis.
+    if (axes?.size === 0 && !o!.scaleRefs.some(s => s.kind === "ruler" && s.check?.ok)) return { imageId: e.imageId, box: e.box };
+    return e;
+  }
+  return axes?.size === 1 ? { ...e, axis: [...axes][0] } : e;
+}
 
 /** Evidence must cite an observed region in original-image pixels. Text locates a callout, not its span. `scale`
  * admits a scale reference's box, which only an imageGap may cite (e.g. an unreadable ruler); it never locates a
@@ -12,10 +31,12 @@ export function grounded(e: ImageEvidence, images: ImageRef[], scale = false): b
   if (!e.box.every(Number.isInteger) || x < 0 || y < 0 || r <= x || b <= y || r > o.width || b > o.height) return false;
   if (scale && o.scaleRefs.some(s => s.box && sameBox(e.box, s.box))) return true;
   const text = o.texts.some(t => sameBox(e.box, t.box));
-  if (e.axis && o.kind === "photo" && o.scaleRefs.some(s => s.kind === "ruler" && s.check?.ok)) {
-    return !text && o.features.some(f => sameBox(f.box, e.box) && f.axis === e.axis);
+  if (e.axis) {
+    if (text) return false;
+    const axes = rulerFeatureAxes(o, e.box);
+    if (axes && (!scale || o.scaleRefs.some(s => s.kind === "ruler" && s.check?.ok))) return axes.size === 1 && axes.has(e.axis);
   }
-  return e.axis && text ? false : text || o.features.some(f => sameBox(e.box, f.box));
+  return text || o.features.some(f => sameBox(e.box, f.box));
 }
 
 /** The regions a plan may cite, so a rejection names valid boxes instead of leaving the model to invent one. */
@@ -83,6 +104,10 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
       if (!labels.some(t => t.toLowerCase().includes(designation))) return `No stated or printed designation for ${part.id}. Record the unknown specification in imageGaps; do not substitute a catalog part.`;
     }
     for (const p of part.params) {
+      for (const e of p.evidence ?? []) {
+        const axes = rulerFeatureAxes(images.find(i => i.id === e.imageId)?.observation, e.box);
+        if (axes && axes.size > 1) return `${part.id}.${p.name}: ambiguous observed axes at ${e.imageId}:${e.box}; cite a feature with a single observed span axis or omit the citation.`;
+      }
       if (p.value === null || !p.evidence?.some(e => e.axis)) continue;
       const printed = p.evidence.some(e => images.find(i => i.id === e.imageId)?.observation?.texts.some(t => t.dimension && sameBox(t.box, e.box)));
       if (!printed) return `${part.id}.${p.name}: a pixel span alone has no stated dimension; submit null, source missing.`;

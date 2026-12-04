@@ -46,6 +46,8 @@ For photo-only uploads, the model cannot mark a numeric `_mm` parameter as `user
 
 ## Capture and replay a regression
 
+In a ruler-photo replay, a parameter citation inherits a unique observed axis from its exact feature box. A combined endpoint label such as `0 CM` supplies both value and unit. If the unit is missing, answer the ruler-specific clarification with `mm`, `cm` or `unknown`; accepting recommendations does not confirm a unit. The harness reruns the pixel check and records a successful user-supplied unit as `check.unitSource: "user"`. Never answer with the target dimension in a measurement evaluation.
+
 From `harness/`, run `node eval/capture.mjs <sessionId>` against a settled session (`HARNESS` selects the server). The command only reads the session; it also works for a user-reported problem that ended in `done`. Supply `--class 'preview mismatch' --expected 'Show the mounting holes'` or fill in the draft later. Classes are `intent drift`, `schema too narrow`, `standard part hijack`, `generator limitation`, `build failure`, `check failure`, `preview mismatch`, `export failure` and `provider failure`. A failing build check suggests `check failure`; the reviewer decides the cause.
 
 Open the private temporary file named on stdout. It contains the brief, model, answer summaries and surviving user parameters, not a complete session history. Remove identifying names, proprietary dimensions and any credentials the automatic redactor missed. Replace them with a minimal synthetic reproduction. Do not commit the draft, logs or session ID. Delete the draft after review.

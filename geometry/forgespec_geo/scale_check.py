@@ -1,11 +1,11 @@
 """Verify a photographed ruler span from the original pixels before it may scale anything.
 
 Covers straight, axis-aligned graduated rules (rulers, a caliper's main scale) with dark or light graduation lines,
-mm or half-mm graduations, a printed value at each end of the span and a printed mm or cm unit. Block scale bars
+mm or half-mm graduations, a printed value at each end of the span and a printed or user-confirmed mm or cm unit. Block scale bars
 without printed values, inch scales, tilted or curved rules and vernier readings are not covered and stay unverified.
 
 The vision model only proposes the span box, its axis and which two texts are the printed values; the length comes
-from those printed values and the printed unit, and the pixels must show tick lines at both ends with every
+from those printed values and the unit, and the pixels must show tick lines at both ends with every
 graduation in between. Equal spacing alone never fixes a unit. A model's planar claim is not checked here and is
 not evidence: a photographed scale is never assumed to lie in the measured plane.
 """
@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import median_filter
 
-NUMBER = re.compile(r"^\d+(?:\.\d+)?$")
+TOKEN = re.compile(r'(\d+(?:\.\d+)?)?\s*(mm|cm|inches|inch|in|"|″)?', re.I)
 GRADUATIONS_MM = (0.5, 1.0)
 
 
@@ -123,7 +123,17 @@ def _checker_bar(gray, obs, ref):
 
 
 def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
-    fail = lambda reason: {"ok": False, "reason": reason}  # noqa: E731 - local shorthand
+    texts = obs.get("texts") or []
+    tokens = [TOKEN.fullmatch(t["text"].strip().lower()) for t in texts]
+    printed_units = {m[2] for m in tokens if m and m[2]}
+    confirmed = ref.get("confirmedUnit") if not printed_units else None
+
+    def fail(reason):
+        result = {"ok": False, "reason": reason}
+        if not printed_units and confirmed not in ("mm", "cm"):
+            result["needsUnit"] = True
+        return result
+
     box, axis = ref.get("box"), ref.get("axis")
     if not box or axis not in ("x", "y"):
         return fail("no tick-to-tick span box with an axis")
@@ -132,13 +142,12 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
         return checker
     a, b = (box[0], box[2]) if axis == "x" else (box[1], box[3])
     labels = ref.get("labelTexts")
-    texts = obs.get("texts") or []
     if not (isinstance(labels, list) and len(labels) == 2 and all(isinstance(i, int) and 0 <= i < len(texts) for i in labels)):
         return fail("the span does not cite the printed values at both ends")
-    values = [texts[i]["text"].strip() for i in labels]
-    if not all(NUMBER.match(v) for v in values) or values[0] == values[1]:
-        return fail(f"printed values {values} are not two different numbers")
-    if not any(t["text"].strip().lower() in ("mm", "cm") for t in texts):
+    values = [tokens[i][1] if tokens[i] else None for i in labels]
+    if not all(values) or float(values[0]) == float(values[1]):
+        return fail(f"printed values {[texts[i]['text'] for i in labels]} are not two different numbers")
+    if not printed_units.intersection(("mm", "cm")) and confirmed not in ("mm", "cm"):
         return fail("no printed mm or cm unit")
 
     rough, offset = _profile(gray, box, axis, margin=max(6, int(0.04 * (b - a))))
@@ -178,11 +187,14 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
         t = text["box"]
         if t[cross] >= hi or t[cross + 2] <= lo:
             continue
-        word = text["text"].strip().lower()
+        token = tokens[i]
+        if not token:
+            continue
+        number, word = token.groups()
         pos = (t[along] + t[along + 2]) / 2
-        if i not in labels and NUMBER.fullmatch(word) and min(abs(pos - ta), abs(pos - tb)) <= 2 * pitch:
+        if i not in labels and number and min(abs(pos - ta), abs(pos - tb)) <= 2 * pitch:
             return fail("ambiguous endpoint annotations on the selected row")
-        if word not in ("mm", "cm", "in", "inch", "inches", '"', "″"):
+        if not word:
             continue
         if t[cross + 2] - t[cross] > 3 * pitch:
             return fail("unit annotation has ambiguous row membership")
@@ -198,9 +210,12 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
                     or np.any(abs(np.diff(lines) - pitch) > pitch / 4)):
                 continue
         units.add(word)
-    if len(units) != 1 or not units <= {"mm", "cm"}:
+    if confirmed is not None:
+        unit = confirmed
+    elif len(units) == 1 and units <= {"mm", "cm"}:
+        unit = units.pop()
+    else:
         return fail("no unambiguous metric unit annotation on the selected graduation row")
-    unit = units.pop()
     length = abs(float(values[1]) - float(values[0])) * {"mm": 1, "cm": 10}[unit]
     if not any(abs(length / intervals - g) < 1e-6 for g in GRADUATIONS_MM):
         return fail("annotated value difference and unit disagree with the graduation count")
@@ -208,7 +223,8 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     if claimed is not None and abs(claimed - length) > 1e-6 * length:
         return fail(f"claimed {claimed:g} mm disagrees with the printed {values[0]}→{values[1]} ({length:g} mm)")
     return {"ok": True, "lengthMm": length, "ticks": [round(float(ta), 2), round(float(tb), 2)], "intervals": intervals,
-            "graduationMm": length / intervals, "basis": f"same-row observation annotations {values[0]}→{values[1]} {unit} "
+            **({"unitSource": "user"} if confirmed else {}), "graduationMm": length / intervals,
+            "basis": f"same-row observation annotations {values[0]}→{values[1]} {unit}{' (user-confirmed unit)' if confirmed else ''} "
             f"(not independent OCR); {intervals} graduation intervals verified in pixels"}
 
 
