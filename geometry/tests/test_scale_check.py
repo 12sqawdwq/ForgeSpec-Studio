@@ -39,6 +39,24 @@ def checked(image, obs):
     return obs["scaleRefs"][0]["check"]
 
 
+def test_checker_scale_uses_visible_cells_and_terminal_print_not_claimed_length():
+    image = (IMAGES / 'checker-card.jpg').read_bytes()
+    # Half-size copy of the real upload and its observer boxes, not manually selected ticks.
+    ref = {'kind': 'ruler', 'axis': 'x', 'box': [80, 521, 1106, 642]}
+    label = {'text': '10 cm', 'box': [1008, 561, 1106, 594]}
+    obs = {'kind': 'photo', 'width': 1222, 'height': 808, 'texts': [label], 'scaleRefs': [ref]}
+    c = checked(image, obs)
+    assert c['ok'] and c['intervals'] == 10 and c['lengthMm'] == 100
+    ref['lengthMm'] = 50
+    assert not checked(image, obs)['ok']
+    del ref['lengthMm']
+    ref['box'][0] += 410  # Only a suffix of the same checker bar.
+    assert not checked(image, obs)['ok']
+    ref['box'][0] -= 410
+    label['box'] = [1008, 100, 1106, 133]
+    assert not checked(image, obs)['ok']
+
+
 @pytest.mark.parametrize("box,labels,mm", [([368, 296, 766, 308], (0, 1), 50), ([368, 296, 526, 308], (0, 4), 20),
                                            ([1172, 296, 1413, 308], (5, 6), 30)])
 def test_printed_values_and_unit_fix_the_length_and_pixels_confirm_every_graduation(box, labels, mm):

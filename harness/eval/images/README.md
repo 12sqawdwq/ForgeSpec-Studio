@@ -15,6 +15,15 @@
 
 ## Offline replay
 
+`checker-card.jpg` is a half-size JPEG derivative of [Clément Bucco-Lechat's second SD-card photograph](https://commons.wikimedia.org/wiki/File:Micro_SDCard,_SDCard_and_1_CHF_coin_with_size_2.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), distributed here under the same license. The live probe uploaded both original photographs, not the derivative, as `input.jpg`. The brief requested the larger card's horizontal width; the [SD Association's 24 mm width](https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/) was used only for scoring. The verifier locates the two-row checker cells in the original pixels and requires a metric total transcribed at the right end. The numeral must agree with the number of cells and the complete strip must be visible. This is not independent OCR or a coplanarity check.
+
+| Original by Clément Bucco-Lechat (both CC BY-SA 4.0) | Session | Horizontal card width vs nominal 24 mm | Provenance |
+|---|---|---|---|
+| [Bar below](https://commons.wikimedia.org/wiki/File:Micro_SDCard,_SDCard_and_1_CHF_coin_with_size_2.jpg) | `2f4ce9cb-a2a1-468b-8e5e-b1de50f28c90` | 484 px / 2045 px × 100 mm = 23.67 mm (−1.39%) | Observer supplied the feature and x axis; projected sample, low confidence, param missing. |
+| [Bar above](https://commons.wikimedia.org/wiki/File:Micro_SDCard,_SDCard_and_1_CHF_coin_with_scale.jpg) | `310b3e5f-8fea-4196-93f5-b3b86cc5dea1` | 489 px / 1912 px × 100 mm = 25.58 mm (+6.56%) | Planner supplied x, absent from the observed body. Not independent feature-axis evidence. Projected sample, param missing. |
+
+The baseline bar-below upload `e00cf69e` had the correct feature axis but rejected the single total as an invalid pair of end numerals. Bar-above baseline `fab2ff46` timed out. Neither new run received answers. The two views share the subject and photographer. Perspective and edge localization affect the result; pixel rounding alone is not an accuracy bound.
+
 From `geometry/`, run `uv run --frozen python -m pytest -q tests/test_survey.py tests/test_scale_check.py ../harness/eval/images/test_replay.py`. From the repository root run `node --test harness/eval/images/score.test.mjs`. CI runs both without provider keys. Geometry's tests exercise cross-view conflicts, user overrides and standard-size snapping. The image replays send reviewed observations to the real `/analyze` endpoint; they do not test automatic extraction of those observations.
 
 `../regression.json` holds two image-plan cases from live sessions: `image-callout-fastener-dropped` (c94dc4b2's block-only plan for the ISO 4762 callout, opposite e16b1a43's plan with four screws) and `image-unobserved-box-loop` (b1abe4a3's dimension-line boxes repeated five times end the run; opposite the same plan citing only observed boxes builds the block alone). Both fail on 4f6e6d2 and pass after a002c52. `block-sketch` and `block-plain` are also annotated in `../decomposition.json`; whether the screws are delivered is left unknown for `block-sketch`, so #101's decomposition score neither requires nor penalizes them.

@@ -36,6 +36,8 @@ Compare a [screw beside a ruler](harness/eval/images/ruler.png) with [the same s
 
 The [live photo probes](harness/eval/images/README.md#live-photo-probe-on-main-b873f3e-and-the-ruler-observation-branch) show where this stops: reading numbers from a caliper display or ruler face does not establish which ticks and object edges span a dimension.
 
+A horizontal two-row checker scale can also supply a projected size when its terminal metric total is visible. Two [original SD-card photographs](harness/eval/images/README.md#offline-replay) gave widths of 23.67 mm and 25.58 mm against a nominal 24 mm. Neither result bypassed confirmation.
+
 ## Screenshots
 
 ### Fixed-input P17 reducers

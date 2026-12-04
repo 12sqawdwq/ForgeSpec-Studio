@@ -17,6 +17,7 @@ from io import BytesIO
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import median_filter
 
 NUMBER = re.compile(r"^\d+(?:\.\d+)?$")
 GRADUATIONS_MM = (0.5, 1.0)
@@ -79,11 +80,56 @@ def _regular(ticks: np.ndarray) -> float | None:
     return pitch if np.all(np.abs(gaps - pitch) <= 0.25 * pitch) else None
 
 
+def _checker_bar(gray, obs, ref):
+    """Two complementary rows with a printed total at the right end; never infer cm from block count."""
+    if ref.get("axis") != "x" or not ref.get("box"):
+        return None
+    x, y, r, b = ref["box"]
+    w, h = r - x, b - y
+    if h < 12 or w < 5 * h:
+        return None
+    left, right = max(0, x - w // 10), min(gray.shape[1], r + w // 10)
+    strip = gray[y:b, left:right]
+    top = np.median(strip[h // 5:2 * h // 5], axis=0)
+    bottom = np.median(strip[3 * h // 5:4 * h // 5], axis=0)
+    contrast = median_filter(top - bottom, size=max(3, (w // 80) | 1))
+    signs = np.where(contrast > 40, 1, np.where(contrast < -40, -1, 0))
+    edges = np.r_[0, np.flatnonzero(np.diff(signs)) + 1, len(signs)]
+    cells = [(a + left, z + left, signs[a]) for a, z in zip(edges, edges[1:]) if signs[a] and z - a >= w / 40]
+    if len(cells) < 4:
+        return None
+    pitch = float(np.median([z - a for a, z, _ in cells]))
+    if (any(abs(z - a - pitch) > 0.15 * pitch for a, z, _ in cells)
+            or any(q - z > 0.08 * pitch or sign == other for (_, z, sign), (q, _, other) in zip(cells, cells[1:]))
+            or abs(cells[0][0] - x) > 0.35 * pitch or abs(cells[-1][1] - r) > 0.35 * pitch):
+        return None
+    a, z = cells[0][0], cells[-1][1]
+    pad = max(2, int(0.15 * pitch))
+    if a - left < pad or right - z < pad or signs[a-left-pad:a-left].any() or signs[z-left:z-left+pad].any():
+        return None  # A clipped sequence is not the total span, even if its last cell carries the legend.
+    legend = sorted((t for t in obs.get("texts", []) if a < (t['box'][0] + t['box'][2]) / 2 < z
+                     and z - 1.1 * pitch < (t['box'][0] + t['box'][2]) / 2
+                     and y < (t['box'][1] + t['box'][3]) / 2 < b), key=lambda t: t['box'][0])
+    match = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(cm|mm)", ' '.join(t['text'].strip() for t in legend), re.I)
+    if not match:
+        return None
+    mm = float(match[1]) * (10 if match[2].lower() == 'cm' else 1)
+    # Only support bars numbered in whole units, one cell per printed unit. Do not infer a
+    # different subdivision to reconcile a misread numeral with the observed cell count.
+    if float(match[1]) != len(cells) or (ref.get('lengthMm') is not None and ref['lengthMm'] != mm):
+        return None
+    return {'ok': True, 'lengthMm': mm, 'ticks': [int(a), int(z)], 'intervals': len(cells), 'graduationMm': mm / len(cells),
+            'basis': f'{len(cells)} complementary checker cells verified in pixels; terminal total {match[0]} from observation, not independent OCR'}
+
+
 def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     fail = lambda reason: {"ok": False, "reason": reason}  # noqa: E731 - local shorthand
     box, axis = ref.get("box"), ref.get("axis")
     if not box or axis not in ("x", "y"):
         return fail("no tick-to-tick span box with an axis")
+    checker = _checker_bar(gray, obs, ref)
+    if checker:
+        return checker
     a, b = (box[0], box[2]) if axis == "x" else (box[1], box[3])
     labels = ref.get("labelTexts")
     texts = obs.get("texts") or []
