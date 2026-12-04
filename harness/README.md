@@ -21,9 +21,10 @@ npm test             # faux-provider loop tests; starts geometry/.venv's uvicorn
 | `PORT` | `8787` | HTTP port |
 | `HOST` | `0.0.0.0` | Bind address |
 | `FORGESPEC_GEOMETRY_URL` | `http://127.0.0.1:8788` | Geometry service |
-| `FORGESPEC_MODEL` | `deepseek/deepseek-flash` | Model, for example `deepseek/deepseek-v4-pro` |
+| `FORGESPEC_MODEL` | `deepseek/deepseek-flash` | Direct DeepSeek, or `bailian/<id>` from pi-ai's Beijing Token Plan catalog (e.g. `bailian/deepseek-v4.1-flash-1017` or `bailian/qwen3.8-flash`) |
 | `FORGESPEC_THINKING` | `off` | pi thinking level |
-| `DEEPSEEK_API_KEY` | (required) | Read by the DeepSeek provider |
+| `DEEPSEEK_API_KEY` | unset | Required for direct DeepSeek |
+| `DASHSCOPE_API_KEY` | unset | Required for Bailian design models at the Beijing Token Plan OpenAI-compatible endpoint; `FORGESPEC_VISION=off` disables image reading independently |
 | `FORGESPEC_DATA_DIR` | `harness/data` | SQLite database (`sessions.db`) and session images (`images/<sessionId>/`) |
 
 ## How the loop works

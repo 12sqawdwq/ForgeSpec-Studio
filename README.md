@@ -311,7 +311,7 @@ The [five-layer handbook review inventory](docs/handbook-review/README.md) track
 
 ## Quick start
 
-Requirements: Python 3.11 with [uv](https://docs.astral.sh/uv/), Node.js 24 or newer, pnpm, and a DeepSeek API key.
+Requirements: Python 3.11 with [uv](https://docs.astral.sh/uv/), Node.js 24 or newer, pnpm, and a DeepSeek API key or a Beijing DashScope Token Plan key. For Bailian, set `FORGESPEC_MODEL=bailian/deepseek-v4.1-flash-1017` and export `DASHSCOPE_API_KEY` instead of `DEEPSEEK_API_KEY`.
 
 ```bash
 # 1. Geometry service (port 8788)
