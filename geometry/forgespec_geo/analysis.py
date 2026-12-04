@@ -623,6 +623,7 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
             ctx.warnings.append(f"part '{part.id}': param '{name}' is not used by family '{fam_name}' and was dropped")
 
     targets = {p.name: p for p in part.params if p.measurement and (part.id, p.name) in ctx.surveys}
+    refused = {p.name: p for p in part.params if not p.evidence and p.source == 'missing' and p.measurement and p.measurement.rejected}
     for dimension, selector in (("clearance_diameter_mm", "hole_size"), ("pitch_mm", "chain_number")):
         # Use an observed diameter/pitch only when no known designation or mating fastener decides it.
         if selector not in known or selector in pb.user or dimension not in targets or dimension in pb.user:
@@ -639,6 +640,13 @@ def _custom_part(ctx: Ctx, part: PartDef) -> None:
 
     for spec in fam.params:
         given = pb.user.get(spec.name)
+        if not given and spec.name in refused:
+            target = refused[spec.name]
+            pb.put(spec.name, spec.label, None, 'missing', spec.unit, required=spec.is_required(pb.values))
+            pb.out[-1].measurement = target.measurement
+            ctx.gap(part.id, spec.name, 'missing', '; '.join(target.measurement.rejected), pb.out[-1].required,
+                    _missing_question(ctx, part, spec, pb.values))
+            continue
         if spec.name in targets and spec.unit == 'mm' and (not given or given.source == 'default'):
             p = _survey_param(ctx, part, targets[spec.name])
             pb.put(spec.name, spec.label, p.value, p.source, spec.unit, p.rule, spec.is_required(pb.values))

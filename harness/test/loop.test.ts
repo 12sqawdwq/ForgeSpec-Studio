@@ -160,7 +160,8 @@ test("the caliper display is not a user dimension in either model write path", a
   const session = new DesignSession(deps, state, newInternal());
   const tools = createTools(session);
   const plan = (value: number | null) => ({ name: "Disc", parts: [{ id: "disc", name: "Disc", kind: "custom", family: "spacer", evidence: [{ imageId: "v", box }], params: [{ name: "outer_diameter_mm", value }] }], instances: [{ id: "i", partId: "disc", qty: 1 }], mates: [] });
-  assert.equal((await tools.decompose!.execute("plan", plan(25.75))).isError, true);
+  assert.ok(!(await tools.decompose!.execute("plan", plan(25.75))).isError);
+  assert.deepEqual(state.design!.parts[0].params.filter(p => p.name === "outer_diameter_mm").map(p => [p.source, p.value ?? null]), [["missing", null]]);
   await tools.decompose!.execute("plan", plan(null));
   const change = { partId: "disc", name: "outer_diameter_mm", value: 25.75 };
   assert.equal((await tools.set_params!.execute("set", { changes: [change] })).isError, true);

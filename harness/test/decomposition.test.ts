@@ -85,9 +85,7 @@ test('3bf15a46: cite the verified horizontal span on card.width_mm, not in the g
   state.images.push(image);
   const geo = new GeometryClient('');
   t.mock.method(geo, 'standards', async () => ({ results: [] }));
-  const analyze = t.mock.method(geo, 'analyze', async (design: DesignSpec, images: ImageRef[]) => {
-    const p = design.parts[0].params[0];
-    assert.deepEqual([p.name, p.value, p.source, p.evidence], ['width_mm', null, 'missing', [e]]);
+  t.mock.method(geo, 'analyze', async (design: DesignSpec, images: ImageRef[]) => {
     const cwd = join(import.meta.dirname, '../../geometry');
     return JSON.parse(execFileSync(join(cwd, '.venv/bin/python'), ['-c', 'import json,sys; from forgespec_geo.analysis import analyze; print(json.dumps(analyze(*json.load(sys.stdin))))'], { cwd, input: JSON.stringify([design, images]), encoding: 'utf8' }));
   });
@@ -110,19 +108,25 @@ test('3bf15a46: cite the verified horizontal span on card.width_mm, not in the g
   state.prompt = 'Measure outer_diameter_mm from the adjacent ruler.';
   await reject([], /card\.outer_diameter_mm/);
   state.prompt = 'Measure the horizontal width from the adjacent ruler.';
-  await reject([{ ...width, name: 'length_mm' }], /does not measure/);
-  await reject([{ ...width, value: 25.5 }], /never a number/);
-  await reject([{ ...width, evidence: [{ ...e, axis: 'y' }] }], /exact observed/);
-  await reject([{ ...width, evidence: [{ ...e, box: [1101, 548, 2227, 1424] }] }], /exact observed/);
-  await reject([{ ...width, evidence: [{ ...e, box: scale }] }], /exact observed/);
+  await reject([{ ...width, name: 'length_mm' }], /card\.width_mm/);
+  const refuseWidth = async (param: JsonObject, reason: RegExp) => {
+    const reply = await call([param]);
+    assert.ok(!reply.isError, JSON.stringify(reply.content));
+    const field = state.design!.parts[0].params.find(p => p.name === 'width_mm')!;
+    assert.deepEqual([field.source, field.value ?? null, field.measurement?.samples], ['missing', null, []]);
+    assert.match(field.measurement!.rejected!.join(' '), reason);
+  };
+  await refuseWidth({ ...width, value: 25.5 }, /never a number/);
+  await refuseWidth({ ...width, evidence: [{ ...e, axis: 'y' }] }, /exact observed/);
+  await refuseWidth({ ...width, evidence: [{ ...e, box: [1101, 548, 2227, 1424] }] }, /exact observed/);
+  await refuseWidth({ ...width, evidence: [{ ...e, box: scale }] }, /exact observed/);
   const ref = image.observation!.scaleRefs[0], check = ref.check;
   ref.check = { ok: false, reason: 'unreadable' };
-  await reject([width], /pixel-verified ruler/);
+  await refuseWidth(width, /pixel-verified ruler/);
   ref.check = check;
   const set = { partId: 'card', name: 'width_mm', value: 25.5 };
   assert.equal((await tools.set_params.execute('s', { changes: [set] })).isError, true);
   assert.equal((await tools.set_params.execute('s', { changes: [{ ...set, source: 'measured' }] })).isError, true);
-  assert.equal(analyze.mock.callCount(), 0);
   for (const param of [width, { ...width, value: null }]) {
     const reply = await call([param]);
     assert.ok(!reply.isError, JSON.stringify(reply.details));
@@ -134,4 +138,17 @@ test('3bf15a46: cite the verified horizontal span on card.width_mm, not in the g
   state.images.push({ ...image, id: 'print', observation: { ...image.observation!, kind: 'drawing' } });
   assert.equal((await tools.set_params.execute('s', { changes: [set] })).isError, true);
   assert.equal(state.design!.parts[0].params.find(p => p.name === 'width_mm')!.source, 'missing');
+  state.images.pop();
+  image.observation!.features[0].edgeCheck = { ok: true, ends: [1110, 2215] };
+  ref.userPlaneFeatureBoxes = [body];
+  const unsupported: JsonObject[] = [{ ...width, name: 'length_mm', evidence: [{ ...e, axis: 'y' }] }, { name: 'length_mm', value: 90 }];
+  for (const length of unsupported) {
+    const reply = await call([length, width]);
+    assert.ok(!reply.isError, JSON.stringify(reply.content));
+    const params = state.design!.parts[0].params;
+    const w = params.find(p => p.name === 'width_mm')!, l = params.find(p => p.name === 'length_mm')!;
+    assert.equal(w.source, 'measured');
+    assert.ok(Math.abs(Number(w.value) - 25.0023) < .001);
+    assert.deepEqual([l.source, l.value ?? null, l.measurement?.samples], ['missing', null, []]);
+  }
 });

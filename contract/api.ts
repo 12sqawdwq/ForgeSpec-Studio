@@ -26,7 +26,7 @@ export interface Param {
   value: number | string | null;
   unit?: string; // "mm", "deg", ...
   source: ParamSource;
-  measurement?: { samples: SurveySample[]; uncertaintyMm?: number };
+  measurement?: { samples: SurveySample[]; uncertaintyMm?: number; rejected?: string[] };
   rule?: string; // required when source is "derived" or "standard", e.g. "ISO 273 medium: M6 -> 6.6"
   required: boolean;
 }
