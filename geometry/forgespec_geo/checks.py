@@ -230,13 +230,29 @@ def run_checks(job) -> list[dict[str, Any]]:
     out += _arrangement_checks(design, parts, inst)
     out += _plain_bearing_checks(design, parts, inst)
     out += _chain_checks(design, parts, inst)
+    oil_ports = set()
+    for m in design["assembly"]["mates"]:
+        for a, b in ((m['a'], m['b']), (m['b'], m['a'])):
+            if m['type'] == 'coaxial' and a['interface'] == 'oil_cup' and b['interface'] == 'axis':
+                oil_ports.add((a['instanceId'], b['instanceId']))
     for p, q in combinations(job.placed, 2):
         if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated | threaded | pinned | screwed:
             continue  # tapped threads and lead screw nuts overlap by design; an O-ring in its groove is squeezed (seal check); a taper pin seats in its reamed hole
         b1, b2 = p.shape.bounding_box(), q.shape.bounding_box()
         if b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z:
             continue
-        vol = _overlap(p.shape, q.shape)
+        bearing, cup = (q, p) if (q.instance_id, p.instance_id) in oil_ports else (p, q)
+        contact = bearing.shape
+        if ((bearing.instance_id, cup.instance_id) in oil_ports and parts[bearing.part_id].get('family') == 'plain_bearing'
+                and parts[cup.part_id].get('family') == 'lube_fitting'):
+            from build123d import Align, Cylinder, Pos
+            from .lubrication import metric
+
+            bv, cv = _values(parts[bearing.part_id]), _values(parts[cup.part_id])
+            if cv.get('fitting') == 'oil_cup' and cv['thread'] == bv['oil_cup_thread']:
+                thread = Cylinder(metric(cv['thread'])['d'] / 2, cv['thread_length_mm'], align=(Align.CENTER, Align.CENTER, Align.MAX))
+                contact = contact - bearing.loc * Pos(0, 0, bv['height_mm']) * thread
+        vol = _overlap(contact, cup.shape)
         pair = frozenset((p.instance_id, q.instance_id))
         if pair in meshes:
             small = min(p.shape.volume, q.shape.volume)

@@ -383,6 +383,8 @@ def gripper_conflicts(v: Values) -> list[tuple[str, str, list]]:
     D = L["c"]["diameter"]
     if L["ch"] <= L["cavity"] + 1:
         out.append(("cup_height_mm", f"吸盘高须大于腔深 {L['cavity']:.2f} mm + 1 mm（腔深由表中容积与有效直径求得）", []))
+    if L["hd"] >= D:
+        out.append(("holder_diameter_mm", f"The tapered cup requires a holder diameter below the {D:g} mm lip diameter.", []))
     if L["hd"] <= L["hole"]:
         out.append(("holder_diameter_mm", f"支架直径须大于 {L['size']} 通孔 Φ{L['hole']:g}，才能压在板下面", []))
     if min(L["px"] if L["cols"] > 1 else 1e9, L["py"] if L["rows"] > 1 else 1e9) < max(D, L["hd"], L["washer"]["d2"]):

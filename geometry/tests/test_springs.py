@@ -30,6 +30,11 @@ def test_table_provenance_and_custom_dimensions_are_separate():
     assert not [p for p in custom["design"]["parts"][0]["params"] if p["source"] == "standard"]
 
 
+def test_empty_ground_spring_returns_a_build_error():
+    result = build(design(spring(spring_type="compression", dimension_mode="custom", free_length_mm=30)))
+    assert not result["ok"] and "helical_spring" in result["errors"][0] and "no solid" in result["errors"][0]
+
+
 @pytest.mark.parametrize("params,field", [
     ({"wire_diameter_mm": 1.5}, "wire_diameter_mm"),
     ({"mean_diameter_mm": 14}, "mean_diameter_mm"),

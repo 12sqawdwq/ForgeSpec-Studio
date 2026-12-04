@@ -105,6 +105,10 @@ def test_unlocated_instance_is_a_structural_error():
     r = analyze(d)
     assert any("wheel_l" in e and "not located" in e for e in r["errors"])
 
+    reducer = json.loads((FIXTURES / "p17_worm.json").read_text())
+    reducer["assembly"]["mates"] = [m for m in reducer["assembly"]["mates"] if m["id"] != "wheel_key_fit"]
+    assert any("coaxial: wheel_keys.seat to wheel_shaft.keys" in e for e in analyze(reducer)["errors"])
+
 
 def test_fastener_qty_is_derived_from_hole_count():
     d = json.loads((FIXTURES / "mounting_block.json").read_text(encoding="utf-8"))
