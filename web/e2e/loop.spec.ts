@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("gencad_lang", "en");
-    localStorage.setItem("gencad_theme", "night");
   });
 });
 
@@ -71,6 +70,7 @@ test("manual build is rejected while required gaps remain", async ({ page, reque
 });
 
 test("theme switcher persists the look and mirrors day/night for the legacy UI", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
   const themes = page.getByRole("radiogroup", { name: "Theme" });
   await page.getByRole("button", { name: /^Appearance/ }).click();

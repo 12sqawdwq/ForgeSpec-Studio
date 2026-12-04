@@ -2813,6 +2813,7 @@ a.dl {
   text-wrap: pretty;
 }
 .composer {
+  position: relative;
   margin-top: 34px;
   width: min(680px, 100%);
   text-align: left;
