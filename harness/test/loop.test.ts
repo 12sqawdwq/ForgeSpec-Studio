@@ -563,6 +563,10 @@ test("ask_user needs options, and a gap answered twice is not asked a third time
   assert.match(s.gate("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔距？" }] })?.reason ?? "", /has no options/);
   s.internal.answerCounts = { [GAPS[0]]: 2 };
   assert.match(s.gate("ask_user", { questions: [{ gapIds: [GAPS[0]], text: "孔距？", options: [{ label: "10", value: "10" }] }] })?.reason ?? "", /already answered 2 times/);
+  await s.driveInCode();
+  assert.deepEqual(s.state.questions, []);
+  assert.match(s.state.error ?? "", /Unsupported with the confirmed parameters/);
+  assert.ok(s.state.error?.includes(GAPS[0]));
 });
 
 test("mappings are keyed by gap id when params repeat across parts, and a single-gap mapping also writes sibling params", async () => {

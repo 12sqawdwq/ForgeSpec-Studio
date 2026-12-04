@@ -78,6 +78,10 @@ def test_vacuum_gripper_counts_holders_and_holding_force():
 
 
 def test_gripper_conflicts_and_weak_holding():
+    for diameter in (40, 60):
+        replay = {**GRIP, "holder_diameter_mm": diameter, "holder_length_mm": 200, "cup_height_mm": 100}
+        result = build(design([part("g", "vacuum_gripper", **replay)]))
+        assert not result["ok"] and gaps(result, "holder_diameter_mm")
     assert gaps(analyze(design([part("g", "vacuum_gripper", **{**GRIP, "cup_diameter_mm": 35})])), "cup_diameter_mm")
     assert gaps(analyze(design([part("g", "vacuum_gripper", **{**GRIP, "plate_length_mm": 100, "pitch_x_mm": 80})])), "plate_length_mm")
     # Case 3 (vertical cup), 10 kg, mu 0.5, S 2: 10 / 0.5 x 9.81 x 2 / 4 = 98.1 N > 69.6 N

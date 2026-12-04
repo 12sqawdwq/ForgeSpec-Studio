@@ -1535,7 +1535,23 @@ def _check_locating(ctx: Ctx) -> None:
     unresolved = {g.partId for g in ctx.design.imageGaps or []}
     missing = [i.id for i in instances if i.id not in seen and i.partId not in unresolved]
     if missing:
-        ctx.errors.append(f"instances {', '.join(missing)} are not located: no mate chain connects them to the root instance '{root}'. {LOCATING_HINT}")
+        for iid in missing:
+            part = ctx.parts[ctx.inst_part[iid]]
+            candidates = []
+            for target in sorted(seen):
+                for src in part.interfaces:
+                    for dst in ctx.parts[ctx.inst_part[target]].interfaces:
+                        if src.type == dst.type == "plane":
+                            kind = "coincident"
+                        elif src.type == "axis" and dst.type in ("axis", "hole"):
+                            kind = "coaxial"
+                        else:
+                            continue
+                        specific = dst.name.rstrip("s") in (part.family or "").split("_")
+                        candidates.append((not specific, f"{kind}: {iid}.{src.name} to {target}.{dst.name}"))
+            hints = "; ".join(hint for _, hint in sorted(candidates)[:3])
+            ctx.errors.append(f"Instance '{iid}' is not located: no mate chain connects it to the root instance '{root}'. "
+                              + (f"Check these frame-compatible candidates against the design intent: {hints}." if hints else LOCATING_HINT))
     _check_shared_positions(ctx)
 
 

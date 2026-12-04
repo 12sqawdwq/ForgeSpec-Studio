@@ -660,13 +660,21 @@ export class DesignSession {
   async driveInCode(): Promise<"repair" | void> {
     for (let i = 0; i < 8; i++) {
       const phase = this.state.phase;
+      if (phase === "decompose" && (this.internal.toolCalls ?? 0) > MAX_TOOL_CALLS) {
+        this.state.error = "Decomposition did not produce a located assembly within the tool budget.";
+        return;
+      }
+      if (phase === "clarify" && this.stuckGaps().length) {
+        this.state.questions = [];
+        this.state.error = `Unsupported with the confirmed parameters: ${this.stuckGaps().map(g => `${g.id}: ${g.message}`).join("; ")}`;
+        return;
+      }
       if (phase === "parametrize" && this.state.build?.checks.some((c) => c.status === "fail") && this.awaitingRepair()) {
         if (this.inAgentRun) return "repair"; // the model has not acted on the failures yet
         this.setPhase("done");
       } else if (phase === "parametrize" && this.state.design) {
         const a = await this.reanalyze();
         if (a.errors.length) return void (this.state.error = `装配结构有错误，模型未能修正：${a.errors.join("；")}`);
-        if (this.stuckGaps().length) return; // the model was asked to change other params or explain; wait for the user
         this.setPhase(a.gaps.some((g) => g.required) ? "clarify" : "build");
       } else if (phase === "clarify" && !this.state.questions.length) {
         const required = new Set(this.state.gaps.filter((g) => g.required).map((g) => g.id));

@@ -294,7 +294,10 @@ def build(design_in: dict[str, Any], job_id: str | None = None) -> dict[str, Any
     job_id = job_id or uuid.uuid4().hex[:12]
     shapes: dict[str, Any] = {}
     for part in design["parts"]:
-        shapes[part["id"]] = part_shape(part)
+        shape = part_shape(part)
+        if not shape:
+            return {"ok": False, "gaps": [], "errors": [f"{part['id']} ({part['family']}): no solid generated with the supplied dimensions."]}
+        shapes[part["id"]] = shape
     placed, notes = place(design, shapes)
     _cut_match_holes(design, shapes, placed)
     job = Job(job_id, design, shapes, placed, notes)

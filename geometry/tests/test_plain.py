@@ -36,6 +36,14 @@ def test_a_journal_larger_than_the_bore_fails_and_off_table_values_conflict():
     assert "p:bore_diameter_mm:conflict" in gaps(analyze(on_shaft(bore_diameter_mm=55)))
 
 
+def test_matching_oil_cup_thread_contact_is_allowed_but_the_head_must_clear_the_housing():
+    for offset, expected in ((0, 'pass'), (-2, 'fail')):
+        spec = design([custom('p', 'plain_bearing', bore_diameter_mm=50), custom('c', 'lube_fitting', fitting='oil_cup', thread='M10x1')],
+                      [('p', 'p', 1), ('c', 'c', 1)], [('p', 'oil_cup', 'c', 'axis', 'coaxial', {'offset': offset})])
+        checks = check(build(spec)['jobId'])
+        assert next(c for c in checks if c['id'] == 'assembly:interference')['status'] == expected
+
+
 def test_spherical_plain_bearing_from_the_table():
     p = looked_up(analyze(design([custom("p", "spherical_plain_bearing", bearing="GE4E")], [("p", "p", 1)], [])))
     assert [p[k] for k in ("inner_diameter_mm", "outer_diameter_mm", "inner_width_mm", "outer_width_mm", "sphere_diameter_mm", "tilt_deg")] == [4, 12, 5, 3, 8, 16]

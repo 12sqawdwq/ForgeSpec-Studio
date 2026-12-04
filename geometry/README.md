@@ -41,7 +41,7 @@ Mate four `wheel_stud_envelope` instances by `head_seat` to `stud_seats`, using 
 | GET | `/rules` | | rule catalogue from `forgespec_geo/data/rules/*.json`: id, layer, kind, basis |
 | GET | `/library` | `?standard=&key=` | standards library: catalogue, one standard with its rows, or one row by key |
 | POST | `/analyze` | `{ design, images?, affectedPartIds? }` | `{ design, gaps, questions, errors, warnings, ready }` |
-| POST | `/build` | `{ design, jobId? }` | `{ ok, jobId, bboxMm, files, bom, notes, design }`, or 409 `{ gaps, errors }` while required gaps remain |
+| POST | `/build` | `{ design, jobId? }` | `{ ok, jobId, bboxMm, files, bom, notes, design }`, or 409 `{ ok: false, gaps, errors }` for unresolved inputs or a part that generated no solid |
 | POST | `/check` | `{ jobId }` | `{ checks }` (also written into `report.json`) |
 | POST | `/jobs/{jobId}/input-view` | `{ azimuth, elevation, roll, alpha_input? }` (degrees, optional base64 isolated CAD PNG) | `{ png, silhouette }`: base64 orthographic render of the placed STL and normalized IoU/opening counts, or `null` for an unusable mask |
 | GET | `/jobs/{jobId}/files/{name}` | | `model.glb`, `model.step`, `model.stl`, `report.json` |
