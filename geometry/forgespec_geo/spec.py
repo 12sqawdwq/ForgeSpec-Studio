@@ -25,6 +25,8 @@ class SurveySample(_Model):
     uncertaintyMm: float = Field(gt=0, allow_inf_nan=False)
     lowConfidence: bool
     planeSource: Literal['vision', 'user'] | None = None
+    rawSpanPx: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    refinedSpanPx: float | None = Field(default=None, gt=0, allow_inf_nan=False)
 
 
 class Measurement(_Model):

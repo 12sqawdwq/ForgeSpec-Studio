@@ -128,9 +128,8 @@ test('3bf15a46: cite the verified horizontal span on card.width_mm, not in the g
     assert.ok(!reply.isError, JSON.stringify(reply.details));
     const p = state.design!.parts[0].params.find(p => p.name === 'width_mm')!;
     const samples = p.measurement!.samples;
-    assert.equal(samples.length, 1);
-    assert.ok(Math.abs(samples[0].valueMm - 25.50005) < .001);
-    assert.equal(p.source, 'missing'); // Projected width only: no evidence of a shared plane.
+    assert.equal(samples.length, 0); // This recorded observation contains no pixel check of the card edges.
+    assert.equal(p.source, 'missing');
   }
   state.images.push({ ...image, id: 'print', observation: { ...image.observation!, kind: 'drawing' } });
   assert.equal((await tools.set_params.execute('s', { changes: [set] })).isError, true);

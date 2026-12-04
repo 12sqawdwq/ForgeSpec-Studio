@@ -188,6 +188,8 @@ def spacer(obs, target):
 def test_verified_photo_scale_without_target_plane_is_offered_for_confirmation():
     obs = caliper([368, 296, 766, 308], planar=True)
     checked(CALIPER, obs)
+    # Synthetic target evidence; these tests exercise scale and plane handling, not edge detection.
+    obs['features'] = [{'box': [847, 296, 1253, 308], 'axis': 'x', 'edgeCheck': {'ok': True, 'ends': [847, 1253]}}]
     result, p = spacer(obs, [847, 296, 1253, 308])  # the printed 8→13 interval stands in for an object
     sample, = p["measurement"]["samples"]
     # Scorer truth: the printed 50 mm interval. It reads 51.04 mm: 8→13 spans 406.0 px against 397.7 px for 2→7,
@@ -203,7 +205,7 @@ def test_verified_photo_scale_without_target_plane_is_offered_for_confirmation()
 def test_verified_ruler_with_target_plane_measures_without_preferred_number_snap(field, view, source):
     target = [847, 296, 1245, 308]
     obs = caliper([368, 296, 766, 308], **{field: [target]})
-    obs['features'] = [{'box': target, 'axis': 'x'}]
+    obs['features'] = [{'box': target, 'axis': 'x', 'edgeCheck': {'ok': True, 'ends': [850, 1241]}}]
     obs['view']['value'] = view
     check = checked(CALIPER, obs)
     design = {'parts': [{'id': 'p', 'name': 'plate', 'kind': 'custom', 'family': 'plate', 'params': [
@@ -215,15 +217,16 @@ def test_verified_ruler_with_target_plane_measures_without_preferred_number_snap
         sample, = p['measurement']['samples']
         assert sample['planeSource'] == source and not sample['lowConfidence']
         assert p['source'] == 'measured' and p['value'] != 50
-        assert p['value'] == pytest.approx(398 * 50 / (check['ticks'][1] - check['ticks'][0]))
+        assert sample['rawSpanPx'] == 398 and sample['refinedSpanPx'] == 391
+        assert p['value'] == pytest.approx(391 * 50 / (check['ticks'][1] - check['ticks'][0]))
 
 
 @pytest.mark.parametrize('fault', ['oblique', 'wrong box', 'unobserved', 'wrong axis', 'ambiguous axis', 'text',
-                                   'flat array', 'no check', 'no scale'])
+                                   'flat array', 'no check', 'no scale', 'no edges', 'failed edges', 'different feature box'])
 def test_photo_plane_attestation_cannot_override_missing_or_ambiguous_evidence(fault):
     target = [847, 296, 1245, 308]
     obs = caliper([368, 296, 766, 308], sameSurfaceFeatureBoxes=[target], planar=True)
-    obs['features'] = [{'box': target, 'axis': 'x'}]
+    obs['features'] = [{'box': target, 'axis': 'x', 'edgeCheck': {'ok': True, 'ends': [850, 1241]}}]
     ref = obs['scaleRefs'][0]
     checked(CALIPER, obs)
     if fault == 'oblique':
@@ -242,13 +245,21 @@ def test_photo_plane_attestation_cannot_override_missing_or_ambiguous_evidence(f
         ref['sameSurfaceFeatureBoxes'] = target
     elif fault == 'no check':
         del ref['check']
+    elif fault == 'no edges':
+        del obs['features'][0]['edgeCheck']
+    elif fault == 'failed edges':
+        obs['features'][0]['edgeCheck'] = {'ok': False, 'reason': 'ambiguous boundary'}
+    elif fault == 'different feature box':
+        obs['features'][0]['box'] = [846, 296, 1245, 308]
     else:
         obs['scaleRefs'] = []
     _, p = spacer(obs, target)
     assert p['source'] == 'missing' and p.get('value') is None
     samples = p.get('measurement', {}).get('samples', [])
-    if fault in ('no check', 'no scale'):
+    if fault in ('no check', 'no scale', 'no edges', 'failed edges', 'unobserved', 'wrong axis', 'different feature box'):
         assert not samples
+        if fault == 'failed edges':
+            assert 'ambiguous boundary' in ' '.join(p['measurement']['rejected'])
     else:
         sample, = samples
         assert sample['lowConfidence'] and 'planeSource' not in sample
@@ -270,6 +281,7 @@ def test_an_unverified_photo_ruler_leaves_the_size_missing_and_asks_why():
 @pytest.mark.parametrize("move", ["none", "remote unit", "adjacent row", "conflicting rows", "wrong end row", "beyond rule"])
 def test_same_photo_different_annotation_membership(move):
     obs = caliper([368, 296, 766, 308], planar=True)
+    obs['features'] = [{'box': [847, 296, 1253, 308], 'axis': 'x', 'edgeCheck': {'ok': True, 'ends': [847, 1253]}}]
     texts = obs["texts"]
     texts[0]["text"], texts[1]["text"], texts[2]["text"] = "20", "70", "mm"
     # Counterfactual annotations, not OCR: all six observations use identical pixels and strings.

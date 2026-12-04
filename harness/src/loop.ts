@@ -514,6 +514,13 @@ export class DesignSession {
   }
 
   // ---- run driver ------------------------------------------------------------------------
+  private async checkPhotoPixels(image: ImageRef) {
+    const o = image.observation!;
+    const { checks, edges } = await this.geo.verifyScale(this.deps.store.imageFile(this.state.id, image.id)!.data, o);
+    checks.forEach((check, i) => { if (check) o.scaleRefs[i].check = check; });
+    edges.forEach((edge, i) => { if (edge) o.features[i].edgeCheck = edge; });
+  }
+
   /** Reads each image with the vision model into a structured observation, one transcript entry per
    * image. A failed call or an unparsable reply throws: the session ends in error instead of guessing. */
   async observe(images: ImageRef[], note = "") {
@@ -549,8 +556,7 @@ export class DesignSession {
       const o = image.observation!;
       if (o.kind !== "photo" || !o.scaleRefs.some((r) => r.kind === "ruler")) continue;
       try {
-        const { checks } = await this.deps.geo.verifyScale(this.deps.store.imageFile(this.state.id, image.id)!.data, o);
-        checks.forEach((c, i) => { if (c && o.scaleRefs[i]) o.scaleRefs[i].check = c; });
+        await this.checkPhotoPixels(image);
       } catch (err) {
         // Fallback: an unavailable check leaves every ruler unverified, so none of them scales a measurement.
         for (const r of o.scaleRefs) if (r.kind === "ruler") r.check = { ok: false, reason: `pixel check unavailable: ${err instanceof Error ? err.message : String(err)}`.slice(0, 200) };
@@ -772,11 +778,7 @@ export class DesignSession {
       }
     }
     try {
-      for (const image of unitImages) {
-        const o = image.observation!;
-        const { checks } = await this.geo.verifyScale(this.deps.store.imageFile(this.state.id, image.id)!.data, o);
-        checks.forEach((check, i) => { if (check) o.scaleRefs[i].check = check; });
-      }
+      for (const image of unitImages) await this.checkPhotoPixels(image);
       const errors = this.writeParams(changes);
       const counts = (this.internal.answerCounts ??= {});
       for (const q of this.state.questions) if (chosen.has(q.id)) for (const id of q.gapIds) counts[id] = (counts[id] ?? 0) + 1;
