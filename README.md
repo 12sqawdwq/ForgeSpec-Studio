@@ -32,7 +32,9 @@ A number read from an instrument in a photo is not a user-supplied dimension. Co
 
 A plain plate or box does not need holes or fasteners to be modeled. Request its envelope and identify the target when a ruler or another object is also in the photo.
 
-If a ruler has no readable unit, the workbench can ask whether its numbered labels are in mm or cm. This confirms only the unit. For a reference design, the workbench can mark a pixel-derived size as measured when the ruler is verified, the parameter cites the observed span, and the shared-plane assumption is explicit. The sample records whether vision saw the feature and ruler on the same flat support in a top-down view or the user confirmed the assumption. Neither is a calibrated inspection.
+Photo dimensions are checked separately. For example, a supported width can be measured while an unsupported length stays empty for clarification.
+
+If a ruler has no readable unit, the workbench can ask whether its numbered labels are in mm or cm. This confirms only the unit. To measure a photographed feature, the workbench checks its two edges in the original pixels along the cited axis. Ambiguous edges produce no sample. A verified ruler gives the scale; the sample records whether vision saw the feature and ruler on the same flat support in a top-down view or the user confirmed that assumption. Neither is a calibrated inspection.
 
 [Watch the flange build](docs/media/image-flange-demo.mp4): the input drawing specifies a 120 mm flange with six Ø11 holes on a 90 mm bolt circle. The user accepts M10 for those holes, builds the flange, inspects the checks and opens its generated drawing. The [eval input](harness/eval/images/flange-drawing.png) is an earlier crop of the same drawing.
 

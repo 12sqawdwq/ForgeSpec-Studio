@@ -1,6 +1,6 @@
 // Deterministic loop tests: pi-ai's faux provider plays the model, the real geometry service runs.
 import assert from "node:assert/strict";
-import { spawn, type ChildProcess } from "node:child_process";
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -110,8 +110,11 @@ test("a requested plate beside a ruler stays in scope without holes or other det
 test("a ruler-unit answer verifies pixels without writing a user dimension", async () => {
   const { deps, faux } = setup("ruler-unit.db");
   const state = newState("ruler-unit", "Measure the selected width", "faux/test");
-  const data = readFileSync(join(import.meta.dirname, "../eval/images/caliper.jpg"));
-  state.images = deps.store.addImages(state.id, [{ name: "input.jpg", mime: "image/jpeg", data }]);
+  // Add an isolated 200 px calibration target outside the ruler for this answer-flow test.
+  const data = execFileSync(join(import.meta.dirname, "../../geometry/.venv/bin/python"), ["-c",
+    "import sys; from PIL import Image,ImageDraw; im=Image.open(sys.argv[1]); d=ImageDraw.Draw(im); d.rectangle((150,150,450,260),fill='white'); d.rectangle((200,190,399,239),fill='black'); im.save(sys.stdout.buffer,'PNG')",
+    join(import.meta.dirname, "../eval/images/caliper.jpg")], { maxBuffer: 8 * 1024 * 1024 });
+  state.images = deps.store.addImages(state.id, [{ name: "input.png", mime: "image/png", data }]);
   const [image] = state.images;
   const box: [number, number, number, number] = [200, 190, 400, 240];
   image.observation = { model: "fixture", kind: "photo", width: 1978, height: 752, view: { value: "top", confidence: 1 }, features: [{ kind: "body", box, axis: "x" }],
@@ -157,7 +160,8 @@ test("the caliper display is not a user dimension in either model write path", a
   const session = new DesignSession(deps, state, newInternal());
   const tools = createTools(session);
   const plan = (value: number | null) => ({ name: "Disc", parts: [{ id: "disc", name: "Disc", kind: "custom", family: "spacer", evidence: [{ imageId: "v", box }], params: [{ name: "outer_diameter_mm", value }] }], instances: [{ id: "i", partId: "disc", qty: 1 }], mates: [] });
-  assert.equal((await tools.decompose!.execute("plan", plan(25.75))).isError, true);
+  assert.ok(!(await tools.decompose!.execute("plan", plan(25.75))).isError);
+  assert.deepEqual(state.design!.parts[0].params.filter(p => p.name === "outer_diameter_mm").map(p => [p.source, p.value ?? null]), [["missing", null]]);
   await tools.decompose!.execute("plan", plan(null));
   const change = { partId: "disc", name: "outer_diameter_mm", value: 25.75 };
   assert.equal((await tools.set_params!.execute("set", { changes: [change] })).isError, true);

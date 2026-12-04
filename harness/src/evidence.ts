@@ -92,7 +92,8 @@ function requestedEnvelope(brief: string) {
 }
 
 /** fasteners: each fastener standard with its aliases, e.g. ["ISO 4762", "GB/T 70.1", "DIN 912"]. */
-export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: string, fasteners: string[][] = []): string | undefined {
+export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: string, fasteners: string[][] = [],
+  refuse?: (p: DesignSpec['parts'][number]['params'][number], reason: string) => boolean): string | undefined {
   const observed = images.some(i => i.observation);
   const envelope = requestedEnvelope(brief);
   // A hole callout that names a fastener standard says which fastener the holes fit, not that it is delivered.
@@ -120,7 +121,7 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
       const labels = [brief, ...images.flatMap(i => i.observation?.texts.map(t => t.text) ?? [])];
       if (!labels.some(t => t.toLowerCase().includes(designation))) return `No stated or printed designation for ${part.id}. Record the unknown specification in imageGaps; do not substitute a catalog part.`;
     }
-    for (const p of part.params) {
+    const paramError = (p: typeof part.params[number]) => {
       if (p.source === 'measured' && (p.value != null || !p.name.endsWith('_mm') || !p.evidence?.length))
         return `${part.id}.${p.name}: source measured takes a null value and parameter-level feature evidence, never a number. Geometry computes the value.`;
       for (const e of p.evidence ?? []) {
@@ -133,9 +134,15 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
         if (axes && e.axis && features?.some(f => (f.param && f.param !== p.name) || (f.partId && f.partId !== part.id && design.parts.some(other => other.id === f.partId))))
           return `${part.id}.${p.name}: this span belongs to a different observed part or parameter.`;
       }
-      if (p.value === null || !p.evidence?.some(e => e.axis)) continue;
-      const printed = p.evidence.some(e => images.find(i => i.id === e.imageId)?.observation?.texts.some(t => t.dimension && sameBox(t.box, e.box)));
-      if (!printed) return `${part.id}.${p.name}: a pixel span alone has no stated dimension; submit null, source missing.`;
+      if (p.value !== null && p.evidence?.some(e => e.axis)) {
+        const printed = p.evidence.some(e => images.find(i => i.id === e.imageId)?.observation?.texts.some(t => t.dimension && sameBox(t.box, e.box)));
+        if (!printed) return `${part.id}.${p.name}: a pixel span alone has no stated dimension; submit null, source missing.`;
+      }
+    };
+    for (const p of part.params) {
+      const reason = paramError(p);
+      if (!reason) continue;
+      if (!refuse?.(p, reason)) return reason;
     }
     if (!envelope) continue;
     for (const image of images) {
@@ -153,10 +160,12 @@ export function imagePlanError(design: DesignSpec, images: ImageRef[], brief: st
       const name = envelope.name;
       const cites = (c: ImageEvidence) => c.imageId === image.id && sameBox(c.box, f.box) && c.axis === f.axis;
       const wrongAxis = envelope.axis && envelope.axis !== f.axis;
-      const wrong = part.params.find(p => p.evidence?.some(cites) && (wrongAxis ? p.name === name : p.name !== name));
-      if (wrong) return `${part.id}.${wrong.name}: the observed span does not measure that dimension. Remove this parameter citation.`;
-      if (wrongAxis) continue;
+      for (const wrong of part.params.filter(p => p.evidence?.some(cites) && (wrongAxis ? p.name === name : p.name !== name))) {
+        const reason = `${part.id}.${wrong.name}: the observed span does not measure that dimension. Remove this parameter citation.`;
+        if (!refuse?.(wrong, reason)) return reason;
+      }
       const param = part.params.find(p => p.name === name);
+      if (wrongAxis || param?.measurement?.rejected?.length) continue;
       if (param?.source === 'user' && param.value != null) continue;
       const spans = param?.evidence?.filter(c => c.imageId === image.id && c.axis);
       if (!spans?.length || !spans.every(cites) || param?.value != null)

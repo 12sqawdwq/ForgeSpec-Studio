@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from . import library as L
 from . import rules as RL
-from . import scale_check
+from . import feature_edges, scale_check
 from . import standards as S
 from .acceptance import measure
 from .analysis import analyze
@@ -70,10 +70,11 @@ def scale_verify_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
     """Pixel check of each photographed ruler in an observation, against the original image (base64)."""
     try:
         image = b64decode(body.get("image") or "", validate=True)
-        return {"checks": scale_check.verify(image, body.get("observation") or {})}
+        obs = body.get("observation") or {}
+        return {"checks": scale_check.verify(image, obs), "edges": feature_edges.verify(image, obs)}
     except (ValueError, OSError, SyntaxError) as err:  # undecodable image (PIL raises SyntaxError for some broken PNGs): rulers stay unverified
         refs = (body.get("observation") or {}).get("scaleRefs") or []
-        return {"checks": [{"ok": False, "reason": f"image could not be read: {err}"[:200]} if r.get("kind") == "ruler" else None for r in refs]}
+        return {"checks": [{"ok": False, "reason": f"image could not be read: {err}"[:200]} if r.get("kind") == "ruler" else None for r in refs], "edges": []}
 
 
 @app.post("/build")

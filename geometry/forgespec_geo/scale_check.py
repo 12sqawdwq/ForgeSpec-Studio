@@ -17,7 +17,7 @@ from io import BytesIO
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import median_filter
+from scipy.ndimage import find_objects, label, median_filter, uniform_filter1d
 
 TOKEN = re.compile(r'(\d+(?:\.\d+)?)?\s*(mm|cm|inches|inch|in|"|″)?', re.I)
 GRADUATIONS_MM = (0.5, 1.0)
@@ -205,6 +205,75 @@ def _local_row(gray, box, axis, annotations):
     return local
 
 
+def _partial_row(gray, box, axis, annotations):
+    """A box can contain the roots of the ticks but stop short of their numbered tips.
+
+    Follow connected ink toward the numbers. The common band of ink at the roots
+    gives the fine profile; only the longest, regularly recurring lines can be ends.
+    """
+    along = int(axis == 'y')
+    cross = 1 - along
+    a, b = box[along], box[along + 2]
+    left, right = box[cross], box[cross + 2]
+    if all(t[cross] > right for t in annotations):
+        boundary = min(t[cross] for t in annotations)
+        lo, hi, positive = left, boundary, True
+    elif all(t[cross + 2] < left for t in annotations):
+        boundary = max(t[cross + 2] for t in annotations)
+        lo, hi, positive = boundary, right, False
+    else:
+        return None
+    rough, _ = _profile(gray, box, axis, max(6, (b - a) // 25))
+    pitch = _pitch(rough - _smooth(rough, max(9, (b - a) // 4)))
+    gap = boundary - right if positive else left - boundary
+    if not pitch or right - left < 3 * pitch or not pitch <= gap <= 6 * pitch:
+        return None
+    start = max(0, a - int(2 * pitch))
+    pixels = (gray if along else gray.T)[start:b + int(2 * pitch) + 1, lo:hi + 1]
+    dark = _ticks(rough, pitch, True)[1] >= _ticks(rough, pitch, False)[1]
+    contrast = pixels - uniform_filter1d(pixels, max(3, int(pitch) | 1), axis=0)
+    blobs, _ = label((-contrast if dark else contrast) > 20)
+    marks = []
+    for y, x in find_objects(blobs):
+        centre = start + (y.start + y.stop - 1) / 2
+        if a - pitch <= centre <= b + pitch and x.stop - x.start >= pitch and y.stop - y.start <= .5 * pitch:
+            marks.append((centre, lo + x.start, lo + x.stop - 1))
+    if not marks:
+        return None
+    ticks, roots, tips = np.array(sorted(marks)).T
+    fine = _regular(ticks)
+    if not fine or abs(fine - pitch) > .25 * pitch:
+        return None  # Includes disconnected or competing lines at the same station.
+    common_lo, common_hi = max(roots), min(tips)
+    if min(common_hi, right) - max(common_lo, left) < .5 * fine:
+        return None
+    lengths = tips - roots
+    majors = np.flatnonzero(lengths >= max(lengths) - .5 * fine)
+    if (len(majors) < 3 or min(np.diff(majors)) < 2 or np.ptp(np.diff(majors)) != 0
+            or min(lengths[majors]) - max(np.delete(lengths, majors)) < .75 * fine):
+        return None
+    # A line extended at the opposite edge is not a major mark on the numbered side.
+    facing = tips if positive else -roots
+    for i in majors:
+        neighbors = [j for j in (i - 1, i + 1) if 0 <= j < len(ticks)]
+        if facing[i] - max(facing[neighbors]) < .75 * fine:
+            return None
+    ends = []
+    for t, end in zip(annotations, (a, b)):
+        hits = [i for i in majors if t[along] - .3*fine <= ticks[i] <= t[along + 2] + .3*fine]
+        if len(hits) != 1 or abs(ticks[hits[0]] - end) > fine:
+            return None
+        i = hits[0]
+        tip_gap = t[cross] - tips[i] if positive else roots[i] - t[cross + 2]
+        if tip_gap > fine:
+            return None
+        ends.append(i)
+    local = list(box)
+    local[cross], local[cross + 2] = int(common_lo), int(common_hi)
+    local[along], local[along + 2] = (round(ticks[i]) for i in ends)
+    return local
+
+
 def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     texts = obs.get("texts") or []
     tokens = [TOKEN.fullmatch(t["text"].strip().lower()) for t in texts]
@@ -225,7 +294,18 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
         return checker
     a, b = (box[0], box[2]) if axis == "x" else (box[1], box[3])
     labels = ref.get("labelTexts")
-    if not (isinstance(labels, list) and len(labels) == 2 and all(isinstance(i, int) and 0 <= i < len(texts) for i in labels)):
+    along = int(axis == 'y')
+    inferred = labels is None
+    if inferred:
+        # Only resolve missing indices when the pixels independently identify the major marks below.
+        labels = []
+        for end in (a, b):
+            hits = [i for i, (t, token) in enumerate(zip(texts, tokens)) if token and token[1]
+                    and t['box'][along] - .04*(b-a) <= end <= t['box'][along + 2] + .04*(b-a)]
+            if len(hits) != 1:
+                return fail("the span does not cite the printed values at both ends and has no unique endpoint pair")
+            labels.append(hits[0])
+    if not (isinstance(labels, list) and len(labels) == 2 and all(type(i) is int and 0 <= i < len(texts) for i in labels)):
         return fail("the span does not cite the printed values at both ends")
     values = [tokens[i][1] if tokens[i] else None for i in labels]
     if not all(values) or float(values[0]) == float(values[1]):
@@ -233,9 +313,17 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     if not printed_units.intersection(("mm", "cm")) and confirmed not in ("mm", "cm"):
         return fail("no printed mm or cm unit")
 
-    localized = _local_row(gray, box, axis, [texts[i]['box'] for i in labels])
+    ordered = sorted(labels, key=lambda i: texts[i]['box'][along])
+    annotations = [texts[i]['box'] for i in ordered]
+    localized = _local_row(gray, box, axis, annotations)
+    partial = None if localized else _partial_row(gray, box, axis, annotations)
+    localized = localized or partial
+    if inferred and not localized:
+        return fail("no unique major graduation row for the uncited endpoint values")
     original = box
     if localized:
+        labels = ordered
+        values = [tokens[i][1] for i in labels]
         box = localized
         along = 0 if axis == 'x' else 1
         a, b = box[along], box[along + 2]
@@ -271,7 +359,7 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     rows = [(texts[i]["box"][cross], texts[i]["box"][cross + 2]) for i in labels]
     lo, hi = max(r[0] for r in rows), min(r[1] for r in rows)
     if (hi <= lo or any(stop - start > (4 if localized else 3) * pitch for start, stop in rows)
-            or max(original[cross] - hi, lo - original[cross + 2]) > (3 if localized else 2) * pitch):
+            or (not partial and max(original[cross] - hi, lo - original[cross + 2]) > (3 if localized else 2) * pitch)):
         return fail("endpoint annotations do not share a row beside the selected graduations")
 
     units = set()
@@ -287,6 +375,10 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
         overlaps_end = localized and any(t[along] - .3*pitch <= end <= t[along + 2] + .3*pitch for end in (ta, tb))
         if i not in labels and number and (min(abs(pos - ta), abs(pos - tb)) <= 2 * pitch or overlaps_end):
             return fail("ambiguous endpoint annotations on the selected row")
+        if localized and i not in labels and number and ta < pos < tb:
+            predicted = ta + (tb-ta) * (float(number)-float(values[0])) / (float(values[1])-float(values[0]))
+            if not t[along] - .3*pitch <= predicted <= t[along + 2] + .3*pitch:
+                return fail("printed values on the major row imply conflicting scales")
         if not word:
             continue
         if t[cross + 2] - t[cross] > (4 if localized and i in labels else 3) * pitch:

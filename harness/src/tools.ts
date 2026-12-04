@@ -230,8 +230,23 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
         }),
       };
-      const error = design.parts.flatMap(part => part.params.filter(p => p.source === "user").map(p => photoReadingError(part.id, p.name, p.value))).find(Boolean)
-        ?? imagePlanError(design, s.state.images, brief, s.state.images.length ? await fastenerStandards(s) : []);
+      const warnings: string[] = [];
+      const refuse = (param: DesignSpec['parts'][number]['params'][number], reason: string) => {
+        if (!param.name.endsWith('_mm') || !s.state.images.length || !s.state.images.every(i => i.observation?.kind === 'photo')) return false;
+        param.value = null;
+        param.source = 'missing';
+        delete param.evidence;
+        param.measurement = { samples: [], rejected: [reason] };
+        warnings.push(reason);
+        return true;
+      };
+      let error: string | undefined;
+      for (const part of design.parts) for (const param of part.params) {
+        if (param.source !== 'user') continue;
+        const reason = photoReadingError(part.id, param.name, param.value);
+        if (reason && !refuse(param, reason)) error ??= reason;
+      }
+      error ??= imagePlanError(design, s.state.images, brief, s.state.images.length ? await fastenerStandards(s) : [], refuse);
       if (error) {
         const count = s.internal.planRejection?.text === error ? s.internal.planRejection.count + 1 : 1;
         s.internal.planRejection = { text: error, count };
@@ -260,7 +275,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       const qty = partQty(d);
       const parts = d.parts.map((x) => `${x.kind === "standard" ? `${x.standard?.standard} ${x.standard?.designation}` : x.name} x${qty.get(x.id) ?? 0}`).join(", ");
       const subs = d.assemblies?.length ? ` in ${d.assemblies.length} subassemblies` : "";
-      return result(`${d.parts.length} parts${subs}, ${[...qty.values()].reduce((n, q) => n + q, 0)} pcs: ${parts}`, { design: s.designSummary(), warnings: a.warnings, next: "set_params for stated values that are missing, then analyze_gaps" });
+      return result(`${d.parts.length} parts${subs}, ${[...qty.values()].reduce((n, q) => n + q, 0)} pcs: ${parts}`, { design: s.designSummary(), warnings: [...a.warnings, ...warnings], next: "set_params for stated values that are missing, then analyze_gaps" });
     },
   };
 

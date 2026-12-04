@@ -23,6 +23,10 @@ def test_reviewed_image_and_opposite(case):
         obs = {'kind': f['kind'], 'width': width, 'height': height, 'view': {'value': 'top'},
                'texts': f.get('texts') or ([f['textOnly']] if 'textOnly' in f else []),
                'scaleRefs': [dict(f['scale'])] if 'scale' in f else []}
+        if case['id'] == 'photo-caliper-printed-scale':
+            # Synthetic target interval shared by both scale controls; not a live feature detection.
+            obs['features'] = [{'box': [847, 296, 1253, 308], 'axis': 'x',
+                                'edgeCheck': {'ok': True, 'ends': [847, 1253]}}]
         # The harness checks photographed rulers against the original image right after observation.
         for ref, result in zip(obs['scaleRefs'], verify((ROOT / f['image']).read_bytes(), obs)):
             if result is not None:

@@ -32,6 +32,24 @@ def _reference(ref):
     return None, ''
 
 
+def _target_span(obs, evidence):
+    axis = evidence['axis']
+    matches = [f for f in obs.get('features', []) if f.get('axis') == axis
+               and _span(f.get('box'), axis, obs) > 1 and list(f['box']) == list(evidence['box'])]
+    if len(matches) != 1:
+        return None, 'no unique observed feature with this box and axis'
+    check = matches[0].get('edgeCheck')
+    if not isinstance(check, dict) or check.get('ok') is not True:
+        return None, check.get('reason') if isinstance(check, dict) and check.get('reason') else 'target edges not checked'
+    ends = check.get('ends')
+    if (not isinstance(ends, (tuple, list)) or len(ends) != 2
+            or not all(type(v) in (int, float) and math.isfinite(v) for v in ends)
+            or not 0 <= ends[0] < ends[1] <= obs['width' if axis == 'x' else 'height']
+            or ends[1] - ends[0] <= 1):
+        return None, 'invalid checked edge endpoints'
+    return ends[1] - ends[0], None
+
+
 def _plane_source(obs, ref, evidence):
     target = list(evidence['box'])
 
@@ -63,12 +81,14 @@ def measure(evidence, observations, previous):
                         samples.append(s)
                 rejected += previous.rejected
             continue
-        px = _span(e.get('box'), e.get('axis'), obs)
-        if px <= 1:
+        raw = _span(e.get('box'), e.get('axis'), obs)
+        if raw <= 1:
             continue
         photo = obs.get('kind') == 'photo'
         for ref in obs.get('scaleRefs', []):
             plane = None
+            px = raw
+            refined = None
             if photo and ref.get('kind') == 'ruler':
                 # A photographed ruler scales only through its pixel check; the model's length is never used.
                 verified = ref.get('check') or {}
@@ -79,6 +99,11 @@ def measure(evidence, observations, previous):
                 span, mm, basis = tb - ta, verified['lengthMm'], f"ruler: {verified['basis']}"
                 if span <= 1:
                     continue
+                refined, reason = _target_span(obs, e)
+                if refined is None:
+                    rejected.append(f'target edges: {reason}')
+                    continue
+                px = refined
                 plane = _plane_source(obs, ref, e)
             else:
                 span = _span(ref.get('box'), ref.get('axis'), obs)
@@ -94,7 +119,8 @@ def measure(evidence, observations, previous):
             low = plane is None and not ortho and (photo or ref.get('planar') is not True)
             sample = SurveySample(imageId=e['imageId'], box=e['box'], axis=e['axis'], scaleRef=basis,
                                   scaleBox=ref['box'], scaleAxis=ref['axis'], lengthMm=mm, valueMm=value,
-                                  uncertaintyMm=error, lowConfidence=low, planeSource=plane)
+                                  uncertaintyMm=error, lowConfidence=low, planeSource=plane,
+                                  rawSpanPx=raw if refined is not None else None, refinedSpanPx=refined)
             if sample not in samples:
                 samples.append(sample)
     return Measurement(samples=samples, rejected=sorted(set(rejected))) if samples or rejected else None

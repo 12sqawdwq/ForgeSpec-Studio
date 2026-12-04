@@ -46,7 +46,9 @@ For photo-only uploads, the model cannot mark a numeric `_mm` parameter as `user
 
 ## Capture and replay a regression
 
-A photographed ruler measurement cites the object's feature on the metric parameter, not just in an image gap. Geometry computes the value from pixels and records `measurement.samples[].planeSource` as `vision` or `user`. A generic `planar` flag does not qualify; the assumption links the measured feature to the specific verified ruler. Accepting recommended answers does not confirm coplanarity. A vision timeout triggers one longer retry, labelled as a fallback in the session transcript.
+In a photo-only decomposition, an unsupported metric field is cleared and its reason is stored in `measurement.rejected`. It cannot replace a sibling field that geometry can measure. Invalid part or mate evidence still rejects the plan.
+
+A photographed ruler measurement cites the object's feature on the metric parameter, not just in an image gap. Geometry checks for an opposing edge pair on the cited axis in the original image. Without a unique supported pair, it returns no sample. Each ruler sample retains the cited box span (`rawSpanPx`) and the pixel-verified span used for the calculation (`refinedSpanPx`). A measured value records `measurement.samples[].planeSource` as `vision` or `user`. A generic `planar` flag does not qualify; the assumption links the measured feature to the specific verified ruler. Accepting recommended answers does not confirm coplanarity. A vision timeout triggers one longer retry, labelled as a fallback in the session transcript.
 
 In a ruler-photo replay, a parameter citation inherits a unique observed axis from its exact feature box. A combined endpoint label such as `0 CM` supplies both value and unit. If the unit is missing, answer the ruler-specific clarification with `mm`, `cm` or `unknown`; accepting recommendations does not confirm a unit. The harness reruns the pixel check and records a successful user-supplied unit as `check.unitSource: "user"`. Never answer with the target dimension in a measurement evaluation.
 

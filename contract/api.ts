@@ -14,6 +14,8 @@ export interface SurveySample {
   valueMm: number;
   uncertaintyMm: number;
   lowConfidence: boolean;
+  rawSpanPx?: number;
+  refinedSpanPx?: number;
   planeSource?: "vision" | "user"; // declared shared-plane assumption for this feature/ruler pair
 }
 
@@ -24,7 +26,7 @@ export interface Param {
   value: number | string | null;
   unit?: string; // "mm", "deg", ...
   source: ParamSource;
-  measurement?: { samples: SurveySample[]; uncertaintyMm?: number };
+  measurement?: { samples: SurveySample[]; uncertaintyMm?: number; rejected?: string[] };
   rule?: string; // required when source is "derived" or "standard", e.g. "ISO 273 medium: M6 -> 6.6"
   required: boolean;
 }
@@ -227,7 +229,7 @@ export interface ImageObservation {
   height: number;
   kind: ObservedKind;
   view: { value: ObservedView; confidence: number }; // confidence 0..1
-  features: { kind: FeatureKind; box: PixelBox; note?: string; partId?: string; param?: string; axis?: "x" | "y" }[];
+  features: { kind: FeatureKind; box: PixelBox; note?: string; partId?: string; param?: string; axis?: "x" | "y"; edgeCheck?: FeatureEdgeCheck }[];
   texts: { text: string; box: PixelBox; dimension: boolean; measures?: string }[]; // text and dimension callouts as printed; measures says what a dimension spans
   scaleRefs: {
     kind: ScaleKind;
@@ -247,6 +249,8 @@ export interface ImageObservation {
   }[];
   summary: string; // one sentence
 }
+
+export type FeatureEdgeCheck = { ok: true; ends: [number, number] } | { ok: false; reason: string };
 
 /** Pixel check of a photographed ruler span. Only an ok check lets the ruler scale a measurement. */
 export type ScaleCheck =
