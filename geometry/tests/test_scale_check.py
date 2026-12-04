@@ -134,6 +134,40 @@ def test_occluded_graduations_are_refused():
     assert not c["ok"] and "irregular, occluded or missing" in c["reason"]
 
 
+@pytest.mark.parametrize('fault', [None, 'two major marks under label', 'parallel row', 'missing tick',
+                                   'off tick', 'off row', 'no scale'])
+def test_local_row_and_label_facing_major_marks(fault):
+    im = Image.new('L', (480, 120), 225)
+    draw = ImageDraw.Draw(im)
+    for i in range(42):
+        x = 30 + i * 10
+        if not (fault == 'missing tick' and i == 14):
+            draw.line((x, 40 if i % 10 == 0 else 70, x, 99), fill=25, width=3)
+    draw.text((30, 25), '0 cm', fill=20)
+    draw.text((426, 25), '4', fill=20)
+    texts = [{'text': '0 cm', 'box': [28, 24, 80, 38]}, {'text': '4', 'box': [423, 24, 438, 38]}]
+    ref = {'kind': 'ruler', 'axis': 'x', 'box': [30, 40, 440, 99], 'labelTexts': [0, 1]}
+    if fault == 'two major marks under label':
+        texts[0]['box'][2] = 138
+    elif fault == 'parallel row':
+        draw.rectangle((0, 80, 479, 87), fill=225)  # Same pitch and phase, but disconnected lines.
+    elif fault == 'off tick':
+        ref['box'][2] -= 5
+    elif fault == 'off row':
+        texts[1]['box'] = [423, 101, 438, 116]
+    elif fault == 'no scale':
+        im = Image.new('L', im.size, 225)
+    buf = BytesIO()
+    im.save(buf, 'PNG')
+    c = checked(buf.getvalue(), {'kind': 'photo', 'width': 480, 'height': 120, 'texts': texts, 'scaleRefs': [ref]})
+    if fault is None:
+        assert c['ok'] and c['lengthMm'] == 40 and c['intervals'] == 40
+        assert c['ticks'] == pytest.approx([30, 430], abs=1)
+        assert 'localized graduation row' in c['basis']
+    else:
+        assert not c['ok']
+
+
 def test_a_ruler_with_one_printed_value_cannot_scale():
     # ruler.png prints "1" at the 10 mm graduation and "MM"; the 0 end has no printed value.
     texts = [{"text": "1", "box": [478, 460, 518, 604], "dimension": False}, {"text": "MM", "box": [611, 527, 762, 604], "dimension": False}]

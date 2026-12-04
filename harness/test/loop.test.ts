@@ -90,6 +90,23 @@ test("unscaled views retain the selected stepped body or the evidenced assembly 
   }
 });
 
+test("a requested plate beside a ruler stays in scope without holes or other details", async () => {
+  const { deps } = setup("plate-scope.db");
+  const state = newState("plate-scope", "Model the plate envelope, excluding the ruler.", "faux/test");
+  const box: [number, number, number, number] = [10, 40, 80, 95];
+  state.images.push({ id: "photo", name: "input.jpg", mime: "image/jpeg", bytes: 1, observation: {
+    model: "fixture", kind: "photo", width: 100, height: 100, view: { value: "top", confidence: 1 }, summary: "Plate and ruler", texts: [],
+    features: [{ kind: "body", box }], scaleRefs: [{ kind: "ruler", box: [0, 0, 100, 20], description: "ruler" }] } });
+  const tool = createTools(new DesignSession(deps, state, newInternal())).decompose!;
+  const attempt = () => tool.execute("scope", { out_of_scope: "Only the plate is requested; the ruler is excluded." });
+  assert.equal((await attempt()).terminate, undefined);
+  const evidence = [{ imageId: "photo", box }];
+  await tool.execute("plan", { name: "Plate", parts: [{ id: "plate", name: "Plate", kind: "custom", family: "plate", evidence }], instances: [{ id: "p", partId: "plate", qty: 1 }], mates: [] });
+  assert.equal(state.design?.parts[0].family, "plate");
+  state.images[0].observation!.features[0].box = [0, 0, 100, 20];
+  assert.equal((await attempt()).terminate, true);
+});
+
 test("a ruler-unit answer verifies pixels without writing a user dimension", async () => {
   const { deps, faux } = setup("ruler-unit.db");
   const state = newState("ruler-unit", "Measure the selected width", "faux/test");
