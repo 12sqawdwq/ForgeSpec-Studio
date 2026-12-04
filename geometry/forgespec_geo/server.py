@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import asyncio
 from base64 import b64decode
+from io import BytesIO
 from typing import Any
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
+from PIL import Image
 from pydantic import BaseModel, Field
 
 from . import library as L
@@ -68,11 +70,21 @@ def analyze_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
 @app.post("/scale/verify")
 def scale_verify_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
     """Pixel check of each photographed ruler in an observation, against the original image (base64)."""
+    # Match contract/api.ts's original byte limit, not the smaller vision rendition.
+    limit = 16 * 1024 * 1024
+    encoded = body.get("image") or ""
+    if len(encoded) > 4 * ((limit + 2) // 3):
+        raise HTTPException(413, "original image too large")
     try:
-        image = b64decode(body.get("image") or "", validate=True)
+        image = b64decode(encoded, validate=True)
+        if len(image) > limit:
+            raise HTTPException(413, "original image too large")
+        with Image.open(BytesIO(image)) as im:
+            if im.width * im.height > 50_000_000:
+                raise HTTPException(413, "unsupported image dimensions")
         obs = body.get("observation") or {}
         return {"checks": scale_check.verify(image, obs), "edges": feature_edges.verify(image, obs)}
-    except (ValueError, OSError, SyntaxError) as err:  # undecodable image (PIL raises SyntaxError for some broken PNGs): rulers stay unverified
+    except (ValueError, OSError, SyntaxError, Image.DecompressionBombError) as err:  # undecodable originals cannot verify a ruler
         refs = (body.get("observation") or {}).get("scaleRefs") or []
         return {"checks": [{"ok": False, "reason": f"image could not be read: {err}"[:200]} if r.get("kind") == "ruler" else None for r in refs], "edges": []}
 

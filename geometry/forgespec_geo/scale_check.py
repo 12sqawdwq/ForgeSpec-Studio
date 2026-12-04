@@ -1,7 +1,8 @@
 """Verify a photographed ruler span from the original pixels before it may scale anything.
 
 Covers straight, axis-aligned graduated rules (rulers, a caliper's main scale) with dark or light graduation lines,
-mm or half-mm graduations, a printed value at each end of the span and a printed or user-confirmed mm or cm unit. Block scale bars
+mm or half-mm graduations, a printed value at each end of the span and a printed or user-confirmed mm or cm unit.
+A single numbered major mark requires a same-row legend stating the pitch per major or minor division. Block scale bars
 without printed values, inch scales, tilted or curved rules and vernier readings are not covered and stay unverified.
 
 The vision model only proposes the span box, its axis and which two texts are the printed values; the length comes
@@ -20,6 +21,8 @@ from PIL import Image
 from scipy.ndimage import find_objects, label, median_filter, uniform_filter1d
 
 TOKEN = re.compile(r'(\d+(?:\.\d+)?)?\s*(mm|cm|inches|inch|in|"|″)?', re.I)
+PITCH_LEGEND = re.compile(r'(\d+(?:\.\d+)?)\s*(mm|cm|inch(?:es)?|in|"|″)\s*(?:/|per)\s*'
+                          r'(?:(major|minor)\s+)?(?:division|div|tick)', re.I)
 GRADUATIONS_MM = (0.5, 1.0)
 
 
@@ -205,7 +208,7 @@ def _local_row(gray, box, axis, annotations):
     return local
 
 
-def _partial_row(gray, box, axis, annotations):
+def _partial_row(gray, box, axis, annotations, *, sparse=False):
     """A box can contain the roots of the ticks but stop short of their numbered tips.
 
     Follow connected ink toward the numbers. The common band of ink at the roots
@@ -226,7 +229,7 @@ def _partial_row(gray, box, axis, annotations):
     rough, _ = _profile(gray, box, axis, max(6, (b - a) // 25))
     pitch = _pitch(rough - _smooth(rough, max(9, (b - a) // 4)))
     gap = boundary - right if positive else left - boundary
-    if not pitch or right - left < 3 * pitch or not pitch <= gap <= 6 * pitch:
+    if not pitch or right - left < 3 * pitch or not (0 if sparse else pitch) <= gap <= 6 * pitch:
         return None
     start = max(0, a - int(2 * pitch))
     pixels = (gray if along else gray.T)[start:b + int(2 * pitch) + 1, lo:hi + 1]
@@ -258,6 +261,18 @@ def _partial_row(gray, box, axis, annotations):
         neighbors = [j for j in (i - 1, i + 1) if 0 <= j < len(ticks)]
         if facing[i] - max(facing[neighbors]) < .75 * fine:
             return None
+    if sparse:
+        # The label need not be an endpoint. Both span ends must still be major ticks.
+        t, = annotations
+        hits = [i for i in majors if t[along] - .3*fine <= ticks[i] <= t[along + 2] + .3*fine]
+        if len(hits) != 1 or (t[cross] - tips[hits[0]] if positive else roots[hits[0]] - t[cross + 2]) > fine:
+            return None
+        first, last = majors[0], majors[-1]
+        if max(abs(ticks[first] - a), abs(ticks[last] - b)) > fine or t[cross + 2] - t[cross] > 4 * fine:
+            return None
+        if np.max(abs(ticks[first:last+1] - np.linspace(ticks[first], ticks[last], last-first+1))) > .3 * fine:
+            return None
+        return [float(ticks[first]), float(ticks[last])], int(last - first), int(majors[1] - first)
     ends = []
     for t, end in zip(annotations, (a, b)):
         hits = [i for i in majors if t[along] - .3*fine <= ticks[i] <= t[along + 2] + .3*fine]
@@ -296,7 +311,48 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     labels = ref.get("labelTexts")
     along = int(axis == 'y')
     inferred = labels is None
+    literal = False
+    if isinstance(labels, list):
+        indices = []
+        for v in labels:
+            if isinstance(v, str) and re.fullmatch(r'\d+(?:\.\d+)?(?:\s*(?:mm|cm))?', v, re.I):
+                hits = [i for i, t in enumerate(texts) if t['text'] == v]
+                if len(hits) != 1:
+                    return fail('literal endpoint does not uniquely match a printed value')
+                v, literal = hits[0], True
+            indices.append(v)
+        labels = indices
     if inferred:
+        numbers = [i for i, token in enumerate(tokens) if token and token[1]]
+        if len(numbers) == 1:
+            # Require a transcribed pitch legend, not a guessed length or a bare unit.
+            anchor = texts[numbers[0]]['box']
+            cross = 1 - along
+            legends = [(t['box'], m) for t in texts if (m := PITCH_LEGEND.fullmatch(t['text'].strip()))]
+            if len(legends) != 1:
+                return fail('one printed anchor cannot establish the physical graduation pitch')
+            pos, m = legends[0]
+            if (min(anchor[cross+2], pos[cross+2]) <= max(anchor[cross], pos[cross])
+                    or not a <= (pos[along] + pos[along+2]) / 2 <= b
+                    or printed_units - {'mm', 'cm'} or m[2].lower() not in ('mm', 'cm') or not m[3]):
+                return fail('no unique metric pitch legend beside the anchor')
+            if len(printed_units) > 1 or (confirmed is not None and confirmed not in ('mm', 'cm')):
+                return fail('ambiguous anchor unit')
+            row = _partial_row(gray, box, axis, [anchor], sparse=True)
+            if not row:
+                return fail('no unique continuous major row with the printed anchor')
+            ends, count, stride = row
+            if pos[cross+2] - pos[cross] > 4 * (ends[1] - ends[0]) / count:
+                return fail('pitch legend has ambiguous row membership')
+            graduation = float(m[1]) * (10 if m[2].lower() == 'cm' else 1)
+            if m[3].lower() == 'major':
+                graduation /= stride
+            length = count * graduation
+            if graduation not in GRADUATIONS_MM or ref.get('lengthMm', length) != length:
+                return fail('stated pitch or span conflicts with the graduation count')
+            return {'ok': True, 'ticks': ends, 'intervals': count, 'lengthMm': length, 'graduationMm': graduation,
+                    'basis': f'sparse-label recovery: anchor {texts[numbers[0]]["text"]}, printed {m[0]} '
+                             f'(observation, not independent OCR); {count} intervals on one connected major row'}
         # Only resolve missing indices when the pixels independently identify the major marks below.
         labels = []
         for end in (a, b):
@@ -411,7 +467,8 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
             **({"unitSource": "user"} if confirmed else {}), "graduationMm": length / intervals,
             "basis": f"same-row observation annotations {values[0]}→{values[1]} {unit}{' (user-confirmed unit)' if confirmed else ''} "
             f"(not independent OCR); {intervals} graduation intervals verified in pixels"
-            + ("; unique label-facing major marks on a localized graduation row" if localized else "")}
+            + ("; unique label-facing major marks on a localized graduation row" if localized else "")
+            + ("; recovered literal endpoints by exact transcription" if literal else "")}
 
 
 def verify(image: bytes, obs: dict) -> list[dict | None]:

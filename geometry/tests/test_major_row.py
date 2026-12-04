@@ -58,3 +58,55 @@ def test_graduations_cannot_settle_missing_or_conflicting_physical_evidence(faul
     assert not result['ok']
     if fault == 'no unit':
         assert result['needsUnit']
+
+
+@pytest.mark.parametrize('legend,mm', [('1 cm per major division', 20), ('0.5 mm/minor tick', 10)])
+def test_sparse_interior_anchor_with_printed_pitch(legend, mm):
+    image, obs, ref = strip()
+    del ref['confirmedUnit']
+    obs['texts'] = [{'text': '12', 'box': [145, 122, 169, 138]},
+                    {'text': legend, 'box': [145, 152, 169, 213]}]
+    result = check(image, obs, ref)
+    assert result['ok'] and result['lengthMm'] == mm and result['intervals'] == 20
+    assert result['ticks'] == pytest.approx([30, 230], abs=1)
+    assert 'sparse-label' in result['basis'] and legend in result['basis']
+
+
+@pytest.mark.parametrize('fault', ['bare unit', 'competing row', 'gap', 'missing major', 'unbound legend',
+                                   'disagreeing legend', 'off-major anchor', 'wrong length'])
+def test_sparse_anchor_does_not_resolve_ambiguity(fault):
+    image, obs, ref = strip()
+    legend = {'text': '1 cm per major division', 'box': [145, 152, 169, 213]}
+    obs['texts'][1] = legend
+    if fault == 'bare unit':
+        legend['text'] = 'cm'
+        ref['lengthMm'] = 20
+    elif fault == 'competing row':
+        image[:, 25:80] = image[:, 90:145]
+        ref['box'][0] = 20
+    elif fault == 'gap':
+        image[69:72] = 220
+    elif fault == 'missing major':
+        image[129:132, 118:] = 220
+    elif fault == 'unbound legend':
+        legend['box'] = [30, 152, 54, 213]
+    elif fault == 'disagreeing legend':
+        obs['texts'].append({**legend, 'text': '5 mm per major division'})
+    elif fault == 'off-major anchor':
+        obs['texts'][0]['box'] = [145, 62, 169, 78]
+    else:
+        ref['lengthMm'] = 10
+    assert not check(image, obs, ref)['ok']
+
+
+def test_exact_literal_endpoints():
+    image, obs, ref = strip()
+    obs['texts'][0]['text'], obs['texts'][1]['text'] = '0 cm', '2'
+    ref['labelTexts'] = ['2', '0 cm']
+    result = check(image, obs, ref)
+    assert result['ok'] and result['lengthMm'] == 20 and 'literal' in result['basis']
+    ref['labelTexts'] = [0, '0 cm']
+    assert not check(image, obs, ref)['ok']
+    ref['labelTexts'] = ['2', '0 cm']
+    obs['texts'].append(obs['texts'][0].copy())
+    assert not check(image, obs, ref)['ok']

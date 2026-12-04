@@ -56,6 +56,8 @@ A photographed `ruler` scales only after `POST /scale/verify` (`scale_check.py`)
 
 The endpoint readings and unit come from observation annotations, not independent OCR. They must share a text row next to the selected ticks. A unit legend beyond the endpoints counts only if regularly spaced ticks continue to its position on that same strip. Conflicting unit annotations on the row or competing numbers at an endpoint leave the ruler unverified. An `mm` legend does not by itself justify interpreting its numbers as centimetres.
 
+With just one readable number, the verifier can count intervals if the number anchors a major tick on a unique continuous row and a printed pitch legend gives the size of a major or minor division. A lone number and evenly spaced lines do not distinguish a millimetre rule from a half-millimetre rule. The check records the anchor, pitch legend and interval count in its `basis`.
+
 When a view is added, append its regions to the affected parameters' evidence. Send the normalized design with just the new `images` and their `affectedPartIds`. Only those parts refresh their pixel samples. Existing samples from other images stay with their regions, and the usual assembly rules still run on the whole design.
 
 ## Rules

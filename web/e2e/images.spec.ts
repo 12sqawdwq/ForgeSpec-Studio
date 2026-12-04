@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { MAX_IMAGE_BYTES } from "../../contract/api.ts";
 
 const repo = new URL("../../", import.meta.url);
 const png = { name: "front.png", mimeType: "image/png", buffer: readFileSync(new URL("docs/images/gallery/arrangements.png", repo)) };
@@ -33,9 +34,10 @@ test("images: pick with roles and errors -> strip and full view -> add more in t
 
   // Wrong type, too large and too many are refused in the browser, with one line each.
   const gif = { name: "anim.gif", mimeType: "image/gif", buffer: Buffer.from("GIF89a" + "\0".repeat(64)) };
-  const huge = { name: "huge.png", mimeType: "image/png", buffer: Buffer.concat([png.buffer.subarray(0, 8), Buffer.alloc(8 * 1024 * 1024 + 1)]) };
+  const huge = { name: "huge.png", mimeType: "image/png", buffer: Buffer.alloc(MAX_IMAGE_BYTES + 1) };
+  png.buffer.copy(huge.buffer, 0, 0, 8);
   await picker.setInputFiles([gif, huge, png]);
-  await expect(page.locator(".composer .img-errors li")).toHaveText(["anim.gif: not a PNG, JPEG or WebP image", "huge.png: larger than 8 MB"]);
+  await expect(page.locator(".composer .img-errors li")).toHaveText(["anim.gif: not a PNG, JPEG or WebP image", `huge.png: larger than ${MAX_IMAGE_BYTES / 1024 ** 2} MB`]);
   await expect(page.locator(".composer .img-draft")).toHaveCount(1);
   await picker.setInputFiles(Array.from({ length: 8 }, (_, i) => ({ ...webp, name: `${i}.webp` })));
   await expect(page.locator(".composer .img-errors")).toHaveText("At most 8 images per session; 1 not added");

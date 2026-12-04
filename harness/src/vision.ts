@@ -1,5 +1,6 @@
 // The OpenAI-compatible vision model (default qwen3.8-flash on DashScope): it reads the user's images
 // in the observe step, and reviews the 2D drawing as a secondary gate after every numeric check passes.
+import sharp from "sharp";
 import {
   FEATURE_KINDS,
   OBSERVED_KINDS,
@@ -61,8 +62,27 @@ export function parseReview(text: string): VisionReview {
   return { verdict, issues, summary: String(raw.summary ?? "") };
 }
 
+/** A bounded model copy, never the source for geometry. Do not auto-orient: geometry reads the stored raster. */
+async function visionImage(data: Uint8Array, mime: ImageMime) {
+  const original = imageSize(data, mime);
+  const longEdge = Math.max(original.width, original.height);
+  const pixelLimit = 50_000_000;
+  if (!original.width || !original.height || original.width * original.height > pixelLimit) throw new Error("unsupported image dimensions");
+  let bytes = Buffer.from(data.buffer, data.byteOffset, data.byteLength);
+  let size = original;
+  if (bytes.length > 8 * 1024 * 1024) {
+    const result = await sharp(bytes, { limitInputPixels: pixelLimit }).resize(2000, 2000, { fit: "inside", withoutEnlargement: true })
+      .flatten({ background: "white" }).jpeg({ quality: 85 }).toBuffer({ resolveWithObject: true });
+    bytes = result.data;
+    mime = "image/jpeg";
+    size = { width: result.info.width, height: result.info.height };
+  }
+  return { url: `data:${mime};base64,${bytes.toString("base64")}`, original,
+    visionInput: { ...size, scale: Math.max(size.width, size.height) / longEdge } };
+}
+
 /** One image and one instruction; returns the reply text. */
-async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal; render?: string } = {}): Promise<string> {
+async function ask(cfg: VisionConfig, url: string, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal; render?: string } = {}): Promise<string> {
   const res = await fetch(cfg.url, {
     method: "POST",
     signal: opts.signal ?? AbortSignal.timeout(90_000),
@@ -76,8 +96,8 @@ async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: 
       messages: [{
         role: "user",
         content: [
-          { type: "image_url", image_url: { url: `data:${mime};base64,${Buffer.from(image).toString("base64")}` } },
-          ...(opts.render ? [{ type: "image_url", image_url: { url: `data:image/png;base64,${opts.render}` } }] : []),
+          { type: "image_url", image_url: { url } },
+          ...(opts.render ? [{ type: "image_url", image_url: { url: opts.render } }] : []),
           { type: "text", text },
         ],
       }],
@@ -89,7 +109,7 @@ async function ask(cfg: VisionConfig, image: Uint8Array, mime: ImageMime, text: 
 }
 
 export async function reviewDrawing(cfg: VisionConfig, png: Uint8Array, design: DesignSpec, signal?: AbortSignal): Promise<VisionReview> {
-  return parseReview(await ask(cfg, png, "image/png", reviewPrompt(design), { signal }));
+  return parseReview(await ask(cfg, (await visionImage(png, "image/png")).url, reviewPrompt(design), { signal }));
 }
 
 export async function imageCamera(image: ImageRef, data: Uint8Array, vision?: VisionConfig) {
@@ -97,7 +117,7 @@ export async function imageCamera(image: ImageRef, data: Uint8Array, vision?: Vi
   if (image.role === "detail") return;
   if (obs?.kind === "photo" || image.role === "photo") {
     if (!vision) return;
-    const raw = JSON.parse(await ask(vision, data, image.mime,
+    const raw = JSON.parse(await ask(vision, (await visionImage(data, image.mime)).url,
       'Estimate the camera looking at the whole object in CAD Z-up coordinates. Azimuth is from +X toward +Y (front=-90); elevation is above XY; roll is clockwise image rotation from Z up. Reply with JSON: {"azimuth":degrees,"elevation":degrees,"roll":degrees,"reliable":boolean}. Set reliable=false for an ambiguous orientation, cropped object, strong perspective or uncertain pose.', { json: true, think: false }));
     if (raw?.reliable === true && [raw.azimuth, raw.elevation, raw.roll].every(Number.isFinite) && Math.abs(raw.azimuth) <= 180 && Math.abs(raw.elevation) <= 90 && Math.abs(raw.roll) <= 180)
       return { azimuth: Number(raw.azimuth), elevation: Number(raw.elevation), roll: Number(raw.roll), estimated: true };
@@ -109,9 +129,11 @@ export async function imageCamera(image: ImageRef, data: Uint8Array, vision?: Vi
 }
 
 export async function compareInput(vision: VisionConfig, image: ImageRef, data: Uint8Array, render: string) {
-  const r = JSON.parse(await ask(vision, data, image.mime,
+  const reference = await visionImage(data, image.mime);
+  const model = await visionImage(Buffer.from(render, "base64"), "image/png");
+  const r = JSON.parse(await ask(vision, reference.url,
     'Compare the first image (user reference) with the second (orthographic model render). Compare the silhouettes, visible features (holes, recesses, bosses, patterns) and relative placement. A visibly different outline or missing feature is shape; missing or misplaced separate parts are assembly. Even one clear mismatch fails. Use insufficient when projection, crop or occlusion prevents judging a mismatch or a match. Hidden internal fits cannot be judged. Ignore materials, dimensions, shading and annotations. Return JSON: {"category":"match"|"shape"|"assembly"|"insufficient","silhouette":"specific comparison","features":"specific comparison and what needs correction"}.',
-    { render, json: true, think: false }));
+    { render: model.url, json: true, think: false }));
   if (!["match", "shape", "assembly", "insufficient"].includes(r?.category) || ![r?.silhouette, r?.features].every(s => typeof s === "string" && s.trim())) throw new Error("invalid paired review");
   return { category: r.category as "match" | "shape" | "assembly" | "insufficient", message: `${r.silhouette}; ${r.features}` };
 }
@@ -156,14 +178,14 @@ export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: str
     "For each ruler in a top-down photo, sameSurfaceFeatureIndices lists the zero-based indices into features whose measured outline visibly rests on the same flat surface as that ruler. Being beside it is not enough. Omit elevated, tilted or ambiguous features; use [] when none qualifies.\n" +
     "For a scale reference, box encloses the physical span of known length (e.g. between two ruler ticks or extension lines), not its text. If you cannot locate that span, omit box. " +
     "For a two-row checker scale bar with a printed total length, use kind ruler, box both rows from first to last cell, give the span axis, and transcribe the terminal total including its unit as one text at the lettering. Omit labelTexts: the cells have no printed endpoint pair. " +
-    "On a graduated ruler, select a short run of adjacent minor ticks bounded by two numbered major ticks on one edge. Put the two ends of box on the major tick lines themselves (not the ends of the tool or the centres of its numbers); across the row, cover only ink shared by short and long ticks. Give the row axis. Transcribe both endpoint labels and the unit as printed, in tight text boxes; labelTexts cites the endpoint entries in span order. A resolution marking is not an endpoint label. If a reading or unit is illegible, describe what is missing without claiming a length. Set planar true only for a front-on reference in the same plane as the measured feature. For an identified standard part, include only evidenced standard, designation and field (the measured dimension); lookup happens later. Omit unknown optional fields.\n" +
+    "On a graduated ruler, select a continuous run on one edge, preferably between two numbered major ticks. Put the ends of box on the major tick lines themselves, not the numbers; across the row, cover only ink shared by short and long ticks. Give the row axis. In texts, transcribe the readable endpoint labels, unit and any printed graduation size in their own tight boxes. If both endpoint numbers are readable, labelTexts is their two zero-based indices into texts, in span order. Otherwise omit labelTexts; do not invent the second reading or substitute a resolution marking. Set planar true only for a front-on reference in the same plane as the measured feature. For an identified standard part, include only evidenced standard, designation and field (the measured dimension); lookup happens later. Omit unknown optional fields.\n" +
     "Use empty arrays when there is nothing of a kind. Give every visible feature instance its own entry with a tight box around that one instance: " +
     "a pattern of 4 holes is 4 entries, never one box around the pattern; say in note which pattern it belongs to. " +
     "List only instances you can see; do not add hidden ones to complete a pattern. If depth is not visible, leave it unknown rather than calling a hole through or blind. A scale reference is a candidate: omit lengthMm unless the actual length is legible or unambiguous.";
 }
 
 /** Strictly parses an observation; throws on anything it would otherwise have to guess. */
-export function parseObservation(text: string, size: { width: number; height: number }, model: string): ImageObservation {
+export function parseObservation(text: string, size: { width: number; height: number }, model: string, onFallback?: (message: string) => void): ImageObservation {
   const body = text.replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "");
   let raw: any;
   try {
@@ -194,16 +216,17 @@ export function parseObservation(text: string, size: { width: number; height: nu
   };
   const labelTexts = (value: unknown, what: string): [number, number] => {
     const n = Array.isArray(raw?.texts) ? raw.texts.length : 0;
-    // Some observers cite the transcribed numerals instead of indices. Resolve only unique literal matches.
-    if (Array.isArray(value) && value.length === 2 && value.every(v => typeof v === "string" && /^\d+(?:\.\d+)?$/.test(v))) {
-      value = value.map(v => {
-        const first = raw.texts?.findIndex((t: { text?: string }) => t?.text === v);
-        return first === raw.texts?.findLastIndex((t: { text?: string }) => t?.text === v) ? first : -1;
-      });
-    }
-    if (!Array.isArray(value) || value.length !== 2 || !value.every((i) => Number.isInteger(i) && i >= 0 && i < n))
+    // Fallback: a numeric literal (optionally with a metric unit) must identify exactly one transcription.
+    if (!Array.isArray(value) || value.length !== 2) throw new Error(`${what} must cite two endpoints`);
+    const indices = value.map(v => {
+      if (typeof v !== 'string' || !/^\d+(?:\.\d+)?(?:\s*(?:mm|cm))?$/i.test(v)) return v;
+      const matches = (raw.texts ?? []).flatMap((t: { text?: string }, i: number) => t?.text === v ? [i] : []);
+      return matches.length === 1 ? matches[0] : -1;
+    });
+    if (indices[0] === indices[1] || !indices.every(i => Number.isInteger(i) && i >= 0 && i < n))
       throw new Error(`${what} must be two indices into texts, got ${JSON.stringify(value)}`);
-    return [value[0], value[1]];
+    if (value.some(v => typeof v === 'string')) onFallback?.(`Ruler label fallback: ${what} ${JSON.stringify(value)} resolved to ${JSON.stringify(indices)} by exact transcription.`);
+    return [indices[0], indices[1]];
   };
   const confidence = raw?.view?.confidence;
   if (typeof confidence !== "number" || !(confidence >= 0 && confidence <= 1)) throw new Error(`view.confidence must be 0..1, got ${JSON.stringify(confidence)}`);
@@ -252,7 +275,10 @@ export function parseObservation(text: string, size: { width: number; height: nu
 }
 
 export async function observeImage(cfg: VisionConfig, image: ImageRef, data: Uint8Array, brief: string, signal?: AbortSignal, onFallback?: (message: string) => void): Promise<ImageObservation> {
-  const size = imageSize(data, image.mime);
+  signal?.throwIfAborted();
+  const input = await visionImage(data, image.mime);
+  // The model gives normalized coordinates; convert once using the full raster, not rounded preview pixels.
+  const size = { ...input.original, visionInput: input.visionInput };
   let retriedTimeout = false;
   let reason = "";
   for (const think of [false, false, true]) {
@@ -263,7 +289,7 @@ export async function observeImage(cfg: VisionConfig, image: ImageRef, data: Uin
       signal?.throwIfAborted();
       const deadline = AbortSignal.timeout(ms);
       try {
-        reply = await ask(cfg, data, image.mime, prompt, { json: true, think, signal: signal ? AbortSignal.any([deadline, signal]) : deadline });
+        reply = await ask(cfg, input.url, prompt, { json: true, think, signal: signal ? AbortSignal.any([deadline, signal]) : deadline });
         break;
       } catch (err) {
         signal?.throwIfAborted();
@@ -274,7 +300,7 @@ export async function observeImage(cfg: VisionConfig, image: ImageRef, data: Uin
       }
     }
     try {
-      return parseObservation(reply, size, cfg.model);
+      return parseObservation(reply, size, cfg.model, onFallback);
     } catch (err) {
       reason = (err instanceof Error ? err.message : String(err)).slice(0, 160);
     }
