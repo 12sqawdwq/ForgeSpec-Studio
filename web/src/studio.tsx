@@ -1,8 +1,8 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { SessionState } from "@contract/api";
-import { api, useSession } from "./api";
+import { api, ApiError, buildRejectedGaps, sessionKey, useSession } from "./api";
 import { Sketch } from "./components/Sketch";
 import { Viewer } from "./components/Viewer";
 import { ASSEMBLY } from "./components/AssemblyTree";
@@ -21,6 +21,8 @@ interface Native {
 }
 
 function Studio({ state, connection }: { state?: SessionState; connection: string }) {
+  const cache = useQueryClient();
+  const build = state?.phase === "done" ? state.build : null;
   const [native, setNative] = useState<Native>();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -48,8 +50,14 @@ function Studio({ state, connection }: { state?: SessionState; connection: strin
           if (typeof value === "number" && !Number.isFinite(value)) throw new Error("Enter a finite number for this dimension.");
           await api.param(id, { partId: a, name: b, value });
         }
-      } catch (e) { setError(String(e)); }
-      finally { locked.current = false; setPending(false); }
+      } catch (e) {
+        const gaps = buildRejectedGaps(e);
+        setError(gaps?.length ? gaps.map(g => g.message).join("; ") : String(e));
+      } finally {
+        if (id) await cache.invalidateQueries({ queryKey: sessionKey(id) });
+        locked.current = false;
+        setPending(false);
+      }
     };
     const path = new URL("/controls/controls.js", location.href).href;
     (async () => {
@@ -58,13 +66,12 @@ function Studio({ state, connection }: { state?: SessionState; connection: strin
       module.start(dispatch);
       setNative(module);
     })().catch(e => setError(`The CPUI controls could not start. ${String(e)}`));
-  }, []);
+  }, [cache]);
   useEffect(() => {
-    native?.snapshot(JSON.stringify({ id, prompt: state?.prompt, running: state?.running, pending, design: state?.design, questions: state?.questions, gaps: state?.gaps, build: state?.build }));
-  }, [native, state, pending]);
+    native?.snapshot(JSON.stringify({ id, prompt: state?.prompt, running: state?.running, pending, design: state?.design, questions: state?.questions, gaps: state?.gaps, build }));
+  }, [native, state, pending, build]);
 
   const design = state?.design;
-  const build = state?.build;
   const part = design?.parts.length === 1 ? design.parts[0] : undefined;
   const stamp = part?.params.find(p => p.name === "size")?.value ?? (design ? `${design.parts.length} ${part ? "PART" : "PARTS"}` : "CAD");
   const checks = build?.checks ?? [];
@@ -81,16 +88,17 @@ function Studio({ state, connection }: { state?: SessionState; connection: strin
       <div className="studio-view"><Viewer studio glbUrl={build?.artifacts.glb ?? null} drawingUrl={build?.artifacts.drawing ?? null}
         instanceIds={design ? flatInstances(design).map(i => i.id) : []} selected={selected} onSelect={select} hovered={hovered} onHover={hover}
         bboxMm={build?.bboxMm} busy={Boolean(state?.running && state.phase === "build")} sketch={<Sketch design={design ?? null} />} /></div>
-      <div className="studio-files"><b>Exports</b>{build ? Object.entries(build.artifacts).map(([name, url]) => <a key={name} href={url} download>{name.toUpperCase()}</a>) : <span>Available after build</span>}</div>
+      <div className="studio-files"><b>Exports</b>{build ? Object.entries(build.artifacts).map(([name, url]) => <a key={name} href={url} download>{name.toUpperCase()}</a>) : <span>{state?.phase === "build" && !state.running ? "Ready to build · generate current exports" : "Available after build"}</span>}</div>
     </section></main><footer role="status"><b>{state?.phase ?? "Draft"}</b><span>{state?.running || pending ? "Working…" : connection}</span>{checks.length > 0 && <span className="check-dots" aria-hidden>{checks.slice(0, 12).map(c => <i key={c.id} data-status={c.status} />)}</span>}<span className="check-count">{checks.length ? `${String(passed).padStart(2, "0")} / ${String(checks.length).padStart(2, "0")} passed` : "Not checked"}{warnings > 0 && ` · ${warnings} warn`}{failures > 0 && ` · ${failures} failed`}</span><small>UNITS / mm</small></footer>
   </div>;
 }
 
 function Session({ id }: { id: string }) {
   const session = useSession(id);
-  if (session.error) return <p role="alert">{session.error.message} · <a href="/studio/">Start a new brief</a></p>;
+  const missing = session.error instanceof ApiError && session.error.status === 404;
+  if (session.error && (missing || !session.data)) return <p role="alert">{missing ? "Session not found." : session.error.message} { !missing && <button onClick={() => session.refetch()}>Retry opening session</button>} · <a href="/studio/">Start a new brief</a></p>;
   if (!session.data) return <p>Opening session…</p>;
-  return <Studio state={session.data} connection={session.connection === "open" ? "Live" : "Connecting…"} />;
+  return <Studio state={session.data} connection={session.connection === "open" ? "Live" : session.connection === "error" ? "Reconnecting · polling" : "Connecting…"} />;
 }
 
 createRoot(document.getElementById("root")!).render(<QueryClientProvider client={new QueryClient()}><PrefsProvider>{id ? <Session id={id} /> : <Studio connection="Ready" />}</PrefsProvider></QueryClientProvider>);

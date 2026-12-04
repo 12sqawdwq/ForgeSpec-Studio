@@ -3,10 +3,11 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 5317;
 // Set to a running harness (with its geometry service) to run e2e/harness.spec.ts against it instead of the mock.
 const HARNESS = process.env.FORGESPEC_E2E_HARNESS_URL;
+const studio = process.env.FORGESPEC_E2E_STUDIO === "1";
 
 export default defineConfig({
   testDir: "e2e",
-  ...(HARNESS ? { testMatch: "harness.spec.ts" } : { testIgnore: "harness.spec.ts" }),
+  ...(studio ? { testMatch: "studio.spec.ts" } : HARNESS ? { testMatch: "harness.spec.ts" } : { testIgnore: ["harness.spec.ts", "studio.spec.ts"] }),
   timeout: 60_000,
   reporter: [["list"]],
   use: {

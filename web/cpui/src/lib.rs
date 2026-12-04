@@ -28,6 +28,7 @@ struct Controls {
     selected: usize,
     tab: u8,
     edit: Option<(String, String, String)>,
+    answers: std::collections::HashMap<String, String>,
 }
 
 fn label(v: &Value) -> &str {
@@ -172,11 +173,26 @@ impl Controls {
         }
         ui.heading("Build review");
         ui.text(label(&s["prompt"])).muted();
+        for gap in rows(&s["gaps"]).iter().filter(|g| g["required"] == true) {
+            ui.text(label(&gap["message"])).muted();
+        }
         for q in rows(&s["questions"]) {
             ui.text(label(&q["text"]));
             for opt in rows(&q["options"]) {
                 if ui.button(label(&opt["label"])).disabled(busy).clicked() {
                     self.send(json!(["answer", q["id"], opt["value"]]));
+                }
+            }
+            if q["allowOther"] == true {
+                let draft = self.answers.entry(label(&q["id"]).into()).or_default();
+                ui.text_input(draft).placeholder("Other answer").w_fill();
+                if ui
+                    .button("Submit answer")
+                    .disabled(busy || draft.trim().is_empty())
+                    .clicked()
+                {
+                    let action = json!(["answer", q["id"], draft.trim()]);
+                    self.send(action);
                 }
             }
         }
@@ -251,6 +267,7 @@ pub fn start(dispatch: Function) -> Result<(), JsError> {
             selected: 0,
             tab: 0,
             edit: None,
+            answers: Default::default(),
         },
     )
     .map_err(|e| JsError::new(&e.to_string()))

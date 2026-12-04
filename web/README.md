@@ -6,7 +6,7 @@ React + Vite + TypeScript frontend for the ForgeSpec design loop: brief → deco
 
 The studio keeps the live model on a charcoal canvas and engineering drawings on light paper. The footer counts passed, warned and failed checks from the current build; before the first build it shows “Not checked”.
 
-The optional [CPUI](https://github.com/DEEIX-AI/cpui) console at `/studio/` draws its inspector with Rust widgets on a CPU-rendered canvas. The adjacent three.js viewport uses the same REST/SSE sessions as the full workbench. Start a brief, choose clarification answers, inspect and edit custom dimensions, build, inspect checks and download the artifacts. **Full workbench** opens the same session for image uploads, free-form answers and activity history.
+The optional [CPUI](https://github.com/DEEIX-AI/cpui) console at `/studio/` draws its inspector with Rust widgets on a CPU-rendered canvas. The adjacent three.js viewport uses the same REST/SSE sessions as the full workbench. Start a brief, answer clarifications, edit custom dimensions, build, inspect checks and download the artifacts. Changing dimensions hides the previous exports until the new build finishes. If the event stream drops, the session polls until it reconnects. **Full workbench** opens the same session for image uploads and activity history.
 
 With stable Rust installed, run `rustup target add wasm32-unknown-unknown` and `cargo install --locked wasm-bindgen-cli --version 0.2.130`. In `web/`, run `pnpm install`, `pnpm build:studio` and `pnpm dev`. Vite includes the console and shows its navigation link when its generated WASM exists at startup. A normal web-only build needs no Rust. The canvas embeds Inter and a GB2312 subset of Noto Sans CJK SC; font licenses are in `cpui/fonts/`. The inspector is English and requires WebAssembly; the built model also requires WebGL.
 
@@ -19,6 +19,8 @@ pnpm typecheck
 pnpm exec playwright install chromium   # once
 pnpm test:e2e       # Playwright smoke test of the full mocked loop
 pnpm test:e2e:harness   # e2e/harness.spec.ts against a running harness (FORGESPEC_E2E_HARNESS_URL, default http://127.0.0.1:8787)
+FORGESPEC_E2E_STUDIO=1 pnpm test:e2e           # after build:studio: clarify and edit the mock mounting block
+FORGESPEC_E2E_STUDIO=1 pnpm test:e2e:harness   # after build:studio: create a bolt via REST and verify its studio drawing and exports
 ```
 
 `test:e2e:harness` needs the harness and its geometry service running; it uses a standard-part brief, so it builds in code and calls no model.

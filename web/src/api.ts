@@ -102,7 +102,8 @@ export function useSession(id: string) {
     transcriptLen.current = 0;
     const es = new EventSource(`/api/sessions/${id}/events`);
     es.onopen = () => setConnection("open");
-    es.onerror = () => setConnection(es.readyState === EventSource.CLOSED ? "error" : "connecting");
+    // EventSource normally enters CONNECTING (not CLOSED) on a dropped stream.
+    es.onerror = () => setConnection("error");
     es.onmessage = (msg) => {
       let ev: SessionEvent;
       try {
