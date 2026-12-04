@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { DesignSpec, ImageRef } from "../../contract/api.ts";
-import { applyImageEvidence, imagePlanError } from "../src/evidence.ts";
+import { applyImageEvidence, grounded, imagePlanError } from "../src/evidence.ts";
 import { imageSize, parseObservation, parseReview, reviewPrompt } from "../src/vision.ts";
 
 test("parseReview strips code fences and needs issues to fail", () => {
@@ -100,6 +100,18 @@ test("a hole callout naming a fastener standard needs that fastener or a questio
   // Control: the same block with a hole callout that names no fastener stays a single part.
   assert.equal(imagePlanError(plan([block]), sketch("4×Ø6.6 thru, counterbore Ø11×6.5"), "", fasteners), undefined);
   assert.equal(imagePlanError(plan([block]), sketch("4×M6 counterbored"), "", fasteners), undefined);
+});
+
+test("a verified ruler does not verify an object's measurement axis", () => {
+  const box: [number, number, number, number] = [122, 227, 209, 317];
+  const o = parseObservation(JSON.stringify({ kind: "photo", view: { value: "front", confidence: 1 }, features: [{ kind: "body", box }],
+    texts: [], scaleRefs: [{ kind: "ruler", description: "metric row" }], summary: "Disc beside ruler" }), { width: 1000, height: 1000 }, "fixture");
+  o.scaleRefs[0].check = { ok: true, ticks: [20, 220], lengthMm: 20, intervals: 20, graduationMm: 1, basis: "test" };
+  const images: ImageRef[] = [{ id: "v", name: "photo", bytes: 1, mime: "image/jpeg", observation: o }];
+  assert.equal(grounded({ imageId: "v", box, axis: "x" }, images), false);
+  o.features[0].axis = "y";
+  assert.equal(grounded({ imageId: "v", box, axis: "x" }, images), false);
+  assert.equal(grounded({ imageId: "v", box, axis: "y" }, images), true);
 });
 
 test("an empty measures on a text is absent; a missing view confidence still rejects the observation", () => {

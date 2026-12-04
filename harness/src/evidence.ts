@@ -12,6 +12,9 @@ export function grounded(e: ImageEvidence, images: ImageRef[], scale = false): b
   if (!e.box.every(Number.isInteger) || x < 0 || y < 0 || r <= x || b <= y || r > o.width || b > o.height) return false;
   if (scale && o.scaleRefs.some(s => s.box && sameBox(e.box, s.box))) return true;
   const text = o.texts.some(t => sameBox(e.box, t.box));
+  if (e.axis && o.kind === "photo" && o.scaleRefs.some(s => s.kind === "ruler" && s.check?.ok)) {
+    return !text && o.features.some(f => sameBox(f.box, e.box) && f.axis === e.axis);
+  }
   return e.axis && text ? false : text || o.features.some(f => sameBox(e.box, f.box));
 }
 
@@ -20,7 +23,7 @@ function observedRegions(images: ImageRef[]): string {
   return images.filter(i => i.observation).map(i => {
     const o = i.observation!;
     const scales = o.scaleRefs.filter(s => s.box).map(s => `${s.kind} [${s.box}]`);
-    return `${i.id}: features ${o.features.map(f => `${f.kind} [${f.box}]`).join(", ") || "none"}; texts ${o.texts.map(t => `"${t.text}" [${t.box}]`).join(", ") || "none"}${scales.length ? `; scale references (imageGaps only) ${scales.join(", ")}` : ""}`;
+    return `${i.id}: features ${o.features.map(f => `${f.kind} [${f.box}]${f.axis ? ` axis ${f.axis}` : ""}`).join(", ") || "none"}; texts ${o.texts.map(t => `"${t.text}" [${t.box}]`).join(", ") || "none"}${scales.length ? `; scale references (imageGaps only) ${scales.join(", ")}` : ""}`;
   }).join(" | ");
 }
 
