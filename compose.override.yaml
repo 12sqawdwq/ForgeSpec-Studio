@@ -1,0 +1,28 @@
+services:
+  geometry:
+    command: [.venv/bin/uvicorn, forgespec_geo.server:app, --host, 0.0.0.0, --port, "8788", --reload, --reload-dir, forgespec_geo, --reload-include, "*.json"]
+    environment:
+      FORGESPEC_LIBRARY_DB: /tmp/library.sqlite
+    volumes:
+      - ./geometry/forgespec_geo:/app/geometry/forgespec_geo:ro
+  harness:
+    command: [node, --watch, src/main.ts]
+    volumes:
+      - ./harness/src:/app/harness/src:ro
+      - ./contract:/app/contract:ro
+  workbench:
+    image: ${COMPOSE_PROJECT_NAME}-workbench-dev
+    pull_policy: build
+    build: { target: frontend-dev }
+    command: [pnpm, exec, vite, --host, 0.0.0.0, --port, "8080", --strictPort]
+    environment:
+      FORGESPEC_MOCK: "0"
+      FORGESPEC_HARNESS_URL: http://harness:8787
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8080/@vite/client').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 5s
+      retries: 12
+    volumes:
+      - ./web/src:/app/web/src:ro
+      - ./web/public:/app/web/public:ro
+      - ./contract:/app/contract:ro

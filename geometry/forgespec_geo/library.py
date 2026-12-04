@@ -12,6 +12,7 @@ rules, L3 custom-part rules, L4 connection patterns, L5 assembly schemes and che
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 from functools import lru_cache
@@ -20,7 +21,7 @@ from tempfile import TemporaryDirectory
 from typing import Any
 
 ROOT = Path(__file__).with_name("data") / "library"
-DB = ROOT / "library.sqlite"
+DB = Path(os.environ.get("FORGESPEC_LIBRARY_DB", ROOT / "library.sqlite"))
 LAYERS = ("L1", "L2", "L3", "L4", "L5")
 REQUIRED = ("description", "source_note", "id", "layer", "title", "title_zh", "key", "columns", "source", "status", "issues", "rows")
 

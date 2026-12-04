@@ -20,13 +20,15 @@ ENV FORGESPEC_DATA_DIR=/data
 USER node
 CMD ["node", "src/main.ts"]
 
-FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS frontend
+FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS frontend-dev
 WORKDIR /app/web
 RUN npm install --global pnpm@12.0.0
 COPY web/package.json web/pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY web/ ./
 COPY contract /app/contract
+
+FROM frontend-dev AS frontend
 RUN pnpm build
 
 FROM nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 AS workbench

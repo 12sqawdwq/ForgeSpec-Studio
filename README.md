@@ -319,22 +319,11 @@ The [five-layer handbook review inventory](docs/handbook-review/README.md) track
 
 ## Quick start
 
-For a local workbench with Docker Engine and Compose, run `docker compose build` and `docker compose up -d --wait` from the repository root. Open `http://127.0.0.1:8080` and enter `M10x50 六角头螺栓 8.8 级` for a standard bolt that builds without a model key. Stop with `docker compose down`. See [local container deployment](docs/docker.md) for runtime keys, storage and the offline smoke check.
+From the repository root, run `docker compose up --build -d --wait` with Docker Engine and the Compose and Buildx plugins. Open `http://127.0.0.1:8080` and enter `M10x50 六角头螺栓 8.8 级` to build a standard bolt without a model key. Edit `web/src`, `harness/src` or `geometry/forgespec_geo` on the host: Vite updates the browser, and Node and Uvicorn reload the respective services. Stop with `docker compose down`.
 
-Requirements: Python 3.11 with [uv](https://docs.astral.sh/uv/), Node.js 24 or newer, pnpm, and a DeepSeek API key or a Beijing DashScope Token Plan key. For Bailian, set `FORGESPEC_MODEL=bailian/deepseek-v4.1-flash-1017` and export `DASHSCOPE_API_KEY` instead of `DEEPSEEK_API_KEY`.
+For the compiled workbench without source mounts or reloaders, run `docker compose -f compose.yaml up --build -d --wait`. See the [Docker guide](docs/docker.md) for switching modes, persistent data and runtime keys.
 
-```bash
-# 1. Geometry service (port 8788)
-cd geometry && uv sync && uv run uvicorn forgespec_geo.server:app --host 127.0.0.1 --port 8788
-
-# 2. Harness (port 8787), in a second terminal
-cd harness && npm ci && DEEPSEEK_API_KEY=... npm start
-
-# 3. Workbench, in a third terminal
-cd web && pnpm install && FORGESPEC_MOCK=0 pnpm dev
-```
-
-Open the URL Vite prints and try:
+With a design model key configured, try:
 
 ```text
 直列四缸发动机：缸径 80、缸心距 90、行程 80，缸体高 230、宽 180；曲轴主轴颈 Ø55、连杆轴颈 Ø45；连杆中心距 140、厚 20；活塞直径 79、高 60、销径 20；顶置凸轮轴 Ø25、长 400、8 个凸轮
