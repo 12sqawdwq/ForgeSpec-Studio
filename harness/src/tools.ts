@@ -160,6 +160,23 @@ async function fastenerStandards(s: DesignSession): Promise<string[][]> {
 }
 
 export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
+  // A photographed instrument reading is not a user statement. A confirmed parameter or an
+  // explicit part.param assignment is independent of the observer and of the model's tool calls.
+  const photoReadingError = (partId: string, name: string, value: unknown) => {
+    if (!name.endsWith("_mm") || value == null || !Number.isFinite(Number(value))) return;
+    const reading = Number(value);
+    const fromPhoto = s.state.images.some(({ observation: o }) => o?.kind === "photo" &&
+      (o.texts.some(t => t.dimension && Number(t.text.trim().replace(/\s*mm$/i, "")) === reading) ||
+       o.scaleRefs.some(r => r.lengthMm === reading)));
+    if (!fromPhoto && !(s.state.images.length && s.state.images.every(i => i.observation?.kind === "photo"))) return;
+    const confirmed = s.state.design?.parts.find(p => p.id === partId)?.params.find(p => p.name === name);
+    if (confirmed?.source === "user" && confirmed.value != null && Number(confirmed.value) === reading) return;
+    const key = `${partId}.${name}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const assignment = new RegExp(`^\\s*${key}\\s*[:=]\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*(?:mm)?\\s*$`, "gm");
+    const messages = [s.state.prompt, ...s.state.transcript.filter(t => t.role === "user").map(t => t.text)];
+    if (messages.some(text => [...text.matchAll(assignment)].some(m => Number(m[1]) === reading))) return;
+    return `${partId}.${name}: ${value} has no user assignment to this parameter. A photo, including its instrument display, cannot supply a user value. Submit null with source missing and ask for confirmation.`;
+  };
   const decompose: AgentTool<any> = {
     name: "decompose",
     label: "Decompose",
@@ -206,7 +223,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };
         }),
       };
-      const error = imagePlanError(design, s.state.images, brief, s.state.images.length ? await fastenerStandards(s) : []);
+      const error = design.parts.flatMap(part => part.params.filter(p => p.source === "user").map(p => photoReadingError(part.id, p.name, p.value))).find(Boolean)
+        ?? imagePlanError(design, s.state.images, brief, s.state.images.length ? await fastenerStandards(s) : []);
       if (error) {
         const count = s.internal.planRejection?.text === error ? s.internal.planRejection.count + 1 : 1;
         s.internal.planRejection = { text: error, count };
@@ -265,6 +283,10 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
           undefined,
           { isError: true },
         );
+      for (const c of p.changes ?? []) {
+        const error = photoReadingError(c.partId, c.name, c.value);
+        if (error) return result(error, undefined, { isError: true });
+      }
       const errors = s.writeParams(p.changes ?? []);
       if (errors.length) return result(errors.join("; "), undefined, { isError: true });
       const a = await s.reanalyze();

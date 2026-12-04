@@ -90,6 +90,27 @@ test("unscaled views retain the selected stepped body or the evidenced assembly 
   }
 });
 
+test("the caliper display is not a user dimension in either model write path", async () => {
+  const { deps } = setup("photo-reading.db");
+  const state = newState("caliper", "Reconstruct the disc", "faux/test");
+  const box: [number, number, number, number] = [122, 227, 209, 317];
+  state.images.push({ id: "v", name: "input.jpg", bytes: 1, mime: "image/jpeg", observation: {
+    model: "replay", kind: "photo", width: 512, height: 384, view: { value: "front", confidence: 0.95 },
+    features: [{ kind: "body", box }], texts: [{ text: "25.75", dimension: true, box: [262, 94, 344, 128] }], scaleRefs: [], summary: "LCD reading",
+  } });
+  const session = new DesignSession(deps, state, newInternal());
+  const tools = createTools(session);
+  const plan = (value: number | null) => ({ name: "Disc", parts: [{ id: "disc", name: "Disc", kind: "custom", family: "spacer", evidence: [{ imageId: "v", box }], params: [{ name: "outer_diameter_mm", value }] }], instances: [{ id: "i", partId: "disc", qty: 1 }], mates: [] });
+  assert.equal((await tools.decompose!.execute("plan", plan(25.75))).isError, true);
+  await tools.decompose!.execute("plan", plan(null));
+  const change = { partId: "disc", name: "outer_diameter_mm", value: 25.75 };
+  assert.equal((await tools.set_params!.execute("set", { changes: [change] })).isError, true);
+  const param = () => state.design!.parts[0].params.find(p => p.name === change.name)!;
+  assert.notEqual(param().source, "user");
+  assert.deepEqual(session.writeParams([change]), []); // Same write path as a field-specific answer.
+  assert.deepEqual([param().source, param().value], ["user", 25.75]);
+});
+
 test("the same image-plan rejection five times in a row ends the run instead of guessing a box", async () => {
   const { deps } = setup("plan-repeat.db");
   const state = newState("plan-repeat", "按附图反求", "faux/test");
