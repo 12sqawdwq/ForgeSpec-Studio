@@ -122,6 +122,89 @@ def _checker_bar(gray, obs, ref):
             'basis': f'{len(cells)} complementary checker cells verified in pixels; terminal total {match[0]} from observation, not independent OCR'}
 
 
+def _local_row(gray, box, axis, annotations):
+    """Find a complete fine train connected to longer marks at the label-facing edge.
+
+    Neither the printed values nor the proposed length participate in choosing marks.
+    A broad box around both edges of a ruler has no unique label-facing edge.
+    """
+    along = 0 if axis == 'x' else 1
+    cross = 1 - along
+    a, b = box[along], box[along + 2]
+    left, right = box[cross], box[cross + 2]
+    width = right - left
+    if width < 16 or b <= a:
+        return None
+    if all(t[cross + 2] <= left for t in annotations):
+        reverse = False
+    elif all(t[cross] >= right for t in annotations):
+        reverse = True
+    else:
+        return None
+    margin = max(6, int(0.04 * (b - a)))
+    start = max(0, a - margin)
+    image = gray.T if axis == 'x' else gray
+    pixels = image[start:b + margin + 1, left:right + 1]
+    if reverse:
+        pixels = pixels[:, ::-1]
+    step = max(2, width // 16)
+    profiles = [pixels[:, x:x + step].mean(axis=1) for x in range(0, width - step + 1, step)]
+    candidates = []
+    for j, profile in enumerate(profiles):
+        est = _pitch(profile - _smooth(profile, max(9, (b - a) // 4)))
+        if not est or width < 4 * est:
+            continue  # A narrow, explicitly selected tick row must pass the original end checks.
+        dark = _ticks(profile, est, True)[1] >= _ticks(profile, est, False)[1]
+        found = _ticks(profile, est, dark)[0] + start
+        ticks = found[(found >= a - est / 2) & (found <= b + est / 2)]
+        pitch = _regular(ticks)
+        if not pitch:
+            continue
+        candidates.append((j, ticks, pitch, dark))
+    if not candidates:
+        return None
+    # Adjacent slices through one set of lines must agree; do not rank competing grids.
+    j, ticks, pitch, dark = candidates[len(candidates) // 2]
+    if abs(ticks[0] - a) > .3 * pitch or abs(ticks[-1] - b) > .3 * pitch:
+        return None
+    if any(len(t) != len(ticks) or np.max(abs(t - ticks)) > .25 * pitch or d != dark
+           for _, t, _, d in candidates):
+        return None
+    # Each major line must reach continuously from the fine train to the label-facing edge.
+    radius = max(1, int(.2 * pitch))
+    strengths = []
+    for profile in profiles[:candidates[-1][0] + 1]:
+        contrast = profile - _smooth(profile, int(pitch))
+        if dark:
+            contrast = -contrast
+        strengths.append([np.max(contrast[max(0, round(t-start)-radius):round(t-start)+radius+1]) for t in ticks])
+    if np.min(strengths[candidates[0][0]:]) < 18:
+        return None  # A gap between parallel trains, not slices of the same lines.
+    # A slanted rule can put a major line tip just inside the proposed edge.
+    # Pool about half a graduation at that edge, not the entire width of the rule.
+    tip = min(j + 1, max(1, int(np.ceil(.5 * pitch / step))))
+    strength = np.min([np.mean(strengths[:tip], axis=0), *strengths[tip:j + 1]], axis=0)
+    strong = strength > max(18, .5 * strength.max())
+    major = np.flatnonzero(strong)
+    if len(major) < 3 or min(np.diff(major)) < 2 or np.ptp(np.diff(major)) != 0:
+        return None
+    if strength[~strong].max() > .67 * strength[strong].min():
+        return None  # No clear contrast separation between the long and short marks.
+    ends = []
+    for t in annotations:
+        hits = [i for i in major if t[along] - .3*pitch <= ticks[i] <= t[along + 2] + .3*pitch]
+        if len(hits) != 1:
+            return None
+        ends.append(hits[0])
+    if ends[1] <= ends[0] or max(abs(ticks[ends[0]] - a), abs(ticks[ends[1]] - b)) > 2 * pitch:
+        return None
+    local = list(box)
+    first, last = candidates[0][0] * step, (candidates[-1][0] + 1) * step - 1
+    local[cross], local[cross + 2] = (right - last, right - first) if reverse else (left + first, left + last)
+    local[along], local[along + 2] = (round(ticks[i]) for i in ends)
+    return local
+
+
 def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     texts = obs.get("texts") or []
     tokens = [TOKEN.fullmatch(t["text"].strip().lower()) for t in texts]
@@ -150,6 +233,12 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     if not printed_units.intersection(("mm", "cm")) and confirmed not in ("mm", "cm"):
         return fail("no printed mm or cm unit")
 
+    localized = _local_row(gray, box, axis, [texts[i]['box'] for i in labels])
+    original = box
+    if localized:
+        box = localized
+        along = 0 if axis == 'x' else 1
+        a, b = box[along], box[along + 2]
     rough, offset = _profile(gray, box, axis, margin=max(6, int(0.04 * (b - a))))
     est = _pitch(rough - _smooth(rough, max(9, int((b - a) / 4))))
     if not est:
@@ -161,6 +250,9 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     pitch = _regular(ticks)
     if not pitch:
         return fail("graduation lines are irregular, occluded or missing along the span")
+    cross = 1 if axis == 'x' else 0
+    if not localized and box[cross + 2] - box[cross] >= 4 * pitch:
+        return fail("no unique graduation row and label-facing endpoint marks in the broad span box")
     tol = max(2.0, 0.3 * pitch)
     ta, tb = ticks[np.argmin(np.abs(ticks - a))], ticks[np.argmin(np.abs(ticks - b))]
     if abs(ta - a) > tol or abs(tb - b) > tol:
@@ -172,14 +264,14 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     for end, i in zip((ta, tb), labels):
         t = texts[i]["box"]
         centre = (t[0] + t[2]) / 2 if axis == "x" else (t[1] + t[3]) / 2
-        if abs(centre - end) > 2 * pitch:
+        if not localized and abs(centre - end) > 2 * pitch:
             return fail(f"printed value '{texts[i]['text']}' is {abs(centre - end):.0f} px from its span end, beyond two graduations")
     along = 0 if axis == "x" else 1
     cross = 1 - along
     rows = [(texts[i]["box"][cross], texts[i]["box"][cross + 2]) for i in labels]
     lo, hi = max(r[0] for r in rows), min(r[1] for r in rows)
-    if (hi <= lo or any(stop - start > 3 * pitch for start, stop in rows)
-            or max(box[cross] - hi, lo - box[cross + 2]) > 2 * pitch):
+    if (hi <= lo or any(stop - start > (4 if localized else 3) * pitch for start, stop in rows)
+            or max(original[cross] - hi, lo - original[cross + 2]) > (3 if localized else 2) * pitch):
         return fail("endpoint annotations do not share a row beside the selected graduations")
 
     units = set()
@@ -192,11 +284,12 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
             continue
         number, word = token.groups()
         pos = (t[along] + t[along + 2]) / 2
-        if i not in labels and number and min(abs(pos - ta), abs(pos - tb)) <= 2 * pitch:
+        overlaps_end = localized and any(t[along] - .3*pitch <= end <= t[along + 2] + .3*pitch for end in (ta, tb))
+        if i not in labels and number and (min(abs(pos - ta), abs(pos - tb)) <= 2 * pitch or overlaps_end):
             return fail("ambiguous endpoint annotations on the selected row")
         if not word:
             continue
-        if t[cross + 2] - t[cross] > 3 * pitch:
+        if t[cross + 2] - t[cross] > (4 if localized and i in labels else 3) * pitch:
             return fail("unit annotation has ambiguous row membership")
         # A legend beyond the cited span must still have the same uninterrupted tick train beneath it.
         if pos < a or pos > b:
@@ -225,7 +318,8 @@ def check(gray: np.ndarray, obs: dict, ref: dict) -> dict:
     return {"ok": True, "lengthMm": length, "ticks": [round(float(ta), 2), round(float(tb), 2)], "intervals": intervals,
             **({"unitSource": "user"} if confirmed else {}), "graduationMm": length / intervals,
             "basis": f"same-row observation annotations {values[0]}→{values[1]} {unit}{' (user-confirmed unit)' if confirmed else ''} "
-            f"(not independent OCR); {intervals} graduation intervals verified in pixels"}
+            f"(not independent OCR); {intervals} graduation intervals verified in pixels"
+            + ("; unique label-facing major marks on a localized graduation row" if localized else "")}
 
 
 def verify(image: bytes, obs: dict) -> list[dict | None]:
