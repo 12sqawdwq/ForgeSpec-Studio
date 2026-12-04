@@ -6,13 +6,16 @@ import { MAX_SAME_PLAN_REJECTIONS, partQty, type DesignSession } from "./loop.ts
 import { BODY_ONLY, hydrateParamEvidence, imagePlanError } from "./evidence.ts";
 
 // Scale controls size estimates, not assembly scope.
-/** A photo with at least one mechanical feature (not a generic body or other shape) outside every scale
- * reference box. A ruler, a coin or an unrelated object alone does not make a photo a design request. */
-function photoOfMechanicalPart(i: ImageRef): boolean {
+/** Detailed mechanical features suffice on their own; a plain body also suffices for an explicit envelope request. */
+function photoOfMechanicalPart(i: ImageRef, brief: string): boolean {
   const o = i.observation;
   if (o?.kind !== "photo") return false;
   const inside = (b: number[], r: number[]) => b[0] >= r[0] && b[1] >= r[1] && b[2] <= r[2] && b[3] <= r[3];
-  return o.features.some((f) => f.kind !== "body" && f.kind !== "other" && !o.scaleRefs.some((r) => r.box && inside(f.box, r.box)));
+  const envelope = /\b(?:plate|block|box|shell|envelope|prism(?:atic)?)\b|板件|薄板|板坯|壳体|包络|长方体|方块/i.test(brief);
+  return o.features.some(f => {
+    if (f.kind === "body") return envelope && !o.scaleRefs.some(({ box: r }) => r && f.box[0] < r[2] && f.box[2] > r[0] && f.box[1] < r[3] && f.box[3] > r[1]);
+    return f.kind !== "other" && !o.scaleRefs.some(r => r.box && inside(f.box, r.box));
+  });
 }
 
 function unscaledReverseSurvey(images: ImageRef[]): boolean {
@@ -87,7 +90,7 @@ const STACKS_SCHEMA = {
 
 const DECOMPOSE_SCHEMA = obj(
   {
-    out_of_scope: str("only when the brief is not a mechanical part or assembly (a character, a story, software...): say why, and send nothing else"),
+    out_of_scope: str("Ends the whole request. Use only when no requested target is a mechanical design. Omit excluded background objects from parts; never list them here."),
     name: str("design name"),
     bodyOnlyId: str("Only if the user explicitly requests the main body alone: ID of the body identified across the views"),
     imageGaps: { type: "array", description: "Unresolved shapes or interfaces inside the requested scope. Do not block on excluded components or absence of absolute scale alone.", items: obj({ id: str("stable feature key"), partId: str(), message: str(), evidence }, ["id", "message", "evidence"]) },
@@ -175,7 +178,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     const assignment = new RegExp(`^\\s*${key}\\s*[:=]\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*(?:mm)?\\s*$`, "gm");
     const messages = [s.state.prompt, ...s.state.transcript.filter(t => t.role === "user").map(t => t.text)];
     if (messages.some(text => [...text.matchAll(assignment)].some(m => Number(m[1]) === reading))) return;
-    return `${partId}.${name}: ${value} has no user assignment to this parameter. A photo, including its instrument display, cannot supply a user value. Submit null with source missing and ask for confirmation.`;
+    return `${partId}.${name}: ${value} has no user assignment to this parameter. Submit null with source missing. If the observer located the requested span, cite its feature box on the parameter itself so geometry can check the pixels. An imageGap alone does not measure a parameter.`;
   };
   const decompose: AgentTool<any> = {
     name: "decompose",
@@ -184,10 +187,10 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     parameters: DECOMPOSE_SCHEMA,
     execute: async (_id, p: any) => {
       if (p.out_of_scope) {
-        if (s.state.images.some(photoOfMechanicalPart)) {
+        if (s.state.images.some(i => photoOfMechanicalPart(i, s.state.prompt))) {
           // A photo showing a mechanical part is in scope, with or without a scale reference: unresolved sizes become gaps.
           return result(
-            "Describe identifiable parts and mates within the requested scope. Put shapes or interfaces you cannot map in imageGaps rather than substituting another shape.",
+            "Describe identifiable parts and mates within the requested scope; omit background objects. Use block or plate for a prismatic envelope. Cite the observed body box; leave unsupported dimensions null. Put unmapped shapes or interfaces in imageGaps.",
             undefined,
             { isError: true },
           );
