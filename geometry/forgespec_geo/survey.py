@@ -32,6 +32,25 @@ def _reference(ref):
     return None, ''
 
 
+def _plane_source(obs, ref, evidence):
+    target = list(evidence['box'])
+
+    def matches(box):
+        return (isinstance(box, (tuple, list)) and all(type(v) in (int, float) for v in box)
+                and list(box) == target)
+
+    axes = {f['axis'] for f in obs.get('features', []) if matches(f.get('box')) and f.get('axis') in ('x', 'y')}
+    if axes != {evidence['axis']} or any(matches(t.get('box')) for t in obs.get('texts', []) + obs['scaleRefs']):
+        return None
+    for key, source in [('userPlaneFeatureBoxes', 'user'), ('sameSurfaceFeatureBoxes', 'vision')]:
+        boxes = ref.get(key)
+        if source == 'vision' and (obs.get('view') or {}).get('value') != 'top':
+            continue
+        if isinstance(boxes, list) and any(matches(box) for box in boxes):
+            return source
+    return None
+
+
 def measure(evidence, observations, previous):
     samples, rejected = [], []
     for e in evidence:
@@ -49,14 +68,18 @@ def measure(evidence, observations, previous):
             continue
         photo = obs.get('kind') == 'photo'
         for ref in obs.get('scaleRefs', []):
+            plane = None
             if photo and ref.get('kind') == 'ruler':
                 # A photographed ruler scales only through its pixel check; the model's length is never used.
                 verified = ref.get('check') or {}
-                if not verified.get('ok'):
+                if verified.get('ok') is not True:
                     rejected.append(f"ruler '{ref.get('description', '')}': {verified.get('reason', 'not checked against the image')}")
                     continue
                 ta, tb = verified['ticks']
                 span, mm, basis = tb - ta, verified['lengthMm'], f"ruler: {verified['basis']}"
+                if span <= 1:
+                    continue
+                plane = _plane_source(obs, ref, e)
             else:
                 span = _span(ref.get('box'), ref.get('axis'), obs)
                 if span <= 1:
@@ -68,11 +91,10 @@ def measure(evidence, observations, previous):
             # Each endpoint rounded to a pixel: both spans can err by one pixel in opposite directions.
             error = mm * (px + 1) / (span - 1) - value
             ortho = obs.get('kind') in ('drawing', 'cad_screenshot') and obs.get('view', {}).get('value') in ('top', 'front', 'side')
-            # A photo's scale is never known to lie in the measured plane, whatever the observer claims (planar).
-            low = not ortho and (photo or ref.get('planar') is not True)
+            low = plane is None and not ortho and (photo or ref.get('planar') is not True)
             sample = SurveySample(imageId=e['imageId'], box=e['box'], axis=e['axis'], scaleRef=basis,
                                   scaleBox=ref['box'], scaleAxis=ref['axis'], lengthMm=mm, valueMm=value,
-                                  uncertaintyMm=error, lowConfidence=low)
+                                  uncertaintyMm=error, lowConfidence=low, planeSource=plane)
             if sample not in samples:
                 samples.append(sample)
     return Measurement(samples=samples, rejected=sorted(set(rejected))) if samples or rejected else None
@@ -101,6 +123,8 @@ def resolve(measurement, name, family):
         return None, None, 'survey.uncertain'
     if error > max(0.5, 0.05 * value):
         return value, None, 'survey.uncertain'
+    if any(s.planeSource for s in samples):
+        return value, None, None
     if name == 'module_mm':
         candidates = [r['module'] for r in library.rows('GB/T 1357') if r['series'] == 'I' and r.get('status') != 'unverified']
         basis = 'GB/T 1357 series I'

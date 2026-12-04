@@ -148,11 +148,12 @@ export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: str
     `{"kind": one of ${OBSERVED_KINDS.join("|")},\n` +
     ` "view": {"value": one of ${OBSERVED_VIEWS.join("|")}, "confidence": 0..1},\n` +
     ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "which body, feature or pattern this is", optional: axis (x or y), partId, param}],\n` +
-    "Include tight body silhouettes, shoulders and mounting ears. For an object beside a ruler, state which visible dimension its box spans and give axis x or y along that extent, even without candidate IDs. Use other for unidentified shapes. When the brief lists candidate IDs, tag matching features with partId and optionally param.\n" +
+    "Locate the object requested in the brief first. Box its visible outline tightly, name the requested dimension in note and give its span axis. The target belongs in features, never in scaleRefs, even if it resembles a familiar standard part. Include shoulders and mounting ears. Use other for unidentified shapes. When the brief lists candidate IDs, tag matching features with partId and optionally param.\n" +
     ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout, "measures": "for a dimension, what its arrows or leader span, e.g. overall length, overall width, thickness (side view), flange plate thickness, hub height, hole edge distance"}],\n' +
     "Use the direction requested in the brief for the target span (horizontal = x, vertical = y). A top view cannot establish thickness.\n" +
-    ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", optional: box, axis, planar, lengthMm, standard, designation, field, labelTexts}],\n` +
+    ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", optional: box, axis, planar, lengthMm, standard, designation, field, labelTexts, sameSurfaceFeatureIndices}],\n` +
     ' "summary": "one sentence"}\n' +
+    "For each ruler in a top-down photo, sameSurfaceFeatureIndices lists the zero-based indices into features whose measured outline visibly rests on the same flat surface as that ruler. Being beside it is not enough. Omit elevated, tilted or ambiguous features; use [] when none qualifies.\n" +
     "For a scale reference, box encloses the physical span of known length (e.g. between two ruler ticks or extension lines), not its text. If you cannot locate that span, omit box. " +
     "For a two-row checker scale bar with a printed total length, use kind ruler, box both rows from first to last cell, give the span axis, and transcribe the terminal total including its unit as one text at the lettering. Omit labelTexts: the cells have no printed endpoint pair. " +
     "On a graduated ruler, select a short run of adjacent minor ticks bounded by two numbered major ticks on one edge. Put the two ends of box on the major tick lines themselves (not the ends of the tool or the centres of its numbers); across the row, cover only ink shared by short and long ticks. Give the row axis. Transcribe both endpoint labels and the unit as printed, in tight text boxes; labelTexts cites the endpoint entries in span order. A resolution marking is not an endpoint label. If a reading or unit is illegible, describe what is missing without claiming a length. Set planar true only for a front-on reference in the same plane as the measured feature. For an identified standard part, include only evidenced standard, designation and field (the measured dimension); lookup happens later. Omit unknown optional fields.\n" +
@@ -206,19 +207,20 @@ export function parseObservation(text: string, size: { width: number; height: nu
   };
   const confidence = raw?.view?.confidence;
   if (typeof confidence !== "number" || !(confidence >= 0 && confidence <= 1)) throw new Error(`view.confidence must be 0..1, got ${JSON.stringify(confidence)}`);
+  const features = list(raw.features, "features").map((f, i) => ({
+    kind: oneOf(f?.kind, FEATURE_KINDS, `features[${i}].kind`),
+    box: box(f?.box, `features[${i}].box`),
+    ...(f.note !== undefined ? { note: label(f.note, `features[${i}].note`) } : {}),
+    ...(typeof f.partId === "string" ? { partId: f.partId } : {}),
+    ...(typeof f.param === "string" ? { param: f.param } : {}),
+    ...(f.axis !== undefined ? { axis: oneOf(f.axis, ["x", "y"] as const, "axis") } : {}),
+  }));
   return {
     model,
     ...size,
     kind: oneOf(raw.kind, OBSERVED_KINDS, "kind"),
     view: { value: oneOf(raw.view?.value, OBSERVED_VIEWS, "view.value"), confidence },
-    features: list(raw.features, "features").map((f, i) => ({
-      kind: oneOf(f?.kind, FEATURE_KINDS, `features[${i}].kind`),
-      box: box(f?.box, `features[${i}].box`),
-      ...(f.note !== undefined ? { note: label(f.note, `features[${i}].note`) } : {}),
-      ...(typeof f.partId === "string" ? { partId: f.partId } : {}),
-      ...(typeof f.param === "string" ? { param: f.param } : {}),
-      ...(f.axis !== undefined ? { axis: oneOf(f.axis, ["x", "y"] as const, "axis") } : {}),
-    })),
+    features,
     texts: list(raw.texts, "texts").map((t, i) => {
       if (typeof t?.text !== "string" || !t.text.trim()) throw new Error(`texts[${i}].text must be a string`);
       if (typeof t.dimension !== "boolean") throw new Error(`texts[${i}].dimension must be a boolean`);
@@ -228,9 +230,13 @@ export function parseObservation(text: string, size: { width: number; height: nu
       const path = `scaleRefs[${i}]`;
       if (r?.lengthMm !== undefined && !(Number.isFinite(r.lengthMm) && r.lengthMm > 0)) throw new Error(`${path}.lengthMm must be positive`);
       if (r?.planar !== undefined && typeof r.planar !== "boolean") throw new Error(`${path}.planar must be a boolean`);
+      const indices = r?.sameSurfaceFeatureIndices === undefined ? [] : list(r.sameSurfaceFeatureIndices, `${path}.sameSurfaceFeatureIndices`);
+      if (!indices.every(n => Number.isInteger(n) && n >= 0 && n < features.length)) throw new Error(`${path}.sameSurfaceFeatureIndices must index features`);
+      const topDownRuler = r.kind === "ruler" && raw.kind === "photo" && raw.view.value === "top";
       return {
         kind: oneOf(r?.kind, SCALE_KINDS, `${path}.kind`),
         description: label(r?.description, `${path}.description`),
+        ...(topDownRuler && indices.length ? { sameSurfaceFeatureBoxes: [...new Set(indices)].map(n => features[n].box) } : {}),
         ...(r.box !== undefined ? { box: box(r.box, `${path}.box`, true) } : {}),
         ...(r.axis !== undefined ? { axis: oneOf(r.axis, ["x", "y"] as const, `${path}.axis`) } : {}),
         ...(r.planar !== undefined ? { planar: r.planar } : {}),
@@ -245,20 +251,30 @@ export function parseObservation(text: string, size: { width: number; height: nu
   };
 }
 
-export async function observeImage(cfg: VisionConfig, image: ImageRef, data: Uint8Array, brief: string, signal?: AbortSignal): Promise<ImageObservation> {
+export async function observeImage(cfg: VisionConfig, image: ImageRef, data: Uint8Array, brief: string, signal?: AbortSignal, onFallback?: (message: string) => void): Promise<ImageObservation> {
   const size = imageSize(data, image.mime);
-  const once = async (think: boolean, fix?: string) => {
-    const prompt = observePrompt(image, brief) + (fix ? `\n\nYour previous reply was rejected (${fix}). Reply with one JSON object with exactly the keys above.` : "");
-    const reply = await ask(cfg, data, image.mime, prompt, { json: true, think, signal: signal ?? AbortSignal.timeout(think ? 150_000 : 60_000) });
-    return parseObservation(reply, size, cfg.model);
-  };
-  // Now and then the model answers "[]" or a flat array, or stalls. Each retry is a different request
-  // (the reason, then reasoning on), so a cached or repeated bad answer does not come back; a third
-  // failure is final.
+  let retriedTimeout = false;
   let reason = "";
   for (const think of [false, false, true]) {
+    const prompt = observePrompt(image, brief) + (reason ? `\n\nYour previous reply was rejected (${reason}). Reply with one JSON object with exactly the keys above.` : "");
+    let ms = think ? 150_000 : 60_000;
+    let reply: string;
+    for (;;) {
+      signal?.throwIfAborted();
+      const deadline = AbortSignal.timeout(ms);
+      try {
+        reply = await ask(cfg, data, image.mime, prompt, { json: true, think, signal: signal ? AbortSignal.any([deadline, signal]) : deadline });
+        break;
+      } catch (err) {
+        signal?.throwIfAborted();
+        if (retriedTimeout || !(deadline.aborted || err instanceof Error && err.name === "TimeoutError")) throw err;
+        retriedTimeout = true;
+        ms *= 2;
+        onFallback?.(`Vision timeout fallback: retrying ${image.name} once with a ${ms / 1000}s deadline.`);
+      }
+    }
     try {
-      return await once(think, reason || undefined);
+      return parseObservation(reply, size, cfg.model);
     } catch (err) {
       reason = (err instanceof Error ? err.message : String(err)).slice(0, 160);
     }

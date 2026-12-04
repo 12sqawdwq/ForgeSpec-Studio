@@ -14,6 +14,7 @@ export interface SurveySample {
   valueMm: number;
   uncertaintyMm: number;
   lowConfidence: boolean;
+  planeSource?: "vision" | "user"; // declared shared-plane assumption for this feature/ruler pair
 }
 
 export interface Param {
@@ -240,6 +241,8 @@ export interface ImageObservation {
     field?: string;
     labelTexts?: [number, number]; // ruler: indices into texts of the values printed at the span's two ends
     confirmedUnit?: "mm" | "cm"; // explicit answer about this ruler, never inferred by vision
+    sameSurfaceFeatureBoxes?: PixelBox[]; // observed resting on the ruler's flat support, in a top-down view
+    userPlaneFeatureBoxes?: PixelBox[]; // pair-specific user confirmation from clarification
     check?: ScaleCheck; // photographed ruler: set by the harness from the original pixels, never by the model
   }[];
   summary: string; // one sentence
