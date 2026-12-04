@@ -79,6 +79,51 @@ def test_unverifiable_readings_are_refused_with_the_reason(obs, reason):
     assert not c["ok"] and reason in c["reason"]
 
 
+def test_combined_endpoint_supplies_printed_unit():
+    obs = caliper([368, 296, 766, 308], texts=TEXTS[:2], confirmedUnit="mm")
+    obs["texts"][0]["text"], obs["texts"][1]["text"] = "0 CM", "5"
+    c = checked(CALIPER, obs)
+    assert c["ok"] and c["lengthMm"] == 50 and c.get("unitSource") != "user"
+
+
+@pytest.mark.parametrize("unit,values", [("cm", ("2", "7")), ("mm", ("20", "70"))])
+def test_user_unit_completes_only_a_pixel_verified_span(unit, values):
+    obs = caliper([368, 296, 766, 308], texts=TEXTS[:2])
+    obs["texts"][0]["text"], obs["texts"][1]["text"] = values
+    assert checked(CALIPER, obs)["needsUnit"]
+    obs["scaleRefs"][0]["confirmedUnit"] = unit
+    c = checked(CALIPER, obs)
+    assert c["ok"] and c["lengthMm"] == 50 and c["unitSource"] == "user"
+
+
+@pytest.mark.parametrize("fault", ["end off tick", "different rows", "extra endpoint", "wrong count", "missing labels"])
+def test_asking_for_a_unit_does_not_approve_a_bad_span(fault):
+    obs = caliper([368, 296, 766, 308], texts=TEXTS[:2])
+    ref = obs["scaleRefs"][0]
+    if fault == "end off tick":
+        ref["box"][2] = 770
+    elif fault == "different rows":
+        obs["texts"][1]["box"] = [751, 255, 761, 268]
+    elif fault == "extra endpoint":
+        obs["texts"].append(obs["texts"][1].copy())
+    elif fault == "wrong count":
+        obs["texts"][1]["text"] = "8"
+    else:
+        del ref["labelTexts"]
+    assert checked(CALIPER, obs)["needsUnit"]
+    ref["confirmedUnit"] = "cm"
+    c = checked(CALIPER, obs)
+    assert not c["ok"] and not c.get("needsUnit")
+
+
+@pytest.mark.parametrize("text", ["in", "0 IN", "mm", "0 MM"])
+def test_confirmation_cannot_override_an_off_row_printed_unit(text):
+    obs = caliper([368, 296, 766, 308], texts=TEXTS[:2], confirmedUnit="cm")
+    obs["texts"].append({"text": text, "box": [751, 255, 761, 268]})
+    c = checked(CALIPER, obs)
+    assert not c["ok"] and not c.get("needsUnit")
+
+
 def test_occluded_graduations_are_refused():
     with Image.open(BytesIO(CALIPER)) as im:
         im = im.convert("RGB")

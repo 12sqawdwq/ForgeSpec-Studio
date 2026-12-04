@@ -1,9 +1,9 @@
 // CAD tools exposed to the model. Each execute() is one call to the geometry service plus
 // bookkeeping in the session; phase transitions live in loop.ts.
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
-import type { DesignSpec, ImageRef, Phase, Question } from "../../contract/api.ts";
+import type { DesignSpec, ImageEvidence, ImageRef, Phase, Question } from "../../contract/api.ts";
 import { MAX_SAME_PLAN_REJECTIONS, partQty, type DesignSession } from "./loop.ts";
-import { BODY_ONLY, imagePlanError } from "./evidence.ts";
+import { BODY_ONLY, hydrateParamEvidence, imagePlanError } from "./evidence.ts";
 
 // Scale controls size estimates, not assembly scope.
 /** A photo with at least one mechanical feature (not a generic body or other shape) outside every scale
@@ -217,7 +217,8 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
         ...(p.imageGaps?.length ? { imageGaps: p.imageGaps } : {}),
         parts: p.parts.map((part: any) => {
           const { chosen_by_model, ...standard } = part.standard ?? {};
-          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.value === null ? "missing" : x.source ?? "user", required: false, ...(x.evidence ? { evidence: x.evidence } : {}) }));
+          const params = (part.params ?? []).map((x: any) => ({ name: x.name, label: x.name, value: x.value, unit: x.unit, source: x.value === null ? "missing" : x.source ?? "user", required: false,
+            ...(x.evidence ? { evidence: x.name.endsWith("_mm") ? x.evidence.map((e: ImageEvidence) => x.value !== null && e.axis ? e : hydrateParamEvidence(e, s.state.images)) : x.evidence } : {}) }));
           // A size the model picked stays a default: the analysis flags it as an assumption to confirm.
           if (chosen_by_model) params.push({ name: "size", label: "size", value: standard.designation, source: "default", required: false });
           return { ...part, ...(part.standard ? { standard } : {}), family: part.family ?? "", interfaces: [], params };

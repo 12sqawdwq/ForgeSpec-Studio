@@ -30,6 +30,8 @@ Attach a drawing, sketch or photo in the workbench. The brief can be empty. Set 
 
 A number read from an instrument in a photo is not a user-supplied dimension. Confirm the specific parameter before using that reading as a design input.
 
+If a ruler has no readable unit, the workbench can ask whether its numbered labels are in mm or cm. This confirms only the unit: the original pixels must still support the scale, and unknown perspective still blocks a measured dimension.
+
 [Watch the flange build](docs/media/image-flange-demo.mp4): the input drawing specifies a 120 mm flange with six Ø11 holes on a 90 mm bolt circle. The user accepts M10 for those holes, builds the flange, inspects the checks and opens its generated drawing. The [eval input](harness/eval/images/flange-drawing.png) is an earlier crop of the same drawing.
 
 Compare a [screw beside a ruler](harness/eval/images/ruler.png) with [the same screw without it](harness/eval/images/unscaled.png). A photographed ruler gives a candidate scale only when its annotated endpoint values and unit match the same graduation row. This checks placement, not the reading of the text or the plane of the part; the size still needs confirmation. A valid STEP file and passing interference check do not establish resemblance to the photographed part. See the [image evaluation cases and limits](harness/eval/images/README.md).

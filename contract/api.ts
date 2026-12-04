@@ -239,6 +239,7 @@ export interface ImageObservation {
     designation?: string;
     field?: string;
     labelTexts?: [number, number]; // ruler: indices into texts of the values printed at the span's two ends
+    confirmedUnit?: "mm" | "cm"; // explicit answer about this ruler, never inferred by vision
     check?: ScaleCheck; // photographed ruler: set by the harness from the original pixels, never by the model
   }[];
   summary: string; // one sentence
@@ -246,8 +247,8 @@ export interface ImageObservation {
 
 /** Pixel check of a photographed ruler span. Only an ok check lets the ruler scale a measurement. */
 export type ScaleCheck =
-  | { ok: true; lengthMm: number; ticks: [number, number]; intervals: number; graduationMm: number; basis: string }
-  | { ok: false; reason: string };
+  | { ok: true; lengthMm: number; ticks: [number, number]; intervals: number; graduationMm: number; basis: string; unitSource?: "user" }
+  | { ok: false; reason: string; needsUnit?: boolean };
 
 /** An image in a request body. */
 export interface ImageUpload {

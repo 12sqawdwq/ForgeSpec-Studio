@@ -255,6 +255,15 @@ export class DesignSession {
   applyAnalysis(a: Analysis) {
     this.dropAcceptanceEvidence();
     this.state.design = a.design;
+    if (a.gaps.some(g => g.required)) {
+      for (const image of this.state.images) for (const [i, ref] of (image.observation?.scaleRefs ?? []).entries()) {
+        const id = `ruler-unit:${image.id}:${i}`;
+        if (!ref.box || ref.confirmedUnit || ref.check?.ok !== false || !ref.check.needsUnit || this.internal.imageAnswers?.[id]) continue;
+        const text = `What unit do the numbered labels on this ruler use (${ref.description})?`;
+        a.gaps.unshift({ id, kind: "missing", required: true, message: text, evidence: [{ imageId: image.id, box: ref.box }] });
+        a.questions.unshift({ id, gapIds: [id], text, why: "The unit applies only to this ruler; its ticks and the object span are checked separately.", options: ["mm", "cm", "unknown"].map(value => ({ value, label: value })), allowOther: true });
+      }
+    }
     this.state.gaps = a.gaps;
     this.internal.suggestions = a.questions.filter(q => !q.gapIds.some(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id))).map((q) => ({ ...q, ...this.questionRegions(q.gapIds) }));
     const open = new Set(a.gaps.filter((g) => g.required).map((g) => g.id));
@@ -319,6 +328,13 @@ export class DesignSession {
 
   recordQuestions(raw: any[]): Question[] {
     const byGap = new Map(this.internal.suggestions.map((q) => [q.gapIds[0], q]));
+    const units = this.internal.suggestions.filter(q => q.id.startsWith("ruler-unit:"));
+    if (units.length) {
+      this.state.questions = units.slice(0, MAX_QUESTIONS);
+      this.internal.askedThisRun = true;
+      this.setPhase("clarify");
+      return this.state.questions;
+    }
     const questions = raw.slice(0, MAX_QUESTIONS).map((q, i): Question => {
       // The analysis' suggested options set a single param, so they only fit single-gap questions.
       const sug = q.gapIds.length === 1 ? byGap.get(q.gapIds[0]) : undefined;
@@ -654,7 +670,7 @@ export class DesignSession {
     const chosen = new Map(answers.map((a) => [a.questionId, a.value]));
     if (acceptRecommended) {
       for (const q of this.state.questions) {
-        if (this.isPlanQuestion(q.gapIds)) continue;
+        if (this.isPlanQuestion(q.gapIds) || q.id.startsWith("ruler-unit:")) continue;
         const rec = q.options.find((o) => o.recommended) ?? q.options[0];
         if (!chosen.has(q.id) && rec) chosen.set(q.id, rec.value);
       }
@@ -663,9 +679,23 @@ export class DesignSession {
     const unresolved: string[] = [];
     const planAnswers: string[] = [];
     const changes: { partId: string; name: string; value: string | number }[] = [];
+    const unitImages = new Set<ImageRef>();
     for (const q of this.state.questions) {
       const value = chosen.get(q.id);
       if (value === undefined) continue;
+      if (q.id.startsWith("ruler-unit:")) {
+        const [, imageId, index] = q.id.split(":");
+        const image = this.state.images.find(i => i.id === imageId);
+        const ref = image?.observation?.scaleRefs[Number(index)];
+        const unit = /^(?:the ruler is in\s+)?(mm|cm)[.!]?$/i.exec(value.trim())?.[1].toLowerCase();
+        if (image && ref && (unit === "mm" || unit === "cm")) {
+          ref.confirmedUnit = unit;
+          unitImages.add(image);
+          this.log({ role: "user", text: `${q.text} -> ${unit}` });
+        } else if (value === "unknown") (this.internal.imageAnswers ??= {})[q.id] = "unknown";
+        else chosen.delete(q.id);
+        continue;
+      }
       const label = q.options.find((o) => o.value === value)?.label ?? value;
       if (this.isPlanQuestion(q.gapIds)) {
         for (const id of q.gapIds) (this.internal.imageAnswers ??= {})[id] = `${q.text} -> ${label}`;
@@ -713,11 +743,16 @@ export class DesignSession {
       }
     }
     try {
+      for (const image of unitImages) {
+        const o = image.observation!;
+        const { checks } = await this.geo.verifyScale(this.deps.store.imageFile(this.state.id, image.id)!.data, o);
+        checks.forEach((check, i) => { if (check) o.scaleRefs[i].check = check; });
+      }
       const errors = this.writeParams(changes);
       const counts = (this.internal.answerCounts ??= {});
       for (const q of this.state.questions) if (chosen.has(q.id)) for (const id of q.gapIds) counts[id] = (counts[id] ?? 0) + 1;
       this.state.questions = this.state.questions.filter((q) => !chosen.has(q.id));
-      await this.reanalyze();
+      await this.reanalyze(unitImages.size ? this.state.images : undefined);
       const stuck = this.stuckGaps();
       const structure = this.internal.structureErrors ?? [];
       if (this.state.questions.length && !planAnswers.length && !unresolved.length && !stuck.length && !structure.length) {

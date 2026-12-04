@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import type { DesignSpec, ImageRef, PixelBox } from '../../contract/api.ts';
+import { grounded, hydrateParamEvidence, imagePlanError } from '../src/evidence.ts';
 
 const { observeDesign, scoreDecomposition, decompositionTotals } = await import(new URL('../eval/decomposition.mjs', import.meta.url).href);
 const port = (id: string, name: string) => ({ instanceId: id, interface: name });
@@ -30,4 +32,35 @@ test('missing evidence, missing engineering inputs and absent annotations never 
   const design = pair();
   design.assemblies[0].ports = [];
   assert.equal(observeDesign(design), null);
+});
+
+test('ruler photo param spans inherit only an unambiguous axis from the exact observed feature', () => {
+  const box: PixelBox = [10, 10, 50, 20];
+  const e = { imageId: 'photo', box };
+  const image: ImageRef = { id: e.imageId, name: 'photo', bytes: 1, mime: 'image/jpeg', observation: {
+    model: 'fixture', kind: 'photo', width: 100, height: 100, view: { value: 'front', confidence: 1 }, summary: '',
+    features: [{ kind: 'body', box }], texts: [], scaleRefs: [{ kind: 'ruler', description: 'metric rule', axis: 'x' }],
+  } };
+  const o = image.observation!;
+  const images = [image];
+  assert.deepEqual(hydrateParamEvidence(e, images), e);
+  assert.equal(grounded({ ...e, axis: 'x' }, images), false);
+  o.features[0].axis = 'y';
+  assert.deepEqual(hydrateParamEvidence(e, images), { ...e, axis: 'y' });
+  assert.equal(grounded({ ...e, axis: 'x' }, images), false);
+  assert.equal(hydrateParamEvidence({ ...e, box: [10, 10, 51, 20] }, images).axis, undefined);
+  o.texts.push({ box, text: '40', dimension: true });
+  assert.equal(hydrateParamEvidence(e, images).axis, undefined);
+  o.texts.pop();
+  o.features.push({ kind: 'step', box, axis: 'x' });
+  const design: DesignSpec = { name: 'body', assembly: { id: 'a', name: 'a', instances: [], mates: [] }, parts: [{
+    id: 'body', name: 'body', family: 'block', kind: 'custom', interfaces: [], evidence: [e],
+    params: [{ name: 'width_mm', label: 'W', value: null, required: false, source: 'missing', evidence: [e] }],
+  }] };
+  assert.equal(hydrateParamEvidence(e, images).axis, undefined);
+  assert.match(imagePlanError(design, images, '')!, /ambiguous observed axes/);
+  assert.equal(grounded({ ...e, axis: 'y' }, images), false);
+  o.kind = 'drawing';
+  assert.equal(imagePlanError(design, images, ''), undefined);
+  assert.equal(hydrateParamEvidence(e, images).axis, undefined);
 });
