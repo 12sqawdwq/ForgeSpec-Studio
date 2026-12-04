@@ -2,9 +2,17 @@
 
 **Describe a part or an assembly in plain language. Get a 3D model, a 2D drawing and a BOM in which every dimension says where it came from.**
 
-[![Inline-4 engine built from a one-line brief, then shown as a 2D drawing sheet](docs/media/forgespec-showcase-preview.gif)](docs/media/forgespec-showcase.mp4)
+![ForgeSpec Studio start screen with the design brief, image attachment control, Decompose button and example library shortcut](docs/images/workbench-start.webp)
 
-▶ [Watch the 3-minute demo](docs/media/forgespec-showcase.mp4): a bearing seat built live, then a hub bearing unit (9 part types, 24 pieces) and an inline-4 engine, each with its 2D drawing.
+[Start locally with Docker Compose](#quick-start) · [Watch the 3-minute modelling demo](docs/media/forgespec-showcase.mp4)
+
+## Your first session
+
+New sessions on a fresh browser profile use the Night theme. Use **Appearance** to choose a different theme; the workbench remembers your choice.
+
+1. In **Design brief**, enter `M10x50 六角头螺栓 8.8 级` for a standard bolt that needs no model key. For a different starting point, choose **Browse the library**, filter by part family and click a card. The card fills the brief so you can edit it before choosing **Decompose**. Use **Add images** to include a drawing or photo when vision is configured.
+2. In the workbench, select a part in the assembly tree on the left. **Parameters & sources** on the right shows which dimensions come from a standard and which still need input. If the session pauses, answer the **Open questions** below the viewer. The sketch stands in for the model until the first build.
+3. After the build, switch between **3D model** and **2D drawing**. Review **Checks** before downloading the STEP, drawing or report. To return to this design later, open **Recent sessions** from the start screen.
 
 ## What it does
 

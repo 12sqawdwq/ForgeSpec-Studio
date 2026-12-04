@@ -372,9 +372,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     const saved = localStorage.getItem(THEME_KEY);
     if (isTheme(saved)) return saved;
     const shared = localStorage.getItem(SHARED_THEME_KEY);
-    if (shared === "night") return "night";
-    if (shared === "day") return "paper";
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "night" : "paper";
+    return shared === "day" ? "paper" : "night";
   });
   const themeDef: ThemeDef = THEMES.find((th) => th.id === theme)!;
 
