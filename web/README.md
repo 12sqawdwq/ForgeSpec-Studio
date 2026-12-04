@@ -4,6 +4,12 @@ React + Vite + TypeScript frontend for the ForgeSpec design loop: brief → deco
 
 ## Commands
 
+The studio keeps the live model on a charcoal canvas and engineering drawings on light paper. The footer counts passed, warned and failed checks from the current build; before the first build it shows “Not checked”.
+
+The optional [CPUI](https://github.com/DEEIX-AI/cpui) console at `/studio/` draws its inspector with Rust widgets on a CPU-rendered canvas. The adjacent three.js viewport uses the same REST/SSE sessions as the full workbench. Start a brief, choose clarification answers, inspect and edit custom dimensions, build, inspect checks and download the artifacts. **Full workbench** opens the same session for image uploads, free-form answers and activity history.
+
+With stable Rust installed, run `rustup target add wasm32-unknown-unknown` and `cargo install --locked wasm-bindgen-cli --version 0.2.130`. In `web/`, run `pnpm install`, `pnpm build:studio` and `pnpm dev`. Vite includes the console and shows its navigation link when its generated WASM exists at startup. A normal web-only build needs no Rust. The canvas embeds Inter and a GB2312 subset of Noto Sans CJK SC; font licenses are in `cpui/fonts/`. The inspector is English and requires WebAssembly; the built model also requires WebGL.
+
 ```sh
 pnpm install
 pnpm dev            # http://localhost:5173, in-process mock API by default

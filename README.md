@@ -8,6 +8,8 @@
 
 ## What it does
 
+The optional [CPUI CAD console](web/README.md#commands) runs the design loop with a CPU-rendered Rust inspector beside the web model and drawing viewport. It shares sessions and exports with the existing workbench.
+
 For a four-ear wheel hub, the geometry service can build an exterior reference envelope for comparison with photographs. It does not model the bearing internals or establish a fit.
 
 A visible round top cover and four wheel studs can be modeled separately from the metal hub body without guessing connector contacts or thread specifications.

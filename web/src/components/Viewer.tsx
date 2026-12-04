@@ -1,4 +1,4 @@
-import { Bounds, Grid, OrbitControls, useBounds, useGLTF } from "@react-three/drei";
+import { Bounds, Environment, Grid, Lightformer, OrbitControls, useBounds, useGLTF } from "@react-three/drei";
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Box, Crosshair, ExternalLink, Maximize, PencilRuler, RotateCcw, XCircle } from "lucide-react";
 import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -206,6 +206,7 @@ export function Viewer({
   sketch,
   bboxMm,
   drawingUrl,
+  studio = false,
 }: {
   glbUrl: string | null;
   busy: boolean;
@@ -217,6 +218,7 @@ export function Viewer({
   sketch: ReactNode;
   bboxMm?: [number, number, number];
   drawingUrl?: string | null;
+  studio?: boolean;
 }) {
   const { t, themeDef } = usePrefs();
   const palette = themeDef.viewer;
@@ -258,6 +260,11 @@ export function Viewer({
           }}
         >
           <hemisphereLight args={[palette.sky, palette.ground, palette.light]} />
+          {studio && <Environment resolution={64} frames={1}>
+            <color attach="background" args={["#b6b6b6"]} />
+            <Lightformer position={[0, 3, 0]} rotation-x={Math.PI / 2} scale={[5, 5, 1]} intensity={3} />
+            <Lightformer position={[0, 0, -3]} scale={[1, 6, 1]} intensity={4} />
+          </Environment>}
           <ViewInset left={insets.left} right={insets.right} />
           <directionalLight position={[3, 5, 2]} intensity={2.2} />
           <directionalLight position={[-4, 2, -3]} intensity={0.8} />
@@ -286,7 +293,7 @@ export function Viewer({
               </Bounds>
             </ModelBoundary>
           </Suspense>
-          <Grid
+          {!studio && <Grid
             position={[0, floorY, 0]}
             cellSize={gridScale}
             sectionSize={gridScale * 5}
@@ -297,7 +304,7 @@ export function Viewer({
             fadeDistance={gridScale * 60}
             fadeStrength={1.5}
             infiniteGrid
-          />
+          />}
           <OrbitControls makeDefault enableDamping dampingFactor={0.12} />
         </Canvas>
       )}
@@ -331,12 +338,12 @@ export function Viewer({
         </div>
       )}
 
-      {drawingUrl && (
+      {(studio || drawingUrl) && (
         <div className="viewer-mode" role="tablist" aria-label={t.viewMode}>
           <button type="button" role="tab" aria-selected={!drawing} className={!drawing ? "on" : ""} onClick={() => setMode("3d")}>
             <Box size={13} aria-hidden /> {t.model3d}
           </button>
-          <button type="button" role="tab" aria-selected={!!drawing} className={drawing ? "on" : ""} onClick={() => setMode("2d")}>
+          <button type="button" role="tab" disabled={!drawingUrl} aria-selected={!!drawing} className={drawing ? "on" : ""} onClick={() => setMode("2d")}>
             <PencilRuler size={13} aria-hidden /> {t.drawing2d}
           </button>
         </div>

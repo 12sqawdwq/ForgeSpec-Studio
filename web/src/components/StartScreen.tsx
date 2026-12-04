@@ -64,6 +64,7 @@ export function StartScreen({ onOpenHistory }: { onOpenHistory: () => void }) {
       <TopBar
         center={
           <nav className="topnav" aria-label={t.appName}>
+            {import.meta.env.FORGESPEC_STUDIO && <a className="topnav-link" href="/studio/">{lang === "zh" ? "CAD 控制台" : "CAD console"}</a>}
             <button type="button" className="topnav-link" onClick={browse}>
               {t.libraryTitle}
             </button>
