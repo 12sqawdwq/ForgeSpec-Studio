@@ -1,14 +1,24 @@
-# Local Docker deployment
+# Local Docker development and acceptance
 
 Use Docker Engine with the Compose and Buildx plugins. From the repository root:
 
 ```sh
-docker compose build
-docker compose up -d --wait
+docker compose up --build -d --wait
 docker compose ps
 ```
 
-Open `http://127.0.0.1:8080`. Set `WORKBENCH_PORT` before startup to select another local port. Nginx serves the compiled workbench and proxies `/api/` to the harness, including the event stream and artifact downloads. Only the workbench publishes a port, on loopback. These services have no authentication; do not expose them on a shared network.
+Open `http://127.0.0.1:8080`. Set `WORKBENCH_PORT` before startup to select another local port. Only the workbench publishes a port, on loopback. These services have no authentication; do not expose them on a shared network.
+
+Compose automatically loads `compose.override.yaml` for development. Vite serves `web/src` and `web/public` with hot updates and proxies `/api/` to the real harness. Node watches the harness source and its imported contract modules; Uvicorn watches the geometry package for Python and JSON changes. Source mounts are read-only inside the containers. The geometry library compiles its SQLite cache under `/tmp`; sessions and generated artifacts stay in named volumes. No host `node_modules` or Python virtual environment is mounted. After changing dependency manifests, lockfiles or unmounted build configuration, rerun the build/start command above.
+
+## Compiled acceptance stack
+
+```sh
+docker compose down
+docker compose -f compose.yaml up --build -d --wait
+```
+
+Specifying the base file skips the development override. Nginx serves the compiled frontend and proxies the same API, event stream and artifact downloads. All three services run from images without source mounts. Both modes use the same local port and data volumes. To return to development, run `docker compose -f compose.yaml down`, then the default build/start command.
 
 The initial image build downloads dependencies. Base images are pinned by digest and application dependencies use `web/pnpm-lock.yaml`, `harness/package-lock.json` and `geometry/uv.lock`. The legacy prototype is not part of this stack.
 
