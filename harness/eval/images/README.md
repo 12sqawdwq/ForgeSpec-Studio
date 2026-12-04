@@ -81,3 +81,17 @@ Read the image table alongside those session metrics. It separates expected part
 Run at 079f341 (`results/images-079f341.json`, one session per case, $0.112 design cost): flange-print, block-sketch and socket-gallery built with zero failing checks and every scored dimension exact; flange-print and socket-gallery got a paired `review:match`. shaft-scan was planned as a rectangular plate and stopped on width and thickness questions. screw-ruler ended out of scope although the ruler is visible. screw-no-ruler asked for the designation without a measured scale, which is the expected stop. No case produced a raw pixel sample, so photo measurement is still unexercised end to end.
 
 Historical evidence: three fresh sessions each on a flange drawing, mounting-block drawing and sketch reproduced the expected dimensions and passed the geometry checks (9/9 sessions, two designs). Those runs predate this scorer and the paired input review. Separate unscaled hub-photo runs built a default flange whose resemblance the owner rejected. Neither result measures real-photo accuracy.
+
+### Live photo probe on main `b873f3e` and the ruler-observation branch
+
+Each run used `POST /api/sessions`, one original photo (or the existing masked control), a neutral filename and the same brief requesting only visible dimensions. No answers, truth values, candidate boxes or plan edits were supplied. The observer was `qwen3.8-flash`. Session IDs identify runs, not portable fixtures.
+
+| Input | Live outcome |
+|---|---|
+| `caliper.jpg`, baseline `5149c0d1` | The observer cited slider markings `0.05mm` and `128in` as the endpoints of a claimed 150 mm span. The verifier rejected them. The washer feature had no axis. |
+| `unscaled.png`, baseline `643cf7aa` | No ruler, no texts, no measured parameter. Defaults in the plan are not measurements. |
+| `caliper.jpg`, revised instructions `35a791e7`, then `62dcc116` | The first observer returned numeral strings rather than text indices. After allowing unique literal matches and asking explicitly for a feature axis, the last observation read `0`, `15`, `cm`, but cited a strip with 12.73 px spacing, not the metric row (about 8 px). Neither proposed endpoint was on a tick. Still no washer axis or verified scale. |
+| [PAS 414923](https://commons.wikimedia.org/wiki/File:Disc_(FindID_414923).jpg), `9a55d08b` | The catalogue records outer diameter 21.4 mm. The observer found `2`, `3` and `METRIC`; the latter specifies neither mm nor cm. The object is oblique and behind the ruler; its visible chord is not the recorded diameter. No sample. |
+| [DigitalCaliperEuro](https://commons.wikimedia.org/wiki/File:DigitalCaliperEuro.jpg), `5f1eccb2` | The independent LCD reading visible to the scorer is 25.75 mm. Vision transcribed 25.75; the plan used it as `user` for two plate dimensions. No user gave this number, and the main-scale check failed: `mm/inch` is a selector, not a row unit. Transcription of the display is not automatic measurement from the graduation and object spans. |
+
+The photo gate remains open. A correct numeral transcription does not fix a mislocalized graduation row. Do not snap these endpoints to nearby ticks on the other row or infer coplanarity from the observer's flag.

@@ -32,6 +32,8 @@ Attach a drawing, sketch or photo in the workbench. The brief can be empty. Set 
 
 Compare a [screw beside a ruler](harness/eval/images/ruler.png) with [the same screw without it](harness/eval/images/unscaled.png). A photographed ruler gives a candidate scale only when its annotated endpoint values and unit match the same graduation row. This checks placement, not the reading of the text or the plane of the part; the size still needs confirmation. A valid STEP file and passing interference check do not establish resemblance to the photographed part. See the [image evaluation cases and limits](harness/eval/images/README.md).
 
+The [live photo probes](harness/eval/images/README.md#live-photo-probe-on-main-b873f3e-and-the-ruler-observation-branch) show where this stops: reading numbers from a caliper display or ruler face does not establish which ticks and object edges span a dimension.
+
 ## Screenshots
 
 ### Fixed-input P17 reducers

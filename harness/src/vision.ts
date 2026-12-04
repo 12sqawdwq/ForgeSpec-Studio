@@ -147,14 +147,14 @@ export function observePrompt(image: Pick<ImageRef, "name" | "role">, brief: str
     "Reply with JSON only:\n" +
     `{"kind": one of ${OBSERVED_KINDS.join("|")},\n` +
     ` "view": {"value": one of ${OBSERVED_VIEWS.join("|")}, "confidence": 0..1},\n` +
-    ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "which body, feature or pattern this is"}],\n` +
-    "Include body silhouettes, shoulders and mounting ears. Use other for unidentified shapes. When the brief lists candidate part and param IDs, tag matching features with partId and optionally param; add axis (x or y) only if that box spans the target physical dimension.\n" +
+    ` "features": [{"kind": one of ${FEATURE_KINDS.join("|")}, "box": [x1,y1,x2,y2], "note": "which body, feature or pattern this is", optional: axis (x or y), partId, param}],\n` +
+    "Include tight body silhouettes, shoulders and mounting ears. For an object beside a ruler, state which visible dimension its box spans and give axis x or y along that extent, even without candidate IDs. Use other for unidentified shapes. When the brief lists candidate IDs, tag matching features with partId and optionally param.\n" +
     ' "texts": [{"text": "exactly as printed, e.g. Ø90 or 4×M6", "box": [x1,y1,x2,y2], "dimension": true if it is a dimension callout, "measures": "for a dimension, what its arrows or leader span, e.g. overall length, overall width, thickness (side view), flange plate thickness, hub height, hole edge distance"}],\n' +
     "In a top view the horizontal extent is the length and the vertical one the width; height or thickness only comes from a side or front view.\n" +
     ` "scaleRefs": [{"kind": one of ${SCALE_KINDS.join("|")}, "description": "what it is", optional: box, axis, planar, lengthMm, standard, designation, field, labelTexts}],\n` +
     ' "summary": "one sentence"}\n' +
     "For a scale reference, box encloses the physical span of known length (e.g. between two ruler ticks or extension lines), not its text. If you cannot locate that span, omit box. " +
-    "For a ruler, start and end the box exactly on two graduation lines that carry printed values, list those values and the printed unit (mm or cm) as texts, and give labelTexts: the indices in texts of the value at the box start and at its end. A ruler's length comes from those printed values and is checked against the image. axis is x or y along that span. Set planar true only for a front-on reference in the same plane as the measured feature. For an identified standard part, include only evidenced standard, designation and field (the measured dimension); lookup happens later. Omit unknown optional fields.\n" +
+    "On a graduated ruler or caliper, pick two clearly numbered major ticks on one unobstructed stretch of the metric main scale, not the full tool. Transcribe each endpoint numeral and the unit legend on that row into three separate texts with tight boxes. labelTexts cites the two numeric entries in span order. The ruler box covers the strip of minor ticks between those major ticks, excluding the lettering; give its axis. A resolution marking on a slider is not a main-scale label. If either reading or the unit is illegible, describe what is missing without claiming a length. Set planar true only for a front-on reference in the same plane as the measured feature. For an identified standard part, include only evidenced standard, designation and field (the measured dimension); lookup happens later. Omit unknown optional fields.\n" +
     "Use empty arrays when there is nothing of a kind. Give every visible feature instance its own entry with a tight box around that one instance: " +
     "a pattern of 4 holes is 4 entries, never one box around the pattern; say in note which pattern it belongs to. " +
     "List only instances you can see; do not add hidden ones to complete a pattern. If depth is not visible, leave it unknown rather than calling a hole through or blind. A scale reference is a candidate: omit lengthMm unless the actual length is legible or unambiguous.";
@@ -192,6 +192,13 @@ export function parseObservation(text: string, size: { width: number; height: nu
   };
   const labelTexts = (value: unknown, what: string): [number, number] => {
     const n = Array.isArray(raw?.texts) ? raw.texts.length : 0;
+    // Some observers cite the transcribed numerals instead of indices. Resolve only unique literal matches.
+    if (Array.isArray(value) && value.length === 2 && value.every(v => typeof v === "string" && /^\d+(?:\.\d+)?$/.test(v))) {
+      value = value.map(v => {
+        const first = raw.texts?.findIndex((t: { text?: string }) => t?.text === v);
+        return first === raw.texts?.findLastIndex((t: { text?: string }) => t?.text === v) ? first : -1;
+      });
+    }
     if (!Array.isArray(value) || value.length !== 2 || !value.every((i) => Number.isInteger(i) && i >= 0 && i < n))
       throw new Error(`${what} must be two indices into texts, got ${JSON.stringify(value)}`);
     return [value[0], value[1]];
