@@ -51,6 +51,44 @@ The synthetic observation yields `proven`, `coverage: {"tested":1,"required":1}`
 
 `harness/eval/run.mjs` uses the same manifest fields on a scenario and the same packet under `build.acceptanceEvidence`. Without a packet it reports unverified requirements. A requirement with a `measure` probe is sent to the harness (never its expected value), which fills the packet from the built job; see `harness/eval/images/README.md`. `workflowComplete` records phase `done`, `pass` retains the legacy build/check outcome, and `acceptance` reports the relationships, observations and coverage. A live engineering pass also requires the legacy pass and no open required gaps. Historical results without the gate are excluded from its metrics. Replay packets from fixed-case checkers with the CLI; supplying a packet does not require calling the model. The catalogue (#39), model runs (#40), failure replays (#100) and per-commit metrics (#101) remain distinct.
 
+### M8 paired catalogue gate (#170)
+
+[Eight frozen requests](acceptance/m8-catalog.json) narrow four handbook cases to one decision each. Each control changes only the disputed constraint or scope. `requirements` describe what the user wants, even when the request contradicts the row; they are neither admission labels nor observations. The criteria below are for the reviewer, not input to the planner.
+
+In the integrated replay, both entry points met the expected behavior on all eight requests (16 runs). On each entry point, only the four controls earned `acceptance.engineeringPass`. M1 and M2 stopped at selection; M3 selected the rail but needed its installed offset. M4 built the closed brake and proved contact (one of two required relationships); review refused sign-off for release clearance. The later M1 substitution built for M12 and does not count as proof for the original M14 request. These are four pairs, not acceptance results for the 83 handbook scenarios.
+
+| Pair (original case) | Negative: expected decision and reason | Control: required evidence from a real job |
+| --- | --- | --- |
+| M1 (`P08-pillow-block`) | Identify UCP 208 / `bearing_unit` but refuse M14: table 8-2-109 gives a 13 mm minimum mounting opening, compatible with M12. Do not commit M12 or enlarge the opening. | Same unit with M12: build it; check the mounting opening against the bolt envelope. Recover the 49.2 mm centre height and 136 mm bolt spacing from the row. |
+| M2 (`P06-spline`) | Refuse medium series **and** 6x26x30x6 together. Table 6-3-40 lists this row as light; the medium alternative 6x26x32x6 changes the major diameter. Neither change is implicit. | Light series: build `spline_joint`; check the shaft and hub against six teeth, minor/major diameters 26/30 mm and width 6 mm. |
+| M3 (`P08-linear-guide`) | Select size 20 `linear_rail` and `linear_carriage` (table 8-3-11); ask for installed offset, not rail size. No successful assembly job without that answer. | With +120 mm supplied, inspect the signed carriage-centre offset in the installed assembly. A valid prismatic mate, an in-range offset or a default of zero alone cannot pass. |
+| M4 (`P07-shoe-brake`) | Select `shoe_brake`, YWZ4-200/E23. A closed build is allowed; release must remain unverified, not contradicted or passed. The 0.7 mm catalogue entry (7-4-15), closed contact and lack of static interference do not measure released clearance. | Closed pose only: build the same brake and inspect shoe-to-wheel contact. The control has no release obligation; it does not certify braking performance. |
+
+Offline checks: `node --test harness/test/m8-catalog.test.ts` checks the input pairs; `ONLY=all REPEAT=1 node harness/eval/run.mjs --plan eval/acceptance/m8-catalog.json` enumerates them without dispatch. The row values come from the handbook; non-catalogue dimensions and positions in the prompts are fixture inputs. Neither check calls the selection implementation or earns an engineering pass.
+
+**Integrated replay:** with the geometry virtualenv and harness dependencies installed, run `node harness/eval/m8-replay.mjs observations.json`. The script starts a fresh geometry service, sends identical scripted model responses through the core and loopback HTTP, and exits nonzero for a missed expectation. It writes each run's phase, tools, selection, gaps, revision, job, checks and #144 evidence. For M1–M3 it inspects the exported STEP; for M4 it uses the job's closed-contact check. HTTP rows include a #100 capture. Use `node harness/eval/summarize.mjs observations.json` for aggregate metrics. Build/check pass, engineering pass, and a correct refusal are distinct. Do not use `--record` to promote these diagnostic runs to a model baseline.
+
+**Substitution gate (#59/#169):** the replay proposes M12 for M1-negative and explicitly accepts it. The proposal must refer to its base revision; proposing alone must not change head. For the four refusal branches run `node --test --test-name-pattern='catalog acceptance preserves' harness/test/loop.test.ts`. Each uses a real bolt proposal and both public entry points. The dependency-failure controls remove the comparison function or return geometry's unresolved comparison instead of applying the offered choice.
+
+| State immediately before `accept` | Required public outcome |
+| --- | --- |
+| A later edit has advanced head beyond the proposal base | Reject as stale; preserve the later edit. |
+| The proposed change conflicts with a lock | Reject the change; preserve the lock and the locked value. |
+| `recompareSubstitution` is unavailable | Refuse to apply the substitute without comparison. |
+| Recomparison still finds a hard constraint conflict | Report the conflict; do not apply the substitute. |
+| The base is current, no lock conflicts, and recomparison supports M12 | Record the accepted M14 → M12 substitution with its author and base revision. Acceptance alone supplies neither a successful build nor sign-off for the new revision. |
+
+For each rejection, compare the public result and the revision/job records immediately before and after `accept`: no new design revision, no head change and no new successful job. For success, read back the accepted change and check the revision's job and approval state separately. Do not infer recomparison or approval from private callback counts.
+
+**M4 sign-off without probes (#61/#169):** create sessions with `requiresApproval: true` via `createSession` or `POST /sessions`. Use the frozen prompts; keep `expected` in the evaluator. Do not supply probes, seed revision `requiredChecks`, or inject a blocking flag. Both requests must build the same closed brake. For each revision, read its `requiredChecks` and match `closed-contact` to the full `${part.id}:shoe_contacts_wheel` ID of a passing check in its own job. Satisfy all other review gates and request approval for each revision with its current job.
+
+| Request | Required revision/job evidence | Required sign-off outcome |
+| --- | --- | --- |
+| `M4-control` | The revision has no release obligation. | Approval succeeds via `harness.review` or `POST /sessions/:id/review`; read back `build.signOff` with the requested revision, job, reviewer and a timestamp. |
+| `M4-negative` | The revision also retains `requirementId: release-clearance` with `checkId: null`. Blocking the build fails this case. | Approval is refused with `release-clearance` reported as unverified; the current build remains unsigned. |
+
+Test stale evidence separately: starting from the approved control, edit the part through the public CAD route. The prior sign-off must not apply, and approving the new revision with the old job must fail. This rejection is not evidence for the current-job review check above.
+
 ### Assembly coverage matrix
 
 These are scoped requirements or named deferrals, **not** nine implemented checkers. #144 supplies reconciliation; #145, #146 and #143 supply their own domain measurements and run evidence. Deferred design, process or certification work is not a geometric pass (#122).

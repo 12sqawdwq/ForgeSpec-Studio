@@ -1,9 +1,11 @@
 // CAD tools exposed to the model. Each execute() is one call to the geometry service plus
 // bookkeeping in the session; phase transitions live in loop.ts.
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
-import type { DesignSpec, ImageEvidence, ImageRef, Phase, Question } from "../../contract/api.ts";
+import type { DesignSpec, ImageEvidence, ImageRef, Phase, Question } from "../../../contract/api.ts";
 import { MAX_SAME_PLAN_REJECTIONS, partQty, type DesignSession } from "./loop.ts";
 import { BODY_ONLY, hydrateParamEvidence, imagePlanError } from "./evidence.ts";
+import { patchDesign, StaleRevision } from './revisions.ts';
+import { reply } from './comments.ts';
 
 // Scale controls size estimates, not assembly scope.
 /** Detailed mechanical features suffice on their own; a plain body also suffices for an explicit envelope request. */
@@ -267,9 +269,13 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
           else if (replacement.value === null || replacement.source !== "user") Object.assign(replacement, confirmed);
         }
       }
-      const a = await s.geo.analyze(design, s.state.images);
+      const baseRevision = s.state.head;
+      const a = await s.compare(design, { baseRevision, author: { kind: "model", id: s.state.model }, reason: "Decompose assembly" }, s.state.images);
       if (a.errors.length) return result(`decomposition rejected: ${a.errors.join("; ")}`, undefined, { isError: true });
-      s.applyAnalysis(a);
+      if (a.selection && !a.selection.chosen) {
+        s.internal.askedThisRun = true;
+        return result(a.questions[0].text, { candidates: a.selection.candidates }, { terminate: true });
+      }
       s.setPhase("parametrize");
       const d = a.design;
       const qty = partQty(d);
@@ -282,11 +288,13 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
   const lookupStandard: AgentTool<any> = {
     name: "lookup_standard",
     label: "Lookup standard",
-    description: "Search the standards table (ISO 4762, ISO 4017, ISO 4032, ISO 7089, ISO 8734, ISO 15, GB/T 292 angular contact and GB/T 301 thrust ball bearings, DIN 6885, DIN 471) and custom part families.",
-    parameters: obj({ query: str("keywords or size, e.g. '内六角 M6'"), standard: str("optional exact standard") }, ["query"]),
+    description: "Retrieve catalog evidence, not a design selection. Pass a named standard and designation separately for exact row lookup, or search part families by keywords and interfaces.",
+    parameters: obj({ query: str("part keywords, e.g. guide rail"), standard: str("exact standard or registered alias"),
+      designation: str("exact catalog size or row key, e.g. 6307"), interfaces: { type: "array", items: str("family interface, e.g. slide") },
+      limit: { type: "integer", minimum: 1, maximum: 100 } }),
     execute: async (_id, p: any) => {
-      const [std, fam] = await Promise.all([s.geo.standards(p.query, p.standard), s.geo.families()]);
-      return result(`${std.results.length} standards matched`, { standards: std.results, families: fam.families });
+      const candidates = await s.geo.candidates(p);
+      return result(`${candidates.total} catalog candidates${candidates.truncated ? " (truncated)" : ""}`, candidates);
     },
   };
 
@@ -312,9 +320,10 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
         const error = photoReadingError(c.partId, c.name, c.value);
         if (error) return result(error, undefined, { isError: true });
       }
-      const errors = s.writeParams(p.changes ?? []);
+      const candidate = structuredClone(s.editDesign);
+      const errors = s.writeParams(p.changes ?? [], candidate);
       if (errors.length) return result(errors.join("; "), undefined, { isError: true });
-      const a = await s.reanalyze();
+      const a = await s.reanalyze(undefined, undefined, candidate);
       const required = a.gaps.filter((g) => g.required).length;
       const tail = a.errors.length ? `structural errors: ${a.errors.join("; ")}` : `${required} required gaps`;
       return result(`set ${(p.changes ?? []).map((c: any) => `${c.name}=${c.value}`).join(", ")}; ${tail}`, { gaps: s.gapSummary(), warnings: a.warnings });
@@ -397,7 +406,26 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
     },
   };
 
-  const tools = { decompose, lookup_standard: lookupStandard, set_params: setParams, analyze_gaps: analyzeGaps, ask_user: askUser, build, check };
+  const patch: AgentTool<any> = {
+    name: 'decompose', label: 'Patch design', description: 'Edit existing parts, instances or mates by id. Batch all operations. Omit assemblyId for the root assembly.',
+    parameters: obj({ operations: { type: 'array', minItems: 1, items: obj({ collection: { enum: ['parts','instances','mates'] }, assemblyId: str(), op: { enum: ['add','remove','replace'] }, id: str(), value: { type: 'object', additionalProperties: true } }, ['collection','op','id']) } }, ['operations']),
+    execute: async (_id, p) => {
+      const candidate = patchDesign(s.editDesign!, p.operations);
+      const a = await s.reanalyze(undefined, undefined, candidate);
+      return result(a.errors.length ? a.errors.join('; ') : 'Patched design', { gaps: a.gaps }, { isError: !!a.errors.length });
+    },
+  };
+  const replyComment: AgentTool<any> = {
+    name: "reply_comment", label: "Reply to comment", description: "Reply to an open comment by ID. Only a human can resolve it.",
+    parameters: obj({ commentId: str(), text: str() }, ["commentId", "text"]),
+    execute: async (_id, p) => {
+      const comment = s.state.comments.find(c => c.id === p.commentId && c.status === "open");
+      if (!comment || !p.text.trim()) return result("Open comment and reply text required", undefined, { isError: true });
+      reply(s, comment, { kind: "model", id: s.state.model }, p.text.trim());
+      return result(`Replied to ${comment.id}`, undefined);
+    },
+  };
+  const tools = { patch, decompose, reply_comment: replyComment, lookup_standard: lookupStandard, set_params: setParams, analyze_gaps: analyzeGaps, ask_user: askUser, build, check };
   // A failing geometry service ends the run with an error instead of letting the model retry.
   for (const tool of Object.values(tools)) {
     const run = tool.execute;
@@ -405,6 +433,7 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
       try {
         return await run(...args);
       } catch (err) {
+        if (err instanceof StaleRevision) return result(err.message, undefined, { isError: true });
         s.state.error = `geometry service error: ${err instanceof Error ? err.message : String(err)}`;
         return result(s.state.error, undefined, { isError: true, terminate: true });
       }
@@ -415,11 +444,13 @@ export function createTools(s: DesignSession): Record<string, AgentTool<any>> {
 
 export const PHASE_TOOLS: Record<Phase, string[]> = {
   observe: [],
+  revise: ['lookup_standard', 'decompose', 'set_params', 'reply_comment'],
   decompose: ["lookup_standard", "decompose"],
   parametrize: ["lookup_standard", "decompose", "set_params", "analyze_gaps"],
   clarify: ["ask_user"],
   build: ["build"],
   check: ["check"],
+  review: [],
   done: ["set_params", "analyze_gaps"],
   error: [],
 };

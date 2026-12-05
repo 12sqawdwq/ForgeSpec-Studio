@@ -2499,6 +2499,13 @@ a.dl {
   transition: background-color 150ms ease, color 150ms ease;
 }
 .viewer-mode button:hover { color: var(--ink); }
+.preview-owner {
+  position: absolute;
+  top: 52px;
+  left: calc(10px + var(--dock-l));
+  background: var(--surface);
+  z-index: 3;
+}
 .viewer-mode button.on {
   background: var(--accent-soft, color-mix(in srgb, var(--accent) 16%, transparent));
   color: var(--ink);
@@ -3106,6 +3113,11 @@ a.dl {
 .qdock-head {
   border-radius: 18px 18px 0 0;
 }
+.proposal { padding: 18px; }
+.proposal h2 { font-size: 16px; }
+.proposal dl { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.proposal dt, .proposal p { color: var(--ink-2); }
+.proposal dd { margin: 3px 0; font-weight: 600; }
 .qdock-done {
   border-radius: 999px;
 }

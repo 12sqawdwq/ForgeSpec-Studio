@@ -143,7 +143,8 @@ export interface Question {
 
 export interface Check {
   id: string;
-  scope: "part" | "assembly";
+  scope: "part" | "assembly" | "cad";
+  program?: string; // CAD program responsible for a CAD-side check
   partId?: string;
   status: "pass" | "warn" | "fail";
   message: string;
@@ -151,6 +152,8 @@ export interface Check {
 
 export interface BuildResult {
   jobId: string;
+  signOff?: { revisionId: string; jobId: string; author: RevisionAuthor; at: string };
+  revisionId?: string; // historical jobs without a known design have no revision
   artifacts: { glb: string; step: string; stl?: string; report: string; drawing?: string; source?: string }; // URLs under /api/sessions/:id/artifacts/
   checks: Check[];
   acceptanceEvidence?: {
@@ -175,7 +178,7 @@ export type PartSelector = { family?: string; standard?: string; kind?: "custom"
 export interface AcceptanceRequest { caseId: string; probes: AcceptanceProbe[] }
 
 // "observe" runs before decompose, and again after images are added, only in sessions with images.
-export type Phase = "observe" | "decompose" | "parametrize" | "clarify" | "build" | "check" | "done" | "error";
+export type Phase = "observe" | "decompose" | "revise" | "parametrize" | "clarify" | "build" | "check" | "review" | "done" | "error";
 
 export interface TranscriptEntry {
   role: "user" | "assistant" | "tool";
@@ -317,7 +320,54 @@ export function checkImageUploads(raw: unknown, existing = 0): ImageCheck {
   return { ok: true, images };
 }
 
+// Revision evidence for a catalog choice, not a build result. On a proposed
+// revision, chosen identifies the offered row; read status before treating it as applied.
+export interface SelectionEvidence {
+  requirements: Record<string, unknown>[];
+  chosen: { family: string; row: string };
+  catalogVersion: string;
+  candidates: Record<string, unknown>[];
+  confirmedSubstitution?: { original: unknown; accepted: unknown; author: RevisionAuthor; baseRevision: string | null };
+}
+
+export interface RevisionAuthor { kind: "model" | "user" | "cad" | "system"; id: string }
+export interface BuildReviewRequest {
+  revisionId: string; jobId: string; author: RevisionAuthor;
+  decision: "approve" | "comment"; comment?: string;
+}
+// A null checkId means there is no checker for this obligation. It blocks
+// sign-off even if the job built and all the checks it ran passed.
+export interface RequiredCheck { requirementId: string; checkId: string | null }
+export interface RevisionEdit { baseRevision: string | null; author: RevisionAuthor; reason: string; selection?: SelectionEvidence; requiredChecks?: RequiredCheck[] }
+export interface RevisionSummary {
+  id: string; parent: string | null; author: RevisionAuthor; reason: string; at: string;
+  status: "applied" | "proposed" | "rejected"; buildJobId?: string;
+}
+export interface RevisionChange { path: string[]; before?: unknown; after?: unknown }
+export interface Revision extends RevisionSummary {
+  changes: RevisionChange[]; selection?: SelectionEvidence;
+  requiredChecks?: RequiredCheck[];
+  substitution?: { original: unknown; accepted: unknown };
+  decision?: { author: RevisionAuthor; baseRevision: string | null; accepted: boolean };
+}
+export interface DesignLock { partId: string; name?: string; author: string; reason: string }
+
+export interface CommentAnchor {
+  partId?: string; instanceId?: string; param?: string; interface?: string; point?: [number, number, number];
+}
+export interface CommentReply { author: RevisionAuthor; text: string; revision: string; at: string }
+export interface Comment extends CommentReply {
+  id: string; anchor: CommentAnchor; status: "open" | "resolved"; replies: CommentReply[]; resolvedBy?: RevisionAuthor;
+}
+
 export interface SessionState {
+  comments: Comment[];
+  version?: number; // includes writes that leave head unchanged (locks and proposals)
+  locks?: DesignLock[];
+  approval?: { author: string; baseRevision: string };
+  requiresApproval?: boolean;
+  head: string | null;
+  revisions: RevisionSummary[];
   id: string;
   prompt: string;
   phase: Phase;
@@ -342,7 +392,7 @@ export interface TokenUsage {
 }
 
 // REST
-// POST /api/sessions                       body { prompt: string; images?: ImageUpload[]; acceptance?: AcceptanceRequest } -> SessionState  (prompt may be empty when images are sent)
+// POST /api/sessions                       body { prompt: string; images?: ImageUpload[]; acceptance?: AcceptanceRequest; requiresApproval?: boolean } -> SessionState  (prompt may be empty when images are sent)
 //   acceptance is for evaluation drivers: after each check, build.acceptanceEvidence measures the current job for those probes.
 //   It is not shown to the model. POST /api/sessions/:id/build accepts the same field for replaying a saved session.
 // POST /api/sessions/:id/images            body { images: ImageUpload[]; text?: string }    -> 202  (add images in a later turn; reruns observe, then parametrize)
@@ -353,12 +403,24 @@ export interface TokenUsage {
 //   After upload, a pending or failed observation blocks messages, answers, params and builds (409).
 // GET  /api/sessions                                                                          -> { sessions: { id, prompt, phase, updatedAt }[] }
 // GET  /api/sessions/:id                                                                      -> SessionState
+// GET  /api/sessions/:id/comments                                                             -> { comments: Comment[] }
+// POST /api/sessions/:id/comments          body { anchor: CommentAnchor; author: RevisionAuthor; text: string; baseRevision?: string } -> Comment
+// POST /api/sessions/:id/comments/:cid/reply   body { author: RevisionAuthor; text: string }  -> Comment
+// POST /api/sessions/:id/comments/:cid/resolve body { author: RevisionAuthor }                -> Comment (human authors only on HTTP writes)
+// GET  /api/sessions/:id/revisions                                                            -> { revisions: RevisionSummary[], head }
+// GET  /api/sessions/:id/revisions/:rev                                                       -> Revision & { design: DesignSpec | null }
+// GET  /api/sessions/:id/diff?from=r1&to=r2                                                   -> { from, to, changes: RevisionChange[] }
+// POST /api/sessions/:id/undo              body { baseRevision?: string }                     -> SessionState, 409 at root or stale base
 // POST /api/sessions/:id/answers           body { answers: { questionId: string; value: string }[]; acceptRecommended?: boolean } -> 202
-// POST /api/sessions/:id/messages          body { text: string }                            -> 202  (free-form follow-up)
-// POST /api/sessions/:id/params            body { partId: string; name: string; value: number | string } -> 202  (manual edit, source becomes "user")
+// POST /api/sessions/:id/messages          body { text: string; comments?: string[]; redecompose?: boolean } -> 202
+// POST /api/sessions/:id/params            body { partId: string; name: string; value: number | string; baseRevision?: string; author?: string } -> 202
+// POST /api/sessions/:id/lock_set          body DesignLock -> SessionState
+// POST /api/sessions/:id/approve           body { author: string; baseRevision: string } -> SessionState (protects design, not build sign-off)
+// POST /api/sessions/:id/proposals/:rev/{accept,reject} body { author: string } -> SessionState, 409 if already decided or acceptance base is stale
 // POST /api/sessions/:id/build                                                                -> 202, or 409 { gaps } when required gaps remain
+// POST /api/sessions/:id/review            body BuildReviewRequest                            -> SessionState; 409 unless reviewing this head/job
 // GET  /api/sessions/:id/artifacts/:file                                                      -> file (glb, step, stl, json)
-// GET  /api/health                                                                            -> { ok: true, model: string }
+// GET  /api/health -> { ok: true, model: string, roles: { design, vision, reviewer } }; registered roles list name, toolCalling, vision and contextWindow. Disabled vision is null.
 
 // SSE: GET /api/sessions/:id/events
 export type SessionEvent =

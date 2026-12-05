@@ -4,6 +4,8 @@ and a bearing seated in an SN housing must be one the table lists for it."""
 
 from forgespec_geo.analysis import analyze
 from forgespec_geo.build import build, check
+from forgespec_geo.housings import unit_gen
+from pytest import approx
 
 from test_assemblies import custom, design, gaps, std
 
@@ -16,6 +18,8 @@ def test_ucp208_matches_the_published_table_and_takes_m12_bolts():
     p = looked_up(analyze(design([custom("h", "bearing_unit", bore_diameter_mm=40)], [("h", "h", 1)], [])))
     # table 8-2-109: UCP 208, H 49.2, J 136, N 13 -> M12 is the largest first-choice thread through 13 mm
     assert [p[k] for k in ("size", "bearing", "centre_height_mm", "bolt_spacing_mm", "bolt_hole_mm", "bolt_size")] == ["UCP 208", "UC 208", 49.2, 136, 13, "M12"]
+    box = unit_gen(p).bounding_box()
+    assert (box.min.Z, box.max.Z) == approx((0, 98.8), abs=1e-6)
 
 
 def test_flange_units_and_the_3_series():

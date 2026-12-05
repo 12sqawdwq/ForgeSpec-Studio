@@ -114,7 +114,7 @@ def unit_frames(v: Values):
 
 
 def unit_gen(v: Values):
-    from build123d import Align, Box, Circle, Cylinder, Location, Pos, extrude, make_hull
+    from build123d import Align, Box, Circle, Cylinder, Keep, Location, Plane, Pos, extrude, make_hull
 
     from .engine import drill
 
@@ -128,6 +128,8 @@ def unit_gen(v: Values):
         along_y = Location((0, 0, H), (90, 0, 0))  # cylinders along Y, centred on the axis
         body = Box(r["L_max"], A, r["H1_max"], align=mn) + Pos(0, 0, r["H1_max"]) * Box(1.6 * R, w, H - r["H1_max"], align=mn)
         body += along_y * Cylinder(R, w) + along_y * Cylinder(ring, B)
+        if R > H:
+            body = body.split(Plane.XY, keep=Keep.TOP)
         body -= along_y * Cylinder(d / 2, max(B, A) + 2)
     else:
         z0, A1 = r["A2"], r["A1_max"]

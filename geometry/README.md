@@ -37,6 +37,7 @@ Mate four `wheel_stud_envelope` instances by `head_seat` to `stud_seats`, using 
 |---|---|---|---|
 | GET | `/health` | | standards and families |
 | GET | `/standards` | `query`, `standard`, `limit` | matching standards with size tables |
+| GET | `/candidates` | `query` keywords, exact `standard` or alias, exact `designation`, repeated family `interfaces`, `limit` (1–100; default 10) | `exact` identifier hits, `approximate` keyword hits, `total` before the limit, `truncated`; exact hits consume the limit first |
 | GET | `/families` | | custom family param schemas |
 | GET | `/rules` | | rule catalogue from `forgespec_geo/data/rules/*.json`: id, layer, kind, basis |
 | GET | `/library` | `?standard=&key=` | standards library: catalogue, one standard with its rows, or one row by key |

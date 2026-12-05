@@ -9,9 +9,9 @@ import { after, before, test } from "node:test";
 import { createModels } from "@earendil-works/pi-ai";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
 import type { SessionState } from "../../contract/api.ts";
-import { GeometryClient } from "../src/geometry.ts";
+import { GeometryClient } from "../src/core/geometry.ts";
 import { createApp } from "../src/server.ts";
-import { Store } from "../src/store.ts";
+import { Store } from "../src/core/store.ts";
 
 const GEO_PORT = 19900 + Math.floor(Math.random() * 1000);
 const tmp = mkdtempSync(join(tmpdir(), "forgespec-assembly-"));
@@ -40,7 +40,7 @@ function setup(dbName: string) {
   models.setProvider(faux.provider);
   const deps = {
     geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`),
-    model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const },
+    model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const, toolCalling: true },
     store: new Store(join(tmp, dbName)),
   };
   return { faux, ...createApp(deps) };

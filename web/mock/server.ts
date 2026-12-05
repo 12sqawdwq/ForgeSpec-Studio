@@ -174,6 +174,9 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
       files: new Map(),
       state: {
         id,
+        head: null,
+        revisions: [],
+        comments: [],
         prompt,
         phase: "decompose",
         running: true,
@@ -283,7 +286,10 @@ export function forgespecMock(options: MockOptions = {}): Plugin {
   async function handle(req: IncomingMessage, res: ServerResponse, url: URL) {
     const parts = url.pathname.split("/").filter(Boolean).slice(1); // drop "api"
     const method = req.method ?? "GET";
-    if (parts[0] === "health") return json(res, 200, { ok: true, model: MODEL });
+    if (parts[0] === "health") {
+      const design = { name: MODEL, toolCalling: true, vision: false, contextWindow: 8192 };
+      return json(res, 200, { ok: true, model: MODEL, roles: { design, vision: null, reviewer: design } });
+    }
     if (parts[0] !== "sessions") return json(res, 404, { error: "not found" });
 
     if (parts.length === 1) {

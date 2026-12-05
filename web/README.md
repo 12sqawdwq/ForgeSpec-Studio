@@ -4,6 +4,8 @@ React + Vite + TypeScript frontend for the ForgeSpec design loop: brief → deco
 
 ## Commands
 
+With the real harness and geometry service running, `pnpm test:e2e:harness -g 'revision ownership|late cold-start|substitution decision' --workers=1 --repeat-each=2` replays the revision labels and both catalog decision branches in Chromium. The cold-start case delivers a pre-build GET response after the completed build arrives over SSE. The drawing must remain available. The mock does not implement catalog decisions.
+
 ```sh
 pnpm install
 pnpm dev            # http://localhost:5173, in-process mock API by default

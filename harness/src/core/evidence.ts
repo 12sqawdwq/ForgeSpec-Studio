@@ -1,4 +1,4 @@
-import type { DesignSpec, ImageEvidence, ImageObservation, ImageRef, PixelBox } from "../../contract/api.ts";
+import type { DesignSpec, ImageEvidence, ImageObservation, ImageRef, PixelBox } from "../../../contract/api.ts";
 
 const sameBox = (a: PixelBox, b: PixelBox) => a.every((v, i) => v === b[i]);
 

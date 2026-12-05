@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import type { Gap, ImageUpload, SessionEvent, SessionState } from "@contract/api";
+import type { Gap, ImageUpload, Revision, SessionEvent, SessionState } from "@contract/api";
 
 export class ApiError extends Error {
   constructor(
@@ -40,6 +40,9 @@ export const api = {
   health: () => request<{ ok: boolean; model: string }>("/health"),
   sessions: () => request<{ sessions: SessionSummary[] }>("/sessions"),
   session: (id: string) => request<SessionState>(`/sessions/${id}`),
+  revision: (id: string, rev: string) => request<Revision>(`/sessions/${id}/revisions/${rev}`),
+  decide: (id: string, rev: string, decision: "accept" | "reject") =>
+    request<SessionState>(`/sessions/${id}/proposals/${rev}/${decision}`, { json: { author: "user" } }),
   create: (prompt: string, images: ImageUpload[] = []) => request<SessionState>("/sessions", { json: images.length ? { prompt, images } : { prompt } }),
   addImages: (id: string, body: { images: ImageUpload[]; text?: string }) => request<unknown>(`/sessions/${id}/images`, { json: body }),
   answers: (id: string, body: { answers: { questionId: string; value: string }[]; acceptRecommended?: boolean }) =>
@@ -113,6 +116,8 @@ export function useSession(id: string) {
       if (ev.type === "state") {
         setConnection("open");
         const prev = qc.getQueryData<SessionState>(sessionKey(id));
+        // A GET already in flight can still resolve with the pre-build snapshot.
+        void qc.cancelQueries({ queryKey: sessionKey(id), exact: true });
         qc.setQueryData(sessionKey(id), ev.state);
         if (prev?.phase !== ev.state.phase) qc.invalidateQueries({ queryKey: ["sessions"] });
         const len = ev.state.transcript.length;
@@ -147,6 +152,10 @@ export function useSessionActions(id: string) {
   const optimisticRunning = () =>
     qc.setQueryData<SessionState>(sessionKey(id), (s) => (s ? { ...s, running: true } : s));
   return {
+    decide: useMutation({
+      mutationFn: ({ rev, decision }: { rev: string; decision: "accept" | "reject" }) => api.decide(id, rev, decision),
+      onSettled: invalidate,
+    }),
     answers: useMutation({
       mutationFn: (body: Parameters<typeof api.answers>[1]) => api.answers(id, body),
       onError: invalidate,

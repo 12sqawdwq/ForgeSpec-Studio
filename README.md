@@ -16,6 +16,20 @@ New sessions on a fresh browser profile use the Night theme. Use **Appearance** 
 
 ## What it does
 
+`lookup_standard` retrieves catalog evidence before design selection. For example, designation `6307` returns the checked GB/T 276 bearing row (35 mm bore, 80 mm outside diameter, 21 mm width) and its ISO 15 generator path. A handbook reference alone does not imply build support.
+
+Catalog substitutions require an explicit answer. For example, asking for M14 mounting bolts on UCP208 stops at the Ø13 mm mounting hole; the geometry rule gives M12. Accepting the alternative records both thread sizes and the source without changing the original brief or approving a build.
+
+The [session API](contract/api.ts) records design edits and their derived dimensions together. Compare two revisions or undo the latest edit without losing the earlier build's artifacts.
+
+If another harness edits the same session, a stale edit returns `409`. Fetch the current session and retry against its new revision without restarting the harness.
+
+Export a session as a [`.forgespec` project folder](harness/README.md#offline-project-folders) to reopen its design, catalog decisions, anchored comments and build files offline. Agent messages are off by default.
+
+Anchor comments to a part, instance, parameter, interface or 3D point. Each thread keeps its original revision. The model sees open threads during revision and can reply; only a person can resolve them.
+
+Send a change request to revise a finished design. Lock a dimension or protect the design so model edits need explicit acceptance. For [human build review](harness/README.md#human-build-review), create the session with `requiresApproval: true`. A signature covers one revision and one build job; a replacement needs a new review.
+
 For a four-ear wheel hub, the geometry service can build an exterior reference envelope for comparison with photographs. It does not model the bearing internals or establish a fit.
 
 A visible round top cover and four wheel studs can be modeled separately from the metal hub body without guessing connector contacts or thread specifications.
@@ -34,7 +48,7 @@ Answers about image features carry across planning rounds. If the planner cannot
 
 ## Start from an image
 
-Attach a drawing, sketch or photo in the workbench. The brief can be empty. Set `DASHSCOPE_API_KEY` in the harness environment to enable image reading; see [vision settings](.env.example).
+Attach a drawing, sketch or photo in the workbench. The brief can be empty. Set `DASHSCOPE_API_KEY` to enable the default image reader or select a [hosted or local vision model](harness/README.md#model-roles).
 
 A number read from an instrument in a photo is not a user-supplied dimension. Confirm the specific parameter before using that reading as a design input.
 
@@ -312,12 +326,14 @@ brief ─► decompose into an assembly of standard and custom parts
       ─► build (STEP, GLB, STL, 2D drawing) ─► self-checks ─► up to 2 repair rounds ─► report
 ```
 
-A language model (DeepSeek by default) only decomposes the brief and talks to the user. Deterministic Python code decides what is missing, looks up standards, places parts from their mates, builds the geometry with build123d and runs the checks.
+A language model (DeepSeek by default) proposes parts and edits, and asks about missing inputs. Geometry compares catalog candidates against the brief. For example, a request for ISO 4017 bolts can match an installed M6 and M8 bolt without forcing them to share a size. If the request refers to one bolt, the user can choose its part ID. Choosing a substitute proposes a change; only accepting it records the new requirement. A selected part can still lack an assembly input, such as the installed offset of a carriage. Required gaps block the build.
+
+Build checks belong to a job and design revision. In sessions that require approval, a human reviews that pair before signing. A successful build alone does not verify an unmodelled condition such as brake release clearance. A saved `.forgespec` project lets you inspect the design history and existing job files offline without rerunning the model or geometry.
 
 | Directory | What it is |
 | --- | --- |
 | [`web/`](web/README.md) | React workbench: assembly tree, 3D viewer and 2D drawing, parameter sources, questions, checks, downloads |
-| [`harness/`](harness/README.md) | Node service that runs the loop on `pi-agent-core` |
+| [`harness/`](harness/README.md) | Shared TypeScript session engine and its REST + SSE adapter |
 | [`geometry/`](geometry/README.md) | Python service: standards, part families, gap analysis, placement, geometry, checks, drawings |
 | [`contract/api.ts`](contract/api.ts) | REST + SSE contract shared by `web/` and `harness/` |
 
@@ -338,6 +354,8 @@ With a design model key configured, try:
 ```
 
 Plain `pnpm dev` runs the workbench against a built-in mock, without the backend.
+
+In the connected workbench, preview, checks and downloads identify their build revision even when a newer design has gaps. A catalog substitute such as ISO 4017 for a requested GB/T 5782 is a proposal: reject it to keep the design, or accept it to build without signing off.
 
 Tests: `cd geometry && uv run pytest`, `cd harness && npm run typecheck && npm test`, `cd web && pnpm test:e2e`. On pushes to `main` and on pull requests, [CI](.github/workflows/ci.yml) checks the gallery with the harness, runs CAD tests in parallel groups, runs standards tests separately and runs P17 acceptance with the harness. The web job checks types. The handbook suite runs end to end on demand (`eval.yml`, needs the `DEEPSEEK_API_KEY` secret).
 

@@ -1,81 +1,37 @@
 // REST + SSE routes from contract/api.ts.
-import { randomUUID } from "node:crypto";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { HTTPException } from "hono/http-exception";
 import { streamSSE } from "hono/streaming";
-import { type AcceptanceRequest, checkImageUploads, MAX_IMAGE_BYTES, MAX_IMAGES_PER_SESSION, type SessionEvent } from "../../contract/api.ts";
-import { parseStandardBrief } from "./fastpath.ts";
-import { type Deps, DesignSession, newInternal, newState } from "./loop.ts";
+import { MAX_IMAGE_BYTES, MAX_IMAGES_PER_SESSION, type SessionEvent } from "../../contract/api.ts";
+import { createHarness, HarnessError } from "./core/harness.ts";
+import type { Deps, DesignSession } from "./core/loop.ts";
+import { StaleRevision } from "./core/revisions.ts";
+export { imagesOnlyPrompt } from "./core/harness.ts";
 
 const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json|drawing\.svg)$/;
 // Every image at the size limit, base64-encoded, plus room for the rest of the body.
 const IMAGE_BODY_LIMIT = Math.ceil((MAX_IMAGES_PER_SESSION * MAX_IMAGE_BYTES * 4) / 3) + 1024 * 1024;
 const GEOMETRY_FILE: Record<string, string> = { glb: "model.glb", step: "model.step", stl: "model.stl", "report.json": "report.json", "drawing.svg": "drawing.svg" };
 
-const pendingObservation = (s: DesignSession) => s.state.images.some((i) => !i.observation);
-const observationConflict = { error: "all images must be observed before continuing the design" };
-
-export const imagesOnlyPrompt = (n: number) => `按附图（${n} 张）反求这个零件`;
-
-const acceptanceError = "acceptance must be { caseId: string; probes: { requirementId: string; measure: object }[] }";
-/** undefined when absent, null when malformed. Probes carry what to measure, never expected values. */
-function acceptanceRequest(v: unknown): AcceptanceRequest | undefined | null {
-  if (v === undefined) return undefined;
-  const a = v as AcceptanceRequest;
-  const ok = typeof a?.caseId === "string" && a.caseId.length > 0 && Array.isArray(a.probes) &&
-    a.probes.every((p) => typeof p?.requirementId === "string" && p.measure !== null && typeof p.measure === "object" && !("expected" in p));
-  return ok ? { caseId: a.caseId, probes: a.probes.map(({ requirementId, measure }) => ({ requirementId, measure })) } : null;
-}
+const body = (c: Context) => c.req.json().catch(() => ({}));
 
 export function createApp(deps: Deps) {
   const sessions = new Map<string, DesignSession>();
-  const background = new Set<Promise<unknown>>();
-  const track = (p: Promise<unknown>) => {
-    const t = p.catch((err) => console.error("session run failed:", err)).finally(() => background.delete(t));
-    background.add(t);
-  };
-
-  const get = (id: string): DesignSession | undefined => {
-    let s = sessions.get(id);
-    if (!s) {
-      const row = deps.store.load(id);
-      if (!row) return undefined;
-      s = new DesignSession(deps, row.state, row.internal, row.messages);
-      sessions.set(id, s);
-    }
-    return s;
-  };
-
-  async function start(s: DesignSession) {
-    const images = s.state.images;
-    if (images.length) {
-      s.log({ role: "user", text: s.state.prompt, images: images.map((i) => i.id) });
-      await s.observe(images);
-      s.setPhase("decompose");
-    }
-    const spec = parseStandardBrief(s.state.prompt);
-    if (spec) {
-      const a = await deps.geo.analyze(spec);
-      if (a.ready) {
-        if (!images.length) s.state.transcript.push({ role: "user", text: s.state.prompt, at: new Date().toISOString() });
-        s.state.transcript.push({ role: "tool", tool: "lookup_standard", text: `lookup_standard: ${a.design.parts[0].standard?.standard} ${a.design.parts[0].standard?.designation} from the standards table (no agent run)`, at: new Date().toISOString() });
-        s.applyAnalysis(a);
-        await s.buildNow("standard-part brief: built in code without the agent");
-        const failed = s.state.build?.checks.filter((c) => c.status === "fail").length ?? 0;
-        const p = a.design.parts[0];
-        s.state.running = false;
-        s.state.transcript.push({ role: "assistant", text: `已按 ${p.standard?.standard} 生成 ${p.standard?.designation}（${Object.entries(p.standard?.attributes ?? {}).map(([k, v]) => `${k} ${v}`).join("，")}），尺寸全部取自标准表；${failed ? `${failed} 项检查未通过` : "检查全部通过"}。`, at: new Date().toISOString() });
-        s.save();
-        s.emitState();
-        return;
-      }
-    }
-    await s.run(s.state.prompt, { log: !images.length });
-  }
-
+  const harness = createHarness(deps, sessions);
   const app = new Hono();
+  app.onError((err, c) => {
+    if (err instanceof StaleRevision) return c.json({ error: err.message }, 409);
+    if (err instanceof HarnessError) return c.json(err.details, err.status);
+    if (err instanceof HTTPException) return err.getResponse();
+    console.error(err);
+    return c.text("Internal Server Error", 500);
+  });
 
-  app.get("/api/health", (c) => c.json({ ok: true, model: deps.model.name }));
+  const describe = (m: Deps["model"]) => ({ name: m.name, toolCalling: m.toolCalling, vision: m.model.input.includes("image"), contextWindow: m.model.contextWindow });
+  app.get("/api/health", (c) => c.json({ ok: true, model: deps.model.name, roles: {
+    design: describe(deps.model), reviewer: describe(deps.reviewer ?? deps.model), vision: deps.vision?.registered ? describe(deps.vision.registered) : deps.vision ? { name: deps.vision.model } : null,
+  } }));
 
   const imageBodyLimit = bodyLimit({
     maxSize: IMAGE_BODY_LIMIT,
@@ -83,71 +39,64 @@ export function createApp(deps: Deps) {
   });
 
   app.post("/api/sessions", imageBodyLimit, async (c) => {
-    const body = await c.req.json().catch(() => ({}));
-    const acceptance = acceptanceRequest(body?.acceptance);
-    if (acceptance === null) return c.json({ error: acceptanceError }, 400);
-    const checked = checkImageUploads(body?.images);
-    if (!checked.ok) return c.json({ error: checked.error, image: checked.image }, checked.status);
-    // A session may start from images alone; the brief then asks for the part they show.
-    const prompt = String(body?.prompt ?? "").trim() || (checked.images.length ? imagesOnlyPrompt(checked.images.length) : "");
-    if (!prompt) return c.json({ error: "prompt or images are required" }, 400);
-    const s = new DesignSession(deps, newState(randomUUID(), prompt, deps.model.name), { ...newInternal(), ...(acceptance ? { acceptance } : {}) });
-    s.state.images = deps.store.addImages(s.state.id, checked.images);
-    sessions.set(s.state.id, s);
-    s.state.running = true;
-    s.save();
-    track(
-      start(s).catch((err) => {
-        Object.assign(s.state, { phase: "error", running: false, error: err instanceof Error ? err.message : String(err) });
-        s.save();
-        s.emitState();
-      }),
-    );
-    return c.json(s.state);
+    return c.json(harness.createSession(await body(c)));
   });
 
-  app.get("/api/sessions", (c) => c.json({ sessions: deps.store.list() }));
+  app.get("/api/sessions", (c) => c.json({ sessions: harness.listSessions() }));
 
-  app.get("/api/sessions/:id", (c) => {
-    const s = get(c.req.param("id"));
-    return s ? c.json(s.state) : c.json({ error: "not found" }, 404);
+  app.get("/api/sessions/:id", (c) => c.json(harness.getSession(c.req.param("id"))));
+
+  app.get("/api/sessions/:id/comments", c => c.json({ comments: harness.comments(c.req.param("id")) }));
+  app.post("/api/sessions/:id/comments", async c => c.json(harness.addComment(c.req.param("id"), await body(c)), 201));
+  app.post("/api/sessions/:id/comments/:cid/reply", async c => c.json(harness.replyComment(c.req.param("id"), c.req.param("cid"), await body(c))));
+  app.post("/api/sessions/:id/comments/:cid/resolve", async c => c.json(harness.resolveComment(c.req.param("id"), c.req.param("cid"), await body(c))));
+
+  app.post("/api/sessions/:id/review", async c => c.json(harness.review(c.req.param("id"), await body(c))));
+
+  app.get("/api/sessions/:id/revisions", c => c.json(harness.revisions(c.req.param("id"))));
+  app.post('/api/sessions/:id/lock_set', async c => c.json(harness.lockSet(c.req.param('id'), await body(c))));
+  app.post('/api/sessions/:id/cad-edits', async c => c.json(await harness.cadEdit(c.req.param('id'), await body(c))));
+  app.post('/api/sessions/:id/approve', async c => {
+    const request = await body(c);
+    return c.json(harness.approve(c.req.param('id'), request?.author, request?.baseRevision));
+  });
+  for (const decision of ['accept','reject'] as const) {
+    app.post(`/api/sessions/:id/proposals/:rev/${decision}`, async c => c.json(await harness.decide(c.req.param('id'), c.req.param('rev'), (await body(c))?.author, decision === 'accept')));
+  }
+  app.get("/api/sessions/:id/revisions/:rev", c => c.json(harness.revision(c.req.param("id"), c.req.param("rev"))));
+  app.get("/api/sessions/:id/diff", c => c.json(harness.diff(c.req.param("id"), c.req.query("from"), c.req.query("to"))));
+  app.post("/api/sessions/:id/undo", async c => {
+    const raw = await c.req.text();
+    let request;
+    try {
+      request = raw ? JSON.parse(raw) : {};
+    } catch {
+      throw new HarnessError(400, { error: "invalid undo request" });
+    }
+    if (!request || typeof request !== "object" || Array.isArray(request) || (request.baseRevision !== undefined && typeof request.baseRevision !== "string"))
+      throw new HarnessError(400, { error: "expected { baseRevision?: string }" });
+    return c.json(harness.undo(c.req.param("id"), request.baseRevision));
   });
 
   app.post("/api/sessions/:id/answers", async (c) => {
-    const s = get(c.req.param("id"));
-    if (!s) return c.json({ error: "not found" }, 404);
-    if (s.state.running) return c.json({ error: "session is running" }, 409);
-    const body = await c.req.json().catch(() => ({}));
-    if (pendingObservation(s)) return c.json(observationConflict, 409);
-    track(s.answer(Array.isArray(body?.answers) ? body.answers : [], Boolean(body?.acceptRecommended)));
+    await harness.answer(c.req.param("id"), await body(c));
     return c.body(null, 202);
   });
 
   app.post("/api/sessions/:id/messages", async (c) => {
-    const s = get(c.req.param("id"));
-    if (!s) return c.json({ error: "not found" }, 404);
-    const text = String((await c.req.json().catch(() => ({})))?.text ?? "").trim();
-    if (pendingObservation(s)) return c.json(observationConflict, 409);
-    if (!text) return c.json({ error: "text is required" }, 400);
-    track(s.message(text));
+    const request = await body(c);
+    harness.message(c.req.param("id"), request?.text, { comments: request?.comments, redecompose: request?.redecompose === true });
     return c.body(null, 202);
   });
 
   app.post("/api/sessions/:id/images", imageBodyLimit, async (c) => {
-    const s = get(c.req.param("id"));
-    if (!s) return c.json({ error: "not found" }, 404);
-    const body = await c.req.json().catch(() => ({}));
-    if (s.state.running) return c.json({ error: "session is running" }, 409);
-    const checked = checkImageUploads(body?.images, s.state.images.length);
-    if (!checked.ok) return c.json({ error: checked.error, image: checked.image }, checked.status);
-    if (!checked.images.length) return c.json({ error: "images is required" }, 400);
-    track(s.addImages(checked.images, String(body?.text ?? "").trim()));
+    harness.addImages(c.req.param("id"), await body(c));
     return c.body(null, 202);
   });
 
   app.get("/api/sessions/:id/images/:imageId", (c) => {
     const id = c.req.param("id");
-    const file = get(id) && deps.store.imageFile(id, c.req.param("imageId"));
+    const file = harness.imageFile(id, c.req.param("imageId"));
     if (!file) return c.json({ error: "not found" }, 404);
     return new Response(new Uint8Array(file.data), {
       headers: {
@@ -161,40 +110,24 @@ export function createApp(deps: Deps) {
   });
 
   app.post("/api/sessions/:id/params", async (c) => {
-    const s = get(c.req.param("id"));
-    if (!s) return c.json({ error: "not found" }, 404);
-    const body = await c.req.json().catch(() => ({}));
-    if (pendingObservation(s)) return c.json(observationConflict, 409);
-    if (!body?.partId || !body?.name || body?.value === undefined) return c.json({ error: "partId, name and value are required" }, 400);
-    const errors = await s.setParam(String(body.partId), String(body.name), body.value);
-    return errors.length ? c.json({ error: errors.join("; ") }, 400) : c.body(null, 202);
+    await harness.setParam(c.req.param("id"), await body(c));
+    return c.body(null, 202);
   });
 
   app.post("/api/sessions/:id/build", async (c) => {
-    const s = get(c.req.param("id"));
-    if (!s) return c.json({ error: "not found" }, 404);
-    if (pendingObservation(s)) return c.json(observationConflict, 409);
-    if (s.state.running) return c.json({ error: "session is running" }, 409);
-    if (!s.state.design) return c.json({ gaps: [], error: "no design yet" }, 409);
-    const acceptance = acceptanceRequest((await c.req.json().catch(() => ({})))?.acceptance);
-    if (acceptance === null) return c.json({ error: acceptanceError }, 400);
-    if (acceptance) s.internal.acceptance = acceptance;
-    await s.reanalyze();
-    const gaps = s.state.gaps.filter((g) => g.required);
-    if (gaps.length) return c.json({ gaps }, 409);
-    track(s.buildNow());
+    await harness.build(c.req.param("id"), (await body(c))?.acceptance);
     return c.body(null, 202);
   });
 
   app.get("/api/sessions/:id/artifacts/:file", async (c) => {
     const id = c.req.param("id");
     const m = c.req.param("file").match(ARTIFACT);
-    if (!m || deps.store.buildSession(m[1]) !== id) return c.json({ error: "not found" }, 404);
-    const res = await deps.geo.file(m[1], GEOMETRY_FILE[m[2]]);
-    if (!res.ok) return c.json({ error: "not found" }, 404);
+    const artifact = m && await harness.artifact(id, m[1], GEOMETRY_FILE[m[2]]);
+    if (!artifact) return c.json({ error: "not found" }, 404);
+    const { res, checks } = artifact;
     if (m[2] === "report.json") {
       const report = await res.json();
-      return c.json({ ...report, checks: deps.store.reviewedChecks(m[1]) ?? report.checks }, 200, { "cache-control": "private, no-store" });
+      return c.json({ ...report, checks: checks ?? report.checks }, 200, { "cache-control": "private, no-store" });
     }
     return new Response(res.body, {
       headers: {
@@ -206,13 +139,13 @@ export function createApp(deps: Deps) {
   });
 
   app.get("/api/sessions/:id/events", (c) => {
-    const s = get(c.req.param("id"));
-    if (!s) return c.json({ error: "not found" }, 404);
+    const id = c.req.param("id");
+    const state = harness.getSession(id);
     return streamSSE(c, async (stream) => {
-      const queue: SessionEvent[] = [{ type: "state", state: s.state }];
+      const queue: SessionEvent[] = [{ type: "state", state }];
       let wake: (() => void) | undefined;
-      const off = s.subscribe((e) => {
-        queue.push(e.type === "state" ? { type: "state", state: structuredClone(e.state) } : e);
+      const off = harness.subscribe(id, (e) => {
+        queue.push(e);
         wake?.();
       });
       stream.onAbort(() => {
@@ -231,5 +164,5 @@ export function createApp(deps: Deps) {
     });
   });
 
-  return { app, sessions, idle: () => Promise.all([...background]) };
+  return { app, sessions, idle: harness.idle };
 }

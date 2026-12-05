@@ -16,6 +16,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from . import standards as S
+from . import library
 from . import survey
 from . import rules as RL
 from .rules import expr as rule_expr
@@ -115,6 +116,12 @@ class Params:
     def __init__(self, part: PartDef):
         self.user = {p.name: p for p in part.params if p.value not in (None, "")
                      and (p.source in ("user", "default") or (p.source == "derived" and (p.rule or "").startswith(INHERITED)))}
+        for p in part.params:
+            if p.source == 'standard' and (p.rule or '').startswith('Catalog row: '):
+                standard, _, key = p.rule.removeprefix('Catalog row: ').partition(':')
+                row = library.get(standard, key)
+                if row and p.value is not None and catalog_inputs(part.family, standard, row).get(p.name) == p.value:
+                    self.user[p.name] = p
         self.out: list[Param] = []
         self.values: dict[str, Any] = {}
 
@@ -143,7 +150,16 @@ def _material_class(material: str | None) -> str | None:
     return None
 
 
-def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part_ids: list[str] | None = None) -> dict[str, Any]:
+def catalog_inputs(family, standard, row):
+    if family == 'bearing_unit' and standard == 'GB/T 7810':
+        return {'unit_type': row['type'].replace('UEL', 'UC'), 'insert': 'UEL' if row['type'].startswith('UEL') else 'UC',
+                'size': row['designation'], 'bore_diameter_mm': row['d']}
+    if family == 'spline_joint' and standard == 'GB/T 1144':
+        return {'series': row['series'], 'designation': row['designation']}
+    return {}
+
+
+def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part_ids: list[str] | None = None, *, candidate=False) -> dict[str, Any]:
     """Analyze a design; subassemblies are flattened first. The result's design keeps the
     hierarchy; `flat` (only for hierarchical designs) is what build places and checks."""
     try:
@@ -204,7 +220,7 @@ def analyze(raw: dict[str, Any], images: list[dict] | None = None, affected_part
         _bore_fit_rules(ctx)
         _check_mates(ctx)
         _layout_axis_offsets(ctx)
-        _check_locating(ctx)
+        _check_locating(ctx, candidate=candidate)
         for part in ctx.design.parts:
             for p in part.params:
                 original = evidence.get((part.id, p.name))
@@ -1513,7 +1529,7 @@ def _model_chosen_size(ctx: Ctx, part: PartDef, pb: Params, std: str) -> bool:
     return True
 
 
-def _check_locating(ctx: Ctx) -> None:
+def _check_locating(ctx: Ctx, *, candidate=False) -> None:
     """Every instance must reach the root instance through mates, so placement never guesses."""
     if ctx.errors:
         return
@@ -1550,8 +1566,12 @@ def _check_locating(ctx: Ctx) -> None:
                         specific = dst.name.rstrip("s") in (part.family or "").split("_")
                         candidates.append((not specific, f"{kind}: {iid}.{src.name} to {target}.{dst.name}"))
             hints = "; ".join(hint for _, hint in sorted(candidates)[:3])
-            ctx.errors.append(f"Instance '{iid}' is not located: no mate chain connects it to the root instance '{root}'. "
-                              + (f"Check these frame-compatible candidates against the design intent: {hints}." if hints else LOCATING_HINT))
+            message = (f"Instance '{iid}' is not located: no mate chain connects it to the root instance '{root}'. "
+                       + (f"Check these frame-compatible candidates against the design intent: {hints}." if hints else LOCATING_HINT))
+            if candidate:
+                ctx.gap(None, f"placement:{iid}", "missing", message, True)
+            else:
+                ctx.errors.append(message)
     _check_shared_positions(ctx)
 
 

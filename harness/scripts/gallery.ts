@@ -6,11 +6,11 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { serve } from "@hono/node-server";
 import type { DesignSpec, Mate as ContractMate } from "../../contract/api.ts";
-import { GeometryClient } from "../src/geometry.ts";
-import { DesignSession, newInternal, newState } from "../src/loop.ts";
-import { modelFromEnv } from "../src/model.ts";
+import { GeometryClient } from "../src/core/geometry.ts";
+import { DesignSession, newInternal, newState } from "../src/core/loop.ts";
+import { loadModelRoles } from "../src/core/model.ts";
 import { createApp } from "../src/server.ts";
-import { Store } from "../src/store.ts";
+import { Store } from "../src/core/store.ts";
 
 type Part = DesignSpec["parts"][number];
 type Mate = [a: string, b: string, type: ContractMate["type"], extra?: Partial<Pick<ContractMate, "a" | "b" | "angle" | "offset">>];
@@ -622,7 +622,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 const store = new Store(join(out, "sessions.db"));
-const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), model: modelFromEnv(), store };
+const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), ...loadModelRoles(out), store };
 const manifest = [];
 const only = process.env.GALLERY_ONLY?.split(",");
 for (const cat of GALLERY) {

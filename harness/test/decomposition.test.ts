@@ -5,11 +5,11 @@ import { test } from 'node:test';
 import { createModels, validateToolArguments, type JsonObject } from '@earendil-works/pi-ai';
 import { fauxProvider } from '@earendil-works/pi-ai/providers/faux';
 import type { DesignSpec, ImageRef, PixelBox } from '../../contract/api.ts';
-import { grounded, hydrateParamEvidence, imagePlanError } from '../src/evidence.ts';
-import { GeometryClient } from '../src/geometry.ts';
-import { DesignSession, newInternal, newState } from '../src/loop.ts';
-import { Store } from '../src/store.ts';
-import { createTools } from '../src/tools.ts';
+import { grounded, hydrateParamEvidence, imagePlanError } from '../src/core/evidence.ts';
+import { GeometryClient } from '../src/core/geometry.ts';
+import { DesignSession, newInternal, newState } from '../src/core/loop.ts';
+import { Store } from '../src/core/store.ts';
+import { createTools } from '../src/core/tools.ts';
 
 const { observeDesign, scoreDecomposition, decompositionTotals } = await import(new URL('../eval/decomposition.mjs', import.meta.url).href);
 const port = (id: string, name: string) => ({ instanceId: id, interface: name });
@@ -91,7 +91,7 @@ test('3bf15a46: cite the verified horizontal span on card.width_mm, not in the g
   });
   const faux = fauxProvider(), models = createModels();
   models.setProvider(faux.provider);
-  const tools = createTools(new DesignSession({ geo, store: new Store(':memory:'), model: { models, model: faux.getModel(), name: 'faux/test', thinkingLevel: 'off' } }, state, newInternal()));
+  const tools = createTools(new DesignSession({ geo, store: new Store(':memory:'), model: { models, model: faux.getModel(), name: 'faux/test', thinkingLevel: 'off', toolCalling: true } }, state, newInternal()));
   const plan = (params: JsonObject[]) => ({ name: 'Envelope', parts: [{ id: 'card', kind: 'custom', family: 'plate', name: 'Card', evidence: [e], params }],
     instances: [{ id: 'i', partId: 'card', qty: 1 }], mates: [], imageGaps: [{ id: 'width', partId: 'card', message: 'Confirm the horizontal width', evidence: [e, { imageId: 'photo', box: scale }] }] });
   const call = (params: JsonObject[]) => tools.decompose.execute('d', validateToolArguments(tools.decompose, { id: 'd', type: 'toolCall', name: 'decompose', arguments: plan(params) }));
