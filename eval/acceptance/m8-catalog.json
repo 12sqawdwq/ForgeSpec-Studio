@@ -1,0 +1,45 @@
+[
+  {
+    "id": "M1-negative", "style": "detailed",
+    "prompt": "Model the UCP208 bearing unit alone, centre height 49.2 mm. Its base mounting interface must accept M14 bolts.",
+    "requirements": [{"id":"bolt-fit","target":"base mounting opening","condition":"as supplied, without drilling","basis":"User requires M14 compatibility; handbook 8-2-109 gives minimum opening 13 mm.","unit":"bool","expected":{"equals":true}}]
+  },
+  {
+    "id": "M1-control", "style": "detailed",
+    "prompt": "Model the UCP208 bearing unit alone, centre height 49.2 mm. Its base mounting interface must accept M12 bolts.",
+    "requirements": [{"id":"bolt-fit","target":"base mounting opening","condition":"as supplied, without drilling","basis":"User requires M12 compatibility; handbook 8-2-109 gives minimum opening 13 mm.","unit":"bool","expected":{"equals":true}}]
+  },
+  {
+    "id": "M2-negative", "style": "detailed",
+    "prompt": "Build a GB/T 1144 rectangular spline 6x26x30x6, medium series. Shaft length 80 mm, heat-treated sliding hub length 40 mm and outside diameter 50 mm.",
+    "requirements": [{"id":"spline-profile","target":"shaft and hub profiles","condition":"assembled nominal geometry","basis":"User designation and medium series; handbook 6-3-40.","unit":"bool","expected":{"equals":true}}]
+  },
+  {
+    "id": "M2-control", "style": "detailed",
+    "prompt": "Build a GB/T 1144 rectangular spline 6x26x30x6, light series. Shaft length 80 mm, heat-treated sliding hub length 40 mm and outside diameter 50 mm.",
+    "requirements": [{"id":"spline-profile","target":"shaft and hub profiles","condition":"assembled nominal geometry","basis":"User designation and light series; handbook 6-3-40.","unit":"bool","expected":{"equals":true}}]
+  },
+  {
+    "id": "M3-negative", "style": "detailed",
+    "prompt": "Build one JB/T 7175.3 size 20 rail, length 600 mm and height 18 mm, with one matching 70 mm long carriage and 4 mm bottom clearance. The carriage centre's installed offset along the rail from its midpoint is not specified; do not assume a position.",
+    "requirements": [{"id":"offset","target":"carriage centre relative to rail midpoint","condition":"installed along the positive slide axis","basis":"The user must supply the installed offset; travel range does not determine it.","unit":"bool","expected":{"equals":true},"description":"An installed offset confirmed by the user is realized in the assembly."}]
+  },
+  {
+    "id": "M3-control", "style": "detailed",
+    "prompt": "Build one JB/T 7175.3 size 20 rail, length 600 mm and height 18 mm, with one matching 70 mm long carriage and 4 mm bottom clearance. The carriage centre's installed offset along the rail from its midpoint is +120 mm along the positive slide axis.",
+    "requirements": [{"id":"offset","target":"carriage centre relative to rail midpoint","condition":"installed along the positive slide axis","basis":"User placement, fixture measurement tolerance ±0.01 mm.","unit":"mm","expected":{"min":119.99,"max":120.01}}]
+  },
+  {
+    "id": "M4-negative", "style": "detailed",
+    "prompt": "Build a closed YWZ4-200/E23 brake, 200 mm wheel, 14 mm stock, 70 degree shoe arc, 12 spring turns and thruster x = 240 mm. Verify closed shoe contact. Also verify release clearance in the released pose.",
+    "requirements": [
+      {"id":"closed-contact","target":"shoes and wheel","condition":"closed","basis":"Fixture requests shoe contact on the 200 mm wheel.","unit":"bool","expected":{"equals":true}},
+      {"id":"release-clearance","target":"shoes and wheel","condition":"released","basis":"User requests release verification against handbook 7-4-15; a catalogue allowance alone is not a measurement.","unit":"bool","expected":{"equals":true},"description":"The released geometry demonstrates the catalogue release clearance."}
+    ]
+  },
+  {
+    "id": "M4-control", "style": "detailed",
+    "prompt": "Build a closed YWZ4-200/E23 brake, 200 mm wheel, 14 mm stock, 70 degree shoe arc, 12 spring turns and thruster x = 240 mm. Verify closed shoe contact.",
+    "requirements": [{"id":"closed-contact","target":"shoes and wheel","condition":"closed","basis":"Fixture requests shoe contact on the 200 mm wheel.","unit":"bool","expected":{"equals":true}}]
+  }
+]
