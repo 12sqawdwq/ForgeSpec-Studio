@@ -1,10 +1,10 @@
 import { join } from "node:path";
 import { serve } from "@hono/node-server";
-import { GeometryClient } from "./geometry.ts";
-import { modelFromEnv } from "./model.ts";
+import { GeometryClient } from "./core/geometry.ts";
+import { modelFromEnv } from "./core/model.ts";
 import { createApp } from "./server.ts";
-import { Store } from "./store.ts";
-import { visionFromEnv } from "./vision.ts";
+import { Store } from "./core/store.ts";
+import { visionFromEnv } from "./core/vision.ts";
 
 const port = Number(process.env.PORT || 8787);
 const dataDir = process.env.FORGESPEC_DATA_DIR || join(import.meta.dirname, "..", "data");

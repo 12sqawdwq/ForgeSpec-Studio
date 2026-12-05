@@ -11,7 +11,7 @@ import {
   type ImageObservation,
   type ImageRef,
   type PixelBox,
-} from "../../contract/api.ts";
+} from "../../../contract/api.ts";
 
 export interface VisionConfig {
   url: string; // chat completions endpoint

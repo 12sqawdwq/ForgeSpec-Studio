@@ -2,6 +2,29 @@
 
 Node + TypeScript service that runs the design loop for the web workbench. It implements the REST + SSE contract in `contract/api.ts` with one `pi-agent-core` `Agent` per design session (DeepSeek through `@earendil-works/pi-ai/providers/deepseek`) and calls the geometry service for everything deterministic.
 
+## Use the session engine without HTTP
+
+`createHarness` in `src/core/harness.ts` exposes `createSession`, `getSession`, `listSessions`, `answer`, `message`, `addImages`, `setParam`, `build`, and `subscribe`. Commands start the same background runs as the HTTP routes. Read the current snapshot with `getSession(id)` and subscribe to later events with `subscribe(id, listener)`; the return value unsubscribes. Rejected commands throw `HarnessError` with the status and details used by the HTTP adapter.
+
+```ts
+import { startGeometry } from "./src/core/geometry.ts";
+import { createHarness } from "./src/core/harness.ts";
+import { modelFromEnv } from "./src/core/model.ts";
+import { Store } from "./src/core/store.ts";
+
+const { geo, close } = await startGeometry(); // requires `uv sync` in geometry/
+try {
+  const harness = createHarness({ geo, store: new Store("data/sessions.db"), model: modelFromEnv() });
+  const { id } = harness.createSession({ prompt: "M10x50 hex bolt" });
+  await harness.idle();
+  console.log(harness.getSession(id).build);
+} finally {
+  await close();
+}
+```
+
+To use an existing geometry service, pass `new GeometryClient(url)` instead; the caller does not own that service. The web server uses this mode.
+
 ## Run
 
 Image clarification answers are stored by gap ID with the session. Both model questions and fallback suggestions skip answered IDs; an answer alone does not clear a geometry gap.
@@ -31,13 +54,13 @@ npm test             # faux-provider loop tests; starts geometry/.venv's uvicorn
 
 ## How the loop works
 
-- `src/loop.ts`: the phase machine (decompose → parametrize → clarify → build → check → done). Code moves the phase after each tool result and gives the model only that phase's tools. `beforeToolCall` refuses `build` while required gaps remain and lets `ask_user` reference only gap IDs returned by `analyze_gaps` (at most 3 per round); `ask_user` ends the run. `transformContext` collapses old tool results to one line and appends the current design and gap list. If the model stops early, the harness nudges once and then finishes the deterministic phases in code.
+- `src/core/loop.ts`: the phase machine (decompose → parametrize → clarify → build → check → done). Code moves the phase after each tool result and gives the model only that phase's tools. `beforeToolCall` refuses `build` while required gaps remain and lets `ask_user` reference only gap IDs returned by `analyze_gaps` (at most 3 per round); `ask_user` ends the run. `transformContext` collapses old tool results to one line and appends the current design and gap list. If the model stops early, the harness nudges once and then finishes the deterministic phases in code.
 - Failing checks send the session back to parametrize with the failures, for up to 2 repair rounds per run; code rebuilds and re-checks after each repair. If checks still fail, the session ends in `done` with the failing checks kept in `build.checks` and a transcript entry.
 - Image checks supplement numeric checks and drawing review. Geometry projects the built STL from the labelled or confidently observed view (side means left). For photos the reviewer estimates azimuth, elevation and roll; projection is orthographic, not a calibrated perspective reconstruction. Detail crops and unreliable poses have no comparison verdict. The reviewer compares the original and render together for silhouettes, features and relative placement. An isolated transparent CAD screenshot also permits a scale-normalized mask comparison (IoU below 0.75 or a different number of visible openings fails). Unavailable or invalid reviews are warnings, never matches. Each job's report includes these checks and per-parameter image evidence and measurement uncertainty when supplied; absent uncertainty is null, not zero.
-- `src/tools.ts`: `decompose`, `lookup_standard`, `set_params`, `analyze_gaps`, `ask_user`, `build`, `check`; each calls the geometry service. `decompose` accepts joint mates (`revolute`, `prismatic`, with `offset`, `angle`, `limits`), params with source `default` for sizes the model proposes, `chosen_by_model` on standard parts, and `out_of_scope` for briefs that are not mechanical designs (the session ends in `error` with the reason).
+- `src/core/tools.ts`: `decompose`, `lookup_standard`, `set_params`, `analyze_gaps`, `ask_user`, `build`, `check`; each calls the geometry service. `decompose` accepts joint mates (`revolute`, `prismatic`, with `offset`, `angle`, `limits`), params with source `default` for sizes the model proposes, `chosen_by_model` on standard parts, and `out_of_scope` for briefs that are not mechanical designs (the session ends in `error` with the reason).
 - Dimension and fit answers (`POST /answers`) are written back as `user` params, then the assembly is analyzed again. An `image.unresolved` question instead needs an explicit plan decision; accepting recommended dimensions does not authorize omitting a feature. A question's `regions` identify its original images and pixel boxes. Follow-up views append evidence, refresh measurements on matched parts only, then recheck constraints across the whole assembly.
-- Standard-part-only briefs (for example `M10x50 六角头螺栓 8.8 级`) are parsed in `src/fastpath.ts` and built without calling the model.
-- `src/store.ts`: sessions (state, harness bookkeeping, agent messages) in SQLite via `node:sqlite`; a session is restored by assigning the stored messages to `agent.state.messages`.
+- Standard-part-only briefs (for example `M10x50 六角头螺栓 8.8 级`) are parsed in `src/core/fastpath.ts` and built without calling the model.
+- `src/core/store.ts`: sessions (state, harness bookkeeping, agent messages) in SQLite via `node:sqlite`; a session is restored by assigning the stored messages to `agent.state.messages`.
 - Images: `POST /api/sessions` accepts a brief, images or both. `POST /api/sessions/:id/images` adds a later batch with an optional note. `checkImageUploads` validates PNG, JPEG or WebP signatures and the per-file and per-session limits before storage. `GET /api/sessions/:id/images/:imageId` returns the original bytes from the session's image directory next to SQLite.
 - Observation: the harness sends each unread image to Qwen via the drawing review's OpenAI-compatible client (`DASHSCOPE_API_KEY`). Each image has its own observation and transcript entry; the design model sees text rather than image bytes. Text boxes locate the lettering; scale reference boxes locate physical spans in original-image pixels. Optional `axis`, `planar`, `standard`, `designation` and `field` describe candidate references, not verified dimensions. A plan may cite a scale reference box only from an `imageGap` (for example, a ruler whose ticks or unit cannot be read); parts and param spans cite feature or text boxes. A part without its own `evidence` is refused with the field to set and the feature boxes its params already cite; the harness does not copy a param box onto the part. Right after observation the harness sends each photo with a ruler to geometry's `/scale/verify` with the original bytes and stores each result as the ruler's `check`, logging it as `scale check …`; the model cannot set `check`. If the check cannot run, every ruler in that photo is marked unverified (fallback), so it scales nothing. Missing vision configuration or an invalid reply after two retries leaves the session in `error`. While any image is unread, messages, answers, parameter edits and builds return 409. A later image batch retries unread images and keeps successful observations. A batch without text reruns gap analysis on the existing design without calling the design model.
 - `decompose` cites features and printed callouts by `{ imageId, box }` on parts and parameters. Boxes use original pixels. A parameter can cite several views; `axis: "x" | "y"` denotes the physical span of the feature, not the printed text. Printed `n×Ø11` gives `clearance_diameter_mm=11` and a count, not a thread size. A pixel span alone is submitted as `value: null, source: "missing"`.

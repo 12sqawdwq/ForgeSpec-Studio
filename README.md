@@ -317,7 +317,7 @@ A language model (DeepSeek by default) only decomposes the brief and talks to th
 | Directory | What it is |
 | --- | --- |
 | [`web/`](web/README.md) | React workbench: assembly tree, 3D viewer and 2D drawing, parameter sources, questions, checks, downloads |
-| [`harness/`](harness/README.md) | Node service that runs the loop on `pi-agent-core` |
+| [`harness/`](harness/README.md) | Shared TypeScript session engine and its REST + SSE adapter |
 | [`geometry/`](geometry/README.md) | Python service: standards, part families, gap analysis, placement, geometry, checks, drawings |
 | [`contract/api.ts`](contract/api.ts) | REST + SSE contract shared by `web/` and `harness/` |
 

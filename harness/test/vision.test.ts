@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import type { DesignSpec, ImageRef } from "../../contract/api.ts";
-import { applyImageEvidence, grounded, imagePlanError } from "../src/evidence.ts";
-import { imageSize, observeImage, parseObservation, parseReview, reviewPrompt } from "../src/vision.ts";
+import { applyImageEvidence, grounded, imagePlanError } from "../src/core/evidence.ts";
+import { imageSize, observeImage, parseObservation, parseReview, reviewPrompt } from "../src/core/vision.ts";
 
 test("parseReview strips code fences and needs issues to fail", () => {
   assert.deepEqual(parseReview('```json\n{"verdict":"fail","issues":["飞轮悬空"],"summary":"x"}\n```'), { verdict: "fail", issues: ["飞轮悬空"], summary: "x" });

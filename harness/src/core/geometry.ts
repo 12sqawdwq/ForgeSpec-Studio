@@ -1,5 +1,34 @@
 // HTTP client for the internal geometry service (geometry/forgespec_geo/server.py).
-import type { AcceptanceProbe, BuildResult, Check, DesignSpec, FeatureEdgeCheck, Gap, ImageObservation, ImageRef, Question, ScaleCheck } from "../../contract/api.ts";
+import { spawn } from "node:child_process";
+import { join, resolve } from "node:path";
+import { createInterface } from "node:readline";
+import type { AcceptanceProbe, BuildResult, Check, DesignSpec, FeatureEdgeCheck, Gap, ImageObservation, ImageRef, Question, ScaleCheck } from "../../../contract/api.ts";
+
+/** Start an owned service on a free loopback port. The caller must close it on shutdown. */
+export async function startGeometry() {
+  const cwd = resolve(import.meta.dirname, "../../../geometry");
+  const child = spawn(join(cwd, ".venv/bin/uvicorn"), ["forgespec_geo.server:app", "--host", "127.0.0.1", "--port", "0", "--no-use-colors", "--log-level", "info"], { cwd, stdio: ["ignore", "ignore", "pipe"] });
+  const lines = createInterface({ input: child.stderr });
+  const closed = new Promise<void>((done) => child.once("close", () => done()));
+  const close = () => { child.kill(); return closed; };
+  const ready = Promise.withResolvers<GeometryClient>();
+  child.once("error", ready.reject);
+  closed.then(() => ready.reject(new Error("geometry exited before startup")));
+  const timeout = setTimeout(() => ready.reject(new Error("geometry startup timed out")), 60_000);
+  lines.on("line", (line: string) => {
+    const url = /Uvicorn running on (http:\/\/127\.0\.0\.1:\d+)/.exec(line)?.[1];
+    if (url) ready.resolve(new GeometryClient(url));
+    else console.error(line);
+  });
+  try {
+    return { geo: await ready.promise, close };
+  } catch (err) {
+    await close();
+    throw err;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 export interface Analysis {
   design: DesignSpec;

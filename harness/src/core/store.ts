@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import type { Check, CheckedImage, ImageRef, Phase, SessionState } from "../../contract/api.ts";
+import type { Check, CheckedImage, ImageRef, Phase, SessionState } from "../../../contract/api.ts";
 import type { Internal } from "./loop.ts";
 
 export interface StoredSession {

@@ -13,7 +13,7 @@ import type {
   SessionEvent,
   SessionState,
   TranscriptEntry,
-} from "../../contract/api.ts";
+} from "../../../contract/api.ts";
 import { applyImageEvidence } from "./evidence.ts";
 import type { Analysis, BuildOut, GeometryClient } from "./geometry.ts";
 import type { ModelConfig } from "./model.ts";

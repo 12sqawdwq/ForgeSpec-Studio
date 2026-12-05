@@ -1,7 +1,7 @@
 // CAD tools exposed to the model. Each execute() is one call to the geometry service plus
 // bookkeeping in the session; phase transitions live in loop.ts.
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
-import type { DesignSpec, ImageEvidence, ImageRef, Phase, Question } from "../../contract/api.ts";
+import type { DesignSpec, ImageEvidence, ImageRef, Phase, Question } from "../../../contract/api.ts";
 import { MAX_SAME_PLAN_REJECTIONS, partQty, type DesignSession } from "./loop.ts";
 import { BODY_ONLY, hydrateParamEvidence, imagePlanError } from "./evidence.ts";
 

@@ -5,11 +5,11 @@ import { test } from 'node:test';
 import { createModels, validateToolArguments, type JsonObject } from '@earendil-works/pi-ai';
 import { fauxProvider } from '@earendil-works/pi-ai/providers/faux';
 import type { DesignSpec, ImageRef, PixelBox } from '../../contract/api.ts';
-import { grounded, hydrateParamEvidence, imagePlanError } from '../src/evidence.ts';
-import { GeometryClient } from '../src/geometry.ts';
-import { DesignSession, newInternal, newState } from '../src/loop.ts';
-import { Store } from '../src/store.ts';
-import { createTools } from '../src/tools.ts';
+import { grounded, hydrateParamEvidence, imagePlanError } from '../src/core/evidence.ts';
+import { GeometryClient } from '../src/core/geometry.ts';
+import { DesignSession, newInternal, newState } from '../src/core/loop.ts';
+import { Store } from '../src/core/store.ts';
+import { createTools } from '../src/core/tools.ts';
 
 const { observeDesign, scoreDecomposition, decompositionTotals } = await import(new URL('../eval/decomposition.mjs', import.meta.url).href);
 const port = (id: string, name: string) => ({ instanceId: id, interface: name });

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { modelFromEnv } from "../src/model.ts";
+import { modelFromEnv } from "../src/core/model.ts";
 
 test("selects a Bailian Token Plan model without changing the DeepSeek default", () => {
   assert.equal(modelFromEnv({}).name, "deepseek/deepseek-flash");

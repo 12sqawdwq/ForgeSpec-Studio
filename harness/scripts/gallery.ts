@@ -6,11 +6,11 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { serve } from "@hono/node-server";
 import type { DesignSpec, Mate as ContractMate } from "../../contract/api.ts";
-import { GeometryClient } from "../src/geometry.ts";
-import { DesignSession, newInternal, newState } from "../src/loop.ts";
-import { modelFromEnv } from "../src/model.ts";
+import { GeometryClient } from "../src/core/geometry.ts";
+import { DesignSession, newInternal, newState } from "../src/core/loop.ts";
+import { modelFromEnv } from "../src/core/model.ts";
 import { createApp } from "../src/server.ts";
-import { Store } from "../src/store.ts";
+import { Store } from "../src/core/store.ts";
 
 type Part = DesignSpec["parts"][number];
 type Mate = [a: string, b: string, type: ContractMate["type"], extra?: Partial<Pick<ContractMate, "a" | "b" | "angle" | "offset">>];

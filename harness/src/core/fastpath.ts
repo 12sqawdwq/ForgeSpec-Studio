@@ -1,6 +1,6 @@
 // Standard-part-only briefs ("M10x50 六角头螺栓 8.8 级") skip the agent: parse the brief into a
 // one-part DesignSpec in code. Anything that mentions a custom part or an assembly returns null.
-import type { DesignSpec } from "../../contract/api.ts";
+import type { DesignSpec } from "../../../contract/api.ts";
 
 const CUSTOM_WORDS =
   /块|板|法兰|支架|轴(?!承)|套|座|壳|盖|架|装配|组件|机构|安装|固定|连接|配合|和|与|及|并|加上|带|assembly|bracket|plate|block|flange|shaft|housing|mount|with|and/i;
