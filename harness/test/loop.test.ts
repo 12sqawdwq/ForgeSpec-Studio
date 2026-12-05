@@ -9,13 +9,16 @@ import { after, before, test } from "node:test";
 import sharp from "sharp";
 import { createModels } from "@earendil-works/pi-ai";
 import { fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { MAX_IMAGE_BYTES, type SessionState } from "../../contract/api.ts";
+import { MAX_IMAGE_BYTES, type Revision, type RevisionEdit, type SessionState } from "../../contract/api.ts";
 import { parseStandardBrief } from "../src/core/fastpath.ts";
 import { GeometryClient } from "../src/core/geometry.ts";
+import { createHarness } from "../src/core/harness.ts";
 import { DesignSession, MAX_TOOL_CALLS, newInternal, newState } from "../src/core/loop.ts";
 import { createTools } from "../src/core/tools.ts";
 import { createApp } from "../src/server.ts";
 import { Store } from "../src/core/store.ts";
+import { StaleRevision } from "../src/core/revisions.ts";
+import { recompareSubstitution } from "../src/core/selection.ts";
 import { compareInput, imageCamera, reviewDrawing, type VisionConfig } from "../src/core/vision.ts";
 
 const GEO_PORT = 18788 + Math.floor(Math.random() * 1000);
@@ -43,12 +46,26 @@ function setup(dbName: string, vision?: VisionConfig) {
   const models = createModels();
   models.setProvider(faux.provider);
   const store = new Store(join(tmp, dbName));
-  const deps = { geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`), model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const }, store, vision };
+  const deps = { geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`), model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const, toolCalling: true }, store, vision };
   return { faux, store, deps, ...createApp(deps) };
 }
 
 const json = (body: unknown) => ({ method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 const call = (name: string, args: object = {}) => fauxAssistantMessage(fauxToolCall(name, args as any), { stopReason: "toolUse" });
+
+test("lookup_standard exposes the filtered catalog evidence and its uncut count", async () => {
+  const { deps } = setup("candidates.db");
+  const session = new DesignSession(deps, newState("lookup", "guide rail", "faux/test"), newInternal());
+  const reply = await createTools(session).lookup_standard.execute("lookup", { query: "guide rail", interfaces: ["slide", "bolt_holes"], limit: 1 });
+  const message = reply.content[0];
+  assert.ok(message.type === "text");
+  const data = JSON.parse(message.text.slice(message.text.indexOf("\n") + 1));
+  assert.equal(data.total, 2);
+  assert.equal(data.truncated, true);
+  assert.deepEqual(data.exact, []);
+  assert.equal(data.approximate.length, 1);
+  assert.match(data.approximate[0].family, /^linear_(rail|carriage)$/);
+});
 
 const BLOCK_DECOMPOSITION = {
   name: "安装块",
@@ -62,6 +79,98 @@ const BLOCK_DECOMPOSITION = {
   mates: [{ id: "m1", a: { instanceId: "screws", interface: "head_seat" }, b: { instanceId: "block", interface: "holes" }, type: "fastened" }],
 };
 const GAPS = ["block:edge_distance_mm:missing", "screw:thread_into:missing"];
+
+test("human review binds the current job even when a rebuild keeps the same head", async () => {
+  const { app, idle, deps } = setup("human-review.db");
+  const { id } = await (await app.request("/api/sessions", json({ prompt: "M10x50 hex bolt", requiresApproval: true }))).json();
+  await idle();
+  const url = `/api/sessions/${id}`;
+  const state = await (await app.request(url)).json() as SessionState;
+  assert.equal(state.phase, "review");
+  const request = { revisionId: state.head, jobId: state.build!.jobId, author: { kind: "user", id: "engineer" }, decision: "approve" };
+  const reopened = createApp(deps).app;
+  assert.equal((await reopened.request(`${url}/review`, json({ ...request, decision: "comment", comment: "Check this fit" }))).status, 200);
+  assert.equal((await (await reopened.request(url)).json()).build.signOff, undefined);
+  const current = createApp(deps);
+  assert.equal((await current.app.request(`${url}/build`, json({}))).status, 202);
+  await current.idle();
+  const rebuilt = await (await current.app.request(url)).json() as SessionState;
+  assert.equal(rebuilt.head, state.head);
+  assert.notEqual(rebuilt.build!.jobId, request.jobId);
+  for (const api of [reopened, current.app]) assert.equal((await api.request(`${url}/review`, json(request))).status, 409);
+  request.jobId = rebuilt.build!.jobId;
+  assert.equal((await current.app.request(`${url}/review`, json({ ...request, author: { kind: "model", id: "agent" } }))).status, 400);
+  assert.equal((await current.app.request(`${url}/review`, json(request))).status, 200);
+  const approved = await (await createApp(deps).app.request(url)).json();
+  assert.equal(approved.phase, "done");
+  assert.equal(approved.build.signOff.jobId, request.jobId);
+  assert.equal(approved.build.signOff.revisionId, request.revisionId);
+  assert.deepEqual(approved.approval, { baseRevision: state.head, author: "engineer" });
+  const session = current.sessions.get(id)!;
+  const analysis = await deps.geo.analyze(structuredClone(session.state.design));
+  analysis.design.name += " revised";
+  session.applyAnalysis(analysis, { baseRevision: state.head, author: { kind: "model", id: "designer" }, reason: "Rename" });
+  const proposal = session.state.revisions.at(-1)!;
+  assert.equal(proposal.status, "proposed");
+  assert.equal(session.state.head, state.head);
+  assert.equal((await current.app.request(`${url}/proposals/${proposal.id}/accept`, json({ author: "engineer" }))).status, 200);
+  assert.equal(session.state.head, proposal.id);
+  assert.equal(session.state.phase, "review");
+  assert.equal(session.state.build?.signOff, undefined);
+  assert.equal((await current.app.request(`${url}/review`, json({ ...request, revisionId: proposal.id }))).status, 409);
+});
+
+test("revision obligations survive unrelated edits and require an exact job check even without probes", async () => {
+  const { app, idle, sessions, deps } = setup("review-obligations.db");
+  const { id } = await (await app.request("/api/sessions", json({ prompt: "M10x50 hex bolt", requiresApproval: true }))).json();
+  await idle();
+  const session = sessions.get(id)!;
+  const url = `/api/sessions/${id}`;
+  for (const checkId of [null, "other_part:brep", "iso_4017:brep"]) {
+    const analysis = await deps.geo.analyze(structuredClone(session.state.design));
+    session.applyAnalysis(analysis, { baseRevision: session.state.head, author: { kind: "system", id: "catalog" }, reason: "Record BRep obligation", requiredChecks: [{ requirementId: "valid-solid", checkId }] });
+    analysis.design.name += " revision";
+    session.applyAnalysis(analysis);
+    await session.buildNow();
+    const state = session.state;
+    const revision = await (await app.request(`${url}/revisions/${state.head}`)).json();
+    assert.deepEqual(revision.requiredChecks, [{ requirementId: "valid-solid", checkId }]);
+    const response = await app.request(`${url}/review`, json({ revisionId: state.head, jobId: state.build!.jobId, author: { kind: "user", id: "reviewer" }, decision: "approve" }));
+    assert.equal(response.status, checkId === "iso_4017:brep" ? 200 : 409);
+  }
+});
+
+test("closed brake contact cannot sign off a passive or Chinese release request without probes", async () => {
+  for (const [i, extra] of ["", "Release clearance must be verified.", "请确认松闸间隙。"].entries()) {
+    const { app, idle, faux } = setup(`brake-signoff-${i}.db`);
+    const params = Object.entries({ diameter_mm: 200, stock_mm: 14, shoe_angle_deg: 70, spring_turns: 12, thruster_x_mm: 240 }).map(([name, value]) => ({ name, value }));
+    faux.setResponses([call('decompose', { name: 'brake', parts: [{ id: 'shoe', name: 'brake', family: 'shoe_brake', kind: 'custom', params }], instances: [{ id: 'i', partId: 'shoe', qty: 1 }], mates: [] }), call('analyze_gaps'), call('build'), call('check'), fauxAssistantMessage(fauxText('done'))]);
+    const { id } = await (await app.request('/api/sessions', json({ prompt: `Closed YWZ4-200/E23. Verify closed shoe contact. ${extra}`, requiresApproval: true }))).json();
+    await idle();
+    const url = `/api/sessions/${id}`;
+    const state = await (await app.request(url)).json() as SessionState;
+    assert.equal(state.build?.checks.find(c => c.id === 'shoe:shoe_contacts_wheel')?.status, 'pass');
+    const revision = await (await app.request(`${url}/revisions/${state.head}`)).json();
+    assert.deepEqual(revision.requiredChecks, [{ requirementId: 'closed-contact', checkId: 'shoe:shoe_contacts_wheel' }, ...(extra ? [{ requirementId: 'release-clearance', checkId: null }] : [])]);
+    const response = await app.request(`${url}/review`, json({ revisionId: state.head, jobId: state.build!.jobId, author: { kind: 'user', id: 'reviewer' }, decision: 'approve' }));
+    assert.equal(response.status, extra ? 409 : 200);
+  }
+});
+
+test("failed CAD checks and absent requested measurements cannot be signed", async () => {
+  for (const failure of ["cad", "evidence"]) {
+    const { deps } = setup(`review-${failure}.db`);
+    const { app, idle } = createApp({ ...deps, cadReview: async () => [{ scope: "cad", program: "inspection", id: "fit", status: failure === "cad" ? "fail" : "pass", message: "fit inspection" }] });
+    const acceptance = { caseId: "fit", probes: [{ requirementId: "absent", measure: { kind: "check", id: "unknown" } }] };
+    const { id } = await (await app.request("/api/sessions", json({ prompt: "M10x50 hex bolt", requiresApproval: true, ...(failure === "evidence" && { acceptance }) }))).json();
+    await idle();
+    const url = `/api/sessions/${id}`;
+    const state = await (await app.request(url)).json();
+    assert.equal(state.phase, failure === "cad" ? "done" : "review");
+    assert.equal(state.build.checks.find((c: { scope: string }) => c.scope === "cad").program, "inspection");
+    assert.equal((await app.request(`${url}/review`, json({ revisionId: state.head, jobId: state.build.jobId, author: { kind: "user", id: "reviewer" }, decision: "approve" }))).status, 409);
+  }
+});
 
 test("unscaled views retain the selected stepped body or the evidenced assembly and its unresolved lug", async () => {
   const { deps } = setup("scope.db");
@@ -197,7 +306,7 @@ test("the same image-plan rejection five times in a row ends the run instead of 
 });
 
 test("mounting block: clarify with recommended answers, then build with passing checks", async () => {
-  const { faux, app, idle, deps } = setup("e2e.db");
+  const { faux, app, idle, deps, sessions } = setup("e2e.db");
   let shapedContext = "";
   faux.setResponses([
     call("decompose", BLOCK_DECOMPOSITION),
@@ -252,16 +361,18 @@ test("mounting block: clarify with recommended answers, then build with passing 
   assert.equal(faux.getPendingResponseCount(), 0);
   const observed = (b: SessionState["build"]) => b?.acceptanceEvidence?.evidence.map((e) => "observed" in e ? [e.requirementId, e.observed, e.source.split(" ")[0]] : [e.requirementId, e.missing]);
   const first = s.build.jobId;
+  const firstDesign = s.design;
+  const firstRevision = s.head;
+  assert.equal(s.build.revisionId, firstRevision);
   assert.deepEqual(observed(s.build), [["edge", 10, first], ["fit", "pass", first]]);
 
   // Evidence belongs to the job it measured: a changed design drops it until the next build measures again.
+  const editedStates: SessionState[] = [];
+  const off = sessions.get(s.id)!.subscribe(e => { if (e.type === 'state') editedStates.push(structuredClone(e.state)); });
   assert.equal((await app.request(`/api/sessions/${s.id}/params`, json({ partId: "block", name: "edge_distance_mm", value: 15 }))).status, 202);
+  off();
   s = (await (await app.request(`/api/sessions/${s.id}`)).json()) as SessionState;
-  assert.equal(s.build?.jobId, first);
-  assert.equal(s.build?.acceptanceEvidence, undefined);
-  assert.equal((await app.request(`/api/sessions/${s.id}/build`, { method: "POST" })).status, 202);
-  await idle();
-  s = (await (await app.request(`/api/sessions/${s.id}`)).json()) as SessionState;
+  assert.ok(editedStates.some(e => e.head !== firstRevision && e.build?.jobId === first && !e.build.acceptanceEvidence));
   assert.ok(s.build && s.build.jobId !== first);
   assert.deepEqual(observed(s.build), [["edge", 15, s.build.jobId], ["fit", "pass", s.build.jobId]]);
   assert.equal((await app.request(`/api/sessions/${s.id}/build`, json({ acceptance: { caseId: "x", probes: [{ requirementId: "edge", measure: {}, expected: 10 }] } }))).status, 400);
@@ -277,6 +388,298 @@ test("mounting block: clarify with recommended answers, then build with passing 
   assert.equal(again.phase, "done");
   assert.equal(again.build?.jobId, s.build.jobId);
   assert.ok(restored.sessions.get(s.id));
+  assert.equal(deps.store.buildRevision(first), firstRevision);
+  assert.equal(deps.store.buildRevision(s.build.jobId), s.head);
+  const undo = await restored.app.request(`/api/sessions/${s.id}/undo`, json({ baseRevision: s.head }));
+  assert.equal(undo.status, 200);
+  const reverted = await undo.json() as SessionState;
+  assert.deepEqual(reverted.design, firstDesign);
+  assert.equal(reverted.revisions.at(-1)?.parent, s.head);
+});
+
+test('installed bolts are verified per part, with answerable scope and substitution decisions', async () => {
+  const spec = JSON.parse(readFileSync(new URL('../../geometry/tests/fixtures/inline4_full.json', import.meta.url), 'utf8'));
+  const { deps } = setup('installed-bolts.db');
+  for (const [id, prompt] of Object.entries({
+    exact: 'Use ISO 4017 bolts on this engine',
+    ambiguous: 'Use an ISO 4017 bolt on this engine',
+    mismatch: 'Use ISO 4017 M8 bolts on this engine',
+  })) {
+    const s = new DesignSession(deps, newState(id, prompt, 'test'), newInternal());
+    const a = await s.compare(spec);
+    assert.deepEqual(a.selection!.candidates.map(r => [r.partId, r.row]), [['cap_bolt', 'M8'], ['pan_bolt', 'M6']]);
+    if (id === 'exact') {
+      assert.ok(a.ready);
+      assert.equal(s.state.head, 'r1');
+      assert.deepEqual(a.design, (await deps.geo.analyze(spec)).design);
+      continue;
+    }
+    assert.equal(s.state.head, null);
+    const [q] = s.state.questions;
+    const option = q.options.find(o => o.value.includes('pan_bolt'))!;
+    await s.answerSelection([{ questionId: q.id, value: option.value }]);
+    const entry = deps.store.revision(id, 'r1')!;
+    if (id === 'ambiguous') {
+      assert.equal(s.state.head, 'r1');
+      assert.equal(entry.revision.selection?.chosen.row, 'pan_bolt: ISO 4017 M6');
+      assert.equal((await s.compare(entry.snapshot.design)).selection?.chosen?.row, option.value);
+    } else {
+      assert.equal(s.state.head, null);
+      assert.equal(entry.revision.status, 'proposed');
+      const current = await deps.geo.analyze(entry.snapshot.design, [], undefined, prompt);
+      const checked = await recompareSubstitution(s, current, entry.revision);
+      assert.deepEqual(checked.selection?.confirmedSubstitution, {
+        original: { 'pan_bolt: ISO 4017 M6': { thread: 'M8' } }, accepted: { 'pan_bolt: ISO 4017 M6': { thread: 'M6' } },
+      });
+    }
+  }
+});
+
+test("a screw edit records the mating hole and rejects stale selection evidence", async () => {
+  const { deps, app } = setup("revision.db");
+  const state = newState("engine", "Review the bearing cap fasteners", "test");
+  const session = new DesignSession(deps, state, newInternal());
+  const spec = JSON.parse(readFileSync(new URL("../../geometry/tests/fixtures/inline4_full.json", import.meta.url), "utf8"));
+  const a = await deps.geo.analyze(spec);
+  const edit: RevisionEdit = { baseRevision: null, author: { kind: "user", id: "reviewer" }, reason: "Confirm catalog row", selection: {
+    requirements: [{ size: "M8" }], chosen: { family: "bolt", row: "ISO 4017 M8" }, catalogVersion: "test", candidates: [{ row: "ISO 4017 M8", verdict: "satisfied", reason: "size matches" }],
+  } };
+  session.applyAnalysis(a, edit);
+  const path = "/api/sessions/engine";
+  assert.equal((await app.request(`${path}/params`, json({ baseRevision: "r1", partId: "cap_bolt", name: "size", value: "M10" }))).status, 202);
+  assert.throws(() => session.applyAnalysis(a, { ...edit, baseRevision: "r1" }), StaleRevision);
+  assert.equal((await app.request(`${path}/undo`, json({ baseRevision: "r1" }))).status, 409);
+  assert.equal((await app.request(`${path}/undo`, { method: "POST", body: '{"baseRevision":' })).status, 400);
+  const list = await (await app.request(`${path}/revisions`)).json() as Pick<SessionState,"head"|"revisions">;
+  assert.equal(list.head, "r2");
+  assert.equal(list.revisions.length, 2);
+  const root = await (await app.request(`${path}/revisions/r1`)).json() as Revision;
+  assert.deepEqual(root.selection, edit.selection);
+  const revision = await (await app.request(`${path}/revisions/r2`)).json() as Revision;
+  assert.deepEqual(revision.changes.find(c => c.path.join("/") === "parts/cap/interfaces/bolt_holes/value"), {
+    path: ["parts", "cap", "interfaces", "bolt_holes", "value"], before: 9, after: 11,
+  });
+  assert.equal(revision.changes.find(c => c.path.join("/") === "parts/cap/params/main_cap_bolt_size/value")?.after, "M10");
+  const diff = await (await app.request(`${path}/diff?from=r1&to=r2`)).json() as Pick<Revision,"changes">;
+  assert.deepEqual(diff.changes, revision.changes);
+});
+
+test('anchored discussions persist across revision; only a human resolves them', async () => {
+  const { deps, app, faux, idle } = setup('comments.db');
+  const { id } = await (await app.request('/api/sessions', json({ prompt: 'M10x50 hex bolt' }))).json();
+  await idle();
+  const url = `/api/sessions/${id}`;
+  const post = (path: string, body: object) => app.request(`${url}/${path}`, json(body));
+  const state = await (await app.request(url)).json() as SessionState;
+  const part = state.design!.parts[0];
+  const anchor = { partId: part.id, instanceId: state.design!.assembly.instances[0].id, param: part.params[0].name, interface: part.interfaces[0].name, point: [1, 2, 3] };
+  const author = { kind: 'user', id: 'Lee' };
+  const body = { anchor, author, text: 'Inspect the seat', baseRevision: state.head };
+  assert.equal((await post('comments', { ...body, baseRevision: 'r0' })).status, 409);
+  for (const bad of [{...anchor, partId:'other'}, {...anchor, interface:'missing'}, {...anchor, point:[1,2]}, {param:anchor.param}]) {
+    assert.equal((await post('comments', { ...body, anchor:bad })).status, 400);
+  }
+  const c = await (await post('comments', body)).json();
+  const closed = await (await post('comments', { ...body, text:'Withdrawn request' })).json();
+  assert.equal((await post(`comments/${closed.id}/resolve`, { author })).status, 200);
+  const path = `comments/${c.id}`;
+  assert.equal((await post(`${path}/reply`, { author, text:'Keep the bore' })).status, 200);
+  assert.equal((await post(`${path}/resolve`, { author:{kind:'model',id:'agent'} })).status, 400);
+  let digest = '';
+  faux.setResponses([context => {
+    digest = JSON.stringify(context.messages);
+    return call('reply_comment', {commentId:c.id, text:'Seat checked'});
+  }, fauxAssistantMessage(fauxText('Done'))]);
+  await post('messages', { text:'Review the open threads' }); await idle();
+  assert.ok(digest.includes(c.id) && digest.includes('Keep the bore') && !digest.includes(closed.id));
+  assert.equal((await (await app.request(url)).json()).head, state.head);
+  assert.equal((await post('cad-edits', {baseRevision:state.head, author:'Lee', reason:'Rename bolt', operations:[{collection:'parts',op:'replace',id:part.id,value:{...part,name:'Reviewed bolt'}}]})).status, 200);
+  const reopened = createApp(deps).app;
+  assert.notEqual((await (await reopened.request(url)).json()).head, state.head);
+  const [saved] = (await (await reopened.request(`${url}/comments`)).json()).comments;
+  assert.equal(saved.revision, state.head);
+  assert.deepEqual(saved.anchor, anchor);
+  assert.equal(saved.status, 'open');
+  assert.deepEqual(saved.replies.map((r: {author:{kind:string};text:string}) => [r.author.kind,r.text]), [['user','Keep the bore'],['model','Seat checked']]);
+  const resolved = await (await reopened.request(`${url}/${path}/resolve`, json({author}))).json();
+  assert.equal(resolved.status, 'resolved');
+  assert.deepEqual(resolved.resolvedBy, author);
+});
+
+test('revise batches edits, protects locked dimensions and opens gaps without rebuilding', async () => {
+  const { deps, sessions, app, faux, idle } = setup('revise.db');
+  const s = new DesignSession(deps, newState('plate', 'mounting plate', 'faux/test'), newInternal());
+  sessions.set('plate', s);
+  const spec = JSON.parse(readFileSync(new URL('../../geometry/tests/fixtures/mounting_block.json', import.meta.url), 'utf8'));
+  spec.parts.pop(); spec.assembly.instances.pop(); spec.assembly.mates = [];
+  spec.parts[0].params.find((p: {name:string}) => p.name === 'hole_pattern').value = 'none';
+  s.applyAnalysis(await deps.geo.analyze(spec));
+  assert.deepEqual(await s.buildNow(), []);
+  const post = (path: string, data: object) => app.request(`/api/sessions/plate/${path}`, json(data));
+  const change = (name: string,value: string | number) => ({ partId: 'block_part', name, value });
+  const count = s.state.revisions.length;
+  const reason = 'Make the block 24 mm high and 68 mm wide';
+  faux.setResponses([call('set_params',{changes:[change('height_mm',24)]}),call('set_params',{changes:[change('width_mm',68)]}),call('analyze_gaps'),call('build'),call('check'),fauxAssistantMessage(fauxText('done'))]);
+  await post('messages',{text:reason}); await idle();
+  assert.equal(s.state.revisions.length, count + 1);
+  assert.equal(s.state.revisions.at(-1)?.reason, reason);
+  assert.match(s.state.transcript.at(-1)!.text, /height_mm.value：20 → 24/);
+  assert.match(s.state.transcript.at(-1)!.text, /width_mm.value：60 → 68/);
+  const base = s.state.head, job = s.state.build!.jobId;
+  assert.equal((await post('lock_set',{partId:'block_part',name:'height_mm',reason:'drawing',author:'Lee'})).status,200);
+  assert.equal((await post('params',change('height_mm',26))).status,409);
+  assert.equal((await post('approve',{baseRevision:base,author:'Lee'})).status,200);
+  faux.setResponses([call('set_params',{changes:[change('height_mm',26)]}),call('set_params',{changes:[change('width_mm',72)]}),call('analyze_gaps'),fauxAssistantMessage(fauxText('awaiting decision'))]);
+  await post('messages',{text:'Change width and height'}); await idle();
+  const proposal = s.state.revisions.at(-1)!;
+  assert.equal(proposal.status,'proposed');
+  assert.equal(s.state.head,base); assert.equal(s.state.build!.jobId,job);
+  assert.equal((await post(`proposals/${proposal.id}/accept`,{author:'Pat'})).status,200);
+  assert.equal(s.state.head,proposal.id); assert.notEqual(s.state.build!.jobId,job);
+  assert.deepEqual(s.state.approval,{baseRevision:base,author:'Lee'});
+  assert.equal(s.state.design!.parts[0].params.find(p => p.name === 'height_mm')!.value,24);
+  assert.equal(s.state.design!.parts[0].params.find(p => p.name === 'width_mm')!.value,72);
+  assert.equal((await post(`proposals/${proposal.id}/accept`,{author:'Pat'})).status,409);
+  const subsequentJob = s.state.build!.jobId;
+  faux.setResponses([call('set_params',{changes:[change('hole_pattern','corners')]}),call('analyze_gaps'),fauxAssistantMessage(fauxText('awaiting decision'))]);
+  await post('messages',{text:'Add corner holes'}); await idle();
+  assert.equal((await post(`proposals/${s.state.revisions.at(-1)!.id}/accept`,{author:'Pat'})).status,200);
+  assert.equal(s.state.phase,'clarify'); assert.ok(s.state.questions.length); assert.equal(s.state.build!.jobId,subsequentJob);
+});
+
+test('a stale harness refreshes after a conflict without replacing a running edit or its event stream', { timeout: 25000 }, async t => {
+  const a = setup('shared.db'), b = setup('shared.db');
+  const id = 'joint', url = `/api/sessions/${id}`;
+  const session = new DesignSession(a.deps, newState(id, id, 'test'), newInternal());
+  const spec = JSON.parse(readFileSync(new URL('../../geometry/tests/fixtures/mounting_block.json', import.meta.url), 'utf8'));
+  session.applyAnalysis(await a.deps.geo.analyze(spec));
+  const get = async (client: typeof a) => await (await client.app.request(url)).json() as SessionState;
+  const width = (client: typeof a, baseRevision: string, value: number) => client.app.request(`${url}/params`, json({ baseRevision, partId: 'block_part', name: 'width_mm', value }));
+  const initial = await get(b);
+  const stream = (await b.app.request(`${url}/events`)).body!.getReader();
+  t.after(() => stream.cancel());
+  await stream.read(); // initial SSE snapshot
+
+  const entered = Promise.withResolvers<void>(), release = Promise.withResolvers<void>();
+  const analyze = b.deps.geo.analyze.bind(b.deps.geo);
+  t.mock.method(b.deps.geo, 'analyze', async (...args: Parameters<typeof analyze>) => {
+    entered.resolve();
+    await release.promise;
+    return analyze(...args);
+  });
+  const pending = width(b, initial.head!, 66);
+  await entered.promise;
+  try {
+    assert.equal((await width(a, initial.head!, 70)).status, 202);
+    assert.equal((await get(b)).running, true);
+    assert.equal((await width(b, initial.head!, 72)).status, 409);
+  } finally { release.resolve(); }
+  assert.equal((await pending).status, 409);
+  const winner = await get(a);
+  assert.deepEqual(await get(b), winner);
+  assert.notEqual(winner.head, initial.head);
+  assert.equal((await width(b, initial.head!, 72)).status, 409);
+  assert.equal((await width(b, winner.head!, 72)).status, 202);
+  const final = await get(a);
+  assert.equal(final.design!.parts.find(p => p.id === 'block_part')!.params.find(p => p.name === 'width_mm')!.value, 72);
+  for (;;) {
+    const { done, value } = await stream.read();
+    assert.equal(done, false);
+    const data = new TextDecoder().decode(value).match(/^data: (.+)/m)?.[1];
+    if (data && JSON.parse(data).state?.head === final.head) break;
+  }
+});
+
+test('competing direct edits leave head unchanged and stale or locked proposals cannot apply', async () => {
+  const { deps, app, sessions } = setup('contention.db');
+  const spec = JSON.parse(readFileSync(new URL('../../geometry/tests/fixtures/mounting_block.json', import.meta.url), 'utf8'));
+  const s = new DesignSession(deps,newState('joint','joint','test'),newInternal());
+  sessions.set('joint',s);
+  s.applyAnalysis(await deps.geo.analyze(spec));
+  const post = (path: string,data: object) => app.request(`/api/sessions/joint/${path}`,json(data));
+  const width = (value:number,author:string) => post('params',{partId:'block_part',name:'width_mm',value,author});
+  await width(64,'Alex');
+  const base = s.state.head;
+  await width(70,'Bo');
+  const p = s.state.revisions.at(-1)!;
+  assert.equal(p.status,'proposed'); assert.equal(s.state.head,base);
+  await width(66,'Alex');
+  const current = s.state.head;
+  assert.notEqual(current,base);
+  assert.equal((await post(`proposals/${p.id}/accept`,{author:'Cal'})).status,409);
+  assert.equal((await post(`proposals/${p.id}/reject`,{author:'Cal'})).status,200);
+  assert.equal(s.state.head,current); assert.equal(deps.store.revision('joint',p.id)?.revision.status,'rejected');
+  await width(69,'Bo');
+  const open = s.state.revisions.at(-1)!;
+  await post('lock_set',{partId:'block_part',author:'Cal',reason:'released part'});
+  assert.equal((await post(`proposals/${open.id}/accept`,{author:'Cal'})).status,409);
+  const cad = await post('cad-edits',{baseRevision:current,author:'CAD',reason:'rename',operations:[{op:'replace',collection:'parts',id:'block_part',value:{...s.state.design!.parts[0],name:'new'}}]});
+  assert.equal(cad.status,409); assert.match(await cad.text(),/Cal/);
+  assert.equal(deps.store.load('joint')!.state.head,current);
+});
+
+test('catalog acceptance preserves the head, proposal and job on every refused decision', async () => {
+  for (const guard of ['stale', 'locked', 'missing comparison', 'still contradicted']) {
+    const { deps, app, idle } = setup(`${guard}.db`);
+    const { id } = await (await app.request('/api/sessions', json({prompt: 'M10x50 hex bolt', requiresApproval: true}))).json();
+    await idle();
+    const url = `/api/sessions/${id}`;
+    const state = async () => await (await app.request(url)).json() as SessionState;
+    const post = async (path: string, body: unknown) => {
+      const res = await app.request(url + path, json(body));
+      assert.ok(res.ok, await res.text());
+    };
+    const initial = await state(), part = initial.design!.parts[0];
+    await post('/params', {partId: part.id, name:'size', value:'M12', baseRevision:initial.head});
+    const [q] = (await state()).questions;
+    await post('/answers', {answers:[{questionId:q.id, value:q.options[0].value}]});
+    const pending = await state(), proposal = pending.revisions.at(-1)!;
+    assert.equal(proposal.status,'proposed');
+    assert.equal(pending.head, initial.head);
+    if (guard === 'stale') {
+      await post('/cad-edits',{author:'reviewer',baseRevision:initial.head,reason:'Rename original bolt',operations:[{op:'replace',collection:'parts',id:part.id,value:{...part,name:'Original bolt'}}]});
+      assert.notEqual((await state()).head, initial.head);
+    }
+    if (guard === 'locked') await post('/lock_set',{partId:part.id,author:'reviewer',reason:'Keep the bolt size'});
+    // Fault injection at the geometry boundary: rerun the original hard constraints without applying the offered choice.
+    const unresolved = Object.create(deps.geo) as GeometryClient;
+    unresolved.analyze = (design, images, affected, brief) => deps.geo.analyze(design, images, affected, brief);
+    const guarded = guard === 'missing comparison' ? {...deps,recompareSubstitution:undefined} : guard === 'still contradicted' ? {...deps,geo:unresolved} : deps;
+    const reader = createApp(guarded).app;
+    const before = await state();
+    const expected = {'stale':/base is no longer head/, 'locked':/locked by reviewer/, 'missing comparison':/requires a catalog recomparison/, 'still contradicted':/no longer supported/}[guard]!;
+    await assert.rejects(createHarness(guarded).decide(id, proposal.id, 'reviewer', true), expected);
+    const response = await reader.request(`${url}/proposals/${proposal.id}/accept`,json({author:'reviewer'}));
+    const reason = await response.text();
+    assert.equal(response.status,409,reason);
+    assert.match(reason, expected);
+    const after = await (await createApp(deps).app.request(url)).json() as SessionState;
+    assert.deepEqual([after.head,after.revisions,after.locks,after.build],[before.head,before.revisions,before.locks,before.build]);
+  }
+});
+
+test('substitution consent requires fresh comparison and records the human and exact base, not build approval', async () => {
+  const { deps, app, sessions } = setup('consent.db');
+  const s = new DesignSession(deps, newState('joint','M14 joint','test'),newInternal());
+  s.state.requiresApproval = true;
+  sessions.set('joint',s);
+  const a = await deps.geo.analyze(JSON.parse(readFileSync(new URL('../../geometry/tests/fixtures/mounting_block.json', import.meta.url),'utf8')));
+  s.applyAnalysis(a);
+  const baseRevision = s.state.head;
+  const substitution = { original:'M14', accepted:'M6' };
+  const proposal = s.propose(a,{baseRevision,reason:'Use catalog alternative',author:{kind:'model',id:'test'},selection:{chosen:{family:'screw',row:'M6'},requirements:[{size:'M14'}],catalogVersion:'fixture',candidates:[{key:'M6'}]}},substitution);
+  const url = `/api/sessions/joint/proposals/${proposal.id}/accept`;
+  assert.equal((await app.request(url,json({author:'Mae'}))).status,409);
+  assert.equal(s.state.head,baseRevision);
+  const {app: restored} = createApp({...deps,recompareSubstitution: async (_s, analysis, pending) => {
+    assert.deepEqual(pending.substitution,substitution);
+    return analysis;
+  }});
+  assert.equal((await restored.request(url,json({author:'Mae'}))).status,200);
+  const applied = deps.store.revision('joint',proposal.id)!.revision;
+  assert.deepEqual(applied.selection?.confirmedSubstitution,{...substitution,baseRevision,author:{kind:'user',id:'Mae'}});
+  assert.equal(deps.store.load('joint')!.state.approval,undefined);
+  assert.equal(deps.store.load('joint')!.state.build?.signOff, undefined);
 });
 
 test("standard-part brief builds in code without calling the model", async () => {
@@ -293,6 +696,64 @@ test("standard-part brief builds in code without calling the model", async () =>
 });
 
 const regressions = JSON.parse(readFileSync(new URL("../eval/regression.json", import.meta.url), "utf8"));
+
+test("a catalog substitute needs an explicit current answer; direct edits use the same gate", async () => {
+  const { app, deps, idle } = setup("catalog-confirm.db");
+  const { id } = await (await app.request("/api/sessions", json({ prompt: "GB/T 5782 M10x50 bolt" }))).json() as SessionState;
+  await idle();
+  const path = `/api/sessions/${id}`;
+  const state = async () => await (await app.request(path)).json() as SessionState;
+  const initial = await state();
+  assert.equal(initial.phase, "clarify");
+  assert.equal(initial.head, null);
+  assert.equal(initial.design, null);
+  assert.match(initial.questions[0].text, /GB\/T 5782 → ISO 4017/);
+  assert.equal((await app.request(`${path}/build`, json({}))).status, 409);
+  await app.request(`${path}/answers`, json({ acceptRecommended: true }));
+  assert.equal((await state()).head, null);
+  const q = initial.questions[0];
+  const answer = json({ answers: [{ questionId: q.id, value: q.options[0].value }] });
+  const other = createApp(deps).app;
+  await other.request(path);
+  assert.equal((await app.request(`${path}/answers`, answer)).status, 202);
+  assert.equal((await other.request(`${path}/answers`, answer)).status, 409);
+  assert.equal((await app.request(`${path}/answers`, answer)).status, 409);
+  assert.equal((await state()).revisions.length, 1);
+  assert.equal((await state()).head, null);
+  assert.equal((await state()).build, null);
+  assert.equal((await state()).revisions.at(-1)?.status, 'proposed');
+  assert.equal((await app.request(`${path}/proposals/r1/accept`, json({author:'Mae'}))).status, 200);
+  const revision = await (await app.request(`${path}/revisions/r1`)).json() as Revision;
+  assert.deepEqual(revision.selection?.confirmedSubstitution, { original: { standard: "GB/T 5782" }, accepted: { standard: "ISO 4017" }, author: { kind: "user", id: "Mae" }, baseRevision: null });
+  const selected = await state();
+  assert.equal(selected.build?.revisionId, 'r1');
+  assert.equal(selected.approval, undefined);
+  await app.request(`${path}/params`, json({ partId: selected.design!.parts[0].id, name: "size", value: "M12", baseRevision: "r1" }));
+  assert.equal((await state()).head, "r1");
+  assert.equal((await state()).design!.parts[0].standard!.designation, "M10x50");
+  assert.match((await state()).questions[0].text, /M10 → M12/);
+});
+
+test("decompose reports the UCP mounting conflict without committing a candidate", async () => {
+  const { deps } = setup("housing-selection.db");
+  const session = new DesignSession({...deps,recompareSubstitution}, newState("housing", "UCP208 centre height 4.92 cm with M14 mounting bolts", "test"), newInternal());
+  await createTools(session).decompose.execute("housing", { name: "mount", parts: [{ id: "p", name: "housing", kind: "custom", family: "bearing_unit" }], instances: [{ id: "i", partId: "p", qty: 1 }], mates: [] });
+  const [q] = session.state.questions;
+  assert.match(q.text, /M14 → M12 \(Ø13 mm\)/);
+  assert.equal(session.state.head, null);
+  await session.answer([{ questionId: q.id, value: q.options[0].value }]);
+  const { revision, snapshot } = deps.store.revision("housing", "r1")!;
+  assert.equal(revision.selection?.chosen.row, "UCP 208");
+  assert.equal(session.state.head, null);
+  await session.decide('r1','Mae',true);
+  assert.equal(session.state.design?.parts[0].params.find(p => p.name === "bolt_size")?.value, "M12");
+  const proposal = { ...revision, parent: session.state.head, status: "proposed" as const, substitution: { original: { thread: "M14" }, accepted: { thread: "M12" } } };
+  const analysis = await deps.geo.analyze(snapshot.design);
+  assert.equal((await recompareSubstitution(session, analysis, proposal)).selection?.chosen?.row, "UCP 208");
+  await assert.rejects(recompareSubstitution(session, analysis, { ...proposal, substitution: { ...proposal.substitution, accepted: { thread: "M16" } } }), /values have changed/);
+  assert.equal(session.state.head, "r1");
+});
+
 assert.ok(regressions.length, "no reviewed regression cases");
 for (const scenario of regressions) {
   test(`offline regression: ${scenario.id}`, async () => {

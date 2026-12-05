@@ -91,7 +91,7 @@ test('3bf15a46: cite the verified horizontal span on card.width_mm, not in the g
   });
   const faux = fauxProvider(), models = createModels();
   models.setProvider(faux.provider);
-  const tools = createTools(new DesignSession({ geo, store: new Store(':memory:'), model: { models, model: faux.getModel(), name: 'faux/test', thinkingLevel: 'off' } }, state, newInternal()));
+  const tools = createTools(new DesignSession({ geo, store: new Store(':memory:'), model: { models, model: faux.getModel(), name: 'faux/test', thinkingLevel: 'off', toolCalling: true } }, state, newInternal()));
   const plan = (params: JsonObject[]) => ({ name: 'Envelope', parts: [{ id: 'card', kind: 'custom', family: 'plate', name: 'Card', evidence: [e], params }],
     instances: [{ id: 'i', partId: 'card', qty: 1 }], mates: [], imageGaps: [{ id: 'width', partId: 'card', message: 'Confirm the horizontal width', evidence: [e, { imageId: 'photo', box: scale }] }] });
   const call = (params: JsonObject[]) => tools.decompose.execute('d', validateToolArguments(tools.decompose, { id: 'd', type: 'toolCall', name: 'decompose', arguments: plan(params) }));

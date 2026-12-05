@@ -6,6 +6,7 @@ import { streamSSE } from "hono/streaming";
 import { MAX_IMAGE_BYTES, MAX_IMAGES_PER_SESSION, type SessionEvent } from "../../contract/api.ts";
 import { createHarness, HarnessError } from "./core/harness.ts";
 import type { Deps, DesignSession } from "./core/loop.ts";
+import { StaleRevision } from "./core/revisions.ts";
 export { imagesOnlyPrompt } from "./core/harness.ts";
 
 const ARTIFACT = /^([A-Za-z0-9_-]+)\.(glb|step|stl|report\.json|drawing\.svg)$/;
@@ -20,13 +21,17 @@ export function createApp(deps: Deps) {
   const harness = createHarness(deps, sessions);
   const app = new Hono();
   app.onError((err, c) => {
+    if (err instanceof StaleRevision) return c.json({ error: err.message }, 409);
     if (err instanceof HarnessError) return c.json(err.details, err.status);
     if (err instanceof HTTPException) return err.getResponse();
     console.error(err);
     return c.text("Internal Server Error", 500);
   });
 
-  app.get("/api/health", (c) => c.json({ ok: true, model: deps.model.name }));
+  const describe = (m: Deps["model"]) => ({ name: m.name, toolCalling: m.toolCalling, vision: m.model.input.includes("image"), contextWindow: m.model.contextWindow });
+  app.get("/api/health", (c) => c.json({ ok: true, model: deps.model.name, roles: {
+    design: describe(deps.model), reviewer: describe(deps.reviewer ?? deps.model), vision: deps.vision?.registered ? describe(deps.vision.registered) : deps.vision ? { name: deps.vision.model } : null,
+  } }));
 
   const imageBodyLimit = bodyLimit({
     maxSize: IMAGE_BODY_LIMIT,
@@ -41,13 +46,46 @@ export function createApp(deps: Deps) {
 
   app.get("/api/sessions/:id", (c) => c.json(harness.getSession(c.req.param("id"))));
 
+  app.get("/api/sessions/:id/comments", c => c.json({ comments: harness.comments(c.req.param("id")) }));
+  app.post("/api/sessions/:id/comments", async c => c.json(harness.addComment(c.req.param("id"), await body(c)), 201));
+  app.post("/api/sessions/:id/comments/:cid/reply", async c => c.json(harness.replyComment(c.req.param("id"), c.req.param("cid"), await body(c))));
+  app.post("/api/sessions/:id/comments/:cid/resolve", async c => c.json(harness.resolveComment(c.req.param("id"), c.req.param("cid"), await body(c))));
+
+  app.post("/api/sessions/:id/review", async c => c.json(harness.review(c.req.param("id"), await body(c))));
+
+  app.get("/api/sessions/:id/revisions", c => c.json(harness.revisions(c.req.param("id"))));
+  app.post('/api/sessions/:id/lock_set', async c => c.json(harness.lockSet(c.req.param('id'), await body(c))));
+  app.post('/api/sessions/:id/cad-edits', async c => c.json(await harness.cadEdit(c.req.param('id'), await body(c))));
+  app.post('/api/sessions/:id/approve', async c => {
+    const request = await body(c);
+    return c.json(harness.approve(c.req.param('id'), request?.author, request?.baseRevision));
+  });
+  for (const decision of ['accept','reject'] as const) {
+    app.post(`/api/sessions/:id/proposals/:rev/${decision}`, async c => c.json(await harness.decide(c.req.param('id'), c.req.param('rev'), (await body(c))?.author, decision === 'accept')));
+  }
+  app.get("/api/sessions/:id/revisions/:rev", c => c.json(harness.revision(c.req.param("id"), c.req.param("rev"))));
+  app.get("/api/sessions/:id/diff", c => c.json(harness.diff(c.req.param("id"), c.req.query("from"), c.req.query("to"))));
+  app.post("/api/sessions/:id/undo", async c => {
+    const raw = await c.req.text();
+    let request;
+    try {
+      request = raw ? JSON.parse(raw) : {};
+    } catch {
+      throw new HarnessError(400, { error: "invalid undo request" });
+    }
+    if (!request || typeof request !== "object" || Array.isArray(request) || (request.baseRevision !== undefined && typeof request.baseRevision !== "string"))
+      throw new HarnessError(400, { error: "expected { baseRevision?: string }" });
+    return c.json(harness.undo(c.req.param("id"), request.baseRevision));
+  });
+
   app.post("/api/sessions/:id/answers", async (c) => {
-    harness.answer(c.req.param("id"), await body(c));
+    await harness.answer(c.req.param("id"), await body(c));
     return c.body(null, 202);
   });
 
   app.post("/api/sessions/:id/messages", async (c) => {
-    harness.message(c.req.param("id"), (await body(c))?.text);
+    const request = await body(c);
+    harness.message(c.req.param("id"), request?.text, { comments: request?.comments, redecompose: request?.redecompose === true });
     return c.body(null, 202);
   });
 

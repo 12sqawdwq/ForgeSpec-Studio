@@ -8,7 +8,7 @@ import { serve } from "@hono/node-server";
 import type { DesignSpec, Mate as ContractMate } from "../../contract/api.ts";
 import { GeometryClient } from "../src/core/geometry.ts";
 import { DesignSession, newInternal, newState } from "../src/core/loop.ts";
-import { modelFromEnv } from "../src/core/model.ts";
+import { loadModelRoles } from "../src/core/model.ts";
 import { createApp } from "../src/server.ts";
 import { Store } from "../src/core/store.ts";
 
@@ -622,7 +622,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 const store = new Store(join(out, "sessions.db"));
-const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), model: modelFromEnv(), store };
+const deps = { geo: new GeometryClient(process.env.FORGESPEC_GEOMETRY_URL || "http://127.0.0.1:8788"), ...loadModelRoles(out), store };
 const manifest = [];
 const only = process.env.GALLERY_ONLY?.split(",");
 for (const cat of GALLERY) {

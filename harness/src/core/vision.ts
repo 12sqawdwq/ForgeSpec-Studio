@@ -1,6 +1,7 @@
 // The OpenAI-compatible vision model (default qwen3.8-flash on DashScope): it reads the user's images
 // in the observe step, and reviews the 2D drawing as a secondary gate after every numeric check passes.
 import sharp from "sharp";
+import type { ModelConfig } from "./model.ts";
 import {
   FEATURE_KINDS,
   OBSERVED_KINDS,
@@ -13,11 +14,10 @@ import {
   type PixelBox,
 } from "../../../contract/api.ts";
 
-export interface VisionConfig {
+export type VisionConfig = { model: string; registered?: ModelConfig } & ({
   url: string; // chat completions endpoint
   key: string;
-  model: string;
-}
+} | { registered: ModelConfig; url?: never; key?: never });
 
 export interface VisionReview {
   verdict: "pass" | "fail";
@@ -83,6 +83,13 @@ async function visionImage(data: Uint8Array, mime: ImageMime) {
 
 /** One image and one instruction; returns the reply text. */
 async function ask(cfg: VisionConfig, url: string, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal; render?: string } = {}): Promise<string> {
+  if (cfg.url === undefined) {
+    const images = (opts.render ? [url, opts.render] : [url]).map(uri => ({ type: "image" as const, mimeType: uri.slice(5, uri.indexOf(";")), data: uri.slice(uri.indexOf(",") + 1) }));
+    const { models, model } = cfg.registered;
+    const reply = await models.completeSimple(model, { messages: [{ role: "user", timestamp: Date.now(), content: [...images, { type: "text", text }] }] }, { signal: opts.signal ?? AbortSignal.timeout(90_000) });
+    if (reply.stopReason === "error" || reply.stopReason === "aborted") throw new Error(reply.errorMessage || reply.stopReason);
+    return reply.content.filter(c => c.type === "text").map(c => c.text).join("");
+  }
   const res = await fetch(cfg.url, {
     method: "POST",
     signal: opts.signal ?? AbortSignal.timeout(90_000),

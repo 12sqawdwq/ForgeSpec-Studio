@@ -10,6 +10,8 @@ import type {
   ImageRef,
   Phase,
   Question,
+  Revision,
+  RevisionEdit,
   SessionEvent,
   SessionState,
   TranscriptEntry,
@@ -19,10 +21,16 @@ import type { Analysis, BuildOut, GeometryClient } from "./geometry.ts";
 import type { ModelConfig } from "./model.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
 import { compareInput, describeObservation, imageCamera, observeImage, reviewDrawing, type VisionConfig } from "./vision.ts";
-import type { Store } from "./store.ts";
+import type { Store, StoredSession } from "./store.ts";
+import { designDiff, patchDesign, StaleRevision } from "./revisions.ts";
 import { createTools, PHASE_TOOLS } from "./tools.ts";
 
 export interface Internal {
+  slideOffset?: number;
+  pendingSelection?: { design: DesignSpec; baseRevision: string | null; id: string };
+  selectionChoice?: { id: string; value: string };
+  selectionFingerprint?: string;
+  revise?: { reason: string; base: string | null; comments?: string[] };
   suggestions: Question[]; // analysis' suggested questions for required gaps
   analyzedGapIds: string[]; // gap ids the model has seen from analyze_gaps
   askedThisRun: boolean;
@@ -37,10 +45,13 @@ export interface Internal {
 }
 
 export interface Deps {
+  recompareSubstitution?: (s: DesignSession, analysis: Analysis, proposal: Revision) => Promise<Analysis>;
   geo: GeometryClient;
   model: ModelConfig;
+  reviewer?: ModelConfig;
   store: Store;
   vision?: VisionConfig; // drawing review after the numeric checks pass; off without a key
+  cadReview?: (jobId: string) => Promise<(Check & { scope: "cad"; program: string })[]>;
 }
 
 const MAX_QUESTIONS = 3;
@@ -115,9 +126,18 @@ export class DesignSession {
     this.agent.subscribe((e) => this.bridge(e));
   }
 
+  refresh({ state, internal, messages }: StoredSession) {
+    this.state = state;
+    this.internal = internal;
+    this.agent.state.messages = messages;
+    this.draft = undefined;
+    this.repairedJob = undefined;
+    this.emitState();
+  }
+
   // ---- phase machine -------------------------------------------------------------------
   phaseTools(): AgentTool<any>[] {
-    return PHASE_TOOLS[this.state.phase].map((n) => this.tools[n]);
+    return PHASE_TOOLS[this.state.phase].map((n) => this.tools[this.internal.revise && n === 'decompose' ? 'patch' : n]);
   }
 
   setPhase(phase: Phase) {
@@ -127,6 +147,8 @@ export class DesignSession {
 
   // ---- gate ------------------------------------------------------------------------------
   gate(name: string, args: any): { block: true; reason: string; terminate?: boolean } | undefined {
+    if (this.internal.pendingSelection && name !== "decompose" && name !== "lookup_standard") return { block: true, reason: "Catalog clarification is pending", terminate: true };
+    if (this.proposalThisRun) return { block: true, reason: 'Proposal awaits human consent', terminate: true };
     if (this.internal.askedThisRun) return { block: true, reason: "questions are pending; stop and wait for the user", terminate: true };
     this.internal.toolCalls = (this.internal.toolCalls ?? 0) + 1;
     if (this.internal.toolCalls > MAX_TOOL_CALLS) {
@@ -134,6 +156,14 @@ export class DesignSession {
       return { block: true, reason: `tool budget of ${MAX_TOOL_CALLS} calls for this run is used up; stop`, terminate: true };
     }
     if (!PHASE_TOOLS[this.state.phase].includes(name)) return { block: true, reason: `${name} is not available in phase ${this.state.phase}` };
+    if (name === 'set_params') for (const c of args?.changes ?? []) {
+      const lock = this.state.locks?.find(l => l.partId === c.partId && (!l.name || l.name === c.name));
+      if (lock) return { block: true, reason: `${lock.partId}.${lock.name ?? '*'} locked by ${lock.author}: ${lock.reason}` };
+    }
+    if (this.internal.revise && name === 'decompose') {
+      try { this.checkLocks(patchDesign(this.editDesign!, args?.operations)); }
+      catch (error) { return { block: true, reason: String(error) }; }
+    }
     const required = this.state.gaps.filter((g) => g.required);
     if (name === "build" && required.length) {
       return { block: true, reason: `build refused: required gaps remain: ${required.map((g) => g.id).join(", ")}` };
@@ -198,6 +228,8 @@ export class DesignSession {
 
   stateDigest(): string {
     const lines = [`phase: ${this.state.phase}; tools now: ${PHASE_TOOLS[this.state.phase].join(", ") || "none"}`];
+    if (this.internal.revise) lines.push(`Revision: ${JSON.stringify(this.internal.revise)}. Last checks: ${JSON.stringify(this.state.build?.checks ?? [])}. Use one batch for the requested changes.`);
+    if (this.internal.revise) lines.push(`Open design comments: ${JSON.stringify(this.state.comments.filter(c => c.status === "open"))}`);
     // The main model gets the vision model's observations as text, never the image content.
     if (this.state.images.length) {
       const label = (i: ImageRef) => (i.role ? `${i.name} (user says ${i.role})` : i.name);
@@ -238,10 +270,10 @@ export class DesignSession {
     return this.state.gaps.some((g) => ids.includes(g.id) && g.ruleId === "image.unresolved");
   }
 
-  questionRegions(gapIds: string[]): Pick<Question, "regions"> {
+  questionRegions(gapIds: string[], gaps = this.state.gaps, design = this.state.design): Pick<Question, "regions"> {
     const regions = new Map<string, NonNullable<Question["regions"]>[number]>();
-    for (const gap of this.state.gaps.filter((g) => gapIds.includes(g.id))) {
-      const part = this.state.design?.parts.find((p) => p.id === gap.partId);
+    for (const gap of gaps.filter((g) => gapIds.includes(g.id))) {
+      const part = design?.parts.find((p) => p.id === gap.partId);
       const param = part?.params.find((p) => p.name === gap.param);
       const evidence = gap.evidence?.length ? gap.evidence : param?.evidence?.length ? param.evidence : part?.evidence;
       for (const { imageId, box } of evidence ?? []) {
@@ -252,9 +284,92 @@ export class DesignSession {
     return regions.size ? { regions: [...regions.values()] } : {};
   }
 
-  applyAnalysis(a: Analysis) {
-    this.dropAcceptanceEvidence();
-    this.state.design = a.design;
+  private proposalThisRun = false;
+
+  private checkLocks(design: DesignSpec | null) {
+    for (const lock of this.state.locks ?? []) {
+      const protectedValue = (d: DesignSpec | null) => {
+        const part = d?.parts.find(p => p.id === lock.partId);
+        if (lock.name) return part?.params.find(p => p.name === lock.name)?.value;
+        const placements = d && [d.assembly, ...(d.assemblies ?? [])].flatMap(a => {
+          const instances = a.instances.filter(i => i.partId === lock.partId);
+          const mates = a.mates.filter(m => instances.some(i => i.id === m.a.instanceId || i.id === m.b.instanceId));
+          return instances.length ? [{ assembly: a.id, instances, mates }] : [];
+        });
+        return { part, placements };
+      };
+      if (designDiff(protectedValue(this.state.design), protectedValue(design)).length)
+        throw new StaleRevision(`${lock.partId}.${lock.name ?? '*'} locked by ${lock.author}: ${lock.reason}`);
+    }
+  }
+
+  propose(a: Analysis, edit: RevisionEdit, substitution?: Revision['substitution']) {
+    if (a.errors.length) throw new Error(a.errors.join('; '));
+    this.checkLocks(a.design);
+    const draft = { ...this.state, design: a.design, gaps: a.gaps };
+    this.deps.store.commit(draft, this.internal, this.agent.state.messages, edit, undefined, false, { live: this.state, substitution });
+    this.state.revisions = draft.revisions;
+    this.state.version = draft.version;
+    this.proposalThisRun = this.inAgentRun;
+    this.emitState();
+    return draft.revisions.at(-1)!;
+  }
+
+  async decide(id: string, authorId: string, accept: boolean) {
+    const entry = this.deps.store.revision(this.state.id, id);
+    if (!entry || entry.revision.status !== 'proposed') throw new StaleRevision('not an open proposal');
+    const { revision, snapshot } = entry;
+    const author = { kind: 'user' as const, id: authorId };
+    const edit: RevisionEdit = { author, baseRevision: this.state.head, reason: revision.reason, selection: revision.selection };
+    if (!accept) {
+      this.deps.store.commit(this.state, this.internal, this.agent.state.messages, edit, undefined, false, { id, accept });
+      this.emitState();
+      return;
+    }
+    if (revision.parent !== this.state.head) throw new StaleRevision('proposal base is no longer head');
+    this.checkLocks(snapshot.design);
+    const choice = this.internal.selectionChoice;
+    let a = await this.geo.analyze(snapshot.design, this.state.images, undefined, this.state.prompt, choice, this.internal.slideOffset);
+    a.catalogChoice = choice;
+    if (revision.substitution) {
+      if (!this.deps.recompareSubstitution || !revision.selection) throw new StaleRevision('substitution requires a catalog recomparison');
+      a = await this.deps.recompareSubstitution(this, a, revision);
+      edit.selection = { ...revision.selection, confirmedSubstitution: { ...revision.substitution, baseRevision: revision.parent, author } };
+    }
+    if (a.errors.length || designDiff(snapshot.design, JSON.parse(JSON.stringify(a.design))).length) throw new StaleRevision('candidate changed during reanalysis');
+    this.persistAnalysis(a, edit, id);
+    this.setPhase(a.gaps.some(g => g.required) ? 'clarify' : 'build');
+    await this.driveInCode();
+    this.save();
+  }
+
+  applyAnalysis(a: Analysis, edit: RevisionEdit = this.analysisEdit()) {
+    this.persistAnalysis(a, edit);
+  }
+
+  private persistAnalysis(a: Analysis, edit: RevisionEdit, acceptedId?: string) {
+    if (a.errors.length) throw new Error(a.errors.join("; "));
+    if (a.selection && !a.selection.chosen) throw new Error("unresolved catalog selection");
+    this.checkLocks(a.design);
+    const changes = designDiff(this.state.design, a.design);
+    if (!acceptedId && (changes.length || edit.selection) && ['model', 'user', 'cad'].includes(edit.author.kind)) {
+      const params = changes.filter(c => c.path[0] === 'parts' && c.path[2] === 'params').map(c => JSON.stringify(c.path.slice(0,4)));
+      let conflict = false;
+      for (let id = this.state.head; params.length && id && !conflict;) {
+        const { revision: r, snapshot } = this.deps.store.revision(this.state.id, id)!;
+        if (r.buildJobId || !r.parent) break;
+        if (r.author.id !== edit.author.id || r.author.kind !== edit.author.kind) conflict = r.changes.some(c => {
+          if ((c.path.length !== 4 && c.path[4] !== 'value') || !params.includes(JSON.stringify(c.path.slice(0,4)))) return false;
+          const param = snapshot.design?.parts.find(p => p.id === c.path[1])?.params.find(p => p.name === c.path[3]);
+          return param?.source === 'user' && param.value != null;
+        });
+        id = r.parent;
+      }
+      if ((this.state.approval && edit.author.kind === 'model') || conflict) {
+        this.propose(a, edit);
+        return;
+      }
+    }
     for (const part of a.design.parts) for (const param of part.params) for (const sample of param.measurement?.samples ?? []) {
       if (!sample.lowConfidence || param.source === "user") continue;
       const image = this.state.images.find(i => i.id === sample.imageId);
@@ -279,10 +394,85 @@ export class DesignSession {
         a.questions.unshift({ id, gapIds: [id], text, why: "The unit applies only to this ruler; its ticks and the object span are checked separately.", options: ["mm", "cm", "unknown"].map(value => ({ value, label: value })), allowOther: true });
       }
     }
-    this.state.gaps = a.gaps;
-    this.internal.suggestions = a.questions.filter(q => !q.gapIds.some(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id))).map((q) => ({ ...q, ...this.questionRegions(q.gapIds) }));
+    const suggestions = a.questions.filter(q => !q.gapIds.some(id => Object.hasOwn(this.internal.imageAnswers ?? {}, id))).map((q) => ({ ...q, ...this.questionRegions(q.gapIds, a.gaps, a.design) }));
     const open = new Set(a.gaps.filter((g) => g.required).map((g) => g.id));
-    this.state.questions = this.state.questions.filter((q) => q.gapIds.some((id) => open.has(id)));
+    const next = { ...this.state, design: a.design, gaps: a.gaps, questions: this.state.questions.filter((q) => q.gapIds.some((id) => open.has(id))) };
+    if (next.build?.acceptanceEvidence) {
+      next.build = { ...next.build };
+      delete next.build.acceptanceEvidence;
+    }
+    const internal = { ...this.internal, suggestions, structureErrors: [], pendingSelection: undefined, selectionChoice: a.catalogChoice, selectionFingerprint: JSON.stringify(a.selection) };
+    const revisionEdit = a.requiredChecks?.length ? { ...edit, requiredChecks: a.requiredChecks } : edit;
+    this.deps.store.commit(next, internal, this.agent.state.messages, revisionEdit, undefined, false, acceptedId ? { id: acceptedId, accept: true } : undefined);
+    Object.assign(this.state, next);
+    Object.assign(this.internal, internal);
+    this.emitState();
+  }
+
+  private analysisEdit(): RevisionEdit {
+    return { baseRevision: this.state.head, reason: this.internal.revise?.reason ?? "Analyze design", author: this.inAgentRun ? { kind: "model", id: this.state.model } : { kind: "system", id: "harness" } };
+  }
+
+  async compare(design: DesignSpec | null, edit = this.analysisEdit(), images?: ImageRef[], affected?: string[], choice = this.internal.selectionChoice, stage = false) {
+    const a = await this.geo.analyze(design, images, affected, this.state.prompt, choice, this.internal.slideOffset);
+    if (this.state.head !== edit.baseRevision) throw new StaleRevision("base revision is no longer head");
+    if (!design || a.errors.length) return a;
+    const selection = a.selection;
+    if (selection && !selection.chosen) {
+      const [q] = a.questions;
+      const questions = [{ ...q, id: `${q.id}:${edit.baseRevision ?? "root"}` }];
+      const next = { ...this.state, phase: "clarify" as const, gaps: a.gaps, questions };
+      const internal = { ...this.internal, pendingSelection: { design, baseRevision: edit.baseRevision, id: q.id }, suggestions: questions };
+      this.deps.store.save(next, internal, this.agent.state.messages);
+      Object.assign(this.state, next);
+      Object.assign(this.internal, internal);
+      this.emitState();
+      return a;
+    }
+    const fingerprint = JSON.stringify(selection);
+    if (selection?.chosen && fingerprint !== this.internal.selectionFingerprint) {
+      const { confirmedSubstitution, chosen, ...rest } = selection;
+      edit = { ...edit, selection: { ...rest, chosen } };
+      if (confirmedSubstitution) {
+        if (this.state.revisions.some(r => r.status === 'proposed' && r.parent === edit.baseRevision &&
+          JSON.stringify(this.deps.store.revision(this.state.id, r.id)?.revision.selection) === JSON.stringify(edit.selection)))
+          throw new StaleRevision('catalog substitution already awaits a decision');
+        this.propose(a, edit, confirmedSubstitution);
+        return a;
+      }
+    }
+    a.catalogChoice = choice;
+    if (stage) {
+      this.checkLocks(a.design);
+      this.draft = a.design;
+      this.setPhase('parametrize');
+    } else this.applyAnalysis(a, edit);
+    return a;
+  }
+
+  async answerSelection(answers: { questionId: string; value: string }[]) {
+    const pending = this.internal.pendingSelection;
+    const q = this.state.questions[0];
+    const answer = answers.find(a => a.questionId.startsWith("selection:"));
+    if (!answer) return;
+    if (!pending || answer.questionId !== q?.id || this.state.head !== pending.baseRevision) throw new StaleRevision("selection is no longer current");
+    if (!q.options.some(o => o.value === answer.value)) throw new Error("not an offered catalog choice");
+    const a = await this.compare(pending.design, { baseRevision: pending.baseRevision, author: { kind: "user", id: "user" }, reason: "Confirm catalog selection" }, this.state.images, undefined, { id: pending.id, value: answer.value });
+    if (!a.selection?.chosen || a.selection.confirmedSubstitution) return;
+    this.state.questions = this.internal.suggestions.slice(0, MAX_QUESTIONS);
+    this.setPhase(a.ready ? "build" : "clarify");
+    this.save();
+  }
+
+  undo(baseRevision: string | null, parent: string) {
+    const { design, gaps, suggestions } = this.deps.store.revision(this.state.id, parent)!.snapshot;
+    this.checkLocks(design);
+    const next = { ...this.state, design, gaps, questions: suggestions.filter(q => gaps.some(g => g.required && q.gapIds.includes(g.id))).slice(0, MAX_QUESTIONS), build: null, error: undefined };
+    next.phase = !design ? "decompose" : gaps.some(g => g.required) ? "clarify" : "build";
+    const internal = { ...newInternal(), acceptance: this.internal.acceptance, suggestions, analyzedGapIds: gaps.map(g => g.id) };
+    this.deps.store.commit(next, internal, this.agent.state.messages, { baseRevision, author: { kind: "user", id: "user" }, reason: `Undo ${baseRevision}` }, undefined, true);
+    Object.assign(this.state, next);
+    this.internal = internal;
     this.emitState();
   }
 
@@ -291,12 +481,14 @@ export class DesignSession {
     if (this.state.build) delete this.state.build.acceptanceEvidence;
   }
 
-  async reanalyze(images?: ImageRef[], affectedPartIds?: string[]): Promise<Analysis> {
-    this.dropAcceptanceEvidence();
-    const a = await this.geo.analyze(this.state.design, images, affectedPartIds);
+  private draft?: DesignSpec;
+  get editDesign() { return this.draft ?? this.state.design; }
+
+  async reanalyze(images?: ImageRef[], affectedPartIds?: string[], design?: DesignSpec | null, edit = this.analysisEdit()): Promise<Analysis> {
+    const stage = Boolean(design && this.inAgentRun && this.internal.revise && edit.author.kind === 'model');
+    const a = await this.compare(design ?? this.editDesign, edit, images, affectedPartIds, this.internal.selectionChoice, stage);
     if (!a.errors.length) {
-      this.internal.structureErrors = [];
-      this.applyAnalysis(a);
+      if (!stage) this.draft = undefined;
       return a;
     }
     // A structural error stops the analysis before it computes gaps; replace the old gaps instead of
@@ -315,8 +507,7 @@ export class DesignSession {
     return this.state.gaps.filter((g) => g.required && (counts[g.id] ?? 0) >= MAX_ANSWERS_PER_GAP);
   }
 
-  writeParams(changes: { partId: string; name: string; value: number | string }[]): string[] {
-    const d = this.state.design;
+  writeParams(changes: { partId: string; name: string; value: number | string }[], d = this.state.design): string[] {
     if (!d) return ["no design yet; call decompose first"];
     const errors: string[] = [];
     for (const c of changes) {
@@ -373,20 +564,23 @@ export class DesignSession {
     if (!this.state.design) return { ok: false, errors: ["no design"] };
     const required = this.state.gaps.filter((g) => g.required);
     if (required.length) return { ok: false, errors: [`build refused: required gaps remain: ${required.map((g) => g.id).join(", ")}`] };
-    const out = await this.geo.build(this.state.design);
+    const baseRevision = this.state.head;
+    const out = await this.geo.build(structuredClone(this.state.design));
     if (!out.ok) {
       this.dropAcceptanceEvidence();
       return out;
     }
-    if (out.design) this.state.design = out.design;
     const base = `/api/sessions/${this.state.id}/artifacts/${out.jobId}`;
-    this.state.build = {
+    const build = {
       jobId: out.jobId!,
       artifacts: { glb: `${base}.glb`, step: `${base}.step`, stl: `${base}.stl`, report: `${base}.report.json`, drawing: `${base}.drawing.svg` },
       checks: [],
       bboxMm: out.bboxMm,
     };
-    this.deps.store.saveBuild(out.jobId!, this.state.id);
+    const next = { ...this.state, design: out.design ?? this.state.design, build };
+    this.checkLocks(next.design);
+    this.deps.store.commit(next, this.internal, this.agent.state.messages, { baseRevision, author: { kind: "cad", id: "geometry" }, reason: "Build design" }, out.jobId);
+    Object.assign(this.state, next);
     this.setPhase("check");
     return out;
   }
@@ -394,15 +588,18 @@ export class DesignSession {
   async runCheck(): Promise<Check[]> {
     const b = this.state.build as BuildResult;
     const { checks } = await this.geo.check(b.jobId);
+    if (!checks.length) throw new Error(`no geometry checks returned for ${b.jobId}`);
     this.internal.checkRounds += 1;
     const rounds = this.internal.repairRounds ?? 0;
-    if (!checks.some((c) => c.status === "fail") && this.deps.vision && this.state.design) {
-      checks.push(await this.visionCheck(b.jobId, this.inAgentRun && rounds < MAX_REPAIR_ROUNDS));
-    }
     for (const image of this.state.images) checks.push(...await this.inputChecks(b.jobId, image));
-    if (this.state.images.length) this.deps.store.saveReviewedChecks(b.jobId, checks);
-    b.checks = checks;
     if (this.internal.acceptance) b.acceptanceEvidence = await this.acceptanceEvidence(b.jobId, this.internal.acceptance);
+    if (!checks.some(c => c.status === "fail")) {
+      this.setPhase("review");
+      if (this.deps.vision && this.state.design) checks.push(await this.visionCheck(b.jobId, !!this.state.requiresApproval || this.inAgentRun && rounds < MAX_REPAIR_ROUNDS));
+      if (this.deps.cadReview) checks.push(...await this.deps.cadReview(b.jobId));
+    }
+    this.deps.store.saveReviewedChecks(b.jobId, checks);
+    b.checks = checks;
     const failed = checks.filter((c) => c.status === "fail");
     if (failed.length && this.inAgentRun && rounds < MAX_REPAIR_ROUNDS) {
       // Back to parametrize with the failures; the model repairs, then code rebuilds and re-checks.
@@ -410,7 +607,7 @@ export class DesignSession {
       this.setPhase("parametrize");
     } else {
       if (failed.length) this.log({ role: "tool", tool: "check", text: `check: finished with ${failed.length} failing check(s) after ${rounds} repair round(s)` });
-      this.setPhase("done");
+      this.setPhase(this.state.requiresApproval && !failed.length ? "review" : "done");
     }
     return checks;
   }
@@ -585,9 +782,10 @@ export class DesignSession {
       this.internal.checkRounds = 0;
       this.setPhase(this.state.design ? "parametrize" : "decompose");
       if (this.state.design) {
-        const affected = applyImageEvidence(this.state.design, unread);
+        const candidate = structuredClone(this.state.design);
+        const affected = applyImageEvidence(candidate, unread);
         if (affected.length) this.state.build = null;
-        const a = await this.reanalyze(unread, affected);
+        const a = await this.reanalyze(unread, affected, candidate);
         if (!text && a.errors.length) throw new Error(a.errors.join("; "));
         if (!text) {
           const stuck = new Set(this.stuckGaps().map((g) => g.id));
@@ -614,6 +812,7 @@ export class DesignSession {
 
   private async runOnce(text: string) {
     this.state.running = true;
+    this.proposalThisRun = false;
     this.state.error = undefined;
     this.internal.askedThisRun = false;
     this.internal.repairRounds = 0;
@@ -622,6 +821,7 @@ export class DesignSession {
     this.emitState();
     try {
       await this.prompt(text);
+      if (this.proposalThisRun) return;
       // Workaround: models sometimes stop with prose instead of calling the phase's tool.
       // Nudge once, then drive deterministic phases in code.
       const budget = () => (this.internal.toolCalls ?? 0) <= MAX_TOOL_CALLS;
@@ -643,6 +843,19 @@ export class DesignSession {
       this.state.error = err instanceof Error ? err.message : String(err);
     } finally {
       this.inAgentRun = false;
+      this.draft = undefined;
+      if (this.proposalThisRun || this.state.phase === 'revise') this.setPhase('done');
+      const revision = this.internal.revise;
+      if (revision && this.state.phase === 'done') {
+        if (this.proposalThisRun) this.log({ role: 'assistant', text: `提案 ${this.state.revisions.at(-1)!.id} 待接受；当前设计未更改。` });
+        else if (revision.base) {
+          const before = this.deps.store.revision(this.state.id, revision.base)!.snapshot.design;
+          const changes = designDiff(before, JSON.parse(JSON.stringify(this.state.design)));
+          this.log({ role: 'assistant', text: `修订 ${this.state.head}：${changes.map(c => `${c.path.join('.')}：${JSON.stringify(c.before) ?? '∅'} → ${JSON.stringify(c.after) ?? '∅'}`).join('；') || '设计未更改'}` });
+        }
+        delete this.internal.revise;
+      }
+      this.proposalThisRun = false;
       if (this.state.error) this.state.phase = "error";
       this.state.running = false;
       this.save();
@@ -652,6 +865,8 @@ export class DesignSession {
 
   private async prompt(text: string) {
     this.agent.state.tools = this.phaseTools();
+    if (!this.deps.model.toolCalling) throw new Error(`design role requires tool calling: ${this.deps.model.name}`);
+    this.state.model = this.deps.model.name;
     await this.agent.prompt(text);
     if (this.agent.state.errorMessage) this.state.error = this.agent.state.errorMessage;
   }
@@ -659,6 +874,7 @@ export class DesignSession {
   /** Fallback: finish the phases that need no model judgment. */
   async driveInCode(): Promise<"repair" | void> {
     for (let i = 0; i < 8; i++) {
+      if (this.proposalThisRun) return;
       const phase = this.state.phase;
       if (phase === "decompose" && (this.internal.toolCalls ?? 0) > MAX_TOOL_CALLS) {
         this.state.error = "Decomposition did not produce a located assembly within the tool budget.";
@@ -695,12 +911,15 @@ export class DesignSession {
 
   /** Write answers as user params, re-run the analysis, and continue the loop. */
   async answer(answers: { questionId: string; value: string }[], acceptRecommended = false) {
+    if (this.internal.pendingSelection || answers.some(a => a.questionId.startsWith("selection:"))) return this.answerSelection(answers);
+    const candidate = structuredClone(this.state.design);
+    const edit: RevisionEdit = { baseRevision: this.state.head, author: { kind: "user", id: "user" }, reason: "Answer design questions" };
     this.state.running = true;
     this.emitState();
     const chosen = new Map(answers.map((a) => [a.questionId, a.value]));
     if (acceptRecommended) {
       for (const q of this.state.questions) {
-        if (this.isPlanQuestion(q.gapIds) || /^ruler-(unit|plane):/.test(q.id)) continue;
+        if (this.isPlanQuestion(q.gapIds) || q.gapIds.includes("assembly:slide-offset") || /^ruler-(unit|plane):/.test(q.id)) continue;
         const rec = q.options.find((o) => o.recommended) ?? q.options[0];
         if (!chosen.has(q.id) && rec) chosen.set(q.id, rec.value);
       }
@@ -714,6 +933,12 @@ export class DesignSession {
     for (const q of this.state.questions) {
       const value = chosen.get(q.id);
       if (value === undefined) continue;
+      if (q.gapIds.includes("assembly:slide-offset")) {
+        const mm = /^\s*([+-]?\d+(?:\.\d+)?)\s*(?:mm)?\s*$/i.exec(value);
+        if (mm) this.internal.slideOffset = Number(mm[1]);
+        else chosen.delete(q.id);
+        continue;
+      }
       if (q.id.startsWith("ruler-plane:")) {
         const [, imageId, ri, fi] = q.id.split(":");
         const o = this.state.images.find(i => i.id === imageId)?.observation;
@@ -742,13 +967,13 @@ export class DesignSession {
       const label = q.options.find((o) => o.value === value)?.label ?? value;
       if (this.isPlanQuestion(q.gapIds)) {
         for (const id of q.gapIds) (this.internal.imageAnswers ??= {})[id] = `${q.text} -> ${label}`;
-        if (q.options.find((o) => o.value === value)?.accepts && this.state.design) {
+        if (q.options.find((o) => o.value === value)?.accepts && candidate) {
           // The user accepted the modeled shape: drop the gap here instead of relying on the model to re-plan.
           const ids = new Set(q.gapIds.map((id) => id.replace(/^image:/, "")));
-          const accepted = (this.state.design.imageGaps ?? []).filter((g) => ids.has(g.id));
-          this.state.design.imageGaps = (this.state.design.imageGaps ?? []).filter((g) => !ids.has(g.id));
+          const accepted = (candidate.imageGaps ?? []).filter((g) => ids.has(g.id));
+          candidate.imageGaps = (candidate.imageGaps ?? []).filter((g) => !ids.has(g.id));
           for (const g of accepted) {
-            const part = this.state.design.parts.find((p) => p.id === g.partId);
+            const part = candidate.parts.find((p) => p.id === g.partId);
             if (part) part.function = `${part.function ?? ""} User accepted as illustrative: ${g.message} -> ${label}`.trim();
           }
           lines.push(`${q.text} -> ${label}`);
@@ -787,11 +1012,11 @@ export class DesignSession {
     }
     try {
       for (const image of unitImages) await this.checkPhotoPixels(image);
-      const errors = this.writeParams(changes);
+      const errors = this.writeParams(changes, candidate);
       const counts = (this.internal.answerCounts ??= {});
       for (const q of this.state.questions) if (chosen.has(q.id)) for (const id of q.gapIds) counts[id] = (counts[id] ?? 0) + 1;
       this.state.questions = this.state.questions.filter((q) => !chosen.has(q.id));
-      await this.reanalyze(unitImages.size || planeConfirmed ? this.state.images : undefined);
+      await this.reanalyze(unitImages.size || planeConfirmed ? this.state.images : undefined, undefined, errors.length ? this.state.design : candidate, edit);
       const stuck = this.stuckGaps();
       const structure = this.internal.structureErrors ?? [];
       if (this.state.questions.length && !planAnswers.length && !unresolved.length && !stuck.length && !structure.length) {
@@ -839,8 +1064,12 @@ export class DesignSession {
     return gapIds.map((id) => this.state.gaps.find((g) => g.id === id)?.param).filter((p): p is string => !!p);
   }
 
-  async message(text: string) {
-    if (this.state.phase === "done" || this.state.phase === "error") {
+  async message(text: string, options?: { comments?: string[]; redecompose?: boolean }) {
+    if (this.state.phase === 'done' && this.state.design && !options?.redecompose) {
+      this.internal.revise = { base: this.state.head, reason: text, comments: options?.comments };
+      this.internal.checkRounds = 0;
+      this.setPhase('revise');
+    } else if (this.state.phase === "done" || this.state.phase === "error") {
       this.internal.checkRounds = 0;
       this.setPhase(this.state.design ? "parametrize" : "decompose");
     } else if (this.state.phase === "clarify" && this.state.design) {
@@ -852,19 +1081,30 @@ export class DesignSession {
     await this.run(text);
   }
 
-  async setParam(partId: string, name: string, value: number | string): Promise<string[]> {
-    const errors = this.writeParams([{ partId, name, value }]);
+  async setParam(partId: string, name: string, value: number | string, baseRevision = this.state.head, author = 'user'): Promise<string[]> {
+    const candidate = structuredClone(this.state.design);
+    const errors = this.writeParams([{ partId, name, value }], candidate);
     if (errors.length) return errors;
+    return this.directEdit(candidate!, { baseRevision, author: { kind: 'user', id: author }, reason: `Set ${partId}.${name}` });
+  }
+
+  async directEdit(candidate: DesignSpec, edit: RevisionEdit): Promise<string[]> {
+    const wasDone = this.state.phase === 'done';
+    this.state.running = true;
     try {
-      await this.reanalyze();
-    } catch (err) {
-      this.fail(err);
+      if (wasDone) this.setPhase('revise');
+      const a = await this.compare(candidate, edit);
+      if (a.errors.length) return a.errors;
+      if (this.state.head === edit.baseRevision) return [];
+      this.setPhase(this.state.gaps.some(g => g.required) ? 'clarify' : 'build');
+      if (wasDone) await this.driveInCode();
       return [];
+    } finally {
+      if (wasDone && this.state.phase === 'revise') this.setPhase('done');
+      this.state.running = false;
+      this.save();
+      this.emitState();
     }
-    if (!this.state.running) this.state.phase = this.state.gaps.some((g) => g.required) ? "clarify" : "build";
-    this.save();
-    this.emitState();
-    return [];
   }
 
   private inAgentRun = false;
@@ -905,8 +1145,9 @@ export class DesignSession {
     return [];
   }
 
-  save() {
-    this.deps.store.save(this.state, this.internal, this.agent.state.messages);
+  save(next = this.state) {
+    this.deps.store.save(next, this.internal, this.agent.state.messages);
+    this.state = next;
   }
 
   dispose() {
@@ -916,7 +1157,7 @@ export class DesignSession {
 }
 
 export function newState(id: string, prompt: string, model: string): SessionState {
-  return { id, prompt, phase: "decompose", running: false, model, images: [], design: null as DesignSpec | null, gaps: [], questions: [], build: null, transcript: [] };
+  return { id, prompt, phase: "decompose", running: false, model, images: [], head: null, revisions: [], comments: [], design: null as DesignSpec | null, gaps: [], questions: [], build: null, transcript: [] };
 }
 
 export function newInternal(): Internal {

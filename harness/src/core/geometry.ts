@@ -2,6 +2,7 @@
 import { spawn } from "node:child_process";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
+import type { SelectionEvidence } from "../../../contract/api.ts";
 import type { AcceptanceProbe, BuildResult, Check, DesignSpec, FeatureEdgeCheck, Gap, ImageObservation, ImageRef, Question, ScaleCheck } from "../../../contract/api.ts";
 
 /** Start an owned service on a free loopback port. The caller must close it on shutdown. */
@@ -31,6 +32,12 @@ export async function startGeometry() {
 }
 
 export interface Analysis {
+  requiredChecks?: { requirementId: string; checkId: string | null }[];
+  catalogChoice?: { id: string; value: string };
+  selection?: Omit<SelectionEvidence, "chosen" | "confirmedSubstitution"> & {
+    chosen: SelectionEvidence["chosen"] | null;
+    confirmedSubstitution?: { original: unknown; accepted: unknown };
+  };
   design: DesignSpec;
   gaps: Gap[];
   questions: Question[]; // suggested questions for required gaps, with recommended options
@@ -76,8 +83,17 @@ export class GeometryClient {
   families() {
     return this.call<{ families: unknown[] }>("/families");
   }
-  analyze(design: unknown, images?: ImageRef[], affectedPartIds?: string[]) {
-    return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design, images, affectedPartIds }) });
+  candidates({ query = "", standard, designation, interfaces = [], limit = 10 }: {
+    query?: string; standard?: string; designation?: string; interfaces?: string[]; limit?: number;
+  }) {
+    const q = new URLSearchParams({ query, limit: String(limit) });
+    if (standard) q.set("standard", standard);
+    if (designation) q.set("designation", designation);
+    for (const port of interfaces) q.append("interfaces", port);
+    return this.call<{ exact: unknown[]; approximate: unknown[]; total: number; truncated: boolean }>(`/candidates?${q}`);
+  }
+  analyze(design: unknown, images?: ImageRef[], affectedPartIds?: string[], brief?: string, choice?: { id: string; value: string }, slideOffset?: number) {
+    return this.call<Analysis>("/analyze", { method: "POST", body: JSON.stringify({ design, images, affectedPartIds, brief, choice, slideOffset }) });
   }
   // The service runs one build or check at a time. Queue them here, so a request is only sent when the
   // service is free and never waits in its queue past fetch's 5-minute response timeout.

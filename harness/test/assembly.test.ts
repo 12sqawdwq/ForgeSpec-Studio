@@ -40,7 +40,7 @@ function setup(dbName: string) {
   models.setProvider(faux.provider);
   const deps = {
     geo: new GeometryClient(`http://127.0.0.1:${GEO_PORT}`),
-    model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const },
+    model: { models, model: faux.getModel(), name: "faux/test", thinkingLevel: "off" as const, toolCalling: true },
     store: new Store(join(tmp, dbName)),
   };
   return { faux, ...createApp(deps) };
