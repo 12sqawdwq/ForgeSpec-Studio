@@ -1,6 +1,7 @@
 import { ArrowLeft, Hammer, TriangleAlert } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { ApiError, buildRejectedGaps, useSession, useSessionActions } from "../api";
+import { useQuery } from "@tanstack/react-query";
+import { api, ApiError, buildRejectedGaps, useSession, useSessionActions } from "../api";
 import { navigate } from "../App";
 import { usePrefs } from "../prefs";
 import { Activity } from "./Activity";
@@ -17,12 +18,19 @@ import { Spinner, Tip, toast } from "./ui";
 
 // three.js is large; load it only when a workbench opens.
 const Viewer = lazy(() => import("./Viewer").then((m) => ({ default: m.Viewer })));
+const noInstances: string[] = [];
 
 export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onOpenHistory: () => void }) {
   const { t } = usePrefs();
   const session = useSession(sessionId);
   const actions = useSessionActions(sessionId);
   const state = session.data;
+  const proposal = state?.revisions.findLast(r => r.status === "proposed" && r.parent === state.head);
+  const detail = useQuery({
+    queryKey: ["revision", sessionId, proposal?.id],
+    queryFn: () => api.revision(sessionId, proposal!.id),
+    enabled: Boolean(proposal),
+  });
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [savingKey, setSavingKey] = useState<string | null>(null);
@@ -98,6 +106,9 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
   const missingByPart: Record<string, number> = {};
   for (const g of requiredGaps) if (g.partId) missingByPart[g.partId] = (missingByPart[g.partId] ?? 0) + 1;
   const sel = selected ?? ASSEMBLY;
+  const buildRevision = state.build?.revisionId;
+  const historical = Boolean(state.build && (buildRevision ?? null) !== state.head);
+  const buildLabel = !state.build ? "" : !buildRevision ? t.unknownRevision : historical ? t.historicalBuild(buildRevision) : buildRevision;
   const activeTool = [...session.liveTools].reverse().find((x) => x.status === "start")?.name;
   const busy = state.running && (state.phase === "build" || state.phase === "check");
   const buildReason = state.running ? t.buildRunning : !design ? t.buildNoDesign : requiredGaps.length ? t.buildBlocked(requiredGaps.length) : null;
@@ -148,9 +159,9 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
             <Viewer
               glbUrl={state.build?.artifacts.glb ?? null}
               busy={busy}
-              instanceIds={instanceIds}
-              selected={sel}
-              hovered={hovered}
+              instanceIds={historical ? noInstances : instanceIds}
+              selected={historical ? ASSEMBLY : sel}
+              hovered={historical ? null : hovered}
               onSelect={select}
               onHover={setHovered}
               sketch={<Sketch design={design} />}
@@ -158,12 +169,13 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
               drawingUrl={state.build?.artifacts.drawing ?? null}
             />
           </Suspense>
+          {state.build && <span className="preview-owner chip">{t.previewLabel} · {buildLabel}</span>}
         </div>
 
         <aside className="dock dock-left">
           <section className="wb-heading" aria-label={t.briefLabel}>
             <p className="section-eyebrow">
-              {t.briefLabel} · {t.phaseName[state.phase] ?? state.phase}
+              {t.briefLabel} · {state.head ?? t.noRevision} · {t.phaseName[state.phase] ?? state.phase}
             </p>
             <h1 className="wb-brief" title={state.prompt}>
               {state.prompt}
@@ -196,8 +208,8 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
               );
             }}
           />
-          <ChecksPanel build={state.build} design={design} checking={busy} onSelectPart={selectPart} />
-          <Downloads build={state.build} />
+          <ChecksPanel build={state.build} buildLabel={buildLabel} design={historical ? null : design} checking={busy} onSelectPart={selectPart} />
+          <Downloads build={state.build} buildLabel={buildLabel} />
         </aside>
 
         <div className="dock dock-bottom">
@@ -207,6 +219,24 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
               <span>{state.error ?? t.sessionError}</span>
             </div>
           )}
+          {proposal && (detail.data?.substitution || !detail.data) ? (
+            <section className="qdock proposal" aria-labelledby="proposal-title">
+              <h2 id="proposal-title">{t.proposal} · {proposal.id}</h2>
+              {detail.data?.substitution ? <>
+                <dl>{([[t.originalValue, detail.data.substitution.original], [t.proposedValue, detail.data.substitution.accepted]] as const).map(([label, value]) =>
+                  <div key={label}><dt>{label}</dt><dd>{typeof value === "object" && value !== null ? Object.entries(value).map(([key, v]) => `${key}: ${JSON.stringify(v)}`).join(", ") : String(value)}</dd></div>
+                )}</dl>
+                <p>{t.proposalNote}</p>
+                <div className="row">{(["reject", "accept"] as const).map(decision =>
+                  <button key={decision} type="button" className={`btn ${decision === "accept" ? "btn-primary" : ""}`} disabled={state.running || actions.decide.isPending}
+                    onClick={() => actions.decide.mutate({ rev: proposal.id, decision }, { onError: err => toast(`${t.requestFailed}: ${err.message}`) })}>
+                    {decision === "accept" ? t.acceptBuild : t.rejectProposal}
+                  </button>
+                )}</div>
+              </> : detail.isError ? <button className="btn" onClick={() => detail.refetch()}>{t.requestFailed} · {t.retry}</button> : <Spinner />}
+            </section>
+          ) : <>
+          {state.revisions.at(-1)?.status === "rejected" && <div className="qdock qdock-done" role="status">{t.rejected(state.revisions.at(-1)!.id)}</div>}
           <Questions
             key={state.questions.map((q) => q.id).join()}
             questions={state.questions}
@@ -220,6 +250,7 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
             onFocusPart={selectPart}
             onSubmit={(body) => actions.answers.mutate(body, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
           />
+          </>}
           <Activity
             sessionId={state.id}
             images={state.images}
