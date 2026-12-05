@@ -32,14 +32,28 @@ The original prototype (`app.py`, `planner.py`, `cad_engine.py`, `static/index.h
 
 ## The design loop
 
-The harness drives the phases in code: decompose → parametrize → clarify → build → check. In each phase the model sees only that phase's tools.
+The HTTP adapter and headless callers both use `createHarness` in `harness/src/core/`. The core owns the SQLite session, phase and tool gates. A new brief starts in `decompose`; `parametrize` can stop in `clarify` before `build` and `check`. A follow-up on a finished design enters `revise` with the open comments. With `requiresApproval`, the checked job goes to `review` for a human decision. Without it, `done` ends the run without signing the job.
 
 - `analyze_gaps` (deterministic) lists missing required params, conflicts and high-impact assumptions.
 - While a required gap is open, `beforeToolCall` refuses `build`.
 - `ask_user` may ask up to three questions per round, only about gaps the analysis returned, each with options and a recommended value. A question that covers several params must give each option as a JSON mapping of param to value. Asking ends the run; the answers come back as a new turn.
 - A free-text message during clarify moves the session back to parametrize, so the model can write the values it contains.
-- Briefs that name only a standard part (for example `M10x50 六角头螺栓 8.8 级`) are looked up and built in code without calling the model.
+- The standard-part shortcut can build an unambiguous standalone part without calling the model. It uses the same catalog comparison as model-driven edits.
 - After a build, part checks (valid BRep, bbox against params) and assembly checks (interference, screw and hole fit, screw length against clamp length plus engagement, BOM) run in `geometry/`.
+
+## From a catalog hit to a reviewed job
+
+An exact hit identifies a catalog row; an approximate hit suggests a candidate to compare. Neither says the row meets the brief. For supported callouts, geometry tries candidates on disposable designs and records the source and verdict for each constraint: `satisfied`, `contradicted` or `unknown`. A unique supported match can be applied if no unresolved alternative remains. Ambiguity, truncated results or missing part evidence require clarification; a conflicting row cannot silently replace the requested part.
+
+For example, choosing M12 for a UCP 208 requested with M14 creates a proposal, not a design edit. Human acceptance rechecks the base revision, locks, row and changed values. The applied revision records the original and accepted values and the author. It does not prove M14 fits. A selected size 20 rail can likewise enter the design while its installed carriage offset is unknown; the required placement gap still blocks the build.
+
+Read `head` for the applied design. Proposals keep their own snapshots without moving it. Part and parameter locks constrain edits; model edits to an approved design become proposals. Comments retain the revision and anchor they refer to even after another edit. `undo` appends a restoration rather than deleting history. A preview may outlive its revision: compare `build.revisionId` with `head` before using the job's checks.
+
+`build.signOff` names the human reviewer, revision and job. Approval requires the current job, no required gaps, passing reviewed checks, a passing job check for each revision obligation and evidence for each requested probe. A closed brake can build with passing contact checks while released clearance has no checker. The release obligation then blocks sign-off, even if no evaluation probe was supplied. The reviewer identity is a caller-supplied audit label, not authentication.
+
+The [harness guide](../harness/README.md) shows how to reopen a `.forgespec` folder in a fresh store. Reading saved designs, revision decisions, comments and job files needs neither geometry nor model access; import does not rebuild or revalidate them. The same guide documents the startup model registry for design, vision and reviewer roles. A configured reviewer model cannot sign a job.
+
+The [headless gate](../eval/README.md#m8-paired-catalogue-gate-170) runs eight frozen requests through the core and HTTP with scripted model responses and real geometry. A correct clarification or refusal passes the behavior test. Engineering pass requires executed evidence for every required relationship in the original request. Neither metric measures live model reliability or certifies the full handbook inventory.
 
 ## Image evidence in the design loop
 
@@ -49,7 +63,7 @@ The harness drives the phases in code: decompose → parametrize → clarify →
 4. **Build and check.** Mates place instances. Numeric checks cover geometry, fit and interference. A drawing review against the design is distinct from a paired review against an input image. The latter's `input:<imageId>:` checks are per view: a failure means mismatch, a warning or absent `review:match` leaves the view indeterminate. Neither kind of visual review certifies dimensions.
 5. **Regress.** Keep a reviewed failure and its opposite using the [image cases](../harness/eval/images/README.md) and the main harness's #100 capture/replay workflow. Evaluate end-to-end with the same runner and #101 metric definitions. A scoped fixture such as `hub_mount_interface.json` tests a mounting flange and bolts; `spindle_front_support.json` tests a journal and bearing pack. Neither fixture establishes the shape or size of a photographed hub or an entire spindle.
 
-M8 #56 concerns separating the harness core from its HTTP adapter; M7 adds no second session engine. M8 #61 owns human review and sign-off. Later work covers assembly requirements (#122), model-requested renders (#125), brief-derived shape assertions (#126) and parameter-specific visual questions (#127). An M7 paired comparison is not any of those guarantees.
+An image comparison is evidence about a view, not human sign-off on the revision and job.
 
 ## Why pi-agent-core and not the full pi coding agent
 
