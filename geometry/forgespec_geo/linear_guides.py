@@ -118,7 +118,7 @@ def specs(P, M):
             P("designation", "规格", None, "str", required=True), P("length_mm", "导轨长度", required=True),
             P("rail_height_mm", "导轨高度（用户尺寸）", required=True), P("rail_width_mm", "要求的导轨宽"), P("hole_pitch_mm", "要求的孔距")],
             rail_frames, rail_generate, lambda v: (row(v)["B"], float(v["length_mm"]), float(v["rail_height_mm"])),
-            "slide (along +Y at rail centre; prismatic mate to carriage slide, offset is travel); mount (bottom); bolt_holes. Rectangular rail, centred pitch pattern, plain holes without counterbores.",
+            "slide (along +Y at rail centre; prismatic mate to carriage slide, offset is travel); transverse (across the rail, +X); mount (bottom); bolt_holes. Rectangular rail, centred pitch pattern, plain holes without counterbores.",
             holes=rail_holes, hole_names=("bolt_holes",), conflicts=conflicts, looked_up=looked_up),
         "linear_carriage": M("JB/T 7175.3 threaded four-hole carriage mounting geometry", [
             P("designation", "规格", None, "str", required=True), P("carriage_length_mm", "滑块全长（用户尺寸）", required=True),

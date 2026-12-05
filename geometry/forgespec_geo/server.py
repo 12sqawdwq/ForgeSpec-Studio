@@ -7,7 +7,7 @@ from base64 import b64decode
 from io import BytesIO
 from typing import Any
 
-from fastapi import Body, FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse
 from PIL import Image
 from pydantic import BaseModel, Field
@@ -19,8 +19,10 @@ from . import standards as S
 from .acceptance import measure
 from .analysis import analyze
 from .build import build, check, job_file
+from .candidates import lookup
 from .families import catalog
 from .input_view import input_view
+from .selection import compare_design, required_checks
 
 app = FastAPI(title="ForgeSpec geometry", version="0.1.0")
 _lock = asyncio.Lock()  # OCCT is not thread-safe; serialize geometry work
@@ -39,6 +41,12 @@ def standards(query: str = "", standard: str | None = None, limit: int = 10) -> 
 @app.get("/families")
 def families() -> dict[str, Any]:
     return {"families": catalog()}
+
+
+@app.get("/candidates")
+def candidates(query: str = "", standard: str | None = None, designation: str | None = None,
+               interfaces: list[str] = Query(default=[]), limit: int = Query(default=10, ge=1, le=100)):
+    return lookup(query, standard, designation, interfaces, limit)
 
 
 @app.get("/rules")
@@ -64,6 +72,10 @@ def library_endpoint(standard: str | None = None, key: str | None = None) -> dic
 
 @app.post("/analyze")
 def analyze_endpoint(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    if brief := body.get('brief'):
+        analysis = compare_design(body.get('design') or {}, brief, body.get('images'), body.get('affectedPartIds'), body.get('choice'), body.get('slideOffset'))
+        analysis['requiredChecks'] = required_checks(brief, analysis['design'])
+        return analysis
     return analyze(body.get("design") or {}, body.get("images"), body.get("affectedPartIds"))
 
 

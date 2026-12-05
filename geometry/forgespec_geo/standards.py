@@ -51,12 +51,19 @@ def _norm(text: str) -> str:
     return re.sub(r"[\s_]+", "", text).upper()
 
 
-def resolve_standard(name: str) -> str | None:
+def exact_standard(name: str) -> str | None:
     """Map 'ISO4762', 'GB/T 70.1', 'din 912' ... to the canonical key."""
     wanted = _norm(name)
     for key, entry in table()["standards"].items():
         if _norm(key) == wanted or any(_norm(alias) == wanted for alias in entry.get("aliases", [])):
             return key
+    return None
+
+
+def resolve_standard(name: str) -> str | None:
+    if key := exact_standard(name):
+        return key
+    wanted = _norm(name)
     for key, entry in table()["standards"].items():
         names = [key, *entry.get("aliases", [])]
         if any(_norm(n) in wanted for n in names):
@@ -130,7 +137,9 @@ def search(query: str = "", standard: str | None = None, limit: int = 10) -> lis
     results = []
     tokens = [t for t in re.findall(r"[A-Za-z0-9.]+|[\u4e00-\u9fff]+", query.lower()) if t]
     size_tokens = {t.upper() for t in tokens if re.fullmatch(r"m\d+", t)}
-    wanted = resolve_standard(standard) if standard else None
+    wanted = exact_standard(standard) if standard else None
+    if standard and not wanted:
+        return []
     for key, entry in table()["standards"].items():
         if wanted and key != wanted:
             continue
