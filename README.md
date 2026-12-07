@@ -6,6 +6,18 @@
 
 [Start locally with Docker Compose](#quick-start) · [Watch the 3-minute modelling demo](docs/media/forgespec-showcase.mp4)
 
+## Windows desktop preview
+
+Build the unsigned x64 installer from the repository root with Docker in Linux container mode:
+
+```sh
+docker build --target windows-installer --output type=local,dest=outputs/desktop .
+```
+
+Alternatively, on Windows run `./desktop/build-windows.ps1` with Node, pnpm, the Rust `x86_64-pc-windows-gnu` toolchain, MinGW-w64 and NSIS (`makensis`) on PATH.
+
+Double-click `outputs/desktop/ForgeSpec-Studio-x64-Setup.exe`, then open **ForgeSpec Studio** from the Start menu. The installer is per-user; remove it from Windows Installed apps. The desktop window requires the Microsoft Edge WebView2 Runtime. It loads the packaged workbench without a browser or development server. This preview does not include the harness or geometry runtime: session creation, builds, downloads and CAD handoff are not available.
+
 ## Your first session
 
 New sessions on a fresh browser profile use the Night theme. Use **Appearance** to choose a different theme; the workbench remembers your choice.

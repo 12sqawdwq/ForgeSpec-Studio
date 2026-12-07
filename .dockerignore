@@ -16,4 +16,10 @@
 !web/src/**
 !web/public/**
 !web/mock/**
+!desktop/Cargo.*
+!desktop/build.rs
+!desktop/src/**
+!desktop/icons/icon.ico
+!desktop/tauri.conf.json
+!desktop/setup.nsi
 **/.env*

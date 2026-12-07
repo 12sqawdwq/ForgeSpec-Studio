@@ -1,0 +1,11 @@
+{
+  "productName": "ForgeSpec Studio",
+  "version": "0.1.0",
+  "identifier": "studio.forgespec.desktop",
+  "build": { "frontendDist": "../web/dist" },
+  "app": {
+    "windows": [{ "title": "ForgeSpec Studio", "width": 1200, "height": 800 }],
+    "security": { "csp": "default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; frame-src 'none'" }
+  },
+  "bundle": { "icon": ["icons/icon.ico"] }
+}
