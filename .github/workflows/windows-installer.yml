@@ -1,0 +1,20 @@
+name: Windows desktop installer
+
+on:
+  pull_request:
+    paths:
+      - desktop/**
+      - web/**
+      - contract/**
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/windows-installer.yml
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target windows-installer --output type=local,dest=outputs/desktop .
+      - run: test -s outputs/desktop/ForgeSpec-Studio-x64-Setup.exe
