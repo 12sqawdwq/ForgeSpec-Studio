@@ -31,6 +31,21 @@ COPY contract /app/contract
 FROM frontend-dev AS frontend
 RUN pnpm build
 
+FROM rust:1.97-bookworm@sha256:0e2bcaef56d041a486784e54104a81aebe0da44bd03019bd70bc0401e42e4a97 AS windows-build
+RUN apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 nsis && rm -rf /var/lib/apt/lists/*
+RUN rustup target add x86_64-pc-windows-gnu
+WORKDIR /app/desktop
+COPY desktop/ ./
+COPY --from=frontend /app/web/dist /app/web/dist
+RUN --mount=type=cache,id=forgespec-windows-cargo,target=/usr/local/cargo/registry \
+    --mount=type=cache,id=forgespec-windows-target,target=/app/desktop/target \
+    cargo build --jobs 1 --locked --release --target x86_64-pc-windows-gnu && \
+    cd target/x86_64-pc-windows-gnu/release && cp build/webview2-com-sys-*/out/x64/WebView2Loader.dll . && cd ../../.. && \
+    mkdir /out && makensis setup.nsi
+
+FROM scratch AS windows-installer
+COPY --from=windows-build /out/ /
+
 FROM nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 AS workbench
 COPY deploy/workbench.conf /etc/nginx/conf.d/default.conf
 COPY --from=frontend /app/web/dist /usr/share/nginx/html
