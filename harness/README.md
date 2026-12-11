@@ -109,6 +109,40 @@ Place `forgespec.config.json` next to `sessions.db` in the data directory. The H
 
 Use the server's actual model ID and context limit. `FORGESPEC_MODEL_BASE_URL` overrides the endpoint; `FORGESPEC_MODEL_CAPABILITIES` can replace the `models` map as JSON. `FORGESPEC_MODEL_API_KEY` is optional for local servers. For hosted catalog entries, set the credentials expected by that pi-ai provider. `GET /api/health` reports configured roles and capabilities, not credentials or connectivity. Sessions refuse design models without tool calling; the vision role requires image input.
 
+## Read engineering drawings
+
+Drawing-reading mode turns photographed or scanned 2D drawings into a dimension table that a person confirms before any modeling. The vision role transcribes each callout as text, for example `φ40 0/-0.016` or `6-φ11±0.05`. Code parses the nominal value, the deviations, the pattern count and the thread, and applies the general tolerance printed in the technical notes. Each row keeps its drawing, view and box in the original image. The format is [`contract/drawing-table.schema.json`](../contract/drawing-table.schema.json).
+
+```sh
+node src/drawings.ts read set.json sheets/*.jpg        # draft with clarifications
+node src/drawings.ts resolve set.json sheet:A100 gap --by Lee --note "sheet 2 not supplied"
+node src/drawings.ts resolve set.json feature:A101:width:20 set --feature outer_diameter --by Lee
+node src/drawings.ts confirm set.json --by Lee --out set.confirmed.json
+```
+
+`check` runs again after you edit a draft. Clarifications cover these cases:
+- a callout that does not parse, is marked illegible, or has confidence below 0.6;
+- a symbol that contradicts the feature, such as φ read as a width;
+- one drawing printing the same feature with two tolerances;
+- an assembly and a part drawing, or two raceways, disagreeing at the same size;
+- a hole and a shaft of equal size without printed tolerances on both;
+- a raceway radius outside 0.50–0.56 of the ball diameter;
+- a drawing number that the parts list spells differently or does not list;
+- missing sheets.
+
+Resolve each one with:
+- `accept`: keep the row as read;
+- `set --text` or `set --feature`: correct the row;
+- `drop`: remove the row;
+- `gap`: record what is missing;
+- `reference`: take the confirmed reference value.
+
+Parts-list items without a drawing become `drawing:<code>` gaps; generators model them as unverified placeholders. Equal-size hole and shaft pairs with printed tolerances are listed in `fits` as candidates; the assembly decides whether they mate.
+
+`confirm` refuses while any clarification, old or new, is open. It records the reviewer and a `contentDigest` over the values generators use; descriptive fields are excluded: views, labels, transcribed text, boxes and notes. To repeat a reading, pass the earlier confirmed table and its decisions to `read` or `check` with `--reference set.confirmed.json --resolutions set.confirmed.json`. Decisions carry over by ID, and any row that differs from the reference becomes a `changed` clarification. Geometry loads a table with `forgespec_geo.drawing_table.load_confirmed`, which rejects drafts and tables edited after confirmation.
+
+The reviewer label is caller-supplied, not authentication. Keep customer drawings and their tables in a git-ignored folder such as `.amp/in/`. Reading sends each image to the configured vision model, so a customer must agree before their drawings go to a hosted provider. The repository tests use the synthetic drawings in `test/fixtures/drawings/`. General tolerances given only as a standard class, such as GB/T 1804-m, are not converted to ± values.
+
 ## How the loop works
 
 - `src/core/loop.ts`: the phase machine (decompose → parametrize → clarify → build → check → review → done). Code moves the phase after each tool result and gives the model only that phase's tools. `beforeToolCall` refuses `build` while required gaps remain and lets `ask_user` reference only gap IDs returned by `analyze_gaps` (at most 3 per round); `ask_user` ends the run. `transformContext` collapses old tool results to one line and appends the current design and gap list. If the model stops early, the harness nudges once and then finishes the deterministic phases in code.

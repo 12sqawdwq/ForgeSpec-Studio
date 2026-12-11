@@ -17,6 +17,8 @@ uv run pytest -q             # rule and build tests
 
 ## API
 
+Generators that build from 2D drawings read a confirmed drawing table with `forgespec_geo.drawing_table.load_confirmed(path)`. It refuses drafts and tables whose values changed after confirmation; see [drawing-reading mode](../harness/README.md#read-engineering-drawings). [drawing_table_synthetic.json](tests/fixtures/drawing_table_synthetic.json) is a confirmed synthetic table.
+
 Pass [spindle_unit.json](tests/fixtures/spindle_unit.json) or [hub_unit.json](tests/fixtures/hub_unit.json) in `design` to `POST /build`. Run `uv run pytest -q tests/test_unit_supports.py` to rebuild both, reopen their STEP files and run the 36-tooth pulley and short mounting bolt counterexamples. Both are fixed sections, not configurable production units.
 
 The spindle front pair uses the library's 7010C envelope (50 × 80 × 16 mm) and arrangement hardware. Row centres at Z = 8 and 34 mm, opposed 15° raceways, a 10 mm spacer and an M50×1.5 nut define the nominal axial stack, not an applied preload. The custom rear interface at Z = 100–121 mm uses a straight Ø40 seat, Ø68 housing and two illustrative rows of 18 rollers. Sixth-edition volume 2, PDF p. 1054 identifies the NN 3000 series but gives no verified NN3008 dimension row. [NSK E1102m, PDF p. 245](https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/e1102m.pdf#page=245) cross-checks the envelope only; roller layout, spacers, retaining geometry, collet, draw rod and drive are reference design decisions, not catalogue internals. The four rear M5 screw axes are on Ø90; the 30-tooth 8M drive clears all four heads without moving the bearing or suppressing a collision.

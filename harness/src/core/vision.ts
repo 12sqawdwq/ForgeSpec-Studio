@@ -63,7 +63,7 @@ export function parseReview(text: string): VisionReview {
 }
 
 /** A bounded model copy, never the source for geometry. Do not auto-orient: geometry reads the stored raster. */
-async function visionImage(data: Uint8Array, mime: ImageMime) {
+export async function visionImage(data: Uint8Array, mime: ImageMime) {
   const original = imageSize(data, mime);
   const longEdge = Math.max(original.width, original.height);
   const pixelLimit = 50_000_000;
@@ -82,7 +82,7 @@ async function visionImage(data: Uint8Array, mime: ImageMime) {
 }
 
 /** One image and one instruction; returns the reply text. */
-async function ask(cfg: VisionConfig, url: string, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal; render?: string } = {}): Promise<string> {
+export async function ask(cfg: VisionConfig, url: string, text: string, opts: { json?: boolean; think?: boolean; signal?: AbortSignal; render?: string } = {}): Promise<string> {
   if (cfg.url === undefined) {
     const images = (opts.render ? [url, opts.render] : [url]).map(uri => ({ type: "image" as const, mimeType: uri.slice(5, uri.indexOf(";")), data: uri.slice(uri.indexOf(",") + 1) }));
     const { models, model } = cfg.registered;

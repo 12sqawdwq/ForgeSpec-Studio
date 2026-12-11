@@ -1,0 +1,463 @@
+{
+  "format": "forgespec.drawing-table/1",
+  "status": "confirmed",
+  "drawings": [
+    {
+      "number": "SYN-100",
+      "name": "导套组件",
+      "material": null,
+      "scale": "1:2",
+      "sheet": {
+        "index": 1,
+        "count": 2
+      },
+      "generalTolerance": {
+        "linear": 0.2
+      },
+      "notes": [
+        "1. 钢球与导套沟道配合后转动灵活。",
+        "2. 未注尺寸公差±0.2。"
+      ],
+      "image": {
+        "file": "syn-100-assembly.png",
+        "sha256": "195005c8fe26c23990cf7d1ff9f209cefb50f1e53cb5d367abe14b00c44d5a61",
+        "width": 1190,
+        "height": 842
+      }
+    },
+    {
+      "number": "SYN-101",
+      "name": "导套",
+      "material": "45 GB/T 699",
+      "scale": "1:1",
+      "sheet": {
+        "index": 1,
+        "count": 1
+      },
+      "generalTolerance": {
+        "linear": 0.1,
+        "angular": 1
+      },
+      "notes": [
+        "1. 未注尺寸公差±0.1，未注角度公差±1°。"
+      ],
+      "image": {
+        "file": "syn-101-bushing.png",
+        "sha256": "e5748732d9fccccd3bef00595e9986079fc8016943df22773eba184e373bc883",
+        "width": 1190,
+        "height": 842
+      }
+    },
+    {
+      "number": "SYN-102",
+      "name": "导销",
+      "material": "40Cr GB/T 3077",
+      "scale": "1:1",
+      "sheet": {
+        "index": 1,
+        "count": 1
+      },
+      "generalTolerance": {
+        "linear": 0.1
+      },
+      "notes": [
+        "1. 未注尺寸公差±0.1。"
+      ],
+      "image": {
+        "file": "syn-102-pin.png",
+        "sha256": "ec6065af3e520dbe2f4c1fac5a423713679d5c271e88bbd362f0fbe2c3a7dfd8",
+        "width": 1190,
+        "height": 842
+      }
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "code": "SYN-101",
+      "name": "导套",
+      "quantity": 1,
+      "material": "45",
+      "standard": false,
+      "drawing": "SYN-100"
+    },
+    {
+      "item": "2",
+      "code": "SYN-102",
+      "name": "导销",
+      "quantity": 1,
+      "material": "40Cr",
+      "standard": false,
+      "drawing": "SYN-100"
+    },
+    {
+      "item": "3",
+      "code": "SYN-103",
+      "name": "挡圈",
+      "quantity": 1,
+      "material": "65Mn",
+      "standard": false,
+      "drawing": "SYN-100"
+    },
+    {
+      "item": "4",
+      "code": "GB/T 308.1",
+      "name": "钢球 φ6 G10",
+      "quantity": 8,
+      "quantityText": "4×2",
+      "material": "GCr15",
+      "standard": true,
+      "drawing": "SYN-100"
+    }
+  ],
+  "rows": [
+    {
+      "id": "SYN-100:ball_diameter:6",
+      "drawing": "SYN-100",
+      "view": "parts list",
+      "feature": "ball_diameter",
+      "label": "steel ball",
+      "text": "φ6",
+      "nominal": 6,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.2,
+        "lower": -0.2,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-100:bore_diameter:32",
+      "drawing": "SYN-100",
+      "view": "main",
+      "feature": "bore_diameter",
+      "label": "housing bore",
+      "text": "φ32",
+      "nominal": 32,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.2,
+        "lower": -0.2,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-100:length:80",
+      "drawing": "SYN-100",
+      "view": "main",
+      "feature": "length",
+      "label": "overall length",
+      "text": "80±0.2",
+      "nominal": 80,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.2,
+        "lower": -0.2,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-101:bore_diameter:20",
+      "drawing": "SYN-101",
+      "view": "section",
+      "feature": "bore_diameter",
+      "label": "bore",
+      "text": "φ20 +0.021/0",
+      "nominal": 20,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.021,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-101:length:25",
+      "drawing": "SYN-101",
+      "view": "section",
+      "feature": "length",
+      "label": "length",
+      "text": "25±0.1",
+      "nominal": 25,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-101:outer_diameter:32",
+      "drawing": "SYN-101",
+      "view": "section",
+      "feature": "outer_diameter",
+      "label": "outside diameter",
+      "text": "φ32 0/-0.016",
+      "nominal": 32,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.016,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-101:raceway_radius:3.1",
+      "drawing": "SYN-101",
+      "view": "section",
+      "feature": "raceway_radius",
+      "label": "ball groove radius",
+      "text": "R3.1±0.02",
+      "nominal": 3.1,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.02,
+        "lower": -0.02,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-102:hole_diameter:4",
+      "drawing": "SYN-102",
+      "view": "main",
+      "feature": "hole_diameter",
+      "label": "cross holes",
+      "text": "2-φ4±0.05",
+      "nominal": 4,
+      "unit": "mm",
+      "quantity": 2,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-102:length:40",
+      "drawing": "SYN-102",
+      "view": "main",
+      "feature": "length",
+      "label": "length",
+      "text": "40",
+      "nominal": 40,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "SYN-102:outer_diameter:20",
+      "drawing": "SYN-102",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "pin diameter",
+      "text": "φ20 -0.007/-0.020",
+      "nominal": 20,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": -0.007,
+        "lower": -0.02,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "box": [
+          119,
+          84,
+          238,
+          118
+        ],
+        "legible": true,
+        "confidence": 0.95
+      }
+    }
+  ],
+  "fits": [
+    {
+      "hole": "SYN-101:bore_diameter:20",
+      "shaft": "SYN-102:outer_diameter:20",
+      "nominal": 20,
+      "minClearance": 0.007,
+      "maxClearance": 0.041,
+      "kind": "clearance"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "drawing:SYN-103",
+      "kind": "drawing",
+      "drawing": "SYN-103",
+      "name": "挡圈",
+      "reason": "No drawing in the set; item 3 on SYN-100, quantity 1. Model as an unverified placeholder."
+    },
+    {
+      "id": "sheet:SYN-100",
+      "kind": "sheet",
+      "drawing": "SYN-100",
+      "reason": "sheet 2 not supplied"
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "unreadable:SYN-101:chamfer:0.5",
+      "kind": "unreadable",
+      "rows": [
+        "SYN-101:chamfer:0.5"
+      ],
+      "message": "SYN-101: \"C0.5\" (edge chamfer) is not clearly legible (confidence 0.4).",
+      "resolution": {
+        "action": "drop",
+        "by": "reviewer",
+        "at": "2026-12-11T00:00:00.000Z",
+        "note": "not used by the model"
+      }
+    },
+    {
+      "id": "fit:SYN-100:bore_diameter:32~SYN-101:outer_diameter:32",
+      "kind": "fit",
+      "rows": [
+        "SYN-100:bore_diameter:32",
+        "SYN-101:outer_diameter:32"
+      ],
+      "message": "Possible fit without printed tolerances on both sides: bore SYN-100 φ32 (general ±0.2) and shaft SYN-101 φ32 0/-0.016.",
+      "resolution": {
+        "action": "accept",
+        "by": "reviewer",
+        "at": "2026-12-11T00:00:00.000Z",
+        "note": "housing bore is the customer's part"
+      }
+    },
+    {
+      "id": "sheet:SYN-100",
+      "kind": "sheet",
+      "rows": [],
+      "drawing": "SYN-100",
+      "message": "SYN-100: sheet 2 of 2 is not in the set.",
+      "resolution": {
+        "action": "gap",
+        "by": "reviewer",
+        "at": "2026-12-11T00:00:00.000Z",
+        "note": "sheet 2 not supplied"
+      }
+    }
+  ],
+  "reader": {
+    "model": "fixture",
+    "readAt": "2026-12-11T00:00:00.000Z"
+  },
+  "confirmation": {
+    "by": "reviewer",
+    "at": "2026-12-11T00:00:00.000Z",
+    "contentDigest": "sha256:d2367dd918a626aa2317baf345c35d40b716bf7d67f06022e347bd25fc4ce0ee"
+  }
+}

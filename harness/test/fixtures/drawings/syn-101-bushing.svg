@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="842" viewBox="0 0 1190 842" font-family="Noto Sans CJK SC, DejaVu Sans, sans-serif">
+<rect width="1190" height="842" fill="white"/>
+<rect x="20" y="20" width="1150" height="802" fill="none" stroke="black" stroke-width="2"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g stroke="black" fill="none" stroke-width="1.5">
+<rect x="300" y="150" width="250" height="320"/><line x1="300" y1="230" x2="550" y2="230"/><line x1="300" y1="390" x2="550" y2="390"/>
+<line x1="280" y1="310" x2="570" y2="310" stroke-dasharray="20 6 4 6"/>
+<path d="M300 150 L550 230" /><path d="M300 390 L550 470"/>
+<line x1="300" y1="120" x2="550" y2="120" marker-start="url(#a)" marker-end="url(#a)"/>
+</g><text x="425.0" y="112" font-size="18" text-anchor="middle">25±0.1</text><g stroke="black" fill="none" stroke-width="1.5">
+<line x1="620" y1="150" x2="620" y2="470" marker-start="url(#a)" marker-end="url(#a)"/>
+</g><text x="610" y="310.0" font-size="18" text-anchor="middle" transform="rotate(-90 610 310.0)">φ32 0/-0.016</text><g stroke="black" fill="none" stroke-width="1.5">
+<line x1="700" y1="230" x2="700" y2="390" marker-start="url(#a)" marker-end="url(#a)"/>
+</g><text x="690" y="310.0" font-size="18" text-anchor="middle" transform="rotate(-90 690 310.0)">φ20 +0.021/0</text><g stroke="black" fill="none" stroke-width="1.5">
+</g><text x="420" y="300" font-size="18" text-anchor="middle">R3.1±0.02</text><text x="560" y="520" font-size="16">C0.5</text><g>
+</g><g stroke="black" fill="none" stroke-width="1.5"><rect x="770" y="682" width="400" height="140"/><line x1="770" y1="722" x2="1170" y2="722"/><line x1="770" y1="762" x2="1170" y2="762"/><line x1="920" y1="682" x2="920" y2="822"/></g>
+<text x="780" y="708" font-size="16">名称</text><text x="930" y="710" font-size="22">导套</text>
+<text x="780" y="748" font-size="16">图号</text><text x="930" y="750" font-size="22">SYN-101</text>
+<text x="780" y="788" font-size="16">材料 / 比例</text><text x="930" y="790" font-size="18">45 GB/T 699    比例 1:1</text>
+<text x="930" y="812" font-size="16">共1张 第1张</text>
+<text x="1150" y="60" font-size="24" text-anchor="end">SYN-101</text>
+<text x="60" y="560" font-size="18">技术要求：</text><text x="80" y="590" font-size="16">1. 未注尺寸公差±0.1，未注角度公差±1°。</text><text x="80" y="616" font-size="16">2. 热处理硬度28~32HRC。</text></svg>
