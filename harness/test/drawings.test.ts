@@ -2,15 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import sharp from "sharp";
 import { checkTable, confirm, contentDigest, parseCallout, readDrawingSet, resolve, type DrawingTable } from "../src/core/drawings.ts";
 
 const dir = join(import.meta.dirname, "fixtures/drawings");
 const FIXTURE = join(import.meta.dirname, "../../geometry/tests/fixtures/drawing_table_synthetic.json");
 const sheets = ["syn-100-assembly", "syn-101-bushing", "syn-102-pin"];
-const images = await Promise.all(sheets.map(async name => ({
-  name: `${name}.png`, mime: "image/png" as const, data: await sharp(readFileSync(join(dir, `${name}.svg`))).png().toBuffer(),
-})));
+// The PNGs are committed because rasterizing the SVGs depends on installed fonts, and image hashes feed the digest.
+// After editing an SVG, regenerate its PNG with sharp and then the fixture with UPDATE_FIXTURES=1.
+const images = sheets.map(name => ({ name: `${name}.png`, mime: "image/png" as const, data: readFileSync(join(dir, `${name}.png`)) }));
 const vision = { key: "test", url: "https://example.invalid", model: "fixture" };
 
 const row = (view: string, feature: string, label: string, text: string, extra: object = {}) =>
