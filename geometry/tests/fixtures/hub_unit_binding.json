@@ -1,0 +1,120 @@
+{
+  "format": "forgespec.hub-unit-binding/0",
+  "title": "Synthetic hub unit",
+  "parts": {
+    "flange": {
+      "code": "SYN-303",
+      "color": "#9AA3AD"
+    },
+    "outer": {
+      "code": "SYN-301",
+      "color": "#7D8792"
+    },
+    "inner": {
+      "code": "SYN-302",
+      "color": "#C9CED6"
+    },
+    "ball": {
+      "code": "GB/T 308.1",
+      "color": "#E3E6EA"
+    },
+    "cage": {
+      "code": "SYN-305",
+      "color": "#2B2B2B"
+    },
+    "encoder_seal": {
+      "code": "SYN-306",
+      "color": "#6B3FA0"
+    },
+    "seal": {
+      "code": "SYN-307",
+      "color": "#3A3F44",
+      "placeholder": true
+    },
+    "bolt": {
+      "code": "SYN-304",
+      "color": "#B7B9A8"
+    }
+  },
+  "roles": {
+    "flange.height": "SYN-303:length:70",
+    "flange.pilot_length": "SYN-303:length:13",
+    "flange.boss_thickness": "SYN-303:thickness:11",
+    "flange.web_thickness": "SYN-303:thickness:8",
+    "flange.shoulder_height": "SYN-303:length:34",
+    "flange.groove_axial": "SYN-303:raceway_position:8",
+    "flange.relief": "SYN-303:length:5.5",
+    "flange.seal_face": "SYN-303:length:21.5",
+    "flange.od": "SYN-303:outer_diameter:140",
+    "flange.bolt_pcd": "SYN-303:pitch_circle_diameter:110",
+    "flange.bolt_hole": "SYN-303:hole_diameter:14.5",
+    "flange.spline_teeth": "SYN-303:spline_teeth:24",
+    "flange.spline_module": "SYN-303:spline_module:1.25",
+    "flange.spline_pressure_angle": "SYN-303:pressure_angle:30",
+    "flange.spline_major": "SYN-303:spline_major_diameter:31.9",
+    "flange.spline_minor": "SYN-303:spline_minor_diameter:28.8",
+    "flange.counterbore": "SYN-303:bore_diameter:33",
+    "flange.counterbore_depth": "SYN-303:length:15",
+    "flange.seat": "SYN-303:outer_diameter:42",
+    "flange.shoulder_d": "SYN-303:outer_diameter:50.5",
+    "flange.land": "SYN-303:outer_diameter:62",
+    "flange.groove_d": "SYN-303:raceway_diameter:51",
+    "flange.groove_r": "SYN-303:raceway_radius:6.6",
+    "flange.root_d": "SYN-303:outer_diameter:82",
+    "flange.pilot_d": "SYN-303:outer_diameter:56",
+    "flange.pilot_d2": "SYN-303:outer_diameter:58",
+    "flange.pilot_step": "SYN-303:length:5.5:2",
+    "flange.recess_d": "SYN-303:bore_diameter:48",
+    "outer.height": "SYN-301:height:44",
+    "outer.pilot_d": "SYN-301:outer_diameter:87",
+    "outer.bottom_d": "SYN-301:outer_diameter:83",
+    "outer.flange_offset": "SYN-301:length:10.5",
+    "outer.flange_thickness": "SYN-301:thickness:12",
+    "outer.groove_d": "SYN-301:raceway_diameter:76.6",
+    "outer.groove_r": "SYN-301:raceway_radius:6.73",
+    "outer.groove_axial": "SYN-301:raceway_position:12.81",
+    "outer.groove_spacing": "SYN-301:raceway_position:20.69",
+    "outer.mid_bore": "SYN-301:bore_diameter:66.5",
+    "outer.land_d": "SYN-301:bore_diameter:76",
+    "outer.seal_bore": "SYN-301:bore_diameter:77.4",
+    "outer.seal_depth": "SYN-301:length:4",
+    "outer.hole_thread": "SYN-301:thread:10",
+    "outer.hole_pcd": "SYN-301:pitch_circle_diameter:112",
+    "outer.hole_angle_a": "SYN-301:angle:40",
+    "outer.hole_angle_b": "SYN-301:angle:28",
+    "outer.hole_chord_a": "SYN-301:length:71.992",
+    "outer.hole_chord_b": "SYN-301:length:52.581",
+    "outer.ear_radius": "SYN-301:radius:11",
+    "outer.flange_outline_d": "SYN-301:outer_diameter:96",
+    "inner.width": "SYN-302:width:22.8",
+    "inner.bore": "SYN-302:bore_diameter:42",
+    "inner.od": "SYN-302:outer_diameter:62",
+    "inner.groove_d": "SYN-302:raceway_diameter:51",
+    "inner.groove_r": "SYN-302:raceway_radius:6.6",
+    "inner.groove_axial": "SYN-302:raceway_position:12",
+    "inner.land_d": "SYN-302:outer_diameter:50.5",
+    "ball.diameter": "SYN-300:ball_diameter:12.7",
+    "bolt.thread": "SYN-304:thread:12",
+    "bolt.length": "SYN-304:length:40",
+    "bolt.head_d": "SYN-304:outer_diameter:20",
+    "bolt.head_thickness": "SYN-304:thickness:5.5",
+    "bolt.knurl_d": "SYN-304:knurl_diameter:14.75",
+    "bolt.knurl_length": "SYN-304:length:9",
+    "bolt.neck_d": "SYN-304:outer_diameter:13.8",
+    "bolt.neck_length": "SYN-304:length:11",
+    "asm.flange_to_outer_face": "SYN-300:length:46.35",
+    "asm.bolt_projection": "SYN-300:length:29",
+    "asm.inner_sink": "SYN-300:length:0.1",
+    "asm.axial_play": "SYN-300:other:0"
+  },
+  "fits": [
+    [
+      "inner.bore",
+      "flange.seat"
+    ],
+    [
+      "flange.bolt_hole",
+      "bolt.knurl_d"
+    ]
+  ]
+}

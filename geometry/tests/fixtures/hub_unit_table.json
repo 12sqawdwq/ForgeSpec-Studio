@@ -1,0 +1,1649 @@
+{
+  "format": "forgespec.drawing-table/1",
+  "status": "confirmed",
+  "drawings": [
+    {
+      "number": "SYN-300",
+      "name": "合成轮毂单元",
+      "material": null,
+      "scale": null,
+      "sheet": {
+        "index": 1,
+        "count": 1
+      },
+      "generalTolerance": null,
+      "notes": [],
+      "image": {
+        "file": "syn-300.png",
+        "sha256": "a886af090e38e0aa8baab5ebe5d86a638a8988cf50a353865fb0e909c383e18e",
+        "width": 3072,
+        "height": 4096
+      }
+    },
+    {
+      "number": "SYN-301",
+      "name": "外圈",
+      "material": "55",
+      "scale": null,
+      "sheet": {
+        "index": 1,
+        "count": 1
+      },
+      "generalTolerance": {
+        "linear": 0.1,
+        "angular": 0.5
+      },
+      "notes": [],
+      "image": {
+        "file": "syn-301.png",
+        "sha256": "700153577fc4b2cd7cc3409e04baed3aa261b2a6544c2dbfa9b417646111a028",
+        "width": 3072,
+        "height": 4096
+      }
+    },
+    {
+      "number": "SYN-302",
+      "name": "内圈",
+      "material": "GCr15",
+      "scale": null,
+      "sheet": {
+        "index": 1,
+        "count": 1
+      },
+      "generalTolerance": {
+        "linear": 0.1,
+        "angular": 1
+      },
+      "notes": [],
+      "image": {
+        "file": "syn-302.png",
+        "sha256": "fd08d844f4e1b4aca764fed2e989be81400bb6d23ef3cb6763dbf349c8d5e0db",
+        "width": 3072,
+        "height": 4096
+      }
+    },
+    {
+      "number": "SYN-303",
+      "name": "法兰盘",
+      "material": "55",
+      "scale": null,
+      "sheet": {
+        "index": 1,
+        "count": 1
+      },
+      "generalTolerance": {
+        "linear": 0.1,
+        "angular": 0.5
+      },
+      "notes": [],
+      "image": {
+        "file": "syn-303.png",
+        "sha256": "d6eb4c047629a97f857fcf39f893c8fc5a9f47adbbac64ac28847f1d27d231ba",
+        "width": 3072,
+        "height": 4096
+      }
+    },
+    {
+      "number": "SYN-304",
+      "name": "滚花螺栓",
+      "material": "35CrMo",
+      "scale": null,
+      "sheet": {
+        "index": 1,
+        "count": 1
+      },
+      "generalTolerance": null,
+      "notes": [],
+      "image": {
+        "file": "syn-304.png",
+        "sha256": "c47eb911ea86ea0eee3c7b614eb10a85c92920f1a43eeb196f364fb3b527d2ce",
+        "width": 3072,
+        "height": 4096
+      }
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "code": "SYN-301",
+      "name": "外圈",
+      "quantity": 1,
+      "material": "55",
+      "standard": false,
+      "drawing": "SYN-300"
+    },
+    {
+      "item": "2",
+      "code": "SYN-303",
+      "name": "法兰盘",
+      "quantity": 1,
+      "material": "55",
+      "standard": false,
+      "drawing": "SYN-300"
+    },
+    {
+      "item": "3",
+      "code": "SYN-302",
+      "name": "内圈",
+      "quantity": 1,
+      "material": "GCr15",
+      "standard": false,
+      "drawing": "SYN-300"
+    },
+    {
+      "item": "4",
+      "code": "GB/T 308.1",
+      "name": "钢球 φ12.7 G10",
+      "quantity": 26,
+      "quantityText": "13×2",
+      "material": "GCr15",
+      "standard": true,
+      "drawing": "SYN-300"
+    },
+    {
+      "item": "5",
+      "code": "SYN-305",
+      "name": "保持架",
+      "quantity": 2,
+      "material": "PA66-GF25",
+      "standard": false,
+      "drawing": "SYN-300"
+    },
+    {
+      "item": "6",
+      "code": "SYN-306",
+      "name": "磁性密封圈组件",
+      "quantity": 1,
+      "material": null,
+      "standard": false,
+      "drawing": "SYN-300"
+    },
+    {
+      "item": "7",
+      "code": "SYN-307",
+      "name": "密封圈",
+      "quantity": 1,
+      "material": "NBR",
+      "standard": false,
+      "drawing": "SYN-300"
+    },
+    {
+      "item": "8",
+      "code": "SYN-304",
+      "name": "滚花螺栓",
+      "quantity": 4,
+      "material": "35CrMo",
+      "standard": false,
+      "drawing": "SYN-300"
+    }
+  ],
+  "rows": [
+    {
+      "id": "SYN-303:length:70",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "length",
+      "label": "flange.height",
+      "text": "70±0.05",
+      "nominal": 70,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:length:13",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "length",
+      "label": "flange.pilot_length",
+      "text": "13±0.05",
+      "nominal": 13,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:thickness:11",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "thickness",
+      "label": "flange.boss_thickness",
+      "text": "11±0.1",
+      "nominal": 11,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:thickness:8",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "thickness",
+      "label": "flange.web_thickness",
+      "text": "8±0.2",
+      "nominal": 8,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.2,
+        "lower": -0.2,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:length:34",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "length",
+      "label": "flange.shoulder_height",
+      "text": "34±0.02",
+      "nominal": 34,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.02,
+        "lower": -0.02,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:raceway_position:8",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "raceway_position",
+      "label": "flange.groove_axial",
+      "text": "8±0.01",
+      "nominal": 8,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.01,
+        "lower": -0.01,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:length:5.5",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "length",
+      "label": "flange.relief",
+      "text": "5.5",
+      "nominal": 5.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:length:21.5",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "length",
+      "label": "flange.seal_face",
+      "text": "21.5±0.01",
+      "nominal": 21.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.01,
+        "lower": -0.01,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:outer_diameter:140",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "flange.od",
+      "text": "φ140 0/-0.2",
+      "nominal": 140,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.2,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:pitch_circle_diameter:110",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "pitch_circle_diameter",
+      "label": "flange.bolt_pcd",
+      "text": "φ110 (⌖φ0.25)",
+      "nominal": 110,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.25,
+        "lower": -0.25,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:hole_diameter:14.5",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "hole_diameter",
+      "label": "flange.bolt_hole",
+      "text": "4-φ14.5±0.05",
+      "nominal": 14.5,
+      "unit": "mm",
+      "quantity": 4,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:spline_teeth:24",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "spline_teeth",
+      "label": "flange.spline_teeth",
+      "text": "z=24",
+      "nominal": 24,
+      "unit": "count",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:spline_module:1.25",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "spline_module",
+      "label": "flange.spline_module",
+      "text": "m=1.25",
+      "nominal": 1.25,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:pressure_angle:30",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "pressure_angle",
+      "label": "flange.spline_pressure_angle",
+      "text": "α=30°",
+      "nominal": 30,
+      "unit": "deg",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.5,
+        "lower": -0.5,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:spline_major_diameter:31.9",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "spline_major_diameter",
+      "label": "flange.spline_major",
+      "text": "φ31.9 +0.1/0",
+      "nominal": 31.9,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:spline_minor_diameter:28.8",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "spline_minor_diameter",
+      "label": "flange.spline_minor",
+      "text": "φ28.8 +0.1/0",
+      "nominal": 28.8,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:bore_diameter:33",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "bore_diameter",
+      "label": "flange.counterbore",
+      "text": "φ33 +0.1/0",
+      "nominal": 33,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:length:15",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "length",
+      "label": "flange.counterbore_depth",
+      "text": "15±0.1",
+      "nominal": 15,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:outer_diameter:42",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "flange.seat",
+      "text": "φ42 +0.035/+0.025",
+      "nominal": 42,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.035,
+        "lower": 0.025,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:outer_diameter:50.5",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "flange.shoulder_d",
+      "text": "φ50.5±0.1",
+      "nominal": 50.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:outer_diameter:62",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "flange.land",
+      "text": "φ62±0.02",
+      "nominal": 62,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.02,
+        "lower": -0.02,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:raceway_diameter:51",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "raceway_diameter",
+      "label": "flange.groove_d",
+      "text": "φ51±0.01",
+      "nominal": 51,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.01,
+        "lower": -0.01,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:raceway_radius:6.6",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "raceway_radius",
+      "label": "flange.groove_r",
+      "text": "R6.6±0.02",
+      "nominal": 6.6,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.02,
+        "lower": -0.02,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:outer_diameter:82",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "flange.root_d",
+      "text": "φ82±0.1",
+      "nominal": 82,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:outer_diameter:56",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "flange.pilot_d",
+      "text": "φ56 0/-0.074",
+      "nominal": 56,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.074,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:outer_diameter:58",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "flange.pilot_d2",
+      "text": "φ58 0/-0.074",
+      "nominal": 58,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.074,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:length:5.5:2",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "length",
+      "label": "flange.pilot_step",
+      "text": "5.5±0.1",
+      "nominal": 5.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-303:bore_diameter:48",
+      "drawing": "SYN-303",
+      "view": "main",
+      "feature": "bore_diameter",
+      "label": "flange.recess_d",
+      "text": "φ48 +0.1/0",
+      "nominal": 48,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:height:44",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "height",
+      "label": "outer.height",
+      "text": "44±0.05",
+      "nominal": 44,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:outer_diameter:87",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "outer.pilot_d",
+      "text": "φ87 0/-0.074",
+      "nominal": 87,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.074,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:outer_diameter:83",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "outer.bottom_d",
+      "text": "φ83±0.05",
+      "nominal": 83,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:length:10.5",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "length",
+      "label": "outer.flange_offset",
+      "text": "10.5±0.05",
+      "nominal": 10.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:thickness:12",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "thickness",
+      "label": "outer.flange_thickness",
+      "text": "12 +0.5/0",
+      "nominal": 12,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.5,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:raceway_diameter:76.6",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "raceway_diameter",
+      "label": "outer.groove_d",
+      "text": "2-φ76.6±0.01",
+      "nominal": 76.6,
+      "unit": "mm",
+      "quantity": 2,
+      "tolerance": {
+        "upper": 0.01,
+        "lower": -0.01,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:raceway_radius:6.73",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "raceway_radius",
+      "label": "outer.groove_r",
+      "text": "2-R6.73 +0.04/0",
+      "nominal": 6.73,
+      "unit": "mm",
+      "quantity": 2,
+      "tolerance": {
+        "upper": 0.04,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:raceway_position:12.81",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "raceway_position",
+      "label": "outer.groove_axial",
+      "text": "12.81±0.02",
+      "nominal": 12.81,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.02,
+        "lower": -0.02,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:raceway_position:20.69",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "raceway_position",
+      "label": "outer.groove_spacing",
+      "text": "20.69±0.01",
+      "nominal": 20.69,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.01,
+        "lower": -0.01,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:bore_diameter:66.5",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "bore_diameter",
+      "label": "outer.mid_bore",
+      "text": "φ66.5±0.1",
+      "nominal": 66.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:bore_diameter:76",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "bore_diameter",
+      "label": "outer.land_d",
+      "text": "φ76 0/-0.1",
+      "nominal": 76,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:bore_diameter:77.4",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "bore_diameter",
+      "label": "outer.seal_bore",
+      "text": "φ77.4 0/-0.03",
+      "nominal": 77.4,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.03,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:length:4",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "length",
+      "label": "outer.seal_depth",
+      "text": "4 +0.3/-0.2",
+      "nominal": 4,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.3,
+        "lower": -0.2,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:thread:10",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "thread",
+      "label": "outer.hole_thread",
+      "text": "4-M10×1.25-6H",
+      "nominal": 10,
+      "unit": "mm",
+      "quantity": 4,
+      "tolerance": null,
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      },
+      "fit": "6H",
+      "thread": {
+        "size": 10,
+        "pitch": 1.25
+      }
+    },
+    {
+      "id": "SYN-301:pitch_circle_diameter:112",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "pitch_circle_diameter",
+      "label": "outer.hole_pcd",
+      "text": "φ112±0.1",
+      "nominal": 112,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:angle:40",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "angle",
+      "label": "outer.hole_angle_a",
+      "text": "40°",
+      "nominal": 40,
+      "unit": "deg",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.5,
+        "lower": -0.5,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:angle:28",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "angle",
+      "label": "outer.hole_angle_b",
+      "text": "28°",
+      "nominal": 28,
+      "unit": "deg",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.5,
+        "lower": -0.5,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:length:71.992",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "length",
+      "label": "outer.hole_chord_a",
+      "text": "(71.992)",
+      "nominal": 71.992,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": true,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:length:52.581",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "length",
+      "label": "outer.hole_chord_b",
+      "text": "(52.581)",
+      "nominal": 52.581,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": true,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:radius:11",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "radius",
+      "label": "outer.ear_radius",
+      "text": "4-R11",
+      "nominal": 11,
+      "unit": "mm",
+      "quantity": 4,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-301:outer_diameter:96",
+      "drawing": "SYN-301",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "outer.flange_outline_d",
+      "text": "φ96",
+      "nominal": 96,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-302:width:22.8",
+      "drawing": "SYN-302",
+      "view": "main",
+      "feature": "width",
+      "label": "inner.width",
+      "text": "22.8 0/-0.05",
+      "nominal": 22.8,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-302:bore_diameter:42",
+      "drawing": "SYN-302",
+      "view": "main",
+      "feature": "bore_diameter",
+      "label": "inner.bore",
+      "text": "φ42 0/-0.012",
+      "nominal": 42,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.012,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-302:outer_diameter:62",
+      "drawing": "SYN-302",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "inner.od",
+      "text": "φ62 +0.05/+0.03",
+      "nominal": 62,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": 0.03,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-302:raceway_diameter:51",
+      "drawing": "SYN-302",
+      "view": "main",
+      "feature": "raceway_diameter",
+      "label": "inner.groove_d",
+      "text": "φ51±0.01",
+      "nominal": 51,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.01,
+        "lower": -0.01,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-302:raceway_radius:6.6",
+      "drawing": "SYN-302",
+      "view": "main",
+      "feature": "raceway_radius",
+      "label": "inner.groove_r",
+      "text": "R6.6±0.02",
+      "nominal": 6.6,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.02,
+        "lower": -0.02,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-302:raceway_position:12",
+      "drawing": "SYN-302",
+      "view": "main",
+      "feature": "raceway_position",
+      "label": "inner.groove_axial",
+      "text": "12",
+      "nominal": 12,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "general"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-302:outer_diameter:50.5",
+      "drawing": "SYN-302",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "inner.land_d",
+      "text": "φ50.5±0.1",
+      "nominal": 50.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-300:ball_diameter:12.7",
+      "drawing": "SYN-300",
+      "view": "main",
+      "feature": "ball_diameter",
+      "label": "ball.diameter",
+      "text": "φ12.7 G10",
+      "nominal": 12.7,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-304:thread:12",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "thread",
+      "label": "bolt.thread",
+      "text": "M12×1.5-6g",
+      "nominal": 12,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      },
+      "fit": "6g",
+      "thread": {
+        "size": 12,
+        "pitch": 1.5
+      }
+    },
+    {
+      "id": "SYN-304:length:40",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "length",
+      "label": "bolt.length",
+      "text": "40±0.2",
+      "nominal": 40,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.2,
+        "lower": -0.2,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-304:outer_diameter:20",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "bolt.head_d",
+      "text": "φ20 0/-0.2",
+      "nominal": 20,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.2,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-304:thickness:5.5",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "thickness",
+      "label": "bolt.head_thickness",
+      "text": "5.5±0.05",
+      "nominal": 5.5,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.05,
+        "lower": -0.05,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-304:knurl_diameter:14.75",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "knurl_diameter",
+      "label": "bolt.knurl_d",
+      "text": "φ14.75 +0.1/0",
+      "nominal": 14.75,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-304:length:9",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "length",
+      "label": "bolt.knurl_length",
+      "text": "9",
+      "nominal": 9,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-304:outer_diameter:13.8",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "outer_diameter",
+      "label": "bolt.neck_d",
+      "text": "φ13.8 0/-0.1",
+      "nominal": 13.8,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-304:length:11",
+      "drawing": "SYN-304",
+      "view": "main",
+      "feature": "length",
+      "label": "bolt.neck_length",
+      "text": "11",
+      "nominal": 11,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": null,
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-300:length:46.35",
+      "drawing": "SYN-300",
+      "view": "main",
+      "feature": "length",
+      "label": "asm.flange_to_outer_face",
+      "text": "46.35±0.15",
+      "nominal": 46.35,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.15,
+        "lower": -0.15,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-300:length:29",
+      "drawing": "SYN-300",
+      "view": "main",
+      "feature": "length",
+      "label": "asm.bolt_projection",
+      "text": "29±0.8",
+      "nominal": 29,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.8,
+        "lower": -0.8,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-300:length:0.1",
+      "drawing": "SYN-300",
+      "view": "main",
+      "feature": "length",
+      "label": "asm.inner_sink",
+      "text": "0.1±0.1",
+      "nominal": 0.1,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.1,
+        "lower": -0.1,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "SYN-300:other:0",
+      "drawing": "SYN-300",
+      "view": "main",
+      "feature": "other",
+      "label": "asm.axial_play",
+      "text": "轴向游隙 0~0.010",
+      "nominal": 0,
+      "unit": "mm",
+      "quantity": 1,
+      "tolerance": {
+        "upper": 0.01,
+        "lower": 0,
+        "source": "printed"
+      },
+      "reference": false,
+      "source": {
+        "legible": true,
+        "confidence": 0.9
+      }
+    }
+  ],
+  "fits": [
+    {
+      "hole": "SYN-302:bore_diameter:42",
+      "shaft": "SYN-303:outer_diameter:42",
+      "nominal": 42,
+      "minClearance": -0.047,
+      "maxClearance": -0.025,
+      "kind": "interference"
+    },
+    {
+      "hole": "SYN-303:hole_diameter:14.5",
+      "shaft": "SYN-304:knurl_diameter:14.75",
+      "nominal": 14.5,
+      "minClearance": -0.4,
+      "maxClearance": -0.2,
+      "kind": "interference"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "drawing:SYN-305",
+      "kind": "drawing",
+      "drawing": "SYN-305",
+      "name": "保持架",
+      "reason": "No drawing in the set."
+    },
+    {
+      "id": "drawing:SYN-306",
+      "kind": "drawing",
+      "drawing": "SYN-306",
+      "name": "磁性密封圈组件",
+      "reason": "No drawing in the set."
+    }
+  ],
+  "clarifications": [],
+  "reader": {
+    "model": "fixture",
+    "readAt": "2026-12-11T00:00:00.000Z"
+  },
+  "confirmation": {
+    "by": "fixture",
+    "at": "2026-12-11T00:00:00.000Z",
+    "contentDigest": "sha256:0cd826359e38ff1685d07abb9af642983e14c7c0f246b2f864340994d8c406b0"
+  }
+}
