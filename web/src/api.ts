@@ -45,7 +45,7 @@ export const api = {
     request<SessionState>(`/sessions/${id}/proposals/${rev}/${decision}`, { json: { author: "user" } }),
   create: (prompt: string, images: ImageUpload[] = []) => request<SessionState>("/sessions", { json: images.length ? { prompt, images } : { prompt } }),
   addImages: (id: string, body: { images: ImageUpload[]; text?: string }) => request<unknown>(`/sessions/${id}/images`, { json: body }),
-  answers: (id: string, body: { answers: { questionId: string; value: string }[]; acceptRecommended?: boolean }) =>
+  answers: (id: string, body: { answers: { questionId: string; value: string; note?: string }[]; acceptRecommended?: boolean }) =>
     request<unknown>(`/sessions/${id}/answers`, { json: body }),
   message: (id: string, text: string) => request<unknown>(`/sessions/${id}/messages`, { json: { text } }),
   param: (id: string, body: { partId: string; name: string; value: number | string }) =>
@@ -166,7 +166,8 @@ export function useSessionActions(id: string) {
     addImages: useMutation({ mutationFn: (body: Parameters<typeof api.addImages>[1]) => api.addImages(id, body) }),
     param: useMutation({
       mutationFn: (body: Parameters<typeof api.param>[1]) => api.param(id, body),
-      onSuccess: optimisticRunning,
+      // A synchronous edit can emit its idle snapshot before the HTTP response.
+      onSettled: invalidate,
     }),
     build: useMutation({ mutationFn: () => api.build(id), onSuccess: optimisticRunning, onError: invalidate }),
   };

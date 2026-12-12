@@ -175,6 +175,7 @@ function ParamTable({
 
 export function ParamPanel({
   design,
+  onOpenImage,
   selected,
   gaps,
   questions,
@@ -185,6 +186,7 @@ export function ParamPanel({
   onGoToQuestion,
 }: {
   design: DesignSpec | null;
+  onOpenImage: (id: string) => void;
   selected: string;
   gaps: Gap[];
   questions: Question[];
@@ -198,6 +200,11 @@ export function ParamPanel({
   const flat = design ? flatInstances(design) : [];
   const inst = flat.find((i) => i.id === selected);
   const part = inst && design?.parts.find((p) => p.id === inst.partId);
+  const imageId = part?.drawing?.imageId;
+  const entries = design?.parts.every(p => p.drawing) ? design.parts.flatMap(p => {
+    const copies = flat.filter(i => i.partId === p.id);
+    return copies.length ? [{ ...copies[0], qty: copies.reduce((n, i) => n + i.qty, 0) }] : [];
+  }) : flat;
 
   return (
     <div className="panel param-panel">
@@ -224,7 +231,7 @@ export function ParamPanel({
           </div>
           <table className="ptable">
             <tbody>
-              {flat.map((i) => {
+              {entries.map((i) => {
                 const p = design.parts.find((x) => x.id === i.partId);
                 return (
                   <tr key={i.id} className="prow prow-link" onClick={() => onSelect(i.id)}>
@@ -290,10 +297,15 @@ export function ParamPanel({
                   <dd>{part.function}</dd>
                 </div>
               )}
-              <div>
+              {part.drawing ? <div>
+                <dt>{t.sourceCode}</dt>
+                <dd className="mono">{imageId ? (
+                  <button type="button" className="link" onClick={() => onOpenImage(imageId)}>{part.drawing.code}</button>
+                ) : part.drawing.code}</dd>
+              </div> : <div>
                 <dt>{t.family}</dt>
                 <dd className="mono">{part.family}</dd>
-              </div>
+              </div>}
               {(part.material || part.process) && (
                 <div>
                   <dt>{t.material}</dt>
@@ -305,6 +317,15 @@ export function ParamPanel({
               )}
             </dl>
           </div>
+          {part.drawing?.simplified && <p className="small ck-warn">{t.simplified}</p>}
+          {part.drawing && part.drawing.simplified === undefined && part.drawing.requirements.length > 0 && (
+            <div className="readbacks">
+              <h4 className="subhead">{t.dimensions(part.drawing.requirements.length)}</h4>
+              <table className="ptable"><tbody>{part.drawing.requirements.map(row => (
+                <tr key={row.id} className="prow"><th scope="row">{row.label}</th><td className="num">{row.text}</td></tr>
+              ))}</tbody></table>
+            </div>
+          )}
           <ParamTable
             part={part}
             gaps={gaps}

@@ -235,10 +235,11 @@ def run_checks(job) -> list[dict[str, Any]]:
         for a, b in ((m['a'], m['b']), (m['b'], m['a'])):
             if m['type'] == 'coaxial' and a['interface'] == 'oil_cup' and b['interface'] == 'axis':
                 oil_ports.add((a['instanceId'], b['instanceId']))
+    boxes = {p.node: p.shape.bounding_box() for p in job.placed}
     for p, q in combinations(job.placed, 2):
         if frozenset((p.instance_id, q.instance_id)) in tapped_pairs | seated | threaded | pinned | screwed:
             continue  # tapped threads and lead screw nuts overlap by design; an O-ring in its groove is squeezed (seal check); a taper pin seats in its reamed hole
-        b1, b2 = p.shape.bounding_box(), q.shape.bounding_box()
+        b1, b2 = boxes[p.node], boxes[q.node]
         if b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z:
             continue
         bearing, cup = (q, p) if (q.instance_id, p.instance_id) in oil_ports else (p, q)

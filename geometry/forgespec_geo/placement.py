@@ -356,11 +356,16 @@ def _place_nuts(design, parts, inst, locs, shapes) -> bool:
                         bb = shapes[pid].bounding_box() if pid in shapes else None
                         # bd_warehouse washers are max-material, thicker than the nominal param
                         offset += max(float(values(parts[pid]).get("thickness_mm") or 0), bb.max.Z - bb.min.Z if bb else 0)
+            phase = 0.0
+            fastener = parts[inst[screw]["partId"]]
+            if (which == "nut" and fastener["standard"]["standard"] in S.SCREW_STANDARDS
+                    and parts[inst[iid]["partId"]]["standard"]["standard"] == "ISO 4032"):
+                phase = -360 * offset / S.thread(values(fastener)["size"])["pitch"]
             for k in range(inst[iid]["qty"]):
                 base = locs.get((screw, k % inst[screw]["qty"]))
                 if base is not None:
                     # screw local -Z runs down the shank; flip so the nut/washer stacks along it
-                    locs[(iid, k)] = base * Location((0, 0, -offset)) * Location((0, 0, 0), (180, 0, 0))
+                    locs[(iid, k)] = base * Location((0, 0, -offset), (0, 0, phase)) * Location((0, 0, 0), (180, 0, 0))
                     moved = True
     return moved
 

@@ -14,6 +14,8 @@ export function Questions({
   submitting,
   onSubmit,
   onFocusPart,
+  onFocusSource,
+  onOpenImage,
   hasRequiredGaps,
   built,
 }: {
@@ -23,8 +25,10 @@ export function Questions({
   design: DesignSpec | null;
   running: boolean;
   submitting: boolean;
-  onSubmit: (body: { answers: { questionId: string; value: string }[]; acceptRecommended?: boolean }) => void;
+  onSubmit: (body: { answers: { questionId: string; value: string; note?: string }[]; acceptRecommended?: boolean }) => void;
+  onOpenImage: (id: string) => void;
   onFocusPart: (partId: string) => void;
+  onFocusSource: (id: string) => void;
   hasRequiredGaps: boolean;
   built: boolean;
 }) {
@@ -32,6 +36,7 @@ export function Questions({
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [otherOpen, setOtherOpen] = useState<Record<string, boolean>>({});
   const [otherText, setOtherText] = useState<Record<string, string>>({});
+  const [notes, setNotes] = useState<Record<string, string>>({});
 
   if (!questions.length) {
     if (!design || running || hasRequiredGaps || built) return null;
@@ -44,7 +49,9 @@ export function Questions({
   }
 
   const answered = questions.filter((q) => draft[q.id]);
+  const answers = answered.map(q => ({ questionId: q.id, value: draft[q.id], note: notes[q.id] }));
   const disabled = running || submitting;
+  const editing = questions.some(q => q.callout && otherOpen[q.id]);
   const choose = (q: Question, value: string) => {
     setDraft((d) => ({ ...d, [q.id]: value }));
     setOtherOpen((o) => ({ ...o, [q.id]: false }));
@@ -60,19 +67,17 @@ export function Questions({
           <button
             type="button"
             className="btn btn-sm"
-            disabled={disabled || !questions.some((q) => q.options.some((o) => o.recommended))}
-            onClick={() =>
-              onSubmit({ answers: answered.map((q) => ({ questionId: q.id, value: draft[q.id] })), acceptRecommended: true })
-            }
+            disabled={disabled || editing || !questions.some((q) => q.options.some((o) => o.recommended))}
+            onClick={() => onSubmit({ answers, acceptRecommended: true })}
           >
             <CheckCheck size={14} aria-hidden /> {t.acceptAll}
           </button>
           <button
             type="button"
             className="btn btn-sm btn-primary"
-            disabled={disabled || answered.length === 0}
+            disabled={disabled || editing || answered.length === 0}
             title={answered.length === 0 ? t.selectToAnswer : undefined}
-            onClick={() => onSubmit({ answers: answered.map((q) => ({ questionId: q.id, value: draft[q.id] })) })}
+            onClick={() => onSubmit({ answers })}
           >
             {submitting ? <Spinner size={13} /> : <Send size={13} aria-hidden />} {t.submitAnswers(answered.length)}
           </button>
@@ -89,7 +94,10 @@ export function Questions({
               id={`q-${q.id}`}
               className={`qcard ${value ? "qcard-answered" : ""}`}
               aria-labelledby={`q-${q.id}-text`}
-              onFocus={() => q.partId && onFocusPart(q.partId)}
+              onFocus={() => {
+                if (q.partId) onFocusPart(q.partId);
+                if (q.regions?.length) onFocusSource(q.regions[0].imageId);
+              }}
             >
               <header>
                 <span className="qnum num">{i + 1}</span>
@@ -104,18 +112,21 @@ export function Questions({
               {q.regions?.length ? <div className="qregions">
                 {q.regions.map(({ imageId, box: [x, y, right, bottom] }) => {
                   const image = images.find((item) => item.id === imageId);
-                  if (!image?.observation) return null;
-                  const { width, height } = image.observation;
+                  const size = image?.sheet ?? image?.observation;
+                  if (!image || !size) return null;
+                  const { width, height } = size;
                   const w = right - x, h = bottom - y;
                   const pad = Math.max(w, h) * 0.35;
                   const left = Math.max(0, x - pad), top = Math.max(0, y - pad);
                   const view = [left, top, Math.min(width, right + pad) - left, Math.min(height, bottom + pad) - top];
-                  return <figure key={`${imageId}:${x}:${y}:${right}:${bottom}`}>
+                  return <figure key={`${imageId}:${x}:${y}:${right}:${bottom}`} className={image.sheet ? "sheet-region" : undefined}>
+                    <button type="button" aria-label={t.openImage(image.sheet?.number ?? image.name)} onClick={() => onOpenImage(imageId)}>
                     <svg viewBox={view.join(" ")} role="img" aria-label={`${image.name}: ${q.text}`}>
                       <image href={imageUrl(sessionId, imageId)} width={width} height={height} />
                       <rect x={x} y={y} width={w} height={h} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
                     </svg>
-                    <figcaption title={image.name}>{image.role ? `${t.imageRoles[image.role]} · ` : ""}{image.name}</figcaption>
+                    </button>
+                    <figcaption title={image.name}>{image.role ? `${t.imageRoles[image.role]} · ` : ""}{image.sheet?.number ?? image.name}</figcaption>
                   </figure>;
                 })}
               </div> : null}
@@ -145,34 +156,42 @@ export function Questions({
                     disabled={disabled}
                     onClick={() => setOtherOpen((o) => ({ ...o, [q.id]: true }))}
                   >
-                    {isOther ? value : t.other}
+                    {isOther ? value : q.callout ? t.editCallout : t.other}
                   </button>
                 )}
               </div>
               {otherOpen[q.id] && (
                 <form
-                  className="qother"
+                  className={q.callout ? "qother qdimension" : "qother"}
                   onSubmit={(e) => {
                     e.preventDefault();
                     const v = (otherText[q.id] ?? "").trim();
-                    if (v) choose(q, v);
+                    if (v) {
+                      const note = new FormData(e.currentTarget).get("note");
+                      if (q.callout) setNotes(n => ({ ...n, [q.id]: String(note ?? "").trim() }));
+                      choose(q, v);
+                    }
                   }}
                 >
+                  {q.callout && <label htmlFor={`answer-${q.id}`}>{t.callout}</label>}
                   <input
+                    id={`answer-${q.id}`}
                     autoFocus
                     value={otherText[q.id] ?? ""}
-                    placeholder={t.otherPlaceholder}
-                    aria-label={`${q.text} — ${t.other}`}
+                    placeholder={q.callout ?? t.otherPlaceholder}
+                    aria-label={q.callout ? undefined : `${q.text} — ${t.other}`}
                     onChange={(e) => setOtherText((o) => ({ ...o, [q.id]: e.target.value }))}
                     onKeyDown={(e) => {
                       if (e.key === "Escape") setOtherOpen((o) => ({ ...o, [q.id]: false }));
                     }}
                   />
+                  {q.callout && <label>{t.reviewNote}<input name="note" defaultValue={notes[q.id]} maxLength={300} /></label>}
                   <button type="submit" className="btn btn-sm" disabled={!(otherText[q.id] ?? "").trim()}>
                     {t.ok}
                   </button>
                 </form>
               )}
+              {isOther && !otherOpen[q.id] && notes[q.id] && <p className="qwhy">{notes[q.id]}</p>}
             </article>
           );
         })}

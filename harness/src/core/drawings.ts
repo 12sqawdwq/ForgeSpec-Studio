@@ -209,6 +209,9 @@ function fitBetween(hole: Row, shaft: Row): Fit {
 
 const fmt = (r: Row) => `${r.drawing} ${r.text}${r.tolerance?.source === "general" ? ` (general ±${r.tolerance.upper})` : ""}`;
 
+// Title blocks and parts lists can punctuate the same number differently (A10/2, A10.2).
+export const drawingKey = (code: string) => code.replace(/[\s./_-]/g, "").toUpperCase();
+
 /**
  * Recomputes fits, drawing gaps and clarifications. Resolutions carry over by clarification ID from the table itself,
  * then from `resolutions` (for example a previous run of the same set). `reference` is a previously confirmed table:
@@ -271,19 +274,17 @@ export function checkTable(table: DrawingTable, opts: { reference?: DrawingTable
     }
   }
 
-  // Title blocks and parts lists punctuate the same number differently (A10/2, A10.2): match without separators.
-  const key = (code: string) => code.replace(/[\s./_-]/g, "").toUpperCase();
   const numbers = new Set(table.drawings.map(d => d.number));
-  const drawn = new Set([...numbers].map(key));
-  const listed = new Map(table.bom.map(b => [key(b.code), b]));
+  const drawn = new Set([...numbers].map(drawingKey));
+  const listed = new Map(table.bom.map(b => [drawingKey(b.code), b]));
   if (table.bom.length) for (const n of numbers) {
-    const b = listed.get(key(n));
+    const b = listed.get(drawingKey(n));
     if (!b && !assemblies.has(n)) add({ id: `bom:${n}`, kind: "bom", rows: [], drawing: n, message: `Drawing ${n} is not in the parts list of ${[...assemblies].join(", ")}.` });
     else if (b && b.code !== n) add({ id: `bom:${n}`, kind: "bom", rows: [], drawing: n, message: `The title block prints ${n}; the parts list of ${b.drawing} has ${b.code}.` });
   }
   const autoGaps: Gap[] = [];
   for (const b of table.bom) {
-    if (b.standard || drawn.has(key(b.code)) || autoGaps.some(g => g.drawing === b.code)) continue;
+    if (b.standard || drawn.has(drawingKey(b.code)) || autoGaps.some(g => g.drawing === b.code)) continue;
     autoGaps.push({ id: `drawing:${b.code}`, kind: "drawing", drawing: b.code, name: b.name,
       reason: `No drawing in the set; item ${b.item} on ${b.drawing}, quantity ${b.quantity}. Model as an unverified placeholder.` });
   }

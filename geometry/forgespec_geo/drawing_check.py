@@ -14,7 +14,7 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any, Callable
 
-from .hub_unit import UNVERIFIED_SUFFIX, Table, axial_play, row_geometry, thread_minor
+from .hub_unit import UNVERIFIED_SUFFIX, Table, axial_play, row_geometry
 
 EPS = 1e-6
 
@@ -108,6 +108,24 @@ class Part:
         if len(set(round(z, 9) for z in hits)) != 1:
             raise Missing(f"{self.name}: {'+' if sign > 0 else '-'}Z face at ({x:.2f}, {y:.2f}) found {len(hits)} times")
         return hits[0]
+
+    def pitch(self, x, y, radius, bottom, top, expected):
+        """Intersect the flanks along two axial lines a quarter turn apart."""
+        from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
+        from OCP.gp import gp_Dir, gp_Lin, gp_Pnt
+
+        probe = IntCurvesFace_ShapeIntersector()
+        probe.Load(self.shape, 1e-7)
+        sections = []
+        for angle in (0.31, 0.31 + math.pi / 2):
+            origin = gp_Pnt(x + radius * math.cos(angle), y + radius * math.sin(angle), 0)
+            probe.Perform(gp_Lin(origin, gp_Dir(0, 0, 1)), bottom, top)
+            sections.append(sorted(probe.WParameter(i + 1) for i in range(probe.NbPnt())))
+        a, b = sections
+        steps = [v - u for line in sections for u, v in zip(line, line[2:])]
+        if min(len(a), len(b)) < 3 or any(min(abs(z + expected / 4 - w) for w in b) > 0.002 for z in a[:-1]):
+            raise Missing(f"{self.name}: expected helical flank crossings at P={expected:g}")
+        return max(steps, key=lambda v: abs(v - expected))
 
     def inside(self, x: float, y: float, z: float) -> bool:
         from OCP.BRepClass3d import BRepClass3d_SolidClassifier
@@ -270,9 +288,11 @@ def measure_outer(t: Table, p: Part, m: dict[str, Any]) -> None:
     m["outer.groove_axial"] = za - z0
     m["_outer.centres"] = [(b1, za, s1), (b2, zb, s2)]
     m["_outer.z_top"] = z1
-    holes = p.holes(thread_minor(t.rows["outer.hole_thread"]))
+    pitch = t.pitch("outer.hole_thread")
+    # D1 plus the diametral allowance on the modelled bore.
+    minor = t("outer.hole_thread") - (5 * math.sqrt(3) / 8 - 0.08) * pitch
+    holes = p.holes(minor)
     m["count:outer.hole_thread"] = len(holes)
-    m["outer.hole_thread"] = len(holes)
     if len(holes) != 4:
         raise Missing(f"outer ring: expected four tapped holes, found {len(holes)}")
     m["outer.hole_pcd"] = 2 * max((math.hypot(x, y) for _, x, y in holes), key=lambda r: abs(2 * r - t("outer.hole_pcd")))
@@ -299,6 +319,10 @@ def measure_outer(t: Table, p: Part, m: dict[str, Any]) -> None:
     m["_outer.zf1"] = zf1
     m["outer.flange_offset"] = z1 - zf1
     m["outer.flange_thickness"] = zf1 - zf0
+    pitches = [p.pitch(x, y, d / 2 + 0.25 * pitch, zf0 + pitch, zf1 - pitch, pitch) for d, x, y in holes]
+    m["_outer.pitch"] = max(pitches, key=lambda v: abs(v - pitch))
+    m["outer.hole_thread"] = max((d for d, _, _ in holes), key=lambda d: abs(d - minor))
+    m["_outer.minor_target"] = minor
     m["outer.seal_depth"] = z1 - p.plane_at((t("outer.land_d") + t("outer.seal_bore")) / 4, 0, 1)
     ears = [2 * r for r, x, y in p.cylinders for _, hx, hy in holes if math.hypot(x - hx, y - hy) < 1e-6 and abs(r - ear) < 1]
     if ears:
@@ -333,8 +357,15 @@ def measure_balls(t: Table, p: Part, m: dict[str, Any]) -> None:
 
 def measure_bolts(t: Table, bolts: list[Part], m: dict[str, Any]) -> None:
     """Every bolt is measured; the value furthest from the drawing is reported."""
+    from build123d import Face, GeomType
+
+    if not bolts:
+        raise Missing("no bolts in assembly")
     keys = ("head_d", "knurl_d", "neck_d", "thread", "head_thickness", "length", "knurl_length", "neck_length")
+    keys += tuple(k for k in ("tip_d", "tip_angle", "knurl_span", "knurl_module") if f"bolt.{k}" in t.rows)
     seen: dict[str, list[float]] = {k: [] for k in keys}
+    pitch = t.pitch("bolt.thread")
+    pitches = []
     axes, lows = [], []
     for b in bolts:
         x, y = max(((cx, cy) for r, cx, cy in b.cylinders), key=lambda c: math.hypot(*c))
@@ -348,11 +379,32 @@ def measure_bolts(t: Table, bolts: list[Part], m: dict[str, Any]) -> None:
         under = b.plane_at(*radial((t("bolt.knurl_d") + t("bolt.head_d")) / 4), -1)
         seen["head_thickness"].append(z1 - under)
         seen["length"].append(under - z0)
-        seen["knurl_length"].append(under - b.plane_at(*radial((t("bolt.neck_d") + t("bolt.knurl_d")) / 4), -1))
-        seen["neck_length"].append(under - b.plane_at(*radial((t("bolt.thread") + t("bolt.neck_d")) / 4), -1))
+        faces = [Face(f) for f in _faces(b.shape)]
+        crests = [f for f in faces if f.geom_type == GeomType.CYLINDER and abs(f.radius - seen["knurl_d"][-1] / 2) < EPS]
+        if len(crests) < 4:
+            raise Missing(f"{b.name}: no straight knurl teeth")
+        band = crests[0].bounding_box()
+        seen["knurl_length"].append(under - band.min.Z)
+        if "knurl_span" in seen:
+            seen["knurl_span"].append(band.size.Z)
+        if "knurl_module" in seen:
+            seen["knurl_module"].append(seen["knurl_d"][-1] / len(crests))
+        shoulder = b.plane_at(*radial((t("bolt.thread") + t("bolt.neck_d")) / 4), -1)
+        seen["neck_length"].append(under - shoulder)
+        cones = [f.geom_adaptor() for f in faces if f.geom_type == GeomType.CONE]
+        if not cones:
+            raise Missing(f"{b.name}: no tip chamfer")
+        cone = cones[0]
+        if "tip_d" in seen:
+            seen["tip_d"].append(2 * abs(z0 - cone.Apex().Z()) * math.tan(abs(cone.SemiAngle())))
+        if "tip_angle" in seen:
+            seen["tip_angle"].append(2 * math.degrees(abs(cone.SemiAngle())))
+        chamfer_end = max(f.bounding_box().max.Z for f in faces if f.geom_type == GeomType.CONE)
+        pitches.append(b.pitch(x, y, seen["thread"][-1] / 2 - pitch / 4, chamfer_end + pitch / 2, shoulder - pitch / 2, pitch))
     for k, vs in seen.items():
         m[f"bolt.{k}"] = max(vs, key=lambda v: abs(v - t(f"bolt.{k}")))
     m["_bolt.axes"], m["_bolt.low"] = axes, min(lows)
+    m["_bolt.pitch"] = max(pitches, key=lambda v: abs(v - pitch))
 
 
 def interference(parts: dict[str, Part]) -> dict[tuple[str, str], float]:
@@ -381,7 +433,6 @@ def interference(parts: dict[str, Part]) -> dict[tuple[str, str], float]:
 
 NODES = {"flange": ("flange",), "outer": ("outer_ring",), "inner": ("inner_ring",), "ball": ("balls",),
          "cage": ("cage_outboard", "cage_inboard"), "seal": ("seal_outboard",), "encoder_seal": ("encoder_seal",)}
-COUNT_ONLY = {"outer.hole_thread"}  # thread not modelled: the row checks the hole count, positions come from other rows
 
 
 def _nodes(key: str, parts: dict[str, Part]) -> list[str]:
@@ -415,6 +466,7 @@ def check(t: Table, step: str | Path) -> dict[str, Any]:
         except (Missing, KeyError) as e:
             notes[key] = f"measurement stopped: {e}"
     derived = derived_rows(t, parts, m)
+    assumptions = t.assumptions()
     rows = []
     for role, r in t.rows.items():
         part = role.split(".")[0]
@@ -423,9 +475,15 @@ def check(t: Table, step: str | Path) -> dict[str, Any]:
                    lower=tol and tol["lower"], upper=tol and tol["upper"])
         if t.parts.get(part, {}).get("placeholder"):
             row["note"] = "placeholder part without a drawing"
-        elif role in COUNT_ONLY and f"count:{role}" in m:
-            row.update(model=m[f"count:{role}"], status="pass" if m[f"count:{role}"] == r["quantity"] else "fail",
-                       note=f"{r['quantity']} holes expected; thread not modelled, drilled at the basic minor diameter")
+        elif role in ("outer.hole_thread", "bolt.thread") and role in m:
+            pitch = m[f"_{part}.pitch"]
+            diameter = m["_outer.minor_target"] if part == "outer" else t(role)
+            matches = abs(pitch - t.pitch(role)) < 0.002 and abs(m[role] - diameter) < 0.002
+            if part == "outer" and m["count:outer.hole_thread"] != r["quantity"]:
+                matches = False
+            row.update(model=f"P={pitch:.4f} mm", status="info" if matches else "fail")
+        elif role == "bolt.knurl_module" and role in m:
+            row.update(model=m[role], status="info", note="Effective crest diameter / tooth count; module tolerance not checked")
         elif role in m:
             v = m[role]
             row.update(model=v, deviation=v - r["nominal"])
@@ -441,6 +499,9 @@ def check(t: Table, step: str | Path) -> dict[str, Any]:
                 row.update(status="fail", note=f"{n} found, {r['quantity']} on the drawing")
         else:
             row.update(status="fail", note=notes.get(part, "feature not found in the STEP model"))
+        if role in assumptions:
+            row["assumption"] = assumptions[role]
+            row["note"] = f"{assumptions[role]}; {row['note']}".rstrip("; ")
         if role in t.model_values:
             c = t.model_values[role]
             row["note"] = f"modelled at {c['value']:g}, not mid-tolerance: {c['reason']}; {row['note']}".rstrip("; ")

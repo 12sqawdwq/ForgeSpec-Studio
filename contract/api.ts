@@ -46,6 +46,13 @@ export interface PartInterface {
 
 export interface PartDef {
   evidence?: ImageEvidence[];
+  drawing?: {
+    code: string;
+    imageId?: string;
+    standard: boolean;
+    simplified?: boolean;
+    requirements: { id: string; label: string; text: string }[];
+  };
   id: string;
   name: string;
   kind: "standard" | "custom";
@@ -132,6 +139,7 @@ export interface QuestionOption {
 
 export interface Question {
   id: string;
+  callout?: string;
   gapIds: string[];
   partId?: string;
   regions?: { imageId: string; box: PixelBox }[];
@@ -143,6 +151,7 @@ export interface Question {
 
 export interface Check {
   id: string;
+  readback?: { target: string; measured: string; status: "pass" | "fail" | "info" | "not_checked" };
   scope: "part" | "assembly" | "cad";
   program?: string; // CAD program responsible for a CAD-side check
   partId?: string;
@@ -199,6 +208,7 @@ export const MAX_IMAGES_PER_SESSION = 8; // over the session's lifetime, not per
 /** An image stored with a session; the file is served at /api/sessions/:id/images/:imageId. */
 export interface ImageRef {
   id: string;
+  sheet?: { width: number; height: number; number: string };
   name: string; // file name as uploaded
   mime: ImageMime; // from the file's magic bytes
   bytes: number;
@@ -361,6 +371,12 @@ export interface Comment extends CommentReply {
 }
 
 export interface SessionState {
+  hubProgress?: {
+    stage: "queued" | "layout" | "flange" | "rolling" | "rings" | "step" | "readback" | "done";
+    startedAt: number;
+    preview?: string;
+    elapsedMs?: number;
+  };
   comments: Comment[];
   version?: number; // includes writes that leave head unchanged (locks and proposals)
   locks?: DesignLock[];

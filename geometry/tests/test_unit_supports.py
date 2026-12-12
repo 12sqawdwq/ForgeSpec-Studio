@@ -89,9 +89,13 @@ def test_hub_unit_step():
     screws = [p for p in parts if 'M12x35' in p.label]
     assert len(studs) == 5 and len(screws) == 4
     for group, radius, z in [(studs, 55, 72), (screws, 60, 20)]:
+        # Workaround: OCCT can classify a distant point as inside a threaded solid.
+        bounds = [(p, p.bounding_box()) for p in group]
         for i in range(len(group)):
             angle = i * math.tau / len(group)
-            assert sum(p.is_inside((radius * math.cos(angle), radius * math.sin(angle), z)) for p in group) == 1
+            x, y = radius * math.cos(angle), radius * math.sin(angle)
+            assert sum(p.is_inside((x, y, z)) for p, box in bounds
+                       if box.min.X <= x <= box.max.X and box.min.Y <= y <= box.max.Y) == 1
     stud, = [p for p in studs if p.is_inside((55, 0, 65))]
     assert [stud.is_inside((60.7, 0, z)) for z in (55, 55.75, 56.5)] == [False, True, False]
     encoder, = [p for p in parts if 'unit_encoder' in p.label]

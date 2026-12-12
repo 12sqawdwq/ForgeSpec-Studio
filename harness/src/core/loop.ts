@@ -26,6 +26,8 @@ import { designDiff, patchDesign, StaleRevision } from "./revisions.ts";
 import { createTools, PHASE_TOOLS } from "./tools.ts";
 
 export interface Internal {
+  hubTable?: import('./drawings.ts').DrawingTable;
+  drawingImages?: Record<string, string>;
   slideOffset?: number;
   pendingSelection?: { design: DesignSpec; baseRevision: string | null; id: string };
   selectionChoice?: { id: string; value: string };

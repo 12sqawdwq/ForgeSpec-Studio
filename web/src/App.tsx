@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Backdrop } from "./components/Backdrop";
+import { usePrefs } from "./prefs";
 import { HistoryDrawer } from "./components/HistoryDrawer";
 import { StartScreen } from "./components/StartScreen";
 import { Toasts } from "./components/ui";
@@ -16,6 +17,7 @@ export function navigate(sessionId: string | null) {
 }
 
 export function App() {
+  const { theme } = usePrefs();
   const [sessionId, setSessionId] = useState(parseRoute);
   const [historyOpen, setHistoryOpen] = useState(false);
   useEffect(() => {
@@ -28,7 +30,7 @@ export function App() {
   }, []);
   return (
     <div className={`shell ${sessionId ? "is-session" : "is-start"}`}>
-      <Backdrop />
+      {theme !== "industrial" && <Backdrop />}
       <HistoryDrawer open={historyOpen} current={sessionId} onClose={() => setHistoryOpen(false)} />
       <main className="stage">
         {sessionId ? (

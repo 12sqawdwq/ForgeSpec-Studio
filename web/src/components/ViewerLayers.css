@@ -1,0 +1,26 @@
+.viewer-tools.viewer-layers {
+  top: auto;
+  bottom: calc(44px + var(--inset-b, 0px));
+  left: calc(10px + var(--inset-l, 0px));
+  margin-inline: auto;
+  width: min(320px, 100% - var(--inset-l, 0px) - var(--inset-r, 0px) - 20px);
+  flex-direction: row;
+  align-items: center;
+}
+.viewer-layers .icon-btn {
+  flex-shrink: 0;
+}
+.viewer-layers [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface-3);
+}
+.viewer-layers [role="status"] {
+  flex: 1;
+  padding-inline: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

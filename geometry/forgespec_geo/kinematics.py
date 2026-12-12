@@ -120,11 +120,12 @@ def sweep(job, steps: int = STEPS) -> list[dict[str, Any]]:
             now = {k for k in moved if k in base and not _same(base[k], moved[k])}
             moving |= now
             bodies = {k: shapes[next(p.part_id for p in job.placed if _key(p) == k)].moved(moved[k]) for k in moved}
+            boxes = {k: body.bounding_box(optimal=False) for k, body in bodies.items()}
             for k in now:
                 for o in bodies:
                     if o == k or (o in now and o < k) or _fastened_pair(job.design, k[0], o[0]):
                         continue
-                    vol = _overlap(bodies[k], bodies[o])
+                    vol = _overlap(bodies[k], bodies[o], boxes[k], boxes[o])
                     if vol > TOL_MM3:
                         pair = " ∩ ".join(sorted((node[k], node[o])))
                         if pair not in clashes or vol > clashes[pair][1]:
@@ -147,8 +148,7 @@ def _fastened_pair(design, a: str, b: str) -> bool:
     return a == b
 
 
-def _overlap(p, q) -> float:
-    b1, b2 = p.bounding_box(), q.bounding_box()
+def _overlap(p, q, b1, b2) -> float:
     if b1.min.X > b2.max.X or b2.min.X > b1.max.X or b1.min.Y > b2.max.Y or b2.min.Y > b1.max.Y or b1.min.Z > b2.max.Z or b2.min.Z > b1.max.Z:
         return 0.0
     common = p.intersect(q)
