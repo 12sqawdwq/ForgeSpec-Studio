@@ -1,13 +1,43 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { startGeometry } from "../src/core/geometry.ts";
+import { GeometryClient, startGeometry } from "../src/core/geometry.ts";
+import type { DrawingTable } from "../src/core/drawings.ts";
 import { createHarness } from "../src/core/harness.ts";
 import { loadModelRoles } from "../src/core/model.ts";
 import { Store } from "../src/core/store.ts";
+
+test("reviewed callouts follow sheet hashes and keep partial answers across reloads", async t => {
+  const dir = mkdtempSync(join(tmpdir(), "reviewed-hub-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, "draft.json");
+  const table: DrawingTable = JSON.parse(readFileSync(join(import.meta.dirname, "../../geometry/tests/fixtures/drawing_table_synthetic.json"), "utf8"));
+  table.status = "draft";
+  table.clarifications.unshift({ id: "length", kind: "unreadable", rows: ["SYN-101:length:25"], message: "Read length",
+    resolution: { action: "set", by: "reviewer", at: new Date().toISOString(), text: "25±0.1" } });
+  writeFileSync(path, JSON.stringify(table));
+  t.mock.property(process, "env", { ...process.env, FORGESPEC_REVIEWED_HUB_TABLE: path });
+  const deps = { geo: new GeometryClient("http://localhost"), store: new Store(join(dir, "sessions.db")), ...loadModelRoles(dir, {}) };
+  const h = createHarness(deps);
+  const images = table.drawings.reverse().map(({ image: { file } }) => ({ name: file, mime: "image/png",
+    data: readFileSync(join(import.meta.dirname, "fixtures/drawings", file), "base64") }));
+  const { id } = h.createSession({ images });
+  await h.idle();
+  const state = h.getSession(id);
+  assert.deepEqual(state.questions[0].regions, [{ imageId: state.images.find(i => i.name === "syn-101-bushing.png")!.id, box: [119, 84, 238, 118] }]);
+  assert.throws(() => h.answer(id, { answers: [{ questionId: "length", value: "26" }] }), /公称尺寸/);
+  h.answer(id, { answers: [{ questionId: "length", value: "25±0.2", note: "Check before release" }] });
+  const reopened = createHarness(deps);
+  assert.equal(reopened.getSession(id).phase, "clarify");
+  reopened.answer(id, { acceptRecommended: true });
+  const saved = deps.store.load(id)!.internal.hubTable!;
+  assert.equal(saved.status, "confirmed");
+  assert.equal(saved.rows.find(r => r.id === "SYN-101:length:25")?.tolerance?.upper, 0.2);
+  assert.equal(saved.clarifications[0].resolution?.note, "Check before release");
+});
 
 test("opening a legacy database twice imports one revision and preserves the session", t => {
   const dir = mkdtempSync(join(tmpdir(), "forgespec-migration-"));

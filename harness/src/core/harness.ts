@@ -1,4 +1,7 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { confirm, drawingKey, parseCallout, resolve, type DrawingTable } from './drawings.ts';
+import type { Check, PartDef } from "../../../contract/api.ts";
 import { checkImageUploads, type AcceptanceRequest, type BuildReviewRequest, type CommentAnchor, type RevisionAuthor, type DesignLock, type Gap, type SessionEvent } from "../../../contract/api.ts";
 import { reply, saveComment, validAnchor } from "./comments.ts";
 import { parseStandardBrief } from "./fastpath.ts";
@@ -18,6 +21,32 @@ export class HarnessError extends Error {
 }
 
 export const imagesOnlyPrompt = (n: number) => `按附图（${n} 张）反求这个零件`;
+
+function drawingSource(s: DesignSession, code: string, simplified?: boolean): NonNullable<PartDef["drawing"]> {
+  const table = s.internal.hubTable!;
+  const drawing = table.drawings.find(d => drawingKey(d.number) === drawingKey(code));
+  return {
+    code, simplified,
+    standard: table.bom.some(b => b.code === code && b.standard),
+    imageId: drawing && s.internal.drawingImages?.[drawing.image.sha256],
+    requirements: table.rows.filter(row => row.drawing === drawing?.number && !row.reference)
+      .map(({ id, label, text }) => ({ id, label, text })),
+  };
+}
+
+type ReadbackRow = { id: string; part: string; feature: string; text: string; assumption?: string; model: number | string | null; status: NonNullable<Check['readback']>['status'] };
+
+function drawingCheck(row: ReadbackRow, parts: PartDef[]): Check {
+  const { id, part, status, model } = row;
+  const target = [row.text || row.feature || id, row.assumption].filter(Boolean).join(' · ');
+  const measured = typeof model === 'number' ? String(Number(model.toFixed(6))) : String(model ?? '—');
+  const result = status === 'not_checked' ? '未检查' : status === 'info' ? '参考' : `STEP: ${measured}`;
+  return {
+    id, partId: part, scope: parts.some(p => p.id === part) ? 'part' : 'assembly',
+    status: status === 'fail' || status === 'pass' ? status : 'warn',
+    message: `${target} · ${result}`, readback: { target, measured, status },
+  };
+}
 
 const acceptanceError = "acceptance must be { caseId: string; probes: { requirementId: string; measure: object }[] }";
 /** Probes carry what to measure, never expected values. */
@@ -84,6 +113,26 @@ export function createHarness(deps: Deps, sessions = new Map<string, DesignSessi
 
   async function start(s: DesignSession) {
     const images = s.state.images;
+    const table = s.internal.hubTable;
+    if (table) {
+      s.state.model = 'Reviewed drawing table';
+      s.log({ role: 'user', text: s.state.prompt, images: images.map(i => i.id) });
+      s.log({ role: 'assistant', text: `按原图摘要匹配人工核对的读数表：${images.length} 张图纸，${table.rows.length} 行。本次不重新调用视觉模型。以下假设输入仍待客户确认。` });
+      s.state.questions = table.clarifications.map(c => {
+        const proposal = c.resolution!;
+        const regions = c.rows.flatMap(id => {
+          const row = table.rows.find(r => r.id === id);
+          const imageId = s.state.images.find(i => i.sheet?.number === row?.drawing)?.id;
+          return row?.source.box && imageId ? [{ imageId, box: row.source.box }] : [];
+        });
+        const callout = c.kind === 'unreadable' && proposal.action === 'set' ? proposal.text : undefined;
+        return { id: c.id, gapIds: [c.id], text: c.message, why: proposal.note ?? c.id, regions, callout,
+          allowOther: !!callout, options: [{ label: `假设输入：${proposal.text ?? proposal.action}`, value: 'use', recommended: true }] };
+      });
+      s.state.gaps = table.clarifications.map(c => ({ id: c.id, kind: 'assumption', required: true, message: c.message }));
+      s.state.running = false;
+      s.setPhase('clarify'); s.save(); return;
+    }
     if (images.length) {
       s.log({ role: "user", text: s.state.prompt, images: images.map((i) => i.id) });
       await s.observe(images);
@@ -119,11 +168,27 @@ export function createHarness(deps: Deps, sessions = new Map<string, DesignSessi
     if (body?.requiresApproval !== undefined && typeof body.requiresApproval !== "boolean") throw new HarnessError(400, { error: "requiresApproval must be boolean" });
     const acceptance = acceptanceRequest(body?.acceptance);
     const images = uploads(body?.images);
+    let table: DrawingTable | undefined;
+    let hashes: string[] = [];
+    if (process.env.FORGESPEC_REVIEWED_HUB_TABLE && images.length) {
+      const reviewed: DrawingTable = JSON.parse(readFileSync(process.env.FORGESPEC_REVIEWED_HUB_TABLE, 'utf8'));
+      hashes = images.map(i => createHash('sha256').update(i.data).digest('hex'));
+      if (JSON.stringify([...hashes].sort()) !== JSON.stringify(reviewed.drawings.map(d => d.image.sha256).sort())) throw new HarnessError(409, { error: 'Uploads do not match the configured reviewed drawing set' });
+      if (!reviewed.clarifications.length || reviewed.clarifications.some(c => !c.resolution)) throw new HarnessError(409, { error: 'A reviewed proposal is required for each clarification' });
+      table = reviewed;
+    }
     // A session may start from images alone; the brief then asks for the part they show.
     const prompt = String(body?.prompt ?? "").trim() || (images.length ? imagesOnlyPrompt(images.length) : "");
     if (!prompt) throw new HarnessError(400, { error: "prompt or images are required" });
     const s = new DesignSession(deps, newState(randomUUID(), prompt, deps.model.name), { ...newInternal(), ...(acceptance ? { acceptance } : {}) });
     s.state.images = deps.store.addImages(s.state.id, images);
+    if (table) {
+      s.internal.hubTable = table;
+      s.internal.drawingImages = Object.fromEntries(hashes.map((hash, i) => [hash, s.state.images[i].id]));
+      for (const { number, image } of table.drawings) {
+        s.state.images[hashes.indexOf(image.sha256)].sheet = { number, width: image.width, height: image.height };
+      }
+    }
     if (body.requiresApproval) s.state.requiresApproval = true;
     sessions.set(s.state.id, s);
     s.state.running = true;
@@ -265,14 +330,62 @@ export function createHarness(deps: Deps, sessions = new Map<string, DesignSessi
       return deps.store.imageFile(id, imageId);
     },
     async artifact(id: string, jobId: string, name: string) {
-      if (deps.store.buildSession(jobId) !== id) return undefined;
+      const state = sessions.get(id)?.state;
+      const preview = name === 'model.glb' && state?.running && state.hubProgress?.preview === jobId;
+      if (!preview && deps.store.buildSession(jobId) !== id) return undefined;
       const res = archivedArtifact(deps.store, id, jobId, name) ?? await deps.geo.file(jobId, name);
       if (!res.ok) return undefined;
       return { res, checks: name === "report.json" ? deps.store.reviewedChecks(jobId) : undefined };
     },
-    answer(id: string, body: { answers?: Parameters<DesignSession["answer"]>[0]; acceptRecommended?: boolean }) {
+    answer(id: string, body: { answers?: { questionId: string; value: string; note?: string }[]; acceptRecommended?: boolean }) {
       const s = get(id);
       requireIdle(s);
+      if (s.internal.hubTable) {
+        let table = s.internal.hubTable;
+        if (table.status !== 'draft') throw new HarnessError(409, { error: 'Table already confirmed' });
+        const accepted = new Set<string>();
+        const edits: string[] = [];
+        for (const { questionId, value, note } of body.answers ?? []) {
+          const q = s.state.questions.find(q => q.id === questionId);
+          if (!q || accepted.has(questionId)) throw new HarnessError(400, { error: 'Invalid question' });
+          if (value !== 'use') {
+            const c = table.clarifications.find(c => c.id === questionId)!;
+            const row = table.rows.find(r => r.id === c.rows[0]);
+            if (!row || !q.callout || typeof value !== 'string' || (note != null && typeof note !== 'string'))
+              throw new HarnessError(400, { error: 'Invalid drawing answer' });
+            const parsed = parseCallout(value, row.feature);
+            const proposed = parseCallout(q.callout, row.feature);
+            // The hub binding looks up each row by drawing, feature and nominal.
+            if (parsed.nominal === null || parsed.nominal !== proposed.nominal || parsed.reference || parsed.unit !== proposed.unit || parsed.quantity !== proposed.quantity || parsed.thread)
+              throw new HarnessError(400, { error: `请保留图纸公称尺寸并填写公差，如 ${q.callout}。更改公称尺寸需要重新绑定图纸。` });
+            table = resolve(table, questionId, { ...c.resolution!, text: value.trim(), note: note?.trim(), by: 'Workbench user', at: new Date().toISOString() });
+            edits.push(`${row.drawing} · ${value.trim()}${note?.trim() ? ` · ${note.trim()}` : ''}`);
+          }
+          accepted.add(questionId);
+        }
+        const pending = s.state.questions.filter(q => !body.acceptRecommended && !accepted.has(q.id));
+        if (edits.length || !pending.length) {
+          try {
+            const checked = confirm(table, 'Workbench user (model assumptions only)');
+            s.internal.hubTable = pending.length ? table : checked;
+          } catch (error) {
+            throw new HarnessError(400, { error: String(error) });
+          }
+          for (const text of edits) s.log({ role: 'user', text });
+        }
+        if (!pending.length) {
+          const bom = [...table.bom].sort((a, b) => a.item.localeCompare(b.item, 'en', { numeric: true }));
+          const name = table.drawings[0].name;
+          s.state.design = {
+            name, assembly: { id: 'hub', name, mates: [], instances: bom.map(b => ({ id: b.item, partId: b.item, qty: b.quantity })) },
+            parts: bom.map(b => ({ id: b.item, name: b.name, material: b.material ?? undefined, drawing: drawingSource(s, b.code), family: 'hub_unit', kind: b.standard ? 'standard' : 'custom', params: [], interfaces: [] })),
+          };
+          s.log({ role: 'user', text: '已采用假设输入，用于本次建模。' });
+        }
+        s.state.questions = pending;
+        s.state.gaps = s.state.gaps.filter(g => pending.some(q => q.id === g.id));
+        s.setPhase(pending.length ? 'clarify' : 'parametrize'); s.save(); return;
+      }
       requireObserved(s);
       const answers = Array.isArray(body?.answers) ? body.answers : [];
       if (s.internal.pendingSelection || answers.some(a => a.questionId.startsWith("selection:"))) return s.answerSelection(answers);
@@ -309,6 +422,15 @@ export function createHarness(deps: Deps, sessions = new Map<string, DesignSessi
     async setParam(id: string, body: { partId: string; name: string; value: string | number; baseRevision?: string; author?: string }) {
       const s = get(id);
       requireIdle(s);
+      if (s.internal.hubTable) {
+        if (body.baseRevision !== undefined && body.baseRevision !== s.state.head) throw new StaleRevision('Edit requires the current build');
+        const param = s.state.design?.parts.find(p => p.id === 'outer')?.params.find(p => p.name === 'outer.groove_spacing');
+        if (!param || body.partId !== 'outer' || body.name !== param.name || typeof body.value !== 'number' || !Number.isFinite(body.value) || body.value <= 0) throw new HarnessError(400, { error: 'Expected a positive raceway spacing' });
+        param.value = body.value; param.source = 'user';
+        delete s.state.hubProgress;
+        deps.store.commit(s.state, s.internal, [], {baseRevision:s.state.head, author:{kind:'user', id:human(body.author ?? 'user')}, reason:'Adjust model spacing; retain drawing target'});
+        s.setPhase('parametrize'); s.save(); return;
+      }
       requireObserved(s);
       if (body?.baseRevision !== undefined && body.baseRevision !== s.state.head) throw new StaleRevision("base revision is no longer head");
       if (!body?.partId || !body?.name || body?.value === undefined) throw new HarnessError(400, { error: "partId, name and value are required" });
@@ -317,6 +439,54 @@ export function createHarness(deps: Deps, sessions = new Map<string, DesignSessi
     },
     async build(id: string, request?: AcceptanceRequest) {
       const s = get(id);
+      if (s.internal.hubTable) {
+        requireIdle(s);
+        if (s.internal.hubTable.status !== 'confirmed' || s.state.gaps.length) throw new HarnessError(409, { gaps: s.state.gaps });
+        delete s.state.error;
+        const startedAt = Date.now();
+        s.state.hubProgress = { stage: 'queued', startedAt };
+        s.state.running = true; s.setPhase('build'); s.save();
+        track((async () => {
+          try {
+            const setting = s.state.design?.parts.find(p => p.id === 'outer')?.params.find(p => p.name === 'outer.groove_spacing');
+            const res = await fetch(`${s.geo.baseUrl}/hub/build${setting ? `?spacing=${Number(setting.value)}` : ''}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(s.internal.hubTable) });
+            if (!res.ok || !res.body) throw new Error(`Hub build failed (${res.status})`);
+            let pending = '';
+            let result;
+            for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+              const lines = (pending + chunk).split('\n');
+              pending = lines.pop()!;
+              for (const line of lines) {
+                const event = JSON.parse(line);
+                if (event.jobId) {
+                  result = event;
+                  continue;
+                }
+                const preview = event.preview ?? s.state.hubProgress?.preview;
+                s.state.hubProgress = { stage: event.stage, startedAt, preview };
+                s.setPhase(event.stage === 'readback' ? 'check' : 'build');
+              }
+            }
+            if (!result) throw new Error('Hub build ended without a result');
+            const { jobId, rows, summary, parts, spacing, spacingTarget } = result;
+            const base = `/api/sessions/${id}/artifacts/${jobId}`;
+            const design = s.state.design!;
+            design.parts = parts.map((p: {key:string;name:string;material:string;drawing:string;verified:boolean}) => {
+              const drawing = drawingSource(s, p.drawing, !p.verified);
+              return { id:p.key, name:p.name, material:p.material, drawing, family:'hub_unit', kind:drawing.standard ? 'standard' : 'custom', interfaces:[], params:[] };
+            });
+            design.parts.find(p => p.id === 'outer')!.params.push({name:'outer.groove_spacing', label:`滚道间距（图纸 ${spacingTarget}）`, value:spacing, unit:'mm', source:setting?.source ?? 'derived', required:true});
+            design.assembly.instances = parts.flatMap((p: {key:string;qty:number;stepNames:string[]}) => p.stepNames.map(n => ({ id:n, partId:p.key, qty:p.qty / p.stepNames.length })));
+            s.state.build = {jobId, artifacts:{step:`${base}.step`, glb:`${base}.glb`, report:`${base}.report.json`}, checks:rows.map((row: ReadbackRow) => drawingCheck(row, design.parts))};
+            s.state.hubProgress = { stage: 'done', startedAt, elapsedMs: Date.now() - startedAt };
+            deps.store.commit(s.state, s.internal, [], {baseRevision:s.state.head, author:{kind:'cad',id:'geometry'}, reason:'Build from reviewed drawings'}, jobId);
+            s.state.build.revisionId = s.state.head!;
+            s.log({role:'tool', tool:'check', text:`STEP 读回：通过 ${summary.pass}，不通过 ${summary.fail}，未检查 ${summary.not_checked}，参考 ${summary.info}。`});
+            s.setPhase('done');
+          } catch (e) { delete s.state.hubProgress; s.state.error = String(e); s.setPhase('error'); }
+          finally { s.state.running = false; s.save(); s.emitState(); }
+        })()); return;
+      }
       requireObserved(s);
       requireIdle(s);
       if (s.internal.pendingSelection) throw new HarnessError(409, { gaps: s.state.gaps });

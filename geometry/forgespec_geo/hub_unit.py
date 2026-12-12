@@ -16,8 +16,9 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from copy import deepcopy
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 BINDING_FORMAT = "forgespec.hub-unit-binding/0"
 UNVERIFIED = "未验证"
@@ -109,13 +110,29 @@ class Table:
     def balls_per_row(self) -> int:
         return self.parts["ball"]["qty"] // 2
 
+    def pitch(self, role: str) -> float:
+        from .standards import fmt, thread
 
-def thread_minor(row: dict[str, Any]) -> float:
-    """Basic minor diameter D1 = d - 1.082532 P of the ISO metric thread in a table row (GB/T 196)."""
-    th = row.get("thread") or {}
-    if not th.get("pitch"):
-        raise TableError(f"{row['id']}: thread size and pitch are required")
-    return th["size"] - 1.082532 * th["pitch"]
+        pitch = (self.rows[role].get("thread") or {}).get("pitch")
+        if pitch is not None:
+            return pitch
+        coarse = thread(f"M{fmt(self(role))}")
+        if not coarse:
+            raise TableError(f"{role}: pitch required for non-catalogue size")
+        return coarse["pitch"]
+
+    def assumptions(self) -> dict[str, str]:
+        notes = {}
+        for role in ("bolt.thread", "outer.hole_thread"):
+            source = "bound" if (self.rows[role].get("thread") or {}).get("pitch") is not None else "assumed coarse"
+            notes[role] = (f"{source} P={self.pitch(role):g} mm; assumed RH 60° flat roots, 0.04P tap allowance, "
+                           "45° bore entries; thread tolerances not checked")
+        for role, value in [("bolt.knurl_module", "0.5 mm"), ("bolt.knurl_span", "full knurl length"),
+                            ("bolt.tip_d", "d − 1.3P"), ("bolt.tip_angle", "90° included")]:
+            if role not in self.rows:
+                notes["bolt.thread"] += f"; assumed {role} = {value}"
+        notes["bolt.knurl_d"] = "Assumed straight teeth, nearest integer d/module, 0.75 module depth; profile tolerance not checked"
+        return notes
 
 
 def row_geometry(ci: tuple[float, float], co: tuple[float, float], ri: float, ro: float, rb: float):
@@ -287,9 +304,10 @@ def outer_ring(t: Table, lay: dict[str, Any]):
     for a in angles:
         plate += Rot(0, 0, a) * (cyl(ear, zf0, zf1, pcd) + Pos(pcd / 2, 0, (zf0 + zf1) / 2) * Box(pcd, 2 * ear, zf1 - zf0))
     body += plate - cyl(r_seal, zf0 - 1, zf1 + 1)
-    for a in angles:
-        body -= cyl(thread_minor(t.rows["outer.hole_thread"]) / 2, zf0 - 1, zf1 + 1,
-                    pcd * math.cos(math.radians(a)), pcd * math.sin(math.radians(a)))
+    from .metric import tap
+
+    cutter = tap(t("outer.hole_thread"), t.pitch("outer.hole_thread"), zf0, zf1)
+    body = body.cut(*(Pos(pcd * math.cos(math.radians(a)), pcd * math.sin(math.radians(a))) * cutter for a in angles))
     rc, rt = t("outer.groove_d") / 2 - t("outer.groove_r"), t("outer.groove_r")
     body -= groove(rc, rt, zg1)
     body -= groove(rc, rt, zg2)
@@ -343,38 +361,75 @@ def seal(r_in: float, r_out: float, z0: float, z1: float):
     return cyl(r_out, z0, z1) - cyl(r_in, z0 - 1, z1 + 1)
 
 
-def bolt(t: Table, lay: dict[str, Any], angle_deg: float):
-    """Knurled wheel bolt, head on the boss. Simplified, labelled: knurl teeth and thread not modelled."""
-    pcd = t("flange.bolt_pcd") / 2
-    a = math.radians(angle_deg)
-    x, y = pcd * math.cos(a), pcd * math.sin(a)
-    z0 = lay["z_a"] + t("flange.boss_thickness")
-    body = cyl(t("bolt.head_d") / 2, z0, z0 + t("bolt.head_thickness"), x, y)
-    body += cyl(t("bolt.knurl_d") / 2, z0 - t("bolt.knurl_length"), z0, x, y)
-    body += cyl(t("bolt.neck_d") / 2, z0 - t("bolt.neck_length"), z0 - t("bolt.knurl_length"), x, y)
-    body += cyl(t("bolt.thread") / 2, z0 - t("bolt.length"), z0 - t("bolt.neck_length"), x, y)
-    return body
+def bolt(t: Table):
+    """Local origin at the underside of the head; the tooth band ends at knurl_length."""
+    from build123d import Edge, Face, Pos, Wire, extrude
+    from .metric import threaded_rod
+
+    r = t("bolt.knurl_d") / 2
+    length = t("bolt.knurl_length")
+    span = t("bolt.knurl_span") if "bolt.knurl_span" in t.rows else length
+    module = t("bolt.knurl_module") if "bolt.knurl_module" in t.rows else 0.5
+    if not (0 < span <= length <= t("bolt.neck_length") and 0 < module < r / 2):
+        raise TableError("Invalid knurl span, length or module")
+    teeth = round(2 * r / module)
+    step = math.tau / teeth
+
+    def point(i, radius=r):
+        return (radius * math.cos(i * step), radius * math.sin(i * step))
+
+    edges = []
+    for i in range(teeth):
+        valley = point(i + 0.5, r - 0.75 * module)
+        edges.extend([Edge.make_three_point_arc(point(i - 0.12), point(i), point(i + 0.12)),
+                      Edge.make_line(point(i + 0.12), valley), Edge.make_line(valley, point(i + 0.88))])
+    band = Pos(Z=-length) * extrude(Face(Wire(edges)), amount=span)
+    neck = t("bolt.neck_length")
+    body = cyl(t("bolt.head_d") / 2, 0, t("bolt.head_thickness"))
+    if span < length:
+        body += cyl(t("bolt.neck_d") / 2, span - length, 0)
+    body += band
+    if neck > length:
+        body += cyl(t("bolt.neck_d") / 2, -neck, -length)
+    tip = t("bolt.tip_d") if "bolt.tip_d" in t.rows else None
+    angle = t("bolt.tip_angle") / 2 if "bolt.tip_angle" in t.rows else 45
+    return body + threaded_rod(t("bolt.thread"), t.pitch("bolt.thread"), -t("bolt.length"), -neck, tip, angle)
 
 
-def assemble(t: Table) -> tuple[dict[str, Any], list[tuple[str, str, Any]]]:
+Preview = Callable[[str, list[tuple[str, str, Any]]], None]
+
+
+def assemble(t: Table, preview: Preview | None = None) -> tuple[dict[str, Any], list[tuple[str, str, Any]]]:
     """Returns the layout and (step name, part key, shape) for every placed body."""
     lay = layout(t)
     zt = lay["outer_top"]
     zb = zt - t("outer.height")
     depth = t("outer.seal_depth")
     r_seal = t("outer.seal_bore") / 2
-    nodes = [
-        ("flange", "flange", flange_hub(t, lay)),
-        ("outer_ring", "outer", outer_ring(t, lay)),
+    nodes = [("flange", "flange", flange_hub(t, lay))]
+    if preview:
+        preview("flange", nodes)
+    nodes += [
         ("inner_ring", "inner", inner_ring(t, lay)),
         ("balls", "ball", balls(t, lay)),
+    ]
+    if preview:
+        preview("rolling", nodes)
+    nodes.insert(1, ("outer_ring", "outer", outer_ring(t, lay)))
+    nodes += [
         ("cage_outboard", "cage", cage(t, lay, 0)),
         ("cage_inboard", "cage", cage(t, lay, 1)),
         ("seal_outboard", "seal", seal(t("flange.land") / 2 + 0.1, r_seal - 0.1, zb + 0.2, zb + depth - 0.3)),
         ("encoder_seal", "encoder_seal", seal(t("inner.od") / 2 + 0.1, r_seal - 0.1, zt - depth + 0.5, zt - 0.3)),
     ]
+    if preview:
+        preview("rings", nodes)
     n = t.qty("flange.bolt_hole")
-    nodes += [(f"bolt_{i + 1}", "bolt", bolt(t, lay, 360 * i / n)) for i in range(n)]
+    from build123d import Pos, Rot
+
+    stud = Pos(t("flange.bolt_pcd") / 2, 0, lay["z_a"] + t("flange.boss_thickness")) * bolt(t)
+    # STEP product labels belong to the underlying shape, not its location.
+    nodes += [(f"bolt_{i + 1}", "bolt", Rot(Z=360 * i / n) * deepcopy(stud)) for i in range(n)]
     return lay, nodes
 
 
@@ -393,13 +448,13 @@ def step_label(node: str, info: dict[str, Any]) -> str:
     return f"{node}{UNVERIFIED_SUFFIX}" if info.get("placeholder") else node
 
 
-def build(table: Table, out: str | Path) -> dict[str, Any]:
+def build(table: Table, out: str | Path, preview: Preview | None = None) -> dict[str, Any]:
     """Writes model.step and spec.json (Chinese names, materials, colours, placeholders) into out."""
     from build123d import Compound, export_step
 
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    lay, nodes = assemble(table)
+    lay, nodes = assemble(table, preview)
     shapes = []
     for node, key, shape in nodes:
         info = table.parts[key]
@@ -426,10 +481,9 @@ def build(table: Table, out: str | Path) -> dict[str, Any]:
             "axialPlayMm": round(lay["axial_play"], 5),
         },
         "simplifications": [
-            "Bolt knurl teeth and thread are not modelled; the knurl is a plain cylinder at its finished diameter.",
-            "Outer ring tapped holes are drilled at the basic thread minor diameter; threads are not modelled.",
+            *table.assumptions().values(),
             "Flange bolt bosses are straight lobes 6 mm wider than the hole; the drawing's lobe radii are not modelled.",
-            "Fillets, chamfers and the flange seal-land undercut are not modelled.",
+            "Other chamfers, fillets and the flange seal-land undercut are not modelled.",
         ],
     }
     (out / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

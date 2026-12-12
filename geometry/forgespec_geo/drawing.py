@@ -30,8 +30,15 @@ VIEWS = {
 def _polylines(edges) -> list[list[tuple[float, float]]]:
     out = []
     for e in edges:
-        n = 2 if e.geom_type == GeomType.LINE else max(8, min(48, int(e.length / 2)))
         try:
+            if e.geom_type == GeomType.LINE:
+                # PolyAlgo emits many short thread segments. Their parameter
+                # endpoints need no arc-length inversion.
+                curve = e.geom_adaptor()
+                a, b = curve.Value(curve.FirstParameter()), curve.Value(curve.LastParameter())
+                out.append([(a.X(), a.Y()), (b.X(), b.Y())])
+                continue
+            n = max(8, min(48, int(e.length / 2)))
             pts = [e.position_at(i / (n - 1)) for i in range(n)]
         except Exception:  # noqa: BLE001 - fallback, disclosed: HLR can emit degenerate (near zero-length) edges that OCCT cannot sample; they draw nothing, so skip them
             continue

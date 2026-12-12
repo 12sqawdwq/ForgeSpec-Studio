@@ -101,6 +101,16 @@ Completion:
 - export failure
 - network/provider failure
 
+## Workbench follow-up: solid fastener details
+
+Keep the reviewed-table build, live stages, per-part checks, assembly playback and STEP export on the same CAD path. Wheel bolts need helical threads, straight knurl teeth and tip chamfers; outer-ring holes and ISO 4032 nuts need tapped bores with entry chamfers. ISO 4762 and ISO 4017 screws need mating external profiles. Keep assumed values visible and thread tolerance classes unverified. Next, profile meshing and interference on larger fastener patterns before increasing preview detail.
+
+Regression workflow (synthetic inputs only):
+
+1. From `geometry`, run `uv run pytest -q tests/test_hub_unit.py tests/test_geometry.py tests/test_piping.py::test_bolted_joint_checks_count_length_and_alignment`. Check valid STEP solids, axial flank crossings and quarter-turn phase, tooth span, tip geometry, live vs offline fingerprints and interference outside declared press fits.
+2. In the workbench, confirm the synthetic hub proposal, build, isolate a stud and the outer ring, compare both pitches with the table, mark a part reviewed, play through the final assembly layer and download STEP. Record elapsed time and compare the exported nodes with the final GLB. Change groove spacing outside its tolerance and check that the assembly failure remains visible.
+3. Generate `ISO 4762 M8x30 socket head cap screw`, `ISO 4017 M10x40 hex bolt` and `ISO 4032 M8 nut`. Check the socket, threaded tips and bore in the viewer and in reopened STEP. Test a matching screw and nut with a non-integral number of pitches in the clamped stack.
+
 ## Iteration Checklist
 
 Before each commit:
@@ -123,4 +133,3 @@ Public verification:
 - `/api/build`
 - frontend serves the new JS
 - `.env` is still ignored
-

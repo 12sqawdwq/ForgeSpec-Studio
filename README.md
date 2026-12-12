@@ -20,11 +20,13 @@ Double-click `outputs/desktop/ForgeSpec-Studio-x64-Setup.exe`, then open **Forge
 
 ## Your first session
 
-New sessions on a fresh browser profile use the Night theme. Use **Appearance** to choose a different theme; the workbench remembers your choice.
+New sessions on a fresh browser profile use the Night theme. Select **Appearance → Industrial** for a three-pane workspace with task progress, agent activity and engineering results. The workbench remembers your choice.
+
+In Industrial, expand execution records in the conversation to compare runs. **Review all checks** opens the latest assembly results for the current revision.
 
 1. In **Design brief**, enter `M10x50 六角头螺栓 8.8 级` for a standard bolt that needs no model key. For a different starting point, choose **Browse the library**, filter by part family and click a card. The card fills the brief so you can edit it before choosing **Decompose**. Use **Add images** to include a drawing or photo when vision is configured.
-2. In the workbench, select a part in the assembly tree on the left. **Parameters & sources** on the right shows which dimensions come from a standard and which still need input. If the session pauses, answer the **Open questions** below the viewer. The sketch stands in for the model until the first build.
-3. After the build, switch between **3D model** and **2D drawing**. Review **Checks** before downloading the STEP, drawing or report. To return to this design later, open **Recent sessions** from the start screen.
+2. In the workbench, select a part in the assembly tree on the left. **Parameters & sources** on the right shows which dimensions come from a standard and which still need input. If the session pauses, answer the **Open questions**. In Industrial, use the center conversation to send follow-up instructions. Press Shift+Enter for a new line and Enter to send.
+3. After the build, switch between **3D model** and **2D drawing**. Review **Checks** before downloading the STEP, drawing or report. **Open in SOLIDWORKS** downloads the displayed revision’s STEP for you to open in the desktop app. To return to this design later, open **Recent sessions** from the start screen.
 
 ## What it does
 
@@ -383,6 +385,10 @@ Replay the [decomposition metrics](eval/README.md#decomposition-scoring) on save
 To check a fixed case against independently declared requirements offline, run `node harness/eval/acceptance.mjs eval/acceptance/demo.json eval/acceptance/demo-observed.json`. See the [evidence format and assembly coverage matrix](eval/README.md#fixed-case-engineering-acceptance). A completed workflow alone does not establish an engineering pass.
 
 ## Status
+
+For a hub with an existing reviewed drawing table, the [workbench harness](harness/README.md) matches the uploaded sheets without sending them to a model. In the [workbench](web/README.md), choose Industrial for a white workspace, inspect highlighted callouts, enter tolerances and notes, or accept proposed readings. Watch the assembly take shape, isolate the threaded and knurled parts, and compare STEP measurements before exporting.
+
+The workbench also generates threaded solids for `ISO 4762 M8x30 socket head cap screw`, `ISO 4017 M8x30 hex bolt` and `ISO 4032 M8 nut`. See [thread assumptions and binding roles](geometry/README.md#metric-fasteners) for the limits of the STEP checks. Thread tolerance classes remain unverified.
 
 This is a prototype. Results from real model runs vary: complex assemblies sometimes finish with a failing interference check, which the workbench reports instead of hiding. Involute gears (spur, helical, internal, rack, worm, bevel) mesh by construction; seals, timing pulleys, linear rails and most bearing series are not covered yet.
 

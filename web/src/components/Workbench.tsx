@@ -1,4 +1,4 @@
-import { ArrowLeft, Hammer, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ChevronDown, Download, Hammer, Maximize2, Minimize2, PanelRight, ShieldCheck, SlidersHorizontal, SquarePen, TriangleAlert } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, ApiError, buildRejectedGaps, useSession, useSessionActions } from "../api";
@@ -8,8 +8,9 @@ import { Activity } from "./Activity";
 import { flatInstances } from "../tree";
 import { ASSEMBLY, AssemblyTree } from "./AssemblyTree";
 import { ChecksPanel, Downloads } from "./Checks";
+import { DrawingPlan, DrawingReview, HubProgress } from "./DrawingReview";
 import { AppearanceMenu, HistoryButton, ModelBadge, TopBar } from "./Header";
-import { ImageLightbox, ImageStrip } from "./Images";
+import { ImageLightbox, ImageStrip, SourceImage } from "./Images";
 import { ParamPanel } from "./ParamPanel";
 import { Questions } from "./Questions";
 import { Sketch } from "./Sketch";
@@ -21,7 +22,10 @@ const Viewer = lazy(() => import("./Viewer").then((m) => ({ default: m.Viewer })
 const noInstances: string[] = [];
 
 export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onOpenHistory: () => void }) {
-  const { t } = usePrefs();
+  const { t, theme } = usePrefs();
+  const ade = theme === "industrial";
+  const [layout, setLayout] = useState<"split" | "focus" | "chat">("split");
+  const [tab, setTab] = useState<"params" | "checks" | "downloads">();
   const session = useSession(sessionId);
   const actions = useSessionActions(sessionId);
   const state = session.data;
@@ -35,10 +39,19 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
   const [hovered, setHovered] = useState<string | null>(null);
   const [savingKey, setSavingKey] = useState<string | null>(null);
   const [viewing, setViewing] = useState<string | null>(null);
+  const [sourceId, setSourceId] = useState<string>();
 
   const design = state?.design ?? null;
   const flat = useMemo(() => (design ? flatInstances(design) : []), [design]);
   const instanceIds = useMemo(() => flat.map((i) => i.id), [flat]);
+  const reviewed = design?.parts.length && design.parts.every(p => p.drawing) ? design : null;
+  const layers = useMemo(() => {
+    if (!reviewed) return;
+    // Show the rolling elements before the outer ring obscures them.
+    const order = ["flange", "inner", "ball", "cage", "outer", "encoder_seal", "seal", "bolt"];
+    return [...reviewed.parts].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
+      .map(p => ({ name: p.name, ids: flat.filter(i => i.partId === p.id).map(i => i.id) }));
+  }, [reviewed, flat]);
 
   // Default to the first custom part once the design appears; drop selections that vanished.
   useEffect(() => {
@@ -106,11 +119,20 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
   const missingByPart: Record<string, number> = {};
   for (const g of requiredGaps) if (g.partId) missingByPart[g.partId] = (missingByPart[g.partId] ?? 0) + 1;
   const sel = selected ?? ASSEMBLY;
+  const selectedId = flat.find(i => i.id === sel)?.partId;
+  const part = reviewed?.parts.find(p => p.id === selectedId);
   const buildRevision = state.build?.revisionId;
   const historical = Boolean(state.build && (buildRevision ?? null) !== state.head);
   const buildLabel = !state.build ? "" : !buildRevision ? t.unknownRevision : historical ? t.historicalBuild(buildRevision) : buildRevision;
   const activeTool = [...session.liveTools].reverse().find((x) => x.status === "start")?.name;
   const busy = state.running && (state.phase === "build" || state.phase === "check");
+  const progress = busy || state.phase === "done" ? state.hubProgress : undefined;
+  const preview = busy && progress?.preview;
+  const regions = state.questions.flatMap(q => q.regions ?? []);
+  const activeImage = regions.find(r => r.imageId === sourceId) ?? regions[0];
+  const source = !design && (state.images.find(img => img.id === activeImage?.imageId) ?? state.images[0]);
+  const inspector = state.build && !busy ? tab ?? "checks" : "params";
+  const steps = <Stepper state={state} activeTool={activeTool} />;
   const buildReason = state.running ? t.buildRunning : !design ? t.buildNoDesign : requiredGaps.length ? t.buildBlocked(requiredGaps.length) : null;
 
   const goToQuestion = (qid: string) => {
@@ -124,13 +146,13 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
 
   const actionsBar = (
     <>
-      <ModelBadge model={state.model} />
+      {!ade && <ModelBadge model={state.model} />}
       <span className={`chip conn conn-${session.connection}`} title="SSE">
         <span className={`dot dot-${session.connection === "open" ? "ok" : session.connection === "error" ? "err" : "pending"}`} aria-hidden />
         <span className="conn-label">{session.connection === "open" ? t.live : t.reconnecting}</span>
       </span>
       <AppearanceMenu />
-      <HistoryButton onClick={onOpenHistory} />
+      {!ade && <HistoryButton onClick={onOpenHistory} />}
       <Tip tip={buildReason}>
         <button
           type="button"
@@ -150,44 +172,75 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
   );
 
   return (
-    <div className="wb" data-phase={state.phase} data-running={state.running}>
-      <TopBar center={<Stepper state={state} activeTool={activeTool} />}>{actionsBar}</TopBar>
+    <div className={ade ? "wb ade" : "wb"} data-phase={state.phase} data-running={state.running} data-layout={ade ? layout : undefined}>
+      <TopBar center={ade ? <div className="ade-title">
+        <h1 title={state.prompt}>{design?.name ?? state.prompt}</h1>
+        {state.head && <span className="mono">{state.head}</span>}
+        <span>{t.phaseName[state.phase]}</span>
+      </div> : steps}>
+        {ade && <button type="button" className="icon-btn ade-toggle" aria-label={t.results} title={t.results} aria-pressed={layout !== "chat"}
+          onClick={() => setLayout(layout === "chat" ? "split" : "chat")}><PanelRight size={17} /></button>}
+        {actionsBar}
+      </TopBar>
 
       <div className="wb-stage">
         <div className="wb-viewer">
-          <Suspense fallback={<div className="viewer viewer-loading" />}>
+          {ade && <button type="button" className="icon-btn ade-focus" aria-label={t.focusResult} title={t.focusResult} aria-pressed={layout === "focus"}
+            onClick={() => setLayout(layout === "focus" ? "split" : "focus")}>
+            {layout === "focus" ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+          </button>}
+          {ade && source ? <button type="button" className="ade-source" onClick={() => setViewing(source.id)} aria-label={t.openImage(source.name)}>
+            <SourceImage sessionId={sessionId} img={source} regions={regions} />
+          </button> : <Suspense fallback={<div className="viewer viewer-loading" />}>
             <Viewer
-              glbUrl={state.build?.artifacts.glb ?? null}
-              busy={busy}
-              instanceIds={historical ? noInstances : instanceIds}
-              selected={historical ? ASSEMBLY : sel}
+              glbUrl={preview ? `/api/sessions/${state.id}/artifacts/${preview}.glb` : state.build?.artifacts.glb ?? null}
+              busy={busy && !progress}
+              preview={!!preview}
+              instanceIds={historical || preview ? noInstances : instanceIds}
+              selected={historical || preview ? ASSEMBLY : sel}
               hovered={historical ? null : hovered}
               onSelect={select}
               onHover={setHovered}
-              sketch={<Sketch design={design} />}
+              layers={state.build && !historical && !busy ? layers : undefined}
+              sketch={reviewed ? <DrawingPlan design={reviewed} part={part} onSelectPart={selectPart} sessionId={state.id} /> : <Sketch design={design} />}
               bboxMm={state.build?.bboxMm}
               drawingUrl={state.build?.artifacts.drawing ?? null}
             />
-          </Suspense>
-          {state.build && <span className="preview-owner chip">{t.previewLabel} · {buildLabel}</span>}
+          </Suspense>}
+          {progress && (!ade || layout === "focus") && <HubProgress key={progress.startedAt} progress={progress} />}
+          {state.build && !preview && <span className="preview-owner chip">{t.previewLabel} · {buildLabel}</span>}
         </div>
 
         <aside className="dock dock-left">
-          <section className="wb-heading" aria-label={t.briefLabel}>
+          {ade ? <>
+            <button type="button" className="pill" onClick={() => navigate(null)}><SquarePen size={15} aria-hidden />{t.newSession}</button>
+            <HistoryButton onClick={onOpenHistory} />
+            <details open>
+              <summary className="section-eyebrow">{t.workflow}<ChevronDown size={14} aria-hidden /></summary>
+              {steps}
+            </details>
+          </> : <section className="wb-heading" aria-label={t.briefLabel}>
             <p className="section-eyebrow">
               {t.briefLabel} · {state.head ?? t.noRevision} · {t.phaseName[state.phase] ?? state.phase}
             </p>
             <h1 className="wb-brief" title={state.prompt}>
               {state.prompt}
             </h1>
-          </section>
+          </section>}
           <ImageStrip sessionId={state.id} images={state.images} onOpen={setViewing} />
-          <AssemblyTree design={design} selected={sel} hovered={hovered} onSelect={select} onHover={setHovered} missingByPart={missingByPart} />
+          {(!ade || design) && <AssemblyTree design={design} selected={sel} hovered={hovered} onSelect={select} onHover={setHovered} missingByPart={missingByPart} />}
         </aside>
 
-        <aside className="dock dock-right sheet">
+        <aside className="dock dock-right sheet" data-inspector={ade ? inspector : undefined} hidden={ade && !design && !state.build}>
+          {ade && <div className="ade-tabs" role="group" aria-label={t.results}>
+            {([['params', SlidersHorizontal], ['checks', ShieldCheck], ['downloads', Download]] as const).map(([key, Icon]) =>
+              <button key={key} type="button" aria-pressed={inspector === key} disabled={key !== "params" && (!state.build || busy)} onClick={() => setTab(key)}>
+                <Icon size={15} aria-hidden />{t[key]}
+              </button>)}
+          </div>}
           <ParamPanel
             design={design}
+            onOpenImage={setViewing}
             selected={sel}
             gaps={state.gaps}
             questions={state.questions}
@@ -208,7 +261,9 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
               );
             }}
           />
-          <ChecksPanel build={state.build} buildLabel={buildLabel} design={historical ? null : design} checking={busy} onSelectPart={selectPart} />
+          {reviewed && state.build && !historical && state.build.checks.every(c => c.readback) ? (
+            <DrawingReview key={state.build.jobId} build={state.build} buildLabel={buildLabel} design={reviewed} part={part} onSelectPart={selectPart} />
+          ) : (!reviewed || state.build) && <ChecksPanel build={state.build} buildLabel={buildLabel} design={historical ? null : design} checking={busy} onSelectPart={selectPart} />}
           <Downloads build={state.build} buildLabel={buildLabel} />
         </aside>
 
@@ -238,6 +293,7 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
           ) : <>
           {state.revisions.at(-1)?.status === "rejected" && <div className="qdock qdock-done" role="status">{t.rejected(state.revisions.at(-1)!.id)}</div>}
           <Questions
+            onOpenImage={setViewing}
             key={state.questions.map((q) => q.id).join()}
             questions={state.questions}
             sessionId={state.id}
@@ -248,12 +304,17 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
             hasRequiredGaps={requiredGaps.length > 0}
             built={state.build !== null}
             onFocusPart={selectPart}
+            onFocusSource={setSourceId}
             onSubmit={(body) => actions.answers.mutate(body, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
           />
           </>}
           <Activity
-            sessionId={state.id}
-            images={state.images}
+            state={state}
+            onReview={() => {
+              setLayout("split");
+              setTab("checks");
+              select(ASSEMBLY);
+            }}
             onOpenImage={setViewing}
             onAddImages={(body) =>
               actions.addImages.mutateAsync(body).catch((err) => {
@@ -261,16 +322,15 @@ export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onO
                 throw err;
               })
             }
-            transcript={state.transcript}
             liveText={session.liveText}
             liveTools={session.liveTools}
-            running={state.running}
             sending={actions.message.isPending || actions.addImages.isPending}
             onSend={(text) => actions.message.mutate(text, { onError: (err) => toast(`${t.requestFailed}: ${err.message}`) })}
           />
         </div>
       </div>
-      {viewing && <ImageLightbox sessionId={state.id} images={state.images} id={viewing} onOpen={setViewing} onClose={() => setViewing(null)} />}
+      {viewing && <ImageLightbox sessionId={state.id} images={state.images} id={viewing} onOpen={setViewing} onClose={() => setViewing(null)}
+        regions={regions} />}
     </div>
   );
 }

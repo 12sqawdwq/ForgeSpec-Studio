@@ -266,6 +266,24 @@ def test_shaft_through_spacer_bolted_bracket_assembly_places_without_interferenc
     assert checks["m1:length"]["status"] == "pass"  # 25 - 10 clamp = 15 >= 8 (steel)
 
 
+@pytest.mark.parametrize("standard", ["ISO 4762", "ISO 4017", "ISO 4032"])
+def test_metric_threads_survive_step(standard, tmp_path):
+    from build123d import GeomType, export_step, import_step
+    from forgespec_geo.build import standard_shape
+    from forgespec_geo.drawing_check import Part
+
+    path = tmp_path / "part.step"
+    part = standard_shape({"standard": {"standard": standard}, "params": [
+        {"name": "size", "value": "M8"}, {"name": "length_mm", "value": 30}]})
+    export_step(part, path)
+    shape = import_step(path)
+    assert shape.is_valid and len(shape.solids()) == 1
+    assert shape.faces().filter_by(GeomType.CONE)
+    low, high = (1, 5.5) if standard == "ISO 4032" else (-27, -12)
+    probe = Part(standard, shape.wrapped)
+    assert probe.pitch(0, 0, 3.7, low, high, 1.25) == pytest.approx(1.25, abs=0.002)
+
+
 def test_standards_search_and_rules():
     assert S.clearance_hole("M6") == 6.6
     assert S.counterbore("M6") == (11.0, 6.5)

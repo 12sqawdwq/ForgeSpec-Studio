@@ -1,4 +1,4 @@
-import { Download, FileBox, FileCode2, FileJson2, PencilRuler, Shapes, ShieldCheck } from "lucide-react";
+import { Download, ExternalLink, FileBox, FileCode2, FileJson2, PencilRuler, Shapes, ShieldCheck } from "lucide-react";
 import type { BuildResult, Check, DesignSpec } from "@contract/api";
 import { usePrefs } from "../prefs";
 import { CheckIcon, Empty, PanelHeader, Spinner } from "./ui";
@@ -101,7 +101,15 @@ export function Downloads({ build, buildLabel }: { build: BuildResult | null; bu
   if (build?.artifacts.source) files.push({ key: "source", label: t.source_, url: build.artifacts.source, icon: FileCode2 });
   return (
     <div className="panel downloads-panel">
-      <PanelHeader icon={<Download size={15} aria-hidden />} title={[t.downloads, buildLabel].filter(Boolean).join(" · ")} extra={!build && <span className="muted small">{t.downloadsEmpty}</span>} />
+      <PanelHeader
+        icon={<Download size={15} aria-hidden />}
+        title={[t.downloads, buildLabel].filter(Boolean).join(" · ")}
+        extra={build?.artifacts.step ? (
+          <a className="btn btn-sm btn-primary" href={build.artifacts.step} download title={t.solidworksHint}>
+            <ExternalLink size={14} aria-hidden />{t.openSolidworks}
+          </a>
+        ) : !build && <span className="muted small">{t.downloadsEmpty}</span>}
+      />
       <div className="dl-grid">
         {files.map((f) =>
           f.url ? (

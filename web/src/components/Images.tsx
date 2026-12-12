@@ -12,6 +12,7 @@ import {
   type ImageRef,
   type ImageRole,
   type ImageUpload,
+  type Question,
 } from "@contract/api";
 import { imageUrl } from "../api";
 import { usePrefs } from "../prefs";
@@ -210,7 +211,17 @@ export function ImageStrip({ sessionId, images, onOpen }: { sessionId: string; i
   );
 }
 
-export function ImageLightbox({ sessionId, images, id, onClose, onOpen }: { sessionId: string; images: ImageRef[]; id: string; onClose: () => void; onOpen: (id: string) => void }) {
+export function SourceImage({ sessionId, img, regions }: { sessionId: string; img: ImageRef; regions?: Question["regions"] }) {
+  const size = img.sheet ?? img.observation;
+  const marks = regions?.filter(r => r.imageId === img.id);
+  if (!size || !marks?.length) return <img src={imageUrl(sessionId, img.id)} alt={img.name} />;
+  return <svg className="marked-sheet" viewBox={`0 0 ${size.width} ${size.height}`} role="img" aria-label={img.name}>
+    <image href={imageUrl(sessionId, img.id)} width={size.width} height={size.height} />
+    {marks.map(({ box: [x, y, right, bottom] }, index) => <rect key={index} x={x} y={y} width={right-x} height={bottom-y} stroke="currentColor" strokeWidth="3" vectorEffect="non-scaling-stroke" fill="none" />)}
+  </svg>;
+}
+
+export function ImageLightbox({ sessionId, images, id, onClose, onOpen, regions }: { sessionId: string; images: ImageRef[]; id: string; onClose: () => void; onOpen: (id: string) => void; regions?: Question["regions"] }) {
   const { t } = usePrefs();
   const i = images.findIndex((x) => x.id === id);
   const img = images[i];
@@ -243,9 +254,9 @@ export function ImageLightbox({ sessionId, images, id, onClose, onOpen }: { sess
   return (
     <div className="lightbox" role="dialog" aria-modal="true" aria-label={img.name} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <figure className="lightbox-figure">
-        <img src={imageUrl(sessionId, img.id)} alt={img.name} />
+        <SourceImage sessionId={sessionId} img={img} regions={regions} />
         <figcaption>
-          <strong>{img.name}</strong>
+          <strong>{img.sheet?.number ?? img.name}</strong>
           {img.role && <span className="img-role-tag">{t.imageRoles[img.role]}</span>}
           <span className="muted num">
             {img.mime.split("/")[1].toUpperCase()} · {formatBytes(img.bytes)}

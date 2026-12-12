@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import os
+from contextlib import ExitStack
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from uuid import uuid4
 from base64 import b64decode
 from io import BytesIO
 from typing import Any
 
 from fastapi import Body, FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from PIL import Image
 from pydantic import BaseModel, Field
 
@@ -117,6 +124,75 @@ async def check_endpoint(body: dict[str, Any] = Body(...)):
     if checks is None:
         raise HTTPException(404, "unknown job")
     return {"jobId": body.get("jobId"), "checks": checks}
+
+
+@app.post("/hub/build")
+async def build_hub(table: dict[str, Any] = Body(...), spacing: float | None = Query(None, gt=0, allow_inf_nan=False)):
+    binding = os.getenv("FORGESPEC_HUB_BINDING")
+    if not binding:
+        raise HTTPException(404, "No hub binding configured")
+
+    loop = asyncio.get_running_loop()
+    events: asyncio.Queue[dict | None] = asyncio.Queue()
+
+    def progress(stage: str, preview: str | None = None):
+        loop.call_soon_threadsafe(events.put_nowait, {"stage": stage, "preview": preview})
+
+    def run():
+        from build123d import Compound, export_gltf, import_step
+        from . import drawing_check, hub_unit
+        from .build import DATA_DIR
+
+        job = uuid4().hex
+        out = DATA_DIR / "jobs" / job
+        out.mkdir(parents=True)
+        source = out / "confirmed.json"
+        source.write_text(json.dumps(table, ensure_ascii=False), encoding="utf-8")
+        values = hub_unit.Table.load(source, Path(binding))
+        role = "outer.groove_spacing"
+        model = hub_unit.Table.load(source, Path(binding), {role: spacing}) if spacing is not None else values
+        with ExitStack() as previews:
+            def preview(stage, nodes):
+                path = Path(previews.enter_context(TemporaryDirectory(dir=out.parent, prefix="preview-")))
+                # Meshing must not change the CAD bodies used for the STEP export.
+                shapes = []
+                for name, key, body in nodes:
+                    shape = deepcopy(body)
+                    shape.label = name
+                    shape.color = hub_unit.hex_color(model.parts[key]["color"])
+                    shapes.append(shape)
+                export_gltf(Compound(children=shapes), str(path / "model.glb"), binary=True, linear_deflection=0.08)
+                progress(stage, path.name)
+
+            progress("layout")
+            spec = hub_unit.build(model, out, preview)
+            step = out / "model.step"
+            progress("step")
+            export_gltf(import_step(step), str(out / "model.glb"), binary=True, linear_deflection=0.02)
+            progress("readback", job)
+            report = drawing_check.check(values, step)
+        (out / "report.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+        return {"jobId": job, "parts": spec["parts"], "summary": report["summary"], "rows": report["rows"],
+                "spacing": model(role), "spacingTarget": values.rows[role]["text"]}
+
+    async def produce():
+        try:
+            async with _lock:
+                return await asyncio.to_thread(run)
+        finally:
+            events.put_nowait(None)
+
+    async def stream():
+        task = asyncio.create_task(produce())
+        try:
+            while (event := await events.get()) is not None:
+                yield json.dumps(event) + "\n"
+        finally:
+            # A disconnected client must not release the OCCT lock mid-build.
+            result = await asyncio.shield(task)
+        yield json.dumps(result) + "\n"
+
+    return StreamingResponse(stream(), media_type="application/x-ndjson")
 
 
 @app.post("/jobs/{job_id}/measure")

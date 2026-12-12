@@ -37,11 +37,36 @@ def test_model_matches_every_drawing_row(nominal):
     assert rows["SYN-303:spline_teeth:24"]["model"] == 24
     assert rows["SYN-303:pressure_angle:30"]["model"] == pytest.approx(30, abs=0.05)
     assert rows["SYN-301:angle:40"]["model"] == pytest.approx(40, abs=1e-6)
+    assert rows["SYN-301:thread:10"]["model"] == "P=1.2500 mm"
+    assert rows["SYN-304:thread:12"]["model"] == "P=1.5000 mm"
+    assert rows["SYN-304:thread:12"]["status"] == rows["SYN-301:thread:10"]["status"] == "info"
+    assert "assumed bolt.knurl_module" in rows["SYN-304:thread:12"]["note"]
     assert rows["bom:GB/T 308.1"]["model"] == 26
     fit = rows["fit:SYN-302:bore_diameter:42~SYN-303:outer_diameter:42"]
     assert fit["status"] == "pass" and fit["model"] == pytest.approx(-0.036, abs=1e-6)
     assert rows["derived:interference"]["status"] == "pass"
     assert 0 <= rows["SYN-300:other:0"]["model"] <= 0.01
+
+
+def test_optional_stud_features_from_step(tmp_path):
+    from build123d import export_step
+    from forgespec_geo.hub_unit import bolt
+
+    table = Table.load(TABLE, BINDING)
+    table.rows["bolt.thread"]["thread"]["pitch"] = 1.25
+    for key, value in [("knurl_module", 0.4), ("knurl_span", 7), ("tip_d", 9), ("tip_angle", 120)]:
+        table.rows[f"bolt.{key}"] = {"nominal": value, "tolerance": None}
+    path = tmp_path / "stud.step"
+    export_step(bolt(table), path)
+    stud = import_step(path)
+    assert stud.is_valid and len(stud.solids()) == 1
+    m = {}
+    drawing_check.measure_bolts(table, [drawing_check.Part("bolt", stud.wrapped)], m)
+    assert m["_bolt.pitch"] == pytest.approx(1.25, abs=0.002)
+    assert m["bolt.knurl_module"] == pytest.approx(0.4)
+    assert m["bolt.knurl_span"] == pytest.approx(7)
+    assert m["bolt.tip_d"] == pytest.approx(9)
+    assert m["bolt.tip_angle"] == pytest.approx(120)
 
 
 def test_parts_without_drawings_are_unverified_and_not_checked(nominal):
@@ -86,6 +111,24 @@ def test_same_table_gives_same_geometry(nominal, tmp_path):
     for i in range(2):
         build(Table.load(TABLE, BINDING), tmp_path / str(i))
         assert fingerprint(tmp_path / str(i) / "model.step") == first
+
+
+def test_live_previews_do_not_change_export_or_checks(nominal, tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    from forgespec_geo.server import app
+
+    monkeypatch.setenv("FORGESPEC_HUB_BINDING", str(BINDING))
+    monkeypatch.setattr("forgespec_geo.build.DATA_DIR", tmp_path)
+    response = TestClient(app).post("/hub/build", json=json.loads(TABLE.read_text(encoding="utf-8")))
+    response.raise_for_status()
+    *events, result = [json.loads(line) for line in response.iter_lines()]
+    assert [event["stage"] for event in events] == ["layout", "flange", "rolling", "rings", "step", "readback"]
+    assert events[-1]["preview"] == result["jobId"]
+    jobs = tmp_path / "jobs"
+    assert not list(jobs.glob("preview-*"))
+    out, report = nominal
+    assert result["summary"] == report["summary"]
+    assert fingerprint(jobs / result["jobId"] / "model.step") == fingerprint(out / "model.step")
 
 
 def test_draft_table_is_refused_unless_marked_provisional(tmp_path):

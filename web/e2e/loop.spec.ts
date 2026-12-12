@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import type { SessionState } from "../../contract/api";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -54,10 +55,81 @@ test("brief -> questions -> answers -> build -> checks -> GLB", async ({ page, r
   const gltf = JSON.parse(glb.subarray(20, 20 + jsonLen).toString("utf8"));
   const names = gltf.nodes.map((n: { name: string }) => n.name);
   expect(names).toEqual(expect.arrayContaining(["blk", "scr#1", "scr#2", "scr#3", "scr#4"]));
+  const solidworks = page.getByRole("link", { name: "Open in SOLIDWORKS" });
+  await expect(solidworks).toHaveAttribute("href", (await page.locator('a[data-artifact="step"]').getAttribute("href"))!);
+  const download = page.waitForEvent("download");
+  await solidworks.click();
+  expect(await (await download).failure()).toBeNull();
   for (const key of ["step", "stl", "report"]) {
     const href = await page.locator(`a[data-artifact="${key}"]`).getAttribute("href");
     expect((await request.get(href!)).ok()).toBe(true);
   }
+});
+
+test("drawing review follows selection and keeps assembly failures visible", async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem("forgespec_theme", "industrial"));
+  const { sessions } = await (await request.get("/api/sessions")).json();
+  const seed = sessions.find((s: SessionState) => s.phase === "done");
+  const url = `/api/sessions/${seed.id}`;
+  const state: SessionState = await (await request.get(url)).json();
+  const [block, screw] = state.design!.parts;
+  state.head = state.build!.revisionId = "r2";
+  const at = new Date().toISOString();
+  state.transcript = [
+    { role: "tool", tool: "observe", text: "Drawing dimensions", at },
+    { role: "user", text: "Recheck clearance", at },
+    { role: "tool", tool: "check", text: "Initial clearance", at },
+    { role: "tool", tool: "check", text: "Revised clearance", at },
+  ];
+  block.drawing = { code: "B-01", standard: false, requirements: [] };
+  screw.drawing = { code: "S-02", standard: true, requirements: [] };
+  state.build!.checks = [
+    { id: "width", scope: "part", partId: block.id, status: "pass", message: "Width", readback: { target: "80±0.1", measured: "80", status: "pass" } },
+    { id: "fit", scope: "assembly", status: "fail", message: "Fit", readback: { target: "Clearance", measured: "-0.2", status: "fail" } },
+  ];
+  await page.route(url, route => route.fulfill({ json: state }));
+  await page.route(`${url}/events`, route => route.fulfill({ contentType: "text/event-stream", body: `data: ${JSON.stringify({ type: "state", state })}\n\n` }));
+  await page.goto(`/#/s/${state.id}`);
+  const review = page.locator(".drawing-review");
+  await expect(page.locator(".execution-result")).toContainText("1 check failed");
+  await expect(page.locator(".execution-history")).toHaveCount(2);
+  await expect(page.getByText("Initial clearance")).toBeHidden();
+  await page.getByText("2 check runs").click();
+  await expect(page.getByText("Initial clearance")).toBeVisible();
+  await expect(page.getByText("Revised clearance")).toBeVisible();
+  await expect(page.getByText("Drawing dimensions")).toBeHidden();
+  await expect(page.locator(".activity-input")).toBeVisible();
+  await expect(review).toBeVisible();
+  await page.getByRole("button", { name: "Expand preview" }).click();
+  await expect(review).toBeHidden();
+  await page.getByRole("button", { name: "Expand preview" }).click();
+  await page.getByRole("button", { name: "Engineering results" }).click();
+  await expect(page.locator(".wb-viewer")).toBeHidden();
+  await page.getByRole("button", { name: "Engineering results" }).click();
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  await expect(page.locator('.downloads-panel a[data-artifact="step"]')).toBeVisible();
+  await page.getByRole("button", { name: "Checks", exact: true }).click();
+  await expect(review).toContainText("80±0.1");
+  await page.getByRole("button", { name: "Isolate selected part" }).click();
+  await review.getByRole("button", { name: "Mark viewed" }).click();
+  await review.getByRole("button", { name: "Next part" }).click();
+  await expect(page.locator(".param-panel")).toContainText("S-02");
+  await expect(review).not.toContainText("80±0.1");
+  await expect(review).toContainText("Clearance");
+  await expect(review).toContainText("1 / 2");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(page.locator(".viewer-layers [role=status]")).toContainText("1/2");
+
+  const composer = page.locator(".activity-input textarea");
+  await composer.fill("Check the fit.");
+  await composer.press("Shift+Enter");
+  await composer.pressSequentially("Keep the bore.");
+  await expect(composer).toHaveValue("Check the fit.\nKeep the bore.");
+  await page.route(`${url}/messages`, route => route.fulfill({ status: 202, json: {} }));
+  const sent = page.waitForRequest(`${url}/messages`);
+  await composer.press("Enter");
+  expect((await sent).postDataJSON()).toEqual({ text: "Check the fit.\nKeep the bore." });
 });
 
 test("manual build is rejected while required gaps remain", async ({ page, request }) => {
@@ -81,6 +153,10 @@ test("theme switcher persists the look and mirrors day/night for the legacy UI",
   await page.reload();
   await page.getByRole("button", { name: /^Appearance/ }).click();
   await expect(themes.getByRole("radio", { checked: true })).toHaveAccessibleName(/^Cobalt/);
+  await themes.getByRole("radio", { name: /^Industrial/ }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "industrial");
+  await expect(page.locator(".topbar")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });
 
 test("example library filters by category and fills the brief; history opens in a drawer", async ({ page, request }) => {

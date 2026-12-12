@@ -27,6 +27,7 @@ from .analysis import analyze
 from .bearings import STYLE as BEARING_STYLE, bearing_shape
 from .families import FAMILIES, expected_bbox, generate, part_height
 from .drawing import drawing_svg
+from .metric import tap, threaded_rod
 from .placement import Placed, place
 
 DATA_DIR = Path(os.environ.get("FORGESPEC_GEOMETRY_DATA", Path(__file__).resolve().parent.parent / ".data"))
@@ -64,14 +65,16 @@ def standard_shape(part: dict[str, Any]):
     std = ref["standard"]
     v = _values(part)
     size = v.get("size")
-    if std == "ISO 4762":
-        from bd_warehouse.fastener import SocketHeadCapScrew
+    if std in ("ISO 4762", "ISO 4017"):
+        from bd_warehouse.fastener import HexHeadScrew, SocketHeadCapScrew
+        from build123d import Keep, Plane, split
 
-        return SocketHeadCapScrew(_std_size_string(size), float(v["length_mm"]), "iso4762", simple=True)
-    if std == "ISO 4017":
-        from bd_warehouse.fastener import HexHeadScrew
-
-        return HexHeadScrew(_std_size_string(size), float(v["length_mm"]), "iso4017", simple=True)
+        length = float(v["length_mm"])
+        cls = SocketHeadCapScrew if std == "ISO 4762" else HexHeadScrew
+        screw = cls(_std_size_string(size), length, std.replace("ISO ", "iso"), simple=True)
+        shoulder = -screw.grip_length
+        head = split(screw, bisect_by=Plane.XY.offset(shoulder), keep=Keep.TOP)
+        return head + threaded_rod(screw.thread_diameter, screw.thread_pitch, -length, shoulder)
     if std == "GB/T 27":
         return reamed_bolt_shape(v)
     if std in S.COUNTERSUNK_STANDARDS:
@@ -83,7 +86,11 @@ def standard_shape(part: dict[str, Any]):
     if std == "ISO 4032":
         from bd_warehouse.fastener import HexNut
 
-        return HexNut(_std_size_string(size), "iso4032", simple=True)
+        from build123d import Solid
+
+        nut = HexNut(_std_size_string(size), "iso4032", simple=True)
+        blank = nut + Solid.make_cylinder(nut.thread_diameter / 2, nut.nut_thickness)
+        return blank - tap(nut.thread_diameter, nut.thread_pitch, 0, nut.nut_thickness)
     if std == "ISO 7089":
         from bd_warehouse.fastener import PlainWasher
 
@@ -126,7 +133,7 @@ def reamed_bolt_shape(v: dict[str, Any]):
     """GB/T 27 bolt in the ISO 4017 layout of bd_warehouse (head above z = 0, corners on X, shank
     down to -l). Simplified, labelled: the handbook table gives no thread length, so the ds shank
     ends 1 mm short of the clamped length (the nut must clamp on thread) or, without a joint, at
-    l - 1.5 d; the thread is a plain d cylinder."""
+    l - 1.5 d. The threaded end mates with ISO 4032."""
     from build123d import RegularPolygon, extrude
 
     s, k, ds, d, length = (float(v[n]) for n in ("width_across_flats_mm", "head_height_mm", "shank_diameter_mm", "thread_d_mm", "length_mm"))
@@ -134,7 +141,7 @@ def reamed_bolt_shape(v: dict[str, Any]):
     shank = min(length, float(clamp) - 1 if clamp else length - 1.5 * d)
     mx = (Align.CENTER, Align.CENTER, Align.MAX)
     head = extrude(RegularPolygon(s / math.sqrt(3), 6), k)
-    return head + Cylinder(ds / 2, shank, align=mx) + Location((0, 0, -shank)) * Cylinder(d / 2, length - shank, align=mx)
+    return head + Cylinder(ds / 2, shank, align=mx) + threaded_rod(d, S.thread(v["size"])["pitch"], -length, -shank)
 
 
 def _drive(v: dict[str, Any], top_d: float):
@@ -376,6 +383,8 @@ def _report(job: Job, checks: list[dict[str, Any]] | None) -> dict[str, Any]:
         "units": {"step": "mm, Z-up", "stl": "mm, Z-up", "glb": "m, Y-up (glTF)"},
         "checks": checks,
     }
+    if any((p.get("standard") or {}).get("standard") in (*S.SCREW_STANDARDS, "ISO 4032") for p in job.design["parts"]):
+        report["threadAssumptions"] = "Right-hand metric threads, flat roots, 45° entries and 0.04P radial tap allowance; thread tolerances not checked."
     (job.dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
 
