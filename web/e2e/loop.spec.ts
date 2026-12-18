@@ -165,6 +165,34 @@ test("theme switcher persists the look and mirrors day/night for the legacy UI",
   expect(await page.evaluate(() => localStorage.getItem("gencad_theme"))).toBe("night");
 });
 
+test("clicking a part inside a subassembly selects it", async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem("forgespec_theme", "industrial-dark"));
+  const { sessions } = await (await request.get("/api/sessions")).json();
+  const seed = sessions.find((s: SessionState) => s.phase === "done");
+  const url = `/api/sessions/${seed.id}`;
+  const state: SessionState = await (await request.get(url)).json();
+  // The service names nested nodes "<sub>/<inner>"; "b/k" keeps the mock GLB's byte length.
+  const design = state.design!;
+  const block = design.assembly.instances.find((i) => i.id === "blk")!;
+  design.assemblies = [{ id: "sub", name: "Subassembly", instances: [{ ...block, id: "k" }], mates: [] }];
+  design.assembly.instances = [{ id: "b", assemblyId: "sub", qty: 1 }];
+  design.assembly.mates = [];
+  await page.route(url, (route) => route.fulfill({ json: state }));
+  await page.route(`${url}/events`, (route) => route.fulfill({ contentType: "text/event-stream", body: `data: ${JSON.stringify({ type: "state", state })}\n\n` }));
+  const glb = await (await request.get(state.build!.artifacts.glb!)).body();
+  await page.route(`**${state.build!.artifacts.glb}`, (route) =>
+    route.fulfill({ contentType: "model/gltf-binary", body: Buffer.from(glb.toString("latin1").replace('"name":"blk"', '"name":"b/k"'), "latin1") }));
+  await page.goto(`/#/s/${state.id}`);
+  const viewer = page.locator(".viewer");
+  await expect(viewer).toHaveAttribute("data-model-state", "ready");
+  await page.keyboard.press("Escape");
+  await expect(viewer).not.toHaveAttribute("data-selected", "b/k");
+  await expect(async () => {
+    await page.locator(".viewer-canvas").click();
+    await expect(viewer).toHaveAttribute("data-selected", "b/k", { timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
+});
+
 test("example library filters by category and fills the brief; history opens in a drawer", async ({ page, request }) => {
   await request.post("/api/sessions", { data: { prompt: "Mounting plate for the history drawer" } });
   await page.goto("/");

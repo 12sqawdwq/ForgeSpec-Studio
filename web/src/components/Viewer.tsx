@@ -61,12 +61,13 @@ interface PickableMesh {
   baseColor: THREE.Color;
 }
 
-// GLB convention: mesh nodes are named "<instanceId>" or "<instanceId>#<n>".
+// GLB convention: mesh nodes are named "<instanceId>" or "<instanceId>#<n>". GLTFLoader sanitizes
+// node names (a nested "<sub>/<inner>" loses its slash), so ids are keyed by their sanitized form.
 // Walk up from the hit object because loaders may wrap a node's mesh in a group.
-function instanceOf(obj: THREE.Object3D | null, ids: Set<string>): string | null {
+function instanceOf(obj: THREE.Object3D | null, ids: Map<string, string>): string | null {
   for (let o = obj; o; o = o.parent) {
-    const base = o.name.split("#")[0];
-    if (ids.has(base)) return base;
+    const id = ids.get(o.name.split("#")[0]);
+    if (id) return id;
   }
   return null;
 }
@@ -110,7 +111,7 @@ function Model({
   const bounds = useBounds();
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
-  const ids = useMemo(() => new Set(instanceIds), [instanceIds]);
+  const ids = useMemo(() => new Map(instanceIds.map((id) => [THREE.PropertyBinding.sanitizeNodeName(id), id])), [instanceIds]);
 
   const { scene, meshes, edges } = useMemo(() => {
     const scene = gltf.scene.clone(true);
