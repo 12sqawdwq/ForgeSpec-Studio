@@ -110,7 +110,7 @@
   color-scheme: light;
 }
 
-:root[data-theme="industrial"] {
+:root[data-theme^="industrial"] {
   --font-display: var(--font);
   --display-weight: 620;
   --display-scale: 0.68;
@@ -163,20 +163,20 @@
   --grid-b: transparent;
   font-variant-numeric: tabular-nums;
 }
-:root[data-theme="industrial"] :is(.hero-head, .prism-rim)::before,
-:root[data-theme="industrial"] .composer::after { display: none; }
-:root[data-theme="industrial"] :is(.pill, .btn, .opt, .qcard, .composer, .theme-swatch, .viewer-tools, .drawing-plan, .dock .panel, .dock-right.sheet, .dock-left, .dock-bottom > .qdock, .dock-bottom > .activity) {
+:root[data-theme^="industrial"] :is(.hero-head, .prism-rim)::before,
+:root[data-theme^="industrial"] .composer::after { display: none; }
+:root[data-theme^="industrial"] :is(.pill, .btn, .opt, .qcard, .composer, .theme-swatch, .viewer-tools, .drawing-plan, .dock .panel, .dock-right.sheet, .dock-left, .dock-bottom > .qdock, .dock-bottom > .activity) {
   border-radius: var(--radius);
 }
-:root[data-theme="industrial"] :is(.btn-primary, .pill-solid, .opt-on) { background: var(--accent); color: white; }
-:root[data-theme="industrial"] .wb-stage { margin: 0; }
-:root[data-theme="industrial"] .wb-viewer { border-radius: 0; box-shadow: none; }
-:root[data-theme="industrial"] .wb-viewer .viewer { --viewer-fill: var(--canvas); }
-:root[data-theme="industrial"] .topbar { background: #fff; border-bottom: 1px solid var(--line); }
-:root[data-theme="industrial"] :is(.opt-rec, .qdock, .dock-right.sheet, .dock-left, .activity) { box-shadow: var(--shadow); background: var(--surface); }
-:root[data-theme="industrial"] .opt.opt-on { background: var(--accent); }
-:root[data-theme="industrial"] :is(.pill-solid, .btn-primary):disabled { background: var(--surface-3); color: var(--muted); box-shadow: none; opacity: 1; }
-:root[data-theme="industrial"] .qdock-head { border-radius: 0; }
+:root[data-theme^="industrial"] :is(.btn-primary, .pill-solid, .opt-on) { background: var(--accent); color: var(--on-accent); }
+:root[data-theme^="industrial"] .wb-stage { margin: 0; }
+:root[data-theme^="industrial"] .wb-viewer { border-radius: 0; box-shadow: none; }
+:root[data-theme^="industrial"] .wb-viewer .viewer { --viewer-fill: var(--canvas); }
+:root[data-theme^="industrial"] .topbar { background: var(--bg); border-bottom: 1px solid var(--line); }
+:root[data-theme^="industrial"] :is(.opt-rec, .qdock, .dock-right.sheet, .dock-left, .activity) { box-shadow: var(--shadow); background: var(--surface); }
+:root[data-theme^="industrial"] .opt.opt-on { background: var(--accent); }
+:root[data-theme^="industrial"] :is(.pill-solid, .btn-primary):disabled { background: var(--surface-3); color: var(--muted); box-shadow: none; opacity: 1; }
+:root[data-theme^="industrial"] .qdock-head { border-radius: 0; }
 
 /* Greige: a grotesk on warm beige, charcoal keys, umber silhouettes. */
 :root[data-theme="greige"] {
@@ -252,8 +252,9 @@
   color-scheme: light;
 }
 
-/* Graphite: Geist on near-black, white keys, a single grey ramp. */
-:root[data-theme="graphite"] {
+/* Graphite: Geist on near-black, white keys, a single grey ramp. Dark Industrial shares this palette. */
+:root[data-theme="graphite"],
+:root[data-theme="industrial-dark"] {
   --font: "Geist Variable", "Geist", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei UI", system-ui, sans-serif;
   --font-display: var(--font);
   --display-weight: 600;
@@ -854,7 +855,7 @@ a {
   font-family: "Instrument Sans Variable", sans-serif;
   font-weight: 600;
 }
-.theme-swatch[data-look="graphite"] {
+.theme-swatch:is([data-look="graphite"], [data-look="industrial-dark"]) {
   font-family: "Geist Variable", sans-serif;
   font-weight: 600;
 }

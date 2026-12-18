@@ -23,7 +23,7 @@ const noInstances: string[] = [];
 
 export function Workbench({ sessionId, onOpenHistory }: { sessionId: string; onOpenHistory: () => void }) {
   const { t, theme } = usePrefs();
-  const ade = theme === "industrial";
+  const ade = theme.startsWith("industrial");
   const [layout, setLayout] = useState<"split" | "focus" | "chat">("split");
   const [tab, setTab] = useState<"params" | "checks" | "downloads">();
   const session = useSession(sessionId);
