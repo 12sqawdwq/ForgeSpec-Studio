@@ -20,7 +20,7 @@ Double-click `outputs/desktop/ForgeSpec-Studio-x64-Setup.exe`, then open **Forge
 
 ## Your first session
 
-New sessions on a fresh browser profile use the Night theme. Select **Appearance → Industrial** for a three-pane workspace with task progress, agent activity and engineering results. The workbench remembers your choice.
+New sessions on a fresh browser profile use the Night theme. Select **Appearance → Industrial** or **Dark Industrial** for a three-pane workspace with task progress, agent activity and engineering results. The workbench remembers your choice.
 
 In Industrial, expand execution records in the conversation to compare runs. **Review all checks** opens the latest assembly results for the current revision.
 
@@ -386,7 +386,7 @@ To check a fixed case against independently declared requirements offline, run `
 
 ## Status
 
-For a hub with an existing reviewed drawing table, the [workbench harness](harness/README.md) matches the uploaded sheets without sending them to a model. In the [workbench](web/README.md), choose Industrial for a white workspace, inspect highlighted callouts, enter tolerances and notes, or accept proposed readings. Watch the assembly take shape, isolate the threaded and knurled parts, and compare STEP measurements before exporting.
+For a hub with an existing reviewed drawing table, the [workbench harness](harness/README.md) matches the uploaded sheets without sending them to a model. In the [workbench](web/README.md), choose Industrial for a white workspace or Dark Industrial for a near-black one, inspect highlighted callouts, enter tolerances and notes, or accept proposed readings. Watch the assembly take shape, isolate the threaded and knurled parts, and compare STEP measurements before exporting.
 
 The workbench also generates threaded solids for `ISO 4762 M8x30 socket head cap screw`, `ISO 4017 M8x30 hex bolt` and `ISO 4032 M8 nut`. See [thread assumptions and binding roles](geometry/README.md#metric-fasteners) for the limits of the STEP checks. Thread tolerance classes remain unverified.
 

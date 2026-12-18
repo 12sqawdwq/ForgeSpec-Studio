@@ -75,7 +75,7 @@ export function Activity({
   const { t, theme } = usePrefs();
   const { id: sessionId, model, images, transcript, running } = state;
   const [expanded, setExpanded] = useState<boolean>();
-  const ade = theme === "industrial";
+  const ade = theme.startsWith("industrial");
   const open = expanded ?? ade;
   const [msg, setMsg] = useState("");
   const drafts = useImageDrafts(MAX_IMAGES_PER_SESSION - images.length);

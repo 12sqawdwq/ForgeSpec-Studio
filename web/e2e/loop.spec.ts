@@ -157,6 +157,12 @@ test("theme switcher persists the look and mirrors day/night for the legacy UI",
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "industrial");
   await expect(page.locator(".topbar")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await page.getByRole("button", { name: /^Appearance/ }).click();
+  await themes.getByRole("radio", { name: /^Dark Industrial/ }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "industrial-dark");
+  await expect(page.locator(".topbar")).toHaveCSS("background-color", "rgb(14, 14, 14)");
+  expect(await page.evaluate(() => localStorage.getItem("gencad_theme"))).toBe("night");
 });
 
 test("example library filters by category and fills the brief; history opens in a drawer", async ({ page, request }) => {

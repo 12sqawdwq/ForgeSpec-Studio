@@ -30,6 +30,13 @@ export const THEMES = [
     viewer: { sky: "#ffffff", ground: "#b4bfca", light: 1.3, edge: "#253443", cell: "#e1e7ed", section: "#b3c2d1", select: "#226ba7", hover: "#759dc1" },
   },
   {
+    id: "industrial-dark",
+    dark: true,
+    font: "Geist",
+    swatch: ["#151515", "#ededed"],
+    viewer: { sky: "#e5e5e5", ground: "#111111", light: 1.2, edge: "#050505", cell: "#262626", section: "#3d3d3d", select: "#5b9cff", hover: "#3a5f99" },
+  },
+  {
     id: "paper",
     dark: false,
     font: "Instrument Serif",
@@ -79,7 +86,7 @@ const isTheme = (v: string | null): v is Theme => THEMES.some((th) => th.id === 
 const zh = {
   appName: "ForgeSpec Studio",
   appNameLocal: "铸规工坊",
-  themeNames: { industrial: "工业白", paper: "纸本", greige: "麻灰", graphite: "石墨", cobalt: "钴蓝", coral: "珊瑚", night: "黑夜" } as Record<Theme, string>,
+  themeNames: { industrial: "工业白", "industrial-dark": "工业黑", paper: "纸本", greige: "麻灰", graphite: "石墨", cobalt: "钴蓝", coral: "珊瑚", night: "黑夜" } as Record<Theme, string>,
   theme: "主题",
   language: "语言",
   online: "服务在线",
@@ -261,7 +268,7 @@ type Dict = typeof zh;
 const en: Dict = {
   appName: "ForgeSpec Studio",
   appNameLocal: "Workbench",
-  themeNames: { industrial: "Industrial", paper: "Paper", greige: "Greige", graphite: "Graphite", cobalt: "Cobalt", coral: "Coral", night: "Night" },
+  themeNames: { industrial: "Industrial", "industrial-dark": "Dark Industrial", paper: "Paper", greige: "Greige", graphite: "Graphite", cobalt: "Cobalt", coral: "Coral", night: "Night" },
   theme: "Theme",
   language: "Language",
   online: "Service online",

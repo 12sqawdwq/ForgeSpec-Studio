@@ -30,7 +30,7 @@ export function App() {
   }, []);
   return (
     <div className={`shell ${sessionId ? "is-session" : "is-start"}`}>
-      {theme !== "industrial" && <Backdrop />}
+      {!theme.startsWith("industrial") && <Backdrop />}
       <HistoryDrawer open={historyOpen} current={sessionId} onClose={() => setHistoryOpen(false)} />
       <main className="stage">
         {sessionId ? (
